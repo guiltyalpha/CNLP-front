@@ -54,7 +54,7 @@ export const Web3ModalProvider = ({ children }: any) => {
       walletconnect: {
         package: WalletConnectProvider,
         options: {
-          infuraId: "cEBZTTkbqKBECfuABCNg" // TODO move to env
+          infuraId: process.env.REACT_APP_INFURA_ID
         }
       }
     };
