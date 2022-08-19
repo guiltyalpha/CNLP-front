@@ -87,15 +87,20 @@ export const Web3ModalProvider = ({ children }: any) => {
 
     const web3Modal = new Web3Modal({
       cacheProvider: false,
-      network: "mainnet",
-      providerOptions
+      providerOptions,
+      theme: {
+        background: "var(--header-background-color)",
+        main: "rgb(199, 199, 199)",
+        secondary: "rgb(136, 136, 136)",
+        border: "none",
+        hover: "rgb(16, 26, 32)"
+      }
     });
 
     setWeb3Modal(web3Modal);
 
     try {
       const provider = await web3Modal.connect();
-      // addListeners(provider);
       setWeb3ModalProvider(provider);
 
       const ethersProvider = new eatherProviders.Web3Provider(provider, "any");
@@ -117,14 +122,40 @@ export const Web3ModalProvider = ({ children }: any) => {
     }
   };
 
-  const disconnectWallet = () => {
-    removeListeners();
-    setAddress(undefined);
-    setShortAddress(undefined);
-    setNetwork(undefined);
-    setWeb3Modal(null);
-    setWeb3ModalProvider(null);
-    setIsWeb3Connected(false);
+  // useEffect(() => {
+  //   web3ModalProvider.off("disconnect");
+  // }, [web3ModalProvider]);
+
+  // provider.on("disconnect", (error: { code: number; message: string }) => {
+  //   removeListeners();
+  //   setAddress(undefined);
+  //   setShortAddress(undefined);
+  //   setNetwork(undefined);
+  //   setWeb3Modal(null);
+  //   setWeb3ModalProvider(null);
+  //   setIsWeb3Connected(false);
+  //   provider.off("disconnect");
+  // });
+
+  const disconnectWallet = async () => {
+    window.localStorage.removeItem("walletconnect");
+
+    try {
+      removeListeners();
+      setAddress(undefined);
+      setShortAddress(undefined);
+      setNetwork(undefined);
+      // await web3ModalProvider.killSession();
+      if(web3ModalProvider && web3ModalProvider.disconnect) {
+        await web3ModalProvider.disconnect();
+      }
+      // await web3ModalProvider.close();
+      setWeb3Modal(null);
+      setWeb3ModalProvider(null);
+      setIsWeb3Connected(false);
+    } catch (error) {
+      LoggerService.error("Error during disconnectWallet", error);
+    }
   };
 
   const addListeners = (provider: any) => {
