@@ -1,10 +1,8 @@
-/* eslint-disable @typescript-eslint/no-misused-promises */
-/* eslint-disable @typescript-eslint/no-floating-promises */
 import { useEffect, useMemo, useState, useRef } from "react";
 import { isDesktop, isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
-import { providers, Contract } from "ethers";
+import { providers as etherProvider, Contract } from "ethers";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
@@ -26,7 +24,6 @@ export const Project = () => {
 
   const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
   const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
-  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
   const address = useContextSelector(WalletContext, state => state.address);
   const network = useContextSelector(WalletContext, state => state.network);
 
@@ -304,11 +301,12 @@ export const Project = () => {
     try {
       setApproveLoading(true);
 
-      if(ethersProvider && projectData && projectData.project.projectCurrencyAddress && projectCurrencyAbi && approveToken) {
-        const transactionHash = await approveToken(ethersProvider, projectCurrencyAbi, projectData.project.projectCurrencyAddress, projectData.project.projectAddress, projectData.allowance);
+      const provider = new etherProvider.Web3Provider(web3ModalProvider);
+
+      if(provider && projectData && projectData.project.projectCurrencyAddress && projectCurrencyAbi && approveToken) {
+        const transactionHash = await approveToken(provider, projectCurrencyAbi, projectData.project.projectCurrencyAddress, projectData.project.projectAddress, projectData.allowance);
 
         if(transactionHash) {
-          const provider = new providers.Web3Provider(web3ModalProvider);
           const state = await provider.waitForTransaction(transactionHash);
 
           if (state.status === 1) {
@@ -383,13 +381,13 @@ export const Project = () => {
 
   const setupProjectContract = async (projectChainId: number, projectAddress: string, isNFT: boolean) => {
     try {
-      const networkProvider = new providers.Web3Provider(web3ModalProvider, projectChainId);
+      const provider = new etherProvider.Web3Provider(web3ModalProvider, projectChainId);
       // console.log("project networkProvider:", networkProvider);
 
       const abiData = await ProjectService.getAbi(isNFT ? "erc721" : "erc20");
       // console.log("abiData:", abiData);
 
-      const contract = new Contract(projectAddress, abiData, networkProvider);
+      const contract = new Contract(projectAddress, abiData, provider);
       // console.log("project contract:", contract);
 
       setProjectContract(contract);
@@ -405,10 +403,10 @@ export const Project = () => {
 
     try {
       if(projectData && projectCurrencyAddress && projectCurrencyAbi && address) {
-        const networkProvider = new providers.Web3Provider(web3ModalProvider, projectChainId);
+        const provider = new etherProvider.Web3Provider(web3ModalProvider, projectChainId);
         // console.log("project networkProvider:", networkProvider);
 
-        const signer = networkProvider.getSigner(address);
+        const signer = provider.getSigner(address);
         // console.log("signer:", signer);
 
         const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
@@ -436,6 +434,7 @@ export const Project = () => {
       }
     } catch (error) {
       LoggerService.error("Failed during switchNetwork", error);
+      setSwitchNetworkLoading(false);
     }
   };
 

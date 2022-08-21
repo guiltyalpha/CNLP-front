@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useMemo, useState } from "react";
-import { Contract } from "ethers";
+import { providers as etherProvider, Contract } from "ethers";
 import { useContextSelector } from "use-context-selector";
 import { Box, CircularProgress, Grid } from "@mui/material";
 
@@ -39,7 +39,6 @@ export const ClaimGrid = ({
   const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
   const address = useContextSelector(WalletContext, state => state.address);
   const providerNetwork = useContextSelector(WalletContext, state => state.network);
-  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
 
   const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
 
@@ -81,7 +80,8 @@ export const ClaimGrid = ({
     }
 
     try {
-      const signer = ethersProvider.getSigner(address);
+      const provider = new etherProvider.Web3Provider(web3ModalProvider);
+      const signer = provider.getSigner(address);
       const contract = new Contract(allocation.projectAddress, projectAbi, signer);
 
       if(componentMounted.current) {
@@ -89,7 +89,7 @@ export const ClaimGrid = ({
       }
 
       const claimData = await contract.claim(allocation.saleId.toString());
-      const claimState = await ethersProvider.waitForTransaction(claimData.hash);
+      const claimState = await provider.waitForTransaction(claimData.hash);
 
       if (claimState.status === revertedTransactionCode) {
         requestFailed(allocation.saleId);

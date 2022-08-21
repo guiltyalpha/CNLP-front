@@ -1,11 +1,9 @@
-/* eslint-disable @typescript-eslint/no-floating-promises */
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
 import { useContextSelector } from "use-context-selector";
-import { isDesktop, isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { utils, Contract } from "ethers";
+import { providers as etherProvider, utils, Contract } from "ethers";
 
 import { WalletContext } from "@context";
 
@@ -98,10 +96,10 @@ export const StickyMenu = ({
 
   const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
   const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
 
   const address = useContextSelector(WalletContext, state => state.address);
   const network = useContextSelector(WalletContext, state => state.network);
-  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -251,18 +249,26 @@ export const StickyMenu = ({
   ]);
 
   const isButtonLoading = useMemo(() => {
+    // console.log("isWalletLoading: ", isWalletLoading);
     if(isWalletLoading) {
       return true;
     }
+
+    // console.log("tokenInfo.status: ", tokenInfo.status);
     if(tokenInfo.status === "pending") {
       return true;
     }
+
+    // console.log("approveLoading: ", approveLoading);
     if(approveLoading) {
       return true;
     }
+
     if(loading) {
       return true;
     }
+
+    // console.log("switchNetworkLoading: ", switchNetworkLoading);
     if(switchNetworkLoading) {
       return true;
     }
@@ -529,17 +535,19 @@ export const StickyMenu = ({
     setLoading(true);
     const value = tokenInputValue.replace(",", "");
 
+    const provider = new etherProvider.Web3Provider(web3ModalProvider);
+
     try {
       const signatureData = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
       // console.log("signatureData:", signatureData);
 
-      const feeData = await ethersProvider.getFeeData();
+      const feeData = await provider.getFeeData();
       // console.log("feeData:", feeData);
 
-      const nonce = await ethersProvider.getTransactionCount(address, "latest");
+      const nonce = await provider.getTransactionCount(address, "latest");
       // console.log("nonce:", nonce);
 
-      const signer = ethersProvider.getSigner(address);
+      const signer = provider.getSigner(address);
 
       const tx: TransactionRequest = {
         data: signatureData.transactionData,
@@ -558,11 +566,11 @@ export const StickyMenu = ({
       const transaction = await signer.sendTransaction(tx);
       // console.log("transaction:", transaction);
 
-      const state = await ethersProvider.waitForTransaction(transaction.hash);
+      const state = await provider.waitForTransaction(transaction.hash);
       // console.log("state:", state);
 
       if (state.status === REVERTED_TRANSACTION_CODE) {
-        const completedTransaction = await ethersProvider.getTransaction(transaction.hash);
+        const completedTransaction = await provider.getTransaction(transaction.hash);
         // @ts-ignore
         const code = await networkProvider.call(completedTransaction, completedTransaction.blockNumber);
         const reason = HelperService.hex_to_ascii(code.substring(138));

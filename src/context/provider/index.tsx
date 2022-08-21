@@ -1,9 +1,10 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { createContext } from "use-context-selector";
 import { isDesktop } from "react-device-detect";
+
+import { providers as etherProvider, utils, Contract } from "ethers";
 import WalletConnectProvider from "@walletconnect/web3-provider";
 import { providers as web3providers } from "web3modal";
-import { providers as eatherProviders, utils, Contract } from "ethers";
 import Web3Modal from "web3modal";
 
 import { LoggerService, NetworksService, HelperService } from "@services";
@@ -18,7 +19,6 @@ export interface IWeb3ModalContext {
   isWalletLoading: boolean
   isWalletConnected: boolean
   web3ModalProvider: any
-  ethersProvider: any
   address: string | undefined
   network: INetworkData | undefined
   setIsInitialLoading: Dispatch<SetStateAction<boolean>>
@@ -34,7 +34,7 @@ export interface IWeb3ModalContext {
   connectWallet: () => void
   disconnectWallet: () => void
   checkNetwork: (chainId: number | null, providerChainId: number, web3ModalProvider: Web3Modal) => Promise<INetworkChangeStatus>
-  approveToken: (networkProvider: eatherProviders.Web3Provider, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number) => Promise<string | null>
+  approveToken: (provider: etherProvider.Web3Provider, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number) => Promise<string | null>
   checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
 }
 
@@ -48,7 +48,7 @@ export const Web3ModalProvider = ({ children }: any) => {
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
 
   const [web3ModalProvider, setWeb3ModalProvider] = useState<any>();
-  const [ethersProvider, setEthersProvider] = useState<any>();
+
   const [address, setAddress] = useState<string>();
   const [network, setNetwork] = useState<INetworkData>();
 
@@ -145,7 +145,72 @@ export const Web3ModalProvider = ({ children }: any) => {
   }, [networks, isMetamaskClicked]);
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    if(!web3ModalProvider) {
+      return;
+    }
+
+    web3ModalProvider.removeAllListeners("chainChanged");
+    web3ModalProvider.removeAllListeners("disconnect");
+
+    const eatherProvider = new etherProvider.Web3Provider(web3ModalProvider);
+
+    ( async () => {
+      try {
+        const userAddress = await eatherProvider.getSigner().getAddress();
+        const { chainId, ensAddress, name } = await eatherProvider.getNetwork();
+        const network: INetworkData = { chainId, ensAddress, name };
+
+        setAddress(userAddress);
+        setNetwork(network);
+        setIsWalletConnected(true);
+
+        web3ModalProvider.on("chainChanged", async () => {
+          const eatherProvider = new etherProvider.Web3Provider(web3ModalProvider);
+          const { chainId, ensAddress, name } = await eatherProvider.getNetwork();
+          const network: INetworkData = { chainId, ensAddress, name };
+
+          setNetwork(network);
+        });
+
+        web3ModalProvider.on("disconnect", (error: { code: number; message: string }) => {
+          const { code } = error;
+
+          if(code === 4001) {
+            console.log("4001: The user rejected the request..");
+          }
+          if(code === 4100) {
+            console.log("4100: Unauthorized. The requested method and/or account has not been authorized by the user.");
+          }
+
+          if(code === 4200) {
+            console.log("4200: Unsupported Method. The Provider does not support the requested method.");
+          }
+
+          if(code === 4900) {
+            web3Modal.clearCachedProvider();
+            resetState();
+          }
+
+          if(code === 4901) {
+            web3Modal.clearCachedProvider();
+            resetState();
+            console.log("4901: Chain Disconnected. The Provider is not connected to the requested chain.");
+          }
+
+          if(!code) {
+            web3Modal.clearCachedProvider();
+            resetState();
+          }
+        });
+      } catch (error) {
+        LoggerService.error("Error during fetch use data", error);
+      } finally {
+        setIsWalletLoading(false);
+      }
+    })();
+  }, [web3ModalProvider]);
+
+  useEffect(() => {
     getNetworks();
   }, []);
 
@@ -155,67 +220,26 @@ export const Web3ModalProvider = ({ children }: any) => {
     try {
       const web3provider = await web3Modal.connect();
       setWeb3ModalProvider(web3provider);
-
-      const ethersProvider = new eatherProviders.Web3Provider(web3provider, "any");
-      setEthersProvider(ethersProvider);
-
-      addListeners(ethersProvider, web3provider);
-
-      const userAddress = await ethersProvider.getSigner().getAddress();
-      const { chainId, ensAddress, name } = await ethersProvider.getNetwork();
-      const network: INetworkData = { chainId, ensAddress, name };
-
-      setAddress(userAddress);
-      setNetwork(network);
-      setIsWalletConnected(true);
     } catch (error) {
-      LoggerService.error("Error during handleConnectWallet", error);
-    } finally {
       setIsWalletLoading(false);
+      LoggerService.error("Error during connectWallet", error);
     }
   };
 
-  // eslint-disable-next-line @typescript-eslint/require-await
-  const disconnectWallet = async () => {
+  const disconnectWallet = () => {
     window.localStorage.removeItem("walletconnect");
-    ethersProvider.off("network");
 
-    try {
-      if(web3ModalProvider && web3ModalProvider.disconnect) {
-        web3Modal.clearCachedProvider();
-        await web3ModalProvider.disconnect();
-      }
-
-      resetState();
-    } catch (error) {
-      LoggerService.error("Error during disconnectWallet", error);
-    }
+    web3ModalProvider.removeAllListeners("chainChanged");
+    web3ModalProvider.removeAllListeners("disconnect");
+    web3Modal.clearCachedProvider();
+    resetState();
   };
 
   const resetState = () => {
     setAddress(undefined);
     setNetwork(undefined);
-    setWeb3ModalProvider(null);
-    setEthersProvider(null);
     setIsWalletConnected(false);
-  };
-
-  const addListeners = (eatherProvider: any, web3Provider: any) => {
-    eatherProvider.on("network", async (newNetwork: INetworkData, oldNetwork: INetworkData | null) => {
-      if(newNetwork && oldNetwork && (newNetwork.chainId !== oldNetwork.chainId)) {
-        // console.log("times:");
-
-        const { chainId, ensAddress, name } = await eatherProvider.getNetwork();
-        const network: INetworkData = { chainId, ensAddress, name };
-
-        setNetwork(network);
-      }
-    });
-
-    web3Provider.on("disconnect", () => {
-      // await web3Provider.off("disconnect");
-      resetState();
-    });
+    setWeb3ModalProvider(null);
   };
 
   const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
@@ -260,8 +284,8 @@ export const Web3ModalProvider = ({ children }: any) => {
     }
   };
 
-  const approveToken = async (networkProvider: eatherProviders.Web3Provider, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number): Promise<string | null> => {
-    const signer = networkProvider.getSigner();
+  const approveToken = async (provider: etherProvider.Web3Provider, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number): Promise<string | null> => {
+    const signer = provider.getSigner();
 
     const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
     const decimals = await contract.decimals();
@@ -291,9 +315,11 @@ export const Web3ModalProvider = ({ children }: any) => {
 
         return Promise.resolve("changed");
       } catch (error: any) {
+        // console.log("error: ", error);
+
         const { code } = error;
 
-        if (code === 4902) {
+        if (code === 4902 || !code) {
           await addNewNetwork(id, chainId);
 
           return Promise.resolve("initial");
@@ -352,7 +378,6 @@ export const Web3ModalProvider = ({ children }: any) => {
     isWalletLoading,
     isWalletConnected,
     web3ModalProvider,
-    ethersProvider,
     address,
     network,
     setIsInitialLoading,
@@ -361,7 +386,6 @@ export const Web3ModalProvider = ({ children }: any) => {
     setIsWalletLoading,
     setIsWalletConnected,
     setWeb3ModalProvider,
-    setEthersProvider,
     setAddress,
     setNetwork,
 
