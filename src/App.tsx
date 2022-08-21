@@ -1,11 +1,11 @@
-import { useEffect,  useRef, useState } from "react";
+import { useEffect,  useRef } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { isDesktop } from "react-device-detect";
+import { useContextSelector } from "use-context-selector";
 
-import { LoggerService, NetworksService } from "@services";
-import { updateNetworks } from "@store/reducers";
+import { WalletContext } from "@context";
 import { RootState } from "@store";
 
 import {
@@ -36,15 +36,14 @@ import {
 import st from "./app.module.css";
 
 export const App = () => {
-  const dispatch = useDispatch();
   const location = useLocation();
   const scrollTo = useRef(null);
 
+  const isInitialLoading = useContextSelector(WalletContext, state => state.isInitialLoading);
   const app = useSelector((state: RootState) => state.app);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   useEffect(() => {
-    if(scrollTo.current && isLoaded) {
+    if(scrollTo.current && isInitialLoading) {
       (scrollTo as any).current(0);
     }
   }, [location]);
@@ -53,27 +52,12 @@ export const App = () => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    (async () => {
-      try {
-        const networks = await NetworksService.getNetworks();
-
-        dispatch(updateNetworks(networks));
-      } catch (error) {
-        LoggerService.log("Networks error");
-      } finally {
-        setIsLoaded(true);
-      }
-    })();
-  }, []);
-
   return (
     <>
       <Icons />
       <CookiePopup />
 
-      { !isLoaded ? (
+      { !isInitialLoading ? (
         <Loader />
       ) : (
         <div className={ st.wrapper }>

@@ -1,18 +1,26 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 
-import { Web3ModalContext } from "@context";
-
+import { HelperService } from "@services";
+import { WalletContext } from "@context";
 import { Button, Icon, Menu } from "@components";
 
 export const Wallet = () => {
-  const isWeb3Loading = useContextSelector(Web3ModalContext, state => state.isWeb3Loading);
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
-  const shortAddress = useContextSelector(Web3ModalContext, state => state.shortAddress);
+  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const address = useContextSelector(WalletContext, state => state.address);
 
-  const connectWallet = useContextSelector(Web3ModalContext, state => state.connectWallet);
-  const disconnectWallet = useContextSelector(Web3ModalContext, state => state.disconnectWallet);
+  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
+  const disconnectWallet = useContextSelector(WalletContext, state => state.disconnectWallet);
+
+  const shortAddress = useMemo(() => {
+    if(!address) {
+      return;
+    }
+
+    return HelperService.getShortAddress(address);
+  }, [address]);
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -85,13 +93,13 @@ export const Wallet = () => {
   return (
     <>
       <Button
-        style={ isWeb3Connected ? "outlined" : "primary" }
+        style={ isWalletConnected ? "outlined" : "primary" }
         size="small"
-        loading={ isWeb3Loading }
-        disabled={ isWeb3Loading }
-        onClick={ isWeb3Connected ? handleClick : handleConnect }
+        loading={ isWalletLoading }
+        disabled={ isWalletLoading }
+        onClick={ isWalletConnected ? handleClick : handleConnect }
       >
-        { isWeb3Connected ? (
+        { isWalletConnected ? (
           <Box className="c-flex-items-center">
             { shortAddress && (
               <Box
@@ -119,7 +127,7 @@ export const Wallet = () => {
         ) }
       </Button>
 
-      { isWeb3Connected && (
+      { isWalletConnected && (
         <Menu
           anchorEl={ anchorEl }
           items={ menuItems }

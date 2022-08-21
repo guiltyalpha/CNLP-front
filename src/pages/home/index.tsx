@@ -1,9 +1,10 @@
 import { useEffect, useState, useRef } from "react";
+import { useContextSelector } from "use-context-selector";
 
-import { store } from "@store";
 import { LoggerService, HelperService, HomeService } from "@services";
 import { IProjects, IHeroSectionData, IPartner } from "@models";
 import { Loader, Button } from "@components";
+import { WalletContext } from "@context";
 
 import { TopSection } from "./components/top-section";
 import { ApplySection } from "./components/apply-section";
@@ -15,6 +16,8 @@ import { Partners } from "./components/partners";
 export const Home = () => {
   const componentMounted = useRef(true);
 
+  const networks = useContextSelector(WalletContext, state => state.networks);
+
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[] | null>(null);
   const [liveProjects, setLiveProjects] = useState<IProjects[] | null>(null);
@@ -22,7 +25,9 @@ export const Home = () => {
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    const networks = store.getState().provider.networks;
+    if(!networks) {
+      return;
+    }
 
     try {
       const [allProjects, heroSection, partnersData]: [IProjects[], IHeroSectionData[], IPartner[]] =

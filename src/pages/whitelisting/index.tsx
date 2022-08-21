@@ -12,7 +12,7 @@ import * as yup from "yup";
 import { HelperService, LoggerService, WhitelistingService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
 import { ITaskData, IWhitelistData } from "@models";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 
 import { Task } from "./components/social-task";
 
@@ -32,9 +32,9 @@ export const Whitelisting = () => {
   const recaptchaRef = useRef<ReCAPTCHA>();
   const { projectLinkTitle } = useParams();
 
-  const address = useContextSelector(Web3ModalContext, state => state.address);
+  const address = useContextSelector(WalletContext, state => state.address);
 
-  const setAddress = useContextSelector(Web3ModalContext, state => state.setAddress);
+  const setAddress = useContextSelector(WalletContext, state => state.setAddress);
 
   const [whitelistData, setWhitelistData] = useState<IWhitelistData>();
   const [socialTasks, setSocialTasks] = useState<ITaskData[]>([]);

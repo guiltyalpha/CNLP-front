@@ -11,7 +11,7 @@ import { DateTime } from "luxon";
 
 import { LoggerService, ProjectService, WhitelistingService } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 import { Loader } from "@components";
 
 import { StickyMenu } from "./components/sticky-menu";
@@ -24,16 +24,16 @@ export const Project = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
 
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
-  const web3ModalProvider = useContextSelector(Web3ModalContext, state => state.web3ModalProvider);
-  const ethersProvider = useContextSelector(Web3ModalContext, state => state.ethersProvider);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const network = useContextSelector(Web3ModalContext, state => state.network);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
+  const address = useContextSelector(WalletContext, state => state.address);
+  const network = useContextSelector(WalletContext, state => state.network);
 
-  const connectWallet = useContextSelector(Web3ModalContext, state => state.connectWallet);
-  const checkNetwork = useContextSelector(Web3ModalContext, state => state.checkNetwork);
-  const approveToken = useContextSelector(Web3ModalContext, state => state.approveToken);
-  const checkAllowance = useContextSelector(Web3ModalContext, state => state.checkAllowance);
+  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
+  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
+  const approveToken = useContextSelector(WalletContext, state => state.approveToken);
+  const checkAllowance = useContextSelector(WalletContext, state => state.checkAllowance);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -291,9 +291,10 @@ export const Project = () => {
     }, 0);
 
     const summMaxAll = project.sales.reduce((previous, current) => {
+      // Todo check this logic
       const multiplier = project.isNFT ? current.pricePerToken : 1;
 
-      return previous + (current.maxAllocation * multiplier);
+      return previous + (current.maxAllocation * 1);
     }, 0);
 
     return summMaxAll - summFullfiled;
@@ -492,10 +493,10 @@ export const Project = () => {
   }, [allowanceContract]);
 
   useEffect(() => {
-    if(isWeb3Connected && network && projectData && isSale) {
+    if(isWalletConnected && network && projectData && isSale) {
       setupContracts();
     }
-  }, [isWeb3Connected, network, projectData]);
+  }, [isWalletConnected, network, projectData]);
 
   useEffect(() => {
     id ? getProjectData(id) : () => {

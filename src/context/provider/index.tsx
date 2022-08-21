@@ -1,35 +1,36 @@
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { createContext } from "use-context-selector";
 import { isDesktop } from "react-device-detect";
 import WalletConnectProvider from "@walletconnect/web3-provider";
 import { providers as web3providers } from "web3modal";
 import { providers as eatherProviders, utils, Contract } from "ethers";
-import { store } from "@store";
 import Web3Modal from "web3modal";
 
-import { LoggerService, HelperService } from "@services";
+import { LoggerService, NetworksService, HelperService } from "@services";
 import { INetwork, INetworkData, INetworkChangeStatus, IWalletTokenData } from "@models";
 
-export const Web3ModalContext = createContext<Partial<IWeb3ModalContext>>({});
+export const WalletContext = createContext<Partial<IWeb3ModalContext>>({});
 
 export interface IWeb3ModalContext {
-  isWeb3Loading: boolean
-  isWeb3Connected: boolean
-  address: string | undefined
-  shortAddress: string | undefined
-  network: INetworkData | undefined
+  isInitialLoading: boolean
+  networks: INetwork[]
   web3Modal: any
+  isWalletLoading: boolean
+  isWalletConnected: boolean
   web3ModalProvider: any
   ethersProvider: any
-  setIsWeb3Loading: Dispatch<SetStateAction<boolean>>
-  setIsWeb3Connected: Dispatch<SetStateAction<boolean>>
+  address: string | undefined
+  network: INetworkData | undefined
+  setIsInitialLoading: Dispatch<SetStateAction<boolean>>
   setNetworks: Dispatch<SetStateAction<INetwork[]>>
-  setAddress: Dispatch<SetStateAction<string | undefined>>
-  setShortAddress: Dispatch<SetStateAction<string | undefined>>
-  setNetwork: Dispatch<SetStateAction<INetworkData | undefined>>
   setWeb3Modal: Dispatch<any>
+  setIsWalletLoading: Dispatch<SetStateAction<boolean>>
+  setIsWalletConnected: Dispatch<SetStateAction<boolean>>
   setWeb3ModalProvider: Dispatch<any>
   setEthersProvider: Dispatch<any>
+  setAddress: Dispatch<SetStateAction<string | undefined>>
+  setNetwork: Dispatch<SetStateAction<INetworkData | undefined>>
+
   connectWallet: () => void
   disconnectWallet: () => void
   checkNetwork: (chainId: number | null, providerChainId: number, web3ModalProvider: Web3Modal) => Promise<INetworkChangeStatus>
@@ -38,30 +39,74 @@ export interface IWeb3ModalContext {
 }
 
 export const Web3ModalProvider = ({ children }: any) => {
-  const [isWeb3Loading, setIsWeb3Loading] = useState<boolean>(false);
-  const [isWeb3Connected, setIsWeb3Connected] = useState<boolean>(false);
+  const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
+  const [networks, setNetworks] = useState<INetwork[]>([]);
+  const [isMetamaskClicked, setIsMetamaskClicked] = useState<boolean>(false);
   const [web3Modal, setWeb3Modal] = useState<any>();
+
+  const [isWalletLoading, setIsWalletLoading] = useState<boolean>(false);
+  const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
+
   const [web3ModalProvider, setWeb3ModalProvider] = useState<any>();
   const [ethersProvider, setEthersProvider] = useState<any>();
   const [address, setAddress] = useState<string>();
-  const [shortAddress, setShortAddress] = useState<string>();
   const [network, setNetwork] = useState<INetworkData>();
 
-  const connectWallet = async () => {
-    setIsWeb3Loading(true);
+  const getNetworks = async() => {
+    try {
+      const networks = await NetworksService.getNetworks();
+
+      setNetworks(networks);
+    } catch (error) {
+      LoggerService.log("Networks error");
+    } finally {
+      setIsInitialLoading(true);
+    }
+  };
+
+  useEffect(() => {
+    if(!networks) {
+      return;
+    }
+
+    const isMetamaskInstalled = window && window.ethereum;
+    const networksOptions: { [key: number]: string } = {};
+    networks.forEach((network: INetwork) => {
+      networksOptions[+network.chainId] = network.rpcUrl;
+    });
 
     const providerOptions = {
       walletconnect: {
         package: WalletConnectProvider,
+        // rpc: {
+        //   // 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
+        //   // 4: "https://rinkeby.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
+        //   // 97: "https://data-seed-prebsc-1-s3.binance.org:8545",
+        // },
+
         options: {
-          infuraId: process.env.REACT_APP_INFURA_ID
+          rpc: { 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a", ...networksOptions },
+          chainId: 97,
+          infuraId: process.env.REACT_APP_INFURA_ID,
+          // qrcodeModalOptions: {
+          //   desktopLinks: [
+          //     "ledger",
+          //     "tokenary",
+          //     "wallet",
+          //     "wallet 3",
+          //     "secuX",
+          //     "ambire",
+          //   ],
+          //   mobileLinks: [
+          //     "metamask",
+          //   ],
+          // }
         }
       }
     };
 
-    if (isDesktop && !window.ethereum) {
-      const isMetamaskInstall = sessionStorage.getItem("isMetamaskInstall");
-      const message = isMetamaskInstall === null ? "Connect using browser wallet" : "Reload page!";
+    if (isDesktop && !isMetamaskInstalled) {
+      const message = isMetamaskClicked ? "Reload the page to get the result!" : "Connect using browser wallet";
 
       // @ts-ignore
       providerOptions["custom-metamask"] = {
@@ -72,15 +117,14 @@ export const Web3ModalProvider = ({ children }: any) => {
         },
         package: {},
         connector: () => {
-          if(isMetamaskInstall === null) {
-            sessionStorage.setItem("isMetamaskInstall", "true");
-            window.open("https://metamask.io/download/");
+          if(isMetamaskClicked) {
+            location.reload();
 
             return;
-          } else {
-            sessionStorage.removeItem("isMetamaskInstall");
-            location.reload();
           }
+
+          setIsMetamaskClicked(true);
+          window.open("https://metamask.io/download/");
         }
       };
     }
@@ -98,81 +142,80 @@ export const Web3ModalProvider = ({ children }: any) => {
     });
 
     setWeb3Modal(web3Modal);
+  }, [networks, isMetamaskClicked]);
+
+  useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/no-floating-promises
+    getNetworks();
+  }, []);
+
+  const connectWallet = async () => {
+    setIsWalletLoading(true);
 
     try {
-      const provider = await web3Modal.connect();
-      setWeb3ModalProvider(provider);
+      const web3provider = await web3Modal.connect();
+      setWeb3ModalProvider(web3provider);
 
-      const ethersProvider = new eatherProviders.Web3Provider(provider, "any");
-      addListeners(ethersProvider);
+      const ethersProvider = new eatherProviders.Web3Provider(web3provider, "any");
       setEthersProvider(ethersProvider);
+
+      addListeners(ethersProvider, web3provider);
 
       const userAddress = await ethersProvider.getSigner().getAddress();
       const { chainId, ensAddress, name } = await ethersProvider.getNetwork();
       const network: INetworkData = { chainId, ensAddress, name };
 
       setAddress(userAddress);
-      setShortAddress(HelperService.getShortAddress(userAddress));
       setNetwork(network);
-      setIsWeb3Connected(true);
+      setIsWalletConnected(true);
     } catch (error) {
       LoggerService.error("Error during handleConnectWallet", error);
     } finally {
-      setIsWeb3Loading(false);
+      setIsWalletLoading(false);
     }
   };
 
-  // useEffect(() => {
-  //   web3ModalProvider.off("disconnect");
-  // }, [web3ModalProvider]);
-
-  // provider.on("disconnect", (error: { code: number; message: string }) => {
-  //   removeListeners();
-  //   setAddress(undefined);
-  //   setShortAddress(undefined);
-  //   setNetwork(undefined);
-  //   setWeb3Modal(null);
-  //   setWeb3ModalProvider(null);
-  //   setIsWeb3Connected(false);
-  //   provider.off("disconnect");
-  // });
-
+  // eslint-disable-next-line @typescript-eslint/require-await
   const disconnectWallet = async () => {
     window.localStorage.removeItem("walletconnect");
+    ethersProvider.off("network");
 
     try {
-      removeListeners();
-      setAddress(undefined);
-      setShortAddress(undefined);
-      setNetwork(undefined);
-      // await web3ModalProvider.killSession();
       if(web3ModalProvider && web3ModalProvider.disconnect) {
+        web3Modal.clearCachedProvider();
         await web3ModalProvider.disconnect();
       }
-      // await web3ModalProvider.close();
-      setWeb3Modal(null);
-      setWeb3ModalProvider(null);
-      setIsWeb3Connected(false);
+
+      resetState();
     } catch (error) {
       LoggerService.error("Error during disconnectWallet", error);
     }
   };
 
-  const addListeners = (provider: any) => {
-    provider.on("network", async (newNetwork: INetworkData, oldNetwork: INetworkData | null) => {
+  const resetState = () => {
+    setAddress(undefined);
+    setNetwork(undefined);
+    setWeb3ModalProvider(null);
+    setEthersProvider(null);
+    setIsWalletConnected(false);
+  };
+
+  const addListeners = (eatherProvider: any, web3Provider: any) => {
+    eatherProvider.on("network", async (newNetwork: INetworkData, oldNetwork: INetworkData | null) => {
       if(newNetwork && oldNetwork && (newNetwork.chainId !== oldNetwork.chainId)) {
         // console.log("times:");
 
-        const { chainId, ensAddress, name } = await provider.getNetwork();
+        const { chainId, ensAddress, name } = await eatherProvider.getNetwork();
         const network: INetworkData = { chainId, ensAddress, name };
 
         setNetwork(network);
       }
     });
-  };
 
-  const removeListeners = () => {
-    ethersProvider.off("network");
+    web3Provider.on("disconnect", () => {
+      // await web3Provider.off("disconnect");
+      resetState();
+    });
   };
 
   const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
@@ -191,7 +234,6 @@ export const Web3ModalProvider = ({ children }: any) => {
 
       const value = utils.formatUnits(balance, decimals);
       // console.log("value: ", value);
-
 
       // client address, smart contract
       const allowance = await allowanceContract.allowance(userAddress, projectAddress);
@@ -278,8 +320,6 @@ export const Web3ModalProvider = ({ children }: any) => {
 
   const addNewNetwork = async (id: string, chainId: number) => {
     try {
-      const networks = store.getState().provider.networks;
-
       if (!networks.length) {
         return Promise.reject("Network list is empty");
       }
@@ -306,22 +346,25 @@ export const Web3ModalProvider = ({ children }: any) => {
   };
 
   const value = {
-    isWeb3Loading,
-    isWeb3Connected,
-    address,
-    shortAddress,
-    network,
+    isInitialLoading,
+    networks,
     web3Modal,
+    isWalletLoading,
+    isWalletConnected,
     web3ModalProvider,
     ethersProvider,
-    setIsWeb3Loading,
-    setIsWeb3Connected,
-    setAddress,
-    setShortAddress,
-    setNetwork,
+    address,
+    network,
+    setIsInitialLoading,
+    setNetworks,
     setWeb3Modal,
+    setIsWalletLoading,
+    setIsWalletConnected,
     setWeb3ModalProvider,
     setEthersProvider,
+    setAddress,
+    setNetwork,
+
     connectWallet,
     disconnectWallet,
     checkNetwork,
@@ -330,8 +373,8 @@ export const Web3ModalProvider = ({ children }: any) => {
   };
 
   return (
-    <Web3ModalContext.Provider value={ value }>
+    <WalletContext.Provider value={ value }>
       { children }
-    </Web3ModalContext.Provider>
+    </WalletContext.Provider>
   );
 };

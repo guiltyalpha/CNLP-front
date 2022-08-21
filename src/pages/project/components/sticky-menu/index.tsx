@@ -7,7 +7,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { utils, Contract } from "ethers";
 
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 
 import { ProjectService } from "@services";
 import { IButtonType, IProjectSale, ISaleData, IWalletTokenData, IProject } from "@models";
@@ -96,11 +96,12 @@ export const StickyMenu = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
-  const isWeb3Loading = useContextSelector(Web3ModalContext, state => state.isWeb3Loading);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const network = useContextSelector(Web3ModalContext, state => state.network);
-  const ethersProvider = useContextSelector(Web3ModalContext, state => state.ethersProvider);
+  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+
+  const address = useContextSelector(WalletContext, state => state.address);
+  const network = useContextSelector(WalletContext, state => state.network);
+  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -157,7 +158,7 @@ export const StickyMenu = ({
     }
 
     if(isWhitelist && isUserApplied) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         return SUBMIT_BUTTON_NAMES.APPLIED;
       } else {
         return SUBMIT_BUTTON_NAMES.APPLY_NOW;
@@ -169,7 +170,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist && isUserApplied) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -181,7 +182,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -198,7 +199,7 @@ export const StickyMenu = ({
       }
 
       if(isSubscribeAbsent || isUserApplied) {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -210,7 +211,7 @@ export const StickyMenu = ({
       }
 
       if(!isUserApplied) {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -220,7 +221,7 @@ export const StickyMenu = ({
           return SUBMIT_BUTTON_NAMES.CONNECT_WALLET;
         }
       } else {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -250,7 +251,7 @@ export const StickyMenu = ({
   ]);
 
   const isButtonLoading = useMemo(() => {
-    if(isWeb3Loading) {
+    if(isWalletLoading) {
       return true;
     }
     if(tokenInfo.status === "pending") {
@@ -268,7 +269,7 @@ export const StickyMenu = ({
 
     return false;
   }, [
-    isWeb3Loading,
+    isWalletLoading,
     loading,
     tokenInfo,
     approveLoading,
@@ -823,7 +824,7 @@ export const StickyMenu = ({
             && !isSaleEnded
             && (
               <Box mt={ "auto" }>
-                { (isDesktop || isMobile && buttonName === SUBMIT_BUTTON_NAMES.APPLY_NOW) && buttonName !== "..." && (
+                { buttonName !== "..." && (
                   <Button
                     className="c-full-width"
                     style={ buttonStyle[buttonName] || "primary" }

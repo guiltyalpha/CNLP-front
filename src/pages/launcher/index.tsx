@@ -1,22 +1,28 @@
 import { useRef, useState, useEffect } from "react";
+import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 
-import { store } from "@store";
 import { HelperService, LoggerService, HomeService } from "@services";
 import { IProjects } from "@models";
 import { Loader } from "@components";
+import { WalletContext } from "@context";
 
 import { ProjectGrid } from "./project-grid";
 
 export const Launcher = () => {
   const componentMounted = useRef(true);
+
+  const networks = useContextSelector(WalletContext, state => state.networks);
+
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [liveProjects, setLiveProjects] = useState<IProjects[]>([]);
   const [previousProjects, setPreviousProjects] = useState<IProjects[]>([]);
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[]>([]);
 
   const getProjects = async () => {
-    const networks = store.getState().provider.networks;
+    if(!networks) {
+      return;
+    }
 
     try {
       const allProjects = await HomeService.getProjects();

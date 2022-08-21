@@ -6,7 +6,7 @@ import { Box, CircularProgress, Grid } from "@mui/material";
 
 import { DateService, HelperService, DashboardService, LoggerService } from "@services";
 import { INetwork, IAllocation, IButtonRenamingData, IStatusAllocation } from "@models";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 import { Card, Link } from "@components";
 
 import { ClaimButton } from "./claim-button";
@@ -36,12 +36,12 @@ export const ClaimGrid = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const web3ModalProvider = useContextSelector(Web3ModalContext, state => state.web3ModalProvider);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const providerNetwork = useContextSelector(Web3ModalContext, state => state.network);
-  const ethersProvider = useContextSelector(Web3ModalContext, state => state.ethersProvider);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const address = useContextSelector(WalletContext, state => state.address);
+  const providerNetwork = useContextSelector(WalletContext, state => state.network);
+  const ethersProvider = useContextSelector(WalletContext, state => state.ethersProvider);
 
-  const checkNetwork = useContextSelector(Web3ModalContext, state => state.checkNetwork);
+  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
 
   const [isSameNetwork, setIsSameNetwork] = useState<boolean>();
   const [loading, setLoading] = useState<boolean>(false);
