@@ -6,6 +6,7 @@ export { InfoCard } from "./info-card";
 export { Markdown } from "./markdown";
 export { Sidebar } from "./sidebar";
 export { Header } from "./header";
+export { Points } from "./points";
 export { Footer } from "./footer";
 export { Status } from "./status";
 export { Banner } from "./banner";

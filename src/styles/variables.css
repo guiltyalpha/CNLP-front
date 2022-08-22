@@ -330,6 +330,9 @@
 
   /* whitelist */
   --whitelist-border-color: var(--color-wr-01);
+
+  /* about us */
+  --about-us-background-color: var(--color-b12);
 }
 
 @media (min-width: 1280px) {
