@@ -5,6 +5,7 @@ export { Dashboard } from "./dashboard";
 export { Shortener } from "./shortener";
 export { NotFound } from "./not-found";
 export { Launcher } from "./launcher";
+export { AboutUs } from "./about-us";
 export { Project } from "./project";
 export { Loyalty } from "./loyalty";
 export { Event } from "./event";

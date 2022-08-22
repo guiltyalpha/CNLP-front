@@ -16,9 +16,9 @@ import {
   Dashboard,
   NotFound,
   Launcher,
+  AboutUs,
   Project,
   Loyalty,
-  Event,
   Home,
 } from "@pages";
 
@@ -26,7 +26,6 @@ import {
   Icons,
   Sidebar,
   Scroll,
-  Banner,
   Header,
   Loader,
   Footer,
@@ -84,6 +83,7 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
+                    <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />

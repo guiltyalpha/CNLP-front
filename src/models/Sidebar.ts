@@ -20,7 +20,8 @@ export enum EPATH_IDS {
   DASHBOARD = 6,
   KNOWLEDGE = 7,
   CALENDAR = 8,
-  MORE = 9,
+  INFO = 9,
+  MORE = 10,
 }
 
 export const MENU: IMenuItem[] = [
@@ -140,6 +141,15 @@ export const MENU: IMenuItem[] = [
     title: "Smart reminder",
     type: "self",
     status: "soon",
+    closeMenu: true,
+  },
+  {
+    id: EPATH_IDS.INFO,
+    path: "/about-us",
+    icon: "menu-info",
+    title: "About us",
+    type: "self",
+    status: "active",
     closeMenu: true,
   },
   {
