@@ -21,6 +21,7 @@ export interface IWeb3ModalContext {
   web3ModalProvider: any
   address: string | undefined
   network: INetworkData | undefined
+  isSwitchNetworkLoading: boolean
   setIsInitialLoading: Dispatch<SetStateAction<boolean>>
   setNetworks: Dispatch<SetStateAction<INetwork[]>>
   setWeb3Modal: Dispatch<any>
@@ -30,6 +31,7 @@ export interface IWeb3ModalContext {
   setEthersProvider: Dispatch<any>
   setAddress: Dispatch<SetStateAction<string | undefined>>
   setNetwork: Dispatch<SetStateAction<INetworkData | undefined>>
+  setIsSwitchNetworkLoading: Dispatch<SetStateAction<boolean>>
 
   connectWallet: () => void
   disconnectWallet: () => void
@@ -51,6 +53,8 @@ export const Web3ModalProvider = ({ children }: any) => {
 
   const [address, setAddress] = useState<string>();
   const [network, setNetwork] = useState<INetworkData>();
+
+  const [isSwitchNetworkLoading, setIsSwitchNetworkLoading] = useState<boolean>(false);
 
   const getNetworks = async() => {
     try {
@@ -187,17 +191,23 @@ export const Web3ModalProvider = ({ children }: any) => {
           }
 
           if(code === 4900) {
+            window.localStorage.removeItem("walletconnect");
+            window.localStorage.removeItem("WALLETCONNECT_DEEPLINK_CHOICE");
             web3Modal.clearCachedProvider();
             resetState();
           }
 
           if(code === 4901) {
+            window.localStorage.removeItem("walletconnect");
+            window.localStorage.removeItem("WALLETCONNECT_DEEPLINK_CHOICE");
             web3Modal.clearCachedProvider();
             resetState();
             console.log("4901: Chain Disconnected. The Provider is not connected to the requested chain.");
           }
 
           if(!code) {
+            window.localStorage.removeItem("walletconnect");
+            window.localStorage.removeItem("WALLETCONNECT_DEEPLINK_CHOICE");
             web3Modal.clearCachedProvider();
             resetState();
           }
@@ -215,6 +225,8 @@ export const Web3ModalProvider = ({ children }: any) => {
   }, []);
 
   const connectWallet = async () => {
+    window.localStorage.removeItem("walletconnect");
+    window.localStorage.removeItem("WALLETCONNECT_DEEPLINK_CHOICE");
     setIsWalletLoading(true);
 
     try {
@@ -228,9 +240,13 @@ export const Web3ModalProvider = ({ children }: any) => {
 
   const disconnectWallet = () => {
     window.localStorage.removeItem("walletconnect");
+    window.localStorage.removeItem("WALLETCONNECT_DEEPLINK_CHOICE");
 
     web3ModalProvider.removeAllListeners("chainChanged");
     web3ModalProvider.removeAllListeners("disconnect");
+    if(web3ModalProvider && web3ModalProvider.disconnect) {
+      web3ModalProvider.disconnect();
+    }
     web3Modal.clearCachedProvider();
     resetState();
   };
@@ -311,6 +327,7 @@ export const Web3ModalProvider = ({ children }: any) => {
       const id = chainId.toString(16);
 
       try {
+        setIsSwitchNetworkLoading(true);
         await switchNetwork(id, web3ModalProvider);
 
         return Promise.resolve("changed");
@@ -328,6 +345,8 @@ export const Web3ModalProvider = ({ children }: any) => {
         LoggerService.error("Network changing was declined by user: ", error);
 
         return Promise.resolve("rejected");
+      } finally {
+        setIsSwitchNetworkLoading(false);
       }
     } else {
       return Promise.resolve("initial");
@@ -380,6 +399,7 @@ export const Web3ModalProvider = ({ children }: any) => {
     web3ModalProvider,
     address,
     network,
+    isSwitchNetworkLoading,
     setIsInitialLoading,
     setNetworks,
     setWeb3Modal,
@@ -388,6 +408,7 @@ export const Web3ModalProvider = ({ children }: any) => {
     setWeb3ModalProvider,
     setAddress,
     setNetwork,
+    setIsSwitchNetworkLoading,
 
     connectWallet,
     disconnectWallet,

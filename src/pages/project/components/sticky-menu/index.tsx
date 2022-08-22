@@ -62,7 +62,6 @@ type Props = {
   projectLinkTitle: string
   tokenInfo: IWalletTokenData
   approveLoading: boolean
-  switchNetworkLoading: boolean
   approveToken: () => void
   connectWallet: () => void
   switchNetwork: () => void
@@ -87,7 +86,6 @@ export const StickyMenu = ({
   projectLinkTitle,
   tokenInfo,
   approveLoading,
-  switchNetworkLoading,
   approveToken,
   connectWallet,
   switchNetwork,
@@ -97,6 +95,7 @@ export const StickyMenu = ({
   const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
   const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
   const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const isSwitchNetworkLoading = useContextSelector(WalletContext, state => state.isSwitchNetworkLoading);
 
   const address = useContextSelector(WalletContext, state => state.address);
   const network = useContextSelector(WalletContext, state => state.network);
@@ -269,7 +268,7 @@ export const StickyMenu = ({
     }
 
     // console.log("switchNetworkLoading: ", switchNetworkLoading);
-    if(switchNetworkLoading) {
+    if(isSwitchNetworkLoading) {
       return true;
     }
 
@@ -279,7 +278,7 @@ export const StickyMenu = ({
     loading,
     tokenInfo,
     approveLoading,
-    switchNetworkLoading,
+    isSwitchNetworkLoading,
   ]);
 
   const isButtonDisabled = useMemo(() => {

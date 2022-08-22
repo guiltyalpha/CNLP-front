@@ -49,7 +49,6 @@ export const Project = () => {
   });
 
   const [approveLoading, setApproveLoading] = useState<boolean>(false);
-  const [switchNetworkLoading, setSwitchNetworkLoading] = useState<boolean>(false);
 
   const subscribeStartAtTimestamp = useMemo(() => {
     if(!projectData) {
@@ -427,14 +426,10 @@ export const Project = () => {
 
     try {
       if(projectData && network.chainId && checkNetwork) {
-        setSwitchNetworkLoading(true);
         await checkNetwork(projectData.project.chainId, network.chainId, web3ModalProvider);
-
-        setSwitchNetworkLoading(false);
       }
     } catch (error) {
       LoggerService.error("Failed during switchNetwork", error);
-      setSwitchNetworkLoading(false);
     }
   };
 
@@ -553,7 +548,6 @@ export const Project = () => {
                           sticky={ true }
                           tokenInfo={ tokenInfo }
                           approveLoading={ approveLoading }
-                          switchNetworkLoading={ switchNetworkLoading }
                           approveToken={ handleApproveToken }
                           switchNetwork={ switchNetwork }
                           connectWallet={ connectWallet }
@@ -595,7 +589,6 @@ export const Project = () => {
                           sticky={ false }
                           tokenInfo={ tokenInfo }
                           approveLoading={ approveLoading }
-                          switchNetworkLoading={ switchNetworkLoading }
                           approveToken={ handleApproveToken }
                           switchNetwork={ switchNetwork }
                           connectWallet={ connectWallet }
@@ -646,7 +639,6 @@ export const Project = () => {
                       sticky={ isProject }
                       tokenInfo={ tokenInfo }
                       approveLoading={ approveLoading }
-                      switchNetworkLoading={ switchNetworkLoading }
                       approveToken={ handleApproveToken }
                       switchNetwork={ switchNetwork }
                       connectWallet={ connectWallet }
