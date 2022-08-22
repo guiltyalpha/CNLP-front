@@ -2,7 +2,8 @@ name: Build
 on:
   push:
     branches:
-      - master
+      - main
+      - stage
       - dev
   pull_request:
     types: [opened, synchronize, reopened]
