@@ -34,7 +34,7 @@ export const Picker = ({
           >
             <Icon
               className={ st.icon }
-              name="web"
+              name={ item.icon }
               size="24"
             />
 

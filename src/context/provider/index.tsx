@@ -89,8 +89,8 @@ export const Web3ModalProvider = ({ children }: any) => {
         // },
 
         options: {
-          rpc: { 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a", ...networksOptions },
-          chainId: 97,
+          // rpc: { 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a", ...networksOptions },
+          // chainId: 97,
           infuraId: process.env.REACT_APP_INFURA_ID,
           // qrcodeModalOptions: {
           //   desktopLinks: [
