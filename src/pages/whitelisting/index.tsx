@@ -61,6 +61,7 @@ export const Whitelisting = () => {
       }
     } catch (err: any) {
       LoggerService.error("Data fetching error", err);
+      navigate("/404");
     }
   };
 

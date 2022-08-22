@@ -39,7 +39,6 @@ export const Shortener = () => {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
     getShortenerInfo();
 
     return () => {
