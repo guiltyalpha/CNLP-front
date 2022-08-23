@@ -53,7 +53,7 @@ export const Speakers = () => {
           >
             <div className={ st.list }>
               <SplideTrack>
-                { speakersData.map((data: any, id:number) => (
+                { speakersData.map((data: any, id: number) => (
                   <SplideSlide key={ id }>
                     <SpeakerItem data={ { ...data } } />
                   </SplideSlide>

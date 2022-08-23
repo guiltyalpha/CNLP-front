@@ -33,7 +33,7 @@ export const Agenda = () => {
       <div className={ st["agenda-date"] }>WEDNESDAY, AUGUST.24</div>
 
       <ul className={ st["agenda-list"] }>
-        { agendaData.map((item, index: number) => (
+        { agendaData.map((item: any, index: number) => (
           <AgendaItem key={ index } data={ { ...item } } />
         )) }
       </ul>
