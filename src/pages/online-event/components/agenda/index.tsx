@@ -1,4 +1,4 @@
-import { Button, Icon } from "@components";
+import { Button } from "@components";
 
 import { agendaData } from "@models";
 
@@ -10,17 +10,17 @@ import st from "./agenda.module.css";
 export const Agenda = () => {
   return (
     <section className={ st.agenda }>
-      <img className={ st.agendaImage } src={ agendaImage } alt="agenda image" />
+      <img className={ st["agenda-image"] } src={ agendaImage } alt="agenda image" />
 
-      <h2 className={ st.agendaCaption }>Agenda</h2>
+      <h2 className={ st["agenda-caption"] }>Agenda</h2>
 
-      <p className={ st.agendaText }>
+      <p className={ st["agenda-text"] }>
         Join our group and ask your question. Our speakers will form an agenda
         according to users' questions in Discord.
       </p>
 
       <Button
-        className={ st.agendaButton }
+        className={ st["agenda-button"] }
         style="primary"
         type="button"
         size="large"
@@ -30,20 +30,13 @@ export const Agenda = () => {
         Link to Discord group
       </Button>
 
-      <div className={ st.agendaDate }>WEDNESDAY, AUGUST.24</div>
+      <div className={ st["agenda-date"] }>WEDNESDAY, AUGUST.24</div>
 
-      <ul className={ st.agendaList }>
+      <ul className={ st["agenda-list"] }>
         { agendaData.map((item, index) => (
           <AgendaItem key={ index } data={ { ...item } } />
         )) }
       </ul>
-
-      <Icon
-        className={ st.ellipse }
-        name="agenda-ellipse"
-        width={ 2170 }
-        height={ 1973 }
-      />
     </section>
   );
 };

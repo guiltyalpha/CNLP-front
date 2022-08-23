@@ -1,8 +1,9 @@
+import { useRef, useState } from "react";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 
-import { Icon, Button } from "@components";
+import { Icon } from "@components";
 import { speakersData } from "@models";
 
 import { SpeakerItem } from "./components/speaker-item";
@@ -12,94 +13,77 @@ import speakerImage from "@assets/images/global-event/speaker.png";
 import st from "./speakers.module.css";
 
 export const Speakers = () => {
+  const slider = useRef(null);
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+
   return (
     <section className={ st.speakers }>
-      <Icon
-        className={ st.ellipse }
-        name="speakers-ellipse"
-        width={ 1972 }
-        height={ 1708 }
-      />
-
       <div className={ st.wrapper }>
         <img
-          className={ st.speakerImage }
+          className={ st["speaker-image"] }
           src={ speakerImage }
           alt="speaker image"
         />
 
-        <h2 className={ st.speakersCaption }>Our speakers</h2>
+        <h2 className={ st["speakers-caption"] }>Our speakers</h2>
 
-        {isMobile ? (
-          <ul className={st.speakersList}>
+        { isMobile ? (
+          <ul className={ st["speakers-list"] }>
             { speakersData.map((item, index) => (
               <SpeakerItem key={ index } data={ { ...item } } />
             )) }
           </ul>
         ) : (
           <Splide
-            hasTrack={ false }
-            options={ { gap: "12px", perPage: 3, perMove: 3 } }
-            onMoved={ (e) => {
-              e.Components.Pagination.items.map((item) => {
-                if (item.button.classList.contains("is-active")) {
-                  item.button.classList.add(st.isActive);
-                } else {
-                  item.button.classList.remove(st.isActive);
-                }
-              });
+            ref={ slider }
+            options={ {
+              rewind: false,
+              gap: 12,
+              pagination: true,
+              trimSpace: false,
+              perPage: 3,
+              perMove: 3,
+              flickPower: 300,
             } }
-            onPaginationMounted={(e) => {
-              e.Components.Pagination.items.map((item) => {
-                item.button.classList.add(st.customPagination);
-                item.button.closest("ul")?.classList.add(st.paginationList);
-                if (item.button.classList.contains("is-active")) {
-                  item.button.classList.add(st.isActive);
-                } else {
-                  item.button.classList.remove(st.isActive);
-                }
-              });
-            }}
+            tag="section"
+            hasTrack={ false }
+            onMoved={ (slide, index) => {
+              setCurrentIndex(index);
+            } }
           >
-            <SplideTrack>
-              { speakersData.map((item, index) => (
-                <SplideSlide key={index}>
-                  <SpeakerItem data={{ ...item }} />
-                </SplideSlide>
-              )) }
-            </SplideTrack>
+            <div className={ st.list }>
+              <SplideTrack>
+                { speakersData.map((data, id) => (
+                  <SplideSlide key={ id }>
+                    <SpeakerItem data={ { ...data } } />
+                  </SplideSlide>
+                ))}
+              </SplideTrack>
 
-            <div className="splide__arrows">
-              <Button
-                style="ghost"
-                className={ classnames(
-                  st.buttonLeft,
-                  st.button,
-                  "splide__arrow splide__arrow--prev"
-                ) }
-              >
-                <Icon
-                  name="slider-arrow"
-                  width={ 6 }
-                  height={ 12 }
-                  className={ st.arrowLeft }
-                />
-              </Button>
+              <div className={ classnames(st.nav, "splide__arrows") }>
+                <button
+                  className={ classnames(st.btn, "splide__arrow splide__arrow--prev") }
+                  style={ { transform: "rotate(90deg)" } }
+                >
+                  <Icon
+                    size="16"
+                    name="menu-select"
+                  />
+                </button>
 
-              <Button
-                style="ghost"
-                className={ classnames(st.buttonRight, st.button, "splide__arrow splide__arrow--next") }
-              >
-                <Icon
-                  name="slider-arrow"
-                  width={ 6 }
-                  height={ 12 }
-                  className={ st.arrowRight }
-                />
-              </Button>
+                <button
+                  className={ classnames(st.btn, "splide__arrow splide__arrow--next") }
+                  style={ { transform: "rotate(-90deg)" } }
+                >
+                  <Icon
+                    size="24"
+                    name="menu-select"
+                  />
+                </button>
+              </div>
             </div>
           </Splide>
-        )}
+        ) }
       </div>
     </section>
   );
