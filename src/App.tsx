@@ -12,7 +12,7 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   Whitelisting,
-  GlobalEvent,
+  OnlineEvent,
   Shortener,
   Dashboard,
   NotFound,
@@ -30,6 +30,7 @@ import {
   Header,
   Loader,
   Footer,
+  Banner,
   CookiePopup,
 } from "@components";
 
@@ -61,7 +62,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          {/* { !app.isBunnerClosed && <Banner/> } */}
+          { !app.isBunnerClosed && <Banner/> }
 
           <Header />
 
@@ -84,7 +85,7 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
-                    <Route path="/global-event" element={ <GlobalEvent /> } />
+                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
@@ -101,7 +102,3 @@ export const App = () => {
     </>
   );
 };
-
-// Пройтись по проекту підфіксить лінтер.
-// Зробити зборку для фронтендера щоб він міг нормально відверстати.
-// Сторінка whitelist падає, там якась трабла покі не зрозуміло що саме (можливо конфлікт з лібою)

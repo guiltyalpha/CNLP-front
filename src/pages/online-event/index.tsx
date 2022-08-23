@@ -3,11 +3,11 @@ import { Access } from "./components/access";
 import { Agenda } from "./components/agenda";
 import { Speakers } from "./components/speakers";
 
-import { ApplySection } from "../../pages/home/components/apply-section";
+import { ApplySection } from "../home/components/apply-section";
 
-import st from "./global-event.module.css";
+import st from "./online-event.module.css";
 
-export const GlobalEvent = () => {
+export const OnlineEvent = () => {
   return (
     <div className={ st.home }>
       <Hero />
@@ -17,8 +17,6 @@ export const GlobalEvent = () => {
         <Speakers />
         <Agenda />
       </div>
-
-      {/* <Contact /> */}
 
       <ApplySection />
     </div>
