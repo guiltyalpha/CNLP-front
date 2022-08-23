@@ -20,7 +20,7 @@ export const AgendaItem = ({
       </div>
 
       <ul className={ st["speakers-list"] }>
-        { speakers.map((item, index) => (
+        { speakers.map((item, index: number) => (
           <li className={ st["speakers-item"] } key={ index }>
             <div className={ st["avatar-wrapper"] }>
               <img

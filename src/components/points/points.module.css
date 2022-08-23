@@ -3,7 +3,8 @@
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 25px;
+  row-gap: 60px;
+  column-gap: 25px;
 }
 
 .points {
@@ -34,6 +35,11 @@
 .text {
   font-size: 14px;
   line-height: 20px;
+}
+
+.list {
+  margin: 0;
+  padding-left: 24px;
 }
 
 @media (min-width: 630px) {

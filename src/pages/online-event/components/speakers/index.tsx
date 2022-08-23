@@ -4,7 +4,7 @@ import classnames from "classnames";
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 
 import { Icon } from "@components";
-import { speakersData } from "@models";
+import { speakersData, Speaker } from "@models";
 
 import { SpeakerItem } from "./components/speaker-item";
 
@@ -29,7 +29,7 @@ export const Speakers = () => {
 
         { isMobile ? (
           <ul className={ st["speakers-list"] }>
-            { speakersData.map((item, index) => (
+            { speakersData.map((item: Speaker, index: number) => (
               <SpeakerItem key={ index } data={ { ...item } } />
             )) }
           </ul>
@@ -53,7 +53,7 @@ export const Speakers = () => {
           >
             <div className={ st.list }>
               <SplideTrack>
-                { speakersData.map((data, id) => (
+                { speakersData.map((data: any, id:number) => (
                   <SplideSlide key={ id }>
                     <SpeakerItem data={ { ...data } } />
                   </SplideSlide>
