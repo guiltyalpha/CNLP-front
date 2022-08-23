@@ -448,6 +448,276 @@ export const Icons = () => {
           >
             <path fill="currentColor" d="M21 17.2L6.8 3H19C20.1 3 21 3.9 21 5V17.2M20.7 22L19.7 21H5C3.9 21 3 20.1 3 19V4.3L2 3.3L3.3 2L22 20.7L20.7 22M16.8 18L12.9 14.1L11 16.5L8.5 13.5L5 18H16.8Z" />
           </symbol>
+
+
+          {/* Global events */}
+          <symbol id="hero-ellipses-desktop" viewBox="0 0 2510 1638">
+            <g opacity="0.8" filter="url(#filter0_f_252_1231)">
+              <ellipse
+                cx="1685.5"
+                cy="671"
+                rx="420.5"
+                ry="267"
+                fill="#2AE184"
+              />
+            </g>
+            <g opacity="0.8" filter="url(#filter1_f_252_1231)">
+              <ellipse
+                cx="735.5"
+                cy="1003.5"
+                rx="331.5"
+                ry="230.5"
+                fill="#0057FF"
+              />
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_252_1231"
+                x="861"
+                y="0"
+                width="1649"
+                height="1342"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_252_1231"
+                />
+              </filter>
+              <filter
+                id="filter1_f_252_1231"
+                x="0"
+                y="369"
+                width="1471"
+                height="1269"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_252_1231"
+                />
+              </filter>
+            </defs>
+          </symbol>
+
+          <symbol id="hero-ellipses" viewBox="0 0 1892 1643">
+            <g opacity="0.8" filter="url(#filter0_f_212_1235)">
+              <ellipse
+                cx="1067.5"
+                cy="672.477"
+                rx="420.5"
+                ry="268.477"
+                fill="#2AE184"
+              />
+            </g>
+            <g opacity="0.8" filter="url(#filter1_f_212_1235)">
+              <ellipse
+                cx="735.5"
+                cy="1006.82"
+                rx="331.5"
+                ry="231.775"
+                fill="#0057FF"
+              />
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_212_1235"
+                x="243"
+                y="0"
+                width="1649"
+                height="1344.95"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_212_1235"
+                />
+              </filter>
+              <filter
+                id="filter1_f_212_1235"
+                x="0"
+                y="371.042"
+                width="1471"
+                height="1271.55"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_212_1235"
+                />
+              </filter>
+            </defs>
+          </symbol>
+
+          <symbol id="access-ellipse" viewBox="0 0 1408 1291">
+            <g opacity="0.3" filter="url(#filter0_f_253_1234)">
+              <ellipse
+                cx="703.831"
+                cy="645.5"
+                rx="299.831"
+                ry="241.5"
+                fill="#0094FF"
+              />
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_253_1234"
+                x="0"
+                y="0"
+                width="1407.66"
+                height="1291"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_253_1234"
+                />
+              </filter>
+            </defs>
+          </symbol>
+
+          <symbol id="agenda-ellipse" viewBox="0 0 2170 1973">
+            <g opacity="0.34" filter="url(#filter0_f_97_2165)">
+              <ellipse
+                cx="1085"
+                cy="1243.97"
+                rx="517"
+                ry="324.489"
+                fill="#0057FF"
+              />
+            </g>
+            <g opacity="0.4" filter="url(#filter1_f_97_2165)">
+              <ellipse
+                cx="1085"
+                cy="953.27"
+                rx="470.149"
+                ry="339.27"
+                fill="#2AE1E1"
+              />
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_97_2165"
+                x="164"
+                y="515.484"
+                width="1842"
+                height="1456.98"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="202"
+                  result="effect1_foregroundBlur_97_2165"
+                />
+              </filter>
+              <filter
+                id="filter1_f_97_2165"
+                x="0.851562"
+                y="0"
+                width="2168.3"
+                height="1906.54"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="307"
+                  result="effect1_foregroundBlur_97_2165"
+                />
+              </filter>
+            </defs>
+          </symbol>
+
+          <symbol id="speakers-ellipse" viewBox="0 0 1972 1708">
+            <g opacity="0.8" filter="url(#filter0_f_221_1297)">
+              <ellipse cx="986" cy="854" rx="432" ry="300" fill="#8B3DD9" />
+            </g>
+            <defs>
+              <filter
+                id="filter0_f_221_1297"
+                x="0"
+                y="0"
+                width="1972"
+                height="1708"
+                filterUnits="userSpaceOnUse"
+                colorInterpolationFilters="sRGB"
+              >
+                <feFlood floodOpacity="0" result="BackgroundImageFix" />
+                <feBlend
+                  mode="normal"
+                  in="SourceGraphic"
+                  in2="BackgroundImageFix"
+                  result="shape"
+                />
+                <feGaussianBlur
+                  stdDeviation="277"
+                  result="effect1_foregroundBlur_221_1297"
+                />
+              </filter>
+            </defs>
+          </symbol>
+
+          <symbol id="slider-arrow" viewBox="0 0 10 16">
+            <path
+              d="M2 2L8 8L2 14"
+              stroke="#FAFAFA"
+              strokeWidth="2"
+              strokeLinecap="square"
+            />
+          </symbol>
         </defs>
       </svg>
     </div>
