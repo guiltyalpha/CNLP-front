@@ -1,6 +1,7 @@
 export { TermsAndCondition } from "./terms-and-condition";
 export { PrivacyPolicy } from "./privacy-policy";
 export { Whitelisting } from "./whitelisting";
+export { GlobalEvent } from "./global-event";
 export { Dashboard } from "./dashboard";
 export { Shortener } from "./shortener";
 export { NotFound } from "./not-found";

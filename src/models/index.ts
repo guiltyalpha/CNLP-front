@@ -2,6 +2,7 @@ export * from "./AccordionType";
 export * from "./SignatureData";
 export * from "./ProjectsType";
 export * from "./Whitelisting";
+export * from "./GlobalEvent";
 export * from "./Application";
 export * from "./AboutUsType";
 export * from "./ButtonType";

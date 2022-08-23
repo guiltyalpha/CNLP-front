@@ -12,6 +12,7 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   Whitelisting,
+  GlobalEvent,
   Shortener,
   Dashboard,
   NotFound,
@@ -83,6 +84,7 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
+                    <Route path="/global-event" element={ <GlobalEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
