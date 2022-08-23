@@ -233,8 +233,9 @@ export const Web3ModalProvider = ({ children }: any) => {
       const web3provider = await web3Modal.connect();
       setWeb3ModalProvider(web3provider);
     } catch (error) {
-      setIsWalletLoading(false);
       LoggerService.error("Error during connectWallet", error);
+    } finally {
+      setIsWalletLoading(false);
     }
   };
 
@@ -374,6 +375,21 @@ export const Web3ModalProvider = ({ children }: any) => {
       if (!networkData) {
         return Promise.reject("Network does not found");
       }
+
+      // web3ModalProvider.request({
+      //   method: "wallet_addEthereumChain",
+      //   params: [{
+      //     chainId: "0x89",
+      //     rpcUrls: ["https://rpc-mainnet.matic.network/"],
+      //     chainName: "Matic Mainnet",
+      //     nativeCurrency: {
+      //       name: "MATIC",
+      //       symbol: "MATIC",
+      //       decimals: 18
+      //     },
+      //     blockExplorerUrls: ["https://polygonscan.com/"]
+      //   }]
+      // });
 
       return await web3ModalProvider.request({
         method: "wallet_addEthereumChain",
