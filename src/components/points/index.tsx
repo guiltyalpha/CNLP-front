@@ -37,6 +37,14 @@ export const Points = ({
             <p className={ classnames(st.description, "c-font-14-20 c-fw-400 c-font-color-6") }>
               { item.description }
             </p>
+
+            { item.list && (
+              <ul className={ st.list }>
+                { item.list.map((item: string, ii: number) => (
+                  <li className="c-font-14-20 c-fw-400 c-font-color-6" key={ ii }>{ item }</li>
+                ) )}
+              </ul>
+            ) }
           </div>
         </div>
       )) }

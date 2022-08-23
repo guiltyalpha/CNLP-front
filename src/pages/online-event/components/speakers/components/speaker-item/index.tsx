@@ -6,11 +6,13 @@ import speakerIcon from "@assets/images/global-event/speakerIcon.png";
 
 import st from "./speaker-item.module.css";
 
+type Props = {
+  data: Speaker
+}
+
 export const SpeakerItem = ({
   data: { image, name, position, project, socLinks },
-}: {
-  data: Speaker;
-}) => {
+}: Props) => {
   return (
     <div className={ st.item }>
       <div className={ st["image-wrapper"] }>
