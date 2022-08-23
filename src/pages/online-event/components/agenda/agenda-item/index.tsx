@@ -10,8 +10,8 @@ export const AgendaItem = ({
   data: { time, title, speakers },
 }: Props) => {
   return (
-    <li className={ st.item}>
-      <div className={ st.topWrapper }>
+    <li className={ st.item }>
+      <div className={ st["top-wrapper"] }>
         <p className={ st.time }>{ time }</p>
 
         <h3 className={ st.caption }>{ title }</h3>
@@ -19,21 +19,21 @@ export const AgendaItem = ({
         <div className={ st.divider }></div>
       </div>
 
-      <ul className={ st.speakersList }>
+      <ul className={ st["speakers-list"] }>
         { speakers.map((item, index) => (
-          <li className={ st.speakersItem } key={ index }>
-            <div className={ st.avatarWrapper }>
+          <li className={ st["speakers-item"] } key={ index }>
+            <div className={ st["avatar-wrapper"] }>
               <img
-                className={ st.speakersAvatar }
+                className={ st["speakers-avatar"] }
                 src={ item.avatar }
                 alt={ item.name }
               />
             </div>
 
             <div>
-              <h3 className={ st.speakersCaption }>{ item.name }</h3>
+              <h3 className={ st["speakers-caption"] }>{ item.name }</h3>
 
-              <p className={ st.speakersPosition }>{ item.position }</p>
+              <p className={ st["speakers-position"] }>{ item.position }</p>
             </div>
           </li>
         ))}

@@ -1,20 +1,20 @@
-/* stylelint-disable selector-class-pattern */
 .hero {
   position: relative;
+  margin: 0 -16px;
   padding: 30px 20px 50px;
   overflow: hidden;
   max-width: 100vw;
   z-index: 1;
 }
 
-.heroEllipses {
+.hero-ellipses {
   position: absolute;
   top: -500px;
   right: -700px;
   z-index: -1;
 }
 
-.captionHeader {
+.caption-header {
   margin-bottom: 10px;
   color: var(--color-w1);
   font-weight: 500;
@@ -24,12 +24,12 @@
   letter-spacing: -.02em;
 }
 
-.captionGreen {
+.caption-green {
   display: block;
   color: var(--color-gr2);
 }
 
-.subCaption {
+.sub-caption {
   margin-bottom: 18px;
   color: var(--color-w1);
   font-weight: 500;
@@ -38,7 +38,7 @@
   text-align: center;
 }
 
-.heroImage {
+.hero-image {
   width: 257px;
   height: 272px;
   margin: 0 auto;
@@ -46,7 +46,7 @@
   display: block;
 }
 
-.eventCaption {
+.event-caption {
   margin-bottom: 13px;
   margin-left: 10px;
   color: var(--color-w1);
@@ -56,7 +56,7 @@
   line-height: 16px;
 }
 
-.eventCount {
+.event-count {
   margin-bottom: 7px;
   margin-left: 10px;
   color: var(--color-gr2);
@@ -66,7 +66,7 @@
   line-height: 16px;
 }
 
-.progressBar {
+.progress-bar {
   width: 77.5%;
   height: 3px;
   margin-bottom: 37px;
@@ -83,41 +83,47 @@
   border-radius: 40px;
 }
 
-.eventButton {
+.event-button {
   width: 100%;
   padding: 14px 0;
 }
 
+@media screen and (min-width: 768px) {
+  .hero {
+    margin: 0 -24px;
+  }
+}
+
 @media screen and (min-width: 1280px) {
   .hero {
-    margin-bottom: 10px;
+    margin: 0 0 10px;
     border-radius: 16px;
     padding: 35px 441px 35px 50px;
   }
 
-  .heroEllipses {
+  .hero-ellipses {
     top: -600px;
     right: -900px;
   }
 
-  .captionHeader {
+  .caption-header {
     font-size: 48px;
     line-height: 46px;
     text-align: left;
   }
 
-  .captionGreen {
+  .caption-green {
     display: inline;
   }
 
-  .subCaption {
+  .sub-caption {
     margin-bottom: 27px;
     font-size: 18px;
     line-height: 33px;
     text-align: left;
   }
 
-  .heroImage {
+  .hero-image {
     position: absolute;
     top: 0;
     right: 0;
@@ -126,21 +132,21 @@
     margin: 0;
   }
 
-  .eventCaption {
+  .event-caption {
     margin-left: 0;
   }
 
-  .eventCount {
+  .event-count {
     margin-left: 0;
   }
 
-  .progressBar {
+  .progress-bar {
     width: 248px;
     margin-bottom: 30px;
     margin-left: 0;
   }
 
-  .eventButton {
+  .event-button {
     width: 188px;
     font-size: 15px !important;
   }

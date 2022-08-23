@@ -1,3 +1,7 @@
+import classnames from "classnames";
+
+import { Icon } from "@components";
+
 import { Hero } from "./components/hero";
 import { Access } from "./components/access";
 import { Agenda } from "./components/agenda";
@@ -9,16 +13,32 @@ import st from "./online-event.module.css";
 
 export const OnlineEvent = () => {
   return (
-    <div className={ st.home }>
-      <Hero />
+    <div className={ st.wrapp }>
+      <Icon
+        className={ st["ellipse-1"] }
+        name="speakers-ellipse"
+        width={ 1972 }
+        height={ 1708 }
+      />
 
-      <div className={ st.wrapper }>
-        <Access />
-        <Speakers />
-        <Agenda />
+      <div className={ classnames(st.home, "c-wrap") }>
+        <Hero />
+
+        <div className={ st.wrapper }>
+          <Access />
+          <Speakers />
+          <Agenda />
+        </div>
+
+        <ApplySection />
       </div>
 
-      <ApplySection />
+      <Icon
+        className={ st["ellipse-2"] }
+        name="agenda-ellipse"
+        width={ 2170 }
+        height={ 1973 }
+      />
     </div>
   );
 };

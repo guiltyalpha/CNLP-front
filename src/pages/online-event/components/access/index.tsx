@@ -6,10 +6,10 @@ import st from "./access.module.css";
 export const Access = () => {
   return (
     <section className={ st.access }>
-      <h2 className={st.caption}>Get access to the $ALPHAG token sale!</h2>
+      <h2 className={ st.caption }>Get access to the $ALPHAG token sale!</h2>
 
-      <div className={st.imageWrapper}>
-        <img src={ accessImage } alt="access image" className={ st.accessImage } />
+      <div className={ st["image-wrapper"] }>
+        <img src={ accessImage } alt="access image" className={ st["access-image"] } />
 
         <Icon
           className={ st.ellipse }
@@ -26,7 +26,7 @@ export const Access = () => {
 
       <Button
         style="primary"
-        className={ st.accessButton }
+        className={ st["access-button"] }
         type="button"
         size="large"
         href="https://discord.com/invite/WEpqA7DPDN"

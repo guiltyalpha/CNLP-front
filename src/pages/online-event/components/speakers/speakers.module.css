@@ -1,6 +1,6 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
 /* stylelint-disable selector-class-pattern */
 .speakers {
-  position: relative;
   margin-bottom: 68px;
   padding: 40px 26px 0;
 }
@@ -9,14 +9,14 @@
   z-index: 1;
 }
 
-.speakerImage {
+.speaker-image {
   width: 78px;
   height: 49px;
   margin: 0 auto 10px;
   display: block;
 }
 
-.speakersCaption {
+.speakers-caption {
   margin-bottom: 30px;
   color: var(--color-w1);
   font-weight: 700;
@@ -25,17 +25,92 @@
   text-align: center;
 }
 
-.speakersList {
+.speakers-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ellipse {
+.list {
+  position: relative;
+}
+
+.nav {
   position: absolute;
-  top: -800px;
-  right: -1300px;
-  z-index: -1;
+  top: 50%;
+  right: -48px;
+  left: -48px;
+  height: 0;
+  display: none;
+}
+
+.btn {
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--slider-btn-color);
+  background-color: var(--slider-btn-background-color);
+  border: 1px solid var(--slider-btn-border-color);
+  border-radius: 10px;
+}
+
+.btn:not(:disabled) {
+  cursor: pointer;
+}
+
+.nav :global(.splide__arrow):disabled {
+  display: none;
+}
+
+.nav :global(.splide__arrow--next) {
+  margin-left: auto;
+}
+
+.list :global(.splide__pagination) {
+  margin-top: 8px;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.list :global(.splide__pagination li) {
+  width: 100%;
+  margin: 0 2px !important;
+  padding: 6px 0;
+  max-width: 75px;
+  display: flex !important;
+  align-items: center;
+  cursor: pointer;
+}
+
+.list :global(.splide__pagination__page) {
+  width: 100%;
+  height: 2px;
+  content: "";
+  display: inline-block;
+  background-color: var(--hero-section-slider-pagination-color);
+  border: none;
+  opacity: .3;
+}
+
+.list :global(.splide__pagination__page.is-active) {
+  opacity: 1;
+}
+
+@media (min-width: 768px) {
+  .list :global(.splide__pagination) {
+    margin-top: 18px;
+  }
+}
+
+@media (min-width: 1440px) {
+  .nav {
+    display: flex;
+  }
 }
 
 @media screen and (min-width: 1280px) {
@@ -44,58 +119,8 @@
     padding: 0;
   }
 
-  .speakersList {
+  .speakers-list {
     display: flex;
     justify-content: space-between;
-  }
-
-  .ellipse {
-    top: -200px;
-    right: auto;
-    left: -1300px;
-  }
-
-  .button {
-    position: absolute !important;
-    top: 50% !important;
-    width: 40px !important;
-    height: 40px !important;
-    padding: 0 !important;
-    display: block !important;
-    background: linear-gradient(0deg, rgb(250 250 250 / 5%), rgb(250 250 250 / 5%)), #171c1c !important;
-    border: 1px solid rgb(250 250 250 10%) !important;
-    border-radius: 10px !important;
-  }
-
-  .arrowLeft {
-    transform-origin: center;
-    transform: rotate(180deg);
-  }
-
-  .buttonLeft {
-    left: -63px !important;
-    transform: translate(-100%, -50%) !important;
-  }
-
-  .buttonRight {
-    right: -63px !important;
-    transform: translate(100%, -50%) !important;
-  }
-
-  .customPagination {
-    width: 100px !important;
-    height: 2px !important;
-    background: var(--color-g8) !important;
-    opacity: .3 !important;
-    transform: none !important;
-    border-radius: 0 !important;
-  }
-
-  .customPagination.isActive {
-    opacity: 1 !important;
-  }
-
-  .paginationList {
-    bottom: -33px !important;
   }
 }
