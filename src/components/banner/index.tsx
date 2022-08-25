@@ -5,6 +5,8 @@ import { useDispatch } from "react-redux";
 import { Icon } from "@components";
 import { updateIsBunnerClosed } from "@store/reducers";
 
+import { bunnerData } from "@models";
+
 import st from "./banner.module.css";
 
 export const Banner = () => {
@@ -13,15 +15,17 @@ export const Banner = () => {
   return (
     <section className={ st.wrapper }>
       <div className={ classNames(st.content, "c-user-select-none") }>
-        {/* <div className={ st.image }>
-          <img src="" alt="" />
-        </div> */}
+        { bunnerData.image && (
+          <div className={ st.image }>
+            <img src={ bunnerData.image } alt={ bunnerData.title  } />
+          </div>
+        ) }
 
-        <p className={ classNames("c-font-16-22 c-fw-500") }>Online meetup of KOLs among launchpads – Wednesday, September 7th.</p>
+        <p className={ classNames("c-font-16-22 c-fw-500") }>{ bunnerData.title }</p>
 
         <Link
           className={ classNames(st.link, "c-font-16-22 c-fw-500") }
-          to="/online-meetup"
+          to={ bunnerData.linkTo }
         >
           Learn More
         </Link>

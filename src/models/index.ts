@@ -6,6 +6,7 @@ export * from "./OnlineEvent";
 export * from "./Application";
 export * from "./AboutUsType";
 export * from "./ButtonType";
+export * from "./BunnerType";
 export * from "./Dashboard";
 export * from "./Partners";
 export * from "./DropList";

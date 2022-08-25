@@ -2,8 +2,6 @@ import { Icon } from "@components";
 
 import { Speaker } from "@models";
 
-import speakerIcon from "@assets/images/global-event/speakerIcon.png";
-
 import st from "./speaker-item.module.css";
 
 type Props = {
@@ -21,11 +19,20 @@ export const SpeakerItem = ({
 
       <div className={ st.content }>
         <div className={ st["top-wrapper"] }>
-          <h3 className={ st.name }>{ name }</h3>
+          <div className={ st.title }>
+            <h3 className={ st.name }>{ name }</h3>
+
+            <a
+              className={ st.logo }
+              href={ project.link }
+              target="_blank"
+              rel="noreferrer"
+            >
+              <img className={ st["item-icon"] } src={ project.logo } alt="speaker icon" />
+            </a>
+          </div>
 
           <p className={ st.position }>{ position }</p>
-
-          <img src={ speakerIcon } alt="speaker icon" className={ st["item-icon"] } />
         </div>
 
         <div className={ st["bottom-wrapper"] }>
