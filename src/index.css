@@ -53,3 +53,99 @@ p {
 .grecaptcha-badge {
   visibility: hidden;
 }
+
+body #onesignal-slidedown-container.slide-down {
+  height: 0 !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog {
+  background: var(--header-background-color) !important;
+  box-shadow: 0 2px 6px var(--header-box-shadow-color) !important;
+  font-family: var(--font-family-1);
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-message {
+  color: var(--nav-menu-icon-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary {
+  padding: 13px 24px !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  color: var(--button-primary-text-color) !important;
+  background: var(--button-primary-background-color) !important;
+  border: 1px solid !important;
+  border-radius: 10px !important;
+  font-family: var(--font-family-1) !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  line-height: 20px !important;
+  border-color: transparent !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color .3s, border .3s, color .3s !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:hover {
+  background: var(--button-primary-hover-background-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus {
+  background: var(--button-primary-focus-background-color) !important;
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary {
+  padding: 13px 24px !important;
+  min-width: auto !important;
+  white-space: nowrap !important;
+  color: var(--button-secondary-text-color) !important;
+  background: var(--button-secondary-background-color) !important;
+  border: 1px solid !important;
+  font-family: var(--font-family-1) !important;
+  font-weight: 500 !important;
+  font-size: 16px !important;
+  line-height: 20px !important;
+  border-radius: 10px !important;
+  border-color: transparent !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: background-color .3s, border .3s, color .3s !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:hover {
+  background: var(--button-secondary-hover-background-color) !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus {
+  background: var(--button-secondary-focus-background-color) !important;
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
+  outline-offset: 2px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body {
+  margin-bottom: 20px !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon {
+  width: auto !important;
+  height: auto !important;
+}
+
+body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon img {
+  position: relative !important;
+  top: initial !important;
+  left: initial !important;
+  transform: none !important;
+}
