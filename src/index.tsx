@@ -68,6 +68,7 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
 }
 
 const rootElement = document.getElementById("root") as HTMLElement;
+// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(rootElement!);
 
 root.render(

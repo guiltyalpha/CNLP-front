@@ -1,12 +1,12 @@
 
 import { useEffect, useRef, useMemo, useState } from "react";
-import { Contract } from "ethers";
+import { providers as etherProvider, Contract } from "ethers";
 import { useContextSelector } from "use-context-selector";
 import { Box, CircularProgress, Grid } from "@mui/material";
 
 import { DateService, HelperService, DashboardService, LoggerService } from "@services";
 import { INetwork, IAllocation, IButtonRenamingData, IStatusAllocation } from "@models";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 import { Card, Link } from "@components";
 
 import { ClaimButton } from "./claim-button";
@@ -36,12 +36,11 @@ export const ClaimGrid = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const web3ModalProvider = useContextSelector(Web3ModalContext, state => state.web3ModalProvider);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const providerNetwork = useContextSelector(Web3ModalContext, state => state.network);
-  const ethersProvider = useContextSelector(Web3ModalContext, state => state.ethersProvider);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const address = useContextSelector(WalletContext, state => state.address);
+  const providerNetwork = useContextSelector(WalletContext, state => state.network);
 
-  const checkNetwork = useContextSelector(Web3ModalContext, state => state.checkNetwork);
+  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
 
   const [isSameNetwork, setIsSameNetwork] = useState<boolean>();
   const [loading, setLoading] = useState<boolean>(false);
@@ -81,7 +80,8 @@ export const ClaimGrid = ({
     }
 
     try {
-      const signer = ethersProvider.getSigner(address);
+      const provider = new etherProvider.Web3Provider(web3ModalProvider);
+      const signer = provider.getSigner(address);
       const contract = new Contract(allocation.projectAddress, projectAbi, signer);
 
       if(componentMounted.current) {
@@ -89,7 +89,7 @@ export const ClaimGrid = ({
       }
 
       const claimData = await contract.claim(allocation.saleId.toString());
-      const claimState = await ethersProvider.waitForTransaction(claimData.hash);
+      const claimState = await provider.waitForTransaction(claimData.hash);
 
       if (claimState.status === revertedTransactionCode) {
         requestFailed(allocation.saleId);

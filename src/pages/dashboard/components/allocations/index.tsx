@@ -4,7 +4,7 @@ import { useContextSelector } from "use-context-selector";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
 import { Select, Button } from "@components";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 
 import { Placeholder } from "./placeholder";
 import { ClaimGrid } from "./claim-grid";
@@ -44,11 +44,11 @@ export const Allocations = ({
   handleNetworkChange,
   setActiveChainFilterStatus,
 }: Props) => {
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
 
   return (
     <>
-      { isWeb3Connected && (
+      { isWalletConnected && (
         <>
           <section className={ st["items-head"] }>
             <p className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500 c-user-select-none">Your</p>

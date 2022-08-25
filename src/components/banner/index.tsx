@@ -21,7 +21,7 @@ export const Banner = () => {
 
         <Link
           className={ classNames(st.link, "c-font-16-22 c-fw-500") }
-          to="/event/online-meetup"
+          to="/online-meetup"
         >
           Learn More
         </Link>

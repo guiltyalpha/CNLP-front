@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
 import { ProjectService, DashboardService } from "@services";
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 import { LoggerService } from "@services";
 import { store } from "@store";
 import { InfoCard } from "@components";
@@ -32,14 +32,16 @@ export const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
 
-  const isWeb3Loading = useContextSelector(Web3ModalContext, state => state.isWeb3Loading);
-  const web3ModalProvider = useContextSelector(Web3ModalContext, state => state.web3ModalProvider);
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const providerNetwork = useContextSelector(Web3ModalContext, state => state.network);
+  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
 
-  const connectWallet = useContextSelector(Web3ModalContext, state => state.connectWallet);
-  const checkNetwork = useContextSelector(Web3ModalContext, state => state.checkNetwork);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const address = useContextSelector(WalletContext, state => state.address);
+  const providerNetwork = useContextSelector(WalletContext, state => state.network);
+  const networks = useContextSelector(WalletContext, state => state.networks);
+
+  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
+  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
 
   const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
   const [selectedChainId, setSelectedNetworkId] = useState<number | null>(null);
@@ -59,17 +61,17 @@ export const Dashboard = () => {
   const [dataLoaded, setDataLoaded] = useState<boolean>(true);
 
   const getLocalNetwork = (chainId: number) => {
-    const { networks } = store.getState().provider;
+    if(!networks) {
+      return;
+    }
 
     return networks.find((network: any) => network.chainId === chainId);
   };
 
   const fetchData = async (chainId?: number) => {
-    if(!providerNetwork || !providerNetwork.chainId) {
+    if(!providerNetwork || !providerNetwork.chainId || !networks) {
       return;
     }
-
-    const { networks } = store.getState().provider;
 
     setDataLoaded(false);
     setFetchError(false);
@@ -116,9 +118,7 @@ export const Dashboard = () => {
   };
 
   const createListOfNetworks = () => {
-    const networks = store.getState().provider.networks;
-
-    if (networks.length) {
+    if (networks && networks.length) {
       const networksData: IDropListItem[] = networks.map((item: any) => (
         {
           img: item.icon,
@@ -200,7 +200,7 @@ export const Dashboard = () => {
 
   return (
     <>
-      { isWeb3Connected ? (
+      { isWalletConnected ? (
         <Box
           className={ classnames(st.wrapper, "c-wrap") }
           mt={ 5 }
@@ -236,7 +236,7 @@ export const Dashboard = () => {
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
           actionName="Connect Wallet"
-          loading={ isWeb3Loading }
+          loading={ isWalletLoading }
           onClick={ connect }
         />
       ) }

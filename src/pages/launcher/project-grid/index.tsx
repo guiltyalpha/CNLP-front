@@ -1,8 +1,8 @@
-import { Box, Grid } from '@mui/material';
+import { Box, Grid } from "@mui/material";
 
-import { IProjects } from "@models"
-import { HelperService, DateService  } from '@services';
-import { ProjectCard } from '@components';
+import { IProjects } from "@models";
+import { HelperService, DateService  } from "@services";
+import { ProjectCard } from "@components";
 
 type Props = {
   projects: IProjects[]
@@ -16,8 +16,8 @@ export const ProjectGrid = ({
   return (
     <>
       <Box
-        className='c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color'
-        component='h3'
+        className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+        component="h3"
       >{ title }</Box>
 
       <Grid
@@ -41,7 +41,7 @@ export const ProjectGrid = ({
               linkTitle={ item.linkTitle }
               img={ item.previewImage }
               network={ item.network as any }
-              raise={ item.hardcap ? `${HelperService.addNumberSeparator(item.hardcap)} ${ item.projectCurrency }` : ''}
+              raise={ item.hardcap ? `${HelperService.addNumberSeparator(item.hardcap)} ${ item.projectCurrency }` : ""}
               status={ item.status }
               saleDate={ DateService.formatDateWithYear(item.projectStartAt) }
               projectName={ item.projectName }
@@ -51,5 +51,5 @@ export const ProjectGrid = ({
         )) }
       </Grid>
     </>
-  )
-}
+  );
+};

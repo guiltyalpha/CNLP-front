@@ -9,8 +9,4 @@ export class EventService {
   public static getEvent(link: string): Promise<IEvent> {
     return api.get(`event/${link}`);
   }
-
-  public static getLoyaltyEvent(): Promise<IEvent> {
-    return api.get("loyalty-event");
-  }
 }
