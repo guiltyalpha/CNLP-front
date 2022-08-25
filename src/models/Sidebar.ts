@@ -20,7 +20,7 @@ export enum EPATH_IDS {
   DASHBOARD = 6,
   KNOWLEDGE = 7,
   CALENDAR = 8,
-  INFO = 9,
+  // INFO = 9,
   MORE = 10,
 }
 
@@ -97,7 +97,7 @@ export const MENU: IMenuItem[] = [
     path: "/dashboard",
     icon: "menu-dashboard",
     type: "self",
-    status: "active",
+    status: !isMobile ? "active" : "soon",
     title: "Dashboard",
     closeMenu: true,
   },
@@ -125,15 +125,15 @@ export const MENU: IMenuItem[] = [
       },
     ],
   },
-  {
-    id: EPATH_IDS.INFO,
-    path: "/about-us",
-    icon: "menu-info",
-    title: "About us",
-    type: "self",
-    status: "active",
-    closeMenu: true,
-  },
+  // {
+  //   id: EPATH_IDS.INFO,
+  //   path: "/about-us",
+  //   icon: "menu-info",
+  //   title: "About us",
+  //   type: "self",
+  //   status: "active",
+  //   closeMenu: true,
+  // },
   {
     id: EPATH_IDS.MARKETPLACE,
     path: "/marketplace",

@@ -286,11 +286,12 @@ export const Project = () => {
       return previous + (current.fulfilledAllocation);
     }, 0);
 
+    // TODO check this logic. Allocation
     const summMaxAll = project.sales.reduce((previous, current) => {
-      // Todo check this logic
       const multiplier = project.isNFT ? current.pricePerToken : 1;
 
-      return previous + (current.maxAllocation * 1);
+      // return previous + (current.maxAllocation * 1);
+      return previous + (current.maxAllocation * multiplier);
     }, 0);
 
     return summMaxAll - summFullfiled;
