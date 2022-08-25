@@ -12,12 +12,12 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   Whitelisting,
-  OnlineEvent,
+  // OnlineEvent,
   Shortener,
   Dashboard,
   NotFound,
   Launcher,
-  AboutUs,
+  // AboutUs,
   Project,
   Loyalty,
   Home,
@@ -78,7 +78,7 @@ export const App = () => {
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
                     <Route path="/project/:id" element={ <Project /> } />
-                    <Route path="/dashboard" element={ <Dashboard /> } />
+                    { isDesktop && <Route path="/dashboard" element={ <Dashboard /> } /> }
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
