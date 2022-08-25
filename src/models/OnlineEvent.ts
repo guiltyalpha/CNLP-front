@@ -4,6 +4,7 @@ import lynnNguyen from "@assets/images/global-event/speakers/lynn-nguyen-roseon-
 import leonLee from "@assets/images/global-event/speakers/leon-lee-only1.jpeg";
 import berkerZor from "@assets/images/global-event/speakers/berker-zor-babylons.jpg";
 import marielaTanchez from "@assets/images/global-event/speakers/mariela-tanchez-gate-io.jpg";
+import igorPlusa from "@assets/images/global-event/speakers/igor-plusa.jpg";
 
 import hololoot from "@assets/images/global-event/companys-logo/hololoot.png";
 import roseonWorld from "@assets/images/global-event/companys-logo/roseon-world.png";
@@ -22,10 +23,10 @@ export type Speaker = {
   name: string
   position: string
   project: {
-    name: string
-    link: string
-    logo: string
-  }
+    name: string | null
+    link: string | null
+    logo: string | null
+  } | null
   socLinks: {
     linkedin: string
     twitter: string
@@ -75,6 +76,13 @@ export const speakersData: Speaker[] = [
     project: { name: "Gate.io", link: "https://www.gate.io/ru/nft", logo: gateIo },
     socLinks: { linkedin: "https://www.linkedin.com/in/mariela-t%C3%A1nchez-3ba36554/", twitter: "https://twitter.com/mtanchezm" },
   },
+  {
+    image: igorPlusa,
+    name: "Igor Płusa",
+    position: "Entrepreneur | Advisor | Digital Assets Investor",
+    project: null,
+    socLinks: { linkedin: "https://www.linkedin.com/in/igor-plusa-6b5250103/", twitter: "https://mobile.twitter.com/igor_gamelounge" },
+  },
 ];
 
 export const agendaData: Agenda[] = [
@@ -102,7 +110,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "9:30 AM - 10:50 AM GMT +2",
-    title: "The topic is  being clarified",
+    title: "\"Safety guidelines\" of launchpads  could damage the ecosystem in the long run ",
     speakers: [
       { name: "Berker Zor", position: "Business Developer", avatar: berkerZor },
     ],
@@ -112,6 +120,13 @@ export const agendaData: Agenda[] = [
     title: "How to continue in crypto during bear market without risking assets",
     speakers: [
       { name: "Mariela Tanchez", position: "Global Head of Business Development", avatar: marielaTanchez },
+    ],
+  },
+  {
+    time: "9:30 AM - 10:50 AM GMT +2",
+    title: "The topic is  being clarified",
+    speakers: [
+      { name: "Igor Płusa", position: "Entrepreneur | Advisor | Digital Assets Investor", avatar: igorPlusa },
     ],
   }
 ];
