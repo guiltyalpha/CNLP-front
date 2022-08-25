@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
-
-import { store } from "@store";
+import { useContextSelector } from "use-context-selector";
 
 import { Button, SocialMedia, Status, Image } from "@components";
+import { WalletContext } from "@context";
 import { IProjectData } from "@models";
 
 import st from "../../projects.module.css";
@@ -15,8 +15,13 @@ type Props = {
 export const Header = ({
   projectData,
 }: Props) => {
+  const networks = useContextSelector(WalletContext, state => state.networks);
+
   const network = useMemo(() => {
-    const networks = store.getState().provider.networks;
+    if(!networks) {
+      return;
+    }
+
     const network = networks.find((n: any) => n.chainId === projectData.project.chainId);
 
     return network;

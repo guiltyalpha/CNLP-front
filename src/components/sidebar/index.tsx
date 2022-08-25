@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
+import { isMobile } from "react-device-detect";
 
 import { RootState } from "@store";
 import { Scroll, Decor } from "@components";
@@ -11,8 +12,9 @@ import { PATHS, MENU, IMenuItem, EPATH_IDS } from "@models";
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
 
+import { Wallet } from "./components/wallet";
+
 import st from "./sidebar.module.css";
-import { isMobile } from "react-device-detect";
 
 export const Sidebar = () => {
   const location = useLocation();
@@ -83,6 +85,8 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={ st.footer }>
+        <Wallet />
+
         <div className={ st["footer-bord"] }>
           <div className={ st["footer-content"] }>
             <Box

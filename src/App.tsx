@@ -1,24 +1,25 @@
-import { useEffect,  useRef, useState } from "react";
+import { useEffect,  useRef } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { isDesktop } from "react-device-detect";
+import { useContextSelector } from "use-context-selector";
 
-import { LoggerService, NetworksService } from "@services";
-import { updateNetworks } from "@store/reducers";
+import { WalletContext } from "@context";
 import { RootState } from "@store";
 
 import {
   TermsAndCondition,
   PrivacyPolicy,
   Whitelisting,
+  OnlineEvent,
   Shortener,
   Dashboard,
   NotFound,
   Launcher,
+  AboutUs,
   Project,
   Loyalty,
-  Event,
   Home,
 } from "@pages";
 
@@ -26,25 +27,24 @@ import {
   Icons,
   Sidebar,
   Scroll,
-  Banner,
   Header,
   Loader,
   Footer,
+  // Banner,
   CookiePopup,
 } from "@components";
 
 import st from "./app.module.css";
 
 export const App = () => {
-  const dispatch = useDispatch();
   const location = useLocation();
   const scrollTo = useRef(null);
 
+  const isInitialLoading = useContextSelector(WalletContext, state => state.isInitialLoading);
   const app = useSelector((state: RootState) => state.app);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   useEffect(() => {
-    if(scrollTo.current && isLoaded) {
+    if(scrollTo.current && isInitialLoading) {
       (scrollTo as any).current(0);
     }
   }, [location]);
@@ -53,27 +53,12 @@ export const App = () => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    (async () => {
-      try {
-        const networks = await NetworksService.getNetworks();
-
-        dispatch(updateNetworks(networks));
-      } catch (error) {
-        LoggerService.log("Networks error");
-      } finally {
-        setIsLoaded(true);
-      }
-    })();
-  }, []);
-
   return (
     <>
       <Icons />
       <CookiePopup />
 
-      { !isLoaded ? (
+      { !isInitialLoading ? (
         <Loader />
       ) : (
         <div className={ st.wrapper }>
@@ -93,13 +78,15 @@ export const App = () => {
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
                     <Route path="/project/:id" element={ <Project /> } />
-                    { isDesktop && <Route path="/dashboard" element={ <Dashboard /> } /> }
+                    <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
+                    {/* <Route path="/online-meetup" element={ <OnlineEvent /> } /> */}
+                    {/* <Route path="/about-us" element={ <AboutUs />} /> */}
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />
@@ -115,7 +102,3 @@ export const App = () => {
     </>
   );
 };
-
-// Пройтись по проекту підфіксить лінтер.
-// Зробити зборку для фронтендера щоб він міг нормально відверстати.
-// Сторінка whitelist падає, там якась трабла покі не зрозуміло що саме (можливо конфлікт з лібою)

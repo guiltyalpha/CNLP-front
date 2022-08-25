@@ -1,13 +1,11 @@
-/* eslint-disable @typescript-eslint/no-floating-promises */
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
 import { useContextSelector } from "use-context-selector";
-import { isDesktop, isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { utils, Contract } from "ethers";
+import { providers as etherProvider, utils, Contract } from "ethers";
 
-import { Web3ModalContext } from "@context";
+import { WalletContext } from "@context";
 
 import { ProjectService } from "@services";
 import { IButtonType, IProjectSale, ISaleData, IWalletTokenData, IProject } from "@models";
@@ -64,7 +62,6 @@ type Props = {
   projectLinkTitle: string
   tokenInfo: IWalletTokenData
   approveLoading: boolean
-  switchNetworkLoading: boolean
   approveToken: () => void
   connectWallet: () => void
   switchNetwork: () => void
@@ -89,18 +86,19 @@ export const StickyMenu = ({
   projectLinkTitle,
   tokenInfo,
   approveLoading,
-  switchNetworkLoading,
   approveToken,
   connectWallet,
   switchNetwork,
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const isWeb3Connected = useContextSelector(Web3ModalContext, state => state.isWeb3Connected);
-  const isWeb3Loading = useContextSelector(Web3ModalContext, state => state.isWeb3Loading);
-  const address = useContextSelector(Web3ModalContext, state => state.address);
-  const network = useContextSelector(Web3ModalContext, state => state.network);
-  const ethersProvider = useContextSelector(Web3ModalContext, state => state.ethersProvider);
+  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
+  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
+  const isSwitchNetworkLoading = useContextSelector(WalletContext, state => state.isSwitchNetworkLoading);
+
+  const address = useContextSelector(WalletContext, state => state.address);
+  const network = useContextSelector(WalletContext, state => state.network);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -157,7 +155,7 @@ export const StickyMenu = ({
     }
 
     if(isWhitelist && isUserApplied) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         return SUBMIT_BUTTON_NAMES.APPLIED;
       } else {
         return SUBMIT_BUTTON_NAMES.APPLY_NOW;
@@ -169,7 +167,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist && isUserApplied) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -181,7 +179,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist) {
-      if(isWeb3Connected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -198,7 +196,7 @@ export const StickyMenu = ({
       }
 
       if(isSubscribeAbsent || isUserApplied) {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -210,7 +208,7 @@ export const StickyMenu = ({
       }
 
       if(!isUserApplied) {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -220,7 +218,7 @@ export const StickyMenu = ({
           return SUBMIT_BUTTON_NAMES.CONNECT_WALLET;
         }
       } else {
-        if(isWeb3Connected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -250,29 +248,37 @@ export const StickyMenu = ({
   ]);
 
   const isButtonLoading = useMemo(() => {
-    if(isWeb3Loading) {
+    // console.log("isWalletLoading: ", isWalletLoading);
+    if(isWalletLoading) {
       return true;
     }
+
+    // console.log("tokenInfo.status: ", tokenInfo.status);
     if(tokenInfo.status === "pending") {
       return true;
     }
+
+    // console.log("approveLoading: ", approveLoading);
     if(approveLoading) {
       return true;
     }
+
     if(loading) {
       return true;
     }
-    if(switchNetworkLoading) {
+
+    // console.log("switchNetworkLoading: ", switchNetworkLoading);
+    if(isSwitchNetworkLoading) {
       return true;
     }
 
     return false;
   }, [
-    isWeb3Loading,
+    isWalletLoading,
     loading,
     tokenInfo,
     approveLoading,
-    switchNetworkLoading,
+    isSwitchNetworkLoading,
   ]);
 
   const isButtonDisabled = useMemo(() => {
@@ -528,17 +534,19 @@ export const StickyMenu = ({
     setLoading(true);
     const value = tokenInputValue.replace(",", "");
 
+    const provider = new etherProvider.Web3Provider(web3ModalProvider);
+
     try {
       const signatureData = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
       // console.log("signatureData:", signatureData);
 
-      const feeData = await ethersProvider.getFeeData();
+      const feeData = await provider.getFeeData();
       // console.log("feeData:", feeData);
 
-      const nonce = await ethersProvider.getTransactionCount(address, "latest");
+      const nonce = await provider.getTransactionCount(address, "latest");
       // console.log("nonce:", nonce);
 
-      const signer = ethersProvider.getSigner(address);
+      const signer = provider.getSigner(address);
 
       const tx: TransactionRequest = {
         data: signatureData.transactionData,
@@ -557,11 +565,11 @@ export const StickyMenu = ({
       const transaction = await signer.sendTransaction(tx);
       // console.log("transaction:", transaction);
 
-      const state = await ethersProvider.waitForTransaction(transaction.hash);
+      const state = await provider.waitForTransaction(transaction.hash);
       // console.log("state:", state);
 
       if (state.status === REVERTED_TRANSACTION_CODE) {
-        const completedTransaction = await ethersProvider.getTransaction(transaction.hash);
+        const completedTransaction = await provider.getTransaction(transaction.hash);
         // @ts-ignore
         const code = await networkProvider.call(completedTransaction, completedTransaction.blockNumber);
         const reason = HelperService.hex_to_ascii(code.substring(138));
@@ -823,7 +831,7 @@ export const StickyMenu = ({
             && !isSaleEnded
             && (
               <Box mt={ "auto" }>
-                { (isDesktop || isMobile && buttonName === SUBMIT_BUTTON_NAMES.APPLY_NOW) && buttonName !== "..." && (
+                { buttonName !== "..." && (
                   <Button
                     className="c-full-width"
                     style={ buttonStyle[buttonName] || "primary" }

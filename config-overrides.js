@@ -1,16 +1,16 @@
 const webpack = require('webpack');
 const { alias, configPaths } = require('react-app-rewire-alias');
 
-module.exports = function override(webpackConfig) {
-  webpackConfig.module.rules.push({
+module.exports = function override(config) {
+  config.module.rules.push({
     test: /\.mjs$/,
     include: /node_modules/,
     type: 'javascript/auto'
   });
 
-  webpackConfig = alias(configPaths('./tsconfig.json'))(webpackConfig);
+  config = alias(configPaths('./tsconfig.json'))(config);
 
-  const fallback = webpackConfig.resolve.fallback || {};
+  const fallback = config.resolve.fallback || {};
   Object.assign(fallback, {
     crypto: require.resolve('crypto-browserify'),
     stream: require.resolve('stream-browserify'),
@@ -21,13 +21,15 @@ module.exports = function override(webpackConfig) {
     url: require.resolve('url'),
   });
 
-  webpackConfig.resolve.fallback = fallback;
-  webpackConfig.plugins = (webpackConfig.plugins || []).concat([
+  config.resolve.fallback = fallback;
+  config.plugins = (config.plugins || []).concat([
     new webpack.ProvidePlugin({
       process: 'process/browser.js',
       Buffer: ['buffer', 'Buffer'],
     }),
   ]);
 
-  return webpackConfig;
+  config.ignoreWarnings = [/Failed to parse source map/];
+
+  return config;
 };

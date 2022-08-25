@@ -78,6 +78,9 @@ export const Calculator = ({
     setCurrencyError("");
     setIsStickyMenuInvalid(false);
 
+    // console.log("currency: ", currency);
+    // console.log("tokenInfo.balance: ", tokenInfo.balance);
+
     if (currency > tokenInfo.balance) {
       setIsStickyMenuInvalid(true);
       setCurrencyError("Not enough money on balance to participate in pre-sale");
@@ -124,6 +127,9 @@ export const Calculator = ({
     setTokenError("");
     setCurrencyError("");
     setIsStickyMenuInvalid(false);
+
+    // console.log("value: ", value);
+    // console.log("tokenInfo.balance: ", tokenInfo.balance);
 
     if (value > tokenInfo.balance) {
       setIsStickyMenuInvalid(true);

@@ -37,7 +37,7 @@ const theme = createTheme({
   },
 });
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod") {
+if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
   if(process && process.env && process.env.REACT_APP_GTAG) {
     install(process.env.REACT_APP_GTAG);
   }
@@ -47,7 +47,9 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
 
     TagManager.initialize({ gtmId });
   }
+}
 
+if (process.env.REACT_APP_ENVIRONMENT === "prod") {
   if(process && process.env && process.env.REACT_APP_HJID) {
     const hjid = +process.env.REACT_APP_HJID;
 
@@ -66,6 +68,7 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
 }
 
 const rootElement = document.getElementById("root") as HTMLElement;
+// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(rootElement!);
 
 root.render(
