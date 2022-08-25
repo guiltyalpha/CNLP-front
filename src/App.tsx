@@ -2,7 +2,6 @@ import { useEffect,  useRef } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import { isDesktop } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 
 import { WalletContext } from "@context";
@@ -17,7 +16,7 @@ import {
   Dashboard,
   NotFound,
   Launcher,
-  // AboutUs,
+  AboutUs,
   Project,
   Loyalty,
   Home,
@@ -78,7 +77,7 @@ export const App = () => {
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
                     <Route path="/project/:id" element={ <Project /> } />
-                    { isDesktop && <Route path="/dashboard" element={ <Dashboard /> } /> }
+                    <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
@@ -86,7 +85,7 @@ export const App = () => {
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
-                    {/* <Route path="/about-us" element={ <AboutUs />} /> */}
+                    <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />

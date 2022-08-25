@@ -3,7 +3,7 @@ import { createContext } from "use-context-selector";
 import { isDesktop } from "react-device-detect";
 
 import { providers as etherProvider, utils, Contract } from "ethers";
-// import WalletConnectProvider from "@walletconnect/web3-provider";
+import WalletConnectProvider from "@walletconnect/web3-provider";
 import { providers as web3providers } from "web3modal";
 import Web3Modal from "web3modal";
 
@@ -80,33 +80,33 @@ export const Web3ModalProvider = ({ children }: any) => {
     });
 
     const providerOptions = {
-      // walletconnect: {
-      //   package: WalletConnectProvider,
-      //   // rpc: {
-      //   //   // 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
-      //   //   // 4: "https://rinkeby.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
-      //   //   // 97: "https://data-seed-prebsc-1-s3.binance.org:8545",
-      //   // },
+      walletconnect: {
+        package: WalletConnectProvider,
+        // rpc: {
+        //   // 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
+        //   // 4: "https://rinkeby.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
+        //   // 97: "https://data-seed-prebsc-1-s3.binance.org:8545",
+        // },
 
-      //   options: {
-      //     // rpc: { 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a", ...networksOptions },
-      //     // chainId: 97,
-      //     infuraId: process.env.REACT_APP_INFURA_ID,
-      //     // qrcodeModalOptions: {
-      //     //   desktopLinks: [
-      //     //     "ledger",
-      //     //     "tokenary",
-      //     //     "wallet",
-      //     //     "wallet 3",
-      //     //     "secuX",
-      //     //     "ambire",
-      //     //   ],
-      //     //   mobileLinks: [
-      //     //     "metamask",
-      //     //   ],
-      //     // }
-      //   }
-      // }
+        options: {
+          // rpc: { 1: "https://mainnet.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a", ...networksOptions },
+          // chainId: 97,
+          infuraId: process.env.REACT_APP_INFURA_ID,
+          // qrcodeModalOptions: {
+          //   desktopLinks: [
+          //     "ledger",
+          //     "tokenary",
+          //     "wallet",
+          //     "wallet 3",
+          //     "secuX",
+          //     "ambire",
+          //   ],
+          //   mobileLinks: [
+          //     "metamask",
+          //   ],
+          // }
+        }
+      }
     };
 
     if (isDesktop && !isMetamaskInstalled) {
