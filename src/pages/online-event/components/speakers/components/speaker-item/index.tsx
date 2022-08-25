@@ -22,14 +22,16 @@ export const SpeakerItem = ({
           <div className={ st.title }>
             <h3 className={ st.name }>{ name }</h3>
 
-            <a
-              className={ st.logo }
-              href={ project.link }
-              target="_blank"
-              rel="noreferrer"
-            >
-              <img className={ st["item-icon"] } src={ project.logo } alt="speaker icon" />
-            </a>
+            { project && project.link && project.logo && (
+              <a
+                className={ st.logo }
+                href={ project.link }
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img className={ st["item-icon"] } src={ project.logo } alt="speaker icon" />
+              </a>
+            ) }
           </div>
 
           <p className={ st.position }>{ position }</p>
@@ -60,14 +62,16 @@ export const SpeakerItem = ({
             </li>
           </ul>
 
-          <a
-            className={ st["project-link"] }
-            href={ project.link }
-            target="_blank"
-            rel="noreferrer"
-          >
-            { project.name }
-          </a>
+          { project && project.link && project.name && (
+            <a
+              className={ st["project-link"] }
+              href={ project.link }
+              target="_blank"
+              rel="noreferrer"
+            >
+              { project.name }
+            </a>
+          ) }
         </div>
       </div>
     </div>
