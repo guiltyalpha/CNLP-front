@@ -7,6 +7,7 @@ export { DateService } from "./DateService";
 export { HelperService } from "./HelperService";
 export { ShortenerService } from "./ShortenerService";
 export { WhitelistingService } from "./WhitelistingService";
+export { AnalyticsService } from "./AnalyticsService";
 export { NetworksService } from "./NetworksService";
 export { LoyaltyService } from "./LoyaltyService";
 export { ProjectService } from "./ProjectService";

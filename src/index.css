@@ -147,5 +147,7 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-
   position: relative !important;
   top: initial !important;
   left: initial !important;
+  width: 35px !important;
+  height: 35px !important;
   transform: none !important;
 }

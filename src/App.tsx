@@ -6,7 +6,7 @@ import { useLocation } from "react-router-dom";
 import { isDesktop } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 
-
+import { LoggerService, AnalyticsService } from "@services";
 import { WalletContext } from "@context";
 import { RootState } from "@store";
 
@@ -60,13 +60,18 @@ export const App = () => {
     (async () => {
       if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
-        const userId = await OneSignal.getUserId();
-        console.log("userId: ", userId);
+        // const userId = await OneSignal.getUserId();
+        // console.log("userId: ", userId);
 
         OneSignal.on("subscriptionChange", async (isSubscribed) => {
           if(isSubscribed) {
             const userId = await OneSignal.getUserId();
-            console.log("userId: ", userId);
+
+            // try {
+            //   // await AnalyticsService.sendData();
+            // } catch (error) {
+            //   LoggerService.error("Error during send analitycs data", error);
+            // }
           }
         });
       }
