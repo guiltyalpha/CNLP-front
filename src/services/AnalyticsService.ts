@@ -3,6 +3,6 @@ import { IAnalyticsData } from "@models";
 
 export class AnalyticsService {
   public static sendData(data: IAnalyticsData ): Promise<any> {
-    return api.post("event", data);
+    return api.analyticsPost("/event", data);
   }
 }

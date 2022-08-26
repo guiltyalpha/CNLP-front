@@ -1,6 +1,6 @@
 import { AxiosRequestConfig } from "axios";
 
-import { request, shortenerRequest } from "@services";
+import { request, shortenerRequest, analyticsRequest } from "@services";
 
 function get(url: string, params?: any): Promise<any> {
   const config: AxiosRequestConfig = {
@@ -44,6 +44,14 @@ function shortenerGet(url: string, params?: any): Promise<any> {
   return shortenerRequest(config);
 }
 
+function analyticsPost(url: string, data: any): Promise<any> {
+  return analyticsRequest({
+    url: url,
+    method: "POST",
+    data,
+  });
+}
+
 export default {
-  get, post, put, shortenerGet,
+  get, post, put, shortenerGet, analyticsPost,
 };

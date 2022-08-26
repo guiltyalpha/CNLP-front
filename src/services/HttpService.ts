@@ -8,6 +8,10 @@ const shortenerClient = axios.create({
   baseURL: process.env.REACT_APP_SHORTENER_HOST,
 });
 
+const analyticsClient = axios.create({
+  baseURL: process.env.REACT_APP_ANALYTICS_HOST || "https://cnlp-analytics-dev.mocstage.com/",
+});
+
 const onSuccess = function(response: any) {
   // console.debug('Request Successful!', response);
   return response.data;
@@ -35,6 +39,12 @@ export function request(options: any) {
 
 export function shortenerRequest(options: any) {
   return shortenerClient(options)
+    .then(onSuccess)
+    .catch(onError);
+}
+
+export function analyticsRequest(options: any) {
+  return analyticsClient(options)
     .then(onSuccess)
     .catch(onError);
 }

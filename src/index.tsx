@@ -16,7 +16,7 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { Web3ModalProvider } from "@context";
+import { Web3ModalProvider, AnalyticsProvider } from "@context";
 
 import { store } from "@store";
 import { LoggerService } from "./services";
@@ -71,13 +71,15 @@ const root = createRoot(rootElement!);
 
 root.render(
   <Web3ModalProvider>
-    <Provider store={ store }>
-      <ThemeProvider theme={ theme }>
-        <BrowserRouter>
-          <App/>
-        </BrowserRouter>
-      </ThemeProvider>
-    </Provider>
+    <AnalyticsProvider>
+      <Provider store={ store }>
+        <ThemeProvider theme={ theme }>
+          <BrowserRouter>
+            <App/>
+          </BrowserRouter>
+        </ThemeProvider>
+      </Provider>
+    </AnalyticsProvider>
   </Web3ModalProvider>
 );
 
