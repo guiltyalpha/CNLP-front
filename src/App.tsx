@@ -56,7 +56,6 @@ export const App = () => {
   }, [app.theme]);
 
   useEffect(() => {
-
     (async () => {
       if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
