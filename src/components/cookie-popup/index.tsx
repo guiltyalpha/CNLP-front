@@ -1,16 +1,27 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { v4 as uuidv4 } from "uuid";
+import { useContextSelector } from "use-context-selector";
 
+import { AnalyticsContext } from "@context";
 import { Button, Link } from "@components";
 
 import st from "./cookie-popup.module.css";
 
 export const CookiePopup = () => {
-  const [isAgree, setIsAgree] = useState<boolean>(!localStorage.getItem("allow-cookies"));
+  const [isAgree, setIsAgree] = useState<boolean>(!localStorage.getItem("cookie-AG"));
+
+  const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
 
   const handleAgree = () => {
-    localStorage.setItem("allow-cookies", "true");
+    const userId = uuidv4();
+    localStorage.setItem("cookie-AG", userId);
+
+    if(setUserIdentify) {
+      setUserIdentify(userId);
+    }
+
     setIsAgree(false);
   };
 

@@ -1,4 +1,4 @@
-import { request, shortenerRequest } from "./HttpService";
+import { request, shortenerRequest, analyticsRequest } from "./HttpService";
 import api from "./ApiService";
 import eventEmitter from "./EventEmitter";
 
@@ -14,10 +14,13 @@ export { ProjectService } from "./ProjectService";
 export { HomeService } from "./HomeService";
 export { EventService } from "./EventService";
 export { DashboardService } from "./DashboardService";
+export * from "./CountryService";
+export * from "./RoutsService";
 
 export {
   api,
   request,
   shortenerRequest,
+  analyticsRequest,
   eventEmitter,
 };
