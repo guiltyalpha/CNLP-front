@@ -1,9 +1,11 @@
-import { useEffect,  useRef } from "react";
+import OneSignal from "react-onesignal";
+import { useEffect, useRef } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 
+import { LoggerService, AnalyticsService } from "@services";
 import { WalletContext } from "@context";
 import { RootState } from "@store";
 
@@ -51,6 +53,28 @@ export const App = () => {
   useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
+
+  useEffect(() => {
+    (async () => {
+      if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
+        await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
+        // const userId = await OneSignal.getUserId();
+        // console.log("userId: ", userId);
+
+        OneSignal.on("subscriptionChange", async (isSubscribed) => {
+          if(isSubscribed) {
+            const userId = await OneSignal.getUserId();
+
+            // try {
+            //   // await AnalyticsService.sendData();
+            // } catch (error) {
+            //   LoggerService.error("Error during send analitycs data", error);
+            // }
+          }
+        });
+      }
+    })();
+  }, []);
 
   return (
     <>
