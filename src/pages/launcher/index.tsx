@@ -5,14 +5,14 @@ import { Box } from "@mui/material";
 import { HelperService, LoggerService, HomeService } from "@services";
 import { IProjects } from "@models";
 import { Loader } from "@components";
-import { WalletContext } from "@context";
+import { WagmiContext } from "@context";
 
 import { ProjectGrid } from "./project-grid";
 
 export const Launcher = () => {
   const componentMounted = useRef(true);
 
-  const networks = useContextSelector(WalletContext, state => state.networks);
+  const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [liveProjects, setLiveProjects] = useState<IProjects[]>([]);
@@ -43,7 +43,6 @@ export const Launcher = () => {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
     getProjects();
 
     return () => {
@@ -51,41 +50,45 @@ export const Launcher = () => {
     };
   }, []);
 
-  return isLoaded ? (
-    <Box
-      className="c-wrap"
-      component="section"
-      mt={ { xs: 3, sm: 5 } }
-      sx={ { flex: 1 } }
-    >
-      { liveProjects.length > 0 && (
-        <Box mb={ { xs: 5, sm: 7.5 } }>
-          <ProjectGrid
-            title="Live"
-            projects={ liveProjects }
-          />
-        </Box>
-      ) }
+  return (
+    <>
+      { isLoaded ? (
+        <Box
+          className="c-wrap"
+          component="section"
+          mt={ { xs: 3, sm: 5 } }
+          sx={ { flex: 1 } }
+        >
+          { liveProjects.length > 0 && (
+            <Box mb={ { xs: 5, sm: 7.5 } }>
+              <ProjectGrid
+                title="Live"
+                projects={ liveProjects }
+              />
+            </Box>
+          ) }
 
-      { upcomingProjects.length > 0 && (
-        <Box mb={ { xs: 5, sm: 7.5 } }>
-          <ProjectGrid
-            title="Upcoming projects"
-            projects={ upcomingProjects }
-          />
-        </Box>
-      ) }
+          { upcomingProjects.length > 0 && (
+            <Box mb={ { xs: 5, sm: 7.5 } }>
+              <ProjectGrid
+                title="Upcoming projects"
+                projects={ upcomingProjects }
+              />
+            </Box>
+          ) }
 
-      { previousProjects.length > 0 && (
-        <Box mb={ { xs: 5, sm: 7.5 } }>
-          <ProjectGrid
-            title="Previous projects"
-            projects={ previousProjects }
-          />
+          { previousProjects.length > 0 && (
+            <Box mb={ { xs: 5, sm: 7.5 } }>
+              <ProjectGrid
+                title="Previous projects"
+                projects={ previousProjects }
+              />
+            </Box>
+          ) }
         </Box>
-      ) }
-    </Box>
-  ) : (
-    <Loader />
+      ) : (
+        <Loader />
+      ) };
+    </>
   );
 };

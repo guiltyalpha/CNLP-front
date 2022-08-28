@@ -85,7 +85,7 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={ st.footer }>
-        <Wallet />
+        {/* <Wallet /> */}
 
         <div className={ st["footer-bord"] }>
           <div className={ st["footer-content"] }>

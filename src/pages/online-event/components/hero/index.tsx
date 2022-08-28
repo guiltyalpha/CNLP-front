@@ -10,7 +10,7 @@ import st from "./hero.module.css";
 
 const MAX_COUNT = 2500;
 const START_COUNT_DATE = "2022-08-18";
-const END_COUNT_DATE = "2022-08-26";
+const END_COUNT_DATE = "2022-09-07";
 
 export const Hero = () => {
   const eventCount = useMemo(() => {

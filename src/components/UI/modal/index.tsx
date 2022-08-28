@@ -7,32 +7,35 @@ import { Icon } from "../icon";
 
 const BootstrapDialog = styled(Dialog)(() => ({
   "& .MuiPaper-root": {
-    margin: "20px",
-    borderRadius: "16px",
-    backgroundColor: "var(--modal-background-color)",
+    margin: "0",
+    borderRadius: "0",
+    backgroundColor: "transparent",
   },
   "& .MuiDialogContent-root": {
-    padding: "47px",
-    color: "var(--text-color-2)",
-    backgroundColor: "transparent",
+    padding: "16px",
   },
 }));
 
 export interface DialogHeader {
-  onClose: () => void;
+  isCloseIcon: boolean
+  onClose: () => void
 }
 
 const BootstrapDialogTitle = styled((props: DialogHeader) => {
-  const { onClose, ...other } = props;
+  const { onClose, isCloseIcon, ...other } = props;
 
   return (
-    <header { ...other }>
-      <Icon
-        name="menu-close"
-        size="28"
-        onClick={ onClose }
-      />
-    </header>
+    <>
+      { isCloseIcon && (
+        <header { ...other }>
+          <Icon
+            name="menu-close"
+            size="28"
+            onClick={ onClose }
+          />
+        </header>
+      ) }
+    </>
   );
 })(() => ({
   position: "relative",
@@ -49,22 +52,35 @@ const BootstrapDialogTitle = styled((props: DialogHeader) => {
 type Props = {
   isOpen: boolean
   children: React.ReactNode
+  isCloseIcon: boolean
   handleClose: () => void
 }
 
-export const Modal = ({ isOpen,
+export const Modal = ({
+  isOpen,
   children,
-  handleClose }: Props) => {
+  isCloseIcon,
+  handleClose
+}: Props) => {
   return (
     <BootstrapDialog
       onClose={ handleClose }
       open={ isOpen }
+      onClick={ () => {
+        if(!isCloseIcon) {
+          handleClose();
+        }
+      } }
     >
-      <BootstrapDialogTitle onClose={ handleClose }/>
+      <BootstrapDialogTitle onClose={ handleClose } isCloseIcon={ isCloseIcon }/>
 
-      <DialogContent>
+      <DialogContent onClick={ (e) => ( e.stopPropagation() ) }>
         { children }
       </DialogContent>
     </BootstrapDialog>
   );
 };
+
+Modal.defaultProps = {
+  isCloseIcon: true,
+} as Partial<Props>;

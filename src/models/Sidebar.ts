@@ -20,7 +20,7 @@ export enum EPATH_IDS {
   DASHBOARD = 6,
   KNOWLEDGE = 7,
   CALENDAR = 8,
-  // INFO = 9,
+  INFO = 9,
   MORE = 10,
 }
 
@@ -97,7 +97,7 @@ export const MENU: IMenuItem[] = [
     path: "/dashboard",
     icon: "menu-dashboard",
     type: "self",
-    status: !isMobile ? "active" : "soon",
+    status: isMobile ? "soon" : "active",
     title: "Dashboard",
     closeMenu: true,
   },

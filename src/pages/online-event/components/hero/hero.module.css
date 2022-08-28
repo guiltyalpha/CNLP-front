@@ -126,7 +126,7 @@
   .hero-image {
     position: absolute;
     top: 0;
-    right: 0;
+    right: 15px;
     width: 514px;
     height: 544px;
     margin: 0;

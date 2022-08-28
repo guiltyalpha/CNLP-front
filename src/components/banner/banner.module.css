@@ -6,6 +6,7 @@
 .content {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
   text-align: center;
 }
@@ -57,6 +58,7 @@
   }
 
   .content {
+    flex: 1;
     flex-direction: row;
   }
 

@@ -1,10 +1,14 @@
-import { IAppState, TThemne } from "@models";
+import { IAppState, TThemne, IWaleltPopup } from "@models";
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 const initialState: IAppState = {
   theme: "dark",
   isMenuOpen: false,
   isBunnerClosed: false,
+  isWalletPopupOpen: {
+    status: false,
+    chainId: null
+  }
 };
 
 const updateThemeValue = (state: IAppState, action: PayloadAction<TThemne>) => {
@@ -19,6 +23,10 @@ const updateIsBunnerClosedValue = (state: IAppState, action: PayloadAction<boole
   state.isBunnerClosed = action.payload;
 };
 
+const updateWalletPopupOpenValue = (state: IAppState, action: PayloadAction<IWaleltPopup>) => {
+  state.isWalletPopupOpen = action.payload;
+};
+
 export const appSlice = createSlice({
   name: "app",
   initialState,
@@ -26,6 +34,7 @@ export const appSlice = createSlice({
     updateTheme: updateThemeValue,
     updateIsMenuOpen: updateIsMenuOpenValue,
     updateIsBunnerClosed: updateIsBunnerClosedValue,
+    updateWalletPopupOpen: updateWalletPopupOpenValue,
   },
 });
 
@@ -33,6 +42,7 @@ export const {
   updateTheme,
   updateIsMenuOpen,
   updateIsBunnerClosed,
+  updateWalletPopupOpen,
 } = appSlice.actions;
 
 export default appSlice.reducer;

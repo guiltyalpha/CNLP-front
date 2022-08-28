@@ -1,18 +1,19 @@
 import { useState, useMemo } from "react";
-import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
+import { useDispatch } from "react-redux";
+import { isMobile } from "react-device-detect";
+import { useConnect, useAccount, useDisconnect } from "wagmi";
 
+import { updateWalletPopupOpen } from "@store/reducers";
 import { HelperService } from "@services";
-import { WalletContext } from "@context";
 import { Button, Icon, Menu } from "@components";
 
 export const Wallet = () => {
-  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
-  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
-  const address = useContextSelector(WalletContext, state => state.address);
+  const dispatch = useDispatch();
 
-  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
-  const disconnectWallet = useContextSelector(WalletContext, state => state.disconnectWallet);
+  const { address, isConnected } = useAccount();
+  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
+  const { disconnect } = useDisconnect();
 
   const shortAddress = useMemo(() => {
     if(!address) {
@@ -33,15 +34,32 @@ export const Wallet = () => {
   };
 
   const handleConnect = () => {
-    if(connectWallet) {
-      connectWallet();
+    if(window && !window.ethereum) {
+      //@ts-ignore
+      if(!window.r) {
+        window.open("https://metamask.io/download/", "_blank")?.focus();
+
+        //@ts-ignore
+        window.r = true;
+
+        return;
+      } else {
+        location.reload();
+
+        return;
+      }
     }
+
+    connect({ connector: connectors[0], chainId: 97 });
+    // if(isMobile) {
+    //   connect({ connector: connectors[1], chainId: 97 });
+    // } else {
+    //   dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    // }
   };
 
   const handleDisconnect = () => {
-    if(disconnectWallet) {
-      disconnectWallet();
-    }
+    disconnect();
 
     handleClose();
   };
@@ -93,13 +111,13 @@ export const Wallet = () => {
   return (
     <>
       <Button
-        style={ isWalletConnected ? "outlined" : "primary" }
+        style={ isConnected ? "outlined" : "primary" }
         size="small"
-        loading={ isWalletLoading }
-        disabled={ isWalletLoading }
-        onClick={ isWalletConnected ? handleClick : handleConnect }
+        loading={ connectIsLoading }
+        disabled={ connectIsLoading }
+        onClick={ isConnected ? handleClick : handleConnect }
       >
-        { isWalletConnected ? (
+        { isConnected ? (
           <Box className="c-flex-items-center">
             { shortAddress && (
               <Box
@@ -127,7 +145,7 @@ export const Wallet = () => {
         ) }
       </Button>
 
-      { isWalletConnected && (
+      { isConnected && (
         <Menu
           anchorEl={ anchorEl }
           items={ menuItems }

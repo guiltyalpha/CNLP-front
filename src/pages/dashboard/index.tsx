@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useContextSelector } from "use-context-selector";
+import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { useDispatch } from "react-redux";
+import { useConnect, useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 
+import { updateWalletPopupOpen } from "@store/reducers";
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
-import { ProjectService, DashboardService } from "@services";
-import { WalletContext } from "@context";
-import { LoggerService } from "@services";
-import { store } from "@store";
+import { LoggerService, ProjectService, DashboardService } from "@services";
+import { WagmiContext } from "@context";
 import { InfoCard } from "@components";
 
 import { Applications } from "./components/applications";
@@ -32,19 +34,15 @@ export const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
 
-  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
-  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const dispatch = useDispatch();
 
-  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
-  const address = useContextSelector(WalletContext, state => state.address);
-  const providerNetwork = useContextSelector(WalletContext, state => state.network);
-  const networks = useContextSelector(WalletContext, state => state.networks);
+  const { address, isConnected } = useAccount();
+  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
+  const { chain } = useNetwork();
+  const { chains, switchNetworkAsync } = useSwitchNetwork();
 
-  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
-  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
-
-  const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
-  const [selectedChainId, setSelectedNetworkId] = useState<number | null>(null);
+  const [dataLoaded, setDataLoaded] = useState<boolean>(true);
+  const networks = useContextSelector(WagmiContext, state => state.networks);
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
   const [allocatiosData, setAllocationsData] = useState<IAllocationsData>({
@@ -54,11 +52,11 @@ export const Dashboard = () => {
   });
 
   const [chainId, setChainId] = useState<number | null>(null);
-  const [projectAbi, setprojectAbi] = useState(null);
-  const [network, setNetwork] = useState<INetwork | null>(null);
   const [fetchError, setFetchError] = useState<boolean>(false);
-
-  const [dataLoaded, setDataLoaded] = useState<boolean>(true);
+  const [selectedChainId, setSelectedNetworkId] = useState<number | null>(null);
+  const [network, setNetwork] = useState<INetwork | null>(null);
+  const [projectAbi, setprojectAbi] = useState(null);
+  const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
 
   const getLocalNetwork = (chainId: number) => {
     if(!networks) {
@@ -69,7 +67,7 @@ export const Dashboard = () => {
   };
 
   const fetchData = async (chainId?: number) => {
-    if(!providerNetwork || !providerNetwork.chainId || !networks) {
+    if(!isConnected || !networks || !chain) {
       return;
     }
 
@@ -77,7 +75,7 @@ export const Dashboard = () => {
     setFetchError(false);
 
     try {
-      let network = getLocalNetwork(chainId || providerNetwork.chainId);
+      let network = getLocalNetwork(chainId || chain.id);
 
       if (!network) {
         network = networks[0];
@@ -138,7 +136,7 @@ export const Dashboard = () => {
   };
 
   const handleNetworkChange = async (chainId: number) => {
-    if(!providerNetwork || !providerNetwork.chainId) {
+    if(!isConnected || !chain || !switchNetworkAsync) {
       return;
     }
 
@@ -148,47 +146,58 @@ export const Dashboard = () => {
     }
 
     try {
-      if(checkNetwork) {
-        const status = await checkNetwork(chainId, providerNetwork.chainId, web3ModalProvider);
-
-        if ((status === "rejected" || status === "initial") && componentMounted.current) {
-          await fetchData(chainId);
-        }
-      }
+      const chain = await switchNetworkAsync(chainId);
+      await fetchData(chain.id);
     } catch (err) {
       LoggerService.error("Error during drop list selected", err);
+      await fetchData(chainId);
     }
   };
 
-  const connect = () => {
-    try {
-      if(connectWallet) {
-        connectWallet();
+  const connectWallet = () => {
+    if(window && !window.ethereum) {
+      //@ts-ignore
+      if(!window.r) {
+        window.open("https://metamask.io/download/", "_blank")?.focus();
+
+        //@ts-ignore
+        window.r = true;
+
+        return;
+      } else {
+        location.reload();
+
+        return;
       }
-    } catch (err: any) {
-      LoggerService.error("Error during connecting wallet", err);
     }
+
+    connect({ connector: connectors[0], chainId: 97 });
+    // if(isMobile) {
+    //   connect({ connector: connectors[1], chainId: 97 });
+    // } else {
+    //   dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    // }
   };
 
   useEffect(() => {
     // console.log("Dashboard pre times:");
+    // console.log("chain: ", chain);
+    // console.log("chains: ", chains);
 
-    if (!address && !providerNetwork) {
+    if (!isConnected || !chain) {
       return;
     }
 
+    const isChainSupported = chains.find(chainItem => chain.id === chainItem.id);
+
     // console.log("Dashboard after times:");
 
-    // console.log("web3ModalProvider: ", ethersProvider);
-    // console.log("providerNetwork: ", providerNetwork);
+    if(componentMounted.current && isChainSupported) {
+      setChainId(chain.id);
 
-    if(componentMounted.current && providerNetwork) {
-      setChainId(providerNetwork.chainId);
-
-      // eslint-disable-next-line @typescript-eslint/no-floating-promises
       fetchData();
     }
-  }, [providerNetwork]);
+  }, [isConnected]);
 
   useEffect(() => {
     createListOfNetworks();
@@ -200,7 +209,7 @@ export const Dashboard = () => {
 
   return (
     <>
-      { isWalletConnected ? (
+      { isConnected ? (
         <Box
           className={ classnames(st.wrapper, "c-wrap") }
           mt={ 5 }
@@ -236,8 +245,8 @@ export const Dashboard = () => {
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
           actionName="Connect Wallet"
-          loading={ isWalletLoading }
-          onClick={ connect }
+          loading={ connectIsLoading }
+          onClick={ connectWallet }
         />
       ) }
     </>
