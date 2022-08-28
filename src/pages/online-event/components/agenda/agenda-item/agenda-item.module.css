@@ -60,6 +60,7 @@
 
 .avatar-wrapper {
   width: 70px;
+  min-width: 70px;
   height: 70px;
   margin-right: 20px;
   overflow: hidden;
@@ -74,7 +75,7 @@
   color: var(--color-w1);
   font-weight: 500;
   font-size: 24px;
-  line-height: 56px;
+  line-height: 30px;
 }
 
 .speakers-position {
@@ -86,10 +87,13 @@
 }
 
 @media screen and (min-width: 1280px) {
+  .top-wrapper {
+    width: 40%;
+  }
+
   .item {
     padding: 20px;
     display: flex;
-    justify-content: space-between;
   }
 
   .item:not(:last-child) {
@@ -105,6 +109,7 @@
   }
 
   .speakers-list {
+    flex: 1;
     display: flex;
   }
 

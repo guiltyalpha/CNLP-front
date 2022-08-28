@@ -1,11 +1,13 @@
-import { useEffect,  useRef } from "react";
+import OneSignal from "react-onesignal";
+import { useEffect, useRef } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import { isDesktop } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 
-import { WalletContext } from "@context";
+import { pageName } from "@services";
+
+import { WagmiContext, AnalyticsContext } from "@context";
 import { RootState } from "@store";
 
 import {
@@ -30,28 +32,71 @@ import {
   Header,
   Loader,
   Footer,
-  // Banner,
+  Banner,
   CookiePopup,
+  WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
+
+let firstTime = true;
 
 export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const isInitialLoading = useContextSelector(WalletContext, state => state.isInitialLoading);
+  const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
+  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
+
   const app = useSelector((state: RootState) => state.app);
+
+  const sendAnalityc = async () => {
+    if(firstTime && getUserData && sendAnalyticsData) {
+      const data = await getUserData();
+
+      sendAnalyticsData({ ...data, type: "Page Visit", currentPageName: pageName(location.pathname) });
+
+      firstTime = false;
+
+      return;
+    }
+
+    if(sendAnalyticsData) {
+      sendAnalyticsData({ type: "Page Visit", currentPageName: pageName(location.pathname) });
+    }
+  };
 
   useEffect(() => {
     if(scrollTo.current && isInitialLoading) {
       (scrollTo as any).current(0);
     }
+
+    sendAnalityc();
   }, [location]);
 
   useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
+
+  useEffect(() => {
+    (async () => {
+      if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
+        await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
+
+        OneSignal.on("subscriptionChange", async (isSubscribed) => {
+          if(isSubscribed) {
+            const userId = await OneSignal.getUserId();
+
+            if(sendAnalyticsData) {
+              sendAnalyticsData({ type: "Push Notification Subs", pushNotofocationId: userId });
+            }
+          }
+        });
+      }
+    })();
+  }, []);
 
   return (
     <>
@@ -62,7 +107,8 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          {/* { !app.isBunnerClosed && <Banner/> } */}
+          { !app.isBunnerClosed && <Banner /> }
+          <WalletsPopup />
 
           <Header />
 
@@ -85,12 +131,14 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
-                    {/* <Route path="/online-meetup" element={ <OnlineEvent /> } /> */}
-                    {/* <Route path="/about-us" element={ <AboutUs />} /> */}
+                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                    <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />
                   </Routes>
+
+                  {/* <p className="c-font-color">{ JSON.stringify(analyticsData, null, 2) }</p> */}
 
                   { !location.pathname.includes("whitelisting") && <Footer /> }
                 </div>

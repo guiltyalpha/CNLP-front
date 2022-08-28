@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
 import { Button, SocialMedia, Status, Image } from "@components";
-import { WalletContext } from "@context";
+import { WagmiContext } from "@context";
 import { IProjectData } from "@models";
 
 import st from "../../projects.module.css";
@@ -15,7 +15,7 @@ type Props = {
 export const Header = ({
   projectData,
 }: Props) => {
-  const networks = useContextSelector(WalletContext, state => state.networks);
+  const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const network = useMemo(() => {
     if(!networks) {

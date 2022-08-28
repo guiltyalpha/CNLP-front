@@ -16,7 +16,7 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { Web3ModalProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider } from "@context";
 
 import { store } from "@store";
 import { LoggerService } from "./services";
@@ -37,7 +37,7 @@ const theme = createTheme({
   },
 });
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
+if (process.env.REACT_APP_ENVIRONMENT === "prod") {
   if(process && process.env && process.env.REACT_APP_GTAG) {
     install(process.env.REACT_APP_GTAG);
   }
@@ -47,9 +47,7 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRO
 
     TagManager.initialize({ gtmId });
   }
-}
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod") {
   if(process && process.env && process.env.REACT_APP_HJID) {
     const hjid = +process.env.REACT_APP_HJID;
 
@@ -72,15 +70,17 @@ const rootElement = document.getElementById("root") as HTMLElement;
 const root = createRoot(rootElement!);
 
 root.render(
-  <Web3ModalProvider>
-    <Provider store={ store }>
-      <ThemeProvider theme={ theme }>
-        <BrowserRouter>
-          <App/>
-        </BrowserRouter>
-      </ThemeProvider>
-    </Provider>
-  </Web3ModalProvider>
+  <WagmiProvider>
+    <AnalyticsProvider>
+      <Provider store={ store }>
+        <ThemeProvider theme={ theme }>
+          <BrowserRouter>
+            <App/>
+          </BrowserRouter>
+        </ThemeProvider>
+      </Provider>
+    </AnalyticsProvider>
+  </WagmiProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function
