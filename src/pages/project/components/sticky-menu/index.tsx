@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
+import { isDesktop, isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { providers as etherProvider, utils, Contract } from "ethers";
@@ -826,7 +827,7 @@ export const StickyMenu = ({
             && !isSaleEnded
             && (
               <Box mt={ "auto" }>
-                { buttonName !== "..." && (
+                { (isDesktop || isMobile && buttonName === SUBMIT_BUTTON_NAMES.APPLY_NOW) && buttonName !== "..." && (
                   <Button
                     className="c-full-width"
                     style={ buttonStyle[buttonName] || "primary" }

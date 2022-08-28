@@ -38,6 +38,7 @@ import {
 } from "@components";
 
 import st from "./app.module.css";
+import { isDesktop } from "react-device-detect";
 
 let firstTime = true;
 
@@ -73,30 +74,30 @@ export const App = () => {
       (scrollTo as any).current(0);
     }
 
-    sendAnalityc();
+    // sendAnalityc();
   }, [location]);
 
   useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
-  useEffect(() => {
-    (async () => {
-      if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
-        await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
+  // useEffect(() => {
+  //   (async () => {
+  //     if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
+  //       await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
-        OneSignal.on("subscriptionChange", async (isSubscribed) => {
-          if(isSubscribed) {
-            const userId = await OneSignal.getUserId();
+  //       OneSignal.on("subscriptionChange", async (isSubscribed) => {
+  //         if(isSubscribed) {
+  //           const userId = await OneSignal.getUserId();
 
-            if(sendAnalyticsData) {
-              sendAnalyticsData({ type: "Push Notification Subs", pushNotofocationId: userId });
-            }
-          }
-        });
-      }
-    })();
-  }, []);
+  //           if(sendAnalyticsData) {
+  //             sendAnalyticsData({ type: "Push Notification Subs", pushNotofocationId: userId });
+  //           }
+  //         }
+  //       });
+  //     }
+  //   })();
+  // }, []);
 
   return (
     <>
@@ -107,8 +108,8 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !app.isBunnerClosed && <Banner /> }
-          <WalletsPopup />
+          {/* { !app.isBunnerClosed && <Banner /> } */}
+          {/* <WalletsPopup /> */}
 
           <Header />
 
@@ -131,8 +132,8 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
-                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
-                    <Route path="/about-us" element={ <AboutUs />} />
+                    {/* <Route path="/online-meetup" element={ <OnlineEvent /> } /> */}
+                    {/* <Route path="/about-us" element={ <AboutUs />} /> */}
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />

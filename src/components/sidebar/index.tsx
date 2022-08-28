@@ -40,6 +40,16 @@ export const Sidebar = () => {
 
   useEffect(() => {
     defineOpenedMenu(location.pathname);
+
+    if (isMobile) {
+      const newMenu = [...MENU];
+      const fromIndex = newMenu.findIndex((item) => item.id === EPATH_IDS.DASHBOARD);
+      const toIndex = fromIndex + 1;
+      const element = newMenu.splice(fromIndex, 1)[0];
+
+      newMenu.splice(toIndex, 0, element);
+      setMenu(newMenu);
+    }
   }, [location.pathname]);
 
   return (
@@ -75,7 +85,7 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={ st.footer }>
-        <Wallet />
+        {/* <Wallet /> */}
 
         <div className={ st["footer-bord"] }>
           <div className={ st["footer-content"] }>

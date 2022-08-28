@@ -155,11 +155,28 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
-    if(isMobile) {
-      connect({ connector: connectors[1], chainId: 97 });
-    } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    if(window && !window.ethereum) {
+      //@ts-ignore
+      if(!window.r) {
+        window.open("https://metamask.io/download/", "_blank")?.focus();
+
+        //@ts-ignore
+        window.r = true;
+
+        return;
+      } else {
+        location.reload();
+
+        return;
+      }
     }
+
+    connect({ connector: connectors[0], chainId: 97 });
+    // if(isMobile) {
+    //   connect({ connector: connectors[1], chainId: 97 });
+    // } else {
+    //   dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    // }
   };
 
   useEffect(() => {
