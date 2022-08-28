@@ -29,7 +29,7 @@ export const AnalyticsProvider = ({ children }: any) => {
   const sendAnalyticsData = async (data: IAnalyticsData) => {
     console.log(userIdentify);
 
-    if(!userIdentify) {
+    if(!userIdentify || !process.env.REACT_APP_GTAG) {
       return;
     }
 
