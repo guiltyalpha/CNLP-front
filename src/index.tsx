@@ -16,7 +16,7 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { Web3ModalProvider, AnalyticsProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider } from "@context";
 
 import { store } from "@store";
 import { LoggerService } from "./services";
@@ -70,7 +70,7 @@ const rootElement = document.getElementById("root") as HTMLElement;
 const root = createRoot(rootElement!);
 
 root.render(
-  <Web3ModalProvider>
+  <WagmiProvider>
     <AnalyticsProvider>
       <Provider store={ store }>
         <ThemeProvider theme={ theme }>
@@ -80,7 +80,7 @@ root.render(
         </ThemeProvider>
       </Provider>
     </AnalyticsProvider>
-  </Web3ModalProvider>
+  </WagmiProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

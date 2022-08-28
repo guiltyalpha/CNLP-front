@@ -1,11 +1,9 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
-import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { providers as etherProvider, utils, Contract } from "ethers";
-
-import { WalletContext } from "@context";
+import { useConnect, useAccount, useNetwork } from "wagmi";
 
 import { ProjectService } from "@services";
 import { IButtonType, IProjectSale, ISaleData, IWalletTokenData, IProject } from "@models";
@@ -53,6 +51,7 @@ type Props = {
   isSaleEnded: boolean
   isSubscribeAbsent: boolean
   saleData: ISaleData
+  switchNetworkIsLoading: boolean
 
   project: IProject
   sale: IProjectSale
@@ -76,7 +75,7 @@ export const StickyMenu = ({
   isSaleEnded,
   isSubscribeAbsent,
   saleData,
-
+  switchNetworkIsLoading,
 
   project,
   sale,
@@ -92,13 +91,9 @@ export const StickyMenu = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const isWalletLoading = useContextSelector(WalletContext, state => state.isWalletLoading);
-  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
-  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
-  const isSwitchNetworkLoading = useContextSelector(WalletContext, state => state.isSwitchNetworkLoading);
-
-  const address = useContextSelector(WalletContext, state => state.address);
-  const network = useContextSelector(WalletContext, state => state.network);
+  const { address, connector, isConnected } = useAccount();
+  const { isLoading: connectIsLoading } = useConnect();
+  const { chain } = useNetwork();
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -118,15 +113,15 @@ export const StickyMenu = ({
   const balanceFontSizeClass = useMemo(() => (goal.length < 13 ? "c-font-32-42" : "c-font-16-22"), [goal]);
 
   const ifDifferentNetwork = useMemo(() => {
-    if(!network) {
+    if(!chain) {
       return true;
     }
 
     // console.log("network.chainId: ", network.chainId);
     // console.log("project.chainId: ", project.chainId);
 
-    return project.chainId !== network.chainId;
-  }, [network, project]);
+    return project.chainId !== chain.id;
+  }, [chain, project]);
 
   const showAllocation = useMemo(() => {
     return availableAllocation >= 0 && tokenInfo.isTokenApproved && totalAllocation !== sale.hardCap;
@@ -155,7 +150,7 @@ export const StickyMenu = ({
     }
 
     if(isWhitelist && isUserApplied) {
-      if(isWalletConnected) {
+      if(isConnected) {
         return SUBMIT_BUTTON_NAMES.APPLIED;
       } else {
         return SUBMIT_BUTTON_NAMES.APPLY_NOW;
@@ -167,7 +162,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist && isUserApplied) {
-      if(isWalletConnected) {
+      if(isConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -179,7 +174,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist) {
-      if(isWalletConnected) {
+      if(isConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -196,7 +191,7 @@ export const StickyMenu = ({
       }
 
       if(isSubscribeAbsent || isUserApplied) {
-        if(isWalletConnected) {
+        if(isConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -208,7 +203,7 @@ export const StickyMenu = ({
       }
 
       if(!isUserApplied) {
-        if(isWalletConnected) {
+        if(isConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -218,7 +213,7 @@ export const StickyMenu = ({
           return SUBMIT_BUTTON_NAMES.CONNECT_WALLET;
         }
       } else {
-        if(isWalletConnected) {
+        if(isConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -248,8 +243,13 @@ export const StickyMenu = ({
   ]);
 
   const isButtonLoading = useMemo(() => {
-    // console.log("isWalletLoading: ", isWalletLoading);
-    if(isWalletLoading) {
+    // console.log("connectIsLoading: ", connectIsLoading);
+    if(connectIsLoading) {
+      return true;
+    }
+
+    // console.log("switchNetworkLoading: ", switchNetworkLoading);
+    if(switchNetworkIsLoading) {
       return true;
     }
 
@@ -267,18 +267,13 @@ export const StickyMenu = ({
       return true;
     }
 
-    // console.log("switchNetworkLoading: ", switchNetworkLoading);
-    if(isSwitchNetworkLoading) {
-      return true;
-    }
-
     return false;
   }, [
-    isWalletLoading,
+    connectIsLoading,
     loading,
     tokenInfo,
     approveLoading,
-    isSwitchNetworkLoading,
+    switchNetworkIsLoading,
   ]);
 
   const isButtonDisabled = useMemo(() => {
@@ -360,6 +355,7 @@ export const StickyMenu = ({
     currencyInputValue,
     isStickyMenuInvalid,
     availableAllocation,
+    switchNetworkIsLoading,
   ]);
 
   const showCalculator = useMemo(() => {
@@ -515,10 +511,6 @@ export const StickyMenu = ({
       }
     } catch (error) {
       LoggerService.error("Failed refreshAccountAvailableAllocation", error);
-
-      // setTimeout(() => {
-      //   refreshAccountAvailableAllocation();
-      // }, 5000);
     }
   };
 
@@ -534,7 +526,10 @@ export const StickyMenu = ({
     setLoading(true);
     const value = tokenInputValue.replace(",", "");
 
-    const provider = new etherProvider.Web3Provider(web3ModalProvider);
+    const proxy = await connector?.getProvider();
+    // console.log("proxe: ", proxy);
+
+    const provider = new etherProvider.Web3Provider(proxy);
 
     try {
       const signatureData = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
@@ -630,7 +625,7 @@ export const StickyMenu = ({
   };
 
   useEffect(() => {
-    if (!network || !isSale) {
+    if (!chain || !isSale) {
       return;
     }
 
@@ -644,7 +639,7 @@ export const StickyMenu = ({
     // console.log("isSale:", isSale);
     // console.log("buttonName:", buttonName);
 
-    if (projectContract && network?.chainId === project.chainId && buttonName !== "...") {
+    if (projectContract && chain.id === project.chainId && buttonName !== "...") {
       refreshAccountAvailableAllocation();
       refreshTotalAllocation(projectContract, sale.id, sale.precision);
 
@@ -656,7 +651,7 @@ export const StickyMenu = ({
         HelperService.clearIntervalTimer(intervalId);
       }
     };
-  }, [network, projectContract]);
+  }, [chain, projectContract]);
 
   useEffect(() => {
     setTotalAllocation(sale.fulfilledAllocation);

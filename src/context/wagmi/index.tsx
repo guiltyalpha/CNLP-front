@@ -1,0 +1,188 @@
+import { useEffect, useState } from "react";
+import { createContext } from "use-context-selector";
+import { providers as etherProvider, utils, Contract } from "ethers";
+
+import { Chain, chain, WagmiConfig, createClient, defaultChains, configureChains } from "wagmi";
+import { infuraProvider } from "wagmi/providers/infura";
+import { jsonRpcProvider } from "wagmi/providers/jsonRpc";
+
+import { MetaMaskConnector } from "wagmi/connectors/metaMask";
+import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
+
+import { INetwork, INetworkData, INetworkChangeStatus, IWalletTokenData } from "@models";
+import { LoggerService, NetworksService, HelperService } from "@services";
+
+export const WagmiContext = createContext<Partial<IWagmiContext>>({});
+
+export interface IWagmiContext {
+  isInitialLoading: boolean
+  networks: INetwork[]
+
+  approveToken: (provider: any, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number) => Promise<string | null>
+  checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
+}
+
+// Example:
+// const avalancheChain: Chain = {
+//   id: 43_114,
+//   name: 'Avalanche',
+//   network: 'avalanche',
+//   nativeCurrency: {
+//     decimals: 18,
+//     name: 'Avalanche',
+//     symbol: 'AVAX',
+//   },
+//   rpcUrls: {
+//     default: 'https://api.avax.network/ext/bc/C/rpc',
+//   },
+//   blockExplorers: {
+//     default: { name: 'SnowTrace', url: 'https://snowtrace.io' },
+//   },
+//   testnet: false,
+// }
+
+const bscTestChain: Chain = {
+  id: 97,
+  name: "Binance Smart Chain",
+  network: "BSC_TEST",
+  rpcUrls: {
+    default: "https://data-seed-prebsc-1-s3.binance.org:8545/",
+  },
+  blockExplorers: {
+    default: { name: "etherscan", url: "https://testnet.bscscan.com" },
+  },
+  testnet: true,
+};
+
+const { chains, provider, webSocketProvider } = configureChains(
+  [chain.rinkeby, bscTestChain],
+  [
+    infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID }),
+    jsonRpcProvider({
+      priority: 1,
+      rpc: (chain) => {
+        if (chain.id !== bscTestChain.id) {
+          return null;
+        }
+
+        return { http: chain.rpcUrls.default };
+      },
+    }),
+  ]
+);
+
+export const client = createClient({
+  autoConnect: false,
+  connectors: [
+    new MetaMaskConnector({ chains }),
+    new WalletConnectConnector({
+      chains,
+      options: {
+        qrcode: true,
+      },
+    }),
+  ],
+  provider,
+  webSocketProvider,
+});
+
+export const WagmiProvider = ({ children }: any) => {
+  const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
+  const [networks, setNetworks] = useState<INetwork[]>([]);
+
+  const getNetworks = async() => {
+    try {
+      const networks = await NetworksService.getNetworks();
+
+      setNetworks(networks);
+    } catch (error) {
+      LoggerService.log("Networks error");
+    } finally {
+      setIsInitialLoading(true);
+    }
+  };
+
+  const approveToken = async (provider: any, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number): Promise<string | null> => {
+    const signer = provider.getSigner();
+
+    const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
+    const decimals = await contract.decimals();
+
+    const bigNum = utils.parseUnits(amount.toString(), decimals);
+    const value = utils.hexlify(bigNum);
+
+    let transaction;
+
+    try {
+      transaction = await contract.approve(projectAddress, value);
+    } catch (error) {
+      LoggerService.error("Error during approving tokens", error);
+
+      return null;
+    }
+
+    return transaction.hash;
+  };
+
+  const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
+    // console.log("allowanceContract: ", allowanceContract);
+    // console.log("projectData.project.projectAddress: ", projectAddress);
+    // console.log("projectData.allowance: ", amount);
+    // console.log("address: ", userAddress);
+
+    try {
+      // token address
+      const balance = await allowanceContract.balanceOf(userAddress);
+      // console.log("balance: ", balance);
+
+      const decimals = await allowanceContract.decimals();
+      // console.log("decimals: ", decimals);
+
+      const value = utils.formatUnits(balance, decimals);
+      // console.log("value: ", value);
+
+      // client address, smart contract
+      const allowance = await allowanceContract.allowance(userAddress, projectAddress);
+      // console.log("allowance: ", allowance);
+
+      const allowanceValue = utils.formatUnits(allowance, decimals);
+      // console.log("allowanceValue: ", allowanceValue);
+
+      const allowanceNumber = HelperService.toNumber(allowanceValue);
+      // console.log("allowanceNumber: ", allowanceNumber);
+
+      const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
+      // console.log("isTokenApproved: ", isTokenApproved);
+
+      return {
+        balance: HelperService.toNumber(value),
+        isTokenApproved,
+        decimals,
+      };
+    } catch (error) {
+      LoggerService.error("Failed during checkAllowance:", error);
+
+      return null;
+    }
+  };
+
+  useEffect(() => {
+    getNetworks();
+  }, []);
+
+  const value = {
+    isInitialLoading,
+    networks,
+
+    approveToken,
+    checkAllowance,
+  };
+
+  return (
+    <WagmiConfig client={ client }>
+      <WagmiContext.Provider value={ value }>
+        { children }
+      </WagmiContext.Provider>
+    </WagmiConfig>
+  );
+};

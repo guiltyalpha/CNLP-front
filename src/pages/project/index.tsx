@@ -1,15 +1,18 @@
 import { useEffect, useMemo, useState, useRef } from "react";
+import classnames from "classnames";
+import { Box } from "@mui/material";
+import { DateTime } from "luxon";
+import { useDispatch } from "react-redux";
 import { isDesktop, isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
-import classnames from "classnames";
-import { Box } from "@mui/material";
-import { DateTime } from "luxon";
+import { useConnect, useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 
+import { updateWalletPopupOpen } from "@store/reducers";
 import { LoggerService, ProjectService, WhitelistingService } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
-import { WalletContext } from "@context";
+import { WagmiContext } from "@context";
 import { Loader } from "@components";
 
 import { StickyMenu } from "./components/sticky-menu";
@@ -22,17 +25,18 @@ export const Project = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
 
-  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
-  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
-  const address = useContextSelector(WalletContext, state => state.address);
-  const network = useContextSelector(WalletContext, state => state.network);
+  const dispatch = useDispatch();
 
-  const connectWallet = useContextSelector(WalletContext, state => state.connectWallet);
-  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
-  const approveToken = useContextSelector(WalletContext, state => state.approveToken);
-  const checkAllowance = useContextSelector(WalletContext, state => state.checkAllowance);
+  const { address, connector, isConnected } = useAccount();
+  const { chain } = useNetwork();
+  const { connect, connectors } = useConnect();
+  const { switchNetworkAsync } = useSwitchNetwork();
+
+  const approveToken = useContextSelector(WagmiContext, state => state.approveToken);
+  const checkAllowance = useContextSelector(WagmiContext, state => state.checkAllowance);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [switchNetworkIsLoading, setSwitchNetworkIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
 
   const [projectData, setProjectData] = useState<IProjectData | null>(null);
@@ -301,7 +305,10 @@ export const Project = () => {
     try {
       setApproveLoading(true);
 
-      const provider = new etherProvider.Web3Provider(web3ModalProvider);
+      const proxy = await connector?.getProvider();
+      // console.log("proxe: ", proxy);
+
+      const provider = new etherProvider.Web3Provider(proxy);
 
       if(provider && projectData && projectData.project.projectCurrencyAddress && projectCurrencyAbi && approveToken) {
         const transactionHash = await approveToken(provider, projectCurrencyAbi, projectData.project.projectCurrencyAddress, projectData.project.projectAddress, projectData.allowance);
@@ -381,8 +388,11 @@ export const Project = () => {
 
   const setupProjectContract = async (projectChainId: number, projectAddress: string, isNFT: boolean) => {
     try {
-      const provider = new etherProvider.Web3Provider(web3ModalProvider, projectChainId);
-      // console.log("project networkProvider:", networkProvider);
+      const proxy = await connector?.getProvider();
+      // console.log("proxe: ", proxy);
+
+      const provider = new etherProvider.Web3Provider(proxy, projectChainId);
+      // console.log("project provider:", provider);
 
       const abiData = await ProjectService.getAbi(isNFT ? "erc721" : "erc20");
       // console.log("abiData:", abiData);
@@ -396,14 +406,17 @@ export const Project = () => {
     }
   };
 
-  const setupAllowanceContract = (projectChainId: number, projectCurrencyAddress: string | null) => {
+  const setupAllowanceContract = async (projectChainId: number, projectCurrencyAddress: string | null) => {
     if(!address) {
       return;
     }
 
     try {
       if(projectData && projectCurrencyAddress && projectCurrencyAbi && address) {
-        const provider = new etherProvider.Web3Provider(web3ModalProvider, projectChainId);
+        const proxy = await connector?.getProvider();
+        // console.log("proxe: ", proxy);
+
+        const provider = new etherProvider.Web3Provider(proxy , projectChainId);
         // console.log("project networkProvider:", networkProvider);
 
         const signer = provider.getSigner(address);
@@ -419,18 +432,20 @@ export const Project = () => {
     }
   };
 
-  // TODO update this logic
   const switchNetwork = async () => {
-    if(!network) {
+    if(!chain) {
       return;
     }
 
     try {
-      if(projectData && network.chainId && checkNetwork) {
-        await checkNetwork(projectData.project.chainId, network.chainId, web3ModalProvider);
+      if(projectData && switchNetworkAsync) {
+        setSwitchNetworkIsLoading(true);
+        await switchNetworkAsync(projectData.project.chainId);
       }
     } catch (error) {
       LoggerService.error("Failed during switchNetwork", error);
+    } finally {
+      setSwitchNetworkIsLoading(false);
     }
   };
 
@@ -481,17 +496,29 @@ export const Project = () => {
     }
   };
 
+  const connectWallet = () => {
+    if(!projectData) {
+      return;
+    }
+
+    if(isMobile) {
+      connect({ connector: connectors[1], chainId: projectData?.project.chainId });
+    } else {
+      dispatch(updateWalletPopupOpen({ status: true, chainId: projectData?.project.chainId }));
+    }
+  };
+
   useEffect(() => {
-    if(allowanceContract && projectData && network && address && projectData.project.chainId === network.chainId) {
+    if(allowanceContract && projectData && chain && address && projectData.project.chainId === chain.id) {
       handleCheckAllowance();
     }
   }, [allowanceContract]);
 
   useEffect(() => {
-    if(isWalletConnected && network && projectData && isSale) {
+    if(isConnected && chain && projectData && isSale) {
       setupContracts();
     }
-  }, [isWalletConnected, network, projectData]);
+  }, [isConnected, chain, projectData]);
 
   useEffect(() => {
     id ? getProjectData(id) : () => {
@@ -541,6 +568,7 @@ export const Project = () => {
                           isSaleEnded={ isSaleEnded }
                           isSubscribeAbsent={ isSubscribeAbsent }
                           saleData={ saleData }
+                          switchNetworkIsLoading={ switchNetworkIsLoading }
                           projectLinkTitle={ id }
                           project={ projectData.project }
                           projectContract={ projectContract }
@@ -582,6 +610,7 @@ export const Project = () => {
                           isSaleEnded={ isSaleEnded }
                           isSubscribeAbsent={ isSubscribeAbsent }
                           saleData={ saleData }
+                          switchNetworkIsLoading={ switchNetworkIsLoading }
                           projectLinkTitle={ id }
                           project={ projectData.project }
                           projectContract={ projectContract }
@@ -632,6 +661,7 @@ export const Project = () => {
                       isSaleEnded={ isSaleEnded }
                       isSubscribeAbsent={ isSubscribeAbsent }
                       saleData={ saleData }
+                      switchNetworkIsLoading={ switchNetworkIsLoading }
                       projectLinkTitle={ id }
                       project={ projectData.project }
                       projectContract={ projectContract }

@@ -1,2 +1,3 @@
-export * from "./provider";
+export * from "./wagmi";
 export * from "./analytics";
+

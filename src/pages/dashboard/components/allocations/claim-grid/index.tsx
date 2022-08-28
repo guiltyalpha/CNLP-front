@@ -1,12 +1,10 @@
-
 import { useEffect, useRef, useMemo, useState } from "react";
-import { providers as etherProvider, Contract } from "ethers";
-import { useContextSelector } from "use-context-selector";
+import { providers, Contract } from "ethers";
 import { Box, CircularProgress, Grid } from "@mui/material";
+import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 
 import { DateService, HelperService, DashboardService, LoggerService } from "@services";
 import { INetwork, IAllocation, IButtonRenamingData, IStatusAllocation } from "@models";
-import { WalletContext } from "@context";
 import { Card, Link } from "@components";
 
 import { ClaimButton } from "./claim-button";
@@ -36,11 +34,9 @@ export const ClaimGrid = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const web3ModalProvider = useContextSelector(WalletContext, state => state.web3ModalProvider);
-  const address = useContextSelector(WalletContext, state => state.address);
-  const providerNetwork = useContextSelector(WalletContext, state => state.network);
-
-  const checkNetwork = useContextSelector(WalletContext, state => state.checkNetwork);
+  const { address, connector } = useAccount();
+  const { chain } = useNetwork();
+  const { switchNetworkAsync } = useSwitchNetwork();
 
   const [isSameNetwork, setIsSameNetwork] = useState<boolean>();
   const [loading, setLoading] = useState<boolean>(false);
@@ -50,28 +46,21 @@ export const ClaimGrid = ({
   const isActiveTab = useMemo(() => (type === "active"), [type]);
 
   const onSwitchNetworkClick = async () => {
-    if(!providerNetwork || !providerNetwork.chainId || !checkNetwork) {
+    if(!chain || !switchNetworkAsync) {
       return;
     }
 
     setLoading(true);
 
     try {
-      const status = await checkNetwork(chainId, providerNetwork.chainId, web3ModalProvider);
-      setIsSameNetwork(status !== "rejected");
+      await switchNetworkAsync(chain.id);
+
+      setIsSameNetwork(true);
       setLoading(false);
     } catch (error) {
       LoggerService.error("Error during switching network", error);
       setLoading(false);
     }
-  };
-
-  const resetButtonName = (saleId: string) => {
-    setTimeout(() => {
-      if(componentMounted.current) {
-        setButtonRenamingData({ name: defaultButtonName, saleId });
-      }
-    }, 5000);
   };
 
   const onClaimed = async (allocation: IAllocation) => {
@@ -80,7 +69,10 @@ export const ClaimGrid = ({
     }
 
     try {
-      const provider = new etherProvider.Web3Provider(web3ModalProvider);
+      const proxy = await connector?.getProvider();
+      // console.log("proxe: ", proxy);
+
+      const provider = new providers.Web3Provider(proxy);
       const signer = provider.getSigner(address);
       const contract = new Contract(allocation.projectAddress, projectAbi, signer);
 
@@ -113,6 +105,14 @@ export const ClaimGrid = ({
     }
   };
 
+  const resetButtonName = (saleId: string) => {
+    setTimeout(() => {
+      if(componentMounted.current) {
+        setButtonRenamingData({ name: defaultButtonName, saleId });
+      }
+    }, 5000);
+  };
+
   const requestFailed = (saleId: string, error?: any) => {
     if(componentMounted.current) {
       setSaleInProgress(null);
@@ -128,14 +128,14 @@ export const ClaimGrid = ({
   };
 
   useEffect(() => {
-    if (!address && !providerNetwork) {
+    if (!chain) {
       return;
     }
 
-    if(componentMounted.current && providerNetwork) {
-      setIsSameNetwork(providerNetwork.chainId === chainId);
+    if(componentMounted.current) {
+      setIsSameNetwork(chain.id === chainId);
     }
-  }, [providerNetwork]);
+  }, [chain]);
 
   useEffect(() => {
     return () => {
@@ -177,7 +177,6 @@ export const ClaimGrid = ({
                             className="c-full-width"
                             buttonRenamingData={ ButtonRenamingData }
                             saleInProgress={ saleInProgress }
-                            // eslint-disable-next-line @typescript-eslint/no-misused-promises
                             onClick={ onClaimed }
                           />
                         </Box>
@@ -196,7 +195,6 @@ export const ClaimGrid = ({
                             className="c-pointer"
                             style={ { color: "var(--text-color-2)" } }
                             underline="always"
-                            // eslint-disable-next-line @typescript-eslint/no-misused-promises
                             onClick={ () => onSwitchNetworkClick() }
                           >Switch the wallet network</Link>
 

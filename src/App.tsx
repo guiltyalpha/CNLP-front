@@ -7,7 +7,7 @@ import { useContextSelector } from "use-context-selector";
 
 import { pageName } from "@services";
 
-import { WalletContext, AnalyticsContext } from "@context";
+import { WagmiContext, AnalyticsContext } from "@context";
 import { RootState } from "@store";
 
 import {
@@ -34,6 +34,7 @@ import {
   Footer,
   Banner,
   CookiePopup,
+  WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
@@ -44,7 +45,7 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const isInitialLoading = useContextSelector(WalletContext, state => state.isInitialLoading);
+  const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
   const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
@@ -106,7 +107,8 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !app.isBunnerClosed && <Banner/> }
+          { !app.isBunnerClosed && <Banner /> }
+          <WalletsPopup />
 
           <Header />
 

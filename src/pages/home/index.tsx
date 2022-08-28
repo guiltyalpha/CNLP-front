@@ -4,7 +4,7 @@ import { useContextSelector } from "use-context-selector";
 import { LoggerService, HelperService, HomeService } from "@services";
 import { IProjects, IHeroSectionData, IPartner } from "@models";
 import { Loader, Button } from "@components";
-import { WalletContext } from "@context";
+import { WagmiContext } from "@context";
 
 import { TopSection } from "./components/top-section";
 import { ApplySection } from "./components/apply-section";
@@ -16,7 +16,7 @@ import { Partners } from "./components/partners";
 export const Home = () => {
   const componentMounted = useRef(true);
 
-  const networks = useContextSelector(WalletContext, state => state.networks);
+  const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[] | null>(null);
@@ -60,35 +60,39 @@ export const Home = () => {
     };
   }, []);
 
-  return !isLoaded ? (
-    <Loader />
-  ) : (
-    <div>
-      <TopSection/>
+  return (
+    <>
+      { !isLoaded ? (
+        <Loader />
+      ) : (
+        <div>
+          <TopSection/>
 
-      { heroSection && heroSection.length > 0 && <HeroSections data={ heroSection }/> }
+          { heroSection && heroSection.length > 0 && <HeroSections data={ heroSection }/> }
 
-      { liveProjects && liveProjects.length > 0 && <ProjectGrid projects={ liveProjects } title="Live"/> }
+          { liveProjects && liveProjects.length > 0 && <ProjectGrid projects={ liveProjects } title="Live"/> }
 
-      { upcomingProjects && upcomingProjects.length > 0 && (
-        <ProjectGrid
-          projects={ upcomingProjects }
-          title="Upcoming projects"
-          nav={
-            <Button
-              style="link"
-              href="/launcher"
-              target="_self"
-            >See all</Button>
-          }
-        />
+          { upcomingProjects && upcomingProjects.length > 0 && (
+            <ProjectGrid
+              projects={ upcomingProjects }
+              title="Upcoming projects"
+              nav={
+                <Button
+                  style="link"
+                  href="/launcher"
+                  target="_self"
+                >See all</Button>
+              }
+            />
+          ) }
+
+          { partners && partners.length > 0 && <Partners partners={ partners } /> }
+
+          <FAQsSection />
+
+          <ApplySection />
+        </div>
       ) }
-
-      { partners && partners.length > 0 && <Partners partners={ partners } /> }
-
-      <FAQsSection />
-
-      <ApplySection />
-    </div>
+    </>
   );
 };
