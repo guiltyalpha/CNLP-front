@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import { isDesktop } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 
-import { WalletContext } from "@context";
+import { WagmiContext } from "@context";
 import { RootState } from "@store";
 
 import {
@@ -32,6 +32,7 @@ import {
   Footer,
   // Banner,
   CookiePopup,
+  WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
@@ -40,7 +41,7 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const isInitialLoading = useContextSelector(WalletContext, state => state.isInitialLoading);
+  const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const app = useSelector((state: RootState) => state.app);
 
   useEffect(() => {
@@ -62,7 +63,8 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          {/* { !app.isBunnerClosed && <Banner/> } */}
+          {/* { !app.isBunnerClosed && <Banner /> } */}
+          <WalletsPopup />
 
           <Header />
 

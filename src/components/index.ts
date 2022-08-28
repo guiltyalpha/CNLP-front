@@ -1,3 +1,4 @@
+export { WalletsPopup } from "./wallets-popup";
 export { Subscription } from "./subscription";
 export { SocialMedia } from "./social-media";
 export { CookiePopup } from "./cookie-popup";

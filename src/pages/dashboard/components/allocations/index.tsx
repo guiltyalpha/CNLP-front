@@ -1,10 +1,9 @@
 import React from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
+import { useAccount } from "wagmi";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
 import { Select, Button } from "@components";
-import { WalletContext } from "@context";
 
 import { Placeholder } from "./placeholder";
 import { ClaimGrid } from "./claim-grid";
@@ -44,11 +43,11 @@ export const Allocations = ({
   handleNetworkChange,
   setActiveChainFilterStatus,
 }: Props) => {
-  const isWalletConnected = useContextSelector(WalletContext, state => state.isWalletConnected);
+  const { isConnected } = useAccount();
 
   return (
     <>
-      { isWalletConnected && (
+      { isConnected && (
         <>
           <section className={ st["items-head"] }>
             <p className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500 c-user-select-none">Your</p>
@@ -65,7 +64,6 @@ export const Allocations = ({
               <Select
                 selectedValue={ selectedChainId }
                 items={ listOfNetworks }
-                // eslint-disable-next-line @typescript-eslint/no-misused-promises
                 onSelected={ (newNetworkId) => handleNetworkChange(newNetworkId) }
                 isLoaded={ dataLoaded }
                 accessor={ networkSelect }
@@ -86,7 +84,6 @@ export const Allocations = ({
               chainId={ chainId }
               projectAbi={ projectAbi }
               network={ network }
-              // eslint-disable-next-line @typescript-eslint/no-misused-promises
               onSuccess={ () => fetchData() }
             />
           ) }
@@ -111,7 +108,6 @@ export const Allocations = ({
 
                   <Button
                     style="primary"
-                    // eslint-disable-next-line @typescript-eslint/no-misused-promises
                     onClick={ () => fetchData() }
                   >Try again</Button>
                 </>
