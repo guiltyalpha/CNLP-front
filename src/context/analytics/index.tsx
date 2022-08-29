@@ -1,10 +1,9 @@
 import { useMemo, useState } from "react";
 import { createContext } from "use-context-selector";
-import gtag from "ga-gtag";
 import { DateTime } from "luxon";
 import { useAccount } from "wagmi";
 
-import { getCountry, LoggerService, AnalyticsService } from "@services";
+import { getCountry, LoggerService, AnalyticsService, HelperService } from "@services";
 import { IAnalyticsData } from "@models";
 
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
@@ -62,56 +61,31 @@ export const AnalyticsProvider = ({ children }: any) => {
   const getUserData = async () => {
     const lang = window?.navigator?.language || undefined;
     const cookieAG = localStorage.getItem("cookie-AG") || undefined;
+    const cookieGA = HelperService.getCookie("_ga");
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
     const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
     const ipAddress = await ipAddressBody.json();
 
-    return new Promise((res) => {
-      try {
-        gtag("get", process.env.REACT_APP_GTAG, "client_id", function(data: any) {
-          const cookieGA = data;
+    setUserData({
+      cookieAG,
+      cookieGA,
+      lang,
+      timezone,
+      userAgent,
+      ipAddress: ipAddress?.ip,
+      country
+    });
 
-          setUserData({
-            cookieAG,
-            cookieGA,
-            lang,
-            timezone,
-            userAgent,
-            ipAddress: ipAddress?.ip,
-            country
-          });
-
-          res({
-            cookieAG,
-            cookieGA,
-            lang,
-            timezone,
-            userAgent,
-            ipAddress: ipAddress?.ip,
-            country
-          });
-        });
-      } catch (error) {
-        setUserData({
-          cookieAG,
-          lang,
-          timezone,
-          userAgent,
-          ipAddress: ipAddress?.ip,
-          country
-        });
-
-        res({
-          cookieAG,
-          lang,
-          timezone,
-          userAgent,
-          ipAddress: ipAddress?.ip,
-          country
-        });
-      }
+    return ({
+      cookieAG,
+      cookieGA,
+      lang,
+      timezone,
+      userAgent,
+      ipAddress: ipAddress?.ip,
+      country
     });
   };
 
