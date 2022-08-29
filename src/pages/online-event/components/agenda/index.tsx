@@ -30,7 +30,7 @@ export const Agenda = () => {
         Link to Discord group
       </Button>
 
-      <div className={ st["agenda-date"] }>WEDNESDAY, AUGUST.24</div>
+      <div className={ st["agenda-date"] }>WEDNESDAY, SEPTEMBER.7</div>
 
       <ul className={ st["agenda-list"] }>
         { agendaData.map((item: any, index: number) => (
