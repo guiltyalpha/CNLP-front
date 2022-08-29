@@ -14,12 +14,12 @@ import {
   TermsAndCondition,
   PrivacyPolicy,
   Whitelisting,
-  // OnlineEvent,
+  OnlineEvent,
   Shortener,
   Dashboard,
   NotFound,
   Launcher,
-  // AboutUs,
+  AboutUs,
   Project,
   Loyalty,
   Home,
@@ -32,7 +32,7 @@ import {
   Header,
   Loader,
   Footer,
-  // Banner,
+  Banner,
   CookiePopup,
   // WalletsPopup,
 } from "@components";
@@ -116,7 +116,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          {/* { !app.isBunnerClosed && <Banner /> } */}
+          { !app.isBunnerClosed && <Banner /> }
           {/* <WalletsPopup /> */}
 
           <Header />
@@ -140,8 +140,8 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
-                    {/* <Route path="/online-meetup" element={ <OnlineEvent /> } /> */}
-                    {/* <Route path="/about-us" element={ <AboutUs />} /> */}
+                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                    <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />
