@@ -80,7 +80,7 @@ export const speakersData: Speaker[] = [
 export const agendaData: Agenda[] = [
   {
     time: "1 PM - 1:10 PM GMT +2",
-    title: "Introduction",
+    title: "Welcome",
     speakers: [],
   },
   {
