@@ -4,6 +4,7 @@ import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { useAccount } from "wagmi";
 
 import { pageName } from "@services";
 
@@ -45,6 +46,8 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
+  const { address, connector, isConnected } = useAccount();
+
   const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
@@ -70,6 +73,15 @@ export const App = () => {
 
     sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
   };
+
+  useEffect(() => {
+    if(isConnected && sendAnalyticsData) {
+      const walletAddress = address;
+      const walletType = connector?.name;
+
+      sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
+    }
+  }, [isConnected]);
 
   useEffect(() => {
     if(scrollTo.current && isInitialLoading) {

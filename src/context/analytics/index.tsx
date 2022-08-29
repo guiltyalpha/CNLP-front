@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { createContext } from "use-context-selector";
 import gtag from "ga-gtag";
 import { DateTime } from "luxon";
+import { useAccount } from "wagmi";
 
 import { getCountry, LoggerService, AnalyticsService } from "@services";
 import { IAnalyticsData } from "@models";
@@ -18,16 +19,28 @@ export interface IAnalyticsContext {
 export const AnalyticsProvider = ({ children }: any) => {
   const [userData, setUserData] = useState<IAnalyticsData>();
   const [userIdentify, setUserIdentify] = useState<string | undefined>(localStorage.getItem("cookie-AG") || undefined);
+  const { address, connector, isConnected } = useAccount();
 
   const analyticsData: any = useMemo(() => {
+    if(isConnected) {
+      const walletAddress = address;
+      const walletType = connector?.name;
+
+      return {
+        ...userData,
+        cookieAG: userIdentify,
+        walletType,
+        walletAddress,
+      };
+    }
+
     return {
       ...userData,
-      cookieAG: userIdentify
+      cookieAG: userIdentify,
     };
-  }, [userData, userIdentify]);
+  }, [userData, userIdentify, isConnected]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    // console.log(userIdentify);
     console.log("analytics data: ", data);
 
     if(!userIdentify || !process.env.REACT_APP_GTAG) {
