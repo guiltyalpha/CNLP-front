@@ -1,5 +1,5 @@
-import image from "@assets/images/global-event/access.png";
-import image2 from "@assets/images/global-event/hero.png";
+import p4a from "@assets/images/about-us/Img_P4A.png";
+import poa from "@assets/images/about-us/Img_PoA.png";
 
 export interface IAboutDataItem {
   id: number
@@ -88,13 +88,13 @@ export const aboutData: IAboutDataItem[] = [
     icon: "web",
     title: "Pay for Allocation (P4A)",
     description: "Simply stake enough of $ALPHAG tokens to get into an investment tier. The more tokens the higher the tier, the higher the allocation you get.",
-    image: image,
+    image: p4a,
   },
   {
     id: 2,
     icon: "web",
     title: "Proof of Allocation (PoA)",
     description: "A place in a leaderboard of 1000 participants who are able to participle in project launches. The leaderboard gets fixed before the sale, based on simple descending order of tokens staked. Those who made it there, participates in the sales.",
-    image: image2,
+    image: poa,
   }
 ];

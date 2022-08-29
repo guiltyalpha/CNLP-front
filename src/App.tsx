@@ -1,4 +1,4 @@
-import OneSignal from "react-onesignal";
+// import OneSignal from "react-onesignal";
 import { useEffect, useRef } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -32,9 +32,9 @@ import {
   Header,
   Loader,
   Footer,
-  Banner,
+  // Banner,
   CookiePopup,
-  WalletsPopup,
+  // WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
@@ -54,19 +54,22 @@ export const App = () => {
   const app = useSelector((state: RootState) => state.app);
 
   const sendAnalityc = async () => {
-    if(firstTime && getUserData && sendAnalyticsData) {
-      const data = await getUserData();
+    if(!sendAnalyticsData) {
+      return;
+    }
 
-      sendAnalyticsData({ ...data, type: "Page Visit", currentPageName: pageName(location.pathname) });
+    if(firstTime && getUserData) {
+      const data = await getUserData();
+      const analyticsData = { ...data, type: "Page Visit", currentPageName: pageName(location.pathname) };
+
+      sendAnalyticsData(analyticsData);
 
       firstTime = false;
 
       return;
     }
 
-    if(sendAnalyticsData) {
-      sendAnalyticsData({ type: "Page Visit", currentPageName: pageName(location.pathname) });
-    }
+    sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
   };
 
   useEffect(() => {
@@ -74,7 +77,10 @@ export const App = () => {
       (scrollTo as any).current(0);
     }
 
-    // sendAnalityc();
+    // const cookieAG = localStorage.getItem("cookie-AG") || undefined;
+    // if(cookieAG) {
+    //   sendAnalityc();
+    // }
   }, [location]);
 
   useEffect(() => {
@@ -87,12 +93,14 @@ export const App = () => {
   //       await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
   //       OneSignal.on("subscriptionChange", async (isSubscribed) => {
-  //         if(isSubscribed) {
-  //           const userId = await OneSignal.getUserId();
+  //         const cookieAG = localStorage.getItem("cookie-AG") || undefined;
 
-  //           if(sendAnalyticsData) {
-  //             sendAnalyticsData({ type: "Push Notification Subs", pushNotofocationId: userId });
-  //           }
+  //         if(isSubscribed && getUserData && sendAnalyticsData && cookieAG) {
+  //           const data = await getUserData();
+  //           const userId = await OneSignal.getUserId();
+  //           const analyticsData = { ...data, type: "Push Notification Subs", pushNotofocationId: userId };
+
+  //           sendAnalyticsData(analyticsData);
   //         }
   //       });
   //     }
