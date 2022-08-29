@@ -27,11 +27,14 @@ export const AnalyticsProvider = ({ children }: any) => {
   }, [userData, userIdentify]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    console.log(userIdentify);
+    // console.log(userIdentify);
+    console.log("analytics data: ", data);
 
     if(!userIdentify || !process.env.REACT_APP_GTAG) {
       return;
     }
+
+    // console.log("analytics data: ", data);
 
     try {
       await AnalyticsService.sendData({
@@ -49,8 +52,8 @@ export const AnalyticsProvider = ({ children }: any) => {
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
-    const body: any = await fetch("https://jsonip.com", { mode: "cors" });
-    const ipAddress = await body.json();
+    const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
+    const ipAddress = await ipAddressBody.json();
 
     return new Promise((res) => {
       try {

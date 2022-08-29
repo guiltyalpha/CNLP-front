@@ -19,7 +19,7 @@ export const Item = ({
     <div className={ st.wrapper }>
       { image && (
         <div className={ st.img }>
-          <Image src={ image } alt={ title } size="140" />
+          <Image src={ image } alt={ title } size="140" isBackground={ false }/>
         </div>
       ) }
 
