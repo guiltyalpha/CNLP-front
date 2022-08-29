@@ -62,7 +62,7 @@ export const Hero = () => {
           href="https://go.alphaguilty.io/conf_aug_24"
           disabled={ new Date().getTime() >= new Date(END_COUNT_DATE).getTime() }
         >
-          Participate in giveaway
+          Participate in online meetup
         </Button>
       </div>
 
