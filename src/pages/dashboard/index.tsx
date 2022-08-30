@@ -157,12 +157,24 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
+    if(!networks || !networks[0]) {
+      return;
+    }
+
     if(isMobile) {
-      connect({ connector: connectors[1], chainId: 97 });
+      connect({ connector: connectors[1], chainId: networks[0].chainId });
     } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+      dispatch(updateWalletPopupOpen({ status: true, chainId: networks[0].chainId }));
     }
   };
+
+  useEffect(() => {
+    createListOfNetworks();
+
+    return () => {
+      componentMounted.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     // console.log("Dashboard pre times:");
@@ -177,20 +189,20 @@ export const Dashboard = () => {
 
     // console.log("Dashboard after times:");
 
-    if(componentMounted.current && isChainSupported) {
+    if(isChainSupported) {
       setChainId(chain.id);
 
       fetchData();
+
+      return;
+    }
+
+    if(networks && networks[0]) {
+      setChainId(networks[0].chainId);
+
+      fetchData(networks[0].chainId);
     }
   }, [isConnected]);
-
-  useEffect(() => {
-    createListOfNetworks();
-
-    return () => {
-      componentMounted.current = false;
-    };
-  }, []);
 
   return (
     <>
