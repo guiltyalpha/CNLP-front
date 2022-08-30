@@ -32,7 +32,7 @@ export const Access = () => {
         href="https://discord.com/invite/WEpqA7DPDN"
         target="_blank"
       >
-        Link to Discord group
+        Private Discord group
       </Button>
     </section>
   );
