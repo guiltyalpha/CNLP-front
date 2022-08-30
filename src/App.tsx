@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount } from "wagmi";
+import { v4 as uuidv4 } from "uuid";
 
 import { pageName } from "@services";
 
@@ -51,6 +52,7 @@ export const App = () => {
   const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
   const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
   const app = useSelector((state: RootState) => state.app);
@@ -75,38 +77,27 @@ export const App = () => {
   };
 
   useEffect(() => {
-    if(isConnected && sendAnalyticsData) {
-      const walletAddress = address;
-      const walletType = connector?.name;
-
-      sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
-    }
-  }, [isConnected]);
-
-  useEffect(() => {
-    if(scrollTo.current && isInitialLoading) {
-      (scrollTo as any).current(0);
-    }
-
-    const cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    if(cookieAG) {
-      sendAnalityc();
-    }
-  }, [location]);
-
-  useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
   useEffect(() => {
+    const cookieAG = localStorage.getItem("cookie-AG");
+
+    if(!cookieAG) {
+      const userId = uuidv4();
+      localStorage.setItem("cookie-AG", userId);
+
+      if(setUserIdentify) {
+        setUserIdentify(userId);
+      }
+    }
+
     (async () => {
       if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
         OneSignal.on("subscriptionChange", async (isSubscribed) => {
-          const cookieAG = localStorage.getItem("cookie-AG") || undefined;
-
-          if(isSubscribed && getUserData && sendAnalyticsData && cookieAG) {
+          if(isSubscribed && getUserData && sendAnalyticsData) {
             const data = await getUserData();
             const userId = await OneSignal.getUserId();
             const analyticsData = { ...data, type: "Push Notification Subs", pushNotofocationId: userId };
@@ -117,6 +108,23 @@ export const App = () => {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    if(scrollTo.current && isInitialLoading) {
+      (scrollTo as any).current(0);
+    }
+
+    sendAnalityc();
+  }, [location]);
+
+  useEffect(() => {
+    if(isConnected && sendAnalyticsData) {
+      const walletAddress = address;
+      const walletType = connector?.name;
+
+      sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
+    }
+  }, [isConnected]);
 
   return (
     <>

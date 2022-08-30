@@ -40,13 +40,11 @@ export const AnalyticsProvider = ({ children }: any) => {
   }, [userData, userIdentify, isConnected]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    console.log("analytics data: ", data);
+    // console.log("analytics data: ", data);
 
-    if(!userIdentify || !process.env.REACT_APP_GTAG) {
+    if(!process.env.REACT_APP_GTAG) {
       return;
     }
-
-    // console.log("analytics data: ", data);
 
     try {
       await AnalyticsService.sendData({
@@ -67,6 +65,7 @@ export const AnalyticsProvider = ({ children }: any) => {
     const userAgent = window?.navigator?.userAgent || undefined;
     const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
     const ipAddress = await ipAddressBody.json();
+    const fromAddress = document.referrer || undefined;
 
     setUserData({
       cookieAG,
@@ -75,7 +74,8 @@ export const AnalyticsProvider = ({ children }: any) => {
       timezone,
       userAgent,
       ipAddress: ipAddress?.ip,
-      country
+      country,
+      fromAddress,
     });
 
     return ({
@@ -85,7 +85,8 @@ export const AnalyticsProvider = ({ children }: any) => {
       timezone,
       userAgent,
       ipAddress: ipAddress?.ip,
-      country
+      country,
+      fromAddress
     });
   };
 
