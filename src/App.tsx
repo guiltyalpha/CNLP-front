@@ -4,8 +4,10 @@ import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { useAccount } from "wagmi";
+// import { v4 as uuidv4 } from "uuid";
 
-import { pageName } from "@services";
+// import { pageName } from "@services";
 
 import { WagmiContext, AnalyticsContext } from "@context";
 import { RootState } from "@store";
@@ -40,62 +42,63 @@ import {
 import st from "./app.module.css";
 import { isDesktop } from "react-device-detect";
 
-let firstTime = true;
+// let firstTime = true;
 
 export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
+  const { address, connector, isConnected } = useAccount();
+
   const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
-  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
-  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
-  const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
+  // const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  // const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  // const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
+  // const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
   const app = useSelector((state: RootState) => state.app);
 
-  const sendAnalityc = async () => {
-    if(!sendAnalyticsData) {
-      return;
-    }
+  // const sendAnalityc = async () => {
+  //   if(!sendAnalyticsData) {
+  //     return;
+  //   }
 
-    if(firstTime && getUserData) {
-      const data = await getUserData();
-      const analyticsData = { ...data, type: "Page Visit", currentPageName: pageName(location.pathname) };
+  //   if(firstTime && getUserData) {
+  //     const data = await getUserData();
+  //     const analyticsData = { ...data, type: "Page Visit", currentPageName: pageName(location.pathname) };
 
-      sendAnalyticsData(analyticsData);
+  //     sendAnalyticsData(analyticsData);
 
-      firstTime = false;
+  //     firstTime = false;
 
-      return;
-    }
+  //     return;
+  //   }
 
-    sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
-  };
-
-  useEffect(() => {
-    if(scrollTo.current && isInitialLoading) {
-      (scrollTo as any).current(0);
-    }
-
-    // const cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    // if(cookieAG) {
-    //   sendAnalityc();
-    // }
-  }, [location]);
+  //   sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
+  // };
 
   useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
   // useEffect(() => {
+  //   const cookieAG = localStorage.getItem("cookie-AG");
+
+  //   if(!cookieAG) {
+  //     const userId = uuidv4();
+  //     localStorage.setItem("cookie-AG", userId);
+
+  //     if(setUserIdentify) {
+  //       setUserIdentify(userId);
+  //     }
+  //   }
+
   //   (async () => {
   //     if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
   //       await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
   //       OneSignal.on("subscriptionChange", async (isSubscribed) => {
-  //         const cookieAG = localStorage.getItem("cookie-AG") || undefined;
-
-  //         if(isSubscribed && getUserData && sendAnalyticsData && cookieAG) {
+  //         if(isSubscribed && getUserData && sendAnalyticsData) {
   //           const data = await getUserData();
   //           const userId = await OneSignal.getUserId();
   //           const analyticsData = { ...data, type: "Push Notification Subs", pushNotofocationId: userId };
@@ -106,6 +109,23 @@ export const App = () => {
   //     }
   //   })();
   // }, []);
+
+  useEffect(() => {
+    if(scrollTo.current && isInitialLoading) {
+      (scrollTo as any).current(0);
+    }
+
+    // sendAnalityc();
+  }, [location]);
+
+  // useEffect(() => {
+  //   if(isConnected && sendAnalyticsData) {
+  //     const walletAddress = address;
+  //     const walletType = connector?.name;
+
+  //     sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
+  //   }
+  // }, [isConnected]);
 
   return (
     <>

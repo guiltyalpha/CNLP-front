@@ -48,6 +48,8 @@ export const WalletsPopup = () => {
 
                 if(app.isWalletPopupOpen.chainId) {
                   connect({ connector: connectors[0], chainId: app.isWalletPopupOpen.chainId });
+                } else {
+                  connect({ connector: connectors[0] });
                 }
 
                 dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
@@ -66,6 +68,8 @@ export const WalletsPopup = () => {
               onClick={ () => {
                 if(app.isWalletPopupOpen.chainId) {
                   connect({ connector: connectors[1], chainId: app.isWalletPopupOpen.chainId });
+                } else {
+                  connect({ connector: connectors[1] });
                 }
 
                 dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
