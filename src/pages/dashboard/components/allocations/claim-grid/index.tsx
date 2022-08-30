@@ -15,7 +15,8 @@ type Props = {
   type: IStatusAllocation["type"]
   list: IAllocation[]
   chainId: number | null
-  projectAbi: any
+  projectNFTAbi: any
+  projectTokenAbi: any
   network: INetwork | null
   onSuccess: () => void
 }
@@ -28,7 +29,8 @@ export const ClaimGrid = ({
   type,
   list,
   chainId,
-  projectAbi,
+  projectNFTAbi,
+  projectTokenAbi,
   network,
   onSuccess,
 }: Props) => {
@@ -74,7 +76,9 @@ export const ClaimGrid = ({
 
       const provider = new providers.Web3Provider(proxy);
       const signer = provider.getSigner(address);
-      const contract = new Contract(allocation.projectAddress, projectAbi, signer);
+
+      const abi = allocation.isNFT ? projectNFTAbi : projectTokenAbi;
+      const contract = new Contract(allocation.projectAddress, abi, signer);
 
       if(componentMounted.current) {
         setSaleInProgress(allocation.saleId);
