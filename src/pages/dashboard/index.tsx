@@ -55,7 +55,8 @@ export const Dashboard = () => {
   const [fetchError, setFetchError] = useState<boolean>(false);
   const [selectedChainId, setSelectedNetworkId] = useState<number | null>(null);
   const [network, setNetwork] = useState<INetwork | null>(null);
-  const [projectAbi, setprojectAbi] = useState(null);
+  const [projectNFTAbi, setProjectNFTAbi] = useState(null);
+  const [projectTokenAbi, setProjectTokenAbi] = useState(null);
   const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
 
   const getLocalNetwork = (chainId: number) => {
@@ -86,14 +87,14 @@ export const Dashboard = () => {
 
       if(address) {
         const allocations = await DashboardService.getAllocations(address, networkName);
-        const projectAbi = await ProjectService.getAbi("erc721");
-        // const projectNFTAbi = await ProjectService.getAbi('erc721');
-        // const projectTokenAbi = await ProjectService.getAbi('erc20');
+        const projectNFTAbi = await ProjectService.getAbi("erc721");
+        const projectTokenAbi = await ProjectService.getAbi("erc20");
 
         if (componentMounted.current) {
           setAllocationsData(allocations);
           setChainId(network.chainId);
-          setprojectAbi(projectAbi);
+          setProjectNFTAbi(projectNFTAbi);
+          setProjectTokenAbi(projectTokenAbi);
           setNetwork(network);
           setSelectedNetworkId(network.chainId);
         }
@@ -102,7 +103,8 @@ export const Dashboard = () => {
       if (componentMounted.current) {
         setAllocationsData({ active: [], finished: [], list: [] });
         setChainId(null);
-        setprojectAbi(null);
+        setProjectNFTAbi(null);
+        setProjectTokenAbi(null);
         setNetwork(null);
         setFetchError(true);
       }
@@ -215,7 +217,8 @@ export const Dashboard = () => {
               fetchError={ fetchError }
               allocatiosData={ allocatiosData }
               chainId={ chainId }
-              projectAbi={ projectAbi }
+              projectNFTAbi={ projectNFTAbi }
+              projectTokenAbi={ projectTokenAbi }
               network={ network }
               fetchData={ fetchData }
               handleNetworkChange={ handleNetworkChange }

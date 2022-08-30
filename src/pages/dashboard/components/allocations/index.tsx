@@ -20,7 +20,8 @@ type Props = {
   fetchError: boolean
   allocatiosData: IAllocationsData
   chainId: number | null
-  projectAbi: any
+  projectNFTAbi: any
+  projectTokenAbi: any
   network: INetwork | null
   fetchData: () => Promise<void>
   handleNetworkChange: (chainId: number) => Promise<void>
@@ -37,7 +38,8 @@ export const Allocations = ({
   fetchError,
   allocatiosData,
   chainId,
-  projectAbi,
+  projectNFTAbi,
+  projectTokenAbi,
   network,
   fetchData,
   handleNetworkChange,
@@ -82,7 +84,8 @@ export const Allocations = ({
               type={ chainFilterStatuses[activeChainFilterStatus].type }
               list={ (allocatiosData as any)[chainFilterStatuses[activeChainFilterStatus].type] }
               chainId={ chainId }
-              projectAbi={ projectAbi }
+              projectNFTAbi={ projectNFTAbi }
+              projectTokenAbi={ projectTokenAbi }
               network={ network }
               onSuccess={ () => fetchData() }
             />
