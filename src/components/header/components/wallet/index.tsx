@@ -1,13 +1,12 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import { useDispatch } from "react-redux";
-// import { isMobile } from "react-device-detect";
+import { isMobile } from "react-device-detect";
 import { useConnect, useAccount, useDisconnect } from "wagmi";
 
-// import { updateWalletPopupOpen } from "@store/reducers";
+import { updateWalletPopupOpen } from "@store/reducers";
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
-import { isMobile } from "react-device-detect";
 
 export const Wallet = () => {
   const dispatch = useDispatch();
@@ -36,31 +35,10 @@ export const Wallet = () => {
 
   const handleConnect = () => {
     if(isMobile) {
-      return;
+      connect({ connector: connectors[1] });
+    } else {
+      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     }
-
-    if(window && !window.ethereum) {
-      //@ts-ignore
-      if(!window.r) {
-        window.open("https://metamask.io/download/", "_blank")?.focus();
-
-        //@ts-ignore
-        window.r = true;
-
-        return;
-      } else {
-        location.reload();
-
-        return;
-      }
-    }
-
-    connect({ connector: connectors[0] });
-    // if(isMobile) {
-    //   connect({ connector: connectors[1] });
-    // } else {
-    //   dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
-    // }
   };
 
   const handleDisconnect = () => {

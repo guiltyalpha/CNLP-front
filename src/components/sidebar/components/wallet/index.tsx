@@ -28,31 +28,10 @@ export const Wallet = () => {
 
   const handleConnect = () => {
     if(isMobile) {
-      return;
+      connect({ connector: connectors[1] });
+    } else {
+      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     }
-
-    if(window && !window.ethereum) {
-      //@ts-ignore
-      if(!window.r) {
-        window.open("https://metamask.io/download/", "_blank")?.focus();
-
-        //@ts-ignore
-        window.r = true;
-
-        return;
-      } else {
-        location.reload();
-
-        return;
-      }
-    }
-
-    connect({ connector: connectors[0] });
-    // if(isMobile) {
-    //   connect({ connector: connectors[1] });
-    // } else {
-    //   dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
-    // }
   };
 
   const handleDisconnect = () => {

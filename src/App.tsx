@@ -36,7 +36,7 @@ import {
   Footer,
   Banner,
   CookiePopup,
-  // WalletsPopup,
+  WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
@@ -137,7 +137,7 @@ export const App = () => {
       ) : (
         <div className={ st.wrapper }>
           { !app.isBunnerClosed && <Banner /> }
-          {/* <WalletsPopup /> */}
+          <WalletsPopup />
 
           <Header />
 
@@ -153,7 +153,7 @@ export const App = () => {
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
                     <Route path="/project/:id" element={ <Project /> } />
-                    { isDesktop && <Route path="/dashboard" element={ <Dashboard /> } />}
+                    <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
