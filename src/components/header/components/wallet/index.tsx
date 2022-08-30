@@ -35,9 +35,9 @@ export const Wallet = () => {
 
   const handleConnect = () => {
     if(isMobile) {
-      connect({ connector: connectors[1], chainId: 97 });
+      connect({ connector: connectors[1] });
     } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     }
   };
 

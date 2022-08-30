@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { createContext } from "use-context-selector";
-import { providers as etherProvider, utils, Contract } from "ethers";
+import { utils, Contract } from "ethers";
 
-import { Chain, chain, WagmiConfig, createClient, defaultChains, configureChains } from "wagmi";
+import { WagmiConfig, createClient, configureChains } from "wagmi";
 import { infuraProvider } from "wagmi/providers/infura";
 import { jsonRpcProvider } from "wagmi/providers/jsonRpc";
 
 import { MetaMaskConnector } from "wagmi/connectors/metaMask";
 import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 
-import { INetwork, INetworkData, INetworkChangeStatus, IWalletTokenData } from "@models";
+import { INetwork, IWalletTokenData } from "@models";
 import { LoggerService, NetworksService, HelperService } from "@services";
 
 export const WagmiContext = createContext<Partial<IWagmiContext>>({});
@@ -41,59 +41,75 @@ export interface IWagmiContext {
 //   testnet: false,
 // }
 
-const bscTestChain: Chain = {
-  id: 97,
-  name: "Binance Smart Chain",
-  network: "BSC_TEST",
-  rpcUrls: {
-    default: "https://data-seed-prebsc-1-s3.binance.org:8545/",
-  },
-  blockExplorers: {
-    default: { name: "etherscan", url: "https://testnet.bscscan.com" },
-  },
-  testnet: true,
-};
-
-const { chains, provider, webSocketProvider } = configureChains(
-  [chain.rinkeby, bscTestChain],
-  [
-    infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID }),
-    jsonRpcProvider({
-      priority: 1,
-      rpc: (chain) => {
-        if (chain.id !== bscTestChain.id) {
-          return null;
-        }
-
-        return { http: chain.rpcUrls.default };
-      },
-    }),
-  ]
-);
-
-export const client = createClient({
-  autoConnect: false,
-  connectors: [
-    new MetaMaskConnector({ chains }),
-    new WalletConnectConnector({
-      chains,
-      options: {
-        qrcode: true,
-      },
-    }),
-  ],
-  provider,
-  webSocketProvider,
-});
+// const bscTestChain: Chain = {
+//   id: 97,
+//   name: "Binance Smart Chain",
+//   network: "BSC_TEST",
+//   rpcUrls: {
+//     default: "https://data-seed-prebsc-1-s3.binance.org:8545/",
+//   },
+//   blockExplorers: {
+//     default: { name: "etherscan", url: "https://testnet.bscscan.com" },
+//   },
+//   testnet: true,
+// };
 
 export const WagmiProvider = ({ children }: any) => {
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
   const [networks, setNetworks] = useState<INetwork[]>([]);
+  const [client, setClient] = useState<any>();
 
   const getNetworks = async() => {
     try {
       const networks = await NetworksService.getNetworks();
+      const chainsList: any[] = networks.map(chain => {
+        return {
+          id: chain.chainId,
+          name: chain.networkName,
+          network: chain.networkName,
+          rpcUrls: {
+            default: chain.rpcUrl
+          },
+          blockExplorers: {
+            default: { name: "etherscan", url: chain.blockExplorer }
+          }
+        };
+      });
 
+      const { chains, provider, webSocketProvider } = configureChains(
+        [...chainsList],
+        [
+          infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID }),
+          jsonRpcProvider({
+            priority: 1,
+            rpc: (chain) => {
+              const chainI = chainsList.find(chaini => chaini.id === chain.id);
+              if(chainI) {
+                return { http: chainI.rpcUrls.default };
+              }
+
+              return null;
+            },
+          }),
+        ]
+      );
+
+      const client = createClient({
+        autoConnect: false,
+        connectors: [
+          new MetaMaskConnector({ chains }),
+          new WalletConnectConnector({
+            chains,
+            options: {
+              qrcode: true,
+            },
+          }),
+        ],
+        provider,
+        webSocketProvider,
+      });
+
+      setClient(client);
       setNetworks(networks);
     } catch (error) {
       LoggerService.log("Networks error");
@@ -179,10 +195,14 @@ export const WagmiProvider = ({ children }: any) => {
   };
 
   return (
-    <WagmiConfig client={ client }>
-      <WagmiContext.Provider value={ value }>
-        { children }
-      </WagmiContext.Provider>
-    </WagmiConfig>
+    <>
+      { client && (
+        <WagmiConfig client={ client }>
+          <WagmiContext.Provider value={ value }>
+            { children }
+          </WagmiContext.Provider>
+        </WagmiConfig>
+      ) }
+    </>
   );
 };
