@@ -604,7 +604,7 @@ export const StickyMenu = ({
   };
 
   const requestFailed = (error?: any) => {
-    const userRejectedCode = 4001;
+    const userRejectedCode = "ACTION_REJECTED";
     setLoading(false);
 
     if (error?.code === userRejectedCode) {

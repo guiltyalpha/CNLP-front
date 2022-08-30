@@ -27,7 +27,7 @@ export const Agenda = () => {
         href="https://discord.com/invite/WEpqA7DPDN"
         target="_blank"
       >
-        Link to Discord group
+        Private Discord group
       </Button>
 
       <div className={ st["agenda-date"] }>WEDNESDAY, SEPTEMBER.7</div>

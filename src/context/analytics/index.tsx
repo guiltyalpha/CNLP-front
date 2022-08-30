@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
 import { createContext } from "use-context-selector";
-import gtag from "ga-gtag";
 import { DateTime } from "luxon";
+import { useAccount } from "wagmi";
 
-import { getCountry, LoggerService, AnalyticsService } from "@services";
+import { getCountry, LoggerService, AnalyticsService, HelperService } from "@services";
 import { IAnalyticsData } from "@models";
 
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
@@ -18,23 +18,32 @@ export interface IAnalyticsContext {
 export const AnalyticsProvider = ({ children }: any) => {
   const [userData, setUserData] = useState<IAnalyticsData>();
   const [userIdentify, setUserIdentify] = useState<string | undefined>(localStorage.getItem("cookie-AG") || undefined);
+  const { address, connector, isConnected } = useAccount();
 
   const analyticsData: any = useMemo(() => {
-    return {
-      ...userData,
-      cookieAG: userIdentify
-    };
-  }, [userData, userIdentify]);
+    if(isConnected) {
+      const walletAddress = address;
+      const walletType = connector?.name;
 
-  const sendAnalyticsData = async (data: IAnalyticsData) => {
-    // console.log(userIdentify);
-    console.log("analytics data: ", data);
-
-    if(!userIdentify || !process.env.REACT_APP_GTAG) {
-      return;
+      return {
+        ...userData,
+        cookieAG: userIdentify,
+        walletType,
+        walletAddress,
+      };
     }
 
+    return {
+      ...userData,
+      cookieAG: userIdentify,
+    };
+  }, [userData, userIdentify, isConnected]);
+
+  const sendAnalyticsData = async (data: IAnalyticsData) => {
     // console.log("analytics data: ", data);
+    if(process.env.REACT_APP_ENVIRONMENT === "prod") {
+      return;
+    }
 
     try {
       await AnalyticsService.sendData({
@@ -49,56 +58,34 @@ export const AnalyticsProvider = ({ children }: any) => {
   const getUserData = async () => {
     const lang = window?.navigator?.language || undefined;
     const cookieAG = localStorage.getItem("cookie-AG") || undefined;
+    const cookieGA = HelperService.getCookie("_ga");
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
     const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
     const ipAddress = await ipAddressBody.json();
+    const fromAddress = document.referrer || undefined;
 
-    return new Promise((res) => {
-      try {
-        gtag("get", process.env.REACT_APP_GTAG, "client_id", function(data: any) {
-          const cookieGA = data;
+    setUserData({
+      cookieAG,
+      cookieGA,
+      lang,
+      timezone,
+      userAgent,
+      ipAddress: ipAddress?.ip,
+      country,
+      fromAddress,
+    });
 
-          setUserData({
-            cookieAG,
-            cookieGA,
-            lang,
-            timezone,
-            userAgent,
-            ipAddress: ipAddress?.ip,
-            country
-          });
-
-          res({
-            cookieAG,
-            cookieGA,
-            lang,
-            timezone,
-            userAgent,
-            ipAddress: ipAddress?.ip,
-            country
-          });
-        });
-      } catch (error) {
-        setUserData({
-          cookieAG,
-          lang,
-          timezone,
-          userAgent,
-          ipAddress: ipAddress?.ip,
-          country
-        });
-
-        res({
-          cookieAG,
-          lang,
-          timezone,
-          userAgent,
-          ipAddress: ipAddress?.ip,
-          country
-        });
-      }
+    return ({
+      cookieAG,
+      cookieGA,
+      lang,
+      timezone,
+      userAgent,
+      ipAddress: ipAddress?.ip,
+      country,
+      fromAddress
     });
   };
 

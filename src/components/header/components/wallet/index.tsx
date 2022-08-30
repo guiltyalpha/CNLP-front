@@ -1,12 +1,13 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import { useDispatch } from "react-redux";
-import { isMobile } from "react-device-detect";
+// import { isMobile } from "react-device-detect";
 import { useConnect, useAccount, useDisconnect } from "wagmi";
 
-import { updateWalletPopupOpen } from "@store/reducers";
+// import { updateWalletPopupOpen } from "@store/reducers";
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
+import { isMobile } from "react-device-detect";
 
 export const Wallet = () => {
   const dispatch = useDispatch();
@@ -34,6 +35,10 @@ export const Wallet = () => {
   };
 
   const handleConnect = () => {
+    if(isMobile) {
+      return;
+    }
+
     if(window && !window.ethereum) {
       //@ts-ignore
       if(!window.r) {
@@ -50,11 +55,11 @@ export const Wallet = () => {
       }
     }
 
-    connect({ connector: connectors[0], chainId: 97 });
+    connect({ connector: connectors[0] });
     // if(isMobile) {
-    //   connect({ connector: connectors[1], chainId: 97 });
+    //   connect({ connector: connectors[1] });
     // } else {
-    //   dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    //   dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     // }
   };
 

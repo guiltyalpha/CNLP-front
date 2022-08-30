@@ -27,6 +27,10 @@ export const Wallet = () => {
   }, [address]);
 
   const handleConnect = () => {
+    if(isMobile) {
+      return;
+    }
+
     if(window && !window.ethereum) {
       //@ts-ignore
       if(!window.r) {
@@ -43,11 +47,11 @@ export const Wallet = () => {
       }
     }
 
-    connect({ connector: connectors[0], chainId: 97 });
+    connect({ connector: connectors[0] });
     // if(isMobile) {
-    //   connect({ connector: connectors[1], chainId: 97 });
+    //   connect({ connector: connectors[1] });
     // } else {
-    //   dispatch(updateWalletPopupOpen({ status: true, chainId: 97 }));
+    //   dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     // }
   };
 

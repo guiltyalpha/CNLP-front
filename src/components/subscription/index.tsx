@@ -1,9 +1,10 @@
-// @ts-nocheck
 import { useState, useRef } from "react";
 import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
+import { useContextSelector } from "use-context-selector";
 
-import { api } from "@services";
+import { AnalyticsContext } from "@context";
+import { api, pageName } from "@services";
 import { Icon } from "@components";
 
 import st from "./subscription.module.css";
@@ -14,6 +15,9 @@ export const Subscription = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
 
+  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+
   const recaptchaRef = useRef<ReCAPTCHA>();
 
   const submit = async () => {
@@ -23,6 +27,11 @@ export const Subscription = () => {
       (recaptchaRef as any).current.reset();
 
       await api.post("/email", { email: email, reCaptchaToken: token });
+
+      if(sendAnalyticsData) {
+        sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
+      }
+
       setIsSuccess(true);
     } catch (error) {
       setIsError(true);
@@ -42,6 +51,7 @@ export const Subscription = () => {
       <div className={ st["input-wrapper"] }>
         { process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
           <ReCAPTCHA
+            // @ts-ignore
             ref={ recaptchaRef }
             size="invisible"
             sitekey={ process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC }

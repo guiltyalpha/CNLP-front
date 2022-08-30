@@ -9,7 +9,7 @@ const shortenerClient = axios.create({
 });
 
 const analyticsClient = axios.create({
-  baseURL: process.env.REACT_APP_ANALYTICS_HOST || "https://cnlp-analytics-dev.mocstage.com/",
+  baseURL: process.env.REACT_APP_ANALYTICS_HOST,
 });
 
 const onSuccess = function(response: any) {
