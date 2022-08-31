@@ -92,14 +92,14 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "1:20 PM - 1:30 PM GMT +2",
-    title: "TBA",
+    title: "Decreasing risks in private rounds investments",
     speakers: [
       { name: "Mikhail Sitalo", position: "CEO", avatar: mishaSitalo },
     ],
   },
   {
     time: "1:30 PM - 1:40 PM GMT +2",
-    title: "TBA",
+    title: "How NFTs will change the creator economy due to bear market",
     speakers: [
       { name: "Leon Lee", position: "Founder and CEO", avatar: leonLee },
     ],
@@ -120,7 +120,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "2 PM - 2:10 PM GMT +2",
-    title: "TBA",
+    title: "How to create token economy to support your ecosystem during bear market",
     speakers: [
       { name: "Igor Płusa", position: "Entrepreneur | Advisor | Digital Assets Investor", avatar: igorPlusa },
     ],
