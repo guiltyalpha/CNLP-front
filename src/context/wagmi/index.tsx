@@ -22,24 +22,24 @@ export interface IWagmiContext {
   checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
 }
 
-// Example:
+// // Example:
 // const avalancheChain: Chain = {
 //   id: 43_114,
-//   name: 'Avalanche',
-//   network: 'avalanche',
+//   name: "Avalanche",
+//   network: "avalanche",
 //   nativeCurrency: {
 //     decimals: 18,
-//     name: 'Avalanche',
-//     symbol: 'AVAX',
+//     name: "Avalanche",
+//     symbol: "AVAX",
 //   },
 //   rpcUrls: {
-//     default: 'https://api.avax.network/ext/bc/C/rpc',
+//     default: "https://api.avax.network/ext/bc/C/rpc",
 //   },
 //   blockExplorers: {
-//     default: { name: 'SnowTrace', url: 'https://snowtrace.io' },
+//     default: { name: "SnowTrace", url: "https://snowtrace.io" },
 //   },
 //   testnet: false,
-// }
+// };
 
 // const bscTestChain: Chain = {
 //   id: 97,
