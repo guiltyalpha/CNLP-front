@@ -3,11 +3,10 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
-import { isMobile } from "react-device-detect";
 
 import { RootState } from "@store";
 import { Scroll, Decor } from "@components";
-import { PATHS, MENU, IMenuItem, EPATH_IDS } from "@models";
+import { PATHS, MENU, IMenuItem } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";

@@ -497,10 +497,6 @@ export const Project = () => {
   };
 
   const connectWallet = () => {
-    if(!projectData) {
-      return;
-    }
-
     if(isMobile) {
       connect({ connector: connectors[1], chainId: projectData?.project.chainId });
     } else {

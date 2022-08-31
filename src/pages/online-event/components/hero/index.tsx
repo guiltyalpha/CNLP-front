@@ -8,8 +8,8 @@ import heroImage from "@assets/images/global-event/hero.png";
 
 import st from "./hero.module.css";
 
-const MAX_COUNT = 2500;
-const START_COUNT_DATE = "2022-08-18";
+const MAX_COUNT = 623;
+const START_COUNT_DATE = "2022-08-27";
 const END_COUNT_DATE = "2022-09-07";
 
 export const Hero = () => {
@@ -19,9 +19,15 @@ export const Hero = () => {
     const today = DateTime.now();
 
     const parts = Math.ceil(endDateTimestamp.diff(startDateTimestamp, "days").days);
+    // const partValue = Math.round(MAX_COUNT / parts) + Math.floor(Math.random() * (10 - 1 + 1) + 1);
     const partValue = Math.ceil(MAX_COUNT / parts);
 
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
+
+    // console.log("MAX_COUNT: ", MAX_COUNT);
+    // console.log("parts: ", parts);
+    // console.log("partValue: ", partValue);
+    // console.log("dayDifference: ", dayDifference);
 
     if(dayDifference < 0) {
       return MAX_COUNT;
