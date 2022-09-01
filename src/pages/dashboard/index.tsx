@@ -103,10 +103,10 @@ export const Dashboard = () => {
         setSelectedNetworkId(network.chainId);
       }
 
-      const { networkName } = network;
+      const { name } = network;
 
       if(address) {
-        const allocations = await DashboardService.getAllocations(address, networkName);
+        const allocations = await DashboardService.getAllocations(address, name);
         const projectNFTAbi = await ProjectService.getAbi("erc721");
         const projectTokenAbi = await ProjectService.getAbi("erc20");
 

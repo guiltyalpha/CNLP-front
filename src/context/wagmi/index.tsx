@@ -65,14 +65,20 @@ export const WagmiProvider = ({ children }: any) => {
       const chainsList: any[] = networks.map(chain => {
         return {
           id: chain.chainId,
-          name: chain.networkName,
-          network: chain.networkName,
+          name: chain.name,
+          network: chain.name,
+          nativeCurrency: {
+            decimals: chain.currencyDecimals,
+            name: chain.currencyName,
+            symbol: chain.currencySymbol,
+          },
           rpcUrls: {
-            default: chain.rpcUrl
+            default: chain.rpcUrl,
           },
           blockExplorers: {
-            default: { name: "etherscan", url: chain.blockExplorer }
-          }
+            default: { name: chain.blockExplorerName, url: chain.blockExplorerUrl },
+          },
+          testnet: chain.isTestNet,
         };
       });
 

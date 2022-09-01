@@ -1,6 +1,7 @@
 import classnames from "classnames";
 
 import AlfaGuiltyImg from "@assets/images/AlfaGuilty.png";
+import AlfaGuiltyImg2 from "@assets/images/AlfaGuilty2.png";
 
 import st from "./top-section.module.css";
 
@@ -15,7 +16,7 @@ export const TopSection = () => {
         </div>
 
         <div className={ st.image }>
-          <img src={ AlfaGuiltyImg } alt="AlfaGuilty"/>
+          <img srcSet={ `${ AlfaGuiltyImg2 } 2x`} src={ AlfaGuiltyImg } alt="AlfaGuilty"/>
         </div>
       </div>
     </section>
