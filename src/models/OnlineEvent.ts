@@ -92,7 +92,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "1:20 PM - 1:30 PM GMT +2",
-    title: "Decreasing risks in private rounds investments",
+    title: "Smart investment mechanics of tomorrow",
     speakers: [
       { name: "Mikhail Sitalo", position: "CEO", avatar: mishaSitalo },
     ],
