@@ -112,7 +112,7 @@ export const WagmiProvider = ({ children }: any) => {
       setClient(client);
       setNetworks(networks);
     } catch (error) {
-      LoggerService.log("Networks error");
+      LoggerService.error("Networks error", error);
     } finally {
       setIsInitialLoading(true);
     }
