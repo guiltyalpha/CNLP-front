@@ -4,3 +4,11 @@ export interface ILoyaltyTask {
   title: TLoyaltyTask
   size: number
 }
+
+export enum ELoyaltyTaskSize {
+  "quest" = 58,
+  "suggestion" = 90,
+  "social interaction" = 125,
+  "refer friend" = 90,
+  "visit site" = 74,
+}
