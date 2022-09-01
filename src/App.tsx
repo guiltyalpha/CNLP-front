@@ -81,6 +81,10 @@ export const App = () => {
   }, [app.theme]);
 
   useEffect(() => {
+    // document.addEventListener("visibilitychange", (e) => {
+    //   console.log("visibilitychange: ", document.visibilityState);
+    // });
+
     const cookieAG = localStorage.getItem("cookie-AG");
 
     if(!cookieAG) {
