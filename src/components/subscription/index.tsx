@@ -20,6 +20,17 @@ export const Subscription = () => {
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
+  const handleClick = () => {
+    if(isSuccess) {
+      setEmail("");
+      setIsSuccess(false);
+
+      return;
+    }
+
+    submit();
+  };
+
   const submit = async () => {
     try {
       setIsLoaded(false);
@@ -71,7 +82,7 @@ export const Subscription = () => {
 
         <button
           className={ classnames({ [st.loading]: !isLoaded, [st.success]: isSuccess }, st.button) }
-          onClick={ () => submit }
+          onClick={ handleClick }
           disabled={ !isLoaded }
         >
           { isLoaded && !isSuccess && (

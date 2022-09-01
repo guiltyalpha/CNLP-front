@@ -17,11 +17,10 @@
 
 .image img {
   position: absolute;
-  top: 30px;
+  top: -105px;
   bottom: -40px;
-  width: 316px;
+  width: 650px;
   display: block;
-  transform: scale(2.1);
 }
 
 .content {
@@ -38,8 +37,8 @@
   }
 
   .image img {
-    top: 90px;
-    transform: scale(3.3);
+    top: -190px;
+    width: auto;
   }
 }
 
@@ -71,6 +70,6 @@
   }
 
   .image img {
-    top: 20px;
+    top: -240px;
   }
 }

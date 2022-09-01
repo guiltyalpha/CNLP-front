@@ -22,24 +22,24 @@ export interface IWagmiContext {
   checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
 }
 
-// Example:
+// // Example:
 // const avalancheChain: Chain = {
 //   id: 43_114,
-//   name: 'Avalanche',
-//   network: 'avalanche',
+//   name: "Avalanche",
+//   network: "avalanche",
 //   nativeCurrency: {
 //     decimals: 18,
-//     name: 'Avalanche',
-//     symbol: 'AVAX',
+//     name: "Avalanche",
+//     symbol: "AVAX",
 //   },
 //   rpcUrls: {
-//     default: 'https://api.avax.network/ext/bc/C/rpc',
+//     default: "https://api.avax.network/ext/bc/C/rpc",
 //   },
 //   blockExplorers: {
-//     default: { name: 'SnowTrace', url: 'https://snowtrace.io' },
+//     default: { name: "SnowTrace", url: "https://snowtrace.io" },
 //   },
 //   testnet: false,
-// }
+// };
 
 // const bscTestChain: Chain = {
 //   id: 97,
@@ -65,14 +65,20 @@ export const WagmiProvider = ({ children }: any) => {
       const chainsList: any[] = networks.map(chain => {
         return {
           id: chain.chainId,
-          name: chain.networkName,
-          network: chain.networkName,
+          name: chain.name,
+          network: chain.name,
+          nativeCurrency: {
+            decimals: chain.currencyDecimals,
+            name: chain.currencyName,
+            symbol: chain.currencySymbol,
+          },
           rpcUrls: {
-            default: chain.rpcUrl
+            default: chain.rpcUrl,
           },
           blockExplorers: {
-            default: { name: "etherscan", url: chain.blockExplorer }
-          }
+            default: { name: chain.blockExplorerName, url: chain.blockExplorerUrl },
+          },
+          testnet: chain.isTestNet,
         };
       });
 
@@ -112,7 +118,7 @@ export const WagmiProvider = ({ children }: any) => {
       setClient(client);
       setNetworks(networks);
     } catch (error) {
-      LoggerService.log("Networks error");
+      LoggerService.error("Networks error", error);
     } finally {
       setIsInitialLoading(true);
     }

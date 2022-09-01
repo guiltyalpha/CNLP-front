@@ -11,12 +11,16 @@ export interface INetworkData {
 }
 
 export interface INetwork {
-  chainId: number;
-  blockExplorer: string;
-  currencySymbol: string;
-  icon: string;
-  networkName: string;
-  rpcUrl: string;
+  name: string
+  chainId: number
+  icon: string
+  rpcUrl: string
+  blockExplorerUrl: string
+  currencySymbol: string
+  blockExplorerName: string
+  currencyDecimals: number
+  currencyName: string
+  isTestNet: boolean
 }
 
 export interface IWalletState {
