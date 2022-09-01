@@ -68,7 +68,7 @@ export class HelperService {
     const upcomingProjects: IProjects[] = [];
 
     allProjects.forEach((p) => {
-      const network = networks.find(n => n.networkName === p.network);
+      const network = networks.find(n => n.name === p.network);
 
       p.network = {
         icon: network?.icon,

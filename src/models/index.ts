@@ -15,6 +15,7 @@ export * from "./Provider";
 export * from "./AppType";
 export * from "./Loading";
 export * from "./Sidebar";
+export * from "./Loyalty";
 export * from "./Footer";
 export * from "./Table";
 export * from "./Theme";

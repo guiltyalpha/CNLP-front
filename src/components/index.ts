@@ -1,5 +1,6 @@
 export { WalletsPopup } from "./wallets-popup";
 export { Subscription } from "./subscription";
+export { LabelsGroup } from "./labels-group";
 export { SocialMedia } from "./social-media";
 export { CookiePopup } from "./cookie-popup";
 export { ProjectCard } from "./project-card";

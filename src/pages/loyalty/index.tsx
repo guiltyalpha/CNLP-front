@@ -2,76 +2,54 @@ import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { isMobile } from "react-device-detect";
+import { useDispatch } from "react-redux";
+import { useConnect, useAccount } from "wagmi";
 
-import { IEvent } from "@models";
-import { LoggerService, LoyaltyService } from "@services";
-import { Loader } from "@components";
+// import { IEvent } from "@models";
+// import { LoggerService, LoyaltyService } from "@services";
+import { updateWalletPopupOpen } from "@store/reducers";
+import { InfoCard } from "@components";
 
-import { Header } from "./components/header";
-import { Footer } from "./components/footer";
+import { ActiveProjects } from "./components/active-projects";
 
 import st from "./loyalty-event.module.css";
 
 export const Loyalty = () => {
   const componentMounted = useRef(true);
-  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [eventData, setEventData] = useState<IEvent | null>(null);
+  const { isConnected } = useAccount();
+  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
 
-  const getLoyaltyEventData = async () => {
-    setIsLoaded(false);
-
-    try {
-      const eventData = await LoyaltyService.getLoyaltyEvent();
-      if(!eventData.description) {
-        navigate("/404");
-      }
-
-      if (componentMounted.current) {
-        setEventData(eventData);
-      }
-    } catch (error: any) {
-      LoggerService.error("Error during event response", error);
-      navigate("/404");
-    } finally {
-      setIsLoaded(true);
+  const connectWallet = () => {
+    if(isMobile) {
+      connect({ connector: connectors[1] });
+    } else {
+      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
     }
   };
 
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    getLoyaltyEventData();
-
-    return () => {
-      componentMounted.current = false;
-    };
-  }, []);
-
-  return !isLoaded ? (
-    <Loader />
-  ) : (
+  return (
     <>
-      <Box
-        className={ classnames(st.container) }
-        sx={ { flexDirection: "column" } }
-        mt={ 5 }
-      >
-        { eventData && (
-          <>
-            <div className="c-wrap-2">
-              <Header eventData={ eventData }/>
-            </div>
-
-            <Box
-              className="c-wrap-2"
-              mt={ { xs: 2 } }
-            >
-              <Footer eventData={ eventData }/>
-            </Box>
-          </>
-        ) }
-      </Box>
+      { isConnected ? (
+        <Box
+          component="section"
+          className={ classnames(st.wrapper, "c-wrap") }
+          mt={ 5 }
+          mb={ 5 }
+        >
+          <ActiveProjects />
+        </Box>
+      ) : (
+        <InfoCard
+          title="Please, connect wallet"
+          subTitle="Connect your wallet and start participating in sales"
+          actionName="Connect Wallet"
+          loading={ connectIsLoading }
+          onClick={ connectWallet }
+        />
+      ) }
     </>
   );
 };
