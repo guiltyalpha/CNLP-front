@@ -31,6 +31,7 @@
   --color-b20: #000;
   --color-b21: #3f4646;
   --color-b22: #0d2348;
+  --color-b23: rgb(19 22 22 / 95%);
 
   /* orange */
   --color-o3: #fc5b3f;
@@ -66,6 +67,7 @@
   --color-gr7: #28402d;
   --color-gr8: #83ff93;
   --color-gr9: #7aeda0;
+  --color-gr10: #3c6444;
   --color-gr2-o: rgb(135 246 150 / 5%);
 
   /* blue */
@@ -351,9 +353,13 @@
   --wallets-popup-sub-text-color: var(--color-wr-05);
   --wallets-popup-sub-text-hover-color: var(--color-b0);
 
-  /* wallets popup */
+  /* labels */
   --labels-group-background-color: var(--color-wr-007);
   --labels-group-color: var(--color-g18);
+
+  /* loyalty cards */
+  --loyalty-cards-background-color: var(--color-b8);
+  --loyalty-cards-background-color-2: var(--color-b23);
 }
 
 @media (min-width: 1280px) {

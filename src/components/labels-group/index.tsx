@@ -8,15 +8,21 @@ import st from "./labels-group.module.css";
 
 type Props = {
   labels: TLoyaltyTask[],
+  type?: "basic" | "slice"
 };
 
 export const LabelsGroup = ({
   labels,
+  type,
 }: Props) => {
   const { width } = useWindowSize();
   const ref = useRef<HTMLDivElement>(null);
 
   const visibleItems = useMemo(() => {
+    if(type === "basic") {
+      return;
+    }
+
     if(ref && ref.current && ref.current.parentElement) {
       const parentWidth = ref.current.parentElement.offsetWidth;
       const items: string[] = [];
@@ -24,8 +30,9 @@ export const LabelsGroup = ({
 
       labels.forEach((label: TLoyaltyTask) => {
         const labelWidth = ELoyaltyTaskSize[label];
+        const summ = count + +labelWidth;
 
-        if(count + labelWidth < parentWidth) {
+        if(summ < parentWidth) {
           count += ELoyaltyTaskSize[label];
           items.push(label);
         }
@@ -38,7 +45,7 @@ export const LabelsGroup = ({
   }, [width]);
 
   const leftItemsLength = useMemo(() => {
-    if(!visibleItems) {
+    if(!visibleItems || type === "basic") {
       return;
     }
 
@@ -46,19 +53,37 @@ export const LabelsGroup = ({
   }, [visibleItems]);
 
   return (
-    <div
-      className={ st.wrapper }
-      ref={ ref }
-    >
-      <div className={ st.labels }>
-        { labels.length > 0 && visibleItems && visibleItems.map(label => (
-          <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ label }</p>
-        )) }
-      </div>
+    <>
+      { type === "slice" && (
+        <div
+          className={ st.wrapper }
+          ref={ ref }
+        >
+          <div className={ st.labels }>
+            { labels.length > 0 && visibleItems && visibleItems.map(label => (
+              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ label }</p>
+            )) }
+          </div>
 
-      { !!leftItemsLength && (
-        <p className={ classNames(st.label, "c-font-12-16 c-font-color") }>+ { leftItemsLength }</p>
+          { !!leftItemsLength && (
+            <p className={ classNames(st.label, "c-font-12-16 c-font-color") }>+ { leftItemsLength }</p>
+          ) }
+        </div>
       ) }
-    </div>
+
+      { type === "basic" && (
+        <div className={ classNames(st.wrapper, st.basic) }>
+          <div className={ st.labels }>
+            { labels.length > 0 && labels.map(label => (
+              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ label }</p>
+            )) }
+          </div>
+        </div>
+      ) }
+    </>
   );
+};
+
+LabelsGroup.defaultProps = {
+  type: "slice"
 };

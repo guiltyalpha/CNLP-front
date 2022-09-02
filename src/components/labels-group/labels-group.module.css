@@ -8,6 +8,10 @@
   gap: 4px;
 }
 
+.basic .labels {
+  flex-wrap: wrap;
+}
+
 .label {
   padding: 4px 10px;
   display: inline-flex;

@@ -14,6 +14,7 @@ import { RootState } from "@store";
 
 import {
   TermsAndCondition,
+  LoyaltyProject,
   PrivacyPolicy,
   Whitelisting,
   OnlineEvent,
@@ -162,6 +163,7 @@ export const App = () => {
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
+                    <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />

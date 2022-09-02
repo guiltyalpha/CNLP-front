@@ -12,3 +12,12 @@ export enum ELoyaltyTaskSize {
   "refer friend" = 90,
   "visit site" = 74,
 }
+
+export interface ILoyaltyProject {
+  id: number
+  title: string
+  labels: TLoyaltyTask[],
+  goal: number
+  score?: number
+  points: number
+}

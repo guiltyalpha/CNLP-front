@@ -1,22 +1,19 @@
-import { useEffect, useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { isMobile } from "react-device-detect";
 import { useDispatch } from "react-redux";
 import { useConnect, useAccount } from "wagmi";
 
-// import { IEvent } from "@models";
-// import { LoggerService, LoyaltyService } from "@services";
 import { updateWalletPopupOpen } from "@store/reducers";
 import { InfoCard } from "@components";
 
 import { ActiveProjects } from "./components/active-projects";
+import { LoyaltyProjects } from "./components/loyalty-projects";
+import { PreviousProjects } from "./components/previous-projects";
 
 import st from "./loyalty-event.module.css";
 
 export const Loyalty = () => {
-  const componentMounted = useRef(true);
   const dispatch = useDispatch();
 
   const { isConnected } = useAccount();
@@ -39,7 +36,15 @@ export const Loyalty = () => {
           mt={ 5 }
           mb={ 5 }
         >
-          <ActiveProjects />
+          {/* <Box mb={ 5 }>
+            <ActiveProjects />
+          </Box> */}
+
+          {/* <Box mb={ 5 }> */}
+          <LoyaltyProjects />
+          {/* </Box> */}
+
+          {/* <PreviousProjects /> */}
         </Box>
       ) : (
         <InfoCard

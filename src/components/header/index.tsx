@@ -68,7 +68,7 @@ export const Header = () => {
                   component="span"
                   sx={ { ml: 1 } }
                 >
-                  Alpha Loyalty
+                  AlphaLoyalty
                 </Box>
               </Box>
             </Button>

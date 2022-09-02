@@ -50,6 +50,10 @@
   color: var(--color-g14);
 }
 
+.c-font-color-7 {
+  color: var(--color-gr10);
+}
+
 .c-fw-400 {
   font-weight: 400;
 }
@@ -111,6 +115,11 @@
   line-height: 17px;
 }
 
+.c-font-14-18 {
+  font-size: 14px;
+  line-height: 18px;
+}
+
 .c-font-14-19 {
   font-size: 14px;
   line-height: 19px;
@@ -164,6 +173,11 @@
 .c-font-26-33 {
   font-size: 26px;
   line-height: 33px;
+}
+
+.c-font-28-34 {
+  font-size: 28px;
+  line-height: 34px;
 }
 
 .c-font-28-36 {

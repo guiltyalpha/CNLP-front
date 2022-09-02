@@ -1,0 +1,111 @@
+import { useEffect, useState, useRef } from "react";
+import classnames from "classnames";
+import { Box } from "@mui/material";
+import { isDesktop, isMobile } from "react-device-detect";
+import { useParams, Navigate } from "react-router-dom";
+
+import { LoggerService, ProjectService } from "@services";
+import { IProjectData } from "@models";
+import { Loader } from "@components";
+
+import { Header } from "./components/header";
+import { Footer } from "./components/footer";
+
+import st from "./loyalty.module.css";
+
+export const LoyaltyProject = () => {
+  const componentMounted = useRef(true);
+  const { id } = useParams();
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isError, setIsError] = useState<boolean>(false);
+  const [projectData, setProjectData] = useState<IProjectData | null>(null);
+
+  const getProjectData = async () => {
+    if(!id) {
+      return;
+    }
+
+    try {
+      const projectData = await ProjectService.getProject(id);
+      // setProjectData(projectData);
+    } catch (error: any) {
+      setIsError(true);
+      LoggerService.error("Failed during getRequestData", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  useEffect(() => {
+    getProjectData();
+
+    return () => {
+      componentMounted.current = false;
+    };
+  }, []);
+
+  return (
+    <>
+      { !isLoaded ? (
+        <Loader />
+      ) : (
+        <>
+          { isError && <Navigate to="/404" /> }
+
+          { isDesktop && projectData && (
+            <>
+              <Box
+                className={ classnames(st.container, "c-wrap") }
+                mt={ 5 }
+              >
+                { projectData && (
+                  <section className={ st["info-wrapper"] }>
+                    <Header projectData={ projectData }/>
+
+                    <Box mt={ { xs: 2, sm: 5 } }>
+                      <Footer projectData={ projectData }/>
+                    </Box>
+                  </section>
+                ) }
+
+                { projectData && (
+                  <section className={ st.sticky }>
+                    <div className={ st["sticky-content"]}>
+                      <p>Loyalty menu</p>
+                    </div>
+                  </section>
+                ) }
+              </Box>
+            </>
+          ) }
+
+          { isMobile && projectData && (
+            <Box
+              className={ classnames(st.container) }
+              sx={ { flexDirection: "column" } }
+              mt={ 5 }
+            >
+              <div className="c-wrap-2">
+                <Header projectData={ projectData }/>
+              </div>
+
+              { projectData && (
+                <div className={ classnames( st.items, "c-wrap-3") }>
+                  <p>Loyalty menu</p>
+                </div>
+              ) }
+
+              <Box
+                className="c-wrap-2"
+                mt={ { xs: 2, sm: 5 } }
+              >
+                <Footer projectData={ projectData }/>
+              </Box>
+            </Box>
+          ) }
+        </>
+      ) }
+    </>
+  );
+};
