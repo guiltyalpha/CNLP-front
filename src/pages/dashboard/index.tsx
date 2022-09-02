@@ -142,7 +142,7 @@ export const Dashboard = () => {
       const networksData: IDropListItem[] = networks.map((item: any) => (
         {
           img: item.icon,
-          name: item.networkName,
+          name: item.name,
           value: item.chainId,
         }
       ));
