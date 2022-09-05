@@ -36,7 +36,7 @@ export const ApplySection = () => {
         <Button
           className="c-button"
           style="secondary"
-          href="https://forms.gle/mAeXttC9Qbfjef5Y7"
+          href="https://go.alphaguilty.io/getintouch"
           target="_blank"
         >Get in Touch</Button>
       </div>
