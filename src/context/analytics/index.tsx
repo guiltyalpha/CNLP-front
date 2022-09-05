@@ -40,7 +40,6 @@ export const AnalyticsProvider = ({ children }: any) => {
   }, [userData, userIdentify, isConnected]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    // console.log("analytics data: ", data);
     if(process.env.REACT_APP_ENVIRONMENT === "prod") {
       return;
     }
