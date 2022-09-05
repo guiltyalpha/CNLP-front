@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
@@ -14,7 +15,7 @@ export const ProjectCard = ({
   data,
 }: Props) => {
   return (
-    <section className={ st.wrapper }>
+    <Link to="/loyalty/1" className={ st.wrapper }>
       <div className={ st.image }>
         <Image size="55"/>
       </div>
@@ -52,6 +53,6 @@ export const ProjectCard = ({
           <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ data.points ? data.points : 0 }</p>
         </Box>
       </div>
-    </section>
+    </Link>
   );
 };

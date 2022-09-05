@@ -3,8 +3,10 @@
   padding: 16px;
   display: flex;
   gap: 16px;
+  color: initial;
   border-radius: 16px;
   background-color: var(--loyalty-cards-background-color);
+  text-decoration: none;
 }
 
 .ended {

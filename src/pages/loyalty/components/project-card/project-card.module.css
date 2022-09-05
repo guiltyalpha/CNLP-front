@@ -1,7 +1,9 @@
 .wrapper {
-  width: calc(33.33% - 8px);
-  border-radius: 16px;
+  width: 100%;
+  color: initial;
   background-color: var(--loyalty-cards-background-color);
+  border-radius: 16px;
+  text-decoration: none;
   overflow: hidden;
 }
 
@@ -52,4 +54,16 @@
   background-position: bottom;
   background-size: 5px 1px;
   background-repeat: repeat-x;
+}
+
+@media (min-width: 530px) {
+  .wrapper {
+    width: calc(50% - 6px);
+  }
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    width: calc(33.33% - 8px);
+  }
 }

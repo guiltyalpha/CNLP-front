@@ -21,13 +21,14 @@ export const LoyaltyProject = () => {
   const [isError, setIsError] = useState<boolean>(false);
   const [projectData, setProjectData] = useState<IProjectData | null>(null);
 
+  // eslint-disable-next-line @typescript-eslint/require-await
   const getProjectData = async () => {
     if(!id) {
       return;
     }
 
     try {
-      const projectData = await ProjectService.getProject(id);
+      // const projectData = await ProjectService.getProject(id);
       // setProjectData(projectData);
     } catch (error: any) {
       setIsError(true);
