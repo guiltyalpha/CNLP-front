@@ -14,7 +14,7 @@ import { Menu } from "./components/menu";
 const SOCIAL_MEDIA_LINKS = {
   telegram: "https://go.alphaguilty.io/telegram",
   discord: "https://go.alphaguilty.io/discord",
-  twitter: "http://twitter.com/AGuiltyOfficial",
+  twitter: "https://go.alphaguilty.io/twitter",
   medium: "https://go.alphaguilty.io/medium",
 };
 
