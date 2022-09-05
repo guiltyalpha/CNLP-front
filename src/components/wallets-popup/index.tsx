@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import classNames from "classnames";
 import { Box } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
-import { useConnect } from "wagmi";
+import { useConnect, useSignMessage, useAccount } from "wagmi";
 
 import { RootState } from "@store";
 import { updateWalletPopupOpen } from "@store/reducers";
@@ -15,11 +15,55 @@ export const WalletsPopup = () => {
   const app = useSelector((state: RootState) => state.app);
   const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
 
+  const { isConnected } = useAccount();
   const { connect, connectors } = useConnect();
+  const { signMessageAsync } = useSignMessage();
 
   const isMetamaskInstalled = useMemo(() => {
     return window && window.ethereum;
   }, []);
+
+  const connectMetamask = () => {
+    if(!isMetamaskInstalled) {
+      if(!isInstallClicked) {
+        window.open("https://metamask.io/download/", "_blank")?.focus();
+        setIsInstallClicked(true);
+      } else {
+        location.reload();
+      }
+
+      return;
+    }
+
+    if(app.isWalletPopupOpen.chainId) {
+      connect({ connector: connectors[0], chainId: app.isWalletPopupOpen.chainId });
+    } else {
+      connect({ connector: connectors[0] });
+    }
+
+    dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
+  };
+
+  const connectWalletConnect = () => {
+    if(app.isWalletPopupOpen.chainId) {
+      connect({ connector: connectors[1], chainId: app.isWalletPopupOpen.chainId });
+    } else {
+      connect({ connector: connectors[1] });
+    }
+
+    dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
+  };
+
+  const authorizeUser = async () => {
+    const data = await signMessageAsync({ message: "Hello" });
+    console.log("data: ", data);
+  };
+
+  useEffect(() => {
+    if(isConnected) {
+      authorizeUser();
+    }
+  }, [isConnected]);
 
   return (
     <>
@@ -34,26 +78,7 @@ export const WalletsPopup = () => {
 
             <Box
               className={ classNames( st.button, "c-user-select-none") }
-              onClick={ () => {
-                if(!isMetamaskInstalled) {
-                  if(!isInstallClicked) {
-                    window.open("https://metamask.io/download/", "_blank")?.focus();
-                    setIsInstallClicked(true);
-                  } else {
-                    location.reload();
-                  }
-
-                  return;
-                }
-
-                if(app.isWalletPopupOpen.chainId) {
-                  connect({ connector: connectors[0], chainId: app.isWalletPopupOpen.chainId });
-                } else {
-                  connect({ connector: connectors[0] });
-                }
-
-                dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
-              } }
+              onClick={ connectMetamask }
             >
               <Icon name="metamask-logo" size="55"/>
 
@@ -65,15 +90,7 @@ export const WalletsPopup = () => {
 
             <Box
               className={ classNames( st.button, "c-user-select-none") }
-              onClick={ () => {
-                if(app.isWalletPopupOpen.chainId) {
-                  connect({ connector: connectors[1], chainId: app.isWalletPopupOpen.chainId });
-                } else {
-                  connect({ connector: connectors[1] });
-                }
-
-                dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
-              } }
+              onClick={ connectWalletConnect }
             >
               <Icon name="wallet-connect" size="45"/>
 
