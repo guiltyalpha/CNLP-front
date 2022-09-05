@@ -360,6 +360,9 @@
   /* loyalty cards */
   --loyalty-cards-background-color: var(--color-b8);
   --loyalty-cards-background-color-2: var(--color-b23);
+
+  /* timer */
+  --timer-color: var(--color-gr10);
 }
 
 @media (min-width: 1280px) {

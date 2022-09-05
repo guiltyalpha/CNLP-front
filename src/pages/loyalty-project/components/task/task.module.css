@@ -1,0 +1,52 @@
+.wrapper {
+  position: relative;
+  padding: 16px;
+  display: flex;
+  background: radial-gradient(77.38% 100% at 50% 100%, #2a1f42 0%, #171a1b 89.58%);
+  border-radius: 16px;
+}
+
+.left {
+  width: 194px;
+  padding-right: 13px;
+  color: #573a95;
+  border-right: 1px solid rgb(255 255 255 / 10%);
+}
+
+.score {
+  position: relative;
+}
+
+.point {
+  position: absolute;
+  top: calc(32px - 18px);
+  left: 48px;
+  padding: 4px;
+}
+
+.content {
+  flex: 1;
+  padding-left: 13px;
+}
+
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+
+.timer {
+  position: absolute;
+  top: -9px;
+  right: -5px;
+}
+
+.error {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  padding: 2px 8px 2px 2px;
+  display: flex;
+  background-color: #ce384a;
+  border-radius: 20px;
+}

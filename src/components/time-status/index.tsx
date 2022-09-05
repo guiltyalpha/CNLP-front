@@ -6,11 +6,13 @@ import { CountDown } from "@components";
 type Props = {
   dateStart: number | string
   dateEnd: number | string
+  color?: string
 }
 
 export const TimeStatus = ({
   dateStart,
   dateEnd,
+  color,
 }: Props) => {
   const status = useMemo(() => {
     const now = DateTime.now().toMillis();
@@ -35,20 +37,24 @@ export const TimeStatus = ({
   return (
     <>
       { status === "ended" && (
-        <p className="c-font-12-15 c-uppercase c-font-color-7 c-fw-500">ENDED</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>ENDED</p>
       ) }
 
       { status === "soon" && (
-        <p className="c-font-12-15 c-uppercase c-font-color-7 c-fw-500">SOON</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>SOON</p>
       ) }
 
       { status === "date" && (
-        <p className="c-font-12-15 c-uppercase c-font-color-7 c-fw-500">{ DateTime.fromMillis(+dateStart).toFormat("MMM dd, t") }</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromMillis(+dateStart).toFormat("MMM dd, t") }</p>
       ) }
 
       { status === "count" && (
-        <CountDown date={ dateEnd } />
+        <CountDown date={ dateEnd } color={ color }/>
       ) }
     </>
   );
+};
+
+TimeStatus.defaultProps = {
+  color: "var(--timer-color)",
 };

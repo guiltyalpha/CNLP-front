@@ -10,6 +10,7 @@ import { Loader } from "@components";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
+import { Task } from "./components/task";
 
 import st from "./loyalty.module.css";
 
@@ -119,9 +120,7 @@ export const LoyaltyProject = () => {
         <section className={ st["info-wrapper"] }>
           {/* <Header projectData={ projectData }/> */}
 
-          <section>
-            lol
-          </section>
+          <Task data={ { s: "2" } } />
 
           {/* <Box mt={ { xs: 2, sm: 5 } }>
             <Footer projectData={ projectData }/>
