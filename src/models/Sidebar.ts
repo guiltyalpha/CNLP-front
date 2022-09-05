@@ -51,7 +51,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "https://twitter.com/AGuiltyOfficial",
+        path: "https://go.alphaguilty.io/twitter",
         title: "Twitter",
         type: "redirect",
         status: "active",
@@ -59,7 +59,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: "https://t.me/AlphaGuiltyAnn",
+        path: "https://go.alphaguilty.io/telegram",
         title: "Telegram",
         type: "redirect",
         status: "active",
@@ -67,7 +67,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://discord.com/invite/S6YgxUfH5S",
+        path: "https://go.alphaguilty.io/discord",
         title: "Discord",
         type: "redirect",
         status: "active",
@@ -75,7 +75,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 4,
-        path: "https://medium.com/@alpha.guilty",
+        path: "https://go.alphaguilty.io/medium",
         title: "Medium",
         type: "redirect",
         status: "active",
@@ -109,7 +109,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 2,
-        path: "https://medium.com/@alpha.guilty",
+        path: "https://go.alphaguilty.io/medium",
         title: "Blog",
         type: "redirect",
         status: "active",
@@ -117,7 +117,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://www.youtube.com/channel/UCUH8_ITd8vaa86XtXqpoY1A",
+        path: "https://go.alphaguilty.io/youtube",
         title: "Videos",
         type: "redirect",
         status: "active",

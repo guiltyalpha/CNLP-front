@@ -90,7 +90,7 @@ export const Sidebar = () => {
               component="a"
               className="c-font-16-22 c-text-link"
               sx={ { fontWeight: 500 } }
-              href="https://forms.gle/mAeXttC9Qbfjef5Y7"
+              href="https://go.alphaguilty.io/getintouch"
               target="_blank"
               rel="noreferrer"
             >

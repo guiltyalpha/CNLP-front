@@ -45,7 +45,7 @@ export const speakersData: Speaker[] = [
     name: "Mikhail Sitalo",
     position: "CEO",
     project: { name: "Alpha Guilty", link: "https://alphaguilty.io/", logo: alphaguilty },
-    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/AGuiltyOfficial" },
+    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://go.alphaguilty.io/twitter" },
   },
   {
     image: leonLee,
