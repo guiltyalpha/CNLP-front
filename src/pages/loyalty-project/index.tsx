@@ -46,67 +46,96 @@ export const LoyaltyProject = () => {
     };
   }, []);
 
+  // return (
+  //   <>
+  //     { !isLoaded ? (
+  //       <Loader />
+  //     ) : (
+  //       <>
+  //         { isError && <Navigate to="/404" /> }
+
+  //         { isDesktop && projectData && (
+  //           <>
+  //             <Box
+  //               className={ classnames(st.container, "c-wrap") }
+  //               mt={ 5 }
+  //             >
+  //               { projectData && (
+  //                 <section className={ st["info-wrapper"] }>
+  //                   <Header projectData={ projectData }/>
+
+  //                   <Box mt={ { xs: 2, sm: 5 } }>
+  //                     <Footer projectData={ projectData }/>
+  //                   </Box>
+  //                 </section>
+  //               ) }
+
+  //               { projectData && (
+  //                 <section className={ st.sticky }>
+  //                   <div className={ st["sticky-content"]}>
+  //                     <p>Loyalty menu</p>
+  //                   </div>
+  //                 </section>
+  //               ) }
+  //             </Box>
+  //           </>
+  //         ) }
+
+  //         { isMobile && projectData && (
+  //           <Box
+  //             className={ classnames(st.container) }
+  //             sx={ { flexDirection: "column" } }
+  //             mt={ 5 }
+  //           >
+  //             <div className="c-wrap-2">
+  //               <Header projectData={ projectData }/>
+  //             </div>
+
+  //             { projectData && (
+  //               <div className={ classnames( st.items, "c-wrap-3") }>
+  //                 <p>Loyalty menu</p>
+  //               </div>
+  //             ) }
+
+  //             <Box
+  //               className="c-wrap-2"
+  //               mt={ { xs: 2, sm: 5 } }
+  //             >
+  //               <Footer projectData={ projectData }/>
+  //             </Box>
+  //           </Box>
+  //         ) }
+  //       </>
+  //     ) }
+  //   </>
+  // );
+
   return (
     <>
-      { !isLoaded ? (
-        <Loader />
-      ) : (
-        <>
-          { isError && <Navigate to="/404" /> }
+      <Box
+        className={ classnames(st.container, "c-wrap") }
+        mt={ 5 }
+      >
+        <section className={ st["info-wrapper"] }>
+          {/* <Header projectData={ projectData }/> */}
 
-          { isDesktop && projectData && (
-            <>
-              <Box
-                className={ classnames(st.container, "c-wrap") }
-                mt={ 5 }
-              >
-                { projectData && (
-                  <section className={ st["info-wrapper"] }>
-                    <Header projectData={ projectData }/>
+          <section>
+            lol
+          </section>
 
-                    <Box mt={ { xs: 2, sm: 5 } }>
-                      <Footer projectData={ projectData }/>
-                    </Box>
-                  </section>
-                ) }
+          {/* <Box mt={ { xs: 2, sm: 5 } }>
+            <Footer projectData={ projectData }/>
+          </Box> */}
+        </section>
 
-                { projectData && (
-                  <section className={ st.sticky }>
-                    <div className={ st["sticky-content"]}>
-                      <p>Loyalty menu</p>
-                    </div>
-                  </section>
-                ) }
-              </Box>
-            </>
-          ) }
-
-          { isMobile && projectData && (
-            <Box
-              className={ classnames(st.container) }
-              sx={ { flexDirection: "column" } }
-              mt={ 5 }
-            >
-              <div className="c-wrap-2">
-                <Header projectData={ projectData }/>
-              </div>
-
-              { projectData && (
-                <div className={ classnames( st.items, "c-wrap-3") }>
-                  <p>Loyalty menu</p>
-                </div>
-              ) }
-
-              <Box
-                className="c-wrap-2"
-                mt={ { xs: 2, sm: 5 } }
-              >
-                <Footer projectData={ projectData }/>
-              </Box>
-            </Box>
-          ) }
-        </>
-      ) }
+        { projectData && (
+          <section className={ st.sticky }>
+            <div className={ st["sticky-content"]}>
+              <p>Loyalty menu</p>
+            </div>
+          </section>
+        ) }
+      </Box>
     </>
   );
 };

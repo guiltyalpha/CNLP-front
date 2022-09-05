@@ -15,9 +15,9 @@ export const WalletsPopup = () => {
   const app = useSelector((state: RootState) => state.app);
   const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
 
-  const { isConnected } = useAccount();
+  // const { isConnected } = useAccount();
   const { connect, connectors } = useConnect();
-  const { signMessageAsync } = useSignMessage();
+  // const { signMessageAsync } = useSignMessage();
 
   const isMetamaskInstalled = useMemo(() => {
     return window && window.ethereum;
@@ -54,16 +54,16 @@ export const WalletsPopup = () => {
     dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
   };
 
-  const authorizeUser = async () => {
-    const data = await signMessageAsync({ message: "Hello" });
-    console.log("data: ", data);
-  };
+  // const authorizeUser = async () => {
+  //   const data = await signMessageAsync({ message: "Hello" });
+  //   console.log("data: ", data);
+  // };
 
-  useEffect(() => {
-    if(isConnected) {
-      authorizeUser();
-    }
-  }, [isConnected]);
+  // useEffect(() => {
+  //   if(isConnected) {
+  //     authorizeUser();
+  //   }
+  // }, [isConnected]);
 
   return (
     <>
