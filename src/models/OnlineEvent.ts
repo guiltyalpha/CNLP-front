@@ -127,7 +127,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "2:10 PM - 2:50 PM GMT +2",
-    title: "Panel Discussion",
+    title: "Q&A Session",
     speakers: [],
   }
 ];
