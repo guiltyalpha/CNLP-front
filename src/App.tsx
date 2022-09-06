@@ -1,11 +1,12 @@
 import OneSignal from "react-onesignal";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import { Route, Routes } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount } from "wagmi";
 import { v4 as uuidv4 } from "uuid";
+import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
@@ -76,15 +77,19 @@ export const App = () => {
     sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
   };
 
+  const dayX = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO("2022-09-08");
+    const today = DateTime.now();
+    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
+
+    return dayDifference > 0;
+  }, []);
+
   useEffect(() => {
     document.body.dataset.theme = app.theme;
   }, [app.theme]);
 
   useEffect(() => {
-    // document.addEventListener("visibilitychange", (e) => {
-    //   console.log("visibilitychange: ", document.visibilityState);
-    // });
-
     const cookieAG = localStorage.getItem("cookie-AG");
 
     if(!cookieAG) {
@@ -139,7 +144,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !app.isBunnerClosed && <Banner /> }
+          { !app.isBunnerClosed && dayX && <Banner /> }
           <WalletsPopup />
 
           <Header />
