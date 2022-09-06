@@ -6,11 +6,10 @@ import { useParams, Navigate } from "react-router-dom";
 
 import { LoggerService, ProjectService } from "@services";
 import { IProjectData } from "@models";
-import { Loader } from "@components";
+import { Loader, QuestTask } from "@components";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
-import { Task } from "./components/task";
 
 import st from "./loyalty.module.css";
 
@@ -120,7 +119,7 @@ export const LoyaltyProject = () => {
         <section className={ st["info-wrapper"] }>
           {/* <Header projectData={ projectData }/> */}
 
-          <Task data={ { s: "2" } } />
+          <QuestTask data={ { s: "2" } } />
 
           {/* <Box mt={ { xs: 2, sm: 5 } }>
             <Footer projectData={ projectData }/>
