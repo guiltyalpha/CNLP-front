@@ -42,18 +42,20 @@ console.log("GTM: ", process.env.REACT_APP_GTM);
 console.log("GTAG: ", process.env.REACT_APP_GTAG);
 
 if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
+  console.log("ok");
+
   if(process && process.env && process.env.REACT_APP_GTM) {
     const gtmId = process.env.REACT_APP_GTM || "";
 
     TagManager.initialize({ gtmId });
   }
-
-  if(process && process.env && process.env.REACT_APP_GTAG) {
-    install(process.env.REACT_APP_GTAG);
-  }
 }
 
 if (process.env.REACT_APP_ENVIRONMENT === "prod") {
+  if(process && process.env && process.env.REACT_APP_GTAG) {
+    install(process.env.REACT_APP_GTAG);
+  }
+
   if(process && process.env && process.env.REACT_APP_HJID) {
     const hjid = +process.env.REACT_APP_HJID;
 
