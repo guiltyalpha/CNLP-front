@@ -85,7 +85,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "1:10 PM - 1:20 PM GMT +2",
-    title: "TBA",
+    title: "How to benefit from your partners on a bear market",
     speakers: [
       { name: "Lynn Nguyen", position: "Head of Partnerships", avatar: lynnNguyen },
     ],

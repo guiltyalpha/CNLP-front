@@ -43,7 +43,6 @@
 
 .access-button {
   width: 100%;
-  padding: 14px 0;
 }
 
 .ellipse {
@@ -54,6 +53,9 @@
   .access {
     margin-bottom: 89px;
     padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     backdrop-filter: none;
     background: none;
     overflow: visible;
@@ -98,10 +100,6 @@
   }
 
   .access-button {
-    position: relative;
-    width: 200px;
-    margin: 0 auto;
-    display: block;
-    z-index: 1;
+    width: auto;
   }
 }
