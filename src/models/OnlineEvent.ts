@@ -85,7 +85,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "1:10 PM - 1:20 PM GMT +2",
-    title: "TBA",
+    title: "How to benefit from your partners on a bear market",
     speakers: [
       { name: "Lynn Nguyen", position: "Head of Partnerships", avatar: lynnNguyen },
     ],
@@ -127,7 +127,7 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "2:10 PM - 2:50 PM GMT +2",
-    title: "Panel Discussion",
+    title: "Q&A Session",
     speakers: [],
   }
 ];
