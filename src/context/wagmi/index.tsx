@@ -61,7 +61,7 @@ export const WagmiProvider = ({ children }: any) => {
 
   const getNetworks = async() => {
     try {
-      const networks = await NetworksService.getNetworks();
+      const { data: networks } = await NetworksService.getNetworks();
       const chainsList: any[] = networks.map(chain => {
         return {
           id: chain.chainId,

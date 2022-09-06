@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from "axios";
+import axios, { AxiosInstance, AxiosResponse } from "axios";
 
 export class ApiService {
   private axiosInstance: AxiosInstance;
@@ -36,40 +36,15 @@ export class ApiService {
     // });
   }
 
-  onSuccess(response: any) {
-    // console.debug('Request Successful!', response);
-    return response.data;
+  get<T>(uri: string): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.get(uri);
   }
 
-  onError(error: any) {
-    // console.error('Request Failed:', error.config);
-
-    if (error.response) {
-      console.error("Status:",  error.response.status);
-      console.error("Data:",    error.response.data);
-      console.error("Headers:", error.response.headers);
-    } else {
-      console.error("Error Message:", error.message);
-    }
-
-    return Promise.reject(error.response || error.message);
+  post<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.post(uri, body);
   }
 
-  get(uri: string) {
-    this.axiosInstance.get(uri)
-      .then((response) => this.onSuccess(response))
-      .catch((error) => this.onError(error));
-  }
-
-  post(uri: string, body = {}) {
-    this.axiosInstance.post(uri, body)
-      .then((response) => this.onSuccess(response))
-      .catch((error) => this.onError(error));
-  }
-
-  put(uri: string, body = {}) {
-    this.axiosInstance.put(uri, body)
-      .then((response) => this.onSuccess(response))
-      .catch((error) => this.onError(error));
+  put<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.put(uri, body);
   }
 }

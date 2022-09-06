@@ -377,10 +377,10 @@ export const Project = () => {
     }
 
     try {
-      const { isWalletWhitelisted } = await WhitelistingService.checkWhitelistCandidate(projectId, address);
+      const { data } = await WhitelistingService.checkWhitelistCandidate(projectId, address);
       // console.log("isWalletWhitelisted: ", isWalletWhitelisted);
 
-      setIsUserApplied(isWalletWhitelisted);
+      setIsUserApplied(data.isWalletWhitelisted);
     } catch (error) {
       LoggerService.error("Failed during checkUserWhitelisted", error);
     }

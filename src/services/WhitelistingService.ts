@@ -1,17 +1,44 @@
-import { api, LoggerService } from "@services";
+import { AxiosResponse } from "axios";
+import { ApiService, LoggerService } from "@services";
 import { IWhitelistForProject, ITaskData, IWhitelistSaveData } from "@models";
 
+interface IIsWhitelisted {
+  isWalletWhitelisted: boolean
+}
+
+interface IIsWhitelistedStatus {
+  success: boolean
+}
+
 export class WhitelistingService {
-  public static getSteps(projectLinkTitle: string): Promise<IWhitelistForProject> {
-    return api.get(`project/${projectLinkTitle}/whitelist`);
+  public static getSteps(projectLinkTitle: string): Promise<AxiosResponse<IWhitelistForProject>> {
+    if(process.env.REACT_APP_API_HOST) {
+      const api = new ApiService(process.env.REACT_APP_API_HOST);
+
+      return api.get<IWhitelistForProject>(`project/${projectLinkTitle}/whitelist`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
   }
 
-  public static checkWhitelistCandidate(projectId: number, wallet: string): Promise<{ isWalletWhitelisted: boolean }> {
-    return api.post("whitelist/candidate/check", { projectId, wallet });
+  public static checkWhitelistCandidate(projectId: number, wallet: string): Promise<AxiosResponse<IIsWhitelisted>> {
+    if(process.env.REACT_APP_API_HOST) {
+      const api = new ApiService(process.env.REACT_APP_API_HOST);
+
+      return api.post<IIsWhitelisted>("whitelist/candidate/check", { projectId, wallet });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
   }
 
-  public static saveWhitelistCandidate(data: IWhitelistSaveData): Promise<{ success: boolean }> {
-    return api.post("whitelist/candidate", { ...data });
+  public static saveWhitelistCandidate(data: IWhitelistSaveData): Promise<AxiosResponse<IIsWhitelistedStatus>> {
+    if(process.env.REACT_APP_API_HOST) {
+      const api = new ApiService(process.env.REACT_APP_API_HOST);
+
+      return api.post<IIsWhitelistedStatus>("whitelist/candidate", { ...data });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
   }
 
   public static updateSocialTasks(id: number, list: ITaskData[]): ITaskData[] {

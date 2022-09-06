@@ -78,8 +78,8 @@ export const Dashboard = () => {
     try {
       setApplicationsDataLoaded(false);
 
-      const { list } = await DashboardService.getApplications(address);
-      setApplicationsList(list);
+      const { data } = await DashboardService.getApplications(address);
+      setApplicationsList(data.list);
     } catch (error) {
       LoggerService.error("Error during fetching applications data", error);
     } finally {
@@ -106,7 +106,7 @@ export const Dashboard = () => {
       const { name } = network;
 
       if(address) {
-        const allocations = await DashboardService.getAllocations(address, name);
+        const { data: allocations } = await DashboardService.getAllocations(address, name);
         const projectNFTAbi = await ProjectService.getAbi("erc721");
         const projectTokenAbi = await ProjectService.getAbi("erc20");
 

@@ -23,7 +23,7 @@ export const Loyalty = () => {
     setIsLoaded(false);
 
     try {
-      const eventData = await LoyaltyService.getLoyaltyEvent();
+      const { data: eventData } = await LoyaltyService.getLoyaltyEvent();
       if(!eventData.description) {
         navigate("/404");
       }

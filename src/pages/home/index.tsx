@@ -30,17 +30,16 @@ export const Home = () => {
     }
 
     try {
-      const [allProjects, heroSection, partnersData]: [IProjects[], IHeroSectionData[], IPartner[]] =
-        await Promise.all([HomeService.getProjects(), HomeService.getHeroSection(), HomeService.getPartners()]);
+      const [allProjects, heroSection, partnersData] = await Promise.all([HomeService.getProjects(), HomeService.getHeroSection(), HomeService.getPartners()]);
 
-      const groupedProjects = HelperService.groupProjects(allProjects, networks);
+      const groupedProjects = HelperService.groupProjects(allProjects.data, networks);
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 
       if (componentMounted.current) {
         setLiveProjects(sortedProjects.liveProjects);
         setUpcomingProjects(sortedProjects.upcomingProjects);
-        setHeroSection(heroSection);
-        setPartners(partnersData);
+        setHeroSection(heroSection.data);
+        setPartners(partnersData.data);
       }
     } catch (err: any) {
       LoggerService.error("Error during getting projects on home page", err);

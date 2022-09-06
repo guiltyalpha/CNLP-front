@@ -41,7 +41,7 @@ export const Whitelisting = () => {
   const fetchData = async () => {
     try {
       // @ts-ignore
-      const data = await WhitelistingService.getSteps(projectLinkTitle);
+      const { data } = await WhitelistingService.getSteps(projectLinkTitle);
       // @ts-ignore
       const list = WhitelistingService.restoreCompletedTask([...data.socialTasks], projectLinkTitle);
       // @ts-ignore
@@ -116,9 +116,9 @@ export const Whitelisting = () => {
       (recaptchaRef as any).current.reset();
 
       // @ts-ignore
-      const candidateStatus = await WhitelistingService.checkWhitelistCandidate(whitelistData.projectId, data.wallet);
+      const { data: isWalletWhitelistedData } = await WhitelistingService.checkWhitelistCandidate(whitelistData.projectId, data.wallet);
 
-      if (candidateStatus.isWalletWhitelisted) {
+      if (isWalletWhitelistedData.isWalletWhitelisted) {
         formik.setFieldError("wallet", "This wallet already applied to Project. You can only apply once");
 
         if (componentMounted.current) {
@@ -129,13 +129,13 @@ export const Whitelisting = () => {
       }
 
       // @ts-ignore
-      const { success } = await WhitelistingService.saveWhitelistCandidate({ ...data, reCaptchaToken });
+      const { data: isWhitelistCandidate } = await WhitelistingService.saveWhitelistCandidate({ ...data, reCaptchaToken });
 
-      if (!success) {
+      if (!isWhitelistCandidate.success) {
         return;
       }
 
-      if (success && componentMounted.current) {
+      if (isWhitelistCandidate.success && componentMounted.current) {
         setSubmitted(true);
         setSubmitting(false);
       }

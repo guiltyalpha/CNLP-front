@@ -25,7 +25,7 @@ export const Launcher = () => {
     }
 
     try {
-      const allProjects = await HomeService.getProjects();
+      const { data: allProjects } = await HomeService.getProjects();
       const groupedProjects = HelperService.groupProjects(allProjects, networks);
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 

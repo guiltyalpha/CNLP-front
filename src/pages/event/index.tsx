@@ -25,7 +25,7 @@ export const Event = () => {
     setIsLoaded(false);
 
     try {
-      const eventData = await EventService.getEvent(eventLinkTitle);
+      const { data: eventData } = await EventService.getEvent(eventLinkTitle);
       if(eventData.link !== eventLinkTitle) {
         navigate("/404");
       }

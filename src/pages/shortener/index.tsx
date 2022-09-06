@@ -18,7 +18,7 @@ export const Shortener = () => {
 
     try {
       const regex = new RegExp(/^https?:\/\//m);
-      const data = await ShortenerService.getShortenerData(param);
+      const { data } = await ShortenerService.getShortenerData(param);
 
       if(data && data.redirectUrl && regex.test(`${ data.redirectUrl }`)) {
         window.location.replace(`${ data.redirectUrl }`);
