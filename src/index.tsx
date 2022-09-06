@@ -37,7 +37,8 @@ const theme = createTheme({
   },
 });
 
-console.log(process.env.REACT_APP_ANALYTICS_HOST);
+console.log("env: ", process.env);
+console.log("REACT_APP_ANALYTICS_HOST: ", process.env.REACT_APP_ANALYTICS_HOST);
 
 if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
   if(process && process.env && process.env.REACT_APP_GTM) {
