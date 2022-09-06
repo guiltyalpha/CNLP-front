@@ -107,8 +107,8 @@ export const Dashboard = () => {
 
       if(address) {
         const { data: allocations } = await DashboardService.getAllocations(address, name);
-        const projectNFTAbi = await ProjectService.getAbi("erc721");
-        const projectTokenAbi = await ProjectService.getAbi("erc20");
+        const { data: projectNFTAbi } = await ProjectService.getAbi("erc721");
+        const { data: projectTokenAbi } = await ProjectService.getAbi("erc20");
 
         if (componentMounted.current) {
           setAllocationsData(allocations);

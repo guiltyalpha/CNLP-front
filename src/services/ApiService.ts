@@ -1,57 +1,50 @@
-import { AxiosRequestConfig } from "axios";
+import axios, { AxiosInstance, AxiosResponse } from "axios";
 
-import { request, shortenerRequest, analyticsRequest } from "@services";
+export class ApiService {
+  private axiosInstance: AxiosInstance;
 
-function get(url: string, params?: any): Promise<any> {
-  const config: AxiosRequestConfig = {
-    url,
-    method: "GET",
-  };
+  constructor(baseURL: string) {
+    this.axiosInstance = axios.create({
+      baseURL: baseURL,
+    });
 
-  if (params) {
-    config.params = params;
+    this.axiosInstance.interceptors.request.use((config) => {
+      (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${sessionStorage.getItem("token")}`;
+
+      return config;
+    });
+
+    this.axiosInstance.interceptors.response.use((config) => {
+      return config;
+    }, async (error) => {
+      const originalRequest = error.config;
+
+      if(error.response.status === 401 && error.config && !error.config._isRetry) {
+        originalRequest._isRetry = true;
+
+        try {
+          const response: any = await axios.get("/refresh");
+          localStorage.setItem("token", response.accessToken);
+
+          return this.axiosInstance.request(originalRequest);
+        } catch (error) {
+          console.log("Authorization error");
+        }
+      }
+
+      throw error;
+    });
   }
 
-  return request(config);
-}
-
-function put(url: string, data?: any): Promise<any> {
-  return request({
-    url,
-    method: "PUT",
-    data,
-  });
-}
-
-function post(url: string, data: any) {
-  return request({
-    url: url,
-    method: "POST",
-    data,
-  });
-}
-
-function shortenerGet(url: string, params?: any): Promise<any> {
-  const config: AxiosRequestConfig = {
-    url,
-    method: "GET",
-  };
-
-  if (params) {
-    config.params = params;
+  get<T>(uri: string): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.get(uri);
   }
 
-  return shortenerRequest(config);
-}
+  post<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.post(uri, body);
+  }
 
-function analyticsPost(url: string, data: any): Promise<any> {
-  return analyticsRequest({
-    url: url,
-    method: "POST",
-    data,
-  });
+  put<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.put(uri, body);
+  }
 }
-
-export default {
-  get, post, put, shortenerGet, analyticsPost,
-};

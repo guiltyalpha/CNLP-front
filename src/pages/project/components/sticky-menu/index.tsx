@@ -532,7 +532,7 @@ export const StickyMenu = ({
     const provider = new etherProvider.Web3Provider(proxy);
 
     try {
-      const signatureData = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
+      const { data: signatureData } = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
       // console.log("signatureData:", signatureData);
 
       const feeData = await provider.getFeeData();

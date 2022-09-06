@@ -394,7 +394,7 @@ export const Project = () => {
       const provider = new etherProvider.Web3Provider(proxy, projectChainId);
       // console.log("project provider:", provider);
 
-      const abiData = await ProjectService.getAbi(isNFT ? "erc721" : "erc20");
+      const { data: abiData } = await ProjectService.getAbi(isNFT ? "erc721" : "erc20");
       // console.log("abiData:", abiData);
 
       const contract = new Contract(projectAddress, abiData, provider);
@@ -451,10 +451,10 @@ export const Project = () => {
 
   const getProjectData = async (id: string) => {
     try {
-      const projectData = await ProjectService.getProject(id);
+      const { data: projectData } = await ProjectService.getProject(id);
       // console.log("projectData:", projectData);
 
-      const projectCurrencyAbi = await ProjectService.getProjectCurrencyAbi();
+      const { data: projectCurrencyAbi } = await ProjectService.getProjectCurrencyAbi();
       // console.log("projectCurrencyAbi:", projectCurrencyAbi);
       setProjectCurrencyAbi(projectCurrencyAbi);
 

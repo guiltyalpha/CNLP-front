@@ -10,6 +10,6 @@ export { ProjectService } from "./ProjectService";
 export { HomeService } from "./HomeService";
 export { EventService } from "./EventService";
 export { DashboardService } from "./DashboardService";
-export { ApiService } from "./Api-service";
+export { ApiService } from "./ApiService";
 export * from "./CountryService";
 export * from "./RoutsService";
