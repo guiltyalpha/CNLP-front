@@ -64,7 +64,6 @@ export const Hero = () => {
           type="button"
           target="_blank"
           href="https://go.alphaguilty.io/defi_conf"
-          disabled={ new Date().getTime() >= new Date(END_COUNT_DATE).getTime() }
         >
           Participate in online meetup
         </Button>
