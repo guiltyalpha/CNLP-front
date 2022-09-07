@@ -40,10 +40,6 @@ export const AnalyticsProvider = ({ children }: any) => {
   }, [userData, userIdentify, isConnected]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    if(process.env.REACT_APP_ENVIRONMENT === "prod") {
-      return;
-    }
-
     try {
       await AnalyticsService.sendData({
         ...analyticsData,
