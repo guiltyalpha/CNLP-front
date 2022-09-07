@@ -35,14 +35,14 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
 export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   {
     id: 3,
-    path: "https://medium.com/@alpha.guilty",
+    path: "https://go.alphaguilty.io/medium",
     title: "Blog",
     disabled: false,
     type: "redirect",
   },
   {
     id: 5,
-    path: "https://www.youtube.com/channel/UCUH8_ITd8vaa86XtXqpoY1A",
+    path: "https://go.alphaguilty.io/youtube",
     title: "Videos",
     disabled: false,
     type: "redirect",

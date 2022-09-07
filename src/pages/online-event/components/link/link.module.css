@@ -1,0 +1,35 @@
+.wrapper {
+  position: relative;
+  padding: 30px 20px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.image {
+  width: 78px;
+  height: 49px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.caption {
+  margin-bottom: 30px;
+  color: var(--color-w1);
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 56px;
+  text-align: center;
+}
+
+@media screen and (min-width: 1280px) {
+  .wrapper {
+    margin-bottom: 98px;
+    padding: 0;
+  }
+
+  .btn {
+    width: auto;
+  }
+}

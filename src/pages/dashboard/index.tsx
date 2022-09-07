@@ -7,7 +7,7 @@ import { useDispatch } from "react-redux";
 import { useConnect, useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 
 import { updateWalletPopupOpen } from "@store/reducers";
-import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
+import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation, IProject } from "@models";
 import { LoggerService, ProjectService, DashboardService } from "@services";
 import { WagmiContext } from "@context";
 import { InfoCard } from "@components";
@@ -41,6 +41,9 @@ export const Dashboard = () => {
   const { chain } = useNetwork();
   const { chains, switchNetworkAsync } = useSwitchNetwork();
 
+  const [applicationsDataLoaded, setApplicationsDataLoaded] = useState<boolean>(true);
+  const [applicationsList, setApplicationsList] = useState<IProject[]>([]);
+
   const [dataLoaded, setDataLoaded] = useState<boolean>(true);
   const networks = useContextSelector(WagmiContext, state => state.networks);
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
@@ -67,6 +70,23 @@ export const Dashboard = () => {
     return networks.find((network: any) => network.chainId === chainId);
   };
 
+  const getApplications = async () => {
+    if(!address) {
+      return;
+    }
+
+    try {
+      setApplicationsDataLoaded(false);
+
+      const { list } = await DashboardService.getApplications(address);
+      setApplicationsList(list);
+    } catch (error) {
+      LoggerService.error("Error during fetching applications data", error);
+    } finally {
+      setApplicationsDataLoaded(true);
+    }
+  };
+
   const fetchData = async (chainId?: number) => {
     if(!isConnected || !networks || !chain) {
       return;
@@ -83,10 +103,10 @@ export const Dashboard = () => {
         setSelectedNetworkId(network.chainId);
       }
 
-      const { networkName } = network;
+      const { name } = network;
 
       if(address) {
-        const allocations = await DashboardService.getAllocations(address, networkName);
+        const allocations = await DashboardService.getAllocations(address, name);
         const projectNFTAbi = await ProjectService.getAbi("erc721");
         const projectTokenAbi = await ProjectService.getAbi("erc20");
 
@@ -122,7 +142,7 @@ export const Dashboard = () => {
       const networksData: IDropListItem[] = networks.map((item: any) => (
         {
           img: item.icon,
-          name: item.networkName,
+          name: item.name,
           value: item.chainId,
         }
       ));
@@ -177,17 +197,13 @@ export const Dashboard = () => {
   }, []);
 
   useEffect(() => {
-    // console.log("Dashboard pre times:");
-    // console.log("chain: ", chain);
-    // console.log("chains: ", chains);
-
     if (!isConnected || !chain) {
       return;
     }
 
-    const isChainSupported = chains.find(chainItem => chain.id === chainItem.id);
+    getApplications();
 
-    // console.log("Dashboard after times:");
+    const isChainSupported = chains.find(chainItem => chain.id === chainItem.id);
 
     if(isChainSupported) {
       setChainId(chain.id);
@@ -213,8 +229,8 @@ export const Dashboard = () => {
           mb={ 5 }
         >
           <Applications
-            projects={ allocatiosData.list }
-            dataLoaded={ dataLoaded }
+            projects={ applicationsList }
+            dataLoaded={ applicationsDataLoaded }
             listOfNetworks={ listOfNetworks }
           />
 

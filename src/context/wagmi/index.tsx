@@ -22,38 +22,6 @@ export interface IWagmiContext {
   checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
 }
 
-// Example:
-// const avalancheChain: Chain = {
-//   id: 43_114,
-//   name: 'Avalanche',
-//   network: 'avalanche',
-//   nativeCurrency: {
-//     decimals: 18,
-//     name: 'Avalanche',
-//     symbol: 'AVAX',
-//   },
-//   rpcUrls: {
-//     default: 'https://api.avax.network/ext/bc/C/rpc',
-//   },
-//   blockExplorers: {
-//     default: { name: 'SnowTrace', url: 'https://snowtrace.io' },
-//   },
-//   testnet: false,
-// }
-
-// const bscTestChain: Chain = {
-//   id: 97,
-//   name: "Binance Smart Chain",
-//   network: "BSC_TEST",
-//   rpcUrls: {
-//     default: "https://data-seed-prebsc-1-s3.binance.org:8545/",
-//   },
-//   blockExplorers: {
-//     default: { name: "etherscan", url: "https://testnet.bscscan.com" },
-//   },
-//   testnet: true,
-// };
-
 export const WagmiProvider = ({ children }: any) => {
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
   const [networks, setNetworks] = useState<INetwork[]>([]);
@@ -65,14 +33,20 @@ export const WagmiProvider = ({ children }: any) => {
       const chainsList: any[] = networks.map(chain => {
         return {
           id: chain.chainId,
-          name: chain.networkName,
-          network: chain.networkName,
+          name: chain.name,
+          network: chain.name,
+          nativeCurrency: {
+            decimals: chain.currencyDecimals,
+            name: chain.currencyName,
+            symbol: chain.currencySymbol,
+          },
           rpcUrls: {
-            default: chain.rpcUrl
+            default: chain.rpcUrl,
           },
           blockExplorers: {
-            default: { name: "etherscan", url: chain.blockExplorer }
-          }
+            default: { name: chain.blockExplorerName, url: chain.blockExplorerUrl },
+          },
+          testnet: chain.isTestNet,
         };
       });
 
@@ -112,7 +86,7 @@ export const WagmiProvider = ({ children }: any) => {
       setClient(client);
       setNetworks(networks);
     } catch (error) {
-      LoggerService.log("Networks error");
+      LoggerService.error("Networks error", error);
     } finally {
       setIsInitialLoading(true);
     }
@@ -141,34 +115,16 @@ export const WagmiProvider = ({ children }: any) => {
   };
 
   const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
-    // console.log("allowanceContract: ", allowanceContract);
-    // console.log("projectData.project.projectAddress: ", projectAddress);
-    // console.log("projectData.allowance: ", amount);
-    // console.log("address: ", userAddress);
-
     try {
-      // token address
       const balance = await allowanceContract.balanceOf(userAddress);
-      // console.log("balance: ", balance);
-
       const decimals = await allowanceContract.decimals();
-      // console.log("decimals: ", decimals);
-
       const value = utils.formatUnits(balance, decimals);
-      // console.log("value: ", value);
 
-      // client address, smart contract
       const allowance = await allowanceContract.allowance(userAddress, projectAddress);
-      // console.log("allowance: ", allowance);
-
       const allowanceValue = utils.formatUnits(allowance, decimals);
-      // console.log("allowanceValue: ", allowanceValue);
-
       const allowanceNumber = HelperService.toNumber(allowanceValue);
-      // console.log("allowanceNumber: ", allowanceNumber);
 
       const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
-      // console.log("isTokenApproved: ", isTokenApproved);
 
       return {
         balance: HelperService.toNumber(value),

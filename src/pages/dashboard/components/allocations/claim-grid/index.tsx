@@ -48,14 +48,14 @@ export const ClaimGrid = ({
   const isActiveTab = useMemo(() => (type === "active"), [type]);
 
   const onSwitchNetworkClick = async () => {
-    if(!chain || !switchNetworkAsync) {
+    if(!chainId || !switchNetworkAsync) {
       return;
     }
 
     setLoading(true);
 
     try {
-      await switchNetworkAsync(chain.id);
+      await switchNetworkAsync(chainId);
 
       setIsSameNetwork(true);
       setLoading(false);

@@ -12,10 +12,10 @@ import {
 import { Menu } from "./components/menu";
 
 const SOCIAL_MEDIA_LINKS = {
-  telegram: "https://t.me/AlphaGuiltyAnn",
-  discord: "https://discord.com/invite/S6YgxUfH5S",
-  twitter: "http://twitter.com/AGuiltyOfficial",
-  medium: "https://medium.com/@alpha.guilty",
+  telegram: "https://go.alphaguilty.io/telegram",
+  discord: "https://go.alphaguilty.io/discord",
+  twitter: "https://go.alphaguilty.io/twitter",
+  medium: "https://go.alphaguilty.io/medium",
 };
 
 import st from "./footer.module.css";

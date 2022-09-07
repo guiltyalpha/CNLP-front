@@ -8,23 +8,14 @@ import { speakersData, Speaker } from "@models";
 
 import { SpeakerItem } from "./components/speaker-item";
 
-import speakerImage from "@assets/images/global-event/speaker.png";
-
 import st from "./speakers.module.css";
 
 export const Speakers = () => {
   const slider = useRef(null);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   return (
     <section className={ st.speakers }>
       <div className={ st.wrapper }>
-        <img
-          className={ st["speaker-image"] }
-          src={ speakerImage }
-          alt="speaker image"
-        />
-
         <h2 className={ st["speakers-caption"] }>Our speakers</h2>
 
         { isMobile ? (
@@ -47,9 +38,6 @@ export const Speakers = () => {
             } }
             tag="section"
             hasTrack={ false }
-            onMoved={ (slide, index) => {
-              setCurrentIndex(index);
-            } }
           >
             <div className={ st.list }>
               <SplideTrack>

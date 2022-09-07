@@ -28,7 +28,6 @@ export const Access = () => {
         style="primary"
         className={ st["access-button"] }
         type="button"
-        size="large"
         href="https://discord.com/invite/WEpqA7DPDN"
         target="_blank"
       >
