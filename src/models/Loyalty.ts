@@ -1,4 +1,5 @@
 export type TLoyaltyTask = "quest" | "suggestion" | "social interaction" | "refer friend" | "visit site";
+export type TTabs = "Tasks" | "Scoreboard";
 
 export interface ILoyaltyTask {
   title: TLoyaltyTask

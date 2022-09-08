@@ -53,7 +53,11 @@ export const AppProvider = ({ children }: any) => {
 
     try {
       const { data: nonceData } = await getAuthNonceData(address);
-      const signature = await signMessageAsync({ message: nonceData.nonce });
+
+      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nWallet address: \n${address} \n\nNonce: \n${nonceData.nonce}`;
+
+      // const signature = await signMessageAsync({ message: nonceData.nonce });
+      const signature = await signMessageAsync({ message: message });
       const { data: authData } = await postAuthSignatureData(address, { signature });
 
       updateBearer(authData.token);

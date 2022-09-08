@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 import { IEvent } from "@models";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 
 import { ActiveProjects } from "./components/active-projects";
 import { LoyaltyProjects } from "./components/loyalty-projects";
@@ -19,7 +19,9 @@ export const Loyalty = () => {
 
   const getLoyaltyData = useContextSelector(ApiContext, state => state.getLoyaltyData);
 
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [eventData, setEventData] = useState<IEvent | null>(null);
 
   const getLoyalty = async () => {
@@ -49,8 +51,12 @@ export const Loyalty = () => {
   };
 
   useEffect(() => {
-    getLoyalty();
+    if(isWalletConnected) {
+      getLoyalty();
+    }
+  }, [isWalletConnected]);
 
+  useEffect(() => {
     return () => {
       componentMounted.current = false;
     };
@@ -70,11 +76,11 @@ export const Loyalty = () => {
           <ActiveProjects />
         </Box> */}
 
-        {/* <Box mb={ 5 }> */}
-        <LoyaltyProjects />
-        {/* </Box> */}
+        <Box mb={ 5 }>
+          <LoyaltyProjects />
+        </Box>
 
-        {/* <PreviousProjects /> */}
+        <PreviousProjects />
       </Box>
     </>
   );

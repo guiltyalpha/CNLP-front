@@ -40,7 +40,9 @@ export class ApiService {
 
           try {
             const { data: nonceData } = await this.axiosInstance.get<INonce>(`/auth/${wallet}/nonce`);
-            const signature = await signMessage({ message: nonceData.nonce });
+            const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nWallet address: \n${wallet} \n\nNonce: \n${nonceData.nonce}`;
+
+            const signature = await signMessage({ message: message });
             const { data: authData } = await this.axiosInstance.post<IToken>(`/auth/${wallet}/signature`, { signature });
 
             this.updateBearer(authData.token);

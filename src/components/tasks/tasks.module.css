@@ -6,10 +6,26 @@
   border-radius: 16px;
 }
 
+.blocked {
+  opacity: .6;
+}
+
+.blocked::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: var(--tasks-block-background-color);
+  border-radius: 16px;
+  cursor: not-allowed;
+  z-index: 1;
+}
+
 .left {
   width: 194px;
   padding-right: 13px;
-  color: #573a95;
   border-right: 1px solid rgb(255 255 255 / 10%);
 }
 
@@ -47,6 +63,13 @@
   left: 0;
   padding: 2px 8px 2px 2px;
   display: flex;
-  background-color: #ce384a;
+  background-color: var(--tasks-error-background-color);
   border-radius: 20px;
+}
+
+.form-goriz {
+  width: 100%;
+  max-width: 307px;
+  display: flex;
+  align-items: flex-start;
 }

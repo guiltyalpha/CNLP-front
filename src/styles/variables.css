@@ -40,6 +40,9 @@
   --color-o3-0: rgb(255 165 0 / 10%);
   --color-o4-0: rgb(252 91 63 / 10%);
 
+  /* red */
+  --color-r1: #ce384a;
+
   /* gray */
   --color-g2: #e9e9e9;
   --color-g3: #ccc;
@@ -382,6 +385,16 @@
 
   /* timer */
   --timer-color: var(--color-gr10);
+
+  /* tabs */
+  --tabs-text-color: var(--color-b21);
+  --tabs-active-text-color: var(--color-g8);
+  --tabs-border-color: var(--color-b21);
+  --tabs-active-border-color: var(--color-g8);
+
+  /* tasks */
+  --tasks-error-background-color: var(--color-r1);
+  --tasks-block-background-color: transparent;
 }
 
 @media (min-width: 1280px) {

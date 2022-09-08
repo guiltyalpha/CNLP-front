@@ -1,21 +1,43 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
+import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { isDesktop, isMobile } from "react-device-detect";
 import { useParams, Navigate } from "react-router-dom";
 
-import { LoggerService, ProjectService } from "@services";
-import { IProjectData } from "@models";
-import { Loader, QuestTask } from "@components";
+import { LoggerService } from "@services";
+import { IProjectData, TTabs } from "@models";
+import { Loader, QuestTask, Tabs } from "@components";
+import { AppContext } from "@context";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
+import { ConnectWallet } from "./components/connect-wallet";
 
 import st from "./loyalty.module.css";
 
 export const LoyaltyProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+
+  const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
+
+  const tabs = useMemo(() => {
+    return [
+      {
+        id: 1,
+        tab: "Tasks",
+        title: "Tasks (0)"
+      },
+      {
+        id: 2,
+        tab: "Scoreboard",
+        title: "Scoreboard"
+      }
+    ];
+  }, []);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -119,7 +141,21 @@ export const LoyaltyProject = () => {
         <section className={ st["info-wrapper"] }>
           {/* <Header projectData={ projectData }/> */}
 
-          <QuestTask data={ { s: "2" } } />
+          <Box component="section">
+            <Tabs
+              activeTab={ activeTab }
+              tabs={ tabs }
+              changeFn={ (tab) => setActiveTab(tab) }
+            />
+
+            { !isWalletConnected && (
+              <ConnectWallet />
+            ) }
+
+            <section className={ st.tasks }>
+              <QuestTask data={ { s: "2" } } />
+            </section>
+          </Box>
 
           {/* <Box mt={ { xs: 2, sm: 5 } }>
             <Footer projectData={ projectData }/>

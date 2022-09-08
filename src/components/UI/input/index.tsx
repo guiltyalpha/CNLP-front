@@ -20,7 +20,7 @@ const CustomInput = React.forwardRef((
   ref: React.ForwardedRef<HTMLDivElement>,
 ) => {
   return (
-    <div>
+    <div className={ props.className }>
       { props["aria-label"] && (
         <Box
           className="c-font-14-20 c-letter-spacing-3 c-font-color-2"

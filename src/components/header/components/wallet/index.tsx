@@ -12,13 +12,13 @@ export const Wallet = () => {
   const { address } = useAccount();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
-  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
-
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+
+  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
+  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const shortAddress = useMemo(() => {
     if(!address) {
