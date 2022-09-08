@@ -1,16 +1,15 @@
 import OneSignal from "react-onesignal";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useMemo } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount } from "wagmi";
 import { v4 as uuidv4 } from "uuid";
+import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
-import { WagmiContext, AnalyticsContext } from "@context";
-import { RootState } from "@store";
+import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 
 import {
   TermsAndCondition,
@@ -48,7 +47,7 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const { address, connector, isConnected } = useAccount();
+  const { address, connector } = useAccount();
 
   const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
@@ -56,7 +55,9 @@ export const App = () => {
   const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
   const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
-  const app = useSelector((state: RootState) => state.app);
+  const theme = useContextSelector(AppContext, state => state.theme);
+  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const sendAnalityc = async () => {
     if(!sendAnalyticsData) {
@@ -77,15 +78,19 @@ export const App = () => {
     sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
   };
 
-  useEffect(() => {
-    document.body.dataset.theme = app.theme;
-  }, [app.theme]);
+  const dayX = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO("2022-09-08");
+    const today = DateTime.now();
+    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
+
+    return dayDifference > 0;
+  }, []);
 
   useEffect(() => {
-    // document.addEventListener("visibilitychange", (e) => {
-    //   console.log("visibilitychange: ", document.visibilityState);
-    // });
+    document.body.dataset.theme = theme;
+  }, [theme]);
 
+  useEffect(() => {
     const cookieAG = localStorage.getItem("cookie-AG");
 
     if(!cookieAG) {
@@ -123,13 +128,13 @@ export const App = () => {
   }, [location]);
 
   useEffect(() => {
-    if(isConnected && sendAnalyticsData) {
+    if(isWalletConnected && sendAnalyticsData) {
       const walletAddress = address;
       const walletType = connector?.name;
 
       sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
     }
-  }, [isConnected]);
+  }, [isWalletConnected]);
 
   return (
     <>
@@ -140,7 +145,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !app.isBunnerClosed && <Banner /> }
+          { !isBunnerClosed && dayX && <Banner /> }
           <WalletsPopup />
 
           <Header />

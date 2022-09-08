@@ -1,19 +1,24 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
-import { useDispatch } from "react-redux";
+import { useSwitchNetwork, useAccount } from "wagmi";
+import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
-import { useConnect, useAccount, useDisconnect } from "wagmi";
 
-import { updateWalletPopupOpen } from "@store/reducers";
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
+import { AppContext } from "@context";
 
 export const Wallet = () => {
-  const dispatch = useDispatch();
+  const { address } = useAccount();
+  const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
-  const { address, isConnected } = useAccount();
-  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
-  const { disconnect } = useDisconnect();
+  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
+  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
 
   const shortAddress = useMemo(() => {
     if(!address) {
@@ -22,6 +27,22 @@ export const Wallet = () => {
 
     return HelperService.getShortAddress(address);
   }, [address]);
+
+  const isLoading = useMemo(() => {
+    if(switchNetworkLoading) {
+      return true;
+    }
+
+    if(isWalletPopupOpen?.status) {
+      return true;
+    }
+
+    if(isWalletConnectLoading) {
+      return true;
+    }
+
+    return false;
+  }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -34,15 +55,25 @@ export const Wallet = () => {
   };
 
   const handleConnect = () => {
+    if(!connectWallet) {
+      return;
+    }
+
     if(isMobile) {
-      connect({ connector: connectors[1] });
-    } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
+      connectWallet(null, "WalletConnect");
+
+      return;
+    }
+
+    if(setIsWalletPopupOpen) {
+      setIsWalletPopupOpen({ status: true, chainId: null });
     }
   };
 
   const handleDisconnect = () => {
-    disconnect();
+    if(disconnectWallet) {
+      disconnectWallet();
+    }
 
     handleClose();
   };
@@ -94,13 +125,13 @@ export const Wallet = () => {
   return (
     <>
       <Button
-        style={ isConnected ? "outlined" : "primary" }
+        style={ isWalletConnected ? "outlined" : "primary" }
         size="small"
-        loading={ connectIsLoading }
-        disabled={ connectIsLoading }
-        onClick={ isConnected ? handleClick : handleConnect }
+        loading={ isLoading }
+        disabled={ isLoading }
+        onClick={ isWalletConnected ? handleClick : handleConnect }
       >
-        { isConnected ? (
+        { isWalletConnected ? (
           <Box className="c-flex-items-center">
             { shortAddress && (
               <Box
@@ -128,7 +159,7 @@ export const Wallet = () => {
         ) }
       </Button>
 
-      { isConnected && (
+      { isWalletConnected && (
         <Menu
           anchorEl={ anchorEl }
           items={ menuItems }

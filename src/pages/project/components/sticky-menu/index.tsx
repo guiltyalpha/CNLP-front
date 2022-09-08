@@ -1,12 +1,13 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
-import { Box } from "@mui/material";
-import classnames from "classnames";
 import { providers as etherProvider, utils, Contract } from "ethers";
 import { useConnect, useAccount, useNetwork } from "wagmi";
+import { useContextSelector } from "use-context-selector";
+import classnames from "classnames";
+import { Box } from "@mui/material";
 
-import { ProjectService } from "@services";
 import { IButtonType, IProjectSale, ISaleData, IWalletTokenData, IProject } from "@models";
+import { AppContext, ApiContext } from "@context";
 import { Button, Image } from "@components";
 
 import {
@@ -51,7 +52,7 @@ type Props = {
   isSaleEnded: boolean
   isSubscribeAbsent: boolean
   saleData: ISaleData
-  switchNetworkIsLoading: boolean
+  isLoading: boolean
 
   project: IProject
   sale: IProjectSale
@@ -75,7 +76,7 @@ export const StickyMenu = ({
   isSaleEnded,
   isSubscribeAbsent,
   saleData,
-  switchNetworkIsLoading,
+  isLoading,
 
   project,
   sale,
@@ -91,13 +92,18 @@ export const StickyMenu = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const { address, connector, isConnected } = useAccount();
-  const { isLoading: connectIsLoading } = useConnect();
+  const postProjectSignatureData = useContextSelector(ApiContext, state => state.postProjectSignatureData);
+  const postProjectFulfilledAllocationData = useContextSelector(ApiContext, state => state.postProjectFulfilledAllocationData);
+
+  const { address, connector } = useAccount();
   const { chain } = useNetwork();
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
-  const [isSucssess, setIsSucssess] = useState<boolean>(false);
+  const [isSuccess, setIsSuccess] = useState<boolean>(false);
   const [isRejected, setIsRejected] = useState<boolean>(false);
   const [isFailed, setIsFailed] = useState<boolean>(false);
 
@@ -133,7 +139,7 @@ export const StickyMenu = ({
   ]);
 
   const buttonName = useMemo(() => {
-    if(isSucssess) {
+    if(isSuccess) {
       return SUBMIT_BUTTON_NAMES.SUCCESS;
     }
 
@@ -150,7 +156,7 @@ export const StickyMenu = ({
     }
 
     if(isWhitelist && isUserApplied) {
-      if(isConnected) {
+      if(isWalletConnected) {
         return SUBMIT_BUTTON_NAMES.APPLIED;
       } else {
         return SUBMIT_BUTTON_NAMES.APPLY_NOW;
@@ -162,7 +168,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist && isUserApplied) {
-      if(isConnected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -174,7 +180,7 @@ export const StickyMenu = ({
     }
 
     if(isPostWhitelist) {
-      if(isConnected) {
+      if(isWalletConnected) {
         if(ifDifferentNetwork) {
           return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
         } else {
@@ -191,7 +197,7 @@ export const StickyMenu = ({
       }
 
       if(isSubscribeAbsent || isUserApplied) {
-        if(isConnected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -203,7 +209,7 @@ export const StickyMenu = ({
       }
 
       if(!isUserApplied) {
-        if(isConnected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -213,7 +219,7 @@ export const StickyMenu = ({
           return SUBMIT_BUTTON_NAMES.CONNECT_WALLET;
         }
       } else {
-        if(isConnected) {
+        if(isWalletConnected) {
           if(ifDifferentNetwork) {
             return SUBMIT_BUTTON_NAMES.SWITCH_NETWORK;
           } else {
@@ -229,7 +235,8 @@ export const StickyMenu = ({
   }, [
     address,
     ifDifferentNetwork,
-    isSucssess,
+    isWalletConnectLoading,
+    isSuccess,
     isRejected,
     isFailed,
     tokenInfo,
@@ -244,12 +251,7 @@ export const StickyMenu = ({
 
   const isButtonLoading = useMemo(() => {
     // console.log("connectIsLoading: ", connectIsLoading);
-    if(connectIsLoading) {
-      return true;
-    }
-
-    // console.log("switchNetworkLoading: ", switchNetworkLoading);
-    if(switchNetworkIsLoading) {
+    if(isLoading) {
       return true;
     }
 
@@ -269,11 +271,11 @@ export const StickyMenu = ({
 
     return false;
   }, [
-    connectIsLoading,
+    isLoading,
+    isWalletConnectLoading,
     loading,
     tokenInfo,
     approveLoading,
-    switchNetworkIsLoading,
   ]);
 
   const isButtonDisabled = useMemo(() => {
@@ -355,7 +357,6 @@ export const StickyMenu = ({
     currencyInputValue,
     isStickyMenuInvalid,
     availableAllocation,
-    switchNetworkIsLoading,
   ]);
 
   const showCalculator = useMemo(() => {
@@ -515,7 +516,7 @@ export const StickyMenu = ({
   };
 
   const onTransactionSend = async () => {
-    if(!address) {
+    if(!address || !postProjectSignatureData || !postProjectFulfilledAllocationData) {
       return;
     }
 
@@ -532,7 +533,7 @@ export const StickyMenu = ({
     const provider = new etherProvider.Web3Provider(proxy);
 
     try {
-      const signatureData = await ProjectService.postGetSignature(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
+      const { data: signatureData } = await postProjectSignatureData(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
       // console.log("signatureData:", signatureData);
 
       const feeData = await provider.getFeeData();
@@ -575,7 +576,7 @@ export const StickyMenu = ({
 
         if(projectContract) {
           await refreshTotalAllocation(projectContract, sale.id, sale.precision, (fulfilledAllocation) => {
-            ProjectService.saveFulfilledAllocation(sale.id, fulfilledAllocation, signatureData.transactionToken)
+            postProjectFulfilledAllocationData(sale.id, fulfilledAllocation, signatureData.transactionToken)
               .catch((e) => {
                 LoggerService.error("Error during saving data", e);
               });
@@ -585,7 +586,7 @@ export const StickyMenu = ({
         if (componentMounted.current) {
           setLoading(false);
 
-          setIsSucssess(true);
+          setIsSuccess(true);
         }
 
         setTimeout(() => {
@@ -593,7 +594,7 @@ export const StickyMenu = ({
             setTokenInputValue("");
             setCurrencyInputValue("");
 
-            setIsSucssess(false);
+            setIsSuccess(false);
           }
         }, 2000);
       }

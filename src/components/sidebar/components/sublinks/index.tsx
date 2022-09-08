@@ -1,10 +1,9 @@
 import classnames from "classnames";
 import { NavLink } from "react-router-dom";
-import { useDispatch } from "react-redux";
-
-import { updateIsMenuOpen } from "@store/reducers";
+import { useContextSelector } from "use-context-selector";
 
 import { Icon } from "@components";
+import { AppContext } from "@context";
 import { PATHS, IMenuItem } from "@models";
 
 import st from "../../sidebar.module.css";
@@ -22,7 +21,7 @@ export const Sublinks = ({
   status,
   handleOpenMenu,
 }: Props) => {
-  const dispatch = useDispatch();
+  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
 
   return (
     <>
@@ -62,8 +61,8 @@ export const Sublinks = ({
                       target="_self"
                       className={ sublink => classnames({ [st.active]: sublink.isActive }, "c-font-14-17") }
                       onClick={ () => {
-                        if( sublink.closeMenu ) {
-                          dispatch(updateIsMenuOpen(false));
+                        if( sublink.closeMenu && setIsMenuOpen ) {
+                          setIsMenuOpen(false);
                         }
                       } }
                     >
@@ -78,8 +77,8 @@ export const Sublinks = ({
                       target="_blank"
                       rel="noreferrer"
                       onClick={ () => {
-                        if( sublink.closeMenu ) {
-                          dispatch(updateIsMenuOpen(false));
+                        if( sublink.closeMenu && setIsMenuOpen ) {
+                          setIsMenuOpen(false);
                         }
                       } }
                     >

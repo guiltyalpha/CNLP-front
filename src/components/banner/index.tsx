@@ -1,16 +1,15 @@
 import classNames from "classnames";
 import { Link } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useContextSelector } from "use-context-selector";
 
-import { Icon } from "@components";
-import { updateIsBunnerClosed } from "@store/reducers";
-
+import { AppContext } from "@context";
 import { bunnerData } from "@models";
+import { Icon } from "@components";
 
 import st from "./banner.module.css";
 
 export const Banner = () => {
-  const dispatch = useDispatch();
+  const setIsBunnerClosed = useContextSelector(AppContext, state => state.setIsBunnerClosed);
 
   return (
     <section className={ st.wrapper }>
@@ -34,7 +33,11 @@ export const Banner = () => {
       <button
         className={ st.close }
         type="button"
-        onClick={ () => dispatch(updateIsBunnerClosed(true)) }
+        onClick={ () => {
+          if(setIsBunnerClosed) {
+            setIsBunnerClosed(true);
+          }
+        } }
       >
         <Icon
           name="menu-close"

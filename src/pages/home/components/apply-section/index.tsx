@@ -1,14 +1,14 @@
 import { Box } from "@mui/material";
-import { useSelector } from "react-redux";
 import classnames from "classnames";
+import { useContextSelector } from "use-context-selector";
 
-import { RootState } from "@store";
 import { Button, Decor } from "@components";
+import { AppContext } from "@context";
 
 import st from "./apply-section.module.css";
 
 export const ApplySection = () => {
-  const app = useSelector((state: RootState) => state.app);
+  const theme = useContextSelector(AppContext, state => state.theme);
 
   return (
     <Box
@@ -41,7 +41,7 @@ export const ApplySection = () => {
         >Get in Touch</Button>
       </div>
 
-      { app.theme === "dark" && <Decor icon /> }
+      { theme === "dark" && <Decor icon /> }
     </Box>
   );
 };

@@ -3,6 +3,7 @@ import classnames from "classnames";
 import { Icon } from "@components";
 
 import { Hero } from "./components/hero";
+import { Link } from "./components/link";
 import { Access } from "./components/access";
 import { Agenda } from "./components/agenda";
 import { Speakers } from "./components/speakers";
@@ -26,6 +27,7 @@ export const OnlineEvent = () => {
 
         <div className={ st.wrapper }>
           <Access />
+          <Link />
           <Speakers />
           <Agenda />
         </div>

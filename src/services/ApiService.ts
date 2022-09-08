@@ -1,57 +1,75 @@
-import { AxiosRequestConfig } from "axios";
+import axios, { AxiosInstance, AxiosResponse } from "axios";
+import { signMessage } from "wagmi/actions";
 
-import { request, shortenerRequest, analyticsRequest } from "@services";
+import {
+  INonce,
+  IToken,
+} from "@models";
 
-function get(url: string, params?: any): Promise<any> {
-  const config: AxiosRequestConfig = {
-    url,
-    method: "GET",
-  };
+export class ApiService {
+  private axiosInstance: AxiosInstance;
 
-  if (params) {
-    config.params = params;
+  constructor(baseURL: string) {
+    this.axiosInstance = axios.create({
+      // withCredentials: true,
+      baseURL: baseURL,
+      headers: {
+        "Content-Type": "application/json",
+      }
+    });
+
+    // Each request
+    // this.axiosInstance.interceptors.request.use((config) => {
+    //   const token = sessionStorage.getItem("token");
+
+    //   (this.axiosInstance.defaults.headers as any).authorization = sessionStorage.getItem("token");
+
+    //   return config;
+    // });
+
+    this.axiosInstance.interceptors.response.use(
+      (config) => {
+        return config;
+      },
+      async (error) => {
+        const originalRequest = error.config;
+        const wallet = sessionStorage.getItem("au");
+
+        if(wallet && error.response.status === 401 && error.config && !error.config._isRetry) {
+          originalRequest._isRetry = true;
+
+          try {
+            const { data: nonceData } = await this.axiosInstance.get<INonce>(`/auth/${wallet}/nonce`);
+            const signature = await signMessage({ message: nonceData.nonce });
+            const { data: authData } = await this.axiosInstance.post<IToken>(`/auth/${wallet}/signature`, { signature });
+
+            this.updateBearer(authData.token);
+            originalRequest.headers.authorization = `Bearer ${authData.token}`;
+
+            return this.axiosInstance.request(originalRequest);
+          } catch (error) {
+            console.log("Re auth error");
+          }
+        }
+
+        throw error;
+      }
+    );
   }
 
-  return request(config);
-}
-
-function put(url: string, data?: any): Promise<any> {
-  return request({
-    url,
-    method: "PUT",
-    data,
-  });
-}
-
-function post(url: string, data: any) {
-  return request({
-    url: url,
-    method: "POST",
-    data,
-  });
-}
-
-function shortenerGet(url: string, params?: any): Promise<any> {
-  const config: AxiosRequestConfig = {
-    url,
-    method: "GET",
-  };
-
-  if (params) {
-    config.params = params;
+  updateBearer(token: string) {
+    (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${token}`;
   }
 
-  return shortenerRequest(config);
-}
+  get<T>(uri: string): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.get(uri);
+  }
 
-function analyticsPost(url: string, data: any): Promise<any> {
-  return analyticsRequest({
-    url: url,
-    method: "POST",
-    data,
-  });
-}
+  post<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.post(uri, body);
+  }
 
-export default {
-  get, post, put, shortenerGet, analyticsPost,
-};
+  put<T>(uri: string, body = {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.put(uri, body);
+  }
+}

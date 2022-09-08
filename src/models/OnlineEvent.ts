@@ -79,55 +79,55 @@ export const speakersData: Speaker[] = [
 
 export const agendaData: Agenda[] = [
   {
-    time: "1 PM - 1:10 PM GMT +2",
+    time: "3 PM - 3:10 PM GMT +2",
     title: "Welcome",
     speakers: [],
   },
   {
-    time: "1:10 PM - 1:20 PM GMT +2",
-    title: "TBA",
+    time: "3:10 PM - 3:20 PM GMT +2",
+    title: "How to benefit from your partners on a bear market",
     speakers: [
       { name: "Lynn Nguyen", position: "Head of Partnerships", avatar: lynnNguyen },
     ],
   },
   {
-    time: "1:20 PM - 1:30 PM GMT +2",
+    time: "3:20 PM - 3:30 PM GMT +2",
     title: "Smart investment mechanics of tomorrow",
     speakers: [
       { name: "Mikhail Sitalo", position: "CEO", avatar: mishaSitalo },
     ],
   },
   {
-    time: "1:30 PM - 1:40 PM GMT +2",
+    time: "3:30 PM - 3:40 PM GMT +2",
     title: "How NFTs will change the creator economy due to bear market",
     speakers: [
       { name: "Leon Lee", position: "Founder and CEO", avatar: leonLee },
     ],
   },
   {
-    time: "1:40 PM - 1:50 PM GMT +2",
+    time: "3:40 PM - 3:50 PM GMT +2",
     title: "\"Safety guidelines\" of launchpads  could damage the ecosystem in the long run ",
     speakers: [
       { name: "Berker Zor", position: "Business Developer", avatar: berkerZor },
     ],
   },
   {
-    time: "1:50 AM - 2 PM GMT +2",
+    time: "3:50 AM - 4 PM GMT +2",
     title: "How to continue in crypto during bear market without risking assets",
     speakers: [
       { name: "Mariela Tanchez", position: "Global Head of Business Development", avatar: marielaTanchez },
     ],
   },
   {
-    time: "2 PM - 2:10 PM GMT +2",
+    time: "4 PM - 4:10 PM GMT +2",
     title: "How to create token economy to support your ecosystem during bear market",
     speakers: [
       { name: "Igor Płusa", position: "Entrepreneur | Advisor | Digital Assets Investor", avatar: igorPlusa },
     ],
   },
   {
-    time: "2:10 PM - 2:50 PM GMT +2",
-    title: "Panel Discussion",
+    time: "4:10 PM - 4:50 PM GMT +2",
+    title: "Q&A Session",
     speakers: [],
   }
 ];

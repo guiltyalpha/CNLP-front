@@ -12,6 +12,7 @@ export * from "./Analytics";
 export * from "./Dashboard";
 export * from "./Partners";
 export * from "./DropList";
+export * from "./AuthType";
 export * from "./Provider";
 export * from "./AppType";
 export * from "./Loading";

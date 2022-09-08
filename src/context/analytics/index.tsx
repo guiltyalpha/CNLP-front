@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { createContext } from "use-context-selector";
+import { createContext, useContextSelector  } from "use-context-selector";
 import { DateTime } from "luxon";
 import { useAccount } from "wagmi";
 
-import { getCountry, LoggerService, AnalyticsService, HelperService } from "@services";
+import { getCountry, LoggerService, HelperService } from "@services";
+import { AppContext, ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
 
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
@@ -18,10 +19,13 @@ export interface IAnalyticsContext {
 export const AnalyticsProvider = ({ children }: any) => {
   const [userData, setUserData] = useState<IAnalyticsData>();
   const [userIdentify, setUserIdentify] = useState<string | undefined>(localStorage.getItem("cookie-AG") || undefined);
-  const { address, connector, isConnected } = useAccount();
+  const { address, connector } = useAccount();
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const postAnalyticsSendData = useContextSelector(ApiContext, state => state.postAnalyticsSendData);
 
   const analyticsData: any = useMemo(() => {
-    if(isConnected) {
+    if(isWalletConnected) {
       const walletAddress = address;
       const walletType = connector?.name;
 
@@ -37,16 +41,15 @@ export const AnalyticsProvider = ({ children }: any) => {
       ...userData,
       cookieAG: userIdentify,
     };
-  }, [userData, userIdentify, isConnected]);
+  }, [userData, userIdentify, isWalletConnected]);
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    // console.log("analytics data: ", data);
-    if(process.env.REACT_APP_ENVIRONMENT === "prod") {
+    if(!postAnalyticsSendData) {
       return;
     }
 
     try {
-      await AnalyticsService.sendData({
+      await postAnalyticsSendData({
         ...analyticsData,
         ...data
       });

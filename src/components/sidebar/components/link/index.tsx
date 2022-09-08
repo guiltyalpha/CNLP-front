@@ -1,9 +1,9 @@
 import classnames from "classnames";
 import { NavLink } from "react-router-dom";
-import { useDispatch } from "react-redux";
+import { useContextSelector } from "use-context-selector";
 
-import { updateIsMenuOpen } from "@store/reducers";
 import { Icon } from "@components";
+import { AppContext } from "@context";
 import { IMenuItem } from "@models";
 
 import { Box } from "@mui/system";
@@ -17,7 +17,7 @@ export const SLink = ({
   link,
   status
 }: Props) => {
-  const dispatch = useDispatch();
+  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
 
   return (
     <>
@@ -29,8 +29,8 @@ export const SLink = ({
               to={ link.path }
               className={ linkData => classnames({ active: linkData.isActive }, "c-button-main c-font-14-24") }
               onClick={ () => {
-                if( link.closeMenu ) {
-                  dispatch(updateIsMenuOpen(false));
+                if( link.closeMenu && setIsMenuOpen) {
+                  setIsMenuOpen(false);
                 }
               } }
             >
@@ -52,8 +52,8 @@ export const SLink = ({
               target="_blank"
               rel="noreferrer"
               onClick={ () => {
-                if( link.closeMenu ) {
-                  dispatch(updateIsMenuOpen(false));
+                if( link.closeMenu && setIsMenuOpen ) {
+                  setIsMenuOpen(false);
                 }
               } }
             >

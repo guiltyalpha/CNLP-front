@@ -1,11 +1,12 @@
+import { useEffect, useState, useRef } from "react";
+import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { isMobile } from "react-device-detect";
-import { useDispatch } from "react-redux";
-import { useConnect, useAccount } from "wagmi";
 
-import { updateWalletPopupOpen } from "@store/reducers";
-import { InfoCard } from "@components";
+import { IEvent } from "@models";
+import { LoggerService } from "@services";
+import { Loader } from "@components";
+import { ApiContext } from "@context";
 
 import { ActiveProjects } from "./components/active-projects";
 import { LoyaltyProjects } from "./components/loyalty-projects";
@@ -14,47 +15,67 @@ import { PreviousProjects } from "./components/previous-projects";
 import st from "./loyalty-event.module.css";
 
 export const Loyalty = () => {
-  const dispatch = useDispatch();
+  const componentMounted = useRef(true);
 
-  const { isConnected } = useAccount();
-  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
+  const getLoyaltyData = useContextSelector(ApiContext, state => state.getLoyaltyData);
 
-  const connectWallet = () => {
-    if(isMobile) {
-      connect({ connector: connectors[1] });
-    } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: null }));
+  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [eventData, setEventData] = useState<IEvent | null>(null);
+
+  const getLoyalty = async () => {
+    if(!getLoyaltyData) {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    try {
+      const { data: eventData } = await getLoyaltyData();
+      console.log("event: ", eventData);
+
+      // if(!eventData.description) {
+      //   navigate("/404");
+      // }
+
+      // if (componentMounted.current) {
+      //   setEventData(eventData);
+      // }
+    } catch (error: any) {
+      LoggerService.error("Error during event response", error);
+      // navigate("/404");
+    } finally {
+      setIsLoaded(true);
     }
   };
 
-  return (
+  useEffect(() => {
+    getLoyalty();
+
+    return () => {
+      componentMounted.current = false;
+    };
+  }, []);
+
+  return !isLoaded ? (
+    <Loader />
+  ) : (
     <>
-      { isConnected ? (
-        <Box
-          component="section"
-          className={ classnames(st.wrapper, "c-wrap") }
-          mt={ 5 }
-          mb={ 5 }
-        >
-          {/* <Box mb={ 5 }>
-            <ActiveProjects />
-          </Box> */}
+      <Box
+        component="section"
+        className={ classnames(st.wrapper, "c-wrap") }
+        mt={ 5 }
+        mb={ 5 }
+      >
+        {/* <Box mb={ 5 }>
+          <ActiveProjects />
+        </Box> */}
 
-          {/* <Box mb={ 5 }> */}
-          <LoyaltyProjects />
-          {/* </Box> */}
+        {/* <Box mb={ 5 }> */}
+        <LoyaltyProjects />
+        {/* </Box> */}
 
-          {/* <PreviousProjects /> */}
-        </Box>
-      ) : (
-        <InfoCard
-          title="Please, connect wallet"
-          subTitle="Connect your wallet and start participating in sales"
-          actionName="Connect Wallet"
-          loading={ connectIsLoading }
-          onClick={ connectWallet }
-        />
-      ) }
+        {/* <PreviousProjects /> */}
+      </Box>
     </>
   );
 };

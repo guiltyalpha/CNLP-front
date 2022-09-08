@@ -1,4 +1,5 @@
 export type TThemne = "dark" | "light";
+export type TWallet = "Metamask" | "WalletConnect";
 
 export interface IWaleltPopup {
   status: boolean

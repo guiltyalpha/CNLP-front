@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
-import { RootState } from "@store";
 import { Scroll, Decor } from "@components";
+import { AppContext } from "@context";
 import { PATHS, MENU, IMenuItem } from "@models";
 
 import { Sublinks } from "./components/sublinks";
@@ -19,7 +19,8 @@ export const Sidebar = () => {
   const location = useLocation();
   const [openedMenu, setOpenedMenu] = useState<number | null>(null);
   const [menu, setMenu] = useState<IMenuItem[]>(MENU);
-  const app = useSelector((state: RootState) => state.app);
+
+  const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
 
   const defineOpenedMenu = (path: string) => {
     if ((PATHS as any)[path]) {
@@ -42,7 +43,7 @@ export const Sidebar = () => {
   }, [location.pathname]);
 
   return (
-    <section className={ classnames(st.wrapper, { [st.opend]: app.isMenuOpen }, "c-user-select-none") }>
+    <section className={ classnames(st.wrapper, { [st.opend]: isMenuOpen }, "c-user-select-none") }>
       <nav className={ st["nav-wrapper"] }>
         <Scroll
           overflow-behavior="{ x: 'h', y: 's' }"
