@@ -47,6 +47,7 @@ export interface IApiContext {
 
   getShortenerData: (param: string) => Promise<AxiosResponse<IProject>>
 
+  getLoyaltyData: () => Promise<AxiosResponse<any>>
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
@@ -65,6 +66,8 @@ export interface IApiContext {
   whitelistingUpdateSocialTasks: (id: number, list: ITaskData[]) => ITaskData[]
   whitelistingRememberCompletedTask: (list: ITaskData[], name: string) => Array<number>
   whitelistingRestoreCompletedTask: (list: ITaskData[], name: string) => ITaskData[]
+
+  updateBearer: (token: string) => void
 }
 
 export const ApiProvider = ({ children }: any) => {
@@ -170,6 +173,14 @@ export const ApiProvider = ({ children }: any) => {
   };
 
   // Loyalty
+  const getLoyaltyData = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get<IEvent>("loyalty");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   const getLoyaltyEventData = (): Promise<AxiosResponse<IEvent>> => {
     if(apiHost) {
       return apiHost.get<IEvent>("loyalty-event");
@@ -306,6 +317,20 @@ export const ApiProvider = ({ children }: any) => {
     return tasks;
   };
 
+  const updateBearer = (token: string) => {
+    if(apiHost) {
+      apiHost.updateBearer(token);
+    }
+
+    if(apiShortener) {
+      apiShortener.updateBearer(token);
+    }
+
+    if(apiAnalytics) {
+      apiAnalytics.updateBearer(token);
+    }
+  };
+
   const value = {
     apiHost,
     apiShortener,
@@ -327,6 +352,7 @@ export const ApiProvider = ({ children }: any) => {
 
     getShortenerData,
 
+    getLoyaltyData,
     getLoyaltyEventData,
 
     getHomeProjectsData,
@@ -345,6 +371,8 @@ export const ApiProvider = ({ children }: any) => {
     whitelistingUpdateSocialTasks,
     whitelistingRememberCompletedTask,
     whitelistingRestoreCompletedTask,
+
+    updateBearer,
   };
 
   return (

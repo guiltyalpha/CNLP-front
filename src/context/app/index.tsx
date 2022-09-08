@@ -22,6 +22,8 @@ export interface IAppContext {
   setIsWalletConnected: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
+  disconnectWallet: () => void
+  auth: () => Promise<void>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -32,6 +34,7 @@ export const AppProvider = ({ children }: any) => {
 
   const getAuthNonceData = useContextSelector(ApiContext, state => state.getAuthNonceData);
   const postAuthSignatureData = useContextSelector(ApiContext, state => state.postAuthSignatureData);
+  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
 
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -44,7 +47,7 @@ export const AppProvider = ({ children }: any) => {
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
 
   const auth = async() => {
-    if(!address || !getAuthNonceData || !postAuthSignatureData) {
+    if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
       return;
     }
 
@@ -52,13 +55,14 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address);
       const signature = await signMessageAsync({ message: nonceData.nonce });
       const { data: authData } = await postAuthSignatureData(address, { signature });
-      console.log("authData: ", authData);
+
+      updateBearer(authData.token);
+      sessionStorage.setItem("au", address);
 
       setIsWalletConnected(true);
     } catch (error) {
       LoggerService.error("Error during authorization", error);
-      disconnect();
-      setIsWalletConnected(false);
+      disconnectWallet();
     } finally {
       setIsWalletConnectLoading(false);
     }
@@ -90,6 +94,12 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
+  const disconnectWallet = () => {
+    disconnect();
+    setIsWalletConnected(false);
+    sessionStorage.removeItem("au");
+  };
+
   useEffect(() => {
     if(isConnected) {
       auth();
@@ -115,7 +125,9 @@ export const AppProvider = ({ children }: any) => {
     setIsMenuOpen,
     setIsWalletConnected,
     setIsWalletConnectLoading,
-    connectWallet
+    connectWallet,
+    disconnectWallet,
+    auth,
   };
 
   return (

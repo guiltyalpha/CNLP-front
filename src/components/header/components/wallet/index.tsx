@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
-import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
+import { useSwitchNetwork, useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 
@@ -11,15 +11,14 @@ import { AppContext } from "@context";
 export const Wallet = () => {
   const { address } = useAccount();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
-  const { disconnect } = useDisconnect();
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const setIsWalletConnected = useContextSelector(AppContext, state => state.setIsWalletConnected);
 
   const shortAddress = useMemo(() => {
     if(!address) {
@@ -72,9 +71,8 @@ export const Wallet = () => {
   };
 
   const handleDisconnect = () => {
-    disconnect();
-    if(setIsWalletConnected) {
-      setIsWalletConnected(false);
+    if(disconnectWallet) {
+      disconnectWallet();
     }
 
     handleClose();

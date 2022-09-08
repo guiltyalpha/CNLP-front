@@ -18,37 +18,39 @@ export const Loyalty = () => {
   const componentMounted = useRef(true);
   const navigate = useNavigate();
 
-  const getLoyaltyEventData = useContextSelector(ApiContext, state => state.getLoyaltyEventData);
+  const getLoyaltyData = useContextSelector(ApiContext, state => state.getLoyaltyData);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [eventData, setEventData] = useState<IEvent | null>(null);
 
-  const getLoyaltyEvent = async () => {
-    if(!getLoyaltyEventData) {
+  const getLoyalty = async () => {
+    if(!getLoyaltyData) {
       return;
     }
 
     setIsLoaded(false);
 
     try {
-      const { data: eventData } = await getLoyaltyEventData();
-      if(!eventData.description) {
-        navigate("/404");
-      }
+      const { data: eventData } = await getLoyaltyData();
+      console.log("event: ", eventData);
 
-      if (componentMounted.current) {
-        setEventData(eventData);
-      }
+      // if(!eventData.description) {
+      //   navigate("/404");
+      // }
+
+      // if (componentMounted.current) {
+      //   setEventData(eventData);
+      // }
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
-      navigate("/404");
+      // navigate("/404");
     } finally {
       setIsLoaded(true);
     }
   };
 
   useEffect(() => {
-    getLoyaltyEvent();
+    getLoyalty();
 
     return () => {
       componentMounted.current = false;

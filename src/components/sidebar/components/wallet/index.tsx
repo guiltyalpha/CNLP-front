@@ -3,7 +3,7 @@ import { isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
-import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
+import { useSwitchNetwork, useAccount } from "wagmi";
 
 import { HelperService } from "@services";
 import { AppContext } from "@context";
@@ -14,15 +14,14 @@ import st from "./wallet.module.css";
 export const Wallet = () => {
   const { address } = useAccount();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
-  const { disconnect } = useDisconnect();
 
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
-  const setIsWalletConnected = useContextSelector(AppContext, state => state.setIsWalletConnected);
 
   const shortAddress = useMemo(() => {
     if(!address) {
@@ -65,9 +64,8 @@ export const Wallet = () => {
   };
 
   const handleDisconnect = () => {
-    disconnect();
-    if(setIsWalletConnected) {
-      setIsWalletConnected(false);
+    if(disconnectWallet) {
+      disconnectWallet();
     }
   };
 

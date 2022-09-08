@@ -1,4 +1,10 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
+import { signMessage } from "wagmi/actions";
+
+import {
+  INonce,
+  IToken,
+} from "@models";
 
 export class ApiService {
   private axiosInstance: AxiosInstance;
@@ -7,34 +13,52 @@ export class ApiService {
     this.axiosInstance = axios.create({
       // withCredentials: true,
       baseURL: baseURL,
-    });
-
-    this.axiosInstance.interceptors.request.use((config) => {
-      (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${sessionStorage.getItem("token")}`;
-
-      return config;
-    });
-
-    this.axiosInstance.interceptors.response.use((config) => {
-      return config;
-    }, async (error) => {
-      const originalRequest = error.config;
-
-      if(error.response.status === 401 && error.config && !error.config._isRetry) {
-        originalRequest._isRetry = true;
-
-        try {
-          const response: any = await axios.get("/refresh");
-          localStorage.setItem("token", response.accessToken);
-
-          return this.axiosInstance.request(originalRequest);
-        } catch (error) {
-          console.log("Authorization error");
-        }
+      headers: {
+        "Content-Type": "application/json",
       }
-
-      throw error;
     });
+
+    // Each request
+    // this.axiosInstance.interceptors.request.use((config) => {
+    //   const token = sessionStorage.getItem("token");
+
+    //   (this.axiosInstance.defaults.headers as any).authorization = sessionStorage.getItem("token");
+
+    //   return config;
+    // });
+
+    this.axiosInstance.interceptors.response.use(
+      (config) => {
+        return config;
+      },
+      async (error) => {
+        const originalRequest = error.config;
+        const wallet = sessionStorage.getItem("au");
+
+        if(wallet && error.response.status === 401 && error.config && !error.config._isRetry) {
+          originalRequest._isRetry = true;
+
+          try {
+            const { data: nonceData } = await this.axiosInstance.get<INonce>(`/auth/${wallet}/nonce`);
+            const signature = await signMessage({ message: nonceData.nonce });
+            const { data: authData } = await this.axiosInstance.post<IToken>(`/auth/${wallet}/signature`, { signature });
+
+            this.updateBearer(authData.token);
+            originalRequest.headers.authorization = `Bearer ${authData.token}`;
+
+            return this.axiosInstance.request(originalRequest);
+          } catch (error) {
+            console.log("Re auth error");
+          }
+        }
+
+        throw error;
+      }
+    );
+  }
+
+  updateBearer(token: string) {
+    (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${token}`;
   }
 
   get<T>(uri: string): Promise<AxiosResponse<T>> {
