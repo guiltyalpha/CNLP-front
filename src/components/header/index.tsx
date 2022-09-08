@@ -1,22 +1,20 @@
 import { Link } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { isMobile } from "react-device-detect";
-import { useDispatch, useSelector } from "react-redux";
+import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 
-import { RootState } from "@store";
-import { updateIsMenuOpen } from "@store/reducers";
-
 import { Button, Icon } from "@components";
-
+import { AppContext } from "@context";
 import { Wallet } from "./components/wallet";
 
 import st from "./header.module.css";
 
 export const Header = () => {
   const location = useLocation();
-  const dispatch = useDispatch();
-  const app = useSelector((state: RootState) => state.app);
+
+  const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
+  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
 
   return (
     <header className={ st.header }>
@@ -39,10 +37,14 @@ export const Header = () => {
       { !location.pathname.includes("whitelisting") && (
         <Box className={ st.menu } sx={ { ml: "auto" } }>
           <Icon
-            name={ app.isMenuOpen ? "menu-close" : "menu-open" }
+            name={ isMenuOpen ? "menu-close" : "menu-open" }
             height="24"
             width="24"
-            onClick={ () => dispatch(updateIsMenuOpen(!app.isMenuOpen)) }
+            onClick={ () => {
+              if(setIsMenuOpen) {
+                setIsMenuOpen(!isMenuOpen);
+              }
+            } }
           />
         </Box>
       ) }

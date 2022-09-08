@@ -1,11 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { useNavigate } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 
 import { IEvent } from "@models";
-import { LoggerService, LoyaltyService } from "@services";
+import { LoggerService } from "@services";
 import { Loader } from "@components";
+import { ApiContext } from "@context";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
@@ -16,14 +18,20 @@ export const Loyalty = () => {
   const componentMounted = useRef(true);
   const navigate = useNavigate();
 
+  const getLoyaltyEventData = useContextSelector(ApiContext, state => state.getLoyaltyEventData);
+
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [eventData, setEventData] = useState<IEvent | null>(null);
 
-  const getLoyaltyEventData = async () => {
+  const getLoyaltyEvent = async () => {
+    if(!getLoyaltyEventData) {
+      return;
+    }
+
     setIsLoaded(false);
 
     try {
-      const { data: eventData } = await LoyaltyService.getLoyaltyEvent();
+      const { data: eventData } = await getLoyaltyEventData();
       if(!eventData.description) {
         navigate("/404");
       }
@@ -40,8 +48,7 @@ export const Loyalty = () => {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
-    getLoyaltyEventData();
+    getLoyaltyEvent();
 
     return () => {
       componentMounted.current = false;

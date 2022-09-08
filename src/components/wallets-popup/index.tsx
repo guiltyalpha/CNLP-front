@@ -1,21 +1,19 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import classNames from "classnames";
 import { Box } from "@mui/material";
-import { useSelector, useDispatch } from "react-redux";
-import { useConnect } from "wagmi";
+import { useContextSelector } from "use-context-selector";
 
-import { RootState } from "@store";
-import { updateWalletPopupOpen } from "@store/reducers";
 import { Icon, Modal } from "@components";
+import { AppContext } from "@context";
 
 import st from "./wallets-popup.module.css";
 
 export const WalletsPopup = () => {
-  const dispatch = useDispatch();
-  const app = useSelector((state: RootState) => state.app);
   const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
 
-  const { connect, connectors } = useConnect();
+  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
+  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const isMetamaskInstalled = useMemo(() => {
     return window && window.ethereum;
@@ -23,11 +21,15 @@ export const WalletsPopup = () => {
 
   return (
     <>
-      { app.isWalletPopupOpen && app.isWalletPopupOpen.status && (
+      { isWalletPopupOpen && isWalletPopupOpen.status && (
         <Modal
           isOpen={ true }
           isCloseIcon={ false }
-          handleClose={ () => dispatch(updateWalletPopupOpen({ status: false, chainId: null })) }
+          handleClose={ () => {
+            if(setIsWalletPopupOpen) {
+              setIsWalletPopupOpen({ status: false, chainId: null });
+            }
+          } }
         >
           <section
             className={ st.wrapper }>
@@ -46,13 +48,19 @@ export const WalletsPopup = () => {
                   return;
                 }
 
-                if(app.isWalletPopupOpen.chainId) {
-                  connect({ connector: connectors[0], chainId: app.isWalletPopupOpen.chainId });
-                } else {
-                  connect({ connector: connectors[0] });
+                if(!connectWallet) {
+                  return;
                 }
 
-                dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
+                if(isWalletPopupOpen.chainId) {
+                  connectWallet(isWalletPopupOpen.chainId, "Metamask");
+                } else {
+                  connectWallet(null, "Metamask");
+                }
+
+                if(setIsWalletPopupOpen) {
+                  setIsWalletPopupOpen({ status: false, chainId: null });
+                }
               } }
             >
               <Icon name="metamask-logo" size="55"/>
@@ -66,13 +74,19 @@ export const WalletsPopup = () => {
             <Box
               className={ classNames( st.button, "c-user-select-none") }
               onClick={ () => {
-                if(app.isWalletPopupOpen.chainId) {
-                  connect({ connector: connectors[1], chainId: app.isWalletPopupOpen.chainId });
-                } else {
-                  connect({ connector: connectors[1] });
+                if(!connectWallet) {
+                  return;
                 }
 
-                dispatch(updateWalletPopupOpen({ status: false, chainId: null }));
+                if(isWalletPopupOpen.chainId) {
+                  connectWallet(isWalletPopupOpen.chainId, "WalletConnect");
+                } else {
+                  connectWallet(null, "WalletConnect");
+                }
+
+                if(setIsWalletPopupOpen) {
+                  setIsWalletPopupOpen({ status: false, chainId: null });
+                }
               } }
             >
               <Icon name="wallet-connect" size="45"/>

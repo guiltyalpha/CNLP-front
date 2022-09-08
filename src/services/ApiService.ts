@@ -5,6 +5,7 @@ export class ApiService {
 
   constructor(baseURL: string) {
     this.axiosInstance = axios.create({
+      // withCredentials: true,
       baseURL: baseURL,
     });
 

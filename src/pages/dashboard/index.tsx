@@ -3,13 +3,11 @@ import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { useDispatch } from "react-redux";
-import { useConnect, useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 
-import { updateWalletPopupOpen } from "@store/reducers";
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation, IProject } from "@models";
-import { LoggerService, ProjectService, DashboardService } from "@services";
-import { WagmiContext } from "@context";
+import { LoggerService } from "@services";
+import { WagmiContext, AppContext, ApiContext } from "@context";
 import { InfoCard } from "@components";
 
 import { Applications } from "./components/applications";
@@ -34,10 +32,12 @@ export const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
 
-  const dispatch = useDispatch();
+  const getDashboardAllocationsData = useContextSelector(ApiContext, state => state.getDashboardAllocationsData);
+  const getDashboardApplicationsData = useContextSelector(ApiContext, state => state.getDashboardApplicationsData);
+  const getProjectAbiData = useContextSelector(ApiContext, state => state.getProjectAbiData);
 
-  const { address, isConnected } = useAccount();
-  const { connect, connectors, isLoading: connectIsLoading } = useConnect();
+  const { address } = useAccount();
+
   const { chain } = useNetwork();
   const { chains, switchNetworkAsync } = useSwitchNetwork();
 
@@ -46,6 +46,11 @@ export const Dashboard = () => {
 
   const [dataLoaded, setDataLoaded] = useState<boolean>(true);
   const networks = useContextSelector(WagmiContext, state => state.networks);
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
+  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
   const [allocatiosData, setAllocationsData] = useState<IAllocationsData>({
@@ -71,14 +76,14 @@ export const Dashboard = () => {
   };
 
   const getApplications = async () => {
-    if(!address) {
+    if(!address || !getDashboardApplicationsData) {
       return;
     }
 
     try {
       setApplicationsDataLoaded(false);
 
-      const { data } = await DashboardService.getApplications(address);
+      const { data } = await getDashboardApplicationsData(address);
       setApplicationsList(data.list);
     } catch (error) {
       LoggerService.error("Error during fetching applications data", error);
@@ -88,7 +93,7 @@ export const Dashboard = () => {
   };
 
   const fetchData = async (chainId?: number) => {
-    if(!isConnected || !networks || !chain) {
+    if(!isWalletConnected || !networks || !chain || !getDashboardAllocationsData || !getProjectAbiData) {
       return;
     }
 
@@ -106,9 +111,9 @@ export const Dashboard = () => {
       const { name } = network;
 
       if(address) {
-        const { data: allocations } = await DashboardService.getAllocations(address, name);
-        const { data: projectNFTAbi } = await ProjectService.getAbi("erc721");
-        const { data: projectTokenAbi } = await ProjectService.getAbi("erc20");
+        const { data: allocations } = await getDashboardAllocationsData(address, name);
+        const { data: projectNFTAbi } = await getProjectAbiData("erc721");
+        const { data: projectTokenAbi } = await getProjectAbiData("erc20");
 
         if (componentMounted.current) {
           setAllocationsData(allocations);
@@ -158,7 +163,7 @@ export const Dashboard = () => {
   };
 
   const handleNetworkChange = async (chainId: number) => {
-    if(!isConnected || !chain || !switchNetworkAsync) {
+    if(!isWalletConnected || !chain || !switchNetworkAsync) {
       return;
     }
 
@@ -177,14 +182,18 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
-    if(!networks || !networks[0]) {
+    if(!networks || !networks[0].chainId || !connectWalletF) {
       return;
     }
 
     if(isMobile) {
-      connect({ connector: connectors[1], chainId: networks[0].chainId });
-    } else {
-      dispatch(updateWalletPopupOpen({ status: true, chainId: networks[0].chainId }));
+      connectWalletF(networks[0].chainId, "Metamask");
+
+      return;
+    }
+
+    if(setIsWalletPopupOpen) {
+      setIsWalletPopupOpen({ status: true, chainId: networks[0].chainId });
     }
   };
 
@@ -201,7 +210,7 @@ export const Dashboard = () => {
     // console.log("chain: ", chain);
     // console.log("chains: ", chains);
 
-    if (!isConnected || !chain) {
+    if (!isWalletConnected || !chain) {
       return;
     }
 
@@ -224,11 +233,11 @@ export const Dashboard = () => {
 
       fetchData(networks[0].chainId);
     }
-  }, [isConnected]);
+  }, [isWalletConnected]);
 
   return (
     <>
-      { isConnected ? (
+      { isWalletConnected ? (
         <Box
           className={ classnames(st.wrapper, "c-wrap") }
           mt={ 5 }
@@ -265,7 +274,7 @@ export const Dashboard = () => {
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
           actionName="Connect Wallet"
-          loading={ connectIsLoading }
+          loading={ isWalletConnectLoading }
           onClick={ connectWallet }
         />
       ) }
