@@ -52,7 +52,7 @@ type Props = {
   isSaleEnded: boolean
   isSubscribeAbsent: boolean
   saleData: ISaleData
-  switchNetworkIsLoading: boolean
+  isLoading: boolean
 
   project: IProject
   sale: IProjectSale
@@ -76,7 +76,7 @@ export const StickyMenu = ({
   isSaleEnded,
   isSubscribeAbsent,
   saleData,
-  switchNetworkIsLoading,
+  isLoading,
 
   project,
   sale,
@@ -96,7 +96,6 @@ export const StickyMenu = ({
   const postProjectFulfilledAllocationData = useContextSelector(ApiContext, state => state.postProjectFulfilledAllocationData);
 
   const { address, connector } = useAccount();
-  const { isLoading: connectIsLoading } = useConnect();
   const { chain } = useNetwork();
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
@@ -252,12 +251,7 @@ export const StickyMenu = ({
 
   const isButtonLoading = useMemo(() => {
     // console.log("connectIsLoading: ", connectIsLoading);
-    if(connectIsLoading || isWalletConnectLoading) {
-      return true;
-    }
-
-    // console.log("switchNetworkLoading: ", switchNetworkLoading);
-    if(switchNetworkIsLoading) {
+    if(isLoading) {
       return true;
     }
 
@@ -277,12 +271,11 @@ export const StickyMenu = ({
 
     return false;
   }, [
-    connectIsLoading,
+    isLoading,
     isWalletConnectLoading,
     loading,
     tokenInfo,
     approveLoading,
-    switchNetworkIsLoading,
   ]);
 
   const isButtonDisabled = useMemo(() => {
@@ -364,7 +357,6 @@ export const StickyMenu = ({
     currencyInputValue,
     isStickyMenuInvalid,
     availableAllocation,
-    switchNetworkIsLoading,
   ]);
 
   const showCalculator = useMemo(() => {

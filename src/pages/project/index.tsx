@@ -28,20 +28,20 @@ export const Project = () => {
   const getProjectCurrencyAbiData = useContextSelector(ApiContext, state => state.getProjectCurrencyAbiData);
   const postWhitelistingCheckCandidate = useContextSelector(ApiContext, state => state.postWhitelistingCheckCandidate);
 
-  const { address, connector } = useAccount();
   const { chain } = useNetwork();
-  const { switchNetworkAsync } = useSwitchNetwork();
+  const { address, connector } = useAccount();
+  const { isLoading: switchNetworkLoading, switchNetworkAsync } = useSwitchNetwork();
 
   const approveToken = useContextSelector(WagmiContext, state => state.approveToken);
   const checkAllowance = useContextSelector(WagmiContext, state => state.checkAllowance);
 
   const isWalletPopupOpen= useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
   const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [switchNetworkIsLoading, setSwitchNetworkIsLoading] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
 
   const [projectData, setProjectData] = useState<IProjectData | null>(null);
@@ -290,6 +290,22 @@ export const Project = () => {
     isDesktop,
   ]);
 
+  const isLoading = useMemo(() => {
+    if(switchNetworkLoading) {
+      return true;
+    }
+
+    if(isWalletPopupOpen?.status) {
+      return true;
+    }
+
+    if(isWalletConnectLoading) {
+      return true;
+    }
+
+    return false;
+  }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
+
   const getAllowance = (project: IProject) => {
     const summFullfiled = project.sales.reduce((previous, current) => {
       return previous + (current.fulfilledAllocation);
@@ -448,13 +464,10 @@ export const Project = () => {
 
     try {
       if(projectData && switchNetworkAsync) {
-        setSwitchNetworkIsLoading(true);
         await switchNetworkAsync(projectData.project.chainId);
       }
     } catch (error) {
       LoggerService.error("Failed during switchNetwork", error);
-    } finally {
-      setSwitchNetworkIsLoading(false);
     }
   };
 
@@ -585,7 +598,7 @@ export const Project = () => {
                           isSaleEnded={ isSaleEnded }
                           isSubscribeAbsent={ isSubscribeAbsent }
                           saleData={ saleData }
-                          switchNetworkIsLoading={ switchNetworkIsLoading || isWalletPopupOpen?.status }
+                          isLoading={ isLoading }
                           projectLinkTitle={ id }
                           project={ projectData.project }
                           projectContract={ projectContract }
@@ -627,7 +640,7 @@ export const Project = () => {
                           isSaleEnded={ isSaleEnded }
                           isSubscribeAbsent={ isSubscribeAbsent }
                           saleData={ saleData }
-                          switchNetworkIsLoading={ switchNetworkIsLoading || isWalletPopupOpen?.status }
+                          isLoading={ isLoading }
                           projectLinkTitle={ id }
                           project={ projectData.project }
                           projectContract={ projectContract }
@@ -678,7 +691,7 @@ export const Project = () => {
                       isSaleEnded={ isSaleEnded }
                       isSubscribeAbsent={ isSubscribeAbsent }
                       saleData={ saleData }
-                      switchNetworkIsLoading={ switchNetworkIsLoading || isWalletPopupOpen?.status }
+                      isLoading={ isLoading }
                       projectLinkTitle={ id }
                       project={ projectData.project }
                       projectContract={ projectContract }

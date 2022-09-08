@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
-import { useConnect, useAccount, useDisconnect } from "wagmi";
+import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 
@@ -10,6 +10,7 @@ import { AppContext } from "@context";
 
 export const Wallet = () => {
   const { address } = useAccount();
+  const { isLoading: switchNetworkLoading } = useSwitchNetwork();
   const { disconnect } = useDisconnect();
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
@@ -27,6 +28,22 @@ export const Wallet = () => {
 
     return HelperService.getShortAddress(address);
   }, [address]);
+
+  const isLoading = useMemo(() => {
+    if(switchNetworkLoading) {
+      return true;
+    }
+
+    if(isWalletPopupOpen?.status) {
+      return true;
+    }
+
+    if(isWalletConnectLoading) {
+      return true;
+    }
+
+    return false;
+  }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
@@ -112,8 +129,8 @@ export const Wallet = () => {
       <Button
         style={ isWalletConnected ? "outlined" : "primary" }
         size="small"
-        loading={ isWalletConnectLoading || isWalletPopupOpen?.status }
-        disabled={ isWalletConnectLoading || isWalletPopupOpen?.status }
+        loading={ isLoading }
+        disabled={ isLoading }
         onClick={ isWalletConnected ? handleClick : handleConnect }
       >
         { isWalletConnected ? (

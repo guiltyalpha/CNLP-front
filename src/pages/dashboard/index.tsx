@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
@@ -39,7 +39,7 @@ export const Dashboard = () => {
   const { address } = useAccount();
 
   const { chain } = useNetwork();
-  const { chains, switchNetworkAsync } = useSwitchNetwork();
+  const { chains, isLoading: switchNetworkLoading, switchNetworkAsync } = useSwitchNetwork();
 
   const [applicationsDataLoaded, setApplicationsDataLoaded] = useState<boolean>(true);
   const [applicationsList, setApplicationsList] = useState<IProject[]>([]);
@@ -48,6 +48,7 @@ export const Dashboard = () => {
   const networks = useContextSelector(WagmiContext, state => state.networks);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
@@ -66,6 +67,22 @@ export const Dashboard = () => {
   const [projectNFTAbi, setProjectNFTAbi] = useState(null);
   const [projectTokenAbi, setProjectTokenAbi] = useState(null);
   const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
+
+  const isLoading = useMemo(() => {
+    if(switchNetworkLoading) {
+      return true;
+    }
+
+    if(isWalletPopupOpen?.status) {
+      return true;
+    }
+
+    if(isWalletConnectLoading) {
+      return true;
+    }
+
+    return false;
+  }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const getLocalNetwork = (chainId: number) => {
     if(!networks) {
@@ -274,7 +291,7 @@ export const Dashboard = () => {
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
           actionName="Connect Wallet"
-          loading={ isWalletConnectLoading }
+          loading={ isLoading }
           onClick={ connectWallet }
         />
       ) }

@@ -3,7 +3,7 @@ import { isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
-import { useConnect, useAccount, useDisconnect } from "wagmi";
+import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
 
 import { HelperService } from "@services";
 import { AppContext } from "@context";
@@ -13,12 +13,14 @@ import st from "./wallet.module.css";
 
 export const Wallet = () => {
   const { address } = useAccount();
-  const { isLoading: connectIsLoading } = useConnect();
+  const { isLoading: switchNetworkLoading } = useSwitchNetwork();
   const { disconnect } = useDisconnect();
 
-  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+
+  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
   const setIsWalletConnected = useContextSelector(AppContext, state => state.setIsWalletConnected);
 
@@ -29,6 +31,22 @@ export const Wallet = () => {
 
     return HelperService.getShortAddress(address);
   }, [address]);
+
+  const isLoading = useMemo(() => {
+    if(switchNetworkLoading) {
+      return true;
+    }
+
+    if(isWalletPopupOpen?.status) {
+      return true;
+    }
+
+    if(isWalletConnectLoading) {
+      return true;
+    }
+
+    return false;
+  }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const handleConnect = () => {
     if(!connectWallet) {
@@ -90,8 +108,8 @@ export const Wallet = () => {
             className={ st.button }
             style="primary"
             size="small"
-            loading={ connectIsLoading || isWalletPopupOpen?.status }
-            disabled={ connectIsLoading || isWalletPopupOpen?.status }
+            loading={ isLoading }
+            disabled={ isLoading }
             onClick={ handleConnect }
           >
             Connect Wallet
