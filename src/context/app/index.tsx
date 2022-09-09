@@ -52,16 +52,16 @@ export const AppProvider = ({ children }: any) => {
     }
 
     try {
-      const { data: nonceData } = await getAuthNonceData(address);
+      const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
+      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
-      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nWallet address: \n${address} \n\nNonce: \n${nonceData.nonce}`;
-
-      // const signature = await signMessageAsync({ message: nonceData.nonce });
       const signature = await signMessageAsync({ message: message });
-      const { data: authData } = await postAuthSignatureData(address, { signature });
+      const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
       updateBearer(authData.token);
-      sessionStorage.setItem("au", address);
+
+      localStorage.setItem("aw", address);
+      localStorage.setItem("au", authData.token);
 
       setIsWalletConnected(true);
     } catch (error) {
@@ -101,12 +101,24 @@ export const AppProvider = ({ children }: any) => {
   const disconnectWallet = () => {
     disconnect();
     setIsWalletConnected(false);
-    sessionStorage.removeItem("au");
   };
 
   useEffect(() => {
-    if(isConnected) {
+    const wallet = localStorage.getItem("aw");
+    const token = localStorage.getItem("au");
+
+    if(isConnected && wallet !== address || !token) {
       auth();
+
+      return;
+    }
+
+    if(isConnected && updateBearer && token) {
+      updateBearer(token);
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(false);
+
+      return;
     }
   }, [isConnected]);
 

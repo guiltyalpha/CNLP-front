@@ -6,7 +6,18 @@ const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
   <CTooltip { ...props } arrow={ props.arrow } classes={ { popper: className } } />
 ))(() => ({
   [`& .${tooltipClasses.arrow}`]: {
+    position: "relative",
     color: "var(--tooltip-border-color)",
+
+    "&:after": {
+      position: "absolute",
+      top: "0px",
+      left: "1px",
+      margin: "auto",
+      content: "\"\"",
+      border: "6px solid transparent",
+      borderTop: "6px solid var(--tooltip-background-color)",
+    },
   },
 
   [`& .${tooltipClasses.tooltip}`]: {
@@ -15,16 +26,6 @@ const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
     color: "var(--tooltip-text-color)",
     fontSize: "14px",
     lineHeight: "20px",
-
-    "&:after": {
-      position: "absolute",
-      bottom: "-12px",
-      left: "calc(50% - 6px)",
-      margin: "auto",
-      content: "\"\"",
-      border: "6px solid transparent",
-      borderTop: "6px solid var(--tooltip-background-color)",
-    },
   },
 }));
 

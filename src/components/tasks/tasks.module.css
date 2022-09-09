@@ -2,8 +2,27 @@
   position: relative;
   padding: 16px;
   display: flex;
-  background: radial-gradient(77.38% 100% at 50% 100%, #2a1f42 0%, #171a1b 89.58%);
   border-radius: 16px;
+}
+
+.wrapper-question {
+  background: var(--tasks-question-background);
+}
+
+.wrapper-social {
+  background: var(--tasks-social-background);
+}
+
+.wrapper-referal {
+  background: var(--tasks-referal-background);
+}
+
+.wrapper-referal-link {
+  background: var(--tasks-referal-link-background);
+}
+
+.wrapper-suggestion {
+  background: var(--tasks-suggestion-background);
 }
 
 .blocked {
@@ -25,12 +44,31 @@
 
 .left {
   width: 194px;
-  padding-right: 13px;
-  border-right: 1px solid rgb(255 255 255 / 10%);
+  margin: 5px 13px 0 0;
 }
 
 .score {
   position: relative;
+}
+
+.score-question {
+  color: var(--tasks-question-text-color);
+}
+
+.score-social {
+  color: var(--tasks-social-text-color);
+}
+
+.score-referal {
+  color: var(--tasks-referal-text-color);
+}
+
+.score-referal-link {
+  color: var(--tasks-referal-link-text-color);
+}
+
+.score-suggestion {
+  color: var(--tasks-suggestion-text-color);
 }
 
 .point {
@@ -43,18 +81,15 @@
 .content {
   flex: 1;
   padding-left: 13px;
-}
-
-.header {
-  position: relative;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  border-left: 1px solid rgb(255 255 255 / 10%);
 }
 
 .timer {
   position: absolute;
-  top: -9px;
-  right: -5px;
+  top: 12px;
+  right: 16px;
 }
 
 .error {
@@ -67,9 +102,57 @@
   border-radius: 20px;
 }
 
-.form-goriz {
+.form-gorizontal {
   width: 100%;
   max-width: 307px;
   display: flex;
   align-items: flex-start;
+}
+
+.form-vertical {
+  width: 100%;
+  max-width: 240px;
+  display: flex;
+  flex-direction: column;
+}
+
+.social-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  list-style: none;
+}
+
+.step {
+  margin-right: 2px;
+  color: var(--step-item-color);
+}
+
+.step-active {
+  color: var(--step-active-item-color);
+}
+
+.button-content {
+  display: flex;
+  align-items: center;
+}
+
+.button-content svg {
+  margin-right: 8px;
+}
+
+.button:not(:disabled) .button-content.twitter svg {
+  color: var(--tasks-twitter-icon-color);
+}
+
+.button:not(:disabled) .button-content.discord svg {
+  color: var(--tasks-discord-icon-color);
 }

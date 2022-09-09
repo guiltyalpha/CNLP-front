@@ -7,7 +7,16 @@ import { useParams, Navigate } from "react-router-dom";
 
 import { LoggerService } from "@services";
 import { IProjectData, TTabs } from "@models";
-import { Loader, QuestTask, Tabs } from "@components";
+import {
+  Loader,
+  QuestionTask,
+  SocialTask,
+  ReferalTask,
+  ReferalTaskLink,
+  SuggestionsTask,
+  Tabs,
+  Scroll,
+} from "@components";
 import { AppContext } from "@context";
 
 import { Header } from "./components/header";
@@ -141,19 +150,46 @@ export const LoyaltyProject = () => {
         <section className={ st["info-wrapper"] }>
           {/* <Header projectData={ projectData }/> */}
 
-          <Box component="section">
-            <Tabs
-              activeTab={ activeTab }
-              tabs={ tabs }
-              changeFn={ (tab) => setActiveTab(tab) }
-            />
+          <Box component="section" mb={ 5 }>
+            <Box component="section" mb={ 3 }>
+              <Tabs
+                activeTab={ activeTab }
+                tabs={ tabs }
+                changeFn={ (tab) => setActiveTab(tab) }
+              />
+            </Box>
 
             { !isWalletConnected && (
               <ConnectWallet />
             ) }
 
+            <Box
+              className={ classnames(st["filter-wrapper"], "c-user-select-none") }
+              component="section"
+              mb={ 3 }
+            >
+              <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
+                <ul className={ st.filter }>
+                  <li className={ classnames(st["filter-item"], { [st["filter-item-active"]]: true }, "c-font-16-20") }>All tasks</li>
+                  <li className={ classnames(st["filter-item"], "c-font-16-20") }>Q&A</li>
+                  <li className={ classnames(st["filter-item"], "c-font-16-20") }>Suggestion</li>
+                  <li className={ classnames(st["filter-item"], "c-font-16-20") }>Social interaction</li>
+                  <li className={ classnames(st["filter-item"], "c-font-16-20") }>Refer a friend</li>
+                  <li className={ classnames(st["filter-item"], "c-font-16-20") }>Visit site</li>
+                </ul>
+              </Scroll>
+            </Box>
+
             <section className={ st.tasks }>
-              <QuestTask data={ { s: "2" } } />
+              <QuestionTask data={ { s: "2" } } />
+
+              <SocialTask data={ { s: "2" } } />
+
+              <ReferalTask data={ { s: "2" } } />
+
+              <ReferalTaskLink data={ { s: "2" } } />
+
+              <SuggestionsTask data={ { s: "2" } } />
             </section>
           </Box>
 

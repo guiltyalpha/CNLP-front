@@ -33,7 +33,7 @@ export const Loyalty = () => {
 
     try {
       const { data: eventData } = await getLoyaltyData();
-      console.log("event: ", eventData);
+      console.log("loyalty data: ", eventData);
 
       // if(!eventData.description) {
       //   navigate("/404");
