@@ -4,6 +4,7 @@
   /* white */
   --color-w1: #fff;
   --color-wr-005: rgb(250 250 250 / 5%);
+  --color-wr-007: rgb(250 250 250 / 7%);
   --color-wr-01: rgb(250 250 250 / 10%);
   --color-wr-02: rgb(250 250 250 / 20%);
   --color-wr-03: rgb(250 250 250 / 30%);
@@ -30,12 +31,17 @@
   --color-b20: #000;
   --color-b21: #3f4646;
   --color-b22: #0d2348;
+  --color-b23: rgb(19 22 22 / 95%);
+  --color-b24: rgb(0 0 0 / 44%);
 
   /* orange */
   --color-o3: #fc5b3f;
   --color-o4: #ffa500;
   --color-o3-0: rgb(255 165 0 / 10%);
   --color-o4-0: rgb(252 91 63 / 10%);
+
+  /* red */
+  --color-r1: #ce384a;
 
   /* gray */
   --color-g2: #e9e9e9;
@@ -54,6 +60,7 @@
   --color-g15: #d9d9d9;
   --color-g16: #f5f5f5;
   --color-g17: #565858;
+  --color-g18: #9fa1a1;
 
   /* green */
   --color-gr1: #00b99b;
@@ -64,6 +71,7 @@
   --color-gr7: #28402d;
   --color-gr8: #83ff93;
   --color-gr9: #7aeda0;
+  --color-gr10: #3c6444;
   --color-gr2-o: rgb(135 246 150 / 5%);
 
   /* blue */
@@ -183,13 +191,31 @@
   --button-link-border-color: var(--color-gr2);
   --button-link-disabled-text-color: var(--color-b0);
 
-  /* input */
-  --input-text-color: var(--color-g8);
-  --input-placeholder-text-color: var(--color-b19);
-  --input-border-color: var(--color-b19);
-  --input-focus-border-color: var(--color-g8);
-  --input-focus-outline-border-color: var(--color-gr2);
-  --input-error-color: var(--color-o3);
+  /* button task */
+  --button-task-background-color: var(--color-wr-01);
+  --button-task-text-color: var(--color-w1);
+  --button-task-border-color: var(--color-gr2);
+  --button-task-disabled-text-color: var(--color-b24);
+  --button-task-hover-background-color: var(--color-wr-02);
+  --button-task-pressed-background-color: var(--color-wr-03);
+  --button-task-focus-background-color: var(--color-wr-02);
+  --button-task-disabled-background-color: var(--color-b21);
+
+  /* input primary */
+  --input-primary-text-color: var(--color-g8);
+  --input-primary-placeholder-text-color: var(--color-b19);
+  --input-primary-border-color: var(--color-b19);
+  --input-primary-focus-border-color: var(--color-g8);
+  --input-primary-focus-outline-border-color: var(--color-gr2);
+  --input-primary-error-color: var(--color-o3);
+
+  /* input secondary */
+  --input-secondary-text-color: var(--color-g8);
+  --input-secondary-placeholder-text-color: var(--color-b19);
+  --input-secondary-border-color: var(--color-wr-01);
+  --input-secondary-focus-border-color: var(--color-g8);
+  --input-secondary-focus-outline-border-color: var(--color-gr2);
+  --input-secondary-error-color: var(--color-o3);
 
   /* subscription */
   --subscription-color: var(--color-w1);
@@ -348,6 +374,49 @@
   --wallets-popup-text-hover-color: var(--color-b0);
   --wallets-popup-sub-text-color: var(--color-wr-05);
   --wallets-popup-sub-text-hover-color: var(--color-b0);
+
+  /* labels */
+  --labels-group-background-color: var(--color-wr-007);
+  --labels-group-color: var(--color-g18);
+
+  /* loyalty cards */
+  --loyalty-cards-background-color: var(--color-b8);
+  --loyalty-cards-background-color-2: var(--color-b23);
+
+  /* timer */
+  --timer-color: var(--color-gr10);
+
+  /* tabs */
+  --tabs-text-color: var(--color-b21);
+  --tabs-active-text-color: var(--color-g8);
+  --tabs-border-color: var(--color-b21);
+  --tabs-active-border-color: var(--color-g8);
+
+  /* tasks */
+  --tasks-error-background-color: var(--color-r1);
+  --tasks-block-background-color: transparent;
+  --tasks-question-background: radial-gradient(77.38% 100% at 50% 100%, #2a1f42 0%, #171a1b 89.58%);
+  --tasks-question-text-color: #573a95;
+  --tasks-social-background: radial-gradient(77.38% 100% at 50% 100%, #124353 0%, #171a1b 89.58%);
+  --tasks-social-text-color: #0b6481;
+  --tasks-referal-background: radial-gradient(77.38% 100% at 50% 100%, #452208 0%, #1b1917 89.58%);
+  --tasks-referal-text-color: #7c3b0c;
+  --tasks-referal-link-background: radial-gradient(77.38% 100% at 50% 100%, #2e420f 0%, #171a1b 89.58%);
+  --tasks-referal-link-text-color: #687d2b;
+  --tasks-suggestion-background: radial-gradient(77.38% 100% at 50% 100%, #284d2d 0%, #171b19 89.58%);
+  --tasks-suggestion-text-color: #4b9557;
+  --tasks-discord-icon-color: #5865f2;
+  --tasks-twitter-icon-color: #1da1f2;
+
+  /* steps */
+  --step-item-color: var(--color-wr-03);
+  --step-active-item-color: var(--color-w1);
+
+  /* filter */
+  --filter-item-background-color: var(--color-wr-007);
+  --filter-item-text-color: var(--color-g18);
+  --filter-active-item-background-color: var(--color-gr2-o);
+  --filter-active-item-text-color: var(--color-gr2);
 }
 
 @media (min-width: 1280px) {

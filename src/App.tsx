@@ -1,7 +1,6 @@
 import OneSignal from "react-onesignal";
 import { useEffect, useRef, useMemo } from "react";
 import { Route, Routes } from "react-router-dom";
-import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount } from "wagmi";
@@ -10,11 +9,11 @@ import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
-import { WagmiContext, AnalyticsContext } from "@context";
-import { RootState } from "@store";
+import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 
 import {
   TermsAndCondition,
+  LoyaltyProject,
   PrivacyPolicy,
   Whitelisting,
   OnlineEvent,
@@ -24,6 +23,7 @@ import {
   Launcher,
   AboutUs,
   Project,
+  OldLoyalty,
   Loyalty,
   Home,
 } from "@pages";
@@ -48,7 +48,7 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const { address, connector, isConnected } = useAccount();
+  const { address, connector } = useAccount();
 
   const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
   const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
@@ -56,7 +56,9 @@ export const App = () => {
   const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
   const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
-  const app = useSelector((state: RootState) => state.app);
+  const theme = useContextSelector(AppContext, state => state.theme);
+  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const sendAnalityc = async () => {
     if(!sendAnalyticsData) {
@@ -86,8 +88,8 @@ export const App = () => {
   }, []);
 
   useEffect(() => {
-    document.body.dataset.theme = app.theme;
-  }, [app.theme]);
+    document.body.dataset.theme = theme;
+  }, [theme]);
 
   useEffect(() => {
     const cookieAG = localStorage.getItem("cookie-AG");
@@ -127,13 +129,13 @@ export const App = () => {
   }, [location]);
 
   useEffect(() => {
-    if(isConnected && sendAnalyticsData) {
+    if(isWalletConnected && sendAnalyticsData) {
       const walletAddress = address;
       const walletType = connector?.name;
 
       sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
     }
-  }, [isConnected]);
+  }, [isWalletConnected]);
 
   return (
     <>
@@ -144,7 +146,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !app.isBunnerClosed && dayX && <Banner /> }
+          { !isBunnerClosed && dayX && <Banner /> }
           <WalletsPopup />
 
           <Header />
@@ -166,7 +168,8 @@ export const App = () => {
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                     <Route path="/launcher" element={ <Launcher /> } />
-                    <Route path="/loyalty" element={ <Loyalty /> } />
+                    <Route path="/loyalty" element={ <OldLoyalty /> } />
+                    <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />

@@ -1,9 +1,9 @@
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { useSelector } from "react-redux";
+import { useContextSelector } from "use-context-selector";
 
-import { RootState } from "@store";
 import { Button, Decor, Icon } from "@components";
+import { AppContext } from "@context";
 
 import st from "./info-card.module.css";
 
@@ -28,7 +28,7 @@ export const InfoCard = ({
   loading,
   onClick
 }: Props) => {
-  const app = useSelector((state: RootState) => state.app);
+  const theme = useContextSelector(AppContext, state => state.theme);
 
   return (
     <section className={ classnames(st.wrapper, "c-wrap") }>
@@ -75,6 +75,7 @@ export const InfoCard = ({
               style="primary"
               href={ href }
               loading={ loading }
+              disabled={ loading }
               target="_self"
             >{ actionName }</Button>
           </Box>
@@ -85,13 +86,14 @@ export const InfoCard = ({
             <Button
               style="primary"
               loading={ loading }
+              disabled={ loading }
               onClick={ onClick }
             >{ actionName }</Button>
           </Box>
         ) }
       </div>
 
-      { app.theme === "dark" && <Decor icon /> }
+      { theme === "dark" && <Decor icon /> }
     </section>
   );
 };

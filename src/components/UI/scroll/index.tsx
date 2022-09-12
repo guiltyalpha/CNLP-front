@@ -15,6 +15,8 @@ interface Props {
   sizeAutoCapable: boolean
   children: any
   scrollTo?: React.MutableRefObject<any>
+  position?: "absolute" | "relative"
+  visibility?: "visible" | "hidden" | "auto"
 }
 
 export const Scroll = ({
@@ -24,6 +26,8 @@ export const Scroll = ({
   sizeAutoCapable,
   children,
   scrollTo,
+  position,
+  visibility,
 }: Props) => {
   const scroll = useRef(null);
   const [scrollObj, setScrollObj] = useState<any>(null);
@@ -48,6 +52,9 @@ export const Scroll = ({
       paddingAbsolute: paddingAbsolute,
       overflowBehavior: overflowBehavior,
       sizeAutoCapable: sizeAutoCapable,
+      scrollbars: {
+        visibility: visibility,
+      }
     });
 
     setScrollObj(scrollObject);
@@ -58,7 +65,7 @@ export const Scroll = ({
   }, []);
 
   return (
-    <div className={ st.wrapper }>
+    <div className={ st[`wrapper-${position}`] }>
       <section ref={ scroll } style={ { height: "100%" } }>
         { children }
       </section>
@@ -74,4 +81,6 @@ Scroll.defaultProps = {
     y: "scroll"
   },
   sizeAutoCapable: false,
+  position: "absolute",
+  visibility: "visible"
 } as Partial<Props>;

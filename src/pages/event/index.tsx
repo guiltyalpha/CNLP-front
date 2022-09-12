@@ -1,12 +1,14 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 
 import { IEvent } from "@models";
 
-import { LoggerService, EventService } from "@services";
+import { LoggerService } from "@services";
 import { Loader } from "@components";
+import { ApiContext } from "@context";
 
 import { Header } from "./components/header";
 import { Footer } from "./components/footer";
@@ -18,14 +20,20 @@ export const Event = () => {
   const { eventLinkTitle } = useParams();
   const navigate = useNavigate();
 
+  const getEventData = useContextSelector(ApiContext, state => state.getEventData);
+
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [eventData, setEventData] = useState<IEvent | null>(null);
 
-  const getEventData = async (eventLinkTitle: string) => {
+  const getEvent = async (eventLinkTitle: string) => {
+    if(!getEventData) {
+      return;
+    }
+
     setIsLoaded(false);
 
     try {
-      const eventData = await EventService.getEvent(eventLinkTitle);
+      const { data: eventData } = await getEventData(eventLinkTitle);
       if(eventData.link !== eventLinkTitle) {
         navigate("/404");
       }
@@ -44,7 +52,7 @@ export const Event = () => {
   useEffect(() => {
     if(eventLinkTitle) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
-      getEventData(eventLinkTitle);
+      getEvent(eventLinkTitle);
     } else {
       navigate("/404");
     }

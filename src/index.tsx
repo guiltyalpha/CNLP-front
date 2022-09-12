@@ -1,5 +1,4 @@
 import { createRoot } from "react-dom/client";
-import { Provider } from "react-redux";
 import { BrowserRouter } from "react-router-dom";
 
 import "lazysizes";
@@ -16,9 +15,8 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { WagmiProvider, AnalyticsProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
 
-import { store } from "@store";
 import { LoggerService } from "./services";
 import { App } from "./App";
 
@@ -37,15 +35,17 @@ const theme = createTheme({
   },
 });
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod") {
-  if(process && process.env && process.env.REACT_APP_GTAG) {
-    install(process.env.REACT_APP_GTAG);
-  }
-
+if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
   if(process && process.env && process.env.REACT_APP_GTM) {
     const gtmId = process.env.REACT_APP_GTM || "";
 
     TagManager.initialize({ gtmId });
+  }
+}
+
+if (process.env.REACT_APP_ENVIRONMENT === "prod") {
+  if(process && process.env && process.env.REACT_APP_GTAG) {
+    install(process.env.REACT_APP_GTAG);
   }
 
   if(process && process.env && process.env.REACT_APP_HJID) {
@@ -70,17 +70,19 @@ const rootElement = document.getElementById("root") as HTMLElement;
 const root = createRoot(rootElement!);
 
 root.render(
-  <WagmiProvider>
-    <AnalyticsProvider>
-      <Provider store={ store }>
-        <ThemeProvider theme={ theme }>
-          <BrowserRouter>
-            <App/>
-          </BrowserRouter>
-        </ThemeProvider>
-      </Provider>
-    </AnalyticsProvider>
-  </WagmiProvider>
+  <ApiProvider>
+    <WagmiProvider>
+      <AppProvider>
+        <AnalyticsProvider>
+          <ThemeProvider theme={ theme }>
+            <BrowserRouter>
+              <App/>
+            </BrowserRouter>
+          </ThemeProvider>
+        </AnalyticsProvider>
+      </AppProvider>
+    </WagmiProvider>
+  </ApiProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

@@ -1,10 +1,10 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 
-import { LoggerService, HelperService, HomeService } from "@services";
+import { LoggerService, HelperService } from "@services";
 import { IProjects, IHeroSectionData, IPartner } from "@models";
+import { WagmiContext, ApiContext } from "@context";
 import { Loader, Button } from "@components";
-import { WagmiContext } from "@context";
 
 import { TopSection } from "./components/top-section";
 import { ApplySection } from "./components/apply-section";
@@ -16,6 +16,10 @@ import { Partners } from "./components/partners";
 export const Home = () => {
   const componentMounted = useRef(true);
 
+  const getHomeProjectsData = useContextSelector(ApiContext, state => state.getHomeProjectsData);
+  const getHomeHeroSectionData = useContextSelector(ApiContext, state => state.getHomeHeroSectionData);
+  const getHomePartnersData = useContextSelector(ApiContext, state => state.getHomePartnersData);
+
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -25,22 +29,21 @@ export const Home = () => {
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    if(!networks) {
+    if(!networks || !getHomeProjectsData || !getHomeHeroSectionData || !getHomePartnersData) {
       return;
     }
 
     try {
-      const [allProjects, heroSection, partnersData]: [IProjects[], IHeroSectionData[], IPartner[]] =
-        await Promise.all([HomeService.getProjects(), HomeService.getHeroSection(), HomeService.getPartners()]);
+      const [allProjects, heroSection, partnersData] = await Promise.all([getHomeProjectsData(), getHomeHeroSectionData(), getHomePartnersData()]);
 
-      const groupedProjects = HelperService.groupProjects(allProjects, networks);
+      const groupedProjects = HelperService.groupProjects(allProjects.data, networks);
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 
       if (componentMounted.current) {
         setLiveProjects(sortedProjects.liveProjects);
         setUpcomingProjects(sortedProjects.upcomingProjects);
-        setHeroSection(heroSection);
-        setPartners(partnersData);
+        setHeroSection(heroSection.data);
+        setPartners(partnersData.data);
       }
     } catch (err: any) {
       LoggerService.error("Error during getting projects on home page", err);
