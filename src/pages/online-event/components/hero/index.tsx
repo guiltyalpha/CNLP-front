@@ -64,6 +64,7 @@ export const Hero = () => {
           className={ st["event-button"] }
           type="button"
           target="_blank"
+          disabled={ true }
           href="https://go.alphaguilty.io/defi_conf"
         >
           Participate in online meetup
