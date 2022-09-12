@@ -14,13 +14,32 @@ export enum ELoyaltyTaskSize {
   "visit site" = 74,
 }
 
+// export interface ILoyaltyProject {
+//   id: number
+//   title: string
+//   labels: TLoyaltyTask[]
+//   goal: number
+//   score?: number
+//   points: number
+// }
+
 export interface ILoyaltyProject {
   id: number
-  title: string
-  labels: TLoyaltyTask[]
-  goal: number
-  score?: number
-  points: number
+  previewImage: string
+  projectName: string
+  shortDescription: string
+  startAt: string
+  endAt: string
+  linkTitle: string
+  loyaltyTasks: ILoyaltyTask[]
+  tasks: {
+    total: number
+    done: number
+  }
+  points: {
+    total: number
+    earned: number
+  }
 }
 
 export interface IScore {

@@ -1,38 +1,38 @@
+import { useMemo } from "react";
 import { Box } from "@mui/material";
 
 import { ILoyaltyProject } from "@models";
 
-import { SmallProjectCard } from "../small-project-card";
+import { BigProjectCard } from "../big-project-card";
+import { ProjectCard } from "../project-card";
 
 import st from "./active-projects.module.css";
 
-export const ActiveProjects = () => {
-  const projects: ILoyaltyProject[] = [
-    {
-      id: 1,
-      title: "Creature Hunters",
-      labels: ["quest", "suggestion", "social interaction", "refer friend", "visit site"],
-      goal: 112,
-      score: 96,
-      points: 3750,
-    },
-    {
-      id: 2,
-      title: "Posuere cras nibh ultces molestie quis cras sit viverra sociis.",
-      labels: ["quest", "suggestion", "refer friend", "visit site"],
-      goal: 9,
-      score: 7,
-      points: 2700,
-    },
-    {
-      id: 3,
-      title: "BicycleFi",
-      labels: ["quest", "refer friend", "suggestion", "visit site"],
-      goal: 23,
-      score: 10,
-      points: 9000,
-    },
-  ];
+type Props = {
+  projects: ILoyaltyProject[]
+}
+
+export const ActiveProjects = ({
+  projects
+}: Props) => {
+  const mainProject = useMemo(() => {
+    if(projects.length > 0) {
+      return projects[0];
+    }
+
+    return null;
+  }, [projects]);
+
+  const otherProjects: ILoyaltyProject[] = useMemo(() => {
+    if(projects.length > 1) {
+      const arr = [...projects];
+      arr.shift();
+
+      return arr;
+    }
+
+    return [];
+  }, [projects]);
 
   return (
     <section>
@@ -40,11 +40,13 @@ export const ActiveProjects = () => {
         component="h3"
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         mb={ 2 }
-      >Your AlphaLoyalty projects</Box>
+      >AlphaLoyalty projects</Box>
 
       <section className={ st.items }>
-        { projects.map((item: ILoyaltyProject) => (
-          <SmallProjectCard key={ item.id } data={ item } />
+        { mainProject && <BigProjectCard data={ mainProject } /> }
+
+        { otherProjects.map((item: ILoyaltyProject) => (
+          <ProjectCard key={ item.id } data={ item } />
         ))}
       </section>
     </section>

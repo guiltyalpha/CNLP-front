@@ -16,35 +16,35 @@ export const BigProjectCard = ({
 }: Props) => {
   return (
     <Link
-      to="/loyalty/1"
+      to={ `/loyalty/${data.linkTitle}` }
       className={ st.wrapper }
     >
       <div className={ st.image }>
-        <Image size="55"/>
+        <Image src={ data.previewImage } alt={ data.projectName } size="55"/>
       </div>
 
       <div className={ st.content }>
         <Box className={ st.head } mb={ 2.5 }>
-          { data.goal && (
+          {/* { data.goal && (
             <Score label="Tasks" goal={ data.goal }/>
-          ) }
+          ) } */}
 
           {/* <TimeStatus dateStart={ 1662111346000 } dateEnd={ 1662370546000 } /> */}
         </Box>
 
-        { data.title && (
+        { data.projectName && (
           <Box
             component="p"
             className={ classnames(st.title, "c-font-20-28 c-font-color c-fw-500") }
             mb={ 1.5 }
-          >{ data.title }</Box>
+          >{ data.projectName }</Box>
         ) }
 
-        { data.labels && (
+        {/* { data.labels && (
           <Box mb={ 2 }>
             <LabelsGroup labels={ data.labels } type="basic"/>
           </Box>
-        ) }
+        ) } */}
 
         <Box
           mt="auto"
@@ -54,7 +54,7 @@ export const BigProjectCard = ({
 
           <div className={ st["info-decor"] } />
 
-          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ data.points ? data.points : 0 }</p>
+          {/* <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ data.points ? data.points : 0 }</p> */}
         </Box>
       </div>
     </Link>

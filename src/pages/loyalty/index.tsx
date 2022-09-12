@@ -1,15 +1,16 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { DateTime } from "luxon";
 
-import { IEvent } from "@models";
+import { ILoyaltyProject } from "@models";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
 
+import { ParticipateProjects } from "./components/participate-projects";
 import { ActiveProjects } from "./components/active-projects";
-import { LoyaltyProjects } from "./components/loyalty-projects";
 import { PreviousProjects } from "./components/previous-projects";
 
 import st from "./loyalty-event.module.css";
@@ -17,43 +18,81 @@ import st from "./loyalty-event.module.css";
 export const Loyalty = () => {
   const componentMounted = useRef(true);
 
-  const getLoyaltyData = useContextSelector(ApiContext, state => state.getLoyaltyData);
+  const getLoyaltyProjectsData = useContextSelector(ApiContext, state => state.getLoyaltyProjectsData);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [eventData, setEventData] = useState<IEvent | null>(null);
+  const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
+  const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
 
   const getLoyalty = async () => {
-    if(!getLoyaltyData) {
+    if(!getLoyaltyProjectsData) {
       return;
     }
 
     setIsLoaded(false);
 
     try {
-      const { data: eventData } = await getLoyaltyData();
-      console.log("loyalty data: ", eventData);
+      const { data: loyaltyProjects } = await getLoyaltyProjectsData();
 
-      // if(!eventData.description) {
-      //   navigate("/404");
-      // }
-
-      // if (componentMounted.current) {
-      //   setEventData(eventData);
-      // }
+      if (componentMounted.current) {
+        setLoyaltyAllProjects(loyaltyProjects.all);
+        setLoyaltyParticipatedProjects(loyaltyProjects.participated);
+      }
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
-      // navigate("/404");
     } finally {
       setIsLoaded(true);
     }
   };
 
+  const activeProjects = useMemo(() => {
+    const now = DateTime.now().toUnixInteger();
+
+    const projects = loyaltyAllProjects.filter(project => {
+      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+
+      return now < projectEndDate;
+    });
+
+    return projects;
+  }, [loyaltyAllProjects]);
+
+  const participatedProjects = useMemo(() => {
+    const now = DateTime.now().toUnixInteger();
+
+    const projects = loyaltyParticipatedProjects.filter(project => {
+      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+
+      return now < projectEndDate;
+    });
+
+    return projects;
+  }, [loyaltyParticipatedProjects]);
+
+  const previousProjects = useMemo(() => {
+    const now = DateTime.now().toUnixInteger();
+
+    const participatedProjects = loyaltyParticipatedProjects.filter(project => {
+      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+
+      return now > projectEndDate;
+    });
+
+    const activeProjects = loyaltyAllProjects.filter(project => {
+      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+
+      return now > projectEndDate;
+    });
+
+    const previousProjects = [...activeProjects, ...participatedProjects];
+
+    return previousProjects;
+  }, [loyaltyAllProjects, loyaltyParticipatedProjects]);
+
   useEffect(() => {
-    if(isWalletConnected) {
-      getLoyalty();
-    }
+    getLoyalty();
   }, [isWalletConnected]);
 
   useEffect(() => {
@@ -62,26 +101,36 @@ export const Loyalty = () => {
     };
   }, []);
 
-  return !isLoaded ? (
-    <Loader />
-  ) : (
+  return (
     <>
-      <Box
-        component="section"
-        className={ classnames(st.wrapper, "c-wrap") }
-        mt={ 5 }
-        mb={ 5 }
-      >
-        {/* <Box mb={ 5 }>
-          <ActiveProjects />
-        </Box> */}
+      { !isLoaded ? (
+        <Loader />
+      ) : (
+        <>
+          <Box
+            component="section"
+            className={ classnames(st.wrapper, "c-wrap") }
+            mt={ 5 }
+            mb={ 5 }
+          >
+            { participatedProjects.length > 0 && (
+              <Box mb={ 5 }>
+                <ParticipateProjects projects={ participatedProjects }/>
+              </Box>
+            ) }
 
-        <Box mb={ 5 }>
-          <LoyaltyProjects />
-        </Box>
+            { activeProjects.length > 0 && (
+              <Box mb={ 5 }>
+                <ActiveProjects projects={ activeProjects }/>
+              </Box>
+            ) }
 
-        <PreviousProjects />
-      </Box>
+            { previousProjects.length > 0 && (
+              <PreviousProjects projects={ previousProjects }/>
+            ) }
+          </Box>
+        </>
+      ) }
     </>
   );
 };

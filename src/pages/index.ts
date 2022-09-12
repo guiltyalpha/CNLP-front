@@ -9,6 +9,7 @@ export { NotFound } from "./not-found";
 export { Launcher } from "./launcher";
 export { AboutUs } from "./about-us";
 export { Project } from "./project";
+export { OldLoyalty } from "./loyalty-old";
 export { Loyalty } from "./loyalty";
 export { Event } from "./event";
 export { Home } from "./home";
