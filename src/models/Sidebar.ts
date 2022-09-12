@@ -127,6 +127,23 @@ export const MENU: IMenuItem[] = [
   },
   {
     id: EPATH_IDS.INFO,
+    icon: "menu-events",
+    title: "Events",
+    status: "active",
+    sublist: [
+      {
+        id: 1,
+        path: "/online-meetup",
+        title: "Online meetup",
+        type: "self",
+        status: "active",
+        closeMenu: true,
+      },
+    ],
+    closeMenu: true,
+  },
+  {
+    id: EPATH_IDS.INFO,
     path: "/about-us",
     icon: "menu-info",
     title: "About us",
