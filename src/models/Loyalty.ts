@@ -17,8 +17,19 @@ export enum ELoyaltyTaskSize {
 export interface ILoyaltyProject {
   id: number
   title: string
-  labels: TLoyaltyTask[],
+  labels: TLoyaltyTask[]
   goal: number
   score?: number
   points: number
+}
+
+export interface IScore {
+  id: number
+  place: number
+  wallet: string
+  points: number
+  tasks: {
+    goal: string
+    score: string
+  }
 }

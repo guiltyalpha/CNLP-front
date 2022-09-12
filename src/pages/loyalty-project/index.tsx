@@ -198,13 +198,11 @@ export const LoyaltyProject = () => {
           </Box> */}
         </section>
 
-        { projectData && (
-          <section className={ st.sticky }>
-            <div className={ st["sticky-content"]}>
-              <p>Loyalty menu</p>
-            </div>
-          </section>
-        ) }
+        <section className={ st.sticky }>
+          <div className={ st["sticky-content"]}>
+            <p>Loyalty menu</p>
+          </div>
+        </section>
       </Box>
     </>
   );

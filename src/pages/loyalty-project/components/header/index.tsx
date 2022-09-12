@@ -15,18 +15,6 @@ type Props = {
 export const Header = ({
   projectData,
 }: Props) => {
-  const networks = useContextSelector(WagmiContext, state => state.networks);
-
-  const network = useMemo(() => {
-    if(!networks) {
-      return;
-    }
-
-    const network = networks.find((n: any) => n.chainId === projectData.project.chainId);
-
-    return network;
-  }, [projectData]);
-
   return (
     <header className="c-font-color">
       <Box sx={ { display: "flex", alignItems: "center", flexWrap: "wrap" } }>
@@ -38,24 +26,6 @@ export const Header = ({
             <Status status={ projectData.project.status } />
           </Box>
         }
-
-        { projectData.project?.isNFT != undefined &&
-          <Box
-            mr={ 1.5 }
-            mb={ 1 }
-          >
-            <Status value={ projectData.project?.isNFT ? "NFT SALE" : "TOKEN SALE" } />
-          </Box>
-        }
-
-        { network && (
-          <Box
-            className={ st.network }
-            mb={ 1 }
-          >
-            <img src={ network.icon } alt={ network.name }/>
-          </Box>
-        ) }
       </Box>
 
       <Box mt={ { sm: .75 } }>
@@ -83,18 +53,6 @@ export const Header = ({
             youtube={ projectData.project?.media?.youtube }
             medium={ projectData.project?.media?.medium }
           />
-        </Box>
-      ) }
-
-      { projectData.project?.participateButton && (
-        <Box mt={ 3 }>
-          <Button
-            style="secondary"
-            href={ projectData.project.participateButton }
-            target="_blank"
-          >
-            Buy Now
-          </Button>
         </Box>
       ) }
 
