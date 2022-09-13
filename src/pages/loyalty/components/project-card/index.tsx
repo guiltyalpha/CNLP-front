@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
@@ -14,6 +15,10 @@ type Props = {
 export const ProjectCard = ({
   data,
 }: Props) => {
+  const availiblePoints = useMemo(() => {
+    return data.points.total - data.points.earned;
+  }, [data]);
+
   return (
     <Link
       to={ `/loyalty/${data.linkTitle}` }
@@ -25,26 +30,26 @@ export const ProjectCard = ({
 
       <div className={ st.content }>
         <Box className={ st.head } mb={ .5 }>
-          {/* { data.goal && (
-            <Score label="Tasks" goal={ data.goal }/>
-          ) } */}
+          { data.tasks && (
+            <Score label="Tasks" goal={ data.tasks.total }/>
+          ) }
 
-          {/* <TimeStatus dateStart={ 1662111346000 } dateEnd={ 1662370546000 } /> */}
+          <TimeStatus dateStart={ data.startAt } dateEnd={ data.endAt } />
         </Box>
 
-        {/* { data.title && (
+        { data.projectName && (
           <Box
             component="p"
             className={ classnames(st.title, "c-font-20-28 c-font-color c-fw-500") }
             mb={ 1.5 }
-          >{ data.title }</Box>
-        ) } */}
+          >{ data.projectName }</Box>
+        ) }
 
-        {/* { data.labels && (
+        { data.taskTypes.length > 0 && (
           <Box mb={ 2 }>
-            <LabelsGroup labels={ data.labels } />
+            <LabelsGroup labels={ data.taskTypes } type="basic"/>
           </Box>
-        ) } */}
+        ) }
 
         <Box
           className={ st["info-item"] }
@@ -53,7 +58,7 @@ export const ProjectCard = ({
 
           <div className={ st["info-decor"] } />
 
-          {/* <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ data.points ? data.points : 0 }</p> */}
+          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ availiblePoints }</p>
         </Box>
       </div>
     </Link>

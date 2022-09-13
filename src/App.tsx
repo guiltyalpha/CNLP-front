@@ -168,7 +168,7 @@ export const App = () => {
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                     <Route path="/launcher" element={ <Launcher /> } />
-                    <Route path="/loyalty" element={ <OldLoyalty /> } />
+                    <Route path="/loyalty" element={ <Loyalty /> } />
                     <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                     {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />

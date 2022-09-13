@@ -56,7 +56,7 @@ export const Loyalty = () => {
       return now < projectEndDate;
     });
 
-    return projects;
+    return projects.sort((a, b) => new Date(b.startAt).getTime() - new Date(a.startAt).getTime());
   }, [loyaltyAllProjects]);
 
   const participatedProjects = useMemo(() => {
@@ -77,13 +77,13 @@ export const Loyalty = () => {
     const participatedProjects = loyaltyParticipatedProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate;
+      return now > projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const activeProjects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate;
+      return now > projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const previousProjects = [...activeProjects, ...participatedProjects];
