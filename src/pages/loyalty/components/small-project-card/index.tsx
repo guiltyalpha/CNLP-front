@@ -5,6 +5,7 @@ import classnames from "classnames";
 
 import { Image, LabelsGroup, Score, ProgressBar, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";
+import { HelperService } from "@services";
 
 import st from "./small-project-card.module.css";
 
@@ -68,7 +69,7 @@ export const SmallProjectCard = ({
 
           <div className={ st["info-decor"] } />
 
-          <p className="c-font-20-23 c-font-color c-fw-500 c-nowrap c-text-right">{ availiblePoints }</p>
+          <p className="c-font-20-23 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(availiblePoints) }</p>
         </Box>
       </div>
     </Link>

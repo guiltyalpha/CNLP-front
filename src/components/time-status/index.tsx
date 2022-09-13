@@ -1,9 +1,13 @@
 import { useMemo } from "react";
 import { DateTime } from "luxon";
+import classnames from "classnames";
 
 import { CountDown } from "@components";
 
+import st from "./time-status.module.css";
+
 type Props = {
+  style?: "primary" | "secondary"
   dateStart: number | string
   dateEnd: number | string
   done?: boolean
@@ -12,6 +16,7 @@ type Props = {
 }
 
 export const TimeStatus = ({
+  style,
   dateStart,
   dateEnd,
   done,
@@ -28,7 +33,7 @@ export const TimeStatus = ({
     }
 
     if(end && end < now) {
-      return "ended";
+      return "expired";
     }
 
     if(start === null) {
@@ -45,13 +50,13 @@ export const TimeStatus = ({
   }, [dateStart]);
 
   return (
-    <>
+    <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
       { status === "done" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>DONE</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: style === "primary" ? "#353a3a" : "#fafafa" } }>DONE</p>
       ) }
 
-      { status === "ended" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>ENDED</p>
+      { status === "expired" && (
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: style === "primary" ? "#353a3a" : "#fafafa"  } }>EXPIRED</p>
       ) }
 
       { status === "soon" && (
@@ -65,10 +70,11 @@ export const TimeStatus = ({
       { status === "count" && (
         <CountDown date={ dateEnd } color={ color } cb={ cb }/>
       ) }
-    </>
+    </section>
   );
 };
 
 TimeStatus.defaultProps = {
   color: "var(--timer-color)",
-};
+  style: "primary"
+} as Partial<Props>;

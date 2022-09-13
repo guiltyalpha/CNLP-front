@@ -34,4 +34,4 @@ export const CountDown = ({
 
 CountDown.defaultProps = {
   color: "var(--timer-color)",
-};
+} as Partial<Props>;

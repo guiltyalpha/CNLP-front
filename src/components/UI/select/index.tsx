@@ -202,4 +202,4 @@ export const Select = ({
 
 Select.defaultProps = {
   isLoaded: true
-};
+} as Partial<Props>;

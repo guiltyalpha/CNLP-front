@@ -53,7 +53,7 @@ export const Loyalty = () => {
     const projects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now < projectEndDate;
+      return project.startAt === null || now < projectEndDate;
     });
 
     return projects.sort((a, b) => new Date(b.startAt).getTime() - new Date(a.startAt).getTime());

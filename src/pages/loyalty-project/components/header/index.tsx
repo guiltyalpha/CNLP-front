@@ -2,14 +2,14 @@ import { useMemo } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
-import { Button, SocialMedia, Status, Image } from "@components";
+import { Button, SocialMedia, Image, TimeStatus } from "@components";
 import { WagmiContext } from "@context";
-import { IProjectData } from "@models";
+import { ILoyaltyProject } from "@models";
 
 import st from "../../loyalty.module.css";
 
 type Props = {
-  projectData: IProjectData
+  projectData: ILoyaltyProject
 };
 
 export const Header = ({
@@ -18,50 +18,52 @@ export const Header = ({
   return (
     <header className="c-font-color">
       <Box sx={ { display: "flex", alignItems: "center", flexWrap: "wrap" } }>
-        { projectData.project?.status &&
-          <Box
-            mr={ 1.5 }
-            mb={ 1 }
-          >
-            <Status status={ projectData.project.status } />
-          </Box>
-        }
+        <TimeStatus
+          style="secondary"
+          dateStart={ projectData.startAt }
+          dateEnd={ projectData.endAt }
+          color="var(--color-gr2)"
+        />
       </Box>
 
-      <Box mt={ { sm: .75 } }>
-        <h1 className="c-font-32-38 c-sm-font-48-56">{ projectData.project?.projectName }</h1>
-      </Box>
+      { projectData.projectName && (
+        <Box mt={ { sm: .75 } }>
+          <h1 className="c-font-32-38 c-sm-font-48-56">{ projectData.projectName }</h1>
+        </Box>
+      ) }
 
-      <Box mt={ { xs: 1, sm: 1.75 } }>
-        <p className="c-font-16-22 c-sm-font-20-24">{ projectData.project?.shortDescription }</p>
-      </Box>
+      { projectData.projectDescription && (
+        <Box mt={ { xs: 1, sm: 1.75 } }>
+          <p className="c-font-16-22 c-sm-font-20-24">{ projectData.projectDescription }</p>
+        </Box>
+      ) }
 
-      { projectData && (
+      { projectData.media && (
         <Box mt={ 1.87 }>
           <SocialMedia
             size="20"
             align="left"
-            web={ projectData.project?.media?.projectSite }
-            instagram={ projectData.project?.media?.instagram }
-            telegram={ projectData.project?.media?.telegram }
-            discord={ projectData.project?.media?.discord }
-            twitter={ projectData.project?.media?.twitter }
-            facebook={ projectData.project?.media?.facebook }
-            reddit={ projectData.project?.media?.reddit }
-            github={ projectData.project?.media?.github }
-            linkedin={ projectData.project?.media?.linkedin }
-            youtube={ projectData.project?.media?.youtube }
-            medium={ projectData.project?.media?.medium }
+            web={ projectData.media.projectSite }
+            instagram={ projectData.media.instagram }
+            telegram={ projectData.media.telegram }
+            discord={ projectData.media.discord }
+            twitter={ projectData.media.twitter }
+            facebook={ projectData.media.facebook }
+            reddit={ projectData.media.reddit }
+            github={ projectData.media.github }
+            linkedin={ projectData.media.linkedin }
+            youtube={ projectData.media.youtube }
+            medium={ projectData.media.medium }
           />
         </Box>
       ) }
 
-      { projectData.project?.backgroundImage && (
+      { projectData.backgroundImage && (
         <Box
           className={ st.image }
           mt={ 3 }
         >
-          <Image src={ projectData.project?.backgroundImage } alt={ projectData.project?.projectName }/>
+          <Image src={ projectData.backgroundImage } alt={ projectData.projectName } isBackground={ false }/>
         </Box>
       ) }
     </header>

@@ -86,4 +86,4 @@ export const LabelsGroup = ({
 
 LabelsGroup.defaultProps = {
   type: "slice"
-};
+} as Partial<Props>;

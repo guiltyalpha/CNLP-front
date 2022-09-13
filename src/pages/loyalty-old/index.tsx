@@ -18,20 +18,20 @@ export const OldLoyalty = () => {
   const componentMounted = useRef(true);
   const navigate = useNavigate();
 
-  const getLoyaltyData = useContextSelector(ApiContext, state => state.getLoyaltyData);
+  const getLoyaltyEventData = useContextSelector(ApiContext, state => state.getLoyaltyEventData);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [eventData, setEventData] = useState<IEvent | null>(null);
 
   const getLoyaltyEvent = async () => {
-    if(!getLoyaltyData) {
+    if(!getLoyaltyEventData) {
       return;
     }
 
     setIsLoaded(false);
 
     try {
-      const { data: eventData } = await getLoyaltyData();
+      const { data: eventData } = await getLoyaltyEventData();
       if(!eventData.description) {
         navigate("/404");
       }
