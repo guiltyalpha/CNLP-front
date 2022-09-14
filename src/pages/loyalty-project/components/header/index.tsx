@@ -1,9 +1,6 @@
-import { useMemo } from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 
-import { Button, SocialMedia, Image, TimeStatus } from "@components";
-import { WagmiContext } from "@context";
+import { SocialMedia, Image, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";
 
 import st from "../../loyalty.module.css";

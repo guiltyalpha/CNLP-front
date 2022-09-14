@@ -7,13 +7,13 @@ const renderer = ({ formatted }: any) => {
 type Props = {
   date: number | string
   color?: string
-  cb?: () => void
+  onComplete: () => void
 }
 
 export const CountDown = ({
   date,
   color,
-  cb,
+  onComplete,
 }: Props) => {
   return (
     <p className="c-font-12-15 c-fw-500" style={ { color: color } }>
@@ -23,9 +23,7 @@ export const CountDown = ({
         zeroPadTime={ 2 }
         zeroPadDays={ 2 }
         onComplete={ () => {
-          if(cb) {
-            cb();
-          }
+          onComplete();
         } }
       />
     </p>

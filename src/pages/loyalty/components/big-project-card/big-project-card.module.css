@@ -95,32 +95,10 @@
     border-radius: 16px;
     overflow: hidden;
   }
-}
-
-/* @media (min-width: 768px) {
-  .wrapper {
-    position: relative;
-    width: calc(66.33% - 8px);
-    min-height: 372px;
-    border-radius: 16px;
-    overflow: hidden;
-  }
 
   .content {
     position: absolute;
     top: 16px;
-    bottom: 16px;
-    left: 16px;
-    flex: 1;
-    width: 100%;
-    max-width: 256px;
-    min-height: 340px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    background-color: var(--loyalty-cards-background-color-2);
-    border-radius: 6px;
-    overflow: hidden;
-    z-index: 2;
+    max-width: 280px;
   }
-} */
+}

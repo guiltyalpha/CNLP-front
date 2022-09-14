@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useState, useMemo } from "react";
 import { DateTime } from "luxon";
 import classnames from "classnames";
 
@@ -12,7 +12,7 @@ type Props = {
   dateEnd: number | string
   done?: boolean
   color?: string
-  cb?: () => void
+  onComplete?: () => void
 }
 
 export const TimeStatus = ({
@@ -21,12 +21,14 @@ export const TimeStatus = ({
   dateEnd,
   done,
   color,
-  cb,
+  onComplete,
 }: Props) => {
+  const [changeStatus, setChangeStatus] = useState<boolean>(false);
+
   const status = useMemo(() => {
     const now = DateTime.now().toMillis();
-    const start = dateStart ? DateTime.fromISO(`${dateStart}`).toMillis() : null;
-    const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toMillis() : null;
+    const start = dateStart ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis() : null;
+    const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis() : null;
 
     if(done) {
       return "done";
@@ -47,7 +49,7 @@ export const TimeStatus = ({
     if(start !== null && start <= now) {
       return "count";
     }
-  }, [dateStart]);
+  }, [dateStart, changeStatus]);
 
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
@@ -68,7 +70,17 @@ export const TimeStatus = ({
       ) }
 
       { status === "count" && (
-        <CountDown date={ dateEnd } color={ color } cb={ cb }/>
+        <CountDown
+          date={ dateEnd }
+          color={ color }
+          onComplete={ () => {
+            if(onComplete) {
+              onComplete();
+            }
+
+            setChangeStatus(!changeStatus);
+          } }
+        />
       ) }
     </section>
   );
