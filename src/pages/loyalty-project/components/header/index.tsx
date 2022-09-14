@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 
-import { SocialMedia, Image, TimeStatus } from "@components";
+import { SocialMedia, Image, TimeStatus, Markdown } from "@components";
+import { HelperService } from "@services";
 import { ILoyaltyProject } from "@models";
 
 import st from "../../loyalty.module.css";
@@ -31,7 +32,7 @@ export const Header = ({
 
       { projectData.projectDescription && (
         <Box mt={ { xs: 1, sm: 1.75 } }>
-          <p className="c-font-16-22 c-sm-font-20-24">{ projectData.projectDescription }</p>
+          <p className="c-font-16-22 c-sm-font-20-24">{ projectData.shortDescription }</p>
         </Box>
       ) }
 
@@ -62,6 +63,10 @@ export const Header = ({
         >
           <Image src={ projectData.backgroundImage } alt={ projectData.projectName } isBackground={ false }/>
         </Box>
+      ) }
+
+      { projectData.projectDescription && (
+        <Markdown bucket={ projectData.bucket }>{ HelperService.parseMd(projectData.projectDescription) }</Markdown>
       ) }
     </header>
   );

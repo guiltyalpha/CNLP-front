@@ -11,6 +11,7 @@ import { Loader } from "@components";
 import { ApiContext } from "@context";
 
 import { Header } from "./components/header";
+import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
 import { Footer } from "./components/footer";
 
@@ -69,7 +70,9 @@ export const LoyaltyProject = () => {
                   <section className={ st["info-wrapper"] }>
                     <Header projectData={ projectData }/>
 
-                    {/* <Tasks projectData={ projectData }/> */}
+                    {/* <Box mt={ 3.75 }>
+                      <Tasks projectData={ projectData }/>
+                    </Box> */}
 
                     <Box mt={ { xs: 2, sm: 5 } }>
                       <Footer projectData={ projectData }/>
@@ -100,15 +103,15 @@ export const LoyaltyProject = () => {
                 <Header projectData={ projectData }/>
               </div>
 
-              { projectData && (
-                <div className={ classnames( st.items, "c-wrap-3") }>
-                  <StickyMenu
-                    projectData={ projectData }
-                  />
-                </div>
-              ) }
+              <Box className={ classnames( st.items, "c-wrap-3") }>
+                <StickyMenu
+                  projectData={ projectData }
+                />
+              </Box>
 
-              {/* <Tasks projectData={ projectData }/> */}
+              {/* <Box mt={ 3.75 }>
+                <Tasks projectData={ projectData }/>
+              </Box> */}
 
               <Box
                 className="c-wrap-2"
