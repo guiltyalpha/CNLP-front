@@ -12,11 +12,15 @@ import st from "./small-project-card.module.css";
 type Props = {
   data: ILoyaltyProject
   ended?: boolean
+  changeStatus?: boolean
+  setChangeStatus?: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const SmallProjectCard = ({
   data,
   ended,
+  changeStatus,
+  setChangeStatus,
 }: Props) => {
   const availiblePoints = useMemo(() => {
     return data.points.total - data.points.earned;
@@ -39,7 +43,16 @@ export const SmallProjectCard = ({
             </Box>
           ) }
 
-          <TimeStatus dateStart={ data.startAt } dateEnd={ data.endAt } done={ data.tasks.done === data.tasks.total && data.tasks.done > 0 } />
+          <TimeStatus
+            dateStart={ data.startAt }
+            dateEnd={ data.endAt }
+            done={ data.tasks.done === data.tasks.total && data.tasks.done > 0 }
+            onComplete={ () => {
+              if(setChangeStatus) {
+                setChangeStatus(!changeStatus);
+              }
+            } }
+          />
         </Box>
 
         { data.projectName && (

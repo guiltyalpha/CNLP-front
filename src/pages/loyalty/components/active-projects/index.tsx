@@ -10,10 +10,14 @@ import st from "./active-projects.module.css";
 
 type Props = {
   projects: ILoyaltyProject[]
+  changeStatus: boolean
+  setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const ActiveProjects = ({
-  projects
+  projects,
+  changeStatus,
+  setChangeStatus,
 }: Props) => {
   const mainProject = useMemo(() => {
     if(projects.length > 0) {
@@ -43,10 +47,21 @@ export const ActiveProjects = ({
       >AlphaLoyalty projects</Box>
 
       <section className={ st.items }>
-        { mainProject && <BigProjectCard data={ mainProject } /> }
+        { mainProject && (
+          <BigProjectCard
+            data={ mainProject }
+            changeStatus={ changeStatus }
+            setChangeStatus={ setChangeStatus }
+          />
+        ) }
 
         { otherProjects.map((item: ILoyaltyProject) => (
-          <ProjectCard key={ item.id } data={ item } />
+          <ProjectCard
+            key={ item.id }
+            data={ item }
+            changeStatus={ changeStatus }
+            setChangeStatus={ setChangeStatus }
+          />
         ))}
       </section>
     </section>
