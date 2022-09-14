@@ -49,16 +49,16 @@ export const TimeStatus = ({
     if(start !== null && start <= now) {
       return "count";
     }
-  }, [dateStart, changeStatus]);
+  }, [dateStart, changeStatus, done]);
 
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
       { status === "done" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: style === "primary" ? "#353a3a" : "#fafafa" } }>DONE</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: "grayscale(1)" } }>DONE</p>
       ) }
 
       { status === "expired" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: style === "primary" ? "#353a3a" : "#fafafa"  } }>EXPIRED</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: "grayscale(1)" } }>EXPIRED</p>
       ) }
 
       { status === "soon" && (

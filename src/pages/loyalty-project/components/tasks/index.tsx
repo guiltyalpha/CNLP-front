@@ -58,52 +58,52 @@ export const Tasks = ({
 
       { activeTab === "Tasks" && (
         <>
-          { projectData.loyaltyTasks.length > 0 ? (
-            <section>
-              { !isWalletConnected && (
-                <ConnectWallet />
-              ) }
+          {/* { projectData.loyaltyTasks.length > 0 ? ( */}
+          <section>
+            { !isWalletConnected && (
+              <ConnectWallet />
+            ) }
 
-              { projectData.taskTypes.length > 0 && (
-                <Box
-                  className={ classnames(st["filter-wrapper"], "c-user-select-none") }
-                  component="section"
-                  mb={ 3 }
-                >
-                  <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
-                    <ul className={ st.filter }>
+            { projectData.taskTypes.length > 0 && (
+              <Box
+                className={ classnames(st["filter-wrapper"], "c-user-select-none") }
+                component="section"
+                mb={ 3 }
+              >
+                <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
+                  <ul className={ st.filter }>
+                    <li
+                      className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
+                      onClick={ () => setActiveFilter("All tasks") }
+                    >All tasks</li>
+
+                    { projectData.taskTypes.map((type, it) => (
                       <li
-                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                        onClick={ () => setActiveFilter("All tasks") }
-                      >All tasks</li>
+                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                        key={ it }
+                        onClick={ () => setActiveFilter(type) }
+                      >{ type }</li>
+                    ) )}
+                  </ul>
+                </Scroll>
+              </Box>
+            ) }
 
-                      { projectData.taskTypes.map((type, it) => (
-                        <li
-                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                          key={ it }
-                          onClick={ () => setActiveFilter(type) }
-                        >{ type }</li>
-                      ) )}
-                    </ul>
-                  </Scroll>
-                </Box>
-              ) }
+            <section className={ st.tasks }>
+              <QuestionTask data={ { s: "2" } } />
 
-              <section className={ st.tasks }>
-                <QuestionTask data={ { s: "2" } } />
+              <SocialTask data={ { s: "2" } } />
 
-                <SocialTask data={ { s: "2" } } />
+              <ReferalTask data={ { s: "2" } } />
 
-                <ReferalTask data={ { s: "2" } } />
+              <ReferalTaskLink data={ { s: "2" } } />
 
-                <ReferalTaskLink data={ { s: "2" } } />
-
-                <SuggestionsTask data={ { s: "2" } } />
-              </section>
+              <SuggestionsTask data={ { s: "2" } } />
             </section>
-          ) : (
+          </section>
+          {/* ) : (
             <p>No tasks</p>
-          ) }
+          ) } */}
         </>
       ) }
 
