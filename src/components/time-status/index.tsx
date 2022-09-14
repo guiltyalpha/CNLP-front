@@ -66,7 +66,7 @@ export const TimeStatus = ({
       ) }
 
       { status === "date" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromMillis(+dateStart).toFormat("MMM dd, t") }</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateStart}`).toUTC().toFormat("MMM dd, t") }</p>
       ) }
 
       { status === "count" && (

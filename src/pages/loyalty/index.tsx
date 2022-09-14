@@ -58,7 +58,16 @@ export const Loyalty = () => {
       return project.startAt === null || now < projectEndDate;
     });
 
-    return projects.sort((a, b) => new Date(b.startAt).getTime() - new Date(a.startAt).getTime());
+    return projects.sort((a, b) => {
+      const tb = new Date(b.startAt).getTime();
+      const ta = new Date(a.startAt).getTime();
+
+      if(tb === 0) {
+        return -1;
+      }
+
+      return ta - tb;
+    } );
   }, [loyaltyAllProjects, changeStatus]);
 
   const participatedProjects = useMemo(() => {
