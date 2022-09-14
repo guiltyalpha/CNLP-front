@@ -22,6 +22,7 @@ import {
   IWhitelistSaveData,
   IIsWhitelistedStatus,
   ITaskData,
+  ILoyaltyProjects,
   ILoyaltyProject
 } from "@models";
 
@@ -48,7 +49,8 @@ export interface IApiContext {
 
   getShortenerData: (param: string) => Promise<AxiosResponse<IProject>>
 
-  getLoyaltyProjectsData: () => Promise<AxiosResponse<any>>
+  getLoyaltyProjectsData: () => Promise<AxiosResponse<ILoyaltyProjects>>
+  getLoyaltyProjectData: (linkTitle: string) => Promise<AxiosResponse<ILoyaltyProject>>
   getLoyaltyData: () => Promise<AxiosResponse<any>>
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
 
@@ -175,9 +177,17 @@ export const ApiProvider = ({ children }: any) => {
   };
 
   // Loyalty
-  const getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProject[]>> => {
+  const getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects>> => {
     if(apiHost) {
-      return apiHost.get<ILoyaltyProject[]>("loyalty-projects");
+      return apiHost.get<ILoyaltyProjects>("loyalty-projects");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const getLoyaltyProjectData = (linkTitle: string): Promise<AxiosResponse<ILoyaltyProject>> => {
+    if(apiHost) {
+      return apiHost.get<ILoyaltyProject>(`loyalty-project/${linkTitle}`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -363,6 +373,7 @@ export const ApiProvider = ({ children }: any) => {
     getShortenerData,
 
     getLoyaltyProjectsData,
+    getLoyaltyProjectData,
     getLoyaltyData,
     getLoyaltyEventData,
 

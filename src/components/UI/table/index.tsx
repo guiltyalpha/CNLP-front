@@ -293,4 +293,4 @@ export const Table = ({
 
 Table.defaultProps = {
   loaded: true
-};
+} as Partial<ITable>;
