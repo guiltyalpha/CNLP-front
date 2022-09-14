@@ -11,7 +11,7 @@ import { Loader } from "@components";
 import { ApiContext } from "@context";
 
 import { Header } from "./components/header";
-import { Tasks } from "./components/tasks";
+// import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
 import { Footer } from "./components/footer";
 
@@ -70,9 +70,9 @@ export const LoyaltyProject = () => {
                   <section className={ st["info-wrapper"] }>
                     <Header projectData={ projectData }/>
 
-                    <Box mt={ 3.75 }>
+                    {/* <Box mt={ 3.75 }>
                       <Tasks projectData={ projectData }/>
-                    </Box>
+                    </Box> */}
 
                     <Box mt={ { xs: 2, sm: 5 } }>
                       <Footer projectData={ projectData }/>
@@ -109,9 +109,9 @@ export const LoyaltyProject = () => {
                 />
               </Box>
 
-              <Box mt={ 3.75 }>
+              {/* <Box mt={ 3.75 }>
                 <Tasks projectData={ projectData }/>
-              </Box>
+              </Box> */}
 
               <Box
                 className="c-wrap-2"
