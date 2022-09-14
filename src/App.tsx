@@ -169,15 +169,12 @@ export const App = () => {
                     <Route path="/launcher" element={ <Launcher /> } />
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                    {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />
                   </Routes>
-
-                  {/* <p className="c-font-color">{ JSON.stringify(analyticsData, null, 2) }</p> */}
 
                   { !location.pathname.includes("whitelisting") && <Footer /> }
                 </div>
