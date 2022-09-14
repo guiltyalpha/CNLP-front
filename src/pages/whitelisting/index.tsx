@@ -1,14 +1,16 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 import { FormikProps, useFormik } from "formik";
 import ReCAPTCHA from "react-google-recaptcha";
 import { Box, Grid } from "@mui/material";
 import classnames from "classnames";
 import * as yup from "yup";
 
-import { HelperService, LoggerService, WhitelistingService } from "@services";
+import { HelperService, LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
 import { ITaskData, IWhitelistData } from "@models";
+import { ApiContext } from "@context";
 import { useAccount } from "wagmi";
 
 import { Task } from "./components/social-task";
@@ -29,6 +31,13 @@ export const Whitelisting = () => {
   const recaptchaRef = useRef<ReCAPTCHA>();
   const { projectLinkTitle } = useParams();
 
+  const getWhitelistingStepsData = useContextSelector(ApiContext, state => state.getWhitelistingStepsData);
+  const postWhitelistingCheckCandidate = useContextSelector(ApiContext, state => state.postWhitelistingCheckCandidate);
+  const postWhitelistingSaveCandidate = useContextSelector(ApiContext, state => state.postWhitelistingSaveCandidate);
+  const whitelistingRememberCompletedTask = useContextSelector(ApiContext, state => state.whitelistingRememberCompletedTask);
+  const whitelistingRestoreCompletedTask = useContextSelector(ApiContext, state => state.whitelistingRestoreCompletedTask);
+  const whitelistingUpdateSocialTasks = useContextSelector(ApiContext, state => state.whitelistingUpdateSocialTasks);
+
   const { address } = useAccount();
 
   const [whitelistData, setWhitelistData] = useState<IWhitelistData>();
@@ -39,13 +48,17 @@ export const Whitelisting = () => {
   const [submitting, setSubmitting] = useState<boolean>(false);
 
   const fetchData = async () => {
+    if(!getWhitelistingStepsData || !whitelistingRememberCompletedTask) {
+      return;
+    }
+
     try {
       // @ts-ignore
-      const data = await WhitelistingService.getSteps(projectLinkTitle);
+      const { data } = await getWhitelistingStepsData(projectLinkTitle);
       // @ts-ignore
-      const list = WhitelistingService.restoreCompletedTask([...data.socialTasks], projectLinkTitle);
+      const list = whitelistingRestoreCompletedTask([...data.socialTasks], projectLinkTitle);
       // @ts-ignore
-      const completedIds = WhitelistingService.rememberCompletedTask([...list], projectLinkTitle);
+      const completedIds = whitelistingRememberCompletedTask([...list], projectLinkTitle);
 
       if (componentMounted.current) {
         setSocialTasks(list);
@@ -61,7 +74,11 @@ export const Whitelisting = () => {
   };
 
   const updateSocialTasks = (id: number) => {
-    const updatedList = WhitelistingService.updateSocialTasks(id, [...socialTasks]);
+    if(!whitelistingUpdateSocialTasks) {
+      return;
+    }
+
+    const updatedList = whitelistingUpdateSocialTasks(id, [...socialTasks]);
 
     setSocialTasks(updatedList);
 
@@ -69,9 +86,13 @@ export const Whitelisting = () => {
   };
 
   const onTaskCompleted = (id: number) => {
+    if(!whitelistingRememberCompletedTask) {
+      return;
+    }
+
     const list = updateSocialTasks(id);
     // @ts-ignore
-    const completedIds = WhitelistingService.rememberCompletedTask([...list], projectLinkTitle);
+    const completedIds = whitelistingRememberCompletedTask([...list], projectLinkTitle);
 
     setCompletedIds(completedIds);
   };
@@ -105,6 +126,10 @@ export const Whitelisting = () => {
   });
 
   async function sendForm(values: FormFields) {
+    if(!postWhitelistingCheckCandidate || !postWhitelistingSaveCandidate) {
+      return;
+    }
+
     if (componentMounted.current) {
       setSubmitting(true);
     }
@@ -116,9 +141,9 @@ export const Whitelisting = () => {
       (recaptchaRef as any).current.reset();
 
       // @ts-ignore
-      const candidateStatus = await WhitelistingService.checkWhitelistCandidate(whitelistData.projectId, data.wallet);
+      const { data: isWalletWhitelistedData } = await postWhitelistingCheckCandidate(whitelistData.projectId, data.wallet);
 
-      if (candidateStatus.isWalletWhitelisted) {
+      if (isWalletWhitelistedData.isWalletWhitelisted) {
         formik.setFieldError("wallet", "This wallet already applied to Project. You can only apply once");
 
         if (componentMounted.current) {
@@ -129,13 +154,13 @@ export const Whitelisting = () => {
       }
 
       // @ts-ignore
-      const { success } = await WhitelistingService.saveWhitelistCandidate({ ...data, reCaptchaToken });
+      const { data: isWhitelistCandidate } = await postWhitelistingSaveCandidate({ ...data, reCaptchaToken });
 
-      if (!success) {
+      if (!isWhitelistCandidate.success) {
         return;
       }
 
-      if (success && componentMounted.current) {
+      if (isWhitelistCandidate.success && componentMounted.current) {
         setSubmitted(true);
         setSubmitting(false);
       }

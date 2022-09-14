@@ -2,10 +2,12 @@ import { useEffect, useRef, useMemo, useState } from "react";
 import { providers, Contract } from "ethers";
 import { Box, CircularProgress, Grid } from "@mui/material";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { useContextSelector } from "use-context-selector";
 
-import { DateService, HelperService, DashboardService, LoggerService } from "@services";
+import { DateService, HelperService, LoggerService } from "@services";
 import { INetwork, IAllocation, IButtonRenamingData, IStatusAllocation } from "@models";
 import { Card, Link } from "@components";
+import { ApiContext } from "@context";
 
 import { ClaimButton } from "./claim-button";
 
@@ -35,6 +37,8 @@ export const ClaimGrid = ({
   onSuccess,
 }: Props) => {
   const componentMounted = useRef(true);
+
+  const putDashboardUpdateClaimedAllocationData = useContextSelector(ApiContext, state => state.putDashboardUpdateClaimedAllocationData);
 
   const { address, connector } = useAccount();
   const { chain } = useNetwork();
@@ -66,7 +70,7 @@ export const ClaimGrid = ({
   };
 
   const onClaimed = async (allocation: IAllocation) => {
-    if(!address) {
+    if(!address || !putDashboardUpdateClaimedAllocationData) {
       return;
     }
 
@@ -100,7 +104,7 @@ export const ClaimGrid = ({
 
       resetButtonName(allocation.saleId);
 
-      await DashboardService.updateClaimedAllocation({ saleId: +allocation.saleId, wallet: address });
+      await putDashboardUpdateClaimedAllocationData({ saleId: +allocation.saleId, wallet: address });
 
       onSuccess();
     } catch (err: any) {

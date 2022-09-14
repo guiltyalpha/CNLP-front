@@ -1,9 +1,10 @@
 import React from "react";
 import { Box } from "@mui/material";
-import { useAccount } from "wagmi";
+import { useContextSelector } from "use-context-selector";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation } from "@models";
 import { Select, Button } from "@components";
+import { AppContext } from "@context";
 
 import { Placeholder } from "./placeholder";
 import { ClaimGrid } from "./claim-grid";
@@ -45,11 +46,11 @@ export const Allocations = ({
   handleNetworkChange,
   setActiveChainFilterStatus,
 }: Props) => {
-  const { isConnected } = useAccount();
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   return (
     <>
-      { isConnected && (
+      { isWalletConnected && (
         <>
           <section className={ st["items-head"] }>
             <p className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500 c-user-select-none">Your</p>

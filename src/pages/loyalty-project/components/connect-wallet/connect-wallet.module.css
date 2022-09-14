@@ -1,0 +1,21 @@
+.wrapper {
+  margin: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.text {
+  color: var(--footer-nav-color);
+}
+
+.link {
+  color: var(--footer-nav-color);
+  text-decoration: underline;
+  transition: color .3s;
+}
+
+.link:hover {
+  color: var(--text-link-color);
+  text-decoration: none;
+}

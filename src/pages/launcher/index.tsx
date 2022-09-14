@@ -2,15 +2,17 @@ import { useRef, useState, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 
-import { HelperService, LoggerService, HomeService } from "@services";
+import { HelperService, LoggerService } from "@services";
+import { WagmiContext, ApiContext } from "@context";
 import { IProjects } from "@models";
 import { Loader } from "@components";
-import { WagmiContext } from "@context";
 
 import { ProjectGrid } from "./project-grid";
 
 export const Launcher = () => {
   const componentMounted = useRef(true);
+
+  const getHomeProjectsData = useContextSelector(ApiContext, state => state.getHomeProjectsData);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -20,12 +22,12 @@ export const Launcher = () => {
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[]>([]);
 
   const getProjects = async () => {
-    if(!networks) {
+    if(!networks || !getHomeProjectsData) {
       return;
     }
 
     try {
-      const allProjects = await HomeService.getProjects();
+      const { data: allProjects } = await getHomeProjectsData();
       const groupedProjects = HelperService.groupProjects(allProjects, networks);
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 

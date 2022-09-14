@@ -1,0 +1,20 @@
+.tabs {
+  display: flex;
+  align-items: center;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  color: var(--tabs-text-color);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid var(--tabs-border-color);
+  cursor: pointer;
+}
+
+.active-tab {
+  color: var(--tabs-active-text-color);
+  border-bottom: 1px solid var(--tabs-active-border-color);
+  cursor: initial;
+}

@@ -1,0 +1,11 @@
+.wrapper {
+  width: 100%;
+  border-radius: 36px;
+  background-color: var(--progress-bar-background-color);
+}
+
+.score {
+  max-width: 100%;
+  border-radius: 36px;
+  background-color: var(--progress-bar-background-color-fill);
+}

@@ -1,5 +1,3 @@
-import { isMobile } from "react-device-detect";
-
 export interface IMenuItem {
   id: number
   path?: string
@@ -22,6 +20,7 @@ export enum EPATH_IDS {
   CALENDAR = 8,
   INFO = 9,
   MORE = 10,
+  EVENTS = 11,
 }
 
 export const MENU: IMenuItem[] = [
@@ -38,7 +37,7 @@ export const MENU: IMenuItem[] = [
     id: EPATH_IDS.LOYALTY,
     path: "/loyalty",
     icon: "menu-loyalty",
-    title: "Alpha Loyalty",
+    title: "AlphaLoyalty",
     type: "self",
     status: "new",
     closeMenu: true,
@@ -124,6 +123,23 @@ export const MENU: IMenuItem[] = [
         closeMenu: true,
       },
     ],
+  },
+  {
+    id: EPATH_IDS.EVENTS,
+    icon: "menu-events",
+    title: "Events",
+    status: "active",
+    sublist: [
+      {
+        id: 1,
+        path: "/online-meetup",
+        title: "Online meetup",
+        type: "self",
+        status: "active",
+        closeMenu: true,
+      },
+    ],
+    closeMenu: true,
   },
   {
     id: EPATH_IDS.INFO,
