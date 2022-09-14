@@ -70,9 +70,9 @@ export const LoyaltyProject = () => {
                   <section className={ st["info-wrapper"] }>
                     <Header projectData={ projectData }/>
 
-                    {/* <Box mt={ 3.75 }>
+                    <Box mt={ 3.75 }>
                       <Tasks projectData={ projectData }/>
-                    </Box> */}
+                    </Box>
 
                     <Box mt={ { xs: 2, sm: 5 } }>
                       <Footer projectData={ projectData }/>
@@ -109,9 +109,9 @@ export const LoyaltyProject = () => {
                 />
               </Box>
 
-              {/* <Box mt={ 3.75 }>
+              <Box mt={ 3.75 }>
                 <Tasks projectData={ projectData }/>
-              </Box> */}
+              </Box>
 
               <Box
                 className="c-wrap-2"

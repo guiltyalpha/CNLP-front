@@ -26,6 +26,8 @@ export const Loyalty = () => {
   const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
   const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
 
+  const [changeStatus, setChangeStatus] = useState<boolean>(false);
+
   const getLoyalty = async () => {
     if(!getLoyaltyProjectsData) {
       return;
@@ -57,7 +59,7 @@ export const Loyalty = () => {
     });
 
     return projects.sort((a, b) => new Date(b.startAt).getTime() - new Date(a.startAt).getTime());
-  }, [loyaltyAllProjects]);
+  }, [loyaltyAllProjects, changeStatus]);
 
   const participatedProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -69,7 +71,7 @@ export const Loyalty = () => {
     });
 
     return projects;
-  }, [loyaltyParticipatedProjects]);
+  }, [loyaltyParticipatedProjects, changeStatus]);
 
   const previousProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -89,7 +91,7 @@ export const Loyalty = () => {
     const previousProjects = [...activeProjects, ...participatedProjects];
 
     return previousProjects;
-  }, [loyaltyAllProjects, loyaltyParticipatedProjects]);
+  }, [activeProjects, participatedProjects]);
 
   useEffect(() => {
     getLoyalty();
@@ -115,13 +117,21 @@ export const Loyalty = () => {
           >
             { participatedProjects.length > 0 && (
               <Box mb={ 5 }>
-                <ParticipateProjects projects={ participatedProjects }/>
+                <ParticipateProjects
+                  projects={ participatedProjects }
+                  changeStatus={ changeStatus }
+                  setChangeStatus={ setChangeStatus }
+                />
               </Box>
             ) }
 
             { activeProjects.length > 0 && (
               <Box mb={ 5 }>
-                <ActiveProjects projects={ activeProjects }/>
+                <ActiveProjects
+                  projects={ activeProjects }
+                  changeStatus={ changeStatus }
+                  setChangeStatus={ setChangeStatus }
+                />
               </Box>
             ) }
 

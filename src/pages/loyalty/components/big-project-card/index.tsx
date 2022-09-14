@@ -12,10 +12,14 @@ import st from "./big-project-card.module.css";
 
 type Props = {
   data: ILoyaltyProject
+  changeStatus?: boolean
+  setChangeStatus?: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const BigProjectCard = ({
   data,
+  changeStatus,
+  setChangeStatus,
 }: Props) => {
   const availiblePoints = useMemo(() => {
     return data.points.total - data.points.earned;
@@ -36,7 +40,15 @@ export const BigProjectCard = ({
             <Score label="Tasks" goal={ data.tasks.total }/>
           ) }
 
-          <TimeStatus dateStart={ data.startAt } dateEnd={ data.endAt } />
+          <TimeStatus
+            dateStart={ data.startAt }
+            dateEnd={ data.endAt }
+            onComplete={ () => {
+              if(setChangeStatus) {
+                setChangeStatus(!changeStatus);
+              }
+            } }
+          />
         </Box>
 
         { data.projectName && (
