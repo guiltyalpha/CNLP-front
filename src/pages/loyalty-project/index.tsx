@@ -11,7 +11,6 @@ import { Loader } from "@components";
 import { ApiContext } from "@context";
 
 import { Header } from "./components/header";
-import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
 import { Footer } from "./components/footer";
 

@@ -23,7 +23,6 @@ import {
   Launcher,
   AboutUs,
   Project,
-  OldLoyalty,
   Loyalty,
   Home,
 } from "@pages";
