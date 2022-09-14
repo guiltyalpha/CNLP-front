@@ -33,7 +33,6 @@
 
 .content {
   position: relative;
-  margin-top: -130px;
   padding: 16px;
   display: flex;
   flex-direction: column;
