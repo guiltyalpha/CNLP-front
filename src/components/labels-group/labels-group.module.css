@@ -1,0 +1,25 @@
+.wrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.labels {
+  display: flex;
+  gap: 4px;
+}
+
+.basic .labels {
+  flex-wrap: wrap;
+}
+
+.label {
+  padding: 4px 10px;
+  display: inline-flex;
+  border-radius: 24px;
+  color: var(--labels-group-color);
+  background-color: var(--labels-group-background-color);
+}
+
+.label::first-letter {
+  text-transform: uppercase;
+}

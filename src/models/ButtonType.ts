@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error";
+export type IButtonType = "primary" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
 
 export const BtnSizes: any = {
   small: {
@@ -11,6 +11,11 @@ export const BtnSizes: any = {
     minWidth: "auto",
     whiteSpace: "nowrap"
   },
+  task: {
+    padding: "8px 12px",
+    minWidth: "auto",
+    whiteSpace: "nowrap"
+  }
 };
 
 export const BtnTypes: any = {
@@ -221,6 +226,33 @@ export const BtnTypes: any = {
     },
     "&:disabled": {
       color: "var(--button-link-disabled-text-color)",
+      cursor: "not-allowed",
+    },
+  },
+  task: {
+    padding: "8px 12px",
+    color: "var(--button-task-text-color)",
+    background: "var(--button-task-background-color)",
+    ":hover": {
+      background: "var(--button-task-hover-background-color)",
+    },
+    ":active": {
+      background: "var(--button-task-hover-background-color)",
+    },
+    ":visited": {
+      background: "var(--button-task-pressed-background-color)",
+    },
+    ":focus": {
+      background: "var(--button-task-focus-background-color)",
+      outline: "2px solid var(--button-task-hover-background-color)",
+      outlineOffset: "2px",
+    },
+    ":focus-visible": {
+      outline: "2px solid var(--button-task-border-color)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": {
+      color: "var(--button-task-disabled-text-color)",
       cursor: "not-allowed",
     },
   },

@@ -34,7 +34,9 @@
       "@store": ["src/store"],
       "@store/*": ["src/store/*"],
       "@context": ["src/context"],
-      "@context/*": ["src/context/*"]
+      "@context/*": ["src/context/*"],
+      "@hooks": ["src/hooks"],
+      "@hooks/*": ["src/hooks/*"]
     },
     "jsx": "react-jsx"
   },

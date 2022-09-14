@@ -1,3 +1,4 @@
+
 import * as React from "react";
 import InputUnstyled, { InputUnstyledProps } from "@mui/base/InputUnstyled";
 import { Box } from "@mui/material";
@@ -5,53 +6,21 @@ import { styled } from "@mui/system";
 
 import { Icon } from "@components";
 
-const StyledInputElement = styled("input")(
-  ({ theme }) => ({
-    padding: "12px 16px",
-    width: "100%",
-    color: "var(--input-text-color)",
-    backgroundColor: "transparent",
-    border: "1px solid var(--input-border-color)",
-    fontFamily: "var(--font-family-1)",
-    fontSize: "16px",
-    lineHeight: "22px",
-    borderRadius: "10px",
-    outline: "none",
+import { IInputType, InputTypes } from "@models";
 
-    "::placeholder": {
-      color: "var(--input-placeholder-text-color)",
-    },
-
-    "&:hover": {
-      border: "1px solid var(--input-focus-border-color)",
-    },
-
-    "&:focus": {
-      border: "1px solid var(--input-focus-border-color)",
-    },
-
-    "&:focus-visible": {
-      outline: "2px solid var(--input-focus-outline-border-color)",
-      outlineOffset: "2px",
-    },
-
-    "&[aria-invalid]": {
-      border: "1px solid var(--input-error-color)",
-    },
-
-    "&:focus-visible[aria-invalid]": {
-      outline: "2px solid var(--input-error-color)",
-      outlineOffset: "2px",
-    },
-  })
-);
+// @ts-ignore
+const StyledInputElement = styled("input")(({ ownerState }) => {
+  return {
+    ...InputTypes[ownerState.styles]
+  };
+} );
 
 const CustomInput = React.forwardRef((
   props: Props,
   ref: React.ForwardedRef<HTMLDivElement>,
 ) => {
   return (
-    <div>
+    <div className={ props.className }>
       { props["aria-label"] && (
         <Box
           className="c-font-14-20 c-letter-spacing-3 c-font-color-2"
@@ -78,16 +47,16 @@ const CustomInput = React.forwardRef((
                 position: "absolute",
                 top: "0",
                 right: "8px",
-                height: "48px",
+                height: props.styles === "primary" ? "48px" : "40px",
                 display: "flex",
                 alignItems: "center",
-                color: "var(--input-text-color)",
+                color: "var(--input-primary-text-color)",
                 cursor: "pointer",
               } }
             >
               <Icon
                 name="menu-close"
-                size="24"
+                size={ props.styles === "primary" ? "24" : "18" }
                 onClick={ () => {
                   if(props.onChange) {
                     props.onChange({ target: { value: "", name: props.name } } as any);
@@ -114,12 +83,14 @@ interface Props extends InputUnstyledProps {
   label?: string
   errortext?: string
   name?: string
+  styles?: IInputType
 }
 
 export const Input = ({
   className,
   label,
   name,
+  styles,
   placeholder,
   value,
   error,
@@ -130,6 +101,7 @@ export const Input = ({
     <CustomInput
       className={ className }
       name={ name }
+      styles={ styles }
       aria-label={ label }
       placeholder={ placeholder }
       value={ value }
@@ -139,3 +111,7 @@ export const Input = ({
     />
   );
 };
+
+Input.defaultProps = {
+  styles: "primary",
+} as Partial<Props>;

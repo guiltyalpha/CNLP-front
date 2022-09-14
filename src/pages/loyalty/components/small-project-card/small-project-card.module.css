@@ -1,0 +1,57 @@
+.wrapper {
+  width: calc(50% - 12px);
+  padding: 16px;
+  display: flex;
+  gap: 16px;
+  color: initial;
+  border-radius: 16px;
+  background-color: var(--loyalty-cards-background-color);
+  text-decoration: none;
+}
+
+.ended {
+  filter: grayscale(1);
+}
+
+.image {
+  width: 140px;
+  min-width: 140px;
+  height: 140px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+}
+
+.title {
+  width: 100%;
+  height: 28px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info-decor {
+  flex: 1;
+  height: 15px;
+  min-width: 10px;
+  margin: 0 5px 5px;
+  background-image: linear-gradient(to right, var(--sticky-menu-info-title-color) 33%, rgb(255 255 255 / 0%) 0%);
+  background-position: bottom;
+  background-size: 5px 1px;
+  background-repeat: repeat-x;
+}

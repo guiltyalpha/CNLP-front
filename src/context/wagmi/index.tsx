@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createContext } from "use-context-selector";
+import { createContext, useContextSelector } from "use-context-selector";
 import { utils, Contract } from "ethers";
 
 import { WagmiConfig, createClient, configureChains } from "wagmi";
@@ -10,7 +10,8 @@ import { MetaMaskConnector } from "wagmi/connectors/metaMask";
 import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 
 import { INetwork, IWalletTokenData } from "@models";
-import { LoggerService, NetworksService, HelperService } from "@services";
+import { LoggerService, HelperService } from "@services";
+import { ApiContext } from "@context";
 
 export const WagmiContext = createContext<Partial<IWagmiContext>>({});
 
@@ -27,9 +28,15 @@ export const WagmiProvider = ({ children }: any) => {
   const [networks, setNetworks] = useState<INetwork[]>([]);
   const [client, setClient] = useState<any>();
 
+  const getNetworksData = useContextSelector(ApiContext, state => state.getNetworksData);
+
   const getNetworks = async() => {
+    if(!getNetworksData) {
+      return;
+    }
+
     try {
-      const networks = await NetworksService.getNetworks();
+      const { data: networks } = await getNetworksData();
       const chainsList: any[] = networks.map(chain => {
         return {
           id: chain.chainId,

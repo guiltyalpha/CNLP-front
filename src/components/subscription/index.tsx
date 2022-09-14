@@ -4,7 +4,7 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
 
 import { AnalyticsContext } from "@context";
-import { api, pageName } from "@services";
+import { ApiService, pageName } from "@services";
 import { Icon } from "@components";
 
 import st from "./subscription.module.css";
@@ -37,13 +37,17 @@ export const Subscription = () => {
       const token = await (recaptchaRef as any).current.executeAsync();
       (recaptchaRef as any).current.reset();
 
-      await api.post("/email", { email: email, reCaptchaToken: token });
+      if(process.env.REACT_APP_API_HOST) {
+        const api = new ApiService(process.env.REACT_APP_API_HOST);
 
-      if(sendAnalyticsData) {
-        sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
+        await api.post("/email", { email: email, reCaptchaToken: token });
+
+        if(sendAnalyticsData) {
+          sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
+        }
+
+        setIsSuccess(true);
       }
-
-      setIsSuccess(true);
     } catch (error) {
       setIsError(true);
     } finally {

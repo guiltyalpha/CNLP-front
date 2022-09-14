@@ -11,7 +11,7 @@ type Props = {
   className?: string
   children: ReactElement | string
   loading?: boolean
-  size?: "small" | "medium" | "large"
+  size?: "small" | "medium" | "large" | "task"
   type?: "button" | "submit"
   style: IButtonType
   disabled?: boolean
