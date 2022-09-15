@@ -12,6 +12,7 @@ type Props = {
   dateEnd: number | string
   done?: boolean
   color?: string
+  colorfull: boolean
   onComplete?: () => void
 }
 
@@ -21,6 +22,7 @@ export const TimeStatus = ({
   dateEnd,
   done,
   color,
+  colorfull,
   onComplete,
 }: Props) => {
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
@@ -54,11 +56,11 @@ export const TimeStatus = ({
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
       { status === "done" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: "grayscale(1)" } }>DONE</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>DONE</p>
       ) }
 
       { status === "expired" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: "grayscale(1)" } }>EXPIRED</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>EXPIRED</p>
       ) }
 
       { status === "soon" && (
@@ -88,5 +90,6 @@ export const TimeStatus = ({
 
 TimeStatus.defaultProps = {
   color: "var(--timer-color)",
-  style: "primary"
+  style: "primary",
+  colorfull: false,
 } as Partial<Props>;

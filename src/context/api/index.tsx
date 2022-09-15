@@ -53,6 +53,7 @@ export interface IApiContext {
   getLoyaltyProjectData: (linkTitle: string) => Promise<AxiosResponse<ILoyaltyProject>>
   getLoyaltyData: () => Promise<AxiosResponse<any>>
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
+  postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHeroSectionData[]>>
@@ -204,6 +205,14 @@ export const ApiProvider = ({ children }: any) => {
   const getLoyaltyEventData = (): Promise<AxiosResponse<IEvent>> => {
     if(apiHost) {
       return apiHost.get<IEvent>("loyalty-event");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`loyalty-tasks/${id}/completed`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -376,6 +385,7 @@ export const ApiProvider = ({ children }: any) => {
     getLoyaltyProjectData,
     getLoyaltyData,
     getLoyaltyEventData,
+    postLoyaltyTaskCompleted,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

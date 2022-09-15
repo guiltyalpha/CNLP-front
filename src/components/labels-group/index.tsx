@@ -2,12 +2,12 @@ import { useMemo, useRef } from "react";
 import classNames from "classnames";
 
 import { useWindowSize } from "@hooks";
-import { ELoyaltyTaskSize, TLoyaltyTask } from "@models";
+import { ELoyaltyTaskSize, TLoyaltyTaskType, ELoyaltyTaskTitle } from "@models";
 
 import st from "./labels-group.module.css";
 
 type Props = {
-  labels: TLoyaltyTask[],
+  labels: TLoyaltyTaskType[],
   type?: "basic" | "slice"
 };
 
@@ -28,7 +28,7 @@ export const LabelsGroup = ({
       const items: string[] = [];
       let count = 40;
 
-      labels.forEach((label: TLoyaltyTask) => {
+      labels.forEach((label: TLoyaltyTaskType) => {
         const labelWidth = ELoyaltyTaskSize[label];
         const summ = count + +labelWidth;
 
@@ -61,7 +61,7 @@ export const LabelsGroup = ({
         >
           <div className={ st.labels }>
             { labels.length > 0 && visibleItems && visibleItems.map(label => (
-              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ label }</p>
+              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ (ELoyaltyTaskTitle as any)[label] }</p>
             )) }
           </div>
 
@@ -75,7 +75,7 @@ export const LabelsGroup = ({
         <div className={ classNames(st.wrapper, st.basic) }>
           <div className={ st.labels }>
             { labels.length > 0 && labels.map(label => (
-              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ label }</p>
+              <p className={ classNames(st.label, "c-font-12-16 c-font-color") } key={ label }>{ (ELoyaltyTaskTitle as any)[label] }</p>
             )) }
           </div>
         </div>

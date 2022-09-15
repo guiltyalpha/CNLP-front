@@ -11,7 +11,7 @@ export const Link = () => {
     <section className={ st.link }>
       <div className={ st.wrapper }>
         <img
-          className={ st.image }
+          className={ classnames(st.image, "lazyload") }
           src={ speakerImage }
           alt="speaker image"
         />

@@ -20,37 +20,42 @@ const icons = {
   expired: "loyalty-ended",
 };
 
+// {
+//   "title": "Visit Projectnamesite.com and get 960 points",
+//   "points": 960,
+//   "startAt": "2022-09-15T14:47:11.394Z",
+//   "endAt": "2022-09-15T14:47:11.394Z",
+//   "type": "visitLink",
+//   "link": "https://goolge.com"
+// }
+
 export const ReferalTask = ({
   data
 }: Props) => {
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
-  const [isError, setError] = useState<boolean>(false);
-  const [copiedStatus, setCopiedStatus] = useState<boolean>(false);
+  const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
+  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
 
   const status: TStatus = useMemo(() => {
-    if(data.status === "expired") {
-      return "expired";
-    }
-
-    if(data.status === "done") {
+    if(isDone) {
       return "done";
     }
 
-    if(data.status === "done") {
-      return "active";
+    if(isExpired) {
+      return "expired";
     }
 
     return "active";
-  }, [data]);
+  }, [data, isDone, isExpired]);
 
   const buttonName = useMemo(() => {
-    if(copiedStatus) {
+    if(isDone) {
       return "Copied";
     }
 
     return "Copy link";
-  }, [copiedStatus]);
+  }, [isDone]);
 
   const isDisabled = useMemo(() => {
     if(!isWalletConnected) {
@@ -61,8 +66,8 @@ export const ReferalTask = ({
   }, [isWalletConnected]);
 
   const handleClick = () => {
-    navigator.clipboard.writeText("test text");
-    setCopiedStatus(true);
+    navigator.clipboard.writeText(data.body.redirectLink);
+    setIsDone(true);
   };
 
   return (
@@ -72,18 +77,6 @@ export const ReferalTask = ({
       followCursor
     >
       <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
-        { isError && (
-          <div className={ st.error }>
-            <Icon name="allarm" size="16" />
-
-            <Box
-              component="p"
-              className="c-font-10-16 c-font-color"
-              ml={ .5 }
-            >@yourname doesn’t follow projectname on Twitter</Box>
-          </div>
-        ) }
-
         <div className={ classnames( st.left ) }>
           <div className={ classnames( st.score, st["score-referal"] ) }>
             <Icon
@@ -92,13 +85,13 @@ export const ReferalTask = ({
             />
 
             { status === "active" && (
-              <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(3750) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+              <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
             ) }
 
             { (status === "done" || status === "expired") && (
               <div className={ classnames( st.point) }>
                 <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ HelperService.addNumberSeparator(3750) }</p>
+                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ HelperService.addNumberSeparator(data.points) }</p>
                 <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
               </div>
             ) }
@@ -108,7 +101,7 @@ export const ReferalTask = ({
         <section className={ st.content }>
           <div className={ st["social-content"] }>
             <Box mr={ { md: 2 } } mb={ { xs: 1, md: 0 } }>
-              <p className="c-font-24-29 c-fw-500 c-font-color">Refer a friend – copy and send link to your friend</p>
+              <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
             </Box>
 
             { status === "active" && (
@@ -123,8 +116,8 @@ export const ReferalTask = ({
               >
                 <div className={ classnames(st["button-content"]) }>
                   <Icon
-                    name={ !copiedStatus ? "link" : "check-mark" }
-                    size={ !copiedStatus ? "16" : "12" }
+                    name={ !isDone ? "link" : "check-mark" }
+                    size={ !isDone ? "16" : "12" }
                   />
 
                   <span className={ st["button-text"]}>{ buttonName }</span>
@@ -136,10 +129,14 @@ export const ReferalTask = ({
 
         <div className={ st.timer }>
           <TimeStatus
-            dateStart={ 1662111346000 }
-            dateEnd={ 1662630944000 }
+            dateStart={ data.startAt }
+            dateEnd={ data.endAt }
             done={ status === "done" }
             color="var(--tasks-referal-text-color)"
+            colorfull={ true }
+            onComplete={ () => {
+              setIsExpired(true);
+            } }
           />
         </div>
       </section>

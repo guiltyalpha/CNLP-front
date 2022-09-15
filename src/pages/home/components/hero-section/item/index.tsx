@@ -63,7 +63,11 @@ export const Item = ({
 
       <div className={ st.decor }>
         { data.image && (
-          <img src={ data.image } alt={ data.projectName } />
+          <img
+            className="lazyload"
+            src={ data.image }
+            alt={ data.projectName }
+          />
         ) }
       </div>
     </div>

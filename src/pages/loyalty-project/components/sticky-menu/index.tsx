@@ -57,7 +57,7 @@ export const StickyMenu = ({
         <div className={ classnames({ [st.sticky]: isDesktop }, st.wrapper) }>
           <div className={ classnames({ [st.sticky]: isDesktop }, st.content ) }>
             <p className="c-font-14-19 c-font-color-2 c-text-center">Project points</p>
-            <p className={ classnames(st.goal, balanceFontSizeClass, "c-fw-500") }>{ projectData.points.earned }</p>
+            <p className={ classnames(st.goal, balanceFontSizeClass, "c-fw-500") }>{ projectData.points.total }</p>
 
             <Box
               className={ st.info }

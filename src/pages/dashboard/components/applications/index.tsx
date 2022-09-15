@@ -41,6 +41,7 @@ export const Applications = ({
           <>
             { network?.img && (
               <img
+                className="lazyload"
                 src={ network?.img }
                 style={ { opacity: status !== "Whitelisted" ? .5 : 1 } }
                 alt={ projectNetwork }

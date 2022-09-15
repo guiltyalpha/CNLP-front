@@ -6,14 +6,14 @@ import { Box } from "@mui/material";
 import {
   QuestionTask,
   SocialTask,
+  SuggestionsTask,
   ReferalTask,
   ReferalTaskLink,
-  SuggestionsTask,
   Tabs,
   Scroll,
 } from "@components";
 import { AppContext } from "@context";
-import { TTabs, ILoyaltyProject } from "@models";
+import { TTabs, ILoyaltyProject, ILoyaltyTask, ELoyaltyTaskTitle } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
 
@@ -46,6 +46,14 @@ export const Tasks = ({
     ];
   }, [projectData]);
 
+  const tasks = useMemo(() => {
+    if(activeFilter === "All tasks") {
+      return projectData.loyaltyTasks;
+    }
+
+    return projectData.loyaltyTasks.filter(task => task.type === activeFilter);
+  }, [projectData, activeFilter]);
+
   return (
     <Box component="section" mb={ 5 }>
       <Box component="section" mb={ 3 }>
@@ -58,57 +66,67 @@ export const Tasks = ({
 
       { activeTab === "Tasks" && (
         <>
-          {/* { projectData.loyaltyTasks.length > 0 ? ( */}
-          <section>
-            { !isWalletConnected && (
-              <ConnectWallet />
-            ) }
+          { projectData.loyaltyTasks.length > 0 ? (
+            <section>
+              { !isWalletConnected && (
+                <ConnectWallet />
+              ) }
 
-            { projectData.taskTypes.length > 0 && (
-              <Box
-                className={ classnames(st["filter-wrapper"], "c-user-select-none") }
-                component="section"
-                mb={ 3 }
-              >
-                <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
-                  <ul className={ st.filter }>
-                    <li
-                      className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                      onClick={ () => setActiveFilter("All tasks") }
-                    >All tasks</li>
-
-                    { projectData.taskTypes.map((type, it) => (
+              { projectData.taskTypes.length > 1 && (
+                <Box
+                  className={ classnames(st["filter-wrapper"], "c-user-select-none") }
+                  component="section"
+                  mb={ 3 }
+                >
+                  <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
+                    <ul className={ st.filter }>
                       <li
-                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                        key={ it }
-                        onClick={ () => setActiveFilter(type) }
-                      >{ type }</li>
-                    ) )}
-                  </ul>
-                </Scroll>
-              </Box>
-            ) }
+                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
+                        onClick={ () => setActiveFilter("All tasks") }
+                      >All tasks</li>
 
-            <section className={ st.tasks }>
-              <QuestionTask data={ { s: "2" } } />
+                      { projectData.taskTypes.map((type, it) => (
+                        <li
+                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                          key={ it }
+                          onClick={ () => setActiveFilter(type) }
+                        >{ (ELoyaltyTaskTitle as any)[type] }</li>
+                      ) )}
+                    </ul>
+                  </Scroll>
+                </Box>
+              ) }
 
-              <SocialTask data={ { s: "2" } } />
+              <section className={ st.tasks }>
+                { tasks.map((task: ILoyaltyTask) => {
+                  if(task.type === "referralLink") {
+                    return <ReferalTask key={ task.id } data={ task } />;
+                  }
 
-              <ReferalTask data={ { s: "2" } } />
+                  if(task.type === "visitLink") {
+                    return <ReferalTaskLink key={ task.id } data={ task } />;
+                  }
+                })}
 
-              <ReferalTaskLink data={ { s: "2" } } />
+                {/* <QuestionTask data={ { s: "2" } } />
 
-              <SuggestionsTask data={ { s: "2" } } />
+                <SocialTask data={ { s: "2" } } />
+
+                <ReferalTask data={ { s: "2" } } />
+
+                <ReferalTaskLink data={ { s: "2" } } />
+
+                <SuggestionsTask data={ { s: "2" } } /> */}
+              </section>
             </section>
-          </section>
-          {/* ) : (
-            <p>No tasks</p>
-          ) } */}
+          ) : (
+            <p className="c-font-16-20 c-font-color">No tasks</p>
+          ) }
         </>
       ) }
 
       { activeTab === "Scoreboard" && (
-        <p>Scoreboard</p>
+        <p className="c-font-16-20 c-font-color">Scoreboard</p>
       ) }
     </Box>
   );

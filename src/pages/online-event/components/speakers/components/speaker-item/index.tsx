@@ -1,3 +1,5 @@
+import classnames from "classnames";
+
 import { Icon } from "@components";
 
 import { Speaker } from "@models";
@@ -14,7 +16,11 @@ export const SpeakerItem = ({
   return (
     <div className={ st.item }>
       <div className={ st["image-wrapper"] }>
-        <img src={ image } alt="speaker image" className={ st["item-image"] } />
+        <img
+          className={ classnames(st["item-image"], "lazyload") }
+          src={ image }
+          alt="speaker image"
+        />
       </div>
 
       <div className={ st.content }>
@@ -29,7 +35,11 @@ export const SpeakerItem = ({
                 target="_blank"
                 rel="noreferrer"
               >
-                <img className={ st["item-icon"] } src={ project.logo } alt="speaker icon" />
+                <img
+                  className={ classnames(st["item-icon"], "lazyload") }
+                  src={ project.logo }
+                  alt="speaker icon"
+                />
               </a>
             ) }
           </div>

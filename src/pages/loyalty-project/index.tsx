@@ -7,7 +7,7 @@ import { useParams, Navigate } from "react-router-dom";
 import { LoggerService } from "@services";
 import { ILoyaltyProject } from "@models";
 import { Loader } from "@components";
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
@@ -21,6 +21,8 @@ export const LoyaltyProject = () => {
   const { id } = useParams();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -48,7 +50,7 @@ export const LoyaltyProject = () => {
     return () => {
       componentMounted.current = false;
     };
-  }, []);
+  }, [isWalletConnected]);
 
   return (
     <>

@@ -1,3 +1,5 @@
+import classnames from "classnames";
+
 import { Button } from "@components";
 
 import { agendaData } from "@models";
@@ -10,7 +12,11 @@ import st from "./agenda.module.css";
 export const Agenda = () => {
   return (
     <section className={ st.agenda }>
-      <img className={ st["agenda-image"] } src={ agendaImage } alt="agenda image" />
+      <img
+        className={ classnames(st["agenda-image"], "lazyload") }
+        src={ agendaImage }
+        alt="agenda image"
+      />
 
       <h2 className={ st["agenda-caption"] }>Agenda</h2>
 
