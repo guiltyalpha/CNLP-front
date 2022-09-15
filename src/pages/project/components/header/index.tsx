@@ -53,7 +53,11 @@ export const Header = ({
             className={ st.network }
             mb={ 1 }
           >
-            <img src={ network.icon } alt={ network.name }/>
+            <img
+              className="lazyload"
+              src={ network.icon }
+              alt={ network.name }
+            />
           </Box>
         ) }
       </Box>

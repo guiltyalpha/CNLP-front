@@ -2,7 +2,10 @@
   position: relative;
   padding: 16px;
   display: flex;
+  flex-direction: column;
   border-radius: 16px;
+  border: 1px solid transparent;
+  border-top: none;
 }
 
 .wrapper-question {
@@ -23,6 +26,34 @@
 
 .wrapper-suggestion {
   background: var(--tasks-suggestion-background);
+}
+
+.wrapper-question.done,
+.wrapper-social.done,
+.wrapper-referal.done,
+.wrapper-referal-link.done,
+.wrapper-suggestion.done {
+  background: transparent;
+}
+
+.wrapper-question.done {
+  border: 1px solid var(--tasks-question-text-color);
+}
+
+.wrapper-social.done {
+  border: 1px solid var(--tasks-social-text-color);
+}
+
+.wrapper-referal.done {
+  border: 1px solid var(--tasks-referal-text-color);
+}
+
+.wrapper-referal-link.done {
+  border: 1px solid var(--tasks-referal-link-text-color);
+}
+
+.wrapper-suggestion.done {
+  border: 1px solid var(--tasks-suggestion-text-color);
 }
 
 .blocked {
@@ -51,6 +82,11 @@
   position: relative;
 }
 
+.score svg {
+  width: 48px !important;
+  height: 48px !important;
+}
+
 .score-question {
   color: var(--tasks-question-text-color);
 }
@@ -73,17 +109,23 @@
 
 .point {
   position: absolute;
-  top: calc(32px - 18px);
-  left: 48px;
+  top: calc(24px - 14px);
+  left: 36px;
+  padding: 4px;
+}
+
+.done .point {
+  position: absolute;
+  top: -5px;
+  left: 36px;
   padding: 4px;
 }
 
 .content {
   flex: 1;
-  padding-left: 13px;
   display: flex;
   flex-direction: column;
-  border-left: 1px solid rgb(255 255 255 / 10%);
+  justify-content: center;
 }
 
 .timer {
@@ -104,14 +146,12 @@
 
 .form-gorizontal {
   width: 100%;
-  max-width: 307px;
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
 }
 
 .form-vertical {
   width: 100%;
-  max-width: 240px;
   display: flex;
   flex-direction: column;
 }
@@ -119,8 +159,8 @@
 .social-content {
   flex: 1;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
 }
 
 .steps {
@@ -142,6 +182,7 @@
 
 .button-content {
   display: flex;
+  justify-content: center;
   align-items: center;
 }
 
@@ -155,4 +196,58 @@
 
 .button:not(:disabled) .button-content.discord svg {
   color: var(--tasks-discord-icon-color);
+}
+
+@media (min-width: 768px) {
+  .score svg {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .point {
+    position: absolute;
+    top: calc(32px - 18px);
+    left: 48px;
+    padding: 4px;
+  }
+
+  .done .point {
+    position: absolute;
+    top: -4px;
+    left: 48px;
+    padding: 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    flex-direction: row;
+  }
+
+  .content {
+    flex: 1;
+    padding-left: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid rgb(255 255 255 / 10%);
+  }
+
+  .form-gorizontal {
+    width: 100%;
+    max-width: 307px;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .form-vertical {
+    width: 100%;
+    max-width: 240px;
+    flex-direction: column;
+  }
+
+  .social-content {
+    flex-direction: row;
+    align-items: center;
+  }
 }

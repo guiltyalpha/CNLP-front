@@ -49,3 +49,17 @@
   flex-wrap: wrap;
   gap: 12px;
 }
+
+.desctop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .desctop {
+    display: flex;
+  }
+
+  .mobile {
+    display: none;
+  }
+}

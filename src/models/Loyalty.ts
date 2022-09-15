@@ -1,17 +1,36 @@
-export type TLoyaltyTask = "quest" | "suggestion" | "social interaction" | "refer friend" | "visit site";
+export type TLoyaltyTaskType = "visitLink" | "referralLink" | "fullfiled";
 export type TTabs = "Tasks" | "Scoreboard";
+export type TStatus = "active" | "done" | "expired";
 
 export interface ILoyaltyTask {
-  title: TLoyaltyTask
+  id: number
+  title: string
+  description: string
   size: number
+  type: TLoyaltyTaskType
+  startAt: string
+  endAt: string
+  status: TStatus
+  points: number
+  body: {
+    link?: string
+    redirectLink?: string
+    answer?: string
+  }
+}
+
+export enum ELoyaltyTaskTitle {
+  "fullfiled" = "quest",
+  "visitLink" = "Visit site",
+  "referralLink" = "Refer friend"
 }
 
 export enum ELoyaltyTaskSize {
-  "quest" = 58,
+  "fullfiled" = 58,
   "suggestion" = 90,
-  "social interaction" = 125,
-  "refer friend" = 90,
-  "visit site" = 74,
+  "socialInteraction" = 125,
+  "referralLink" = 90,
+  "visitLink" = 70,
 }
 
 export interface ILoyaltyProjects {
@@ -30,7 +49,7 @@ export interface ILoyaltyProject {
   endAt: string
   linkTitle: string
   loyaltyTasks: ILoyaltyTask[]
-  taskTypes: TLoyaltyTask[]
+  taskTypes: TLoyaltyTaskType[]
   media: any
   bucket: string
   tasks: {

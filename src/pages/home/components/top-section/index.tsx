@@ -16,7 +16,12 @@ export const TopSection = () => {
         </div>
 
         <div className={ st.image }>
-          <img srcSet={ `${ AlfaGuiltyImg2 } 2x`} src={ AlfaGuiltyImg } alt="AlfaGuilty"/>
+          <img
+            className="lazyload"
+            srcSet={ `${ AlfaGuiltyImg2 } 2x`}
+            src={ AlfaGuiltyImg }
+            alt="AlfaGuilty"
+          />
         </div>
       </div>
     </section>

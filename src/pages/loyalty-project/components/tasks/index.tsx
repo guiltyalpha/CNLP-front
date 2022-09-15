@@ -6,14 +6,14 @@ import { Box } from "@mui/material";
 import {
   QuestionTask,
   SocialTask,
+  SuggestionsTask,
   ReferalTask,
   ReferalTaskLink,
-  SuggestionsTask,
   Tabs,
   Scroll,
 } from "@components";
 import { AppContext } from "@context";
-import { TTabs, ILoyaltyProject } from "@models";
+import { TTabs, ILoyaltyProject, ILoyaltyTask, ELoyaltyTaskTitle } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
 
@@ -46,6 +46,14 @@ export const Tasks = ({
     ];
   }, [projectData]);
 
+  const tasks = useMemo(() => {
+    if(activeFilter === "All tasks") {
+      return projectData.loyaltyTasks;
+    }
+
+    return projectData.loyaltyTasks.filter(task => task.type === activeFilter);
+  }, [projectData, activeFilter]);
+
   return (
     <Box component="section" mb={ 5 }>
       <Box component="section" mb={ 3 }>
@@ -64,7 +72,7 @@ export const Tasks = ({
                 <ConnectWallet />
               ) }
 
-              { projectData.taskTypes.length > 0 && (
+              { projectData.taskTypes.length > 1 && (
                 <Box
                   className={ classnames(st["filter-wrapper"], "c-user-select-none") }
                   component="section"
@@ -82,7 +90,7 @@ export const Tasks = ({
                           className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
                           key={ it }
                           onClick={ () => setActiveFilter(type) }
-                        >{ type }</li>
+                        >{ (ELoyaltyTaskTitle as any)[type] }</li>
                       ) )}
                     </ul>
                   </Scroll>
@@ -90,7 +98,17 @@ export const Tasks = ({
               ) }
 
               <section className={ st.tasks }>
-                <QuestionTask data={ { s: "2" } } />
+                { tasks.map((task: ILoyaltyTask) => {
+                  if(task.type === "referralLink") {
+                    return <ReferalTask key={ task.id } data={ task } />;
+                  }
+
+                  if(task.type === "visitLink") {
+                    return <ReferalTaskLink key={ task.id } data={ task } />;
+                  }
+                })}
+
+                {/* <QuestionTask data={ { s: "2" } } />
 
                 <SocialTask data={ { s: "2" } } />
 
@@ -98,17 +116,17 @@ export const Tasks = ({
 
                 <ReferalTaskLink data={ { s: "2" } } />
 
-                <SuggestionsTask data={ { s: "2" } } />
+                <SuggestionsTask data={ { s: "2" } } /> */}
               </section>
             </section>
           ) : (
-            <p>No tasks</p>
+            <p className="c-font-16-20 c-font-color">No tasks</p>
           ) }
         </>
       ) }
 
       { activeTab === "Scoreboard" && (
-        <p>Scoreboard</p>
+        <p className="c-font-16-20 c-font-color">Scoreboard</p>
       ) }
     </Box>
   );

@@ -2,13 +2,12 @@ import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { isDesktop, isMobile } from "react-device-detect";
 import { useParams, Navigate } from "react-router-dom";
 
 import { LoggerService } from "@services";
 import { ILoyaltyProject } from "@models";
 import { Loader } from "@components";
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 
 import { Header } from "./components/header";
 // import { Tasks } from "./components/tasks";
@@ -22,6 +21,8 @@ export const LoyaltyProject = () => {
   const { id } = useParams();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -49,7 +50,7 @@ export const LoyaltyProject = () => {
     return () => {
       componentMounted.current = false;
     };
-  }, []);
+  }, [isWalletConnected]);
 
   return (
     <>
@@ -59,10 +60,10 @@ export const LoyaltyProject = () => {
         <>
           { isError && <Navigate to="/404" /> }
 
-          { isDesktop && projectData && (
+          { projectData && (
             <>
               <Box
-                className={ classnames(st.container, "c-wrap") }
+                className={ classnames(st.container, st.desctop, "c-wrap") }
                 mt={ 5 }
                 mb={ 5 }
               >
@@ -90,36 +91,35 @@ export const LoyaltyProject = () => {
                   </section>
                 ) }
               </Box>
-            </>
-          ) }
-
-          { isMobile && projectData && (
-            <Box
-              className={ classnames(st.container) }
-              sx={ { flexDirection: "column" } }
-              mt={ 5 }
-            >
-              <div className="c-wrap-2">
-                <Header projectData={ projectData }/>
-              </div>
-
-              <Box className={ classnames( st.items, "c-wrap-3") }>
-                <StickyMenu
-                  projectData={ projectData }
-                />
-              </Box>
-
-              {/* <Box mt={ 3.75 }>
-                <Tasks projectData={ projectData }/>
-              </Box> */}
 
               <Box
-                className="c-wrap-2"
-                mt={ { xs: 2, sm: 5 } }
+                className={ classnames(st.container, st.mobile) }
+                sx={ { flexDirection: "column" } }
+                mt={ 5 }
+                mb={ 5 }
               >
-                <Footer projectData={ projectData }/>
+                <div className="c-wrap-2">
+                  <Header projectData={ projectData }/>
+                </div>
+
+                <Box className={ classnames( st.items, "c-wrap-3") }>
+                  <StickyMenu
+                    projectData={ projectData }
+                  />
+                </Box>
+
+                <Box mt={ 3.75 }>
+                  {/* <Tasks projectData={ projectData }/> */}
+                </Box>
+
+                <Box
+                  className="c-wrap-2"
+                  mt={ { xs: 2, sm: 5 } }
+                >
+                  <Footer projectData={ projectData }/>
+                </Box>
               </Box>
-            </Box>
+            </>
           ) }
         </>
       ) }

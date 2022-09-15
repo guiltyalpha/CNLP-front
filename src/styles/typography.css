@@ -85,6 +85,11 @@
   line-height: 16px;
 }
 
+.c-font-12-14 {
+  font-size: 12px;
+  line-height: 14px;
+}
+
 .c-font-12-15 {
   font-size: 12px;
   line-height: 15px;
@@ -118,6 +123,11 @@
 .c-font-13-28 {
   font-size: 13px;
   line-height: 28px;
+}
+
+.c-font-14-16 {
+  font-size: 14px;
+  line-height: 16px;
 }
 
 .c-font-14-17 {
@@ -241,6 +251,11 @@
     line-height: 16px;
   }
 
+  .c-sm-font-14-16 {
+    font-size: 14px;
+    line-height: 16px;
+  }
+
   .c-sm-font-16-22 {
     font-size: 16px;
     line-height: 22px;
@@ -254,6 +269,11 @@
   .c-sm-font-20-28 {
     font-size: 20px;
     line-height: 28px;
+  }
+
+  .c-sm-font-24-29 {
+    font-size: 24px;
+    line-height: 29px;
   }
 
   .c-sm-font-24-30 {

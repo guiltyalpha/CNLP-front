@@ -16,7 +16,11 @@ export const Banner = () => {
       <div className={ classNames(st.content, "c-user-select-none") }>
         { bunnerData.image && (
           <div className={ st.image }>
-            <img src={ bunnerData.image } alt={ bunnerData.title  } />
+            <img
+              className="lazyload"
+              src={ bunnerData.image }
+              alt={ bunnerData.title }
+            />
           </div>
         ) }
 

@@ -1,3 +1,5 @@
+import classnames from "classnames";
+
 import { Agenda } from "@models";
 
 import st from "./agenda-item.module.css";
@@ -24,7 +26,7 @@ export const AgendaItem = ({
           <li className={ st["speakers-item"] } key={ index }>
             <div className={ st["avatar-wrapper"] }>
               <img
-                className={ st["speakers-avatar"] }
+                className={ classnames(st["speakers-avatar"], "lazyload") }
                 src={ item.avatar }
                 alt={ item.name }
               />
