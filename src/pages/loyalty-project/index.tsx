@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 import { useParams, Navigate } from "react-router-dom";
 
 import { LoggerService } from "@services";
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
 
@@ -26,7 +26,13 @@ export const LoyaltyProject = () => {
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
+
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
+  const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
+  const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
+    total: 0,
+    earned: 0,
+  });
 
   const getProjectData = async () => {
     if(!id || !getLoyaltyProjectData) {
@@ -36,6 +42,8 @@ export const LoyaltyProject = () => {
     try {
       const { data: loyaltyProject } = await getLoyaltyProjectData(id);
       setProjectData(loyaltyProject);
+      setLocalTasksData(loyaltyProject.loyaltyTasks);
+      setLocalPoints(loyaltyProject.points);
     } catch (error: any) {
       setIsError(true);
       LoggerService.error("Failed during getRequestData", error);
@@ -72,7 +80,13 @@ export const LoyaltyProject = () => {
                     <Header projectData={ projectData }/>
 
                     <Box mt={ 3.75 }>
-                      <Tasks projectData={ projectData }/>
+                      <Tasks
+                        projectData={ projectData }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
                     </Box>
 
                     <Box mt={ { xs: 2, sm: 5 } }>
@@ -86,6 +100,8 @@ export const LoyaltyProject = () => {
                     <div className={ st["sticky-content"]}>
                       <StickyMenu
                         projectData={ projectData }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
                       />
                     </div>
                   </section>
@@ -105,11 +121,19 @@ export const LoyaltyProject = () => {
                 <Box className={ classnames( st.items, "c-wrap-3") }>
                   <StickyMenu
                     projectData={ projectData }
+                    localTasksData={ localTasksData }
+                    localPoints={ localPoints }
                   />
                 </Box>
 
                 <Box mt={ 3.75 }>
-                  <Tasks projectData={ projectData }/>
+                  <Tasks
+                    projectData={ projectData }
+                    localTasksData={ localTasksData }
+                    localPoints={ localPoints }
+                    setLocalTasksData={ setLocalTasksData }
+                    setLocalPoints={ setLocalPoints }
+                  />
                 </Box>
 
                 <Box

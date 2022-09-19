@@ -5,17 +5,21 @@ import { Box } from "@mui/material";
 import {
   HelperService,
 } from "@services";
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "./sticky-menu.module.css";
 import { isDesktop } from "react-device-detect";
 
 type Props = {
   projectData: ILoyaltyProject
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
 }
 
 export const StickyMenu = ({
   projectData,
+  localTasksData,
+  localPoints,
 }: Props) => {
   const componentMounted = useRef(true);
 
@@ -27,23 +31,31 @@ export const StickyMenu = ({
     return `${ projectData.points.total }`.length < 13 ? "c-font-32-42" : "c-font-16-22";
   }, [projectData]);
 
-  const progress = useMemo(() => {
-    if(!projectData) {
-      return null;
-    }
+  const availiablePoints = useMemo(() => {
+    let points = 0;
 
-    if(projectData.points.earned === 0) {
+    localTasksData.forEach((task: ILoyaltyTask) => {
+      if(task.status === "active") {
+        points += task.points;
+      }
+    });
+
+    return points;
+  }, [localTasksData]);
+
+  const progress = useMemo(() => {
+    if(localPoints.earned === 0) {
       return 0;
     }
 
-    const progress = +(projectData.points.earned * 100 / projectData.points.total).toFixed(2);
+    const progress = +(localPoints.earned * 100 / localPoints.total).toFixed(2);
 
     if(progress >= 100) {
       return 100;
     }
 
     return progress;
-  }, [projectData]);
+  }, [localPoints]);
 
   useEffect(() => {
     return () => {
@@ -71,7 +83,7 @@ export const StickyMenu = ({
 
                 <div className={ st["info-decor"] } />
 
-                <p className="c-font-14-19 c-font-color c-nowrap c-text-right">{ HelperService.addNumberSeparator(projectData.points.earned) } points</p>
+                <p className="c-font-14-19 c-font-color c-nowrap c-text-right">{ HelperService.addNumberSeparator(localPoints.earned) } points</p>
               </Box>
 
               <Box className={ st["info-item"] } mt={ 1.5 }>
@@ -81,7 +93,7 @@ export const StickyMenu = ({
                   </span>
                 </p>
 
-                <p className="c-font-14-20 c-font-color-3">Available { HelperService.addNumberSeparator(projectData.points.total - projectData.points.earned) } points</p>
+                <p className="c-font-14-20 c-font-color-3">Available { HelperService.addNumberSeparator(availiablePoints) } points</p>
               </Box>
 
               <Box

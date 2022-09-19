@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -13,7 +13,13 @@ import {
   Scroll,
 } from "@components";
 import { AppContext } from "@context";
-import { TTabs, ILoyaltyProject, ILoyaltyTask, ELoyaltyTaskTitle } from "@models";
+import {
+  TTabs,
+  ILoyaltyProject,
+  ILoyaltyTask,
+  ELoyaltyTaskTitle,
+  ILoyaltyTaskPoints
+} from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
 
@@ -21,14 +27,21 @@ import st from "./tasks.module.css";
 
 type Props = {
   projectData: ILoyaltyProject
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
 export const Tasks = ({
   projectData,
+  localTasksData,
+  localPoints,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
   const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
-
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const tabs = useMemo(() => {
@@ -48,11 +61,31 @@ export const Tasks = ({
 
   const tasks = useMemo(() => {
     if(activeFilter === "All tasks") {
-      return projectData.loyaltyTasks;
+      return localTasksData;
     }
 
-    return projectData.loyaltyTasks.filter(task => task.type === activeFilter);
-  }, [projectData, activeFilter]);
+    return localTasksData.filter(task => (ELoyaltyTaskTitle as any)[task.type] === activeFilter);
+  }, [localTasksData, activeFilter]);
+
+  const tasksList = useMemo(() => {
+    if(!tasks) {
+      return;
+    }
+
+    return tasks.sort((a, b) => {
+      const fa = a.status.toLowerCase();
+      const fb = b.status.toLowerCase();
+
+      if (fa < fb) {
+        return -1;
+      }
+      if (fa > fb) {
+        return 1;
+      }
+
+      return 0;
+    });
+  }, [tasks]);
 
   return (
     <Box component="section" mb={ 5 }>
@@ -85,38 +118,92 @@ export const Tasks = ({
                         onClick={ () => setActiveFilter("All tasks") }
                       >All tasks</li>
 
-                      { projectData.taskTypes.map((type, it) => (
-                        <li
-                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                          key={ it }
-                          onClick={ () => setActiveFilter(type) }
-                        >{ (ELoyaltyTaskTitle as any)[type] }</li>
-                      ) )}
+                      { projectData.taskTypes
+                        .map((type) => (ELoyaltyTaskTitle as any)[type])
+                        .filter((value, index, self) => self.indexOf(value) === index)
+                        .map((type, it) => (
+                          <li
+                            className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                            key={ it }
+                            onClick={ () => setActiveFilter(type) }
+                          >{ type }</li>
+                        ) )
+                      }
                     </ul>
                   </Scroll>
                 </Box>
               ) }
 
               <section className={ st.tasks }>
-                { tasks.map((task: ILoyaltyTask) => {
+                { tasksList && tasksList.map((task: ILoyaltyTask) => {
+                  if(task.type === "fullfiled") {
+                    return (
+                      <QuestionTask
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "suggestion") {
+                    return (
+                      <SuggestionsTask
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
                   if(task.type === "referralLink") {
-                    return <ReferalTask key={ task.id } data={ task } />;
+                    return (
+                      <ReferalTask
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
                   }
 
                   if(task.type === "visitLink") {
-                    return <ReferalTaskLink key={ task.id } data={ task } />;
+                    return (
+                      <ReferalTaskLink
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "followTwitter"
+                  || task.type === "mentionTwitter"
+                  || task.type === "tweetTwitter"
+                  || task.type === "reTweetTwitter") {
+                    return (
+                      <SocialTask
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
                   }
                 })}
-
-                {/* <QuestionTask data={ { s: "2" } } />
-
-                <SocialTask data={ { s: "2" } } />
-
-                <ReferalTask data={ { s: "2" } } />
-
-                <ReferalTaskLink data={ { s: "2" } } />
-
-                <SuggestionsTask data={ { s: "2" } } /> */}
               </section>
             </section>
           ) : (

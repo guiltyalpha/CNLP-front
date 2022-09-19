@@ -6,12 +6,16 @@ import classnames from "classnames";
 import { Icon, TimeStatus, Button, Tooltip } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
 const icons = {
@@ -20,6 +24,7 @@ const icons = {
   expired: "loyalty-ended",
 };
 
+//referal-link
 // {
 //   "title": "Refer a friend – copy and send link to your friend",
 //   "points": 960,
@@ -30,7 +35,11 @@ const icons = {
 // }
 
 export const ReferalTaskLink = ({
-  data
+  data,
+  localTasksData,
+  localPoints,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
@@ -75,7 +84,23 @@ export const ReferalTaskLink = ({
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, {});
+      await postLoyaltyTaskCompleted(data.id, {});
+      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+      item.status = "done";
+
+      setLocalTasksData([
+        ...localTasksData,
+        item
+      ]);
+
+      setLocalPoints(
+        {
+          total: localPoints.total,
+          earned: localPoints.earned + item.points
+        }
+      );
+
       setIsDone(true);
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
