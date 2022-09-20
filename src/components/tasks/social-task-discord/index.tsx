@@ -123,7 +123,6 @@ export const SocialTaskDiscord = ({
     try {
       setIsLoaded(false);
       const { data } = await discordLogin();
-      console.log(data);
 
       window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
       window.addEventListener("storage", async () => {
@@ -132,6 +131,7 @@ export const SocialTaskDiscord = ({
         if(code) {
           await discordToken(code);
           setActiveStatus(2);
+          localStorage.setItem("discordCode", "true");
         }
       }, { once: true });
     } catch (error) {
@@ -142,7 +142,8 @@ export const SocialTaskDiscord = ({
   };
 
   const joinDiscord = () => {
-    console.log("Join flow");
+    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
+    setActiveStatus(3);
   };
 
   const confirmFlow = async () => {

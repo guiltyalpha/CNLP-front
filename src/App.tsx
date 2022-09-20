@@ -163,6 +163,7 @@ export const App = () => {
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
                     <Route path="/twitter/callback" element={ <SocialAuth />} />
+                    <Route path="/discord/callback" element={ <SocialAuth />} />
                     <Route path="/project/:id" element={ <Project /> } />
                     <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />

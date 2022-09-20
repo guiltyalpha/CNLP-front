@@ -156,6 +156,7 @@ export const SocialTaskTwitter = ({
         if(code) {
           await twitterToken(code);
           setActiveStatus(2);
+          localStorage.setItem("twitterCode", "true");
         }
       }, { once: true });
     } catch (error) {
