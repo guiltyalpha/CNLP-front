@@ -58,16 +58,57 @@ export const Loyalty = () => {
       return project.startAt === null || now < projectEndDate;
     });
 
-    return projects.sort((a, b) => {
-      const tb = new Date(b.startAt).getTime();
-      const ta = new Date(a.startAt).getTime();
+    const tba: ILoyaltyProject[] = [];
+    const future: ILoyaltyProject[] = [];
+    const current: ILoyaltyProject[] = [];
 
-      if(tb === 0) {
+    projects.forEach(project => {
+      const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
+
+      if(startAt < now) {
+        current.push(project);
+      }
+
+      if(project.startAt === null) {
+        tba.push(project);
+      }
+
+      if(startAt > now) {
+        future.push(project);
+      }
+    });
+
+    current.sort((a, b) => {
+      const ta = new Date(a.startAt).getTime();
+      const tb = new Date(b.startAt).getTime();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
         return -1;
       }
 
-      return ta - tb;
-    } );
+      return 0;
+    });
+
+    future.sort((a, b) => {
+      const ta = new Date(a.startAt).getTime();
+      const tb = new Date(b.startAt).getTime();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    return [...current, ...future, ...tba];
   }, [loyaltyAllProjects, changeStatus]);
 
   const participatedProjects = useMemo(() => {
@@ -79,7 +120,20 @@ export const Loyalty = () => {
       return now < projectEndDate;
     });
 
-    return projects;
+    return projects.sort((a, b) => {
+      const ta = new Date(a.startAt).getTime();
+      const tb = new Date(b.startAt).getTime();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
   }, [loyaltyParticipatedProjects, changeStatus]);
 
   const previousProjects = useMemo(() => {
