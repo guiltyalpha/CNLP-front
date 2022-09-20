@@ -13,7 +13,7 @@ import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import st from "../tasks.module.css";
 
 interface FormFields {
-  answer: string
+  description: string
   email: string
 }
 
@@ -55,16 +55,18 @@ export const SuggestionsTask = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
   const [isDone, setIsDone] = useState<boolean>(data.status === "done");
-  const [isError, setError] = useState<string>("");
 
-  const sendForm = async (values: FormFields) => {
+  const sendForm = async () => {
     if(!postLoyaltyTaskCompleted) {
       return;
     }
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, {});
+      const res = await postLoyaltyTaskCompleted(data.id, {
+        description: formik.values.description,
+        email: formik.values.email
+      });
 
       const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
       const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -91,12 +93,12 @@ export const SuggestionsTask = ({
   };
 
   const initialValues: FormFields = {
-    answer: "",
+    description: "",
     email: "",
   };
 
   const validationSchema = yup.object({
-    answer: yup.string().trim().required("This field is required"),
+    description: yup.string().trim().required("This field is required"),
     // eslint-disable-next-line no-useless-escape
     email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
   });
@@ -129,12 +131,20 @@ export const SuggestionsTask = ({
       return true;
     }
 
+    if(formik.values.description === "") {
+      return true;
+    }
+
+    if(formik.values.email === "") {
+      return true;
+    }
+
     if(!isLoaded) {
       return true;
     }
 
     return false;
-  }, [isWalletConnected, formik.isValid, isLoaded]);
+  }, [isWalletConnected, formik, isLoaded]);
 
   return (
     <Tooltip
@@ -143,18 +153,6 @@ export const SuggestionsTask = ({
       followCursor
     >
       <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
-        { isError && (
-          <div className={ st.error }>
-            <Icon name="allarm" size="16" />
-
-            <Box
-              component="p"
-              className="c-font-10-16 c-font-color"
-              ml={ .5 }
-            >{ isError }</Box>
-          </div>
-        ) }
-
         <div className={ classnames( st.left ) }>
           <div className={ classnames( st.score, st["score-suggestion"] ) }>
             <Icon
@@ -198,13 +196,13 @@ export const SuggestionsTask = ({
                 <Input
                   className="c-full-width"
                   placeholder="Your answer"
-                  name="answer"
+                  name="description"
                   styles="secondary"
-                  value={ formik.values.answer }
-                  error={ (formik.touched.answer && Boolean(formik.errors.answer)) }
-                  errortext={ formik.errors.answer }
+                  value={ formik.values.description }
+                  error={ (formik.touched.description && Boolean(formik.errors.description)) }
+                  errortext={ formik.errors.description }
                   onChange={ (e) => {
-                    formik.setTouched({ ...formik.touched, answer: true });
+                    formik.setTouched({ ...formik.touched, description: true });
                     formik.handleChange(e);
                   } }
                 />
@@ -238,7 +236,11 @@ export const SuggestionsTask = ({
               </Button>
             </Box>
           ) : (
-            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: Test</p>
+            <>
+              { data.body.answer && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answer }</p> }
+
+              { data.body.email && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { data.body.email }</p> }
+            </>
           ) }
         </section>
 

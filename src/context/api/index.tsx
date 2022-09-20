@@ -58,6 +58,9 @@ export interface IApiContext {
   twitterLogin: () => Promise<AxiosResponse<any>>
   twitterToken: (code: string) => Promise<AxiosResponse<any>>
 
+  discordLogin: () => Promise<AxiosResponse<any>>
+  discordToken: (code: string) => Promise<AxiosResponse<any>>
+
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHeroSectionData[]>>
   getHomePartnersData: () => Promise<AxiosResponse<IPartner[]>>
@@ -238,6 +241,23 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
+  // discord
+  const discordLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("discord/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const discordToken = (code: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("discord/token", { code });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   // Home
   const getHomeProjectsData = (): Promise<AxiosResponse<IProjects[]>> => {
     if(apiHost) {
@@ -409,6 +429,9 @@ export const ApiProvider = ({ children }: any) => {
 
     twitterLogin,
     twitterToken,
+
+    discordLogin,
+    discordToken,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

@@ -19,42 +19,24 @@ type Props = {
 }
 
 const icons = {
-  active: "loyalty-twitter",
+  active: "loyalty-discord",
   done: "loyalty-done",
   expired: "loyalty-ended",
 };
 
-//followTwitter
+
+//joinDiscord
 // {
-//   "title": "Daily quest",
+//   "title": "Join discord",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "followTwitter",
-//   "username": "elonmusk"
+//   "endAt": "2022-09-21T10:40:21.693Z",
+//   "type": "joinDiscord",
+//   "serverId": "1234903157580296192"
+//   "inviteLink": "1234903157580296192"
 // }
 
-//mentionTwitter
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "mentionTwitter",
-//   "username": "elonmusk"
-// }
-
-//reTweet
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "reTweetTwitter",
-//   "tweetId": "1234903157580296192"
-// }
-
-export const SocialTask = ({
+export const SocialTaskDiscord = ({
   data,
   localTasksData,
   localPoints,
@@ -62,16 +44,16 @@ export const SocialTask = ({
   setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
-  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
+  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
+  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
   const [isDone, setIsDone] = useState<boolean>(data.status === "done");
-  const [isError, setError] = useState<string>("");
-  const [activeStatus, setActiveStatus] = useState<number>(localStorage.getItem("twitterCode") ? 2 : 1);
+  const [isError, setIsError] = useState<boolean>(false);
+  const [activeStatus, setActiveStatus] = useState<number>(localStorage.getItem("discordCode") ? 2 : 1);
 
   const status: TStatus = useMemo(() => {
     if(isDone) {
@@ -87,17 +69,9 @@ export const SocialTask = ({
 
   const progress = useMemo(() => {
     const btnTypes: any = {
-      mentionTwitter: {
-        name: "Mention",
-        title: "Mention -",
-      },
-      followTwitter: {
-        name: "Follow",
-        title: "Follow -",
-      },
-      reTweetTwitter: {
-        name: "Re tweet",
-        title: "Re tweet -",
+      joinDiscord: {
+        name: "Join",
+        title: "Join -",
       }
     };
 
@@ -141,20 +115,22 @@ export const SocialTask = ({
     return false;
   }, [isWalletConnected, isLoaded]);
 
-  const loginTwitter = async() => {
-    if(!twitterLogin || !twitterToken) {
+  const loginDiscord = async() => {
+    if(!discordLogin || !discordToken) {
       return;
     }
 
     try {
       setIsLoaded(false);
-      const { data } = await twitterLogin();
-      window.open(data.authorizationUrl, "twitter-auth", "height=700,width=500");
+      const { data } = await discordLogin();
+      console.log(data);
+
+      window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
       window.addEventListener("storage", async () => {
-        const code = localStorage.getItem("twitterCode");
+        const code = localStorage.getItem("discordCode");
 
         if(code) {
-          await twitterToken(code);
+          await discordToken(code);
           setActiveStatus(2);
         }
       }, { once: true });
@@ -165,19 +141,8 @@ export const SocialTask = ({
     }
   };
 
-  const followTwitter = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
-    setActiveStatus(3);
-  };
-
-  const mentionTwitter = () => {
-    window.open(`https://twitter.com/intent/tweet?text=${data.body.mentionUserName}`, "_blank");
-    setActiveStatus(3);
-  };
-
-  const reTweet = () => {
-    window.open(`https://twitter.com/twitter/status/${data.body.tweetId}`, "_blank");
-    setActiveStatus(3);
+  const joinDiscord = () => {
+    console.log("Join flow");
   };
 
   const confirmFlow = async () => {
@@ -186,6 +151,7 @@ export const SocialTask = ({
     }
 
     try {
+      setIsError(false);
       setIsLoaded(false);
       await postLoyaltyTaskCompleted(data.id, {});
 
@@ -208,6 +174,7 @@ export const SocialTask = ({
       setActiveStatus(4);
       setIsDone(true);
     } catch (error) {
+      setIsError(true);
       setActiveStatus(2);
       LoggerService.error("Error during referral task response", error);
     } finally {
@@ -217,25 +184,13 @@ export const SocialTask = ({
 
   const handleClick = () => {
     if(buttonName === "Connect") {
-      loginTwitter();
+      loginDiscord();
 
       return;
     }
 
-    if(buttonName === "Follow") {
-      followTwitter();
-
-      return;
-    }
-
-    if(buttonName === "Mention") {
-      mentionTwitter();
-
-      return;
-    }
-
-    if(buttonName === "Re tweet") {
-      reTweet();
+    if(buttonName === "Join") {
+      joinDiscord();
 
       return;
     }
@@ -250,7 +205,7 @@ export const SocialTask = ({
         placement="top"
         followCursor
       >
-        <section className={ classnames(st.wrapper, st["wrapper-social"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
+        <section className={ classnames(st.wrapper, st["wrapper-social-discord"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
           { isError && (
             <div className={ st.error }>
               <Icon name="allarm" size="16" />
@@ -264,7 +219,7 @@ export const SocialTask = ({
           ) }
 
           <div className={ classnames( st.left ) }>
-            <div className={ classnames( st.score, st["score-social"] ) }>
+            <div className={ classnames( st.score, st["score-social-discord"] ) }>
               <Icon
                 name={ icons[status] }
                 size="64"
@@ -293,7 +248,7 @@ export const SocialTask = ({
               { progress.map(step => (
                 <li
                   className={ classnames(st.step, { [st["step-active"]]: step.status === "active" }, "c-font-10-13") }
-                  style={ { color: step.status === "done" ? "var(--tasks-social-text-color)" : "" } }
+                  style={ { color: step.status === "done" ? "var(--tasks-social-discord-text-color)" : "" } }
                   key={ step.id }
                 >{ step.title }</li>
               )) }
@@ -314,9 +269,9 @@ export const SocialTask = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st["twitter"]]: true }) }>
+                  <div className={ classnames(st["button-content"], { [st.discord]: true }) }>
                     <Icon
-                      name="twitter"
+                      name="discord"
                       size="16"
                     />
 
@@ -332,7 +287,7 @@ export const SocialTask = ({
               dateStart={ data.startAt }
               dateEnd={ data.endAt }
               done={ status === "done" }
-              color="var(--tasks-social-text-color)"
+              color="var(--tasks-social-discord-text-color)"
               colorfull={ true }
               onComplete={ () => {
                 setIsExpired(true);

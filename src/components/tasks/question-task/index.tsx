@@ -32,12 +32,12 @@ const icons = {
 
 //fullfield
 // {
-//   "title": "Fullfiled task",
+//   "title": "Fulfilled task",
 //   "description": "test task",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "fullfiled",
+//   "type": "fulfilled",
 //   "answers": ["test1", "test2"]
 // }
 
@@ -55,7 +55,7 @@ export const QuestionTask = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
   const [isDone, setIsDone] = useState<boolean>(data.status === "done");
-  const [isError, setError] = useState<string>("");
+  const [isError, setIsError] = useState<boolean>(false);
 
   const sendForm = async (values: FormFields) => {
     if(!postLoyaltyTaskCompleted) {
@@ -64,7 +64,8 @@ export const QuestionTask = ({
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, {});
+      const res = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
+      console.log(res);
 
       const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
       const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -84,6 +85,7 @@ export const QuestionTask = ({
 
       setIsDone(true);
     } catch (error) {
+      setIsError(true);
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
@@ -126,12 +128,16 @@ export const QuestionTask = ({
       return true;
     }
 
+    if(formik.values.answer === "") {
+      return true;
+    }
+
     if(!isLoaded) {
       return true;
     }
 
     return false;
-  }, [isWalletConnected, formik.isValid, isLoaded]);
+  }, [isWalletConnected, formik, isLoaded]);
 
   return (
     <Tooltip
@@ -148,7 +154,7 @@ export const QuestionTask = ({
               component="p"
               className="c-font-10-16 c-font-color"
               ml={ .5 }
-            >{ isError }</Box>
+            >Your answer <span className="c-fw-700">{ formik.values.answer }</span> is incorrect, try again</Box>
           </div>
         ) }
 
@@ -201,6 +207,10 @@ export const QuestionTask = ({
                   error={ (formik.touched.answer && Boolean(formik.errors.answer)) }
                   errortext={ formik.errors.answer }
                   onChange={ (e) => {
+                    if(isError) {
+                      setIsError(false);
+                    }
+
                     formik.setTouched({ ...formik.touched, answer: true });
                     formik.handleChange(e);
                   } }

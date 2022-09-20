@@ -45,6 +45,7 @@ export const ReferalTask = ({
 
   const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
   const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
   const status: TStatus = useMemo(() => {
     if(isDone) {
@@ -59,12 +60,12 @@ export const ReferalTask = ({
   }, [data, isDone, isExpired]);
 
   const buttonName = useMemo(() => {
-    if(isDone) {
+    if(isPreDone) {
       return "Copied";
     }
 
     return "Copy link";
-  }, [isDone]);
+  }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
     if(!isWalletConnected) {
@@ -81,19 +82,23 @@ export const ReferalTask = ({
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
     item.status = "done";
 
-    setLocalTasksData([
-      ...localTasksData,
-      item
-    ]);
+    setIsPreDone(true);
 
-    setLocalPoints(
-      {
-        total: localPoints.total,
-        earned: localPoints.earned + item.points
-      }
-    );
+    setTimeout(() => {
+      setLocalTasksData([
+        ...localTasksData,
+        item
+      ]);
 
-    setIsDone(true);
+      setLocalPoints(
+        {
+          total: localPoints.total,
+          earned: localPoints.earned + item.points
+        }
+      );
+
+      setIsDone(true);
+    }, 5000);
   };
 
   return (

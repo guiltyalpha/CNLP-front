@@ -5,7 +5,8 @@ import { Box } from "@mui/material";
 
 import {
   QuestionTask,
-  SocialTask,
+  SocialTaskTwitter,
+  SocialTaskDiscord,
   SuggestionsTask,
   ReferalTask,
   ReferalTaskLink,
@@ -136,7 +137,7 @@ export const Tasks = ({
 
               <section className={ st.tasks }>
                 { tasksList && tasksList.map((task: ILoyaltyTask) => {
-                  if(task.type === "fullfiled") {
+                  if(task.type === "fulfilled") {
                     return (
                       <QuestionTask
                         key={ task.id }
@@ -193,7 +194,20 @@ export const Tasks = ({
                   || task.type === "tweetTwitter"
                   || task.type === "reTweetTwitter") {
                     return (
-                      <SocialTask
+                      <SocialTaskTwitter
+                        key={ task.id }
+                        data={ task }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "joinDiscord") {
+                    return (
+                      <SocialTaskDiscord
                         key={ task.id }
                         data={ task }
                         localTasksData={ localTasksData }
