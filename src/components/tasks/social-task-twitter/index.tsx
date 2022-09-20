@@ -110,6 +110,10 @@ export const SocialTaskTwitter = ({
         name: "Retweet",
         title: "Retweet -",
       },
+      tweetTwitter: {
+        name: "Tweet",
+        title: "Tweet -",
+      }
     };
 
     const steps = [
