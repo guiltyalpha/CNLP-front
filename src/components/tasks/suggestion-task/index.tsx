@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
@@ -53,8 +53,13 @@ export const SuggestionsTask = ({
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
-  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired");
+  }, [data]);
 
   const sendForm = async () => {
     if(!postLoyaltyTaskCompleted) {
@@ -111,16 +116,16 @@ export const SuggestionsTask = ({
   });
 
   const status: TStatus = useMemo(() => {
-    if(isDone || data.status === "done") {
+    if(isDone) {
       return "done";
     }
 
-    if(isExpired || data.status === "expired") {
+    if(isExpired) {
       return "expired";
     }
 
     return "active";
-  }, [data, isDone, isExpired]);
+  }, [isDone, isExpired]);
 
   const isDisabled = useMemo(() => {
     if(!isWalletConnected) {

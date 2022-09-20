@@ -73,19 +73,20 @@ export const Tasks = ({
       return;
     }
 
-    return tasks.sort((a, b) => {
-      const fa = a.status.toLowerCase();
-      const fb = b.status.toLowerCase();
+    // return tasks.sort((a, b) => {
+    //   const fa = a.status.toLowerCase();
+    //   const fb = b.status.toLowerCase();
 
-      if (fa < fb) {
-        return -1;
-      }
-      if (fa > fb) {
-        return 1;
-      }
+    //   if (fa < fb) {
+    //     return -1;
+    //   }
+    //   if (fa > fb) {
+    //     return 1;
+    //   }
 
-      return 0;
-    });
+    //   return 0;
+    // });
+    return tasks;
   }, [tasks]);
 
   return (

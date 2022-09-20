@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
@@ -50,26 +50,33 @@ export const SocialTaskDiscord = ({
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
-  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
-  const [activeStatus, setActiveStatus] = useState<number>(localStorage.getItem("discordCode") ? 2 : 1);
+  const [activeStatus, setActiveStatus] = useState<number>(1);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired");
+
+    if(data.status === "done" || data.status === "expired") {
+      setActiveStatus(4);
+    } else {
+      setActiveStatus(localStorage.getItem("discordCode") ? 2 : 1);
+    }
+  }, [data]);
 
   const status: TStatus = useMemo(() => {
-    if(isDone || data.status === "done") {
-      setActiveStatus(4);
-
+    if(isDone) {
       return "done";
     }
 
-    if(isExpired || data.status === "expired") {
-      setActiveStatus(4);
-
+    if(isExpired) {
       return "expired";
     }
 
     return "active";
-  }, [data, isDone, isExpired]);
+  }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
     const btnTypes: any = {
