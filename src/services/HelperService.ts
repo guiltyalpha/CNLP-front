@@ -2,6 +2,7 @@
 import { BigNumberish } from "@ethersproject/bignumber";
 import useTheme from "@mui/material/styles/useTheme";
 import useMediaQuery from "@mui/material/useMediaQuery";
+import { DateTime } from "luxon";
 
 import { INetwork, IGroupedProjects, IProjects } from "@models";
 
@@ -44,16 +45,16 @@ export class HelperService {
   public static sortProjects(projects: IGroupedProjects): IGroupedProjects {
     const { liveProjects, previousProjects, upcomingProjects } = projects;
 
-    liveProjects.sort((a, b) => new Date(b.projectStartAt).getTime() - new Date(a.projectStartAt).getTime());
+    liveProjects.sort((a, b) => DateTime.fromISO(b.projectStartAt).toUnixInteger() - DateTime.fromISO(a.projectStartAt).toUnixInteger());
     upcomingProjects.sort((a, b) => {
       if (a.projectStartAt && b.projectStartAt) {
-        return new Date(a.projectStartAt).getTime() - new Date(b.projectStartAt).getTime();
+        return DateTime.fromISO(a.projectStartAt).toUnixInteger() - DateTime.fromISO(b.projectStartAt).toUnixInteger();
       }
 
       return 1;
     });
 
-    previousProjects.sort((a, b) => new Date(b.projectStartAt).getTime() - new Date(a.projectStartAt).getTime());
+    previousProjects.sort((a, b) => DateTime.fromISO(b.projectStartAt).toUnixInteger() - DateTime.fromISO(a.projectStartAt).toUnixInteger());
 
     return {
       liveProjects,

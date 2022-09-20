@@ -55,7 +55,7 @@ export const Loyalty = () => {
     const projects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return project.startAt === null || now < projectEndDate;
+      return project.startAt === null || now <= projectEndDate;
     });
 
     const tba: ILoyaltyProject[] = [];
@@ -65,7 +65,7 @@ export const Loyalty = () => {
     projects.forEach(project => {
       const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
 
-      if(startAt < now) {
+      if(startAt <= now) {
         current.push(project);
       }
 
@@ -73,14 +73,14 @@ export const Loyalty = () => {
         tba.push(project);
       }
 
-      if(startAt > now) {
+      if(startAt >= now) {
         future.push(project);
       }
     });
 
     current.sort((a, b) => {
-      const ta = new Date(a.startAt).getTime();
-      const tb = new Date(b.startAt).getTime();
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
 
       if (ta > tb) {
         return 1;
@@ -94,8 +94,8 @@ export const Loyalty = () => {
     });
 
     future.sort((a, b) => {
-      const ta = new Date(a.startAt).getTime();
-      const tb = new Date(b.startAt).getTime();
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
 
       if (ta > tb) {
         return 1;
@@ -121,8 +121,8 @@ export const Loyalty = () => {
     });
 
     return projects.sort((a, b) => {
-      const ta = new Date(a.startAt).getTime();
-      const tb = new Date(b.startAt).getTime();
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
 
       if (ta > tb) {
         return 1;
@@ -142,13 +142,20 @@ export const Loyalty = () => {
     const participatedProjects = loyaltyParticipatedProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
+      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const activeProjects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
+      // console.group(project.projectName);
+      // console.log(now > projectEndDate);
+      // console.log(project.tasks.total === project.tasks.done && project.tasks.done > 0);
+      // console.log("now: ", now);
+      // console.log("end: ", projectEndDate);
+      // console.groupEnd();
+
+      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const previousProjects = [...activeProjects, ...participatedProjects];

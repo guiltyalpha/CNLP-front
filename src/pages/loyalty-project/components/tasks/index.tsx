@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { DateTime } from "luxon";
 
 import {
   QuestionTask,
@@ -104,8 +105,8 @@ export const Tasks = ({
     });
 
     active.sort((a, b) => {
-      const ta = new Date(a.startAt).getTime();
-      const tb = new Date(b.startAt).getTime();
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
 
       if (ta > tb) {
         return 1;
