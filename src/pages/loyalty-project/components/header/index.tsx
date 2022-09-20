@@ -66,7 +66,7 @@ export const Header = ({
       ) }
 
       { projectData.projectDescription && (
-        <Markdown bucket={ projectData.bucket }>{ HelperService.parseMd(projectData.projectDescription) }</Markdown>
+        <Markdown>{ HelperService.parseMd(projectData.projectDescription) }</Markdown>
       ) }
     </header>
   );
