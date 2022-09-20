@@ -17,6 +17,7 @@ import {
   PrivacyPolicy,
   Whitelisting,
   OnlineEvent,
+  SocialAuth,
   Shortener,
   Dashboard,
   NotFound,
@@ -161,6 +162,8 @@ export const App = () => {
                 <div className={ st["pages-wrapper"] }>
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
+                    <Route path="/twitter/callback" element={ <SocialAuth />} />
+                    <Route path="/discord/callback" element={ <SocialAuth />} />
                     <Route path="/project/:id" element={ <Project /> } />
                     <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />

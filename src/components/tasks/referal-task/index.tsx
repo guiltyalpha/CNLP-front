@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
@@ -6,12 +6,16 @@ import classnames from "classnames";
 import { Icon, TimeStatus, Button, Tooltip } from "@components";
 import { HelperService } from "@services";
 import { AppContext } from "@context";
-import { TStatus } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
 const icons = {
@@ -20,6 +24,7 @@ const icons = {
   expired: "loyalty-ended",
 };
 
+//referal-task
 // {
 //   "title": "Visit Projectnamesite.com and get 960 points",
 //   "points": 960,
@@ -30,12 +35,22 @@ const icons = {
 // }
 
 export const ReferalTask = ({
-  data
+  data,
+  localTasksData,
+  localPoints,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
-  const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
-  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
+  const [isPreDone, setIsPreDone] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired");
+  }, [data]);
 
   const status: TStatus = useMemo(() => {
     if(isDone) {
@@ -47,15 +62,15 @@ export const ReferalTask = ({
     }
 
     return "active";
-  }, [data, isDone, isExpired]);
+  }, [isDone, isExpired]);
 
   const buttonName = useMemo(() => {
-    if(isDone) {
+    if(isPreDone) {
       return "Copied";
     }
 
     return "Copy link";
-  }, [isDone]);
+  }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
     if(!isWalletConnected) {
@@ -67,7 +82,28 @@ export const ReferalTask = ({
 
   const handleClick = () => {
     navigator.clipboard.writeText(data.body.redirectLink);
-    setIsDone(true);
+
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "done";
+
+    setIsPreDone(true);
+
+    setTimeout(() => {
+      setLocalTasksData([
+        ...localTasksData,
+        item
+      ]);
+
+      setLocalPoints(
+        {
+          total: localPoints.total,
+          earned: localPoints.earned + item.points
+        }
+      );
+
+      setIsDone(true);
+    }, 5000);
   };
 
   return (

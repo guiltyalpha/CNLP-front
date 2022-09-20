@@ -55,6 +55,12 @@ export interface IApiContext {
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
 
+  twitterLogin: () => Promise<AxiosResponse<any>>
+  twitterToken: (code: string) => Promise<AxiosResponse<any>>
+
+  discordLogin: () => Promise<AxiosResponse<any>>
+  discordToken: (code: string) => Promise<AxiosResponse<any>>
+
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHeroSectionData[]>>
   getHomePartnersData: () => Promise<AxiosResponse<IPartner[]>>
@@ -212,7 +218,41 @@ export const ApiProvider = ({ children }: any) => {
 
   const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post(`loyalty-tasks/${id}/completed`, data);
+      return apiHost.post(`loyalty/loyalty-tasks/${id}/completed`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // twitter
+  const twitterLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("twitter/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const twitterToken = (code: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("twitter/token", { code });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // discord
+  const discordLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("discord/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const discordToken = (code: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("discord/token", { code });
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -386,6 +426,12 @@ export const ApiProvider = ({ children }: any) => {
     getLoyaltyData,
     getLoyaltyEventData,
     postLoyaltyTaskCompleted,
+
+    twitterLogin,
+    twitterToken,
+
+    discordLogin,
+    discordToken,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

@@ -1,6 +1,11 @@
-export type TLoyaltyTaskType = "visitLink" | "referralLink" | "fullfiled";
+export type TLoyaltyTaskType = "visitLink" | "referralLink" | "fulfilled" | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired";
+
+export interface ILoyaltyTaskPoints {
+  total: number
+  earned: number
+}
 
 export interface ILoyaltyTask {
   id: number
@@ -15,22 +20,30 @@ export interface ILoyaltyTask {
   body: {
     link?: string
     redirectLink?: string
+    mentionUserId?: string
+    mentionUserName?: string
     answer?: string
   }
 }
 
 export enum ELoyaltyTaskTitle {
-  "fullfiled" = "quest",
+  "fulfilled" = "Quest",
   "visitLink" = "Visit site",
-  "referralLink" = "Refer friend"
+  "referralLink" = "Refer friend",
+  "suggestion" = "Suggestions",
+  "followTwitter" = "Social interaction",
+  "mentionTwitter" = "Social interaction",
+  "tweetTwitter" = "Social interaction",
+  "reTweetTwitter" = "Social interaction",
+  "joinDiscord" = "Social interaction",
 }
 
 export enum ELoyaltyTaskSize {
-  "fullfiled" = 58,
-  "suggestion" = 90,
-  "socialInteraction" = 125,
-  "referralLink" = 90,
-  "visitLink" = 70,
+  "Quest" = 58,
+  "Suggestions" = 93,
+  "Social interaction" = 125,
+  "Refer friend" = 90,
+  "Visit site" = 70,
 }
 
 export interface ILoyaltyProjects {
@@ -56,10 +69,7 @@ export interface ILoyaltyProject {
     total: number
     done: number
   }
-  points: {
-    total: number
-    earned: number
-  }
+  points: ILoyaltyTaskPoints
 }
 
 export interface IScore {

@@ -1,14 +1,14 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
-import { Box } from "@mui/system";
-import classnames from "classnames";
 import { FormikProps, useFormik } from "formik";
+import classnames from "classnames";
+import { Box } from "@mui/system";
 import * as yup from "yup";
 
 import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
@@ -18,6 +18,10 @@ interface FormFields {
 
 type Props = {
   data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
 const icons = {
@@ -26,18 +30,23 @@ const icons = {
   expired: "loyalty-ended",
 };
 
+//fullfield
 // {
-//   "title": "Daily quest",
-//   "description": "Sunc ultricies dictum orci, sit amet scelerisque odio inter?",
+//   "title": "Fulfilled task",
+//   "description": "test task",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "fullfiled",
-//   "answers": ["1", "2", "5"]
+//   "type": "fulfilled",
+//   "answers": ["test1", "test2"]
 // }
 
 export const QuestionTask = ({
-  data
+  data,
+  localTasksData,
+  localPoints,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
@@ -46,7 +55,24 @@ export const QuestionTask = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
   const [isDone, setIsDone] = useState<boolean>(data.status === "done");
-  const [isError, setError] = useState<boolean>(false);
+  const [isError, setIsError] = useState<boolean>(false);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired");
+  }, [data]);
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    return "active";
+  }, [isDone, isExpired]);
 
   const sendForm = async (values: FormFields) => {
     if(!postLoyaltyTaskCompleted) {
@@ -55,9 +81,27 @@ export const QuestionTask = ({
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, {});
+      const res = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
+
+      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+      item.status = "done";
+
+      setLocalTasksData([
+        ...localTasksData,
+        item
+      ]);
+
+      setLocalPoints(
+        {
+          total: localPoints.total,
+          earned: localPoints.earned + item.points
+        }
+      );
+
       setIsDone(true);
     } catch (error) {
+      setIsError(true);
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
@@ -79,18 +123,6 @@ export const QuestionTask = ({
     onSubmit: sendForm,
   });
 
-  const status: TStatus = useMemo(() => {
-    if(isDone) {
-      return "done";
-    }
-
-    if(isExpired) {
-      return "expired";
-    }
-
-    return "active";
-  }, [data, isDone, isExpired]);
-
   const isDisabled = useMemo(() => {
     if(!isWalletConnected) {
       return true;
@@ -100,8 +132,16 @@ export const QuestionTask = ({
       return true;
     }
 
+    if(formik.values.answer === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
     return false;
-  }, [isWalletConnected, !formik.isValid]);
+  }, [isWalletConnected, formik, isLoaded]);
 
   return (
     <Tooltip
@@ -110,6 +150,18 @@ export const QuestionTask = ({
       followCursor
     >
       <section className={ classnames(st.wrapper, st["wrapper-question"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
+        { isError && (
+          <div className={ st.error }>
+            <Icon name="allarm" size="16" />
+
+            <Box
+              component="p"
+              className="c-font-10-16 c-font-color"
+              ml={ .5 }
+            >Your answer <span className="c-fw-700">{ formik.values.answer }</span> is incorrect, try again</Box>
+          </div>
+        ) }
+
         <div className={ classnames( st.left ) }>
           <div className={ classnames( st.score, st["score-question"] ) }>
             <Icon
@@ -136,7 +188,7 @@ export const QuestionTask = ({
         <section className={ st.content }>
           <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-          <p className="c-font-14-18 c-font-color">{ data.description }</p>
+          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
 
           { status === "active" && (
             <Box
@@ -159,6 +211,10 @@ export const QuestionTask = ({
                   error={ (formik.touched.answer && Boolean(formik.errors.answer)) }
                   errortext={ formik.errors.answer }
                   onChange={ (e) => {
+                    if(isError) {
+                      setIsError(false);
+                    }
+
                     formik.setTouched({ ...formik.touched, answer: true });
                     formik.handleChange(e);
                   } }
@@ -170,7 +226,7 @@ export const QuestionTask = ({
                 style="task"
                 size="task"
                 type="submit"
-                loading={ false }
+                loading={ !isLoaded }
                 disabled={ isDisabled }
               >
                 Send
@@ -178,8 +234,8 @@ export const QuestionTask = ({
             </Box>
           ) }
 
-          { (status === "done" || status === "expired") && (
-            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answer }</p>
+          { (status === "done" || status === "expired") && data.body.answers && (
+            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answers.length > 1 ? data.body.answers.join(", ") : data.body.answers[0] }</p>
           ) }
         </section>
 

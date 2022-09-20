@@ -397,8 +397,10 @@
   --tasks-block-background-color: transparent;
   --tasks-question-background: radial-gradient(77.38% 100% at 50% 100%, #2a1f42 0%, #171a1b 89.58%);
   --tasks-question-text-color: #573a95;
-  --tasks-social-background: radial-gradient(77.38% 100% at 50% 100%, #124353 0%, #171a1b 89.58%);
-  --tasks-social-text-color: #0b6481;
+  --tasks-social-twitter-background: radial-gradient(77.38% 100% at 50% 100%, #124353 0%, #171a1b 89.58%);
+  --tasks-social-twitter-text-color: #0b6481;
+  --tasks-social-discord-background: radial-gradient(77.38% 100% at 50% 100%, #23285f 0%, #171a1b 89.58%);
+  --tasks-social-discord-text-color: #5865f2;
   --tasks-referal-background: radial-gradient(77.38% 100% at 50% 100%, #452208 0%, #1b1917 89.58%);
   --tasks-referal-text-color: #7c3b0c;
   --tasks-referal-link-background: radial-gradient(77.38% 100% at 50% 100%, #2e420f 0%, #171a1b 89.58%);
