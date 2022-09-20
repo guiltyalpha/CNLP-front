@@ -148,13 +148,6 @@ export const Loyalty = () => {
     const activeProjects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      // console.group(project.projectName);
-      // console.log(now > projectEndDate);
-      // console.log(project.tasks.total === project.tasks.done && project.tasks.done > 0);
-      // console.log("now: ", now);
-      // console.log("end: ", projectEndDate);
-      // console.groupEnd();
-
       return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
