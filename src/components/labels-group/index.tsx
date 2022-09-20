@@ -56,7 +56,7 @@ export const LabelsGroup = ({
     <>
       { type === "slice" && (
         <div
-          className={ st.wrapper }
+          className={ classNames(st.wrapper, st.slice) }
           ref={ ref }
         >
           <div className={ st.labels }>

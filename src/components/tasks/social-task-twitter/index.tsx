@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
@@ -74,11 +74,13 @@ export const SocialTaskTwitter = ({
   const [activeStatus, setActiveStatus] = useState<number>(localStorage.getItem("twitterCode") ? 2 : 1);
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if(isDone || data.status === "done") {
+      setActiveStatus(4);
+
       return "done";
     }
 
-    if(isExpired) {
+    if(isExpired || data.status === "expired") {
       return "expired";
     }
 

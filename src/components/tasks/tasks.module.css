@@ -34,6 +34,7 @@
 
 .wrapper-question.done,
 .wrapper-social-twitter.done,
+.wrapper-social-discord.done,
 .wrapper-referal.done,
 .wrapper-referal-link.done,
 .wrapper-suggestion.done {
@@ -46,6 +47,10 @@
 
 .wrapper-social-twitter.done {
   border: 1px solid var(--tasks-social-twitter-text-color);
+}
+
+.wrapper-social-discord.done {
+  border: 1px solid var(--tasks-social-discord-text-color);
 }
 
 .wrapper-referal.done {

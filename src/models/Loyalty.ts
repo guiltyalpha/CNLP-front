@@ -40,7 +40,7 @@ export enum ELoyaltyTaskTitle {
 
 export enum ELoyaltyTaskSize {
   "Quest" = 58,
-  "Suggestions" = 90,
+  "Suggestions" = 93,
   "Social interaction" = 125,
   "Refer friend" = 90,
   "Visit site" = 70,

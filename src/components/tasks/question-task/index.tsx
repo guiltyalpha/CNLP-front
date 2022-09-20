@@ -65,7 +65,6 @@ export const QuestionTask = ({
     try {
       setIsLoaded(false);
       const res = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
-      console.log(res);
 
       const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
       const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -108,11 +107,11 @@ export const QuestionTask = ({
   });
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if(isDone || data.status === "done") {
       return "done";
     }
 
-    if(isExpired) {
+    if(isExpired || data.status === "expired") {
       return "expired";
     }
 

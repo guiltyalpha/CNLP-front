@@ -48,11 +48,11 @@ export const ReferalTask = ({
   const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if(isDone || data.status === "done") {
       return "done";
     }
 
-    if(isExpired) {
+    if(isExpired || data.status === "expired") {
       return "expired";
     }
 

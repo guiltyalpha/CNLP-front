@@ -56,11 +56,15 @@ export const SocialTaskDiscord = ({
   const [activeStatus, setActiveStatus] = useState<number>(localStorage.getItem("discordCode") ? 2 : 1);
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if(isDone || data.status === "done") {
+      setActiveStatus(4);
+
       return "done";
     }
 
-    if(isExpired) {
+    if(isExpired || data.status === "expired") {
+      setActiveStatus(4);
+
       return "expired";
     }
 
@@ -142,7 +146,7 @@ export const SocialTaskDiscord = ({
   };
 
   const joinDiscord = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
+    window.open(data.body.inviteLink, "_blank");
     setActiveStatus(3);
   };
 

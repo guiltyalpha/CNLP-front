@@ -99,7 +99,12 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const disconnectWallet = () => {
+    if(!updateBearer) {
+      return;
+    }
+
     disconnect();
+    updateBearer("");
     setIsWalletConnected(false);
   };
 
