@@ -73,20 +73,64 @@ export const Tasks = ({
       return;
     }
 
-    // return tasks.sort((a, b) => {
-    //   const fa = a.status.toLowerCase();
-    //   const fb = b.status.toLowerCase();
+    const expired: ILoyaltyTask[] = [];
+    const active: ILoyaltyTask[] = [];
+    const done: ILoyaltyTask[] = [];
 
-    //   if (fa < fb) {
-    //     return -1;
-    //   }
-    //   if (fa > fb) {
-    //     return 1;
-    //   }
+    tasks.forEach((task: ILoyaltyTask) => {
+      if(task.status === "active") {
+        active.push(task);
+      }
 
-    //   return 0;
-    // });
-    return tasks;
+      if(task.status === "done") {
+        done.push(task);
+      }
+
+      if(task.status === "expired") {
+        expired.push(task);
+      }
+    });
+
+    expired.sort((a, b) => {
+      if ((ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]) {
+        return 1;
+      }
+
+      if ((ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    active.sort((a, b) => {
+      const ta = new Date(a.startAt).getTime();
+      const tb = new Date(b.startAt).getTime();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    done.sort((a, b) => {
+      if ((ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]) {
+        return 1;
+      }
+
+      if ((ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    return [...active, ...done, ...expired];
   }, [tasks]);
 
   return (
