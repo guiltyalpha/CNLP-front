@@ -152,8 +152,8 @@ export const ReferalTask = ({
               >
                 <div className={ classnames(st["button-content"]) }>
                   <Icon
-                    name={ !isDone ? "link" : "check-mark" }
-                    size={ !isDone ? "16" : "12" }
+                    name={ !isPreDone ? "link" : "check-mark" }
+                    size={ !isPreDone ? "16" : "12" }
                   />
 
                   <span className={ st["button-text"]}>{ buttonName }</span>
