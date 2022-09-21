@@ -83,26 +83,10 @@ export const ReferalTask = ({
   const handleClick = () => {
     navigator.clipboard.writeText(data.body.redirectLink);
 
-    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
-    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "done";
-
     setIsPreDone(true);
 
     setTimeout(() => {
-      setLocalTasksData([
-        ...localTasksData,
-        item
-      ]);
-
-      setLocalPoints(
-        {
-          total: localPoints.total,
-          earned: localPoints.earned + item.points
-        }
-      );
-
-      setIsDone(true);
+      setIsPreDone(false);
     }, 5000);
   };
 
