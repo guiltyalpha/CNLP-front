@@ -232,7 +232,8 @@
   }
 
   .timer {
-    top: 12px;
+    top: 6px;
+    right: 6px;
   }
 }
 

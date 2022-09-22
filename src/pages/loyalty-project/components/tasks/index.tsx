@@ -24,6 +24,7 @@ import {
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
+import { Scoreboard } from "../scoreboard";
 
 import st from "./tasks.module.css";
 
@@ -156,7 +157,7 @@ export const Tasks = ({
                 <Box
                   className={ classnames(st["filter-wrapper"], "c-user-select-none") }
                   component="section"
-                  mb={ 3 }
+                  mb={ 3 } mx={ { xs: 2, sm: 0 } }
                 >
                   <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
                     <ul className={ st.filter }>
@@ -273,7 +274,7 @@ export const Tasks = ({
       ) }
 
       { activeTab === "Scoreboard" && (
-        <p className="c-font-16-20 c-font-color">Scoreboard</p>
+        <Scoreboard />
       ) }
     </Box>
   );

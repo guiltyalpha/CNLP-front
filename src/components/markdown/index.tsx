@@ -17,7 +17,13 @@ export const Markdown = ({
   const customImageBlock = ({ src, alt }: any): ReactElement => {
     const fullUrl = `${process.env.REACT_APP_S3_BUCKET}/${ src }`;
 
-    return <Image src={ fullUrl } isBackground={ false } alt={ alt }/>;
+    return (
+      <img
+        className="lazyload"
+        src={ fullUrl }
+        alt={ alt }
+      />
+    );
   };
 
   const customSection = ({ className, children }: any) => {
