@@ -171,6 +171,9 @@ export const SocialTaskDiscord = ({
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
+        item.body = {
+          completedAt: (socialData as any).success.body.completedAt,
+        };
 
         setLocalTasksData([
           ...localTasksData,
