@@ -106,8 +106,8 @@ export const Tasks = ({
     });
 
     active.sort((a, b) => {
-      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
-      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
+      const ta = a.startAt ? DateTime.fromISO(a.startAt).toUnixInteger() : NaN;
+      const tb = b.startAt ? DateTime.fromISO(b.startAt).toUnixInteger() : NaN;
 
       if (ta > tb) {
         return 1;
@@ -136,7 +136,7 @@ export const Tasks = ({
   }, [tasks]);
 
   return (
-    <Box component="section" mb={ 5 }>
+    <Box component="section">
       <Box component="section" mb={ 3 }>
         <Tabs
           activeTab={ activeTab }

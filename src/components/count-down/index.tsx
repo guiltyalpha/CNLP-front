@@ -5,7 +5,7 @@ const renderer = ({ formatted }: any) => {
 };
 
 type Props = {
-  date: number | string
+  date: string | number | null | undefined
   color?: string
   onComplete: () => void
 }

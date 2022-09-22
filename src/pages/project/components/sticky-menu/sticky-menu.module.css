@@ -135,12 +135,25 @@
 
 @media (min-width: 768px) {
   .wrapper {
-    width: 236px;
+    width: calc(50% - 6px);
+    max-width: 236px;
   }
 
   .wrapper.sticky {
-    width: 40vw;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    width: 236;
+  }
+
+  .wrapper.sticky {
+    position: sticky;
+    top: 40px;
+    width: 35vw;
     max-width: 350px;
-    min-width: 263px;
+    min-width: 236px;
   }
 }

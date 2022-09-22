@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, useRef } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
-import { isDesktop, isMobile } from "react-device-detect";
+import { isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
@@ -267,28 +267,6 @@ export const Project = () => {
       endSale: `${ endAtDate } UTC`,
     };
   }, [projectData]);
-
-  const isProject = useMemo(() => {
-    if(!projectData || !projectData.project.sales) {
-      return false;
-    }
-
-    return projectData.project?.showStickyMenu && projectData.project.sales.length === 1;
-  }, [
-    projectData,
-    isDesktop,
-  ]);
-
-  const isProjects = useMemo(() => {
-    if(!projectData || !projectData.project.sales) {
-      return false;
-    }
-
-    return projectData.project.sales.length > 1 || projectData.project.sales.length === 0 || !projectData.project?.showStickyMenu;
-  }, [
-    projectData,
-    isDesktop,
-  ]);
 
   const isLoading = useMemo(() => {
     if(switchNetworkLoading) {
@@ -569,117 +547,22 @@ export const Project = () => {
         <>
           { isError && <Navigate to="/404" /> }
 
-          { isDesktop && projectData && (
-            <>
-              { isProject && !isError && (
-                <Box
-                  className={ classnames(st.container, "c-wrap") }
-                  mt={ 5 }
-                >
-                  { projectData && (
-                    <section className={ st["info-wrapper"] }>
-                      <Header projectData={ projectData }/>
-
-                      <Box mt={ { xs: 2, sm: 5 } }>
-                        <Footer projectData={ projectData }/>
-                      </Box>
-                    </section>
-                  ) }
-
-                  { projectData.project.sales && saleData && (
-                    <section className={ st.sticky }>
-                      <div className={ st["sticky-content"]}>
-                        <StickyMenu
-                          isUserApplied={ isUserApplied }
-                          isPreWhitelist={ isPreWhitelist }
-                          isWhitelist={ isWhitelist }
-                          isPostWhitelist={ isPostWhitelist }
-                          isSale={ isSale }
-                          isSaleEnded={ isSaleEnded }
-                          isSubscribeAbsent={ isSubscribeAbsent }
-                          saleData={ saleData }
-                          isLoading={ isLoading }
-                          projectLinkTitle={ id }
-                          project={ projectData.project }
-                          projectContract={ projectContract }
-                          sale={ projectData.project.sales[0] }
-                          image={ false }
-                          sticky={ true }
-                          tokenInfo={ tokenInfo }
-                          approveLoading={ approveLoading }
-                          approveToken={ handleApproveToken }
-                          switchNetwork={ switchNetwork }
-                          connectWallet={ connectWallet }
-                        />
-                      </div>
-                    </section>
-                  ) }
-                </Box>
-              ) }
-
-              { isProjects && !isError && (
-                <Box
-                  className={ classnames(st.container) }
-                  sx={ { flexDirection: "column" } }
-                  mt={ 5 }
-                >
-                  <div className="c-wrap-2">
-                    <Header projectData={ projectData }/>
-                  </div>
-
-                  { projectData.project?.sales.length > 0 && projectData.project?.showStickyMenu && (
-                    <div className={ classnames( st.items, "c-wrap-3") }>
-                      { projectData.project.sales.map((sale) => (
-                        <StickyMenu
-                          key={ sale.id }
-                          isUserApplied={ isUserApplied }
-                          isPreWhitelist={ isPreWhitelist }
-                          isWhitelist={ isWhitelist }
-                          isPostWhitelist={ isPostWhitelist }
-                          isSale={ isSale }
-                          isSaleEnded={ isSaleEnded }
-                          isSubscribeAbsent={ isSubscribeAbsent }
-                          saleData={ saleData }
-                          isLoading={ isLoading }
-                          projectLinkTitle={ id }
-                          project={ projectData.project }
-                          projectContract={ projectContract }
-                          sale={ sale }
-                          image={ true }
-                          sticky={ false }
-                          tokenInfo={ tokenInfo }
-                          approveLoading={ approveLoading }
-                          approveToken={ handleApproveToken }
-                          switchNetwork={ switchNetwork }
-                          connectWallet={ connectWallet }
-                        />
-                      )) }
-                    </div>
-                  ) }
-
-                  <Box
-                    className="c-wrap-2"
-                    mt={ { xs: 2, sm: 5 } }
-                  >
-                    <Footer projectData={ projectData } />
-                  </Box>
-                </Box>
-              ) }
-            </>
-          ) }
-
-          { isMobile && projectData && (
+          { projectData && (
             <Box
-              className={ classnames(st.container) }
+              className={ classnames({
+                [st.container]: projectData.project.sales.length === 1,
+                [st.containerm]: projectData.project.sales.length > 1,
+                [st.containero]: projectData.project.sales.length === 0
+              }) }
               sx={ { flexDirection: "column" } }
               mt={ 5 }
             >
-              <div className="c-wrap-2">
+              <div className={ st.header }>
                 <Header projectData={ projectData }/>
               </div>
 
               { projectData.project?.sales.length > 0 && projectData.project?.showStickyMenu && (
-                <div className={ classnames( st.items, "c-wrap-3") }>
+                <div className={ st.sticky }>
                   { projectData.project.sales.map((sale) => (
                     <StickyMenu
                       key={ sale.id }
@@ -696,8 +579,8 @@ export const Project = () => {
                       project={ projectData.project }
                       projectContract={ projectContract }
                       sale={ sale }
-                      image={ !isProject }
-                      sticky={ isProject }
+                      image={ projectData.project.sales.length > 1 }
+                      sticky={ projectData.project.sales.length === 1 }
                       tokenInfo={ tokenInfo }
                       approveLoading={ approveLoading }
                       approveToken={ handleApproveToken }
@@ -709,7 +592,7 @@ export const Project = () => {
               ) }
 
               <Box
-                className="c-wrap-2"
+                className={ st.footer }
                 mt={ { xs: 2, sm: 5 } }
               >
                 <Footer projectData={ projectData }/>

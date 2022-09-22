@@ -1,6 +1,10 @@
+import classnames from "classnames";
+
 import { ITableColumn, IScore } from "@models";
-import { Table } from "@components";
+import { Table, Icon } from "@components";
 import { HelperService } from "@services";
+
+import st from "./scorebord.module.css";
 
 export const Scoreboard = () => {
   const scores: IScore[] = [
@@ -20,11 +24,17 @@ export const Scoreboard = () => {
     {
       header: "Place",
       render: ({ place }: IScore) => (
-        <>
-          <div className="decor"></div>
+        <div className={ st.place }>
+          { place < 4 && (
+            <Icon
+              className={ classnames("table-content", st.decor) }
+              name={ `place-${place}` }
+              size="24"
+            />
+          ) }
 
-          <p>{ place }</p>
-        </>
+          <p className="table-content">{ place }</p>
+        </div>
       ),
       width: "23%",
       align: "center"
@@ -32,7 +42,11 @@ export const Scoreboard = () => {
     {
       header: "Wallet",
       render: ({ wallet }: IScore) => (
-        <p>{ HelperService.getShortAddress(wallet, 4) }</p>
+        <>
+          <div className="decor"></div>
+
+          <p className="table-content">{ HelperService.getShortAddress(wallet, 4) }</p>
+        </>
       ),
       width: "23%",
       align: "center"
@@ -40,7 +54,7 @@ export const Scoreboard = () => {
     {
       header: "Points on Project",
       render: ({ points }: IScore) => (
-        <p>{ HelperService.addNumberSeparator(points) }</p>
+        <p className="table-content">{ HelperService.addNumberSeparator(points) }</p>
       ),
       width: "31%",
       align: "center"
@@ -49,9 +63,9 @@ export const Scoreboard = () => {
       header: "Tasks",
       render: ({ tasks }: IScore) => (
         <>
-          <p>{ tasks.score }</p>
-          <p>/</p>
-          <p>{ tasks.goal }</p>
+          <p className="table-content">{ tasks.score }</p>
+          <p className="table-content">/</p>
+          <p className="table-content">{ tasks.goal }</p>
         </>
       ),
       width: "23%",

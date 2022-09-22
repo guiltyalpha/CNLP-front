@@ -68,28 +68,36 @@ export const SuggestionsTask = ({
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, {
+      const { data: suggestionData } = await postLoyaltyTaskCompleted(data.id, {
         description: formik.values.description,
         email: formik.values.email
       });
 
-      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
-      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-      item.status = "done";
+      if((suggestionData as any).success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
-      setLocalTasksData([
-        ...localTasksData,
-        item
-      ]);
+        item.status = "done";
+        item.body = {
+          completedAt: (suggestionData as any).success.body.completedAt,
+          suggestionDescription: (suggestionData as any).success.body.body.description,
+          email: (suggestionData as any).success.body.body.email,
+        };
 
-      setLocalPoints(
-        {
-          total: localPoints.total,
-          earned: localPoints.earned + item.points
-        }
-      );
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
 
-      setIsDone(true);
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            earned: localPoints.earned + item.points
+          }
+        );
+
+        setIsDone(true);
+      }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     } finally {
@@ -151,6 +159,26 @@ export const SuggestionsTask = ({
     return false;
   }, [isWalletConnected, formik, isLoaded]);
 
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
+
   return (
     <Tooltip
       value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
@@ -184,7 +212,7 @@ export const SuggestionsTask = ({
         <section className={ st.content }>
           <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-          <p className="c-font-14-18 c-font-color">{ data.description }</p>
+          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
 
           { status === "active" ? (
             <Box
@@ -242,25 +270,28 @@ export const SuggestionsTask = ({
             </Box>
           ) : (
             <>
-              { data.body.answer && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answer }</p> }
+              { data.body.suggestionDescription && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.suggestionDescription }</p> }
 
               { data.body.email && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { data.body.email }</p> }
             </>
           ) }
         </section>
 
-        <div className={ st.timer }>
-          <TimeStatus
-            dateStart={ data.startAt }
-            dateEnd={ data.endAt }
-            done={ status === "done" }
-            color="var(--tasks-suggestion-text-color)"
-            colorfull={ true }
-            onComplete={ () => {
-              setIsExpired(true);
-            } }
-          />
-        </div>
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              dateCompleted={ data.body.completedAt }
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-suggestion-text-color)"
+              colorfull={ true }
+              onComplete={ () => {
+                handleTaskExpired();
+              } }
+            />
+          </div>
+        ) }
       </section>
     </Tooltip>
   );

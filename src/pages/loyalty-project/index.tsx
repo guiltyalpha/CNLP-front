@@ -69,81 +69,41 @@ export const LoyaltyProject = () => {
           { isError && <Navigate to="/404" /> }
 
           { projectData && (
-            <>
-              <Box
-                className={ classnames(st.container, st.desctop, "c-wrap") }
-                mt={ 5 }
-                mb={ 5 }
-              >
-                { projectData && (
-                  <section className={ st["info-wrapper"] }>
-                    <Header projectData={ projectData }/>
+            <Box
+              className={ classnames(st.container) }
+              sx={ { flexDirection: "column" } }
+              mt={ 5 }
+              mb={ 5 }
+            >
+              <div className={ st.header }>
+                <Header projectData={ projectData }/>
+              </div>
 
-                    <Box mt={ 3.75 }>
-                      <Tasks
-                        projectData={ projectData }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    </Box>
+              <Box className={ classnames( st.sticky ) }>
+                <StickyMenu
+                  projectData={ projectData }
+                  localTasksData={ localTasksData }
+                  localPoints={ localPoints }
+                />
+              </Box>
 
-                    <Box mt={ { xs: 2, sm: 5 } }>
-                      <Footer projectData={ projectData }/>
-                    </Box>
-                  </section>
-                ) }
-
-                { projectData && (
-                  <section className={ st.sticky }>
-                    <div className={ st["sticky-content"]}>
-                      <StickyMenu
-                        projectData={ projectData }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                      />
-                    </div>
-                  </section>
-                ) }
+              <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
+                <Tasks
+                  projectData={ projectData }
+                  localTasksData={ localTasksData }
+                  localPoints={ localPoints }
+                  setLocalTasksData={ setLocalTasksData }
+                  setLocalPoints={ setLocalPoints }
+                />
               </Box>
 
               <Box
-                className={ classnames(st.container, st.mobile) }
-                sx={ { flexDirection: "column" } }
-                mt={ 5 }
-                mb={ 5 }
+                className={ st.footer }
+                mt={ { xs: 2, md: 0 } }
               >
-                <div className="c-wrap-2">
-                  <Header projectData={ projectData }/>
-                </div>
-
-                <Box className={ classnames( st.items, "c-wrap-3") }>
-                  <StickyMenu
-                    projectData={ projectData }
-                    localTasksData={ localTasksData }
-                    localPoints={ localPoints }
-                  />
-                </Box>
-
-                <Box mt={ 3.75 }>
-                  <Tasks
-                    projectData={ projectData }
-                    localTasksData={ localTasksData }
-                    localPoints={ localPoints }
-                    setLocalTasksData={ setLocalTasksData }
-                    setLocalPoints={ setLocalPoints }
-                  />
-                </Box>
-
-                <Box
-                  className="c-wrap-2"
-                  mt={ { xs: 2, sm: 5 } }
-                >
-                  <Footer projectData={ projectData }/>
-                </Box>
+                <Footer projectData={ projectData }/>
               </Box>
-            </>
+            </Box>
           ) }
         </>
       ) }

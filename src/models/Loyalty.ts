@@ -13,8 +13,8 @@ export interface ILoyaltyTask {
   description: string
   size: number
   type: TLoyaltyTaskType
-  startAt: string
-  endAt: string
+  startAt: string | null
+  endAt: string | null
   status: TStatus
   points: number
   body: {
@@ -22,7 +22,11 @@ export interface ILoyaltyTask {
     redirectLink?: string
     mentionUserId?: string
     mentionUserName?: string
+    email?: string
+    description?: string
+    suggestionDescription?: string
     answer?: string
+    completedAt: string | number | undefined | null
   }
 }
 

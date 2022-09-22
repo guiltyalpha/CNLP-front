@@ -8,7 +8,6 @@ import {
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "./sticky-menu.module.css";
-import { isDesktop } from "react-device-detect";
 
 type Props = {
   projectData: ILoyaltyProject
@@ -66,8 +65,8 @@ export const StickyMenu = ({
   return (
     <>
       { projectData && (
-        <div className={ classnames({ [st.sticky]: isDesktop }, st.wrapper) }>
-          <div className={ classnames({ [st.sticky]: isDesktop }, st.content ) }>
+        <div className={ st.wrapper }>
+          <div className={ st.content }>
             <p className="c-font-14-19 c-font-color-2 c-text-center">Project points</p>
             <p className={ classnames(st.goal, balanceFontSizeClass, "c-fw-500") }>{ projectData.points.total }</p>
 

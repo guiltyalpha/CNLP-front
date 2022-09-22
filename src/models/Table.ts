@@ -242,10 +242,11 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       ".table-body-item-content-list-item": {
         padding: "13px",
         display: "flex",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
+        alignItems: "center",
       },
 
-      ".table-body-item-content-list-item p": {
+      ".table-body-item-content-list-item .table-content": {
         position: "relative",
         zIndex: 2,
       },
