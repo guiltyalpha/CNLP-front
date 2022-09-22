@@ -76,13 +76,19 @@ export interface ILoyaltyProject {
   points: ILoyaltyTaskPoints
 }
 
+export interface IUserInfo {
+  completedProjectTasksCount: number
+  earnedPoints: number
+  projectTasksCount: number
+  wallet: string
+}
+
 export interface IScore {
   id: number
   place: number
   wallet: string
-  points: number
-  tasks: {
-    goal: number
-    score: number
-  }
+  earnedPoints: number
+  projectTasksCount: number
+  completedProjectTasksCount: number
+  userInfo: IUserInfo | null
 }

@@ -54,6 +54,7 @@ export interface IApiContext {
   getLoyaltyData: () => Promise<AxiosResponse<any>>
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
+  getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
   twitterLogin: () => Promise<AxiosResponse<any>>
   twitterToken: (code: string) => Promise<AxiosResponse<any>>
@@ -219,6 +220,14 @@ export const ApiProvider = ({ children }: any) => {
   const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post(`loyalty/loyalty-tasks/${id}/completed`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get(`loyalty-project/${id}/scoreboard`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -426,6 +435,7 @@ export const ApiProvider = ({ children }: any) => {
     getLoyaltyData,
     getLoyaltyEventData,
     postLoyaltyTaskCompleted,
+    getLoyaltyScoreboard,
 
     twitterLogin,
     twitterToken,

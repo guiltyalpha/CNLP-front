@@ -150,14 +150,14 @@ export const Tasks = ({
           { projectData.loyaltyTasks.length > 0 ? (
             <section>
               { !isWalletConnected && (
-                <ConnectWallet />
+                <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
               ) }
 
               { projectData.taskTypes.length > 1 && (
                 <Box
                   className={ classnames(st["filter-wrapper"], "c-user-select-none") }
                   component="section"
-                  mb={ 3 } mx={ { xs: 2, sm: 0 } }
+                  mb={ 3 }
                 >
                   <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
                     <ul className={ st.filter }>

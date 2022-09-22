@@ -11,7 +11,13 @@ import { AppContext } from "@context";
 
 import st from "./connect-wallet.module.css";
 
-export const ConnectWallet = () => {
+type Props = {
+  title: string
+}
+
+export const ConnectWallet = ({
+  title
+}: Props) => {
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
@@ -54,11 +60,13 @@ export const ConnectWallet = () => {
 
   return (
     <section className={ st.wrapper }>
-      <Box
-        component="p"
-        className="c-font-16-22 c-font-color"
-        mb={ 2 }
-      >Tasks are disabled, to make them available, please login</Box>
+      { title && (
+        <Box
+          component="p"
+          className="c-font-16-22 c-font-color"
+          mb={ 2 }
+        >{ title }</Box>
+      ) }
 
       <Button
         style="primary"

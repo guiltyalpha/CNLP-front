@@ -1,13 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
+import { useParams, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { useParams, Navigate } from "react-router-dom";
 
-import { LoggerService } from "@services";
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
-import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
+import { LoggerService } from "@services";
+import { Loader } from "@components";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
