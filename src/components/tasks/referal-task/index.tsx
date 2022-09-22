@@ -147,18 +147,20 @@ export const ReferalTask = ({
           </div>
         </section>
 
-        <div className={ st.timer }>
-          <TimeStatus
-            dateStart={ data.startAt }
-            dateEnd={ data.endAt }
-            done={ status === "done" }
-            color="var(--tasks-referal-text-color)"
-            colorfull={ true }
-            onComplete={ () => {
-              setIsExpired(true);
-            } }
-          />
-        </div>
+        { data.body.doneAt || (data.startAt && data.endAt) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-referal-text-color)"
+              colorfull={ true }
+              onComplete={ () => {
+                setIsExpired(true);
+              } }
+            />
+          </div>
+        ) }
       </section>
     </Tooltip>
   );

@@ -184,7 +184,7 @@ export const SuggestionsTask = ({
         <section className={ st.content }>
           <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-          <p className="c-font-14-18 c-font-color">{ data.description }</p>
+          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
 
           { status === "active" ? (
             <Box
@@ -249,18 +249,20 @@ export const SuggestionsTask = ({
           ) }
         </section>
 
-        <div className={ st.timer }>
-          <TimeStatus
-            dateStart={ data.startAt }
-            dateEnd={ data.endAt }
-            done={ status === "done" }
-            color="var(--tasks-suggestion-text-color)"
-            colorfull={ true }
-            onComplete={ () => {
-              setIsExpired(true);
-            } }
-          />
-        </div>
+        { data.body.doneAt || (data.startAt && data.endAt) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-suggestion-text-color)"
+              colorfull={ true }
+              onComplete={ () => {
+                setIsExpired(true);
+              } }
+            />
+          </div>
+        ) }
       </section>
     </Tooltip>
   );
