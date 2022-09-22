@@ -8,9 +8,10 @@ import st from "./time-status.module.css";
 
 type Props = {
   style?: "primary" | "secondary"
-  dateStart: number | string
-  dateEnd: number | string
+  dateStart: string | number | null | undefined
+  dateEnd: string | number | null | undefined
   done?: boolean
+  dateCompleted?: string | number | null | undefined
   color?: string
   colorfull: boolean
   onComplete?: () => void
@@ -18,6 +19,7 @@ type Props = {
 
 export const TimeStatus = ({
   style,
+  dateCompleted,
   dateStart,
   dateEnd,
   done,
@@ -31,6 +33,11 @@ export const TimeStatus = ({
     const now = DateTime.now().toMillis();
     const start = dateStart ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis() : null;
     const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis() : null;
+    const completed = dateCompleted ? DateTime.fromISO(`${dateCompleted}`).toUTC().toMillis() : null;
+
+    if(completed) {
+      return "completed";
+    }
 
     if(done) {
       return "done";
@@ -55,6 +62,10 @@ export const TimeStatus = ({
 
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
+      { status === "completed" && (
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateCompleted}`).toUTC().toFormat("MMM dd") }</p>
+      ) }
+
       { status === "done" && (
         <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>DONE</p>
       ) }

@@ -165,26 +165,32 @@ export const SocialTaskDiscord = ({
     try {
       setIsError(false);
       setIsLoaded(false);
-      await postLoyaltyTaskCompleted(data.id, {});
+      const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
-      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
-      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-      item.status = "done";
+      if((socialData as any).success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+        item.status = "done";
 
-      setLocalTasksData([
-        ...localTasksData,
-        item
-      ]);
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
 
-      setLocalPoints(
-        {
-          total: localPoints.total,
-          earned: localPoints.earned + item.points
-        }
-      );
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            earned: localPoints.earned + item.points
+          }
+        );
 
-      setActiveStatus(4);
-      setIsDone(true);
+        setActiveStatus(4);
+        setIsDone(true);
+
+        return;
+      }
+
+      setIsError(true);
     } catch (error) {
       setIsError(true);
       setActiveStatus(2);
@@ -202,12 +208,34 @@ export const SocialTaskDiscord = ({
     }
 
     if(buttonName === "Join") {
+      setIsError(false);
       joinDiscord();
 
       return;
     }
 
     confirmFlow();
+  };
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+    setActiveStatus(4);
   };
 
   return (
@@ -226,7 +254,7 @@ export const SocialTaskDiscord = ({
                 component="p"
                 className="c-font-10-16 c-font-color"
                 ml={ .5 }
-              >{ isError }</Box>
+              >Discord task not completed</Box>
             </div>
           ) }
 
@@ -294,16 +322,17 @@ export const SocialTaskDiscord = ({
             </div>
           </section>
 
-          { data.body.doneAt || (data.startAt && data.endAt) && (
+          { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
             <div className={ st.timer }>
               <TimeStatus
+                dateCompleted={ data.body.completedAt }
                 dateStart={ data.startAt }
                 dateEnd={ data.endAt }
                 done={ status === "done" }
                 color="var(--tasks-social-discord-text-color)"
                 colorfull={ true }
                 onComplete={ () => {
-                  setIsExpired(true);
+                  handleTaskExpired();
                 } }
               />
             </div>

@@ -22,8 +22,11 @@ export interface ILoyaltyTask {
     redirectLink?: string
     mentionUserId?: string
     mentionUserName?: string
+    email?: string
+    description?: string
+    suggestionDescription?: string
     answer?: string
-    doneAt: string | null
+    completedAt: string | number | undefined | null
   }
 }
 

@@ -81,25 +81,35 @@ export const QuestionTask = ({
 
     try {
       setIsLoaded(false);
-      const res = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
+      const { data: fullfiledData } = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
 
-      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
-      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-      item.status = "done";
+      if((fullfiledData as any).success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+        item.status = "done";
+        item.body = {
+          completedAt: (fullfiledData as any).success.body.completedAt,
+          answer: (fullfiledData as any).success.body.body.answer,
+        };
 
-      setLocalTasksData([
-        ...localTasksData,
-        item
-      ]);
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
 
-      setLocalPoints(
-        {
-          total: localPoints.total,
-          earned: localPoints.earned + item.points
-        }
-      );
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            earned: localPoints.earned + item.points
+          }
+        );
 
-      setIsDone(true);
+        setIsDone(true);
+
+        return;
+      }
+
+      setIsError(true);
     } catch (error) {
       setIsError(true);
       LoggerService.error("Error during referral task response", error);
@@ -142,6 +152,26 @@ export const QuestionTask = ({
 
     return false;
   }, [isWalletConnected, formik, isLoaded]);
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
 
   return (
     <Tooltip
@@ -234,21 +264,22 @@ export const QuestionTask = ({
             </Box>
           ) }
 
-          { (status === "done" || status === "expired") && data.body.answers && (
-            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answers.length > 1 ? data.body.answers.join(", ") : data.body.answers[0] }</p>
+          { (status === "done" || status === "expired") && (
+            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answer || "-" }</p>
           ) }
         </section>
 
-        { data.body.doneAt || (data.startAt && data.endAt) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
           <div className={ st.timer }>
             <TimeStatus
+              dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }
               done={ status === "done" }
               color="var(--tasks-question-text-color)"
               colorfull={ true }
               onComplete={ () => {
-                setIsExpired(true);
+                handleTaskExpired();
               } }
             />
           </div>

@@ -89,29 +89,54 @@ export const ReferalTaskLink = ({
 
     try {
       setIsLoaded(false);
-      await postLoyaltyTaskCompleted(data.id, {});
-      const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
-      const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-      item.status = "done";
+      const { data: referalData } = await postLoyaltyTaskCompleted(data.id, {});
 
-      setLocalTasksData([
-        ...localTasksData,
-        item
-      ]);
+      if((referalData as any).success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+        item.status = "done";
 
-      setLocalPoints(
-        {
-          total: localPoints.total,
-          earned: localPoints.earned + item.points
-        }
-      );
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
 
-      setIsDone(true);
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            earned: localPoints.earned + item.points
+          }
+        );
+
+        setIsDone(true);
+
+        return;
+      }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
   };
 
   return (
@@ -173,16 +198,17 @@ export const ReferalTaskLink = ({
           </div>
         </section>
 
-        { data.body.doneAt || (data.startAt && data.endAt) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
           <div className={ st.timer }>
             <TimeStatus
+              dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }
               done={ status === "done" }
               color="var(--tasks-referal-link-text-color)"
               colorfull={ true }
               onComplete={ () => {
-                setIsExpired(true);
+                handleTaskExpired();
               } }
             />
           </div>

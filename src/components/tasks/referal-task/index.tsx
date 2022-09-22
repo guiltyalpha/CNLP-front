@@ -90,6 +90,26 @@ export const ReferalTask = ({
     }, 5000);
   };
 
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
+
   return (
     <Tooltip
       value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
@@ -147,16 +167,17 @@ export const ReferalTask = ({
           </div>
         </section>
 
-        { data.body.doneAt || (data.startAt && data.endAt) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
           <div className={ st.timer }>
             <TimeStatus
+              dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }
               done={ status === "done" }
               color="var(--tasks-referal-text-color)"
               colorfull={ true }
               onComplete={ () => {
-                setIsExpired(true);
+                handleTaskExpired();
               } }
             />
           </div>
