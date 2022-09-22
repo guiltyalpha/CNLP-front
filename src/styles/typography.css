@@ -26,32 +26,44 @@
   letter-spacing: 3px;
 }
 
+/* #fafafa */
 .c-font-color {
   color: var(--text-color-2);
 }
 
+/* #a3a5a5 */
 .c-font-color-2 {
   color: var(--color-g10);
 }
 
+/* #87f696 */
 .c-font-color-3 {
   color: var(--color-gr2);
 }
 
+/* #fc5b3f */
 .c-font-color-4 {
   color: var(--color-o3);
 }
 
+/* #787b7b */
 .c-font-color-5 {
-  color: var(--color-g8);
+  color: var(--color-g19);
 }
 
+/* #666 */
 .c-font-color-6 {
   color: var(--color-g14);
 }
 
+/* #3c6444 */
 .c-font-color-7 {
   color: var(--color-gr10);
+}
+
+/* #fff */
+.c-font-color-8 {
+  color: var(--color-w1);
 }
 
 .c-fw-400 {
@@ -259,6 +271,11 @@
   .c-sm-font-16-22 {
     font-size: 16px;
     line-height: 22px;
+  }
+
+  .c-sm-font-20-24 {
+    font-size: 20px;
+    line-height: 24px;
   }
 
   .c-sm-font-20-26 {

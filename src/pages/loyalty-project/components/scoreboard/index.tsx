@@ -1,24 +1,30 @@
+import { useState, useEffect } from "react";
+import { useContextSelector } from "use-context-selector";
+import { useParams } from "react-router-dom";
+import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { ITableColumn, IScore } from "@models";
-import { Table, Icon } from "@components";
-import { HelperService } from "@services";
+import { HelperService, LoggerService } from "@services";
+import { ITableColumn, IScore, IUserInfo } from "@models";
+import { Table, Icon, Loader } from "@components";
+import { ApiContext, AppContext } from "@context";
+
+import scoreboard from "@assets/images/scoreboard/scoreboard.png";
+
+import { ConnectWallet } from "../connect-wallet";
 
 import st from "./scorebord.module.css";
 
 export const Scoreboard = () => {
-  const scores: IScore[] = [
-    {
-      id: 1,
-      place: 1,
-      wallet: "0x6b2C3488e4b0E8fc2Eec3126Ff9788Cf219f329E",
-      points: 100,
-      tasks: {
-        goal: 10,
-        score: 5,
-      }
-    }
-  ];
+  const { id } = useParams();
+
+  const getLoyaltyScoreboard = useContextSelector(ApiContext, state => state.getLoyaltyScoreboard);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+
+  const [scores, setScores] = useState<IScore[]>([]);
+  const [userInfo, setUserInfo] = useState<IUserInfo | null>(null);
+  const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   const columns: ITableColumn<IScore>[] = [
     {
@@ -43,7 +49,7 @@ export const Scoreboard = () => {
       header: "Wallet",
       render: ({ wallet }: IScore) => (
         <>
-          <div className="decor"></div>
+          { userInfo && ( <div className="decor"></div> ) }
 
           <p className="table-content">{ HelperService.getShortAddress(wallet, 4) }</p>
         </>
@@ -53,19 +59,19 @@ export const Scoreboard = () => {
     },
     {
       header: "Points on Project",
-      render: ({ points }: IScore) => (
-        <p className="table-content">{ HelperService.addNumberSeparator(points) }</p>
+      render: ({ earnedPoints }: IScore) => (
+        <p className="table-content">{ HelperService.addNumberSeparator(earnedPoints) }</p>
       ),
       width: "31%",
       align: "center"
     },
     {
       header: "Tasks",
-      render: ({ tasks }: IScore) => (
+      render: ({ projectTasksCount, completedProjectTasksCount }: IScore) => (
         <>
-          <p className="table-content">{ tasks.score }</p>
-          <p className="table-content">/</p>
-          <p className="table-content">{ tasks.goal }</p>
+          <p className="table-content c-font-color-8">{ completedProjectTasksCount }</p>
+          <p className="table-content c-font-color-5">/</p>
+          <p className="table-content c-font-color-5">{ projectTasksCount }</p>
         </>
       ),
       width: "23%",
@@ -73,16 +79,65 @@ export const Scoreboard = () => {
     },
   ];
 
+  const getScores = async() => {
+    if(!getLoyaltyScoreboard || !id) {
+      return;
+    }
+
+    try {
+      setIsLoaded(false);
+      const { data: scoreboardData } = await getLoyaltyScoreboard(id);
+      setScores(scoreboardData.scoreboard);
+      setUserInfo(scoreboardData.userInfo);
+    } catch (error) {
+      LoggerService.error("Failed during getScores", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  useEffect(() => {
+    getScores();
+  }, [isWalletConnected]);
+
   return (
-    <>
-      <Table
-        mobile={ 0 }
-        columns={ columns }
-        items={ scores }
-        loaded={ true }
-        type="secondary"
-        emptyTitle="You haven't participated in any projects"
-      />
-    </>
+    <div style={ { position: "relative" } }>
+      { !isLoaded ? (
+        <Box p={ 2 }>
+          <Loader />
+        </Box>
+      ) : (
+        <>
+          { scores.length > 0 ? (
+            <Table
+              mobile={ 0 }
+              columns={ columns }
+              items={ scores }
+              loaded={ true }
+              type="secondary"
+              emptyTitle="You haven't participated in any projects"
+            />
+          ) : (
+            <>
+              { !isWalletConnected ? (
+                <ConnectWallet title="No one has started the tasks, be the first and get the first place"/>
+              ) : (
+                <section className={ st.table }>
+                  <div className={ st.image }>
+                    <img
+                      className="lazyload"
+                      src={ scoreboard }
+                      title="scoreboard"
+                    />
+                  </div>
+
+                  <p className={ classnames(st.text, "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center") }>No one has started the tasks, be the first and get the first place</p>
+                </section>
+              ) }
+            </>
+          ) }
+        </>
+      ) }
+    </div>
   );
 };
