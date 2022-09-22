@@ -78,7 +78,7 @@ export interface IScore {
   wallet: string
   points: number
   tasks: {
-    goal: string
-    score: string
+    goal: number
+    score: number
   }
 }

@@ -25,7 +25,7 @@ export const Wallet = () => {
       return;
     }
 
-    return HelperService.getShortAddress(address);
+    return HelperService.getShortAddress(address, 6);
   }, [address]);
 
   const isLoading = useMemo(() => {

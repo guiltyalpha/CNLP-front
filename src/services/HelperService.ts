@@ -119,8 +119,8 @@ export class HelperService {
     return text;
   }
 
-  public static getShortAddress(address: string): string {
-    return `${ address.substring(0, 6) }...${ address.substring(address.length - 4) }`;
+  public static getShortAddress(address: string, cutPart: number): string {
+    return `${ address.substring(0, cutPart) }...${ address.substring(address.length - 4) }`;
   }
 
   public static toNumber(bigNumber: BigNumberish): number {
