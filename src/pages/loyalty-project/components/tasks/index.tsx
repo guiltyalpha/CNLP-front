@@ -252,7 +252,8 @@ export const Tasks = ({
                     );
                   }
 
-                  if(task.type === "joinDiscord") {
+                  if(task.type === "joinDiscord"
+                  || task.type === "roleDiscord") {
                     return (
                       <SocialTaskDiscord
                         key={ task.id }
