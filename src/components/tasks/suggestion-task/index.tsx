@@ -289,6 +289,7 @@ export const SuggestionsTask = ({
               done={ status === "done" }
               color="var(--tasks-suggestion-text-color)"
               colorfull={ true }
+              expiredDate={ true }
               onComplete={ () => {
                 handleTaskExpired();
               } }

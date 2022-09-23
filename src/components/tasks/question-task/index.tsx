@@ -284,6 +284,7 @@ export const QuestionTask = ({
               done={ status === "done" }
               color="var(--tasks-question-text-color)"
               colorfull={ true }
+              expiredDate={ true }
               onComplete={ () => {
                 handleTaskExpired();
               } }

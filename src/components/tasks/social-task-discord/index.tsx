@@ -341,6 +341,7 @@ export const SocialTaskDiscord = ({
                 done={ status === "done" }
                 color="var(--tasks-social-discord-text-color)"
                 colorfull={ true }
+                expiredDate={ true }
                 onComplete={ () => {
                   handleTaskExpired();
                 } }

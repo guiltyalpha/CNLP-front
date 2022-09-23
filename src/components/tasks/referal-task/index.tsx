@@ -182,6 +182,7 @@ export const ReferalTask = ({
               done={ status === "done" }
               color="var(--tasks-referal-text-color)"
               colorfull={ true }
+              expiredDate={ true }
               onComplete={ () => {
                 handleTaskExpired();
               } }

@@ -394,6 +394,7 @@ export const SocialTaskTwitter = ({
                 done={ status === "done" }
                 color="var(--tasks-social-twitter-text-color)"
                 colorfull={ true }
+                expiredDate={ true }
                 onComplete={ () => {
                   handleTaskExpired();
                 } }
