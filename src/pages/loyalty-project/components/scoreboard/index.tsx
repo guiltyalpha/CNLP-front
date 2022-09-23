@@ -47,13 +47,17 @@ export const Scoreboard = () => {
     },
     {
       header: "Wallet",
-      render: ({ wallet }: IScore) => (
-        <>
-          { userInfo && ( <div className="decor"></div> ) }
+      render: ({ wallet }: IScore) => {
+        const isUser = userInfo ? HelperService.getShortAddress(userInfo.wallet, 4) === wallet : false;
 
-          <p className="table-content">{ HelperService.getShortAddress(wallet, 4) }</p>
-        </>
-      ),
+        return (
+          <>
+            { isUser && ( <div className="decor"></div> ) }
+
+            <p className="table-content">{ wallet }</p>
+          </>
+        );
+      },
       width: "23%",
       align: "center"
     },
