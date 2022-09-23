@@ -357,6 +357,8 @@ export const SocialTaskTwitter = ({
                 mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
               >
                 <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+
+                { data.description && ( <p className="c-font-24-29 c-fw-500 c-font-color">{ data.description }</p> ) }
               </Box>
 
               { status === "active" && (
