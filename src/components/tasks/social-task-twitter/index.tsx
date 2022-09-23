@@ -315,7 +315,10 @@ export const SocialTaskTwitter = ({
             </div>
           ) }
 
-          <div className={ classnames( st.left ) }>
+          <Box
+            className={ classnames( st.left ) }
+            mb={ { xs: 2, md: 0 } }
+          >
             <div className={ classnames( st.score, st["score-social-twitter"] ) }>
               <Icon
                 name={ icons[status] }
@@ -334,7 +337,7 @@ export const SocialTaskTwitter = ({
                 </div>
               ) }
             </div>
-          </div>
+          </Box>
 
           <section className={ st.content }>
             <Box
@@ -352,7 +355,10 @@ export const SocialTaskTwitter = ({
             </Box>
 
             <div className={ st["social-content"] }>
-              <Box mr={ { md: 2 } } mb={ { xs: 1, md: 0 } }>
+              <Box
+                mr={ { md: 2 } }
+                mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+              >
                 <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
               </Box>
 

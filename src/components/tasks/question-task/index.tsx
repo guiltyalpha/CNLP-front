@@ -192,7 +192,10 @@ export const QuestionTask = ({
           </div>
         ) }
 
-        <div className={ classnames( st.left ) }>
+        <Box
+          className={ classnames( st.left ) }
+          mb={ { xs: 2, md: 0 } }
+        >
           <div className={ classnames( st.score, st["score-question"] ) }>
             <Icon
               name={ icons[status] }
@@ -213,7 +216,7 @@ export const QuestionTask = ({
               ) }
             </div>
           </div>
-        </div>
+        </Box>
 
         <section className={ st.content }>
           <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
@@ -231,7 +234,10 @@ export const QuestionTask = ({
                 formik.handleSubmit();
               } }
             >
-              <Box mb={ { xs: 1, md: 0 } } mr={ { md: 1 } }>
+              <Box
+                mb={ { xs: 2, md: 0 } }
+                mr={ { md: 1 } }
+              >
                 <Input
                   className="c-full-width"
                   placeholder="Your answer"
