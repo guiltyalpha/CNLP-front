@@ -233,6 +233,7 @@ export const SocialTaskTwitter = ({
       }
 
       setIsError(true);
+      setActiveStatus(2);
     } catch (error) {
       setIsError(true);
       setActiveStatus(2);

@@ -109,20 +109,22 @@ export const Scoreboard = () => {
       ) : (
         <>
           { scores.length > 0 ? (
-            <Table
-              mobile={ 0 }
-              columns={ columns }
-              items={ scores }
-              loaded={ true }
-              type="secondary"
-              emptyTitle="You haven't participated in any projects"
-            />
+            <section className={ st.table }>
+              <Table
+                mobile={ 0 }
+                columns={ columns }
+                items={ scores }
+                loaded={ true }
+                type="secondary"
+                emptyTitle="You haven't participated in any projects"
+              />
+            </section>
           ) : (
             <>
               { !isWalletConnected ? (
                 <ConnectWallet title="No one has started the tasks, be the first and get the first place"/>
               ) : (
-                <section className={ st.table }>
+                <section className={ st["table-decor"] }>
                   <div className={ st.image }>
                     <img
                       className="lazyload"

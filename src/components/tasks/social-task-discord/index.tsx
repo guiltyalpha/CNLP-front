@@ -194,6 +194,7 @@ export const SocialTaskDiscord = ({
       }
 
       setIsError(true);
+      setActiveStatus(2);
     } catch (error) {
       setIsError(true);
       setActiveStatus(2);
