@@ -193,6 +193,10 @@
   color: var(--step-active-item-color);
 }
 
+.step-hide {
+  display: none;
+}
+
 .button-content {
   display: flex;
   justify-content: center;

@@ -115,18 +115,21 @@ export const SocialTaskDiscord = ({
         name: "Connect",
         title: "Connect -",
         status: activeStatus === 1 ? "active" : activeStatus > 1 ? "done" : "",
+        hide: false
       },
       {
         id: 2,
         name: btnTypes[data.type].name,
         title: btnTypes[data.type].title,
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
+        hide: data.type === "roleDiscord"
       },
       {
         id: 3,
         name: "Confirm",
         title: "Confirm",
         status: activeStatus === 3 ? "active" : activeStatus > 3 ? "done" : "",
+        hide: false
       },
     ];
 
@@ -174,7 +177,14 @@ export const SocialTaskDiscord = ({
 
         if(code) {
           await discordToken(code);
-          setActiveStatus(2);
+
+          if(data.type === "joinDiscord") {
+            setActiveStatus(2);
+          }
+
+          if(data.type === "roleDiscord") {
+            setActiveStatus(3);
+          }
           localStorage.setItem("discordCode", "true");
         }
       }, { once: true });
@@ -323,7 +333,7 @@ export const SocialTaskDiscord = ({
             >
               { progress.map(step => (
                 <li
-                  className={ classnames(st.step, { [st["step-active"]]: step.status === "active" }, "c-font-10-13") }
+                  className={ classnames(st.step, { [st["step-active"]]: step.status === "active", [st["step-hide"]]: step.hide }, "c-font-10-13") }
                   style={ { color: step.status === "done" ? "var(--tasks-social-discord-text-color)" : "" } }
                   key={ step.id }
                 >{ step.title }</li>
