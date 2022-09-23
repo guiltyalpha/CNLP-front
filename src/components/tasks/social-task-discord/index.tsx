@@ -36,6 +36,19 @@ const icons = {
 //   "inviteLink": "1234903157580296192"
 // }
 
+//roleDiscord
+// {
+//   "title": "Role discord",
+//   "points": 500,
+//   "startAt": "2022-07-05T10:44:21.693Z",
+//   "endAt": "2022-09-21T10:40:21.693Z",
+//   "type": "roleDiscord",
+//   "serverId":	"1011642101152362586",
+//   "roleId":	"1021684915760287784",
+//   "roleName":	"LVL10",
+//   "description":	"Check if you have 10lvl",
+// }
+
 export const SocialTaskDiscord = ({
   data,
   localTasksData,
@@ -62,7 +75,13 @@ export const SocialTaskDiscord = ({
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
     } else {
-      setActiveStatus(localStorage.getItem("discordCode") ? 2 : 1);
+      if(data.type === "joinDiscord") {
+        setActiveStatus(localStorage.getItem("discordCode") ? 2 : 1);
+      }
+
+      if(data.type === "roleDiscord") {
+        setActiveStatus(localStorage.getItem("discordCode") ? 3 : 1);
+      }
     }
   }, [data]);
 
@@ -83,6 +102,10 @@ export const SocialTaskDiscord = ({
       joinDiscord: {
         name: "Join",
         title: "Join -",
+      },
+      roleDiscord: {
+        name: "Role",
+        title: "Role -",
       }
     };
 
@@ -125,6 +148,17 @@ export const SocialTaskDiscord = ({
 
     return false;
   }, [isWalletConnected, isLoaded]);
+
+  const handleError = () => {
+    setIsError(true);
+    if(data.type === "joinDiscord") {
+      setActiveStatus(2);
+    }
+
+    if(data.type === "roleDiscord") {
+      setActiveStatus(3);
+    }
+  };
 
   const loginDiscord = async() => {
     if(!discordLogin || !discordToken) {
@@ -190,11 +224,9 @@ export const SocialTaskDiscord = ({
         return;
       }
 
-      setIsError(true);
-      setActiveStatus(2);
+      handleError();
     } catch (error) {
-      setIsError(true);
-      setActiveStatus(2);
+      handleError();
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);

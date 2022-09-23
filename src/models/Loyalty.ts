@@ -1,4 +1,4 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired";
 
@@ -40,6 +40,7 @@ export enum ELoyaltyTaskTitle {
   "tweetTwitter" = "Social interaction",
   "reTweetTwitter" = "Social interaction",
   "joinDiscord" = "Social interaction",
+  "roleDiscord" = "Social interaction",
 }
 
 export enum ELoyaltyTaskSize {
