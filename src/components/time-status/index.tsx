@@ -14,6 +14,7 @@ type Props = {
   dateCompleted?: string | number | null | undefined
   color?: string
   colorfull: boolean
+  expiredDate?: boolean
   onComplete?: () => void
 }
 
@@ -25,6 +26,7 @@ export const TimeStatus = ({
   done,
   color,
   colorfull,
+  expiredDate,
   onComplete,
 }: Props) => {
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
@@ -71,7 +73,7 @@ export const TimeStatus = ({
       ) }
 
       { status === "expired" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>EXPIRED</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>{ expiredDate && dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat("MMM dd") : "EXPIRED"}</p>
       ) }
 
       { status === "soon" && (
@@ -103,4 +105,5 @@ TimeStatus.defaultProps = {
   color: "var(--timer-color)",
   style: "primary",
   colorfull: false,
+  expiredDate: false
 } as Partial<Props>;
