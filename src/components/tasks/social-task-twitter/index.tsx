@@ -214,7 +214,7 @@ export const SocialTaskTwitter = ({
       return;
     }
 
-    if(code && code === "true") {
+    if(code && code === "true" && status === "active") {
       setActiveStatus(2);
     }
   };

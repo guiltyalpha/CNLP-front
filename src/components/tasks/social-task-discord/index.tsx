@@ -220,7 +220,7 @@ export const SocialTaskDiscord = ({
       return;
     }
 
-    if(code && code === "true") {
+    if(code && code === "true" && status === "active") {
       if(data.type === "joinDiscord") {
         setActiveStatus(2);
       }
