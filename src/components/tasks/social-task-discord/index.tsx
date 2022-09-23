@@ -132,7 +132,6 @@ export const SocialTaskDiscord = ({
     }
 
     try {
-      setIsLoaded(false);
       const { data } = await discordLogin();
 
       window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
@@ -147,8 +146,6 @@ export const SocialTaskDiscord = ({
       }, { once: true });
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
-    } finally {
-      setIsLoaded(true);
     }
   };
 

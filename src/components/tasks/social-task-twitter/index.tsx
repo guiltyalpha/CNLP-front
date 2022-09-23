@@ -162,7 +162,6 @@ export const SocialTaskTwitter = ({
     }
 
     try {
-      setIsLoaded(false);
       const { data } = await twitterLogin();
       window.open(data.authorizationUrl, "twitter-auth", "height=700,width=500");
       window.addEventListener("storage", async () => {
@@ -176,8 +175,6 @@ export const SocialTaskTwitter = ({
       }, { once: true });
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
-    } finally {
-      setIsLoaded(true);
     }
   };
 
