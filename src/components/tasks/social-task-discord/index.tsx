@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
@@ -23,7 +23,6 @@ const icons = {
   done: "loyalty-done",
   expired: "loyalty-ended",
 };
-
 
 //joinDiscord
 // {
@@ -62,6 +61,7 @@ export const SocialTaskDiscord = ({
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
+  const isTaskLoginClick = useRef<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
@@ -164,32 +164,70 @@ export const SocialTaskDiscord = ({
   };
 
   const loginDiscord = async() => {
-    if(!discordLogin || !discordToken) {
+    if(!discordLogin) {
       return;
     }
 
     try {
       const { data } = await discordLogin();
 
+      isTaskLoginClick.current = true;
       window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
-      window.addEventListener("storage", async () => {
-        const code = localStorage.getItem("discordCode");
-
-        if(code) {
-          await discordToken(code);
-
-          if(data.type === "joinDiscord") {
-            setActiveStatus(2);
-          }
-
-          if(data.type === "roleDiscord") {
-            setActiveStatus(3);
-          }
-          localStorage.setItem("discordCode", "true");
-        }
-      }, { once: true });
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
+    }
+  };
+
+  const tokenDiscord = async(code: string) => {
+    if(!discordToken) {
+      return;
+    }
+
+    try {
+      await discordToken(code);
+
+      isTaskLoginClick.current = false;
+
+      localStorage.setItem("discordCode", "true");
+
+      const event = new StorageEvent("storage", {
+        key: "discordCode",
+        newValue: "true"
+      });
+
+      window.dispatchEvent( event );
+    } catch (error) {
+      LoggerService.error("Error during referral task response", error);
+    }
+  };
+
+  const handleStorageChange = (e: any) => {
+    if(e.key !== "discordCode") {
+      return;
+    }
+
+    const { newValue: code } = e;
+
+    if(code === null) {
+      setActiveStatus(1);
+
+      return;
+    }
+
+    if(code && code !== "true" && isTaskLoginClick.current) {
+      tokenDiscord(code);
+
+      return;
+    }
+
+    if(code && code === "true") {
+      if(data.type === "joinDiscord") {
+        setActiveStatus(2);
+      }
+
+      if(data.type === "roleDiscord") {
+        setActiveStatus(3);
+      }
     }
   };
 
@@ -280,6 +318,14 @@ export const SocialTaskDiscord = ({
     setIsExpired(true);
     setActiveStatus(4);
   };
+
+  useEffect(() => {
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
 
   return (
     <>
