@@ -9,8 +9,8 @@
 
 .decor {
   position: absolute !important;
-  top: 0;
-  left: .5px;
+  top: -1px;
+  left: 0;
 }
 
 .table {
