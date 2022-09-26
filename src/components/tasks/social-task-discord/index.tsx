@@ -70,6 +70,7 @@ export const SocialTaskDiscord = ({
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo (() => {
@@ -168,14 +169,33 @@ export const SocialTaskDiscord = ({
     return false;
   }, [isLoaded, tooltipStatus]);
 
-  const handleError = () => {
-    setIsError(true);
-    if(data.type === "joinDiscord") {
-      setActiveStatus(2);
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 420) {
+      setIsError(true);
+      setErrorMessage("Authorization error");
+      localStorage.removeItem("discordCode");
+      const event = new StorageEvent("storage", {
+        key: "discordCode",
+        newValue: null
+      });
+      window.dispatchEvent( event );
+      setActiveStatus(1);
     }
 
-    if(data.type === "roleDiscord") {
-      setActiveStatus(3);
+    if(response.status === 400) {
+      setIsError(true);
+      setErrorMessage("Discord task not completed");
+      setActiveStatus(2);
+
+      if(data.type === "joinDiscord") {
+        setActiveStatus(2);
+      }
+
+      if(data.type === "roleDiscord") {
+        setActiveStatus(3);
+      }
     }
   };
 
@@ -185,6 +205,7 @@ export const SocialTaskDiscord = ({
     }
 
     try {
+      setIsError(false);
       const { data } = await discordLogin();
 
       isTaskLoginClick.current = true;
@@ -259,6 +280,7 @@ export const SocialTaskDiscord = ({
 
     try {
       setIsError(false);
+      setErrorMessage("");
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
@@ -289,9 +311,9 @@ export const SocialTaskDiscord = ({
         return;
       }
 
-      handleError();
-    } catch (error) {
-      handleError();
+      handleError({ response: { status: 400 } });
+    } catch (error: any) {
+      handleError(error);
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
@@ -360,7 +382,7 @@ export const SocialTaskDiscord = ({
                 component="p"
                 className="c-font-10-16 c-font-color"
                 ml={ .5 }
-              >Discord task not completed</Box>
+              >{ errorMessage }</Box>
             </div>
           ) }
 
@@ -410,7 +432,7 @@ export const SocialTaskDiscord = ({
               >
                 <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-                { data.body.description && ( <p className="c-font-24-29 c-fw-500 c-font-color">{ data.body.description }</p> ) }
+                { data.body.description && ( <p className="c-font-14-18 c-font-color">{ data.body.description }</p> ) }
               </Box>
 
               { status === "active" && (

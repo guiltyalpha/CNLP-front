@@ -76,6 +76,7 @@ export const SocialTaskTwitter = ({
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo (() => {
@@ -179,6 +180,7 @@ export const SocialTaskTwitter = ({
     }
 
     try {
+      setIsError(true);
       const { data } = await twitterLogin();
 
       isTaskLoginClick.current = true;
@@ -257,6 +259,7 @@ export const SocialTaskTwitter = ({
 
     try {
       setIsError(false);
+      setErrorMessage("");
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
@@ -288,10 +291,29 @@ export const SocialTaskTwitter = ({
       }
 
       setIsError(true);
+      setErrorMessage("Twitter task not completed");
       setActiveStatus(2);
-    } catch (error) {
-      setIsError(true);
-      setActiveStatus(2);
+    } catch (error: any) {
+      const { response } = error;
+
+      if(response.status === 420) {
+        setIsError(true);
+        setErrorMessage("Authorization error");
+        localStorage.removeItem("twitterCode");
+        const event = new StorageEvent("storage", {
+          key: "twitterCode",
+          newValue: null
+        });
+        window.dispatchEvent( event );
+        setActiveStatus(1);
+      }
+
+      if(response.status === 400) {
+        setIsError(true);
+        setErrorMessage("Twitter task not completed");
+        setActiveStatus(2);
+      }
+
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
@@ -374,7 +396,7 @@ export const SocialTaskTwitter = ({
                 component="p"
                 className="c-font-10-16 c-font-color"
                 ml={ .5 }
-              >Twitter task not completed</Box>
+              >{ errorMessage }</Box>
             </div>
           ) }
 
@@ -424,7 +446,7 @@ export const SocialTaskTwitter = ({
               >
                 <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-                { data.body.description && ( <p className="c-font-24-29 c-fw-500 c-font-color">{ data.body.description }</p> ) }
+                { data.body.description && ( <p className="c-font-14-18 c-font-color">{ data.body.description }</p> ) }
               </Box>
 
               { status === "active" && (
