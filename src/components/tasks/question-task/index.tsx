@@ -104,6 +104,7 @@ export const QuestionTask = ({
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
         item.body = {
+          ...item.body,
           completedAt: (fullfiledData as any).success.body.completedAt,
           answer: (fullfiledData as any).success.body.body.answer,
         };
