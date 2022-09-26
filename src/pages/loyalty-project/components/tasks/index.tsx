@@ -62,6 +62,45 @@ export const Tasks = ({
     ];
   }, [projectData]);
 
+  const soonStatus = useMemo(() => {
+    const now = DateTime.now().toMillis();
+    const start = projectData.startAt ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis() : null;
+
+    if(!start) {
+      return true;
+    }
+
+    if(now < start) {
+      return true;
+    }
+
+    return false;
+  }, [projectData]);
+
+  const expiredStatus = useMemo(() => {
+    const now = DateTime.now().toMillis();
+    const end = projectData.endAt ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis() : null;
+
+    if(!end) {
+      return {
+        status: true,
+        date: projectData.endAt
+      };
+    }
+
+    if(now > end) {
+      return {
+        status: true,
+        date: projectData.endAt
+      };
+    }
+
+    return {
+      status: false,
+      date: ""
+    };
+  }, [projectData]);
+
   const tasks = useMemo(() => {
     if(activeFilter === "All tasks") {
       return localTasksData;
@@ -189,6 +228,8 @@ export const Tasks = ({
                       <QuestionTask
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }
@@ -202,6 +243,8 @@ export const Tasks = ({
                       <SuggestionsTask
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }
@@ -215,6 +258,8 @@ export const Tasks = ({
                       <ReferalTask
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }
@@ -228,6 +273,8 @@ export const Tasks = ({
                       <ReferalTaskLink
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }
@@ -244,6 +291,8 @@ export const Tasks = ({
                       <SocialTaskTwitter
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }
@@ -258,6 +307,8 @@ export const Tasks = ({
                       <SocialTaskDiscord
                         key={ task.id }
                         data={ task }
+                        soonStatus={ soonStatus }
+                        expiredStatus={ expiredStatus }
                         localTasksData={ localTasksData }
                         localPoints={ localPoints }
                         setLocalTasksData={ setLocalTasksData }

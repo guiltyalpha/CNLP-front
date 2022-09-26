@@ -21,6 +21,8 @@ type Props = {
   data: any
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
+  soonStatus: boolean
+  expiredStatus: any
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
@@ -45,6 +47,8 @@ export const SuggestionsTask = ({
   data,
   localTasksData,
   localPoints,
+  soonStatus,
+  expiredStatus,
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
@@ -56,9 +60,21 @@ export const SuggestionsTask = ({
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
 
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(soonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, soonStatus]);
+
   useEffect(() => {
     setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired");
+    setIsExpired(data.status === "expired" || expiredStatus.status);
   }, [data]);
 
   const sendForm = async () => {
@@ -136,7 +152,7 @@ export const SuggestionsTask = ({
   }, [isDone, isExpired]);
 
   const isDisabled = useMemo(() => {
-    if(!isWalletConnected) {
+    if(tooltipStatus !== "") {
       return true;
     }
 
@@ -157,7 +173,7 @@ export const SuggestionsTask = ({
     }
 
     return false;
-  }, [isWalletConnected, formik, isLoaded]);
+  }, [formik, isLoaded, tooltipStatus]);
 
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
@@ -181,11 +197,11 @@ export const SuggestionsTask = ({
 
   return (
     <Tooltip
-      value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
+      value={ tooltipStatus }
       placement="top"
       followCursor
     >
-      <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
+      <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
         <Box
           className={ classnames( st.left ) }
           mb={ { xs: 2, md: 0 } }
@@ -204,7 +220,7 @@ export const SuggestionsTask = ({
               { (status === "done" || status === "expired") && (
                 <div className={ classnames( st.point) }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ HelperService.addNumberSeparator(data.points) }</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
                   <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
                 </div>
               ) }
@@ -280,9 +296,11 @@ export const SuggestionsTask = ({
           ) }
         </section>
 
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || soonStatus) && (
           <div className={ st.timer }>
             <TimeStatus
+              soonStatus={ soonStatus }
+              expiredStatus={ expiredStatus }
               dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }

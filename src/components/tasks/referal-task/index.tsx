@@ -14,6 +14,8 @@ type Props = {
   data: any
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
+  soonStatus: boolean
+  expiredStatus: any
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
@@ -38,6 +40,8 @@ export const ReferalTask = ({
   data,
   localTasksData,
   localPoints,
+  soonStatus,
+  expiredStatus,
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
@@ -47,9 +51,21 @@ export const ReferalTask = ({
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(soonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, soonStatus]);
+
   useEffect(() => {
     setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired");
+    setIsExpired(data.status === "expired" || expiredStatus.status);
   }, [data]);
 
   const status: TStatus = useMemo(() => {
@@ -73,12 +89,12 @@ export const ReferalTask = ({
   }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
-    if(!isWalletConnected) {
+    if(tooltipStatus !== "") {
       return true;
     }
 
     return false;
-  }, [isWalletConnected]);
+  }, [tooltipStatus]);
 
   const handleClick = () => {
     navigator.clipboard.writeText(data.body.redirectLink);
@@ -112,11 +128,11 @@ export const ReferalTask = ({
 
   return (
     <Tooltip
-      value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
+      value={ tooltipStatus }
       placement="top"
       followCursor
     >
-      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: !isWalletConnected, [st.done]: status !== "active" }) }>
+      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
         <Box
           className={ classnames( st.left ) }
           mb={ { xs: 2, md: 0 } }
@@ -134,7 +150,7 @@ export const ReferalTask = ({
             { (status === "done" || status === "expired") && (
               <div className={ classnames( st.point) }>
                 <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ HelperService.addNumberSeparator(data.points) }</p>
+                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
                 <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
               </div>
             ) }
@@ -173,9 +189,11 @@ export const ReferalTask = ({
           </div>
         </section>
 
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt)) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || soonStatus) && (
           <div className={ st.timer }>
             <TimeStatus
+              soonStatus={ soonStatus }
+              expiredStatus={ expiredStatus }
               dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }
