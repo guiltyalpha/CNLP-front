@@ -290,9 +290,9 @@ export const SuggestionsTask = ({
             </Box>
           ) : (
             <>
-              { data.body.suggestionDescription && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.suggestionDescription }</p> }
+              { (data.body.suggestionDescription || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { status === "expired" ? "-" : data.body.suggestionDescription }</p> }
 
-              { data.body.email && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { data.body.email }</p> }
+              { (data.body.email || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : data.body.email }</p> }
             </>
           ) }
         </section>
