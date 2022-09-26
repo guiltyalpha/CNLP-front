@@ -95,6 +95,7 @@ export const SuggestionsTask = ({
 
         item.status = "done";
         item.body = {
+          ...item.body,
           completedAt: (suggestionData as any).success.body.completedAt,
           suggestionDescription: (suggestionData as any).success.body.body.description,
           email: (suggestionData as any).success.body.body.email,
