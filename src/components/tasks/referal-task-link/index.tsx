@@ -14,8 +14,8 @@ type Props = {
   data: ILoyaltyTask
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
-  soonStatus: boolean
-  expiredStatus: any
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
@@ -40,8 +40,8 @@ export const ReferalTaskLink = ({
   data,
   localTasksData,
   localPoints,
-  soonStatus,
-  expiredStatus,
+  projectSoonStatus,
+  projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
@@ -58,16 +58,16 @@ export const ReferalTaskLink = ({
       return "Login via Wallet to start task";
     }
 
-    if(soonStatus) {
+    if(projectSoonStatus) {
       return "The project hasn't started yet";
     }
 
     return "";
-  }, [isWalletConnected, soonStatus]);
+  }, [isWalletConnected, projectSoonStatus]);
 
   useEffect(() => {
     setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || expiredStatus.status);
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
   }, [data]);
 
   const status: TStatus = useMemo(() => {
@@ -223,11 +223,11 @@ export const ReferalTaskLink = ({
           </div>
         </section>
 
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || soonStatus) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus) && (
           <div className={ st.timer }>
             <TimeStatus
-              soonStatus={ soonStatus }
-              expiredStatus={ expiredStatus }
+              soonStatus={ projectSoonStatus }
+              expiredStatus={ projectExpiredStatus }
               dateCompleted={ data.body.completedAt }
               dateStart={ data.startAt }
               dateEnd={ data.endAt }

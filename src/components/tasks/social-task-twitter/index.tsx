@@ -14,8 +14,8 @@ type Props = {
   data: any
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
-  soonStatus: boolean
-  expiredStatus: any
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
@@ -60,8 +60,8 @@ export const SocialTaskTwitter = ({
   data,
   localTasksData,
   localPoints,
-  soonStatus,
-  expiredStatus,
+  projectSoonStatus,
+  projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
@@ -83,16 +83,16 @@ export const SocialTaskTwitter = ({
       return "Login via Wallet to start task";
     }
 
-    if(soonStatus) {
+    if(projectSoonStatus) {
       return "The project hasn't started yet";
     }
 
     return "";
-  }, [isWalletConnected, soonStatus]);
+  }, [isWalletConnected, projectSoonStatus]);
 
   useEffect(() => {
     setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || expiredStatus.status);
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
@@ -241,7 +241,7 @@ export const SocialTaskTwitter = ({
   };
 
   const mentionTwitter = () => {
-    window.open(`https://twitter.com/intent/tweet?text=${data.body.mentionUserName}`, "_blank");
+    window.open(`https://twitter.com/intent/tweet?text=@${data.body.mentionUserName}`, "_blank");
     setActiveStatus(3);
   };
 
@@ -449,11 +449,11 @@ export const SocialTaskTwitter = ({
             </div>
           </section>
 
-          { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || soonStatus) && (
+          { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus) && (
             <div className={ st.timer }>
               <TimeStatus
-                soonStatus={ soonStatus }
-                expiredStatus={ expiredStatus }
+                soonStatus={ projectSoonStatus }
+                expiredStatus={ projectExpiredStatus }
                 dateCompleted={ data.body.completedAt }
                 dateStart={ data.startAt }
                 dateEnd={ data.endAt }
