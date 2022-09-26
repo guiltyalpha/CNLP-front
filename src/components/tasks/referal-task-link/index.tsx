@@ -107,12 +107,12 @@ export const ReferalTaskLink = ({
       setIsLoaded(false);
       const { data: referalData } = await postLoyaltyTaskCompleted(data.id, {});
 
-      if((referalData as any).success.status) {
+      if(referalData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
         item.body = {
-          completedAt: (referalData as any).success.body.completedAt,
+          completedAt: referalData.success.body.completedAt,
         };
 
         setLocalTasksData([

@@ -2,7 +2,7 @@ import { useMemo, useRef } from "react";
 import classNames from "classnames";
 
 import { useWindowSize } from "@hooks";
-import { ELoyaltyTaskSize, TLoyaltyTaskType, ELoyaltyTaskTitle } from "@models";
+import { ELoyaltyTaskSize, TLoyaltyTaskType } from "@models";
 
 import st from "./labels-group.module.css";
 

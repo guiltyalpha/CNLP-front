@@ -4,7 +4,7 @@ import remarkDirective from "remark-directive";
 import remarkDirectiveRehype from "remark-directive-rehype";
 import remarkUnwrapImages from "remark-unwrap-images";
 
-import { Image, Button } from "../UI";
+import { Button } from "../UI";
 
 import st from "./markdown.module.css";
 

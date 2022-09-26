@@ -99,14 +99,14 @@ export const QuestionTask = ({
       setIsLoaded(false);
       const { data: fullfiledData } = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
 
-      if((fullfiledData as any).success.status) {
+      if(fullfiledData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
         item.body = {
           ...item.body,
-          completedAt: (fullfiledData as any).success.body.completedAt,
-          answer: (fullfiledData as any).success.body.body.answer,
+          completedAt: fullfiledData.success.body.completedAt,
+          answer: fullfiledData.success.body.body.answer,
         };
 
         setLocalTasksData([

@@ -260,12 +260,13 @@ export const SocialTaskTwitter = ({
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
-      if((socialData as any).success.status) {
+      if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
         item.body = {
-          completedAt: (socialData as any).success.body.completedAt,
+          ...item.body,
+          completedAt: socialData.success.body.completedAt,
         };
 
         setLocalTasksData([
@@ -423,7 +424,7 @@ export const SocialTaskTwitter = ({
               >
                 <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
 
-                { data.description && ( <p className="c-font-24-29 c-fw-500 c-font-color">{ data.description }</p> ) }
+                { data.body.description && ( <p className="c-font-24-29 c-fw-500 c-font-color">{ data.body.description }</p> ) }
               </Box>
 
               { status === "active" && (
