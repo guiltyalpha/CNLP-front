@@ -257,7 +257,6 @@ export const SocialTaskTwitter = ({
     }
 
     try {
-      setErrorMessage("");
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
