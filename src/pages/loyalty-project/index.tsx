@@ -1,8 +1,9 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { DateTime } from "luxon";
 
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import { ApiContext, AppContext } from "@context";
@@ -33,6 +34,49 @@ export const LoyaltyProject = () => {
     total: 0,
     earned: 0,
   });
+
+  const projectSoonStatus = useMemo(() => {
+    if(!projectData) {
+      return false;
+    }
+
+    const now = DateTime.now().toMillis();
+    const start = projectData.startAt ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis() : null;
+
+    if(!start) {
+      return true;
+    }
+
+    if(now < start) {
+      return true;
+    }
+
+    return false;
+  }, [projectData]);
+
+  const projectExpiredStatus = useMemo(() => {
+    if(!projectData) {
+      return {
+        status: false,
+        date: ""
+      };
+    }
+
+    const now = DateTime.now().toMillis();
+    const end = projectData.endAt ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis() : null;
+
+    if(end && now > end) {
+      return {
+        status: true,
+        date: projectData.endAt
+      };
+    }
+
+    return {
+      status: false,
+      date: ""
+    };
+  }, [projectData]);
 
   const getProjectData = async () => {
     if(!id || !getLoyaltyProjectData) {
@@ -84,6 +128,7 @@ export const LoyaltyProject = () => {
                   projectData={ projectData }
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
+                  projectExpiredStatus={ projectExpiredStatus }
                 />
               </Box>
 
@@ -92,6 +137,8 @@ export const LoyaltyProject = () => {
                   projectData={ projectData }
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
+                  projectSoonStatus={ projectSoonStatus }
+                  projectExpiredStatus={ projectExpiredStatus }
                   setLocalTasksData={ setLocalTasksData }
                   setLocalPoints={ setLocalPoints }
                 />

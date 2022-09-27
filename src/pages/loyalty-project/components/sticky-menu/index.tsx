@@ -13,12 +13,14 @@ type Props = {
   projectData: ILoyaltyProject
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
+  projectExpiredStatus: any
 }
 
 export const StickyMenu = ({
   projectData,
   localTasksData,
   localPoints,
+  projectExpiredStatus,
 }: Props) => {
   const componentMounted = useRef(true);
 
@@ -31,6 +33,10 @@ export const StickyMenu = ({
   }, [projectData]);
 
   const availiablePoints = useMemo(() => {
+    if(projectExpiredStatus.status) {
+      return 0;
+    }
+
     let points = 0;
 
     localTasksData.forEach((task: ILoyaltyTask) => {

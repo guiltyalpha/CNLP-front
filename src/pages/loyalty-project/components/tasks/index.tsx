@@ -32,6 +32,8 @@ type Props = {
   projectData: ILoyaltyProject
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
@@ -40,6 +42,8 @@ export const Tasks = ({
   projectData,
   localTasksData,
   localPoints,
+  projectSoonStatus,
+  projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
@@ -60,38 +64,6 @@ export const Tasks = ({
         title: "Scoreboard"
       }
     ];
-  }, [projectData]);
-
-  const projectSoonStatus = useMemo(() => {
-    const now = DateTime.now().toMillis();
-    const start = projectData.startAt ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis() : null;
-
-    if(!start) {
-      return true;
-    }
-
-    if(now < start) {
-      return true;
-    }
-
-    return false;
-  }, [projectData]);
-
-  const projectExpiredStatus = useMemo(() => {
-    const now = DateTime.now().toMillis();
-    const end = projectData.endAt ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis() : null;
-
-    if(end && now > end) {
-      return {
-        status: true,
-        date: projectData.endAt
-      };
-    }
-
-    return {
-      status: false,
-      date: ""
-    };
   }, [projectData]);
 
   const tasks = useMemo(() => {
