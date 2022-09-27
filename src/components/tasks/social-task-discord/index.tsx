@@ -205,7 +205,6 @@ export const SocialTaskDiscord = ({
     }
 
     try {
-      setIsError(false);
       const { data } = await discordLogin();
 
       isTaskLoginClick.current = true;
@@ -279,8 +278,6 @@ export const SocialTaskDiscord = ({
     }
 
     try {
-      setIsError(false);
-      setErrorMessage("");
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
@@ -322,6 +319,9 @@ export const SocialTaskDiscord = ({
   };
 
   const handleClick = () => {
+    setIsError(false);
+    setErrorMessage("");
+
     if(buttonName === "Connect") {
       loginDiscord();
 
@@ -329,7 +329,6 @@ export const SocialTaskDiscord = ({
     }
 
     if(buttonName === "Join") {
-      setIsError(false);
       joinDiscord();
 
       return;
