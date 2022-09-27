@@ -292,7 +292,7 @@ export const QuestionTask = ({
           ) }
         </section>
 
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus) && (
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
           <div className={ st.timer }>
             <TimeStatus
               soonStatus={ projectSoonStatus }

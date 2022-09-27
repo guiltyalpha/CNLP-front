@@ -193,20 +193,25 @@ export const Tasks = ({
                 >
                   <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
                     <ul className={ st.filter }>
-                      <li
-                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                        onClick={ () => setActiveFilter("All tasks") }
-                      >All tasks</li>
+                      <li>
+                        <button
+                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
+                          onClick={ () => setActiveFilter("All tasks") }
+                        >All tasks</button>
+                      </li>
 
                       { projectData.taskTypes
                         .map((type) => (ELoyaltyTaskTitle as any)[type])
                         .filter((value, index, self) => self.indexOf(value) === index)
                         .map((type, it) => (
-                          <li
-                            className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                            key={ it }
-                            onClick={ () => setActiveFilter(type) }
-                          >{ type }</li>
+                          <li key={ it }>
+                            <button
+                              className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                              onClick={ () => setActiveFilter(type) }
+                            >
+                              { type }
+                            </button>
+                          </li>
                         ) )
                       }
                     </ul>
