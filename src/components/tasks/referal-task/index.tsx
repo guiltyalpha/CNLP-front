@@ -119,6 +119,7 @@ export const ReferalTask = ({
     setLocalPoints(
       {
         total: localPoints.total - item.points,
+        available: localPoints.available,
         earned: localPoints.earned
       }
     );

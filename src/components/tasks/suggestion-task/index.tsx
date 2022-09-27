@@ -109,6 +109,7 @@ export const SuggestionsTask = ({
         setLocalPoints(
           {
             total: localPoints.total,
+            available: localPoints.available,
             earned: localPoints.earned + item.points
           }
         );
@@ -189,6 +190,7 @@ export const SuggestionsTask = ({
     setLocalPoints(
       {
         total: localPoints.total - item.points,
+        available: localPoints.available,
         earned: localPoints.earned
       }
     );

@@ -20,6 +20,10 @@ export const ProjectCard = ({
   changeStatus,
   setChangeStatus,
 }: Props) => {
+  const availiblePoints = useMemo(() => {
+    return data.points.available - data.points.earned;
+  }, [data]);
+
   const labels = useMemo(() => {
     return data.taskTypes.map((type) => (ELoyaltyTaskTitle as any)[type]).filter((value, index, self) => self.indexOf(value) === index);
   }, [data]);
@@ -71,7 +75,7 @@ export const ProjectCard = ({
 
           <div className={ st["info-decor"] } />
 
-          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(data.points.available) }</p>
+          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(availiblePoints) }</p>
         </Box>
       </div>
     </Link>

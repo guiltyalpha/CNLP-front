@@ -32,6 +32,7 @@ export const LoyaltyProject = () => {
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
   const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
     total: 0,
+    available: 0,
     earned: 0,
   });
 

@@ -280,6 +280,7 @@ export const SocialTaskTwitter = ({
         setLocalPoints(
           {
             total: localPoints.total,
+            available: localPoints.available,
             earned: localPoints.earned + item.points
           }
         );
@@ -364,6 +365,7 @@ export const SocialTaskTwitter = ({
     setLocalPoints(
       {
         total: localPoints.total - item.points,
+        available: localPoints.available,
         earned: localPoints.earned
       }
     );
