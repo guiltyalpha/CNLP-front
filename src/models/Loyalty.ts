@@ -5,6 +5,7 @@ export type TStatus = "active" | "done" | "expired";
 export interface ILoyaltyTaskPoints {
   total: number
   earned: number
+  available: number
 }
 
 export interface ILoyaltyTask {
