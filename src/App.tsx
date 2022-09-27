@@ -17,13 +17,13 @@ import {
   PrivacyPolicy,
   Whitelisting,
   OnlineEvent,
+  SocialAuth,
   Shortener,
   Dashboard,
   NotFound,
   Launcher,
   AboutUs,
   Project,
-  OldLoyalty,
   Loyalty,
   Home,
 } from "@pages";
@@ -162,15 +162,16 @@ export const App = () => {
                 <div className={ st["pages-wrapper"] }>
                   <Routes>
                     <Route path="/" element={ <Home /> }/>
+                    <Route path="/twitter/callback" element={ <SocialAuth />} />
+                    <Route path="/discord/callback" element={ <SocialAuth />} />
                     <Route path="/project/:id" element={ <Project /> } />
                     <Route path="/dashboard" element={ <Dashboard /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                     <Route path="/launcher" element={ <Launcher /> } />
-                    <Route path="/loyalty" element={ <OldLoyalty /> } />
+                    <Route path="/loyalty" element={ <Loyalty /> } />
                     <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                    {/* <Route path="/event/:eventLinkTitle" element={ <Event /> } /> */}
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
                     <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />

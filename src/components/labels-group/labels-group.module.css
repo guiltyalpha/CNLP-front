@@ -23,3 +23,7 @@
 .label::first-letter {
   text-transform: uppercase;
 }
+
+.slice .label {
+  white-space: nowrap;
+}

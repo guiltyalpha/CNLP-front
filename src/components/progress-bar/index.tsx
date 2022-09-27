@@ -14,9 +14,13 @@ export const ProgressBar = ({
   height,
 }: Props) => {
   const progress = useMemo(() => {
+    if(score === 0) {
+      return 0;
+    }
+
     const progress = +(score * 100 / goal).toFixed(2);
 
-    if(progress > 100) {
+    if(progress >= 100) {
       return 100;
     }
 

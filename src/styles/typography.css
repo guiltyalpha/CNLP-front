@@ -26,32 +26,44 @@
   letter-spacing: 3px;
 }
 
+/* #fafafa */
 .c-font-color {
   color: var(--text-color-2);
 }
 
+/* #a3a5a5 */
 .c-font-color-2 {
   color: var(--color-g10);
 }
 
+/* #87f696 */
 .c-font-color-3 {
   color: var(--color-gr2);
 }
 
+/* #fc5b3f */
 .c-font-color-4 {
   color: var(--color-o3);
 }
 
+/* #787b7b */
 .c-font-color-5 {
-  color: var(--color-g8);
+  color: var(--color-g19);
 }
 
+/* #666 */
 .c-font-color-6 {
   color: var(--color-g14);
 }
 
+/* #3c6444 */
 .c-font-color-7 {
   color: var(--color-gr10);
+}
+
+/* #fff */
+.c-font-color-8 {
+  color: var(--color-w1);
 }
 
 .c-fw-400 {
@@ -83,6 +95,11 @@
 .c-font-10-16 {
   font-size: 10px;
   line-height: 16px;
+}
+
+.c-font-12-14 {
+  font-size: 12px;
+  line-height: 14px;
 }
 
 .c-font-12-15 {
@@ -118,6 +135,11 @@
 .c-font-13-28 {
   font-size: 13px;
   line-height: 28px;
+}
+
+.c-font-14-16 {
+  font-size: 14px;
+  line-height: 16px;
 }
 
 .c-font-14-17 {
@@ -241,9 +263,19 @@
     line-height: 16px;
   }
 
+  .c-sm-font-14-16 {
+    font-size: 14px;
+    line-height: 16px;
+  }
+
   .c-sm-font-16-22 {
     font-size: 16px;
     line-height: 22px;
+  }
+
+  .c-sm-font-20-24 {
+    font-size: 20px;
+    line-height: 24px;
   }
 
   .c-sm-font-20-26 {
@@ -254,6 +286,11 @@
   .c-sm-font-20-28 {
     font-size: 20px;
     line-height: 28px;
+  }
+
+  .c-sm-font-24-29 {
+    font-size: 24px;
+    line-height: 29px;
   }
 
   .c-sm-font-24-30 {

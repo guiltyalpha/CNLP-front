@@ -60,7 +60,11 @@ export const Card = ({
 
             { !!network && network.icon && (
               <div className={ st.network }>
-                <img className="c-vertical-middle" src={ network.icon } alt="network"/>
+                <img
+                  className="c-vertical-middle lazyload"
+                  src={ network.icon }
+                  alt="network"
+                />
               </div>
             ) }
           </div>

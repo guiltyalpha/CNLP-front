@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
 import { providers as etherProvider, utils, Contract } from "ethers";
-import { useConnect, useAccount, useNetwork } from "wagmi";
+import { useAccount, useNetwork } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -192,7 +192,7 @@ export const StickyMenu = ({
     }
 
     if(isSale) {
-      if(!tokenInfo.isTokenApproved && tokenInfo.status === "fulfilled") {
+      if(!tokenInfo.isTokenApproved && tokenInfo.status === "fulfilled" && isWalletConnected) {
         return `${ SUBMIT_BUTTON_NAMES.APPROVE } ${ project.projectCurrency }`;
       }
 

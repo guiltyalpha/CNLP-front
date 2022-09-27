@@ -4,22 +4,26 @@ import remarkDirective from "remark-directive";
 import remarkDirectiveRehype from "remark-directive-rehype";
 import remarkUnwrapImages from "remark-unwrap-images";
 
-import { Image, Button } from "../UI";
+import { Button } from "../UI";
 
 import st from "./markdown.module.css";
 
 type Props = {
   children: string
-  bucket: string
 }
 export const Markdown = ({
   children,
-  bucket,
 }: Props) => {
   const customImageBlock = ({ src, alt }: any): ReactElement => {
-    const fullUrl = `https://${ bucket }.s3.amazonaws.com/${ src }`;
+    const fullUrl = `${process.env.REACT_APP_S3_BUCKET}/${ src }`;
 
-    return <Image src={ fullUrl } isBackground={ false } alt={ alt }/>;
+    return (
+      <img
+        className="lazyload"
+        src={ fullUrl }
+        alt={ alt }
+      />
+    );
   };
 
   const customSection = ({ className, children }: any) => {

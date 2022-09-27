@@ -10,13 +10,18 @@ export const TopSection = () => {
     <section className={ classnames(st.wrapper, "c-user-select-none") }>
       <div className="c-wrap">
         <div className={ st.content }>
-          <h1 className="c-font-24-31 c-sm-font-36-42 c-md-font-60-60 c-fw-500 c-font-color-5">
+          <h1 className="c-font-24-31 c-sm-font-36-42 c-md-font-60-60 c-fw-500 c-font-color">
             <span className="c-font-color-3">P4A</span> multichain launcher. Get your proof of allocation
           </h1>
         </div>
 
         <div className={ st.image }>
-          <img srcSet={ `${ AlfaGuiltyImg2 } 2x`} src={ AlfaGuiltyImg } alt="AlfaGuilty"/>
+          <img
+            className="lazyload"
+            srcSet={ `${ AlfaGuiltyImg2 } 2x`}
+            src={ AlfaGuiltyImg }
+            alt="AlfaGuilty"
+          />
         </div>
       </div>
     </section>

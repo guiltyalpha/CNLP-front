@@ -1,107 +1,213 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
 
+import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { HelperService } from "@services";
 import { AppContext } from "@context";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
-interface FormFields {
-  answer: string
-}
-
 type Props = {
   data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
+const icons = {
+  active: "loyalty-referal",
+  done: "loyalty-done",
+  expired: "loyalty-ended",
+};
+
+//referal-task
+// {
+//   "title": "Visit Projectnamesite.com and get 960 points",
+//   "points": 960,
+//   "startAt": "2022-09-15T14:47:11.394Z",
+//   "endAt": "2022-09-15T14:47:11.394Z",
+//   "type": "visitLink",
+//   "link": "https://goolge.com"
+// }
+
 export const ReferalTask = ({
-  data
+  data,
+  localTasksData,
+  localPoints,
+  projectSoonStatus,
+  projectExpiredStatus,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
-  const [isError, setError] = useState<boolean>(false);
-  const [copiedStatus, setCopiedStatus] = useState<boolean>(false);
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
+  const [isPreDone, setIsPreDone] = useState<boolean>(false);
+
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(projectSoonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, projectSoonStatus]);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    return "active";
+  }, [isDone, isExpired]);
 
   const buttonName = useMemo(() => {
-    if(copiedStatus) {
+    if(isPreDone) {
       return "Copied";
     }
 
     return "Copy link";
-  }, [copiedStatus]);
+  }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
-    if(!isWalletConnected) {
+    if(tooltipStatus !== "") {
       return true;
     }
 
     return false;
-  }, [isWalletConnected]);
+  }, [tooltipStatus]);
 
   const handleClick = () => {
-    navigator.clipboard.writeText("test text");
-    setCopiedStatus(true);
+    navigator.clipboard.writeText(data.body.redirectLink);
+
+    setIsPreDone(true);
+
+    setTimeout(() => {
+      setIsPreDone(false);
+    }, 5000);
+  };
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        available: localPoints.available,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
   };
 
   return (
     <Tooltip
-      value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
+      value={ tooltipStatus }
       placement="top"
       followCursor
     >
-      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: !isWalletConnected }) }>
-        { isError && (
-          <div className={ st.error }>
-            <Icon name="allarm" size="16" />
-
-            <Box
-              component="p"
-              className="c-font-10-16 c-font-color"
-              ml={ .5 }
-            >@yourname doesn’t follow projectname on Twitter</Box>
-          </div>
-        ) }
-
-        <div className={ classnames( st.left ) }>
+      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
+        <Box
+          className={ classnames( st.left ) }
+          mb={ { xs: 2, md: 0 } }
+        >
           <div className={ classnames( st.score, st["score-referal"] ) }>
-            <Icon name="loyalty-referal" size="64" />
+            <Icon
+              name={ icons[status] }
+              size="64"
+            />
 
-            <p className={ classnames( st.point, "c-font-24-29 c-fw-500 c-font-color") }>5,300pnts</p>
+            { status === "active" && (
+              <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+            ) }
+
+            { (status === "done" || status === "expired") && (
+              <div className={ classnames( st.point) }>
+                <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
+                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+              </div>
+            ) }
           </div>
-        </div>
+        </Box>
 
         <section className={ st.content }>
           <div className={ st["social-content"] }>
-            <Box mr={ 2 }>
-              <p className="c-font-24-29 c-fw-500 c-font-color">Refer a friend – copy and send link to your friend</p>
+            <Box
+              mr={ { md: 2 } }
+              mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+            >
+              <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
             </Box>
 
-            <Button
-              className={ st.button }
-              style="task"
-              size="task"
-              type="button"
-              loading={ false }
-              disabled={ isDisabled }
-              onClick={ handleClick }
-            >
-              <div className={ classnames(st["button-content"]) }>
-                <Icon
-                  name={ !copiedStatus ? "link" : "check-mark" }
-                  size={ !copiedStatus ? "16" : "12" }
-                />
+            { status === "active" && (
+              <Button
+                className={ st.button }
+                style="task"
+                size="task"
+                type="button"
+                loading={ false }
+                disabled={ isDisabled }
+                onClick={ handleClick }
+              >
+                <div className={ classnames(st["button-content"]) }>
+                  <Icon
+                    name={ !isPreDone ? "link" : "check-mark" }
+                    size={ !isPreDone ? "16" : "12" }
+                  />
 
-                <span className={ st["button-text"]}>{ buttonName }</span>
-              </div>
-            </Button>
+                  <span className={ st["button-text"]}>{ buttonName }</span>
+                </div>
+              </Button>
+            ) }
           </div>
         </section>
 
-        <div className={ st.timer }>
-          <TimeStatus dateStart={ 1662111346000 } dateEnd={ 1662630944000 } color="var(--tasks-referal-text-color)"/>
-        </div>
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              soonStatus={ projectSoonStatus }
+              expiredStatus={ projectExpiredStatus }
+              dateCompleted={ data.body.completedAt }
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-referal-text-color)"
+              colorfull={ true }
+              expiredDate={ true }
+              onComplete={ () => {
+                handleTaskExpired();
+              } }
+            />
+          </div>
+        ) }
       </section>
     </Tooltip>
   );

@@ -22,6 +22,7 @@ import {
   IWhitelistSaveData,
   IIsWhitelistedStatus,
   ITaskData,
+  ILoyaltyProjects,
   ILoyaltyProject
 } from "@models";
 
@@ -48,9 +49,18 @@ export interface IApiContext {
 
   getShortenerData: (param: string) => Promise<AxiosResponse<IProject>>
 
-  getLoyaltyProjectsData: () => Promise<AxiosResponse<any>>
+  getLoyaltyProjectsData: () => Promise<AxiosResponse<ILoyaltyProjects>>
+  getLoyaltyProjectData: (linkTitle: string) => Promise<AxiosResponse<ILoyaltyProject>>
   getLoyaltyData: () => Promise<AxiosResponse<any>>
   getLoyaltyEventData: () => Promise<AxiosResponse<IEvent>>
+  postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
+  getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
+
+  twitterLogin: () => Promise<AxiosResponse<any>>
+  twitterToken: (code: string) => Promise<AxiosResponse<any>>
+
+  discordLogin: () => Promise<AxiosResponse<any>>
+  discordToken: (code: string) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHeroSectionData[]>>
@@ -175,9 +185,17 @@ export const ApiProvider = ({ children }: any) => {
   };
 
   // Loyalty
-  const getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProject[]>> => {
+  const getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects>> => {
     if(apiHost) {
-      return apiHost.get<ILoyaltyProject[]>("loyalty-projects");
+      return apiHost.get<ILoyaltyProjects>("loyalty-projects");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const getLoyaltyProjectData = (linkTitle: string): Promise<AxiosResponse<ILoyaltyProject>> => {
+    if(apiHost) {
+      return apiHost.get<ILoyaltyProject>(`loyalty-project/${linkTitle}`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -194,6 +212,56 @@ export const ApiProvider = ({ children }: any) => {
   const getLoyaltyEventData = (): Promise<AxiosResponse<IEvent>> => {
     if(apiHost) {
       return apiHost.get<IEvent>("loyalty-event");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`loyalty/loyalty-tasks/${id}/completed`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get(`loyalty-project/${id}/scoreboard`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // twitter
+  const twitterLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("twitter/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const twitterToken = (code: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("twitter/token", { code });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // discord
+  const discordLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("discord/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const discordToken = (code: string): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("discord/token", { code });
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -363,8 +431,17 @@ export const ApiProvider = ({ children }: any) => {
     getShortenerData,
 
     getLoyaltyProjectsData,
+    getLoyaltyProjectData,
     getLoyaltyData,
     getLoyaltyEventData,
+    postLoyaltyTaskCompleted,
+    getLoyaltyScoreboard,
+
+    twitterLogin,
+    twitterToken,
+
+    discordLogin,
+    discordToken,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

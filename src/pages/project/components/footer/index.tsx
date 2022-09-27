@@ -14,7 +14,7 @@ export const Footer = ({
   return (
     <footer className="c-font-color">
       { projectData.project.projectDescription && (
-        <Markdown bucket={ projectData.project.bucket }>{ HelperService.parseMd(projectData.project.projectDescription) }</Markdown>
+        <Markdown>{ HelperService.parseMd(projectData.project.projectDescription) }</Markdown>
       ) }
 
       <Box mt={ 3 }>

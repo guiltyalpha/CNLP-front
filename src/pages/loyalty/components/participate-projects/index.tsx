@@ -8,10 +8,14 @@ import st from "./participate-projects.module.css";
 
 type Props = {
   projects: ILoyaltyProject[]
+  changeStatus: boolean
+  setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const ParticipateProjects = ({
-  projects
+  projects,
+  changeStatus,
+  setChangeStatus,
 }: Props) => {
   return (
     <section>
@@ -23,7 +27,11 @@ export const ParticipateProjects = ({
 
       <section className={ st.items }>
         { projects.map((item: ILoyaltyProject) => (
-          <SmallProjectCard key={ item.id } data={ item } />
+          <SmallProjectCard
+            key={ item.id } data={ item }
+            changeStatus={ changeStatus }
+            setChangeStatus={ setChangeStatus }
+          />
         ))}
       </section>
     </section>

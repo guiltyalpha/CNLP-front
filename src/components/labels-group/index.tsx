@@ -2,12 +2,12 @@ import { useMemo, useRef } from "react";
 import classNames from "classnames";
 
 import { useWindowSize } from "@hooks";
-import { ELoyaltyTaskSize, TLoyaltyTask } from "@models";
+import { ELoyaltyTaskSize, TLoyaltyTaskType } from "@models";
 
 import st from "./labels-group.module.css";
 
 type Props = {
-  labels: TLoyaltyTask[],
+  labels: TLoyaltyTaskType[],
   type?: "basic" | "slice"
 };
 
@@ -28,12 +28,12 @@ export const LabelsGroup = ({
       const items: string[] = [];
       let count = 40;
 
-      labels.forEach((label: TLoyaltyTask) => {
+      labels.forEach((label: any) => {
         const labelWidth = ELoyaltyTaskSize[label];
         const summ = count + +labelWidth;
 
         if(summ < parentWidth) {
-          count += ELoyaltyTaskSize[label];
+          count += +ELoyaltyTaskSize[label];
           items.push(label);
         }
       });
@@ -56,7 +56,7 @@ export const LabelsGroup = ({
     <>
       { type === "slice" && (
         <div
-          className={ st.wrapper }
+          className={ classNames(st.wrapper, st.slice) }
           ref={ ref }
         >
           <div className={ st.labels }>
@@ -86,4 +86,4 @@ export const LabelsGroup = ({
 
 LabelsGroup.defaultProps = {
   type: "slice"
-};
+} as Partial<Props>;

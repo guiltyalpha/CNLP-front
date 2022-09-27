@@ -46,23 +46,22 @@ export const AppProvider = ({ children }: any) => {
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
 
-  // eslint-disable-next-line @typescript-eslint/require-await
   const auth = async() => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
       return;
     }
 
     try {
-      // const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
-      // const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
+      const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
+      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
-      // const signature = await signMessageAsync({ message: message });
-      // const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
+      const signature = await signMessageAsync({ message: message });
+      const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
-      // updateBearer(authData.token);
+      updateBearer(authData.token);
 
-      // localStorage.setItem("aw", address);
-      // localStorage.setItem("au", authData.token);
+      localStorage.setItem("aw", address);
+      localStorage.setItem("au", authData.token);
 
       setIsWalletConnected(true);
     } catch (error) {
@@ -100,30 +99,31 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const disconnectWallet = () => {
+    if(!updateBearer) {
+      return;
+    }
+
     disconnect();
+    updateBearer("");
     setIsWalletConnected(false);
   };
 
   useEffect(() => {
-    // const wallet = localStorage.getItem("aw");
-    // const token = localStorage.getItem("au");
+    const wallet = localStorage.getItem("aw");
+    const token = localStorage.getItem("au");
 
-    // if(isConnected && wallet !== address || !token) {
-    //   auth();
-
-    //   return;
-    // }
-
-    // if(isConnected && updateBearer && token) {
-    //   updateBearer(token);
-    //   setIsWalletConnected(true);
-    //   setIsWalletConnectLoading(false);
-
-    //   return;
-    // }
-
-    if(isConnected) {
+    if(isConnected && wallet !== address || !token) {
       auth();
+
+      return;
+    }
+
+    if(isConnected && updateBearer && token) {
+      updateBearer(token);
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(false);
+
+      return;
     }
   }, [isConnected]);
 
