@@ -89,16 +89,16 @@ export const SuggestionsTask = ({
         email: formik.values.email
       });
 
-      if((suggestionData as any).success.status) {
+      if(suggestionData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
         item.status = "done";
         item.body = {
           ...item.body,
-          completedAt: (suggestionData as any).success.body.completedAt,
-          suggestionDescription: (suggestionData as any).success.body.body.description,
-          email: (suggestionData as any).success.body.body.email,
+          completedAt: suggestionData.success.body.completedAt,
+          suggestionDescription: suggestionData.success.body.body.description,
+          email: suggestionData.success.body.body.email,
         };
 
         setLocalTasksData([

@@ -811,6 +811,10 @@ export const Icons = () => {
               </linearGradient>
             </defs>
           </symbol>
+
+          <symbol id="filter" viewBox="0 0 24 24" fill="none">
+            <path d="M3 4.5L10.2 12.9089V19.2222L13.8 21V12.9089L21 4.5H3Z" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
         </defs>
       </svg>
     </div>

@@ -10,7 +10,7 @@
   box-shadow: 0 5px 6px var(--sidebar-box-shadow-color);
   font-family: var(--font-family-1);
   overflow: hidden;
-  z-index: 2;
+  z-index: 11;
   transition: left .3s;
 }
 

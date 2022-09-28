@@ -122,8 +122,6 @@ export const AppProvider = ({ children }: any) => {
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
-
-      return;
     }
   }, [isConnected]);
 

@@ -48,11 +48,11 @@ export const ActiveProjects = ({
         mb={ 2 }
       >AlphaLoyalty projects</Box>
 
-      <Box
+      {/* <Box
         mb={ 2 }
       >
         <Filter/>
-      </Box>
+      </Box> */}
 
       <section className={ st.items }>
         { mainProject && (

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
+import classnames from "classnames";
 
 import { Button, Icon } from "@components";
 
@@ -9,8 +10,9 @@ export const Filter = () => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
   return (
-    <>
+    <section className={ st.wrapper }>
       <Button
+        className={ st["select-button"] }
         style="outlined"
         size="small"
         onClick={ () => setIsOpened(!isOpened) }
@@ -35,11 +37,50 @@ export const Filter = () => {
         </Box>
       </Button>
 
-      { isOpened && (
-        <section className={ st.wrapper }>
+      <Button
+        className={ st["filter-button"] }
+        style="secondary"
+        size="small"
+        onClick={ () => setIsOpened(!isOpened) }
+      >
+        <Box className="c-flex-items-center">
+          <Icon
+            name="filter"
+            size="18"
+          />
 
+          <Box
+            className="c-font-16-20"
+            ml={ 1 }
+          >Filter</Box>
+        </Box>
+      </Button>
+
+      { isOpened && (
+        <section className={ st["menu-wrapper"] }>
+          <header className={ classnames(st.header, "c-font-color") }>
+            <p className="c-font-20-24 c-fw-500">Filter</p>
+
+            <button
+              className={ st.close }
+              type="button"
+              onClick={ () => setIsOpened(!isOpened) }
+            >
+              <Icon
+                name="menu-close"
+                height="20"
+                width="20"
+              />
+            </button>
+          </header>
+
+          <ul className={ st.items }>
+            <li>1</li>
+            <li>2</li>
+            <li>3</li>
+          </ul>
         </section>
-      ) };
-    </>
+      ) }
+    </section>
   );
 };
