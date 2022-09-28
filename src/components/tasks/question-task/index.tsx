@@ -1,12 +1,14 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
-import { Box } from "@mui/system";
-import classnames from "classnames";
 import { FormikProps, useFormik } from "formik";
-import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
+import classnames from "classnames";
+import { Box } from "@mui/system";
 import * as yup from "yup";
 
-import { AppContext } from "@context";
+import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
+import { HelperService, LoggerService } from "@services";
+import { AppContext, ApiContext } from "@context";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
@@ -16,17 +18,122 @@ interface FormFields {
 
 type Props = {
   data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
 }
 
+const icons = {
+  active: "loyalty-question",
+  done: "loyalty-done",
+  expired: "loyalty-ended",
+};
+
+//fullfield
+// {
+//   "title": "Fulfilled task",
+//   "description": "test task",
+//   "points": 500,
+//   "startAt": "2022-07-05T10:44:21.693Z",
+//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "type": "fulfilled",
+//   "answers": ["test1", "test2"]
+// }
+
 export const QuestionTask = ({
-  data
+  data,
+  localTasksData,
+  localPoints,
+  projectSoonStatus,
+  projectExpiredStatus,
+  setLocalTasksData,
+  setLocalPoints,
 }: Props) => {
+  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
+
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
-  const [isError, setError] = useState<boolean>(false);
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isExpired, setIsExpired] = useState<boolean>(data.status === "expired");
+  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isError, setIsError] = useState<boolean>(false);
 
-  const sendForm = (values: FormFields) => {
-    console.log("values: ", values);
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(projectSoonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, projectSoonStatus]);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    return "active";
+  }, [isDone, isExpired]);
+
+  const sendForm = async (values: FormFields) => {
+    if(!postLoyaltyTaskCompleted) {
+      return;
+    }
+
+    try {
+      setIsLoaded(false);
+      const { data: fullfiledData } = await postLoyaltyTaskCompleted(data.id, { answer: formik.values.answer });
+
+      if(fullfiledData.success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+        item.status = "done";
+        item.body = {
+          ...item.body,
+          completedAt: fullfiledData.success.body.completedAt,
+          answer: fullfiledData.success.body.body.answer,
+        };
+
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
+
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            available: localPoints.available,
+            earned: localPoints.earned + item.points
+          }
+        );
+
+        setIsDone(true);
+
+        return;
+      }
+
+      setIsError(true);
+    } catch (error) {
+      setIsError(true);
+      LoggerService.error("Error during referral task response", error);
+    } finally {
+      setIsLoaded(true);
+    }
   };
 
   const initialValues: FormFields = {
@@ -45,7 +152,7 @@ export const QuestionTask = ({
   });
 
   const isDisabled = useMemo(() => {
-    if(!isWalletConnected) {
+    if(tooltipStatus !== "") {
       return true;
     }
 
@@ -53,16 +160,45 @@ export const QuestionTask = ({
       return true;
     }
 
+    if(formik.values.answer === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
     return false;
-  }, [isWalletConnected, !formik.isValid]);
+  }, [tooltipStatus, formik, isLoaded]);
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        available: localPoints.available,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
 
   return (
     <Tooltip
-      value={ !isWalletConnected ? "Login via Wallet to start task" : "" }
+      value={ tooltipStatus }
       placement="top"
       followCursor
     >
-      <section className={ classnames(st.wrapper, st["wrapper-question"], { [st.blocked]: !isWalletConnected }) }>
+      <section className={ classnames(st.wrapper, st["wrapper-question"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
         { isError && (
           <div className={ st.error }>
             <Icon name="allarm" size="16" />
@@ -71,65 +207,111 @@ export const QuestionTask = ({
               component="p"
               className="c-font-10-16 c-font-color"
               ml={ .5 }
-            >@yourname doesn’t follow projectname on Twitter</Box>
+            >Your answer <span className="c-fw-700">{ formik.values.answer }</span> is incorrect, try again</Box>
           </div>
         ) }
 
-        <div className={ classnames( st.left ) }>
+        <Box
+          className={ classnames( st.left ) }
+          mb={ { xs: 2, md: 0 } }
+        >
           <div className={ classnames( st.score, st["score-question"] ) }>
-            <Icon name="loyalty-question" size="64" />
-
-            <p className={ classnames( st.point, "c-font-24-29 c-fw-500 c-font-color") }>2,360pnts</p>
-          </div>
-        </div>
-
-        <section className={ st.content }>
-          <p className="c-font-24-29 c-fw-500 c-font-color">Weekly quest</p>
-
-          <p className="c-font-14-18 c-font-color">Sunc ultricies dictum orci, sit amet scelerisque odio inter?</p>
-
-          <Box
-            component="form"
-            className={ st["form-gorizontal"] }
-            mt={ 1 }
-            autoComplete="off"
-            onSubmit={ (e: any) => {
-              e.preventDefault();
-              formik.handleSubmit();
-            } }
-          >
-            <Input
-              className="c-full-width"
-              placeholder="Your answer"
-              name="answer"
-              styles="secondary"
-              value={ formik.values.answer }
-              error={ (formik.touched.answer && Boolean(formik.errors.answer)) }
-              errortext={ formik.errors.answer }
-              onChange={ (e) => {
-                formik.setTouched({ ...formik.touched, answer: true });
-                formik.handleChange(e);
-              } }
+            <Icon
+              name={ icons[status] }
+              size="64"
             />
 
-            <Box ml={ 1 }>
+            <div>
+              { status === "active" && (
+                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <div className={ classnames( st.point) }>
+                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+                </div>
+              ) }
+            </div>
+          </div>
+        </Box>
+
+        <section className={ st.content }>
+          <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+
+          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
+
+          { status === "active" && (
+            <Box
+              component="form"
+              className={ st["form-gorizontal"] }
+              mt={ 1 }
+              autoComplete="off"
+              onSubmit={ (e: any) => {
+                e.preventDefault();
+                formik.handleSubmit();
+              } }
+            >
+              <Box
+                mb={ { xs: 2, md: 0 } }
+                mr={ { md: 1 } }
+              >
+                <Input
+                  className="c-full-width"
+                  placeholder="Your answer"
+                  name="answer"
+                  styles="secondary"
+                  value={ formik.values.answer }
+                  error={ (formik.touched.answer && Boolean(formik.errors.answer)) }
+                  errortext={ formik.errors.answer }
+                  onChange={ (e) => {
+                    if(isError) {
+                      setIsError(false);
+                    }
+
+                    formik.setTouched({ ...formik.touched, answer: true });
+                    formik.handleChange(e);
+                  } }
+                />
+              </Box>
+
               <Button
                 className={ st.button }
                 style="task"
                 size="task"
                 type="submit"
-                loading={ false }
+                loading={ !isLoaded }
                 disabled={ isDisabled }
               >
                 Send
               </Button>
             </Box>
-          </Box>
+          ) }
+
+          { (status === "done" || status === "expired") && (
+            <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { data.body.answer || "-" }</p>
+          ) }
         </section>
 
-        <div className={ st.timer }>
-          <TimeStatus dateStart={ 1662111346000 } dateEnd={ 1662630944000 } color="var(--tasks-question-text-color)"/>
-        </div>
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              soonStatus={ projectSoonStatus }
+              expiredStatus={ projectExpiredStatus }
+              dateCompleted={ data.body.completedAt }
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-question-text-color)"
+              colorfull={ true }
+              expiredDate={ true }
+              onComplete={ () => {
+                handleTaskExpired();
+              } }
+            />
+          </div>
+        ) }
       </section>
     </Tooltip>
   );

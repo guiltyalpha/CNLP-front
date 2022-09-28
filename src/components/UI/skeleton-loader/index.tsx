@@ -30,4 +30,4 @@ export const SkeletonLoader = ({
 SkeletonLoader.defaultProps = {
   height: "16px",
   borderRadius: 2
-};
+} as Partial<Props>;

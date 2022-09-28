@@ -34,7 +34,7 @@ export const Image = ({
   return (
     <div
       className={ st.wrapper }
-      style={ { backgroundColor: isBackground ? "var(--image-background-color)" : undefined } }
+      style={ { backgroundColor: isBackground ? "var(--image-background-color)" : undefined, minHeight: `${size}px` } }
     >
       <img
         className={ classnames( { [st.opacity]: !loaded || error }, "lazyload") }

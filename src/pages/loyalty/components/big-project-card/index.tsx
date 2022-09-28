@@ -1,19 +1,34 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
 import { Image, LabelsGroup, Score, TimeStatus } from "@components";
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, ELoyaltyTaskTitle } from "@models";
+import { HelperService } from "@services";
 
 import st from "./big-project-card.module.css";
 
 type Props = {
   data: ILoyaltyProject
+  changeStatus?: boolean
+  setChangeStatus?: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const BigProjectCard = ({
   data,
+  changeStatus,
+  setChangeStatus,
 }: Props) => {
+  const availiblePoints = useMemo(() => {
+    return data.points.available - data.points.earned;
+  }, [data]);
+
+  const labels = useMemo(() => {
+    return data.taskTypes.map((type) => (ELoyaltyTaskTitle as any)[type]).filter((value, index, self) => self.indexOf(value) === index);
+  }, [data]);
+
   return (
     <Link
       to={ `/loyalty/${data.linkTitle}` }
@@ -25,11 +40,19 @@ export const BigProjectCard = ({
 
       <div className={ st.content }>
         <Box className={ st.head } mb={ 2.5 }>
-          {/* { data.goal && (
-            <Score label="Tasks" goal={ data.goal }/>
-          ) } */}
+          { data.tasks && (
+            <Score label="Tasks" goal={ data.tasks.total }/>
+          ) }
 
-          {/* <TimeStatus dateStart={ 1662111346000 } dateEnd={ 1662370546000 } /> */}
+          <TimeStatus
+            dateStart={ data.startAt }
+            dateEnd={ data.endAt }
+            onComplete={ () => {
+              if(setChangeStatus) {
+                setChangeStatus(!changeStatus);
+              }
+            } }
+          />
         </Box>
 
         { data.projectName && (
@@ -40,11 +63,11 @@ export const BigProjectCard = ({
           >{ data.projectName }</Box>
         ) }
 
-        {/* { data.labels && (
+        { labels.length > 0 && (
           <Box mb={ 2 }>
-            <LabelsGroup labels={ data.labels } type="basic"/>
+            <LabelsGroup labels={ labels } type={ isMobile ? "slice" : "basic" } />
           </Box>
-        ) } */}
+        ) }
 
         <Box
           mt="auto"
@@ -54,7 +77,7 @@ export const BigProjectCard = ({
 
           <div className={ st["info-decor"] } />
 
-          {/* <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ data.points ? data.points : 0 }</p> */}
+          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(availiblePoints) }</p>
         </Box>
       </div>
     </Link>

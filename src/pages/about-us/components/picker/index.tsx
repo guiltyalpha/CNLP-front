@@ -56,7 +56,11 @@ export const Picker = ({
       </div>
 
       <div className={ st.image }>
-        <img src={ activeItem?.image } alt={ activeItem?.title } />
+        <img
+          className="lazyload"
+          src={ activeItem?.image }
+          alt={ activeItem?.title }
+        />
       </div>
     </section>
   );

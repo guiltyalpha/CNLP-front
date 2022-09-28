@@ -26,4 +26,4 @@ export const Decor = ({
 
 Decor.defaultProps = {
   icon: false
-};
+} as Partial<Props>;

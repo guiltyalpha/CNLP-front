@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { isMobile } from "react-device-detect";
+import classnames from "classnames";
 import { DateTime } from "luxon";
 
 import { Button, Icon } from "@components";
@@ -44,7 +45,11 @@ export const Hero = () => {
 
       <p className={ st["sub-caption"] }>Online meetup of KOLs among launchpads</p>
 
-      <img src={ heroImage } alt="hero image" className={ st["hero-image"] } />
+      <img
+        className={ classnames(st["hero-image"], "lazyload") }
+        src={ heroImage }
+        alt="hero image"
+      />
 
       <div className={ st.event }>
         <h2 className={ st["event-caption"] }>Event participants</h2>

@@ -2864,11 +2864,22 @@ export const getCountry = () => {
   }
 
   // @ts-ignore
-  const _country = timezones[timezone].c[0];
-  // @ts-ignore
-  const country = countries[_country];
+  const timezonesObj = timezones[timezone];
 
-  return country;
+  if(timezonesObj) {
+    const _country = timezonesObj.c[0];
+
+    if(_country) {
+      // @ts-ignore
+      const country = countries[_country];
+
+      if(country) {
+        return country;
+      }
+    }
+  }
+
+  return "undefined";
 };
 
 export const getState = () => {

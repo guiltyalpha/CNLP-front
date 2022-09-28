@@ -26,6 +26,8 @@ export const Loyalty = () => {
   const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
   const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
 
+  const [changeStatus, setChangeStatus] = useState<boolean>(false);
+
   const getLoyalty = async () => {
     if(!getLoyaltyProjectsData) {
       return;
@@ -53,11 +55,61 @@ export const Loyalty = () => {
     const projects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now < projectEndDate;
+      return project.startAt === null || now <= projectEndDate;
     });
 
-    return projects;
-  }, [loyaltyAllProjects]);
+    const tba: ILoyaltyProject[] = [];
+    const future: ILoyaltyProject[] = [];
+    const current: ILoyaltyProject[] = [];
+
+    projects.forEach(project => {
+      const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
+
+      if(startAt <= now) {
+        current.push(project);
+      }
+
+      if(project.startAt === null) {
+        tba.push(project);
+      }
+
+      if(startAt >= now) {
+        future.push(project);
+      }
+    });
+
+    current.sort((a, b) => {
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    future.sort((a, b) => {
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
+
+    return [...current, ...future, ...tba];
+  }, [loyaltyAllProjects, changeStatus]);
 
   const participatedProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -68,8 +120,21 @@ export const Loyalty = () => {
       return now < projectEndDate;
     });
 
-    return projects;
-  }, [loyaltyParticipatedProjects]);
+    return projects.sort((a, b) => {
+      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
+      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
+
+      if (ta > tb) {
+        return 1;
+      }
+
+      if (ta < tb) {
+        return -1;
+      }
+
+      return 0;
+    });
+  }, [loyaltyParticipatedProjects, changeStatus]);
 
   const previousProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -77,19 +142,19 @@ export const Loyalty = () => {
     const participatedProjects = loyaltyParticipatedProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate;
+      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const activeProjects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now > projectEndDate;
+      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
     });
 
     const previousProjects = [...activeProjects, ...participatedProjects];
 
     return previousProjects;
-  }, [loyaltyAllProjects, loyaltyParticipatedProjects]);
+  }, [activeProjects, participatedProjects]);
 
   useEffect(() => {
     getLoyalty();
@@ -115,13 +180,21 @@ export const Loyalty = () => {
           >
             { participatedProjects.length > 0 && (
               <Box mb={ 5 }>
-                <ParticipateProjects projects={ participatedProjects }/>
+                <ParticipateProjects
+                  projects={ participatedProjects }
+                  changeStatus={ changeStatus }
+                  setChangeStatus={ setChangeStatus }
+                />
               </Box>
             ) }
 
             { activeProjects.length > 0 && (
               <Box mb={ 5 }>
-                <ActiveProjects projects={ activeProjects }/>
+                <ActiveProjects
+                  projects={ activeProjects }
+                  changeStatus={ changeStatus }
+                  setChangeStatus={ setChangeStatus }
+                />
               </Box>
             ) }
 

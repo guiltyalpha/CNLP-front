@@ -112,7 +112,12 @@ export const DropList = ({
                   <div className="c-flex-between c-flex-grow">
                     <div>
                       { !!img &&
-                        <img src={img} alt="network icon" className="c-vertical-middle" style={ { maxHeight: "20px", maxWidth: "20px", marginRight: "8px" } }/>
+                        <img
+                          className="c-vertical-middle lazyload"
+                          src={ img }
+                          alt="network icon"
+                          style={ { maxHeight: "20px", maxWidth: "20px", marginRight: "8px" } }
+                        />
                       }
 
                       <span className="c-vertical-middle">{name}</span>

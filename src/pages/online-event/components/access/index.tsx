@@ -1,3 +1,5 @@
+import classnames from "classnames";
+
 import { Button, Icon } from "@components";
 import accessImage from "@assets/images/global-event/access.png";
 
@@ -9,7 +11,11 @@ export const Access = () => {
       <h2 className={ st.caption }>Get access to the $ALPHAG token sale!</h2>
 
       <div className={ st["image-wrapper"] }>
-        <img src={ accessImage } alt="access image" className={ st["access-image"] } />
+        <img
+          className={ classnames(st["access-image"], "lazyload") }
+          src={ accessImage }
+          alt="access image"
+        />
 
         <Icon
           className={ st.ellipse }
