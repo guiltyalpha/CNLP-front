@@ -3,6 +3,8 @@ import { Box } from "@mui/material";
 
 import { ILoyaltyProject } from "@models";
 
+import { Filter } from "../filter";
+
 import { BigProjectCard } from "../big-project-card";
 import { ProjectCard } from "../project-card";
 
@@ -45,6 +47,12 @@ export const ActiveProjects = ({
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         mb={ 2 }
       >AlphaLoyalty projects</Box>
+
+      {/* <Box
+        mb={ 2 }
+      >
+        <Filter/>
+      </Box> */}
 
       <section className={ st.items }>
         { mainProject && (

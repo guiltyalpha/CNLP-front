@@ -13,7 +13,7 @@ type Props = {
   dateStart: string | number | null | undefined
   dateEnd: string | number | null | undefined
   done?: boolean
-  dateCompleted?: string | number | null | undefined
+  dateCompleted?: string | number | null
   color?: string
   colorfull: boolean
   expiredDate?: boolean
