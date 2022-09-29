@@ -9,6 +9,7 @@ import {
   SocialTaskTwitter,
   SocialTaskDiscord,
   SuggestionsTask,
+  SuggestionsMinTask,
   ReferalTask,
   ReferalTaskLink,
   Tabs,
@@ -300,6 +301,21 @@ export const Tasks = ({
                   || task.type === "roleDiscord") {
                     return (
                       <SocialTaskDiscord
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "email") {
+                    return (
+                      <SuggestionsMinTask
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }

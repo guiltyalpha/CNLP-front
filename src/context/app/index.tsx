@@ -55,6 +55,10 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
       const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
+      console.log("her 1");
+      await new Promise((res, rej) => setTimeout(() => res("done!"), 2000));
+      console.log("her 2");
+
       const signature = await signMessageAsync({ message: message });
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
@@ -112,18 +116,44 @@ export const AppProvider = ({ children }: any) => {
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
+    console.log("login");
+    console.log("wallet: ", wallet);
+    console.log("address: ", address);
+    console.log("token: ", token);
+
     if(isConnected && wallet !== address || !token) {
+      console.log("Flow auth");
+      setIsWalletConnected(false);
+      setIsWalletConnectLoading(true);
+
+      localStorage.removeItem("twitterCode");
+      localStorage.removeItem("discordCode");
+
+      const twitterEvent = new StorageEvent("storage", {
+        key: "twitterCode",
+        newValue: null
+      });
+      window.dispatchEvent( twitterEvent );
+
+      const discordEvent = new StorageEvent("storage", {
+        key: "discordCode",
+        newValue: null
+      });
+      window.dispatchEvent( discordEvent );
+
       auth();
 
       return;
     }
 
     if(isConnected && updateBearer && token) {
+      console.log("Flow login");
+
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
     }
-  }, [isConnected]);
+  }, [isConnected, address]);
 
   useEffect(() => {
     if(isError) {

@@ -1,3 +1,4 @@
+export { SuggestionsMinTask } from "./suggestion-min-task";
 export { SocialTaskTwitter } from "./social-task-twitter";
 export { SocialTaskDiscord } from "./social-task-discord";
 export { ReferalTaskLink } from "./referal-task-link";

@@ -1,0 +1,296 @@
+import { useState, useMemo, useEffect } from "react";
+import { useContextSelector } from "use-context-selector";
+import { FormikProps, useFormik } from "formik";
+import classnames from "classnames";
+import { Box } from "@mui/system";
+import * as yup from "yup";
+
+import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
+import { HelperService, LoggerService } from "@services";
+import { AppContext, ApiContext } from "@context";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+
+import st from "../tasks.module.css";
+
+interface FormFields {
+  email: string
+}
+
+type Props = {
+  data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
+}
+
+const icons = {
+  active: "loyalty-suggestion",
+  done: "loyalty-done",
+  expired: "loyalty-ended",
+};
+
+//email
+// {
+//   "title": "Suggestion task",
+//   "description": "Sunc ultricies dictum orci, sit amet scelerisque odio inter?",
+//   "points": 500,
+//   "startAt": "2022-07-05T10:44:21.693Z",
+//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "type": "suggestion",
+// }
+
+export const SuggestionsMinTask = ({
+  data,
+  localTasksData,
+  localPoints,
+  projectSoonStatus,
+  projectExpiredStatus,
+  setLocalTasksData,
+  setLocalPoints,
+}: Props) => {
+  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
+
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(projectSoonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, projectSoonStatus]);
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
+  const sendForm = async () => {
+    if(!postLoyaltyTaskCompleted) {
+      return;
+    }
+
+    try {
+      setIsLoaded(false);
+      const { data: suggestionData } = await postLoyaltyTaskCompleted(data.id, {
+        email: formik.values.email
+      });
+
+      if(suggestionData.success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+
+        item.status = "done";
+        item.body = {
+          ...item.body,
+          completedAt: suggestionData.success.body.completedAt,
+          email: suggestionData.success.body.body.email,
+        };
+
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
+
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            available: localPoints.available,
+            earned: localPoints.earned + item.points
+          }
+        );
+
+        setIsDone(true);
+      }
+    } catch (error) {
+      LoggerService.error("Error during referral task response", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  const initialValues: FormFields = {
+    email: "",
+  };
+
+  const validationSchema = yup.object({
+    // eslint-disable-next-line no-useless-escape
+    email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
+  });
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: sendForm,
+  });
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    return "active";
+  }, [isDone, isExpired]);
+
+  const isDisabled = useMemo(() => {
+    if(tooltipStatus !== "") {
+      return true;
+    }
+
+    if(!formik.isValid) {
+      return true;
+    }
+
+    if(formik.values.email === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded, tooltipStatus]);
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        available: localPoints.available,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
+
+  return (
+    <Tooltip
+      value={ tooltipStatus }
+      placement="top"
+      followCursor
+    >
+      <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
+        <Box
+          className={ classnames( st.left ) }
+          mb={ { xs: 2, md: 0 } }
+        >
+          <div className={ classnames( st.score, st["score-suggestion"] ) }>
+            <Icon
+              name={ icons[status] }
+              size="64"
+            />
+
+            <div>
+              { status === "active" && (
+                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <div className={ classnames( st.point) }>
+                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+                </div>
+              ) }
+            </div>
+          </div>
+        </Box>
+
+        <section className={ st.content }>
+          <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+
+          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
+
+          { status === "active" ? (
+            <Box
+              component="form"
+              className={ st["form-vertical"] }
+              mt={ 1 }
+              autoComplete="off"
+              onSubmit={ (e: any) => {
+                e.preventDefault();
+                formik.handleSubmit();
+              } }
+            >
+              <Box mb={ { xs: 2, md: 1 } }>
+                <Input
+                  className="c-full-width"
+                  placeholder="Your email"
+                  name="email"
+                  styles="secondary"
+                  value={ formik.values.email }
+                  error={ (formik.touched.email && Boolean(formik.errors.email)) }
+                  errortext={ formik.errors.email }
+                  onChange={ (e) => {
+                    formik.setTouched({ ...formik.touched, email: true });
+                    formik.handleChange(e);
+                  } }
+                />
+              </Box>
+
+              <Button
+                className={ st.button }
+                style="task"
+                size="task"
+                type="submit"
+                loading={ !isLoaded }
+                disabled={ isDisabled }
+              >
+                Send answer
+              </Button>
+            </Box>
+          ) : (
+            <>
+              { (data.body.email || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : data.body.email }</p> }
+            </>
+          ) }
+        </section>
+
+        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+          <div className={ st.timer }>
+            <TimeStatus
+              soonStatus={ projectSoonStatus }
+              expiredStatus={ projectExpiredStatus }
+              dateCompleted={ data.body.completedAt }
+              dateStart={ data.startAt }
+              dateEnd={ data.endAt }
+              done={ status === "done" }
+              color="var(--tasks-suggestion-text-color)"
+              colorfull={ true }
+              expiredDate={ true }
+              onComplete={ () => {
+                handleTaskExpired();
+              } }
+            />
+          </div>
+        ) }
+      </section>
+    </Tooltip>
+  );
+};
