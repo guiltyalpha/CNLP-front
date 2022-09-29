@@ -34,12 +34,12 @@ const icons = {
 
 //email
 // {
-//   "title": "Suggestion task",
-//   "description": "Sunc ultricies dictum orci, sit amet scelerisque odio inter?",
+//   "title": "Email task",
+//   "description": "Email desc?",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "suggestion",
+//   "endAt": "2022-11-15T10:40:21.693Z",
+//   "type": "email",
 // }
 
 export const SuggestionsMinTask = ({
@@ -111,6 +111,7 @@ export const SuggestionsMinTask = ({
           }
         );
 
+        formik.resetForm();
         setIsDone(true);
       }
     } catch (error) {

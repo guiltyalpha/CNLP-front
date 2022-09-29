@@ -31,7 +31,7 @@ export interface ILoyaltyTask {
     mentionUserId?: string
     mentionUserName?: string
     email?: string
-    description?: string
+    description?: string | null
     suggestionDescription?: string
     answer?: string
     completedAt: string | number | undefined | null

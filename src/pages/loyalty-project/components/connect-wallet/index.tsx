@@ -22,6 +22,7 @@ export const ConnectWallet = ({
 
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const walletLoadingMessage = useContextSelector(AppContext, state => state.walletLoadingMessage);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
@@ -73,6 +74,7 @@ export const ConnectWallet = ({
         size="medium"
         loading={ isLoading }
         disabled={ isLoading }
+        loadingMessage={ walletLoadingMessage }
         onClick={ handleConnect }
       >
         Login via Wallet

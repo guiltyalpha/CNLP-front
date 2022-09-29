@@ -178,15 +178,15 @@
 }
 
 .c-input::placeholder {
-  color: var(--input-placeholder-text-color);
+  color: var(--input-primary-placeholder-text-color);
 }
 
 .c-input:focus {
-  border: 1px solid var(--input-focus-border-color);
+  border: 1px solid var(--input-primary-focus-border-color);
 }
 
 .c-input.c-input-error {
-  border: 1px solid var(--input-error-color);
+  border: 1px solid var(--input-primary-error-color);
 }
 
 .c-text-link {

@@ -15,6 +15,7 @@ export const Wallet = () => {
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const walletLoadingMessage = useContextSelector(AppContext, state => state.walletLoadingMessage);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
   const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
@@ -129,6 +130,7 @@ export const Wallet = () => {
         size="small"
         loading={ isLoading }
         disabled={ isLoading }
+        loadingMessage={ walletLoadingMessage }
         onClick={ isWalletConnected ? handleClick : handleConnect }
       >
         { isWalletConnected ? (

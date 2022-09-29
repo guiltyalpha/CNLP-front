@@ -114,6 +114,7 @@ export const SuggestionsTask = ({
           }
         );
 
+        formik.resetForm();
         setIsDone(true);
       }
     } catch (error) {
