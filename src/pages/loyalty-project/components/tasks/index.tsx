@@ -199,7 +199,6 @@ export const Tasks = ({
                       </li>
 
                       { projectData.taskTypes
-                        .map((type) => (ELoyaltyTaskTitle as any)[type])
                         .filter((value, index, self) => self.indexOf(value) === index)
                         .map((type, it) => (
                           <li key={ it }>

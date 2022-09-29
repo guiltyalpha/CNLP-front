@@ -130,6 +130,7 @@ export const LoyaltyProject = () => {
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
                   projectExpiredStatus={ projectExpiredStatus }
+                  projectSoonStatus={ projectSoonStatus }
                 />
               </Box>
 

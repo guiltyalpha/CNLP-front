@@ -108,8 +108,7 @@ export const WagmiProvider = ({ children }: any) => {
       );
 
       const client = createClient({
-        // autoConnect: true,
-        autoConnect: false,
+        autoConnect: true,
         connectors: [
           new MetaMaskConnector({ chains }),
           new WalletConnectConnector({
