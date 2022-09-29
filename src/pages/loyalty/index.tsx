@@ -105,8 +105,6 @@ export const Loyalty = () => {
         }
       }
 
-      console.log(filterString);
-
       if(startAt <= now) {
         if(filterString === "") {
           current.push(project);
