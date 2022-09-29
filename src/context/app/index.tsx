@@ -113,6 +113,10 @@ export const AppProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
+    if(!isConnected) {
+      return;
+    }
+
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
@@ -121,7 +125,7 @@ export const AppProvider = ({ children }: any) => {
     console.log("address: ", address);
     console.log("token: ", token);
 
-    if(isConnected && wallet !== address || !token) {
+    if(wallet !== address || !token) {
       console.log("Flow auth");
       setIsWalletConnected(false);
       setIsWalletConnectLoading(true);
@@ -146,7 +150,7 @@ export const AppProvider = ({ children }: any) => {
       return;
     }
 
-    if(isConnected && updateBearer && token) {
+    if(updateBearer && token) {
       console.log("Flow login");
 
       updateBearer(token);
