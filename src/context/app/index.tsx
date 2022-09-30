@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
+import { signMessage } from "wagmi/actions";
 
 import { TThemne, TWallet, IWaleltPopup } from "@models";
 import { LoggerService } from "@services";
@@ -60,7 +61,7 @@ export const AppProvider = ({ children }: any) => {
       // await new Promise((res, rej) => setTimeout(() => res("done!"), 1000));
       setWalletLoadingMessage("Sign message in wallet!");
 
-      const signature = await signMessageAsync({ message: message });
+      const signature = await signMessage({ message: message });
 
       setWalletLoadingMessage("");
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
