@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
 import { IFilterItem } from "@models";
-import { Button, Icon } from "@components";
+import { Button, Icon, Portal } from "@components";
 
 import st from "./filter.module.css";
 
@@ -96,33 +96,89 @@ export const Filter = ({
         </Box>
       </Button>
 
+      <Portal wrapperId="filter-wrapp">
+        <>
+          { isOpened && (
+            <section className={ st["menu-wrapper-mobile"] }>
+              <header className={ classnames(st.header, "c-font-color") }>
+                <p className="c-font-20-24 c-fw-500">Filter</p>
+
+                <button
+                  className={ st.close }
+                  type="button"
+                  onClick={ () => setIsOpened(!isOpened) }
+                >
+                  <Icon
+                    className="c-font-color"
+                    name="menu-close"
+                    height="20"
+                    width="20"
+                  />
+                </button>
+              </header>
+
+              <div className={ st.content }>
+                <p className={ classnames(st.title, "c-font-16-22 c-font-color c-fw-500") }>Task type:</p>
+
+                <ul className={ st.items }>
+                  { filterTypes.length > 0 && filterTypes.map(( item ) => (
+                    <li
+                      className={ st.item }
+                      key={ item.id }
+                    >
+                      <Button
+                        className={ st.button }
+                        style="ghost"
+                        size="small"
+                        onClick={ () => handleSelectFilter(item) }
+                      >
+                        <Box className={ classnames({ "c-font-color-3": item.status }, "c-flex-items-center") }>
+                          <Box
+                            className="c-font-16-20 c-fw-400"
+                            mr={ 2 }
+                          >{ item.title }</Box>
+
+                          { item.status && (
+                            <Box
+                              className="c-flex-items-center"
+                              ml="auto"
+                            >
+                              <Icon
+                                name="check-mark"
+                                size="16"
+                              />
+                            </Box>
+                          ) }
+                        </Box>
+                      </Button>
+                    </li>
+                  ) )}
+                </ul>
+              </div>
+
+              <footer className={ st["footer"] }>
+                <Button
+                  className={ st["footer-button"]}
+                  style="primary"
+                  size="small"
+                  onClick={ () => setIsOpened(false) }
+                >
+                  Show Results
+                </Button>
+              </footer>
+            </section>
+          ) }
+        </>
+      </Portal>
+
       { isOpened && (
-        <section className={ st["menu-wrapper"] }>
+        <section className={ st["menu-wrapper-desctop"] }>
           <div
             className={ st.closer }
             onClick={ () => setIsOpened(!isOpened) }
           ></div>
 
-          <header className={ classnames(st.header, "c-font-color") }>
-            <p className="c-font-20-24 c-fw-500">Filter</p>
-
-            <button
-              className={ st.close }
-              type="button"
-              onClick={ () => setIsOpened(!isOpened) }
-            >
-              <Icon
-                className="c-font-color"
-                name="menu-close"
-                height="20"
-                width="20"
-              />
-            </button>
-          </header>
-
           <div className={ st.content }>
-            <p className={ classnames(st.title, "c-font-16-22 c-font-color c-fw-500") }>Task type:</p>
-
             <ul className={ st.items }>
               { filterTypes.length > 0 && filterTypes.map(( item ) => (
                 <li
@@ -158,17 +214,6 @@ export const Filter = ({
               ) )}
             </ul>
           </div>
-
-          <footer className={ st["mobile-footer"] }>
-            <Button
-              className={ st["mobile-footer-button"]}
-              style="primary"
-              size="small"
-              onClick={ () => setIsOpened(false) }
-            >
-              Show Results
-            </Button>
-          </footer>
         </section>
       ) }
 

@@ -11,6 +11,7 @@ export { InfoCard } from "./info-card";
 export { Markdown } from "./markdown";
 export { Sidebar } from "./sidebar";
 export { Header } from "./header";
+export { Portal } from "./portal";
 export { Points } from "./points";
 export { Footer } from "./footer";
 export { Status } from "./status";

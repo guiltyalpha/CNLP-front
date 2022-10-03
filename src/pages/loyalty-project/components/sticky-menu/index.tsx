@@ -55,7 +55,7 @@ export const StickyMenu = ({
       return 0;
     }
 
-    const progress = +(localPoints.earned * 100 / localPoints.total).toFixed(2);
+    const progress = +(localPoints.earned * 100 / localPoints.total).toFixed(0);
 
     if(progress >= 100) {
       return 100;

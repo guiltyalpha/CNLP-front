@@ -38,14 +38,6 @@ p {
   display: flex;
 }
 
-.os-padding {
-  z-index: 10;
-}
-
-.os-scrollbar {
-  z-index: 10;
-}
-
 .os-theme-dark > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle,
 .os-theme-light > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle,
 .os-theme-dark > .os-scrollbar > .os-scrollbar-track,
