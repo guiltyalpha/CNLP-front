@@ -108,9 +108,9 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 2,
-        path: "https://go.alphaguilty.io/medium",
+        path: "/blog",
         title: "Blog",
-        type: "redirect",
+        type: "self",
         status: "active",
         closeMenu: true,
       },

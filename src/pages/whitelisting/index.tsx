@@ -6,8 +6,9 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { Box, Grid } from "@mui/material";
 import classnames from "classnames";
 import * as yup from "yup";
+import { Helmet } from "react-helmet";
 
-import { HelperService, LoggerService } from "@services";
+import { LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
 import { ITaskData, IWhitelistData } from "@models";
 import { ApiContext } from "@context";
@@ -177,13 +178,16 @@ export const Whitelisting = () => {
   };
 
   useEffect(() => {
-    // TODO change this logic
-    const walletKey = localStorage.getItem(HelperService.WALLET_CONNECTION_KEY);
+    if (address) {
+      formik.setFieldValue("wallet", address);
 
-    // if (walletKey && setAddress) {
-    //   setAddress(walletKey);
-    // }
+      return;
+    }
 
+    formik.setFieldValue("wallet", "");
+  }, [address]);
+
+  useEffect(() => {
     fetchData();
 
     return () => {
@@ -191,16 +195,12 @@ export const Whitelisting = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (address) {
-      formik.setFieldValue("wallet", address);
-    } else {
-      formik.setFieldValue("wallet", "");
-    }
-  }, [address]);
-
   return (
     <>
+      <Helmet>
+        <title>Whitelist</title>
+      </Helmet>
+
       { !whitelistData && <Loader /> }
 
       { submitted && (

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
+import { Helmet } from "react-helmet";
 
 import { LoggerService, HelperService } from "@services";
 import { IProjects, IHeroSectionData, IPartner } from "@models";
@@ -65,6 +66,10 @@ export const Home = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Home</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (

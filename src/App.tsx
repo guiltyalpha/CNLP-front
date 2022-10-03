@@ -25,6 +25,7 @@ import {
   AboutUs,
   Project,
   Loyalty,
+  Blog,
   Home,
 } from "@pages";
 
@@ -166,6 +167,7 @@ export const App = () => {
                     <Route path="/discord/callback" element={ <SocialAuth />} />
                     <Route path="/project/:id" element={ <Project /> } />
                     <Route path="/dashboard" element={ <Dashboard /> } />
+                    <Route path="/blog" element={ <Blog /> } />
                     <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
                     <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                     <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />

@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Helmet } from "react-helmet";
 
 import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterItem } from "@models";
 import { LoggerService } from "@services";
@@ -232,6 +233,10 @@ export const Loyalty = () => {
 
   return (
     <>
+      <Helmet>
+        <title>AlphaLoyalty</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (

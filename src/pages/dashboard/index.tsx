@@ -4,6 +4,7 @@ import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { Helmet } from "react-helmet";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation, IProject } from "@models";
 import { LoggerService } from "@services";
@@ -254,6 +255,10 @@ export const Dashboard = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Dashboard</title>
+      </Helmet>
+
       { isWalletConnected ? (
         <Box
           className={ classnames(st.wrapper, "c-wrap") }

@@ -7,6 +7,7 @@ import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
@@ -541,6 +542,10 @@ export const Project = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Project - { projectData?.project?.projectName || "" }</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (

@@ -18,6 +18,7 @@ export { Status } from "./status";
 export { Banner } from "./banner";
 export { Score } from "./score";
 export { Decor } from "./decor";
+export { Like } from "./like";
 export { Card } from "./card";
 export * from "./tasks";
 export * from "./UI";
