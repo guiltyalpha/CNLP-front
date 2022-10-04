@@ -122,13 +122,12 @@ export const WagmiProvider = ({ children }: any) => {
   };
 
   const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
-
     try {
       const balance = await allowanceContract.balanceOf(userAddress);
       const decimals = await allowanceContract.decimals();
       const value = utils.formatUnits(balance, decimals);
-      const allowance = await allowanceContract.allowance(userAddress, projectAddress);
 
+      const allowance = await allowanceContract.allowance(userAddress, projectAddress);
       const allowanceValue = utils.formatUnits(allowance, decimals);
       const allowanceNumber = HelperService.toNumber(allowanceValue);
       const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
