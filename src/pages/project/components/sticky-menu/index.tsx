@@ -569,7 +569,7 @@ export const StickyMenu = ({
         const completedTransaction = await provider.getTransaction(transaction.hash);
         // @ts-ignore
         const code = await networkProvider.call(completedTransaction, completedTransaction.blockNumber);
-        const reason = HelperService.hex_to_ascii(codeing(138));
+        const reason = HelperService.hex_to_ascii(code.substring(138));
 
         requestFailed(reason);
       } else {

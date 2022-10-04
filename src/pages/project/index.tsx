@@ -521,10 +521,14 @@ export const Project = () => {
   }, [isWalletConnected, chain, projectData]);
 
   useEffect(() => {
-    id ? getProject(id) : () => {
-      setIsError(true);
-      setIsLoaded(true);
-    };
+    if(id) {
+      getProject(id);
+
+      return;
+    }
+
+    setIsError(true);
+    setIsLoaded(true);
 
     return () => {
       componentMounted.current = false;
