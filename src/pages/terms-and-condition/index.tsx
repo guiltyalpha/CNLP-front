@@ -21,7 +21,7 @@ export const TermsAndCondition = () => {
           component="p"
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={ { mb: 4 } }
-        >This end user agreement (the &#34;Agreement&#34;) should be read by you (the &#34;User&#34; or &#34;you&#34;) in its entirety prior to your use of AlphaGuilty&#39;s service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as &#34;AlphaGuilty&#34;, &#34;us&#34; or &#34;we&#34;) which owns and operates the website on the Internet and the Service at <Link href="http://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">https://alphaguilty.io/</Link>  (the &#34;Service&#34;). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it.</Box>
+        >This end user agreement (the &#34;Agreement&#34;) should be read by you (the &#34;User&#34; or &#34;you&#34;) in its entirety prior to your use of AlphaGuilty&#39;s service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as &#34;AlphaGuilty&#34;, &#34;us&#34; or &#34;we&#34;) which owns and operates the website on the Internet and the Service at <Link href="https://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">https://alphaguilty.io/</Link>  (the &#34;Service&#34;). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it.</Box>
 
         <Box
           component="h2"
@@ -36,7 +36,7 @@ export const TermsAndCondition = () => {
           <Box
             component="p"
             sx={ { mb: 1 } }
-          >AlphaGuilty grants the User a non-exclusive, personal, non-transferable right to use the Service on your personal computer or other device that accesses the Internet in order to access and use the services available and described on the <Link href="http://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link>  website (the website and all its functionality together being the &#34;Service&#34;), subject to the terms and conditions contained herein.</Box>
+          >AlphaGuilty grants the User a non-exclusive, personal, non-transferable right to use the Service on your personal computer or other device that accesses the Internet in order to access and use the services available and described on the <Link href="https://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link>  website (the website and all its functionality together being the &#34;Service&#34;), subject to the terms and conditions contained herein.</Box>
 
           <Box
             component="p"
@@ -84,7 +84,7 @@ export const TermsAndCondition = () => {
           component="p"
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={ { mb: 4 } }
-        >You agree to the rules of the Service provided and described on the <Link href="http://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link>  website. AlphaGuilty retains all authority over the issuing, maintenance, and closing of the Service. The decision of AlphaGuilty&#39;s management, concerning any use of the Service, or dispute resolution, is final and shall not be open to review or appeal.</Box>
+        >You agree to the rules of the Service provided and described on the <Link href="https://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link>  website. AlphaGuilty retains all authority over the issuing, maintenance, and closing of the Service. The decision of AlphaGuilty&#39;s management, concerning any use of the Service, or dispute resolution, is final and shall not be open to review or appeal.</Box>
 
         <Box
           component="h2"
