@@ -10,22 +10,6 @@
   overflow: hidden;
 }
 
-/* .decor {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 50%;
-  left: 0;
-  order: 0;
-  filter: blur(127px);
-}
-
-@supports not (filter: blur(127px)) {
-  .decor {
-    display: none;
-  }
-} */
-
 .content {
   position: relative;
   flex: 1;
