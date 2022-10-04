@@ -41,7 +41,7 @@ const theme = createTheme({
           color: "var(--menu-text-color)",
           borderRadius: "8px",
           margin: "8px 8px",
-          padding: "12px 16px",
+          padding: "0",
           fontFamily: "var(--font-family-1)",
           transition: "background-color .3s",
 

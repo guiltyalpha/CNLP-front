@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
+import classnames from "classnames";
 import { useSwitchNetwork, useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
@@ -7,6 +8,8 @@ import { isMobile } from "react-device-detect";
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
 import { AppContext } from "@context";
+
+import st from "./wallet.module.css";
 
 export const Wallet = () => {
   const { address } = useAccount();
@@ -107,8 +110,7 @@ export const Wallet = () => {
       render: () => (
         <>
           <Box
-            className="c-flex-items-center c-font-16-22"
-            mr={ 5 }
+            className={ classnames(st.disconnect, "c-flex-items-center c-font-16-22") }
             onClick={ handleDisconnect }
           >
             <Icon
