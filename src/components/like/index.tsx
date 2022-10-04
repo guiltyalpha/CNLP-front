@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Icon } from "@components";
-import { Box } from "@mui/material";
+import { Box, CircularProgress } from "@mui/material";
 import classnames from "classnames";
-import { CircularProgress } from "@mui/material";
+
+import { Icon } from "@components";
 
 import st from "./like.module.css";
 

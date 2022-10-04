@@ -224,10 +224,6 @@ export const Dashboard = () => {
   }, []);
 
   useEffect(() => {
-    // console.log("Dashboard pre times:");
-    // console.log("chain: ", chain);
-    // console.log("chains: ", chains);
-
     if (!isWalletConnected || !chain) {
       return;
     }
@@ -235,8 +231,6 @@ export const Dashboard = () => {
     getApplications();
 
     const isChainSupported = chains.find(chainItem => chain.id === chainItem.id);
-
-    // console.log("Dashboard after times:");
 
     if(isChainSupported) {
       setChainId(chain.id);

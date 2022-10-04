@@ -2,7 +2,6 @@ import { Helmet } from "react-helmet";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { Like } from "@components";
 
 import { HeroSections } from "./components/hero-section";
 
@@ -28,11 +27,6 @@ export const Blog = () => {
         >Blog</Box>
 
         <HeroSections data={ [] }/>
-
-        {/* <Like
-          id="2"
-          likes={ 5 }
-        /> */}
       </Box>
     </>
   );

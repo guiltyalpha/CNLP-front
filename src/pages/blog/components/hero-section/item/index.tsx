@@ -2,7 +2,7 @@ import { Box } from "@mui/material";
 import classNames from "classnames";
 import { useNavigate } from"react-router-dom";
 
-import { Button, Image } from "@components";
+import { Button, Image, Like } from "@components";
 import { IBlogHeroSectionData } from "@models";
 
 type Props = {
@@ -26,6 +26,11 @@ export const Item = ({
       <div className={ st.content }>
         <div className={ st.text }>
           <p className={ classNames(st.type, "c-font-12-16 c-md-font-14-19 c-fw-500 c-letter-spacing-2 c-uppercase") }>Featured Project</p>
+
+          <Like
+            id="2"
+            likes={ 5 }
+          />
 
           <Box
             className="c-font-32-38 c-md-font-48-56 c-fw-500 c-font-color"

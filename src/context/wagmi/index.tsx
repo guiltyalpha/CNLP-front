@@ -154,34 +154,16 @@ export const WagmiProvider = ({ children }: any) => {
   };
 
   const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
-    // console.log("allowanceContract: ", allowanceContract);
-    // console.log("projectData.project.projectAddress: ", projectAddress);
-    // console.log("projectData.allowance: ", amount);
-    // console.log("address: ", userAddress);
 
     try {
-      // token address
       const balance = await allowanceContract.balanceOf(userAddress);
-      // console.log("balance: ", balance);
-
       const decimals = await allowanceContract.decimals();
-      // console.log("decimals: ", decimals);
-
       const value = utils.formatUnits(balance, decimals);
-      // console.log("value: ", value);
-
-      // client address, smart contract
       const allowance = await allowanceContract.allowance(userAddress, projectAddress);
-      // console.log("allowance: ", allowance);
 
       const allowanceValue = utils.formatUnits(allowance, decimals);
-      // console.log("allowanceValue: ", allowanceValue);
-
       const allowanceNumber = HelperService.toNumber(allowanceValue);
-      // console.log("allowanceNumber: ", allowanceNumber);
-
       const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
-      // console.log("isTokenApproved: ", isTokenApproved);
 
       return {
         balance: HelperService.toNumber(value),

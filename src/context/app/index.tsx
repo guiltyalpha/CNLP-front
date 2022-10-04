@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
-import { signMessage } from "wagmi/actions";
 
 import { TThemne, TWallet, IWaleltPopup } from "@models";
 import { LoggerService } from "@services";
@@ -58,10 +57,9 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
       const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
-      // await new Promise((res, rej) => setTimeout(() => res("done!"), 1000));
       setWalletLoadingMessage("Sign message in wallet!");
 
-      const signature = await signMessage({ message: message });
+      const signature = await signMessageAsync({ message: message });
 
       setWalletLoadingMessage("");
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
