@@ -1,17 +1,11 @@
 // @ts-nocheck
 import { BigNumberish } from "@ethersproject/bignumber";
-import useTheme from "@mui/material/styles/useTheme";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import { DateTime } from "luxon";
 
 import { INetwork, IGroupedProjects, IProjects } from "@models";
 
 export class HelperService {
   public static WALLET_CONNECTION_KEY = "isConnected";
-
-  public static isSmallBP: () => any = () => {
-    return useMediaQuery.bind(this, useTheme().breakpoints.down("sm"));
-  };
 
   public static addNumberSeparator(data: number | string | null, maximumFractionDigits = 6): string | null {
     if (data == null) {
