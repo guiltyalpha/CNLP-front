@@ -23,38 +23,6 @@ export interface IWagmiContext {
   checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
 }
 
-// // Example:
-// const avalancheChain: Chain = {
-//   id: 43_114,
-//   name: "Avalanche",
-//   network: "avalanche",
-//   nativeCurrency: {
-//     decimals: 18,
-//     name: "Avalanche",
-//     symbol: "AVAX",
-//   },
-//   rpcUrls: {
-//     default: "https://api.avax.network/ext/bc/C/rpc",
-//   },
-//   blockExplorers: {
-//     default: { name: "SnowTrace", url: "https://snowtrace.io" },
-//   },
-//   testnet: false,
-// };
-
-// const bscTestChain: Chain = {
-//   id: 97,
-//   name: "Binance Smart Chain",
-//   network: "BSC_TEST",
-//   rpcUrls: {
-//     default: "https://data-seed-prebsc-1-s3.binance.org:8545/",
-//   },
-//   blockExplorers: {
-//     default: { name: "etherscan", url: "https://testnet.bscscan.com" },
-//   },
-//   testnet: true,
-// };
-
 export const WagmiProvider = ({ children }: any) => {
   const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
   const [networks, setNetworks] = useState<INetwork[]>([]);
