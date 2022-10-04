@@ -83,7 +83,7 @@ export const Menu = ({
       >
         { items.map(item => (
           <MenuItem
-            style={ item.style && item.style }
+            style={ item?.style }
             disabled={ item.disabled ? item.disabled : false }
             key={ item.id }
           >

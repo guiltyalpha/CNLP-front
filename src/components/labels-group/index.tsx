@@ -40,8 +40,6 @@ export const LabelsGroup = ({
 
       return items;
     }
-
-    return;
   }, [width]);
 
   const leftItemsLength = useMemo(() => {

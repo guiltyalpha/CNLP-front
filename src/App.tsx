@@ -1,7 +1,6 @@
 import OneSignal from "react-onesignal";
 import { useEffect, useRef, useMemo } from "react";
-import { Route, Routes } from "react-router-dom";
-import { useLocation } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount } from "wagmi";
 import { v4 as uuidv4 } from "uuid";

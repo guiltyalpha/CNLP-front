@@ -418,16 +418,12 @@ export const Project = () => {
     try {
       if(projectData && projectCurrencyAddress && projectCurrencyAbi && address) {
         const proxy = await connector?.getProvider();
-        // console.log("proxe: ", proxy);
 
         const provider = new etherProvider.Web3Provider(proxy , projectChainId);
-        // console.log("project networkProvider:", networkProvider);
 
         const signer = provider.getSigner(address);
-        // console.log("signer:", signer);
 
         const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
-        // console.log("allowance contract:", contract);
 
         setAllowanceContract(contract);
       }
@@ -457,19 +453,15 @@ export const Project = () => {
 
     try {
       const { data: projectData } = await getProjectData(id);
-      // console.log("projectData:", projectData);
 
       const { data: projectCurrencyAbi } = await getProjectCurrencyAbiData();
-      // console.log("projectCurrencyAbi:", projectCurrencyAbi);
       setProjectCurrencyAbi(projectCurrencyAbi);
 
-      // console.log("projectData.withWhitelist: ", projectData.withWhitelist);
       if (projectData.withWhitelist) {
         await checkUserWhitelisted(projectData.id);
       }
 
       const allowance = getAllowance(projectData);
-      // console.log("allowance:", allowance);
 
       if (componentMounted.current) {
         setProjectData({ project: projectData, allowance });
@@ -491,7 +483,6 @@ export const Project = () => {
     }
 
     const { project } = projectData;
-    // console.log("projectData: ", projectData);
 
     try {
       await setupProjectContract(project.chainId, project.projectAddress, project.isNFT);
