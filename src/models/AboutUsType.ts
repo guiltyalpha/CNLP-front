@@ -37,6 +37,14 @@ export const aboutPointsData: IAboutPointItem[] = [
   },
   {
     id: 3,
+    icon: "menu-loyalty",
+    title: "AlphaLoyalty  Program",
+    description: "AlphaLoyalty is a core feature of our community & social hub. This unique mechanic allows AlphaGuilty users to become a real part of our product. Each user can help our ecosystem grow better, stronger, and improve each day, increasing our mutual value and the value of all our projects",
+    soon: false,
+    list: []
+  },
+  {
+    id: 4,
     icon: "menu-calendar",
     title: "Smart reminder",
     description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day. Our sophisticated smart reminder tool will help to stay up to date with all crypto events around the globe.",
@@ -44,7 +52,7 @@ export const aboutPointsData: IAboutPointItem[] = [
     list: []
   },
   {
-    id: 4,
+    id: 5,
     icon: "menu-launchpad",
     title: "Multi packages of pre-sales",
     description: "Join our multi-launches of complementary projects. Get access to even more allocation and obtain multi-asset packages with additional benefits.",
@@ -52,7 +60,7 @@ export const aboutPointsData: IAboutPointItem[] = [
     list: []
   },
   {
-    id: 5,
+    id: 6,
     icon: "menu-staking",
     title: "Staking",
     description: "Earn extra access to our limited sales by stacking your $ALPHAG. The more you stake, the higher allocation you get.",
@@ -60,7 +68,7 @@ export const aboutPointsData: IAboutPointItem[] = [
     list: []
   },
   {
-    id: 6,
+    id: 7,
     icon: "menu-marketplace",
     title: "Marketplace",
     description: "We are developing a robust and community-driven cross-chain marketplace to boost our primary and secondary markets. Trading virtual assets have never been so easy.",
@@ -68,7 +76,7 @@ export const aboutPointsData: IAboutPointItem[] = [
     list: []
   },
   {
-    id: 7,
+    id: 8,
     icon: "menu-dashboard",
     title: "Data-driven analytics",
     description: "Our high-scaled analytic algorithms evaluate tons of data, generating customs reports, such as:",

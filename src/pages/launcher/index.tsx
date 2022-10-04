@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
+import { Helmet } from "react-helmet";
 
 import { HelperService, LoggerService } from "@services";
 import { WagmiContext, ApiContext } from "@context";
@@ -54,6 +55,10 @@ export const Launcher = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Launcher</title>
+      </Helmet>
+
       { isLoaded ? (
         <Box
           className="c-wrap"

@@ -13,4 +13,5 @@ export { AboutUs } from "./about-us";
 export { Project } from "./project";
 export { Loyalty } from "./loyalty";
 export { Event } from "./event";
+export { Blog } from "./blog";
 export { Home } from "./home";

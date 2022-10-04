@@ -3,13 +3,13 @@ import classNames from "classnames";
 import { useNavigate } from"react-router-dom";
 
 import { Button, Image } from "@components";
-import { IHeroSectionData } from "@models";
+import { IHomeHeroSectionData } from "@models";
 
 type Props = {
-  data: IHeroSectionData
+  data: IHomeHeroSectionData
 }
 
-import st from "../hero.module.css";
+import st from "./item.module.css";
 
 export const Item = ({
   data,

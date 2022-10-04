@@ -14,7 +14,7 @@ import {
   IEvent,
   IProject,
   IProjects,
-  IHeroSectionData,
+  IHomeHeroSectionData,
   IPartner,
   ISignatureData,
   IWhitelistForProject,
@@ -63,7 +63,7 @@ export interface IApiContext {
   discordToken: (code: string) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
-  getHomeHeroSectionData: () => Promise<AxiosResponse<IHeroSectionData[]>>
+  getHomeHeroSectionData: () => Promise<AxiosResponse<IHomeHeroSectionData[]>>
   getHomePartnersData: () => Promise<AxiosResponse<IPartner[]>>
 
   getProjectData: (id: string) => Promise<AxiosResponse<IProject>>
@@ -276,9 +276,9 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const getHomeHeroSectionData = (): Promise<AxiosResponse<IHeroSectionData[]>> => {
+  const getHomeHeroSectionData = (): Promise<AxiosResponse<IHomeHeroSectionData[]>> => {
     if(apiHost) {
-      return apiHost.get<IHeroSectionData[]>("main");
+      return apiHost.get<IHomeHeroSectionData[]>("main");
     }
 
     return Promise.reject({ message: "Invalid api address" });

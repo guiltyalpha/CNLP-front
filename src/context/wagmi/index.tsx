@@ -76,7 +76,7 @@ export const WagmiProvider = ({ children }: any) => {
       );
 
       const client = createClient({
-        autoConnect: false,
+        autoConnect: true,
         connectors: [
           new MetaMaskConnector({ chains }),
           new WalletConnectConnector({
@@ -130,7 +130,6 @@ export const WagmiProvider = ({ children }: any) => {
       const allowance = await allowanceContract.allowance(userAddress, projectAddress);
       const allowanceValue = utils.formatUnits(allowance, decimals);
       const allowanceNumber = HelperService.toNumber(allowanceValue);
-
       const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
 
       return {

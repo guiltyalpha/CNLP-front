@@ -15,6 +15,7 @@ export interface IAppContext {
   isWalletPopupOpen: IWaleltPopup
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
+  walletLoadingMessage: string
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -45,6 +46,7 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
+  const [walletLoadingMessage, setWalletLoadingMessage] = useState<string>("");
 
   const auth = async() => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
@@ -55,7 +57,11 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
       const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
+      setWalletLoadingMessage("Sign message in wallet!");
+
       const signature = await signMessageAsync({ message: message });
+
+      setWalletLoadingMessage("");
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
       updateBearer(authData.token);
@@ -109,23 +115,43 @@ export const AppProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
+    if(!isConnected) {
+      return;
+    }
+
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if(isConnected && wallet !== address || !token) {
+    if(wallet !== address || !token) {
+      setIsWalletConnected(false);
+      setIsWalletConnectLoading(true);
+
+      localStorage.removeItem("twitterCode");
+      localStorage.removeItem("discordCode");
+
+      const twitterEvent = new StorageEvent("storage", {
+        key: "twitterCode",
+        newValue: null
+      });
+      window.dispatchEvent( twitterEvent );
+
+      const discordEvent = new StorageEvent("storage", {
+        key: "discordCode",
+        newValue: null
+      });
+      window.dispatchEvent( discordEvent );
+
       auth();
 
       return;
     }
 
-    if(isConnected && updateBearer && token) {
+    if(updateBearer && token) {
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
-
-      return;
     }
-  }, [isConnected]);
+  }, [isConnected, address]);
 
   useEffect(() => {
     if(isError) {
@@ -140,6 +166,7 @@ export const AppProvider = ({ children }: any) => {
     isWalletPopupOpen,
     isWalletConnected,
     isWalletConnectLoading,
+    walletLoadingMessage,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,

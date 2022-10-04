@@ -40,7 +40,7 @@ export const InputTypes: any = {
     },
   },
   secondary: {
-    padding: "8px 12px",
+    padding: "8px 26px 8px 12px",
     width: "100%",
     color: "var(--input-secondary-text-color)",
     backgroundColor: "transparent",

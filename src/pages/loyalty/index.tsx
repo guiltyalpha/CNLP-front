@@ -3,8 +3,9 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterItem } from "@models";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
@@ -25,6 +26,7 @@ export const Loyalty = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
   const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
+  const [filterTypes, setFilterTypes] = useState<IFilterItem[]>([]);
 
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
 
@@ -39,6 +41,15 @@ export const Loyalty = () => {
       const { data: loyaltyProjects } = await getLoyaltyProjectsData();
 
       if (componentMounted.current) {
+        const filters = loyaltyProjects.taskTypes.map((filterType: TLoyaltyTaskTitle, fi: number) => {
+          return {
+            id: fi,
+            title: filterType,
+            status: false
+          };
+        });
+
+        setFilterTypes(filters);
         setLoyaltyAllProjects(loyaltyProjects.all);
         setLoyaltyParticipatedProjects(loyaltyProjects.participated);
       }
@@ -49,7 +60,21 @@ export const Loyalty = () => {
     }
   };
 
+  const activeFilters = useMemo(() => {
+    const activeFilterItem: IFilterItem[] = [];
+
+    filterTypes.forEach(filterItem => {
+      if(filterItem.status) {
+        activeFilterItem.push(filterItem);
+      }
+    });
+
+    return activeFilterItem;
+  }, [filterTypes]);
+
   const activeProjects = useMemo(() => {
+    const filterString = activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
+
     const now = DateTime.now().toUnixInteger();
 
     const projects = loyaltyAllProjects.filter(project => {
@@ -65,16 +90,56 @@ export const Loyalty = () => {
     projects.forEach(project => {
       const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
 
+      function ifInclude(array: string[], string: string) {
+        try {
+          array.forEach(item => {
+            const include = string.includes(item);
+
+            if(include) {
+              throw(true);
+            }
+          });
+
+          return false;
+        } catch (val) {
+          return true;
+        }
+      }
+
       if(startAt <= now) {
-        current.push(project);
+        if(filterString === "") {
+          current.push(project);
+        } else {
+          const includeType = ifInclude(project.taskTypes, filterString);
+
+          if(includeType) {
+            current.push(project);
+          }
+        }
       }
 
       if(project.startAt === null) {
-        tba.push(project);
+        if(filterString === "") {
+          tba.push(project);
+        } else {
+          const includeType = ifInclude(project.taskTypes, filterString);
+
+          if(includeType) {
+            tba.push(project);
+          }
+        }
       }
 
       if(startAt >= now) {
-        future.push(project);
+        if(filterString === "") {
+          future.push(project);
+        } else {
+          const includeType = ifInclude(project.taskTypes, filterString);
+
+          if(includeType) {
+            future.push(project);
+          }
+        }
       }
     });
 
@@ -109,7 +174,7 @@ export const Loyalty = () => {
     });
 
     return [...current, ...future, ...tba];
-  }, [loyaltyAllProjects, changeStatus]);
+  }, [loyaltyAllProjects, changeStatus, activeFilters]);
 
   const participatedProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -168,6 +233,10 @@ export const Loyalty = () => {
 
   return (
     <>
+      <Helmet>
+        <title>AlphaLoyalty</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (
@@ -188,15 +257,16 @@ export const Loyalty = () => {
               </Box>
             ) }
 
-            { activeProjects.length > 0 && (
-              <Box mb={ 5 }>
-                <ActiveProjects
-                  projects={ activeProjects }
-                  changeStatus={ changeStatus }
-                  setChangeStatus={ setChangeStatus }
-                />
-              </Box>
-            ) }
+            <Box mb={ 5 }>
+              <ActiveProjects
+                activeFilters={ activeFilters }
+                filterTypes={ filterTypes }
+                setFilterTypes={ setFilterTypes }
+                projects={ activeProjects }
+                changeStatus={ changeStatus }
+                setChangeStatus={ setChangeStatus }
+              />
+            </Box>
 
             { previousProjects.length > 0 && (
               <PreviousProjects projects={ previousProjects }/>

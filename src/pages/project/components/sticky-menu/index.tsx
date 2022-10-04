@@ -100,6 +100,7 @@ export const StickyMenu = ({
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const walletLoadingMessage = useContextSelector(AppContext, state => state.walletLoadingMessage);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -833,7 +834,7 @@ export const StickyMenu = ({
                     style={ buttonStyle[buttonName] || "primary" }
                     loading={ isButtonLoading }
                     disabled={ isButtonDisabled }
-                    // eslint-disable-next-line @typescript-eslint/no-misused-promises
+                    loadingMessage={ walletLoadingMessage }
                     onClick={ handleButtonClick }
                   >
                     { buttonName }

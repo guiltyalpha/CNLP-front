@@ -7,6 +7,7 @@ import { useContextSelector } from "use-context-selector";
 import { useParams, Navigate } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
@@ -417,16 +418,12 @@ export const Project = () => {
     try {
       if(projectData && projectCurrencyAddress && projectCurrencyAbi && address) {
         const proxy = await connector?.getProvider();
-        // console.log("proxe: ", proxy);
 
         const provider = new etherProvider.Web3Provider(proxy , projectChainId);
-        // console.log("project networkProvider:", networkProvider);
 
         const signer = provider.getSigner(address);
-        // console.log("signer:", signer);
 
         const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
-        // console.log("allowance contract:", contract);
 
         setAllowanceContract(contract);
       }
@@ -456,19 +453,15 @@ export const Project = () => {
 
     try {
       const { data: projectData } = await getProjectData(id);
-      // console.log("projectData:", projectData);
 
       const { data: projectCurrencyAbi } = await getProjectCurrencyAbiData();
-      // console.log("projectCurrencyAbi:", projectCurrencyAbi);
       setProjectCurrencyAbi(projectCurrencyAbi);
 
-      // console.log("projectData.withWhitelist: ", projectData.withWhitelist);
       if (projectData.withWhitelist) {
         await checkUserWhitelisted(projectData.id);
       }
 
       const allowance = getAllowance(projectData);
-      // console.log("allowance:", allowance);
 
       if (componentMounted.current) {
         setProjectData({ project: projectData, allowance });
@@ -490,7 +483,6 @@ export const Project = () => {
     }
 
     const { project } = projectData;
-    // console.log("projectData: ", projectData);
 
     try {
       await setupProjectContract(project.chainId, project.projectAddress, project.isNFT);
@@ -529,10 +521,14 @@ export const Project = () => {
   }, [isWalletConnected, chain, projectData]);
 
   useEffect(() => {
-    id ? getProject(id) : () => {
-      setIsError(true);
-      setIsLoaded(true);
-    };
+    if(id) {
+      getProject(id);
+
+      return;
+    }
+
+    setIsError(true);
+    setIsLoaded(true);
 
     return () => {
       componentMounted.current = false;
@@ -541,6 +537,10 @@ export const Project = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Project - { projectData?.project?.projectName || "" }</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (

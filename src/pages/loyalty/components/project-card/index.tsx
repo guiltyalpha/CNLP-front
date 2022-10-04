@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 
 import { Image, LabelsGroup, Score, TimeStatus } from "@components";
-import { ILoyaltyProject, ELoyaltyTaskTitle } from "@models";
+import { ILoyaltyProject } from "@models";
 import { HelperService } from "@services";
 
 import st from "./project-card.module.css";
@@ -22,10 +22,6 @@ export const ProjectCard = ({
 }: Props) => {
   const availiblePoints = useMemo(() => {
     return data.points.available - data.points.earned;
-  }, [data]);
-
-  const labels = useMemo(() => {
-    return data.taskTypes.map((type) => (ELoyaltyTaskTitle as any)[type]).filter((value, index, self) => self.indexOf(value) === index);
   }, [data]);
 
   return (
@@ -62,9 +58,9 @@ export const ProjectCard = ({
           >{ data.projectName }</Box>
         ) }
 
-        { labels.length > 0 && (
+        { data.taskTypes.length > 0 && (
           <Box mb={ 2 }>
-            <LabelsGroup labels={ labels } type="slice"/>
+            <LabelsGroup labels={ data.taskTypes } type="slice"/>
           </Box>
         ) }
 

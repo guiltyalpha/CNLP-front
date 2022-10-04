@@ -113,7 +113,7 @@ export class HelperService {
     let text = "";
 
     for (let n = 0; n < hex.length; n += 2) {
-      text += String.fromCharCode(parseInt(hex.substr(n, 2), 16));
+      text += String.fromCharCode(parseInt(hex.substring(n, 2), 16));
     }
 
     return text;

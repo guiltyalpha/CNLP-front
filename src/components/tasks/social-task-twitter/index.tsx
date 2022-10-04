@@ -180,7 +180,6 @@ export const SocialTaskTwitter = ({
     }
 
     try {
-      setIsError(true);
       const { data } = await twitterLogin();
 
       isTaskLoginClick.current = true;
@@ -258,8 +257,6 @@ export const SocialTaskTwitter = ({
     }
 
     try {
-      setIsError(false);
-      setErrorMessage("");
       setIsLoaded(false);
       const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
 
@@ -322,6 +319,9 @@ export const SocialTaskTwitter = ({
   };
 
   const handleClick = () => {
+    setIsError(false);
+    setErrorMessage("");
+
     if(buttonName === "Connect") {
       loginTwitter();
 
@@ -329,21 +329,18 @@ export const SocialTaskTwitter = ({
     }
 
     if(buttonName === "Follow") {
-      setIsError(false);
       followTwitter();
 
       return;
     }
 
     if(buttonName === "Mention") {
-      setIsError(false);
       mentionTwitter();
 
       return;
     }
 
     if(buttonName === "Retweet") {
-      setIsError(false);
       reTweet();
 
       return;

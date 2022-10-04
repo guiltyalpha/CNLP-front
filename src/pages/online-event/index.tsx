@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Helmet } from "react-helmet";
 
 import { Icon } from "@components";
 
@@ -14,33 +15,39 @@ import st from "./online-event.module.css";
 
 export const OnlineEvent = () => {
   return (
-    <div className={ st.wrapp }>
-      <Icon
-        className={ st["ellipse-1"] }
-        name="speakers-ellipse"
-        width={ 1972 }
-        height={ 1708 }
-      />
+    <>
+      <Helmet>
+        <title>Online event</title>
+      </Helmet>
 
-      <div className={ classnames(st.home, "c-wrap") }>
-        <Hero />
+      <div className={ st.wrapp }>
+        <Icon
+          className={ st["ellipse-1"] }
+          name="speakers-ellipse"
+          width={ 1972 }
+          height={ 1708 }
+        />
 
-        <div className={ st.wrapper }>
-          <Access />
-          <Link />
-          <Speakers />
-          <Agenda />
+        <div className={ classnames(st.home, "c-wrap") }>
+          <Hero />
+
+          <div className={ st.wrapper }>
+            <Access />
+            <Link />
+            <Speakers />
+            <Agenda />
+          </div>
+
+          <ApplySection />
         </div>
 
-        <ApplySection />
+        <Icon
+          className={ st["ellipse-2"] }
+          name="agenda-ellipse"
+          width={ 2170 }
+          height={ 1973 }
+        />
       </div>
-
-      <Icon
-        className={ st["ellipse-2"] }
-        name="agenda-ellipse"
-        width={ 2170 }
-        height={ 1973 }
-      />
-    </div>
+    </>
   );
 };
