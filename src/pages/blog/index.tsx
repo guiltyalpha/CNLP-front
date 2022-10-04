@@ -4,6 +4,8 @@ import classnames from "classnames";
 
 import { Like } from "@components";
 
+import { HeroSections } from "./components/hero-section";
+
 import st from "./blog.module.css";
 
 export const Blog = () => {
@@ -25,10 +27,12 @@ export const Blog = () => {
           mb={ 3 }
         >Blog</Box>
 
-        <Like
+        <HeroSections data={ [] }/>
+
+        {/* <Like
           id="2"
           likes={ 5 }
-        />
+        /> */}
       </Box>
     </>
   );

@@ -22,4 +22,5 @@ export * from "./Footer";
 export * from "./Table";
 export * from "./Theme";
 export * from "./Event";
+export * from "./Blog";
 export * from "./Home";

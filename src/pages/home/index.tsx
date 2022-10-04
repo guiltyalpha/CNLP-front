@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { Helmet } from "react-helmet";
 
 import { LoggerService, HelperService } from "@services";
-import { IProjects, IHeroSectionData, IPartner } from "@models";
+import { IProjects, IHomeHeroSectionData, IPartner } from "@models";
 import { WagmiContext, ApiContext } from "@context";
 import { Loader, Button } from "@components";
 
@@ -26,7 +26,7 @@ export const Home = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[] | null>(null);
   const [liveProjects, setLiveProjects] = useState<IProjects[] | null>(null);
-  const [heroSection, setHeroSection] = useState<IHeroSectionData[]>([]);
+  const [heroSection, setHeroSection] = useState<IHomeHeroSectionData[]>([]);
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
