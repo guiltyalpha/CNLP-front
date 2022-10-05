@@ -122,6 +122,7 @@ export const QuestionTask = ({
           }
         );
 
+        formik.resetForm();
         setIsDone(true);
 
         return;

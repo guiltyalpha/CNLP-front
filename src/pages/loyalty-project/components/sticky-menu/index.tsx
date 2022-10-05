@@ -14,6 +14,7 @@ type Props = {
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectExpiredStatus: any
+  projectSoonStatus: boolean
 }
 
 export const StickyMenu = ({
@@ -21,6 +22,7 @@ export const StickyMenu = ({
   localTasksData,
   localPoints,
   projectExpiredStatus,
+  projectSoonStatus,
 }: Props) => {
   const componentMounted = useRef(true);
 
@@ -33,7 +35,7 @@ export const StickyMenu = ({
   }, [projectData]);
 
   const availiablePoints = useMemo(() => {
-    if(projectExpiredStatus.status) {
+    if(projectExpiredStatus.status || projectSoonStatus) {
       return 0;
     }
 
@@ -53,7 +55,7 @@ export const StickyMenu = ({
       return 0;
     }
 
-    const progress = +(localPoints.earned * 100 / localPoints.total).toFixed(2);
+    const progress = +(localPoints.earned * 100 / localPoints.total).toFixed(0);
 
     if(progress >= 100) {
       return 100;

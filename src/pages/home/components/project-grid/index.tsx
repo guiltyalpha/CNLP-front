@@ -56,7 +56,7 @@ export const ProjectGrid = ({
         ) }
       </header>
 
-      { projects.length && (
+      { projects.length > 0 && (
         <Splide
           className={ st["slider-wrapper"] }
           options={ {

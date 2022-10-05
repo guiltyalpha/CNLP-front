@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Helmet } from "react-helmet";
 
 import { IEvent } from "@models";
 import { LoggerService } from "@services";
@@ -56,30 +57,38 @@ export const OldLoyalty = () => {
     };
   }, []);
 
-  return !isLoaded ? (
-    <Loader />
-  ) : (
+  return (
     <>
-      <Box
-        className={ classnames(st.container) }
-        sx={ { flexDirection: "column" } }
-        mt={ 5 }
-      >
-        { eventData && (
-          <>
-            <div className="c-wrap-2">
-              <Header eventData={ eventData }/>
-            </div>
+      <Helmet>
+        <title>AlphaLoyalty</title>
+      </Helmet>
 
-            <Box
-              className="c-wrap-2"
-              mt={ { xs: 2 } }
-            >
-              <Footer eventData={ eventData }/>
-            </Box>
-          </>
-        ) }
-      </Box>
+      { !isLoaded ? (
+        <Loader />
+      ) : (
+        <>
+          <Box
+            className={ classnames(st.container) }
+            sx={ { flexDirection: "column" } }
+            mt={ 5 }
+          >
+            { eventData && (
+              <>
+                <div className="c-wrap-2">
+                  <Header eventData={ eventData }/>
+                </div>
+
+                <Box
+                  className="c-wrap-2"
+                  mt={ { xs: 2 } }
+                >
+                  <Footer eventData={ eventData }/>
+                </Box>
+              </>
+            ) }
+          </Box>
+        </>
+      ) }
     </>
   );
 };

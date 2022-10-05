@@ -41,7 +41,7 @@ const theme = createTheme({
           color: "var(--menu-text-color)",
           borderRadius: "8px",
           margin: "8px 8px",
-          padding: "12px 16px",
+          padding: "0",
           fontFamily: "var(--font-family-1)",
           transition: "background-color .3s",
 
@@ -83,7 +83,7 @@ export const Menu = ({
       >
         { items.map(item => (
           <MenuItem
-            style={ item.style && item.style }
+            style={ item?.style }
             disabled={ item.disabled ? item.disabled : false }
             key={ item.id }
           >

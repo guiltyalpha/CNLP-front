@@ -9,6 +9,7 @@ import {
   SocialTaskTwitter,
   SocialTaskDiscord,
   SuggestionsTask,
+  SuggestionsMinTask,
   ReferalTask,
   ReferalTaskLink,
   Tabs,
@@ -199,7 +200,6 @@ export const Tasks = ({
                       </li>
 
                       { projectData.taskTypes
-                        .map((type) => (ELoyaltyTaskTitle as any)[type])
                         .filter((value, index, self) => self.indexOf(value) === index)
                         .map((type, it) => (
                           <li key={ it }>
@@ -301,6 +301,21 @@ export const Tasks = ({
                   || task.type === "roleDiscord") {
                     return (
                       <SocialTaskDiscord
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "email") {
+                    return (
+                      <SuggestionsMinTask
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }

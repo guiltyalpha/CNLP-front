@@ -1,4 +1,4 @@
-export interface IHeroSectionData {
+export interface IHomeHeroSectionData {
   createdAt: string
   description: string
   linkTitle: string

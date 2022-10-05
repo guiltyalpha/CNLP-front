@@ -4,6 +4,7 @@ import { useParams, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Helmet } from "react-helmet";
 
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import { ApiContext, AppContext } from "@context";
@@ -107,6 +108,10 @@ export const LoyaltyProject = () => {
 
   return (
     <>
+      <Helmet>
+        <title>AlphaLoyalty</title>
+      </Helmet>
+
       { !isLoaded ? (
         <Loader />
       ) : (
@@ -130,6 +135,7 @@ export const LoyaltyProject = () => {
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
                   projectExpiredStatus={ projectExpiredStatus }
+                  projectSoonStatus={ projectSoonStatus }
                 />
               </Box>
 

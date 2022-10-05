@@ -6,8 +6,9 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { Box, Grid } from "@mui/material";
 import classnames from "classnames";
 import * as yup from "yup";
+import { Helmet } from "react-helmet";
 
-import { HelperService, LoggerService } from "@services";
+import { LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
 import { ITaskData, IWhitelistData } from "@models";
 import { ApiContext } from "@context";
@@ -112,7 +113,7 @@ export const Whitelisting = () => {
   const validationSchema = yup.object({
     fullName: yup.string().trim().required("This field is required"),
     // eslint-disable-next-line no-useless-escape
-    email: yup.string().required("Required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email address you've entered is invalid"),
+    email: yup.string().required("Required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email address you've entered is invalid"),
     twitter: yup.string().required("This field is required").matches(/^@\S{1,255}$/, "The twitter username you've entered is invalid"),
     telegram: yup.string().required("This field is required").matches(/^@\S{1,255}$/, "The telegram username you've entered is invalid"),
     wallet: yup.string().required("This field is required").matches(/0x[a-fA-F0-9]{40}/g, "The wallet account you've entered is invalid"),
@@ -177,13 +178,16 @@ export const Whitelisting = () => {
   };
 
   useEffect(() => {
-    // TODO change this logic
-    const walletKey = localStorage.getItem(HelperService.WALLET_CONNECTION_KEY);
+    if (address) {
+      formik.setFieldValue("wallet", address);
 
-    // if (walletKey && setAddress) {
-    //   setAddress(walletKey);
-    // }
+      return;
+    }
 
+    formik.setFieldValue("wallet", "");
+  }, [address]);
+
+  useEffect(() => {
     fetchData();
 
     return () => {
@@ -191,16 +195,12 @@ export const Whitelisting = () => {
     };
   }, []);
 
-  useEffect(() => {
-    if (address) {
-      formik.setFieldValue("wallet", address);
-    } else {
-      formik.setFieldValue("wallet", "");
-    }
-  }, [address]);
-
   return (
     <>
+      <Helmet>
+        <title>Whitelist</title>
+      </Helmet>
+
       { !whitelistData && <Loader /> }
 
       { submitted && (

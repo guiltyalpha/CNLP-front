@@ -1,8 +1,8 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import classnames from "classnames";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
 
-import { IHeroSectionData } from "@models";
+import { IHomeHeroSectionData } from "@models";
 import { Icon } from "@components";
 
 import { Item } from "./item";
@@ -10,22 +10,21 @@ import { Item } from "./item";
 import st from "./hero.module.css";
 
 type Props = {
-  data: IHeroSectionData[]
+  data: IHomeHeroSectionData[]
 }
 
 export const HeroSections = ({
   data,
 }: Props) => {
   const slider = useRef(null);
-  const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   return (
     <section className={ classnames( st.wrap, "c-wrap c-user-select-none") }>
-      { data.length && data.length === 1 && (
+      { data.length === 1 && (
         <Item data={ data[0] } />
       ) }
 
-      { data.length && data.length > 1 && (
+      { data.length > 1 && (
         <Splide
           ref={ slider }
           options={ {
@@ -33,7 +32,7 @@ export const HeroSections = ({
             perMove: 1,
             rewind: true,
             rewindByDrag: true,
-            pagination: false,
+            pagination: true,
             autoplay: true,
             interval: 5000,
             trimSpace: false,
@@ -45,9 +44,6 @@ export const HeroSections = ({
           } }
           tag="section"
           hasTrack={ false }
-          onMoved={ (slide, index) => {
-            setCurrentIndex(index);
-          } }
         >
           <div className={ st.list }>
             <SplideTrack>
@@ -79,17 +75,6 @@ export const HeroSections = ({
                 />
               </button>
             </div>
-
-            <ul className={ classnames(st.pagination, "splide__pagination") }>
-              { data.map((item, id) => (
-                <li
-                  className={ classnames(st["pagination-item"], { [st.active]: id === currentIndex }) }
-                  key={ id }
-                  style={ { width: `${ 100 / data.length - 4}%` } }
-                  onClick={() => (slider as any).current.go(id)}
-                />
-              ))}
-            </ul>
           </div>
         </Splide>
       ) }

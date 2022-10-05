@@ -811,6 +811,14 @@ export const Icons = () => {
               </linearGradient>
             </defs>
           </symbol>
+
+          <symbol id="filter" viewBox="0 0 24 24" fill="none">
+            <path d="M3 4.5L10.2 12.9089V19.2222L13.8 21V12.9089L21 4.5H3Z" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
+
+          <symbol id="like" viewBox="0 0 16 16">
+            <path d="M5 2.3335C2.97496 2.3335 1.33333 3.97513 1.33333 6.00016C1.33333 9.66683 5.66667 13.0002 8 13.7756C10.3333 13.0002 14.6667 9.66683 14.6667 6.00016C14.6667 3.97513 13.025 2.3335 11 2.3335C9.7599 2.3335 8.66357 2.94913 8 3.89143C7.33643 2.94913 6.2401 2.3335 5 2.3335Z" stroke="currentColor" strokeWidth="1.2"/>
+          </symbol>
         </defs>
       </svg>
     </div>

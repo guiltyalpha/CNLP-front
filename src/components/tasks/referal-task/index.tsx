@@ -165,6 +165,8 @@ export const ReferalTask = ({
               mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
             >
               <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+
+              { data.body.description && <p className="c-font-14-18 c-font-color">{ data.body.description }</p> }
             </Box>
 
             { status === "active" && (

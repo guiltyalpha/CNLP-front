@@ -37,7 +37,7 @@ export const Scroll = ({
       return;
     }
 
-    (scrollObj as any).scroll({ y: positions });
+    scrollObj.scroll({ y: positions });
   };
 
   useEffect(() => {

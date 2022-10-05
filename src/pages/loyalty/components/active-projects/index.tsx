@@ -1,7 +1,9 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, IFilterItem } from "@models";
+
+import { Filter } from "../filter";
 
 import { BigProjectCard } from "../big-project-card";
 import { ProjectCard } from "../project-card";
@@ -11,12 +13,18 @@ import st from "./active-projects.module.css";
 type Props = {
   projects: ILoyaltyProject[]
   changeStatus: boolean
+  activeFilters: IFilterItem[]
+  filterTypes: IFilterItem[]
+  setFilterTypes: React.Dispatch<React.SetStateAction<IFilterItem[]>>
   setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const ActiveProjects = ({
   projects,
   changeStatus,
+  activeFilters,
+  filterTypes,
+  setFilterTypes,
   setChangeStatus,
 }: Props) => {
   const mainProject = useMemo(() => {
@@ -46,24 +54,38 @@ export const ActiveProjects = ({
         mb={ 2 }
       >AlphaLoyalty projects</Box>
 
-      <section className={ st.items }>
-        { mainProject && (
-          <BigProjectCard
-            data={ mainProject }
-            changeStatus={ changeStatus }
-            setChangeStatus={ setChangeStatus }
-          />
-        ) }
+      <Box
+        mb={ 1.5 }
+      >
+        <Filter
+          activeFilters={ activeFilters }
+          filterTypes={ filterTypes }
+          setFilterTypes={ setFilterTypes }
+        />
+      </Box>
 
-        { otherProjects.map((item: ILoyaltyProject) => (
-          <ProjectCard
-            key={ item.id }
-            data={ item }
-            changeStatus={ changeStatus }
-            setChangeStatus={ setChangeStatus }
-          />
-        ))}
-      </section>
+      { mainProject ? (
+        <section className={ st.items }>
+          { mainProject && (
+            <BigProjectCard
+              data={ mainProject }
+              changeStatus={ changeStatus }
+              setChangeStatus={ setChangeStatus }
+            />
+          ) }
+
+          { otherProjects.map((item: ILoyaltyProject) => (
+            <ProjectCard
+              key={ item.id }
+              data={ item }
+              changeStatus={ changeStatus }
+              setChangeStatus={ setChangeStatus }
+            />
+          ))}
+        </section>
+      ) : (
+        <p className="c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color">Nothing found...</p>
+      ) }
     </section>
   );
 };

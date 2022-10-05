@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
+import classnames from "classnames";
 import { useSwitchNetwork, useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
@@ -8,6 +9,8 @@ import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
 import { AppContext } from "@context";
 
+import st from "./wallet.module.css";
+
 export const Wallet = () => {
   const { address } = useAccount();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
@@ -15,6 +18,7 @@ export const Wallet = () => {
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const walletLoadingMessage = useContextSelector(AppContext, state => state.walletLoadingMessage);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
   const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
@@ -106,8 +110,7 @@ export const Wallet = () => {
       render: () => (
         <>
           <Box
-            className="c-flex-items-center c-font-16-22"
-            mr={ 5 }
+            className={ classnames(st.disconnect, "c-flex-items-center c-font-16-22") }
             onClick={ handleDisconnect }
           >
             <Icon
@@ -129,6 +132,7 @@ export const Wallet = () => {
         size="small"
         loading={ isLoading }
         disabled={ isLoading }
+        loadingMessage={ walletLoadingMessage }
         onClick={ isWalletConnected ? handleClick : handleConnect }
       >
         { isWalletConnected ? (

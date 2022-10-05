@@ -29,11 +29,6 @@
   outline: none;
 }
 
-.filter-item:focus {
-  outline: 2px solid var(--button-primary-hover-background-color);
-  outline-offset: "2px";
-}
-
 .filter-item:focus-visible {
   outline: 2px solid var(--button-primary-hover-background-color);
   outline-offset: "2px";

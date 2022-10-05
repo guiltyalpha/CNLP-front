@@ -89,16 +89,16 @@ export const SuggestionsTask = ({
         email: formik.values.email
       });
 
-      if((suggestionData as any).success.status) {
+      if(suggestionData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
         item.status = "done";
         item.body = {
           ...item.body,
-          completedAt: (suggestionData as any).success.body.completedAt,
-          suggestionDescription: (suggestionData as any).success.body.body.description,
-          email: (suggestionData as any).success.body.body.email,
+          completedAt: suggestionData.success.body.completedAt,
+          suggestionDescription: suggestionData.success.body.body.description,
+          email: suggestionData.success.body.body.email,
         };
 
         setLocalTasksData([
@@ -114,6 +114,7 @@ export const SuggestionsTask = ({
           }
         );
 
+        formik.resetForm();
         setIsDone(true);
       }
     } catch (error) {
@@ -131,7 +132,7 @@ export const SuggestionsTask = ({
   const validationSchema = yup.object({
     description: yup.string().trim().required("This field is required"),
     // eslint-disable-next-line no-useless-escape
-    email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
+    email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
   });
 
   const formik: FormikProps<FormFields> = useFormik({

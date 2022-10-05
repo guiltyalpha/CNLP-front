@@ -1,7 +1,6 @@
 .wrapper {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: flex-start;
   row-gap: 60px;
   column-gap: 25px;
@@ -45,6 +44,7 @@
 @media (min-width: 630px) {
   .points {
     width: calc(50% - 13px);
+    max-width: initial;
   }
 }
 

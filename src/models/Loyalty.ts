@@ -1,4 +1,5 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email";
+export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired";
 
@@ -6,6 +7,12 @@ export interface ILoyaltyTaskPoints {
   total: number
   earned: number
   available: number
+}
+
+export interface IFilterItem {
+  id: number
+  title: TLoyaltyTaskTitle
+  status: boolean
 }
 
 export interface ILoyaltyTask {
@@ -24,7 +31,7 @@ export interface ILoyaltyTask {
     mentionUserId?: string
     mentionUserName?: string
     email?: string
-    description?: string
+    description?: string | null
     suggestionDescription?: string
     answer?: string
     completedAt: string | number | undefined | null
@@ -36,6 +43,7 @@ export enum ELoyaltyTaskTitle {
   "visitLink" = "Visit site",
   "referralLink" = "Refer friend",
   "suggestion" = "Suggestions",
+  "email" = "Suggestions",
   "followTwitter" = "Social interaction",
   "mentionTwitter" = "Social interaction",
   "tweetTwitter" = "Social interaction",
@@ -55,6 +63,7 @@ export enum ELoyaltyTaskSize {
 export interface ILoyaltyProjects {
   participated: ILoyaltyProject[]
   all: ILoyaltyProject[]
+  taskTypes: TLoyaltyTaskTitle[]
 }
 
 export interface ILoyaltyProject {
