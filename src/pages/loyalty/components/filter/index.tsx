@@ -1,223 +1,96 @@
-import { useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { IFilterItem } from "@models";
-import { Button, Icon, Portal } from "@components";
+import { IFilterData, IFilterItem } from "@models";
+import { Button, Icon, FilterSelect, FilterWrapped } from "@components";
 
 import st from "./filter.module.css";
 
 type Props = {
   activeFilters: IFilterItem[]
-  filterTypes: IFilterItem[]
-  setFilterTypes: React.Dispatch<React.SetStateAction<IFilterItem[]>>
+  filtersData: IFilterData[]
+  isDisabled?: boolean
+  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>
 }
 
 export const Filter = ({
   activeFilters,
-  filterTypes,
-  setFilterTypes,
+  filtersData,
+  isDisabled,
+  setFiltersData,
 }: Props) => {
-  const [isOpened, setIsOpened] = useState<boolean>(false);
+  const handleFiltersDataChange = (filterItem: IFilterData) => {
+    const itemIndex = filtersData.findIndex(filter => filter.id === filterItem.id);
 
-  const handleSelectFilter = (item: IFilterItem) => {
-    const itemIndex = filterTypes.findIndex(filterItem => filterItem.id === item.id);
+    filtersData.splice(itemIndex, 1, filterItem);
 
-    if(itemIndex !== -1) {
-      filterTypes[itemIndex].status = !item.status;
-      setFilterTypes([...filterTypes]);
-    }
+    setFiltersData([...filtersData]);
   };
 
   const handleSingleClear = (item: IFilterItem) => {
-    const itemIndex = filterTypes.findIndex(filterItem => filterItem.id === item.id);
+    filtersData.forEach((filter) => {
+      const items: IFilterItem[] = [];
 
-    if(itemIndex !== -1) {
-      filterTypes[itemIndex].status = false;
-      setFilterTypes([...filterTypes]);
-    }
+      try {
+        filter.items.forEach((filterItem: IFilterItem) => {
+          if(filterItem.title === item.title) {
+            filterItem.status = false;
+
+            throw(true);
+          }
+        });
+      } catch (error) {
+        setFiltersData([...filtersData]);
+      }
+    });
   };
 
   const handleClear = () => {
-    const clearedFilter = filterTypes.map(filterItem => {
-      return {
-        ...filterItem,
-        status: false
+    const clearedFilter: IFilterData[] = [];
+
+    filtersData.forEach((filter) => {
+      const items: IFilterItem[] = [];
+
+      filter.items.forEach((item: IFilterItem) => {
+        items.push({
+          ...item,
+          status: false
+        });
+      });
+
+      const filterItem = {
+        ...filter,
+        items: items
       };
+
+      clearedFilter.push(filterItem);
     });
 
-    setFilterTypes(clearedFilter);
+    setFiltersData(clearedFilter);
   };
 
   return (
     <section className={ st.wrapper }>
-      <Button
-        className={ st["select-button"] }
-        style="outlined"
-        size="small"
-        onClick={ () => setIsOpened(!isOpened) }
-      >
-        <Box className="c-flex-items-center">
-          <Box
-            className="c-font-16-20"
-            mr={ 2 }
-          >Task type</Box>
+      <div className={st["filter-wrapper-mobile"]}>
+        <FilterWrapped
+          filtersData={ filtersData }
+          isDisabled={ isDisabled }
+          handleFiltersDataChange={ handleFiltersDataChange }
+        />
+      </div>
 
-          <Box
-            sx={ { display: "flex", alignItems: "center", justifyContent: "center" } }
-            mx={ -.5 }
-            my={ -.6 }
-            style={ { transform: isOpened ? "rotate(180deg)" : undefined } }
-          >
-            <Icon
-              name="menu-select"
-              size="24"
-            />
-          </Box>
-        </Box>
-      </Button>
-
-      <Button
-        className={ st["filter-button"] }
-        style="secondary"
-        size="small"
-        onClick={ () => setIsOpened(!isOpened) }
-      >
-        <Box className="c-flex-items-center">
-          <Icon
-            name="filter"
-            size="18"
+      <div className={st["filter-wrapper-desctop"]}>
+        { filtersData.map((filter) => (
+          <FilterSelect
+            key={ filter.id }
+            filterData={ filter }
+            isDisabled={ isDisabled }
+            handleFiltersDataChange={ handleFiltersDataChange }
           />
+        )) }
+      </div>
 
-          <Box
-            className="c-font-16-20"
-            ml={ 1 }
-          >Filter</Box>
-        </Box>
-      </Button>
-
-      <Portal wrapperId="filter-wrapp">
-        <>
-          { isOpened && (
-            <section className={ st["menu-wrapper-mobile"] }>
-              <header className={ classnames(st.header, "c-font-color") }>
-                <p className="c-font-20-24 c-fw-500">Filter</p>
-
-                <button
-                  className={ st.close }
-                  type="button"
-                  onClick={ () => setIsOpened(!isOpened) }
-                >
-                  <Icon
-                    className="c-font-color"
-                    name="menu-close"
-                    height="20"
-                    width="20"
-                  />
-                </button>
-              </header>
-
-              <div className={ st.content }>
-                <p className={ classnames(st.title, "c-font-16-22 c-font-color c-fw-500") }>Task type:</p>
-
-                <ul className={ st.items }>
-                  { filterTypes.length > 0 && filterTypes.map(( item ) => (
-                    <li
-                      className={ st.item }
-                      key={ item.id }
-                    >
-                      <Button
-                        className={ st.button }
-                        style="ghost"
-                        size="small"
-                        onClick={ () => handleSelectFilter(item) }
-                      >
-                        <Box className={ classnames({ "c-font-color-3": item.status }, "c-flex-items-center") }>
-                          <Box
-                            className="c-font-16-20 c-fw-400"
-                            mr={ 2 }
-                          >{ item.title }</Box>
-
-                          { item.status && (
-                            <Box
-                              className="c-flex-items-center"
-                              ml="auto"
-                            >
-                              <Icon
-                                name="check-mark"
-                                size="16"
-                              />
-                            </Box>
-                          ) }
-                        </Box>
-                      </Button>
-                    </li>
-                  ) )}
-                </ul>
-              </div>
-
-              <footer className={ st["footer"] }>
-                <Button
-                  className={ st["footer-button"]}
-                  style="primary"
-                  size="small"
-                  onClick={ () => setIsOpened(false) }
-                >
-                  Show Results
-                </Button>
-              </footer>
-            </section>
-          ) }
-        </>
-      </Portal>
-
-      { isOpened && (
-        <section className={ st["menu-wrapper-desctop"] }>
-          <div
-            className={ st.closer }
-            onClick={ () => setIsOpened(!isOpened) }
-          ></div>
-
-          <div className={ st.content }>
-            <ul className={ st.items }>
-              { filterTypes.length > 0 && filterTypes.map(( item ) => (
-                <li
-                  className={ st.item }
-                  key={ item.id }
-                >
-                  <Button
-                    className={ st.button }
-                    style="ghost"
-                    size="small"
-                    onClick={ () => handleSelectFilter(item) }
-                  >
-                    <Box className={ classnames({ "c-font-color-3": item.status }, "c-flex-items-center") }>
-                      <Box
-                        className="c-font-16-20 c-fw-400"
-                        mr={ 2 }
-                      >{ item.title }</Box>
-
-                      { item.status && (
-                        <Box
-                          className="c-flex-items-center"
-                          ml="auto"
-                        >
-                          <Icon
-                            name="check-mark"
-                            size="16"
-                          />
-                        </Box>
-                      ) }
-                    </Box>
-                  </Button>
-                </li>
-              ) )}
-            </ul>
-          </div>
-        </section>
-      ) }
-
-      { activeFilters.length > 0 && (
+      { (activeFilters.length > 0 && !isDisabled) && (
         <footer className={ st.footer }>
           <ul className={ st["footer-list"] }>
             { activeFilters.map(filterItem => (
@@ -259,3 +132,7 @@ export const Filter = ({
     </section>
   );
 };
+
+Filter.defaultProps = {
+  isDisabled: false
+} as Partial<Props>;

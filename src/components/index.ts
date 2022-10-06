@@ -1,4 +1,6 @@
+export { FilterWrapped } from "./filter-wrapped";
 export { WalletsPopup } from "./wallets-popup";
+export { FilterSelect } from "./filter-select";
 export { Subscription } from "./subscription";
 export { LabelsGroup } from "./labels-group";
 export { SocialMedia } from "./social-media";

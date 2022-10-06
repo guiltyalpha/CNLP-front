@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterItem } from "@models";
+import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterData, IFilterItem } from "@models";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
@@ -26,7 +26,7 @@ export const Loyalty = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
   const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
-  const [filterTypes, setFilterTypes] = useState<IFilterItem[]>([]);
+  const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
 
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
 
@@ -49,7 +49,14 @@ export const Loyalty = () => {
           };
         });
 
-        setFilterTypes(filters);
+        setFiltersData([
+          {
+            id: 1,
+            title: "Tasks type",
+            items: filters
+          }
+        ]);
+
         setLoyaltyAllProjects(loyaltyProjects.all);
         setLoyaltyParticipatedProjects(loyaltyProjects.participated);
       }
@@ -63,14 +70,16 @@ export const Loyalty = () => {
   const activeFilters = useMemo(() => {
     const activeFilterItem: IFilterItem[] = [];
 
-    filterTypes.forEach(filterItem => {
-      if(filterItem.status) {
-        activeFilterItem.push(filterItem);
-      }
+    filtersData.forEach((filter) => {
+      filter.items.forEach((item: IFilterItem) => {
+        if(item.status) {
+          activeFilterItem.push(item);
+        }
+      });
     });
 
     return activeFilterItem;
-  }, [filterTypes]);
+  }, [filtersData]);
 
   const activeProjects = useMemo(() => {
     const filterString = activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
@@ -260,10 +269,10 @@ export const Loyalty = () => {
             <Box mb={ 5 }>
               <ActiveProjects
                 activeFilters={ activeFilters }
-                filterTypes={ filterTypes }
-                setFilterTypes={ setFilterTypes }
+                filtersData={ filtersData }
                 projects={ activeProjects }
                 changeStatus={ changeStatus }
+                setFiltersData={ setFiltersData }
                 setChangeStatus={ setChangeStatus }
               />
             </Box>

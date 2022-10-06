@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 
-import { ILoyaltyProject, IFilterItem } from "@models";
+import { ILoyaltyProject, IFilterItem, IFilterData } from "@models";
 
 import { Filter } from "../filter";
 
@@ -14,8 +14,8 @@ type Props = {
   projects: ILoyaltyProject[]
   changeStatus: boolean
   activeFilters: IFilterItem[]
-  filterTypes: IFilterItem[]
-  setFilterTypes: React.Dispatch<React.SetStateAction<IFilterItem[]>>
+  filtersData: IFilterData[]
+  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>
   setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
@@ -23,8 +23,8 @@ export const ActiveProjects = ({
   projects,
   changeStatus,
   activeFilters,
-  filterTypes,
-  setFilterTypes,
+  filtersData,
+  setFiltersData,
   setChangeStatus,
 }: Props) => {
   const mainProject = useMemo(() => {
@@ -59,8 +59,8 @@ export const ActiveProjects = ({
       >
         <Filter
           activeFilters={ activeFilters }
-          filterTypes={ filterTypes }
-          setFilterTypes={ setFilterTypes }
+          filtersData={ filtersData }
+          setFiltersData={ setFiltersData }
         />
       </Box>
 
