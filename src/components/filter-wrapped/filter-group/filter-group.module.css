@@ -1,0 +1,22 @@
+.content {
+  padding: 16px;
+}
+
+.items {
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.item {
+  margin: 0 -10px;
+  display: flex;
+}
+
+.item .button {
+  width: 100%;
+  padding: 6px 9px !important;
+  outline: none;
+}

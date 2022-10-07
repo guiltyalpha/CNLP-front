@@ -9,12 +9,6 @@ export interface ILoyaltyTaskPoints {
   available: number
 }
 
-export interface IFilterItem {
-  id: number
-  title: TLoyaltyTaskTitle
-  status: boolean
-}
-
 export interface ILoyaltyTask {
   id: number
   title: string

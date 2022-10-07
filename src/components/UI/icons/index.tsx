@@ -1,6 +1,6 @@
 export const Icons = () => {
   return (
-    <div>
+    <div data-testid="svgs">
       <svg aria-hidden="true" style={{ position: "absolute", width: 0, height: 0, overflow: "hidden" }} xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink">
         <defs>
           <symbol
