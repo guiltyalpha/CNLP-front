@@ -361,6 +361,9 @@
   --tooltip-background-color: var(--color-b8);
   --tooltip-border-color: var(--color-b15);
 
+  /* launcher */
+  --launcher-border-color: var(--color-b15);
+
   /* whitelist */
   --whitelist-border-color: var(--color-wr-01);
 

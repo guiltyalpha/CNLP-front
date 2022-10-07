@@ -16,7 +16,6 @@ type Props = {
   disabled?: boolean
   href?: string
   target?: "_blank" | "_self"
-  loadingMessage?: string
   onClick?: (any?: any) => void
 }
 
@@ -31,7 +30,6 @@ export const Button = styled(({
   href,
   disabled,
   target,
-  loadingMessage,
   onClick
 }: Props) => {
   const navigate = useNavigate();
@@ -58,7 +56,7 @@ export const Button = styled(({
         }
       } }
     >
-      { loading ? <p className="loadtrt">{ loadingMessage && <Box component="span" mr={ 1 }>{ loadingMessage }</Box> } <CircularProgress size={ 16 } color="inherit" /></p> : children }
+      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
     </button>
   ) : (
     <button
@@ -70,7 +68,7 @@ export const Button = styled(({
       type={ type }
       onClick={ onClick }
     >
-      { loading ? <p className="loadtrt">{ loadingMessage && <Box component="span" mr={ 1 }>{ loadingMessage }</Box> } <CircularProgress size={ 16 } color="inherit" /></p> : children }
+      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
     </button>
   );
 })(({ size, style }) => {

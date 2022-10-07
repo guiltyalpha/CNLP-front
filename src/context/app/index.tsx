@@ -15,7 +15,7 @@ export interface IAppContext {
   isWalletPopupOpen: IWaleltPopup
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
-  walletLoadingMessage: string
+  isWalletHasSignMessage: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -46,9 +46,9 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-  const [walletLoadingMessage, setWalletLoadingMessage] = useState<string>("");
+  const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
 
-  const auth = async() => {
+  const auth = async () => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
       return;
     }
@@ -57,11 +57,8 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
       const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
-      setWalletLoadingMessage("Sign message in wallet!");
-
       const signature = await signMessageAsync({ message: message });
 
-      setWalletLoadingMessage("");
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
       updateBearer(authData.token);
@@ -69,6 +66,7 @@ export const AppProvider = ({ children }: any) => {
       localStorage.setItem("aw", address);
       localStorage.setItem("au", authData.token);
 
+      setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
     } catch (error) {
       LoggerService.error("Error during authorization", error);
@@ -141,7 +139,8 @@ export const AppProvider = ({ children }: any) => {
       });
       window.dispatchEvent( discordEvent );
 
-      auth();
+      setIsWalletConnectLoading(false);
+      setIsWalletHasSignMessage(true);
 
       return;
     }
@@ -166,7 +165,7 @@ export const AppProvider = ({ children }: any) => {
     isWalletPopupOpen,
     isWalletConnected,
     isWalletConnectLoading,
-    walletLoadingMessage,
+    isWalletHasSignMessage,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,

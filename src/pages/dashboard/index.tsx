@@ -50,8 +50,11 @@ export const Dashboard = () => {
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
+
   const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const auth = useContextSelector(AppContext, state => state.auth);
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
@@ -200,7 +203,13 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
-    if(!networks || !networks[0].chainId || !connectWalletF) {
+    if(!networks || !networks[0].chainId || !connectWalletF || !auth) {
+      return;
+    }
+
+    if(isWalletHasSignMessage) {
+      auth();
+
       return;
     }
 
@@ -289,7 +298,7 @@ export const Dashboard = () => {
         <InfoCard
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
-          actionName="Connect Wallet"
+          actionName={ isWalletHasSignMessage ? "Sign message" : "Connect Wallet" }
           loading={ isLoading }
           onClick={ connectWallet }
         />

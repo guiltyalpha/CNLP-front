@@ -1,0 +1,47 @@
+.wrapper {
+  position: relative;
+}
+
+.filter-wrapper-desctop {
+  display: none;
+}
+
+.footer {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.footer-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.filter-item-text {
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.footer .button,
+.footer .button-clear {
+  padding: 6px 9px !important;
+}
+
+@media (min-width: 1280px) {
+  .filter-wrapper-mobile {
+    display: none;
+  }
+
+  .filter-wrapper-desctop {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
