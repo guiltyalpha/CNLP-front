@@ -66,6 +66,11 @@
   color: var(--color-w1);
 }
 
+/* #565959 */
+.c-font-color-9 {
+  color: var(--color-b17);
+}
+
 .c-fw-400 {
   font-weight: 400;
 }
