@@ -6,7 +6,7 @@ import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
 import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterData, IFilterItem } from "@models";
-import { LoggerService } from "@services";
+import { LoggerService, HelperService } from "@services";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
 
@@ -99,27 +99,11 @@ export const Loyalty = () => {
     projects.forEach(project => {
       const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
 
-      function ifInclude(array: string[], string: string) {
-        try {
-          array.forEach(item => {
-            const include = string.includes(item);
-
-            if(include) {
-              throw(true);
-            }
-          });
-
-          return false;
-        } catch (val) {
-          return true;
-        }
-      }
-
       if(startAt <= now) {
         if(filterString === "") {
           current.push(project);
         } else {
-          const includeType = ifInclude(project.taskTypes, filterString);
+          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
 
           if(includeType) {
             current.push(project);
@@ -131,7 +115,7 @@ export const Loyalty = () => {
         if(filterString === "") {
           tba.push(project);
         } else {
-          const includeType = ifInclude(project.taskTypes, filterString);
+          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
 
           if(includeType) {
             tba.push(project);
@@ -143,7 +127,7 @@ export const Loyalty = () => {
         if(filterString === "") {
           future.push(project);
         } else {
-          const includeType = ifInclude(project.taskTypes, filterString);
+          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
 
           if(includeType) {
             future.push(project);

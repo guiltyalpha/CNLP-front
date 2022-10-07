@@ -47,6 +47,16 @@
   width: 100%;
 }
 
+.content-wrapper {
+  position: relative;
+  flex: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
 .footer {
   margin-top: 12px;
   display: flex;

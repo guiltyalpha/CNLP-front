@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 
 import { IFilterData } from "@models";
-import { Button, Icon, Portal } from "@components";
+import { Scroll, Button, Icon, Portal } from "@components";
 
 import { FilterGroup } from "./filter-group";
 
@@ -72,13 +72,21 @@ export const FilterWrapped = ({
               </button>
             </header>
 
-            { filtersData.map(filter => (
-              <FilterGroup
-                key={ filter.id }
-                filterData={ filter }
-                handleFiltersDataChange={ handleFiltersDataChange }
-              />
-            )) };
+            <section className={ st["content-wrapper"] }>
+              <Scroll
+                overflow-behavior="{ x: 'h', y: 's' }"
+              >
+                <div className={ st.content }>
+                  { filtersData.map(filter => (
+                    <FilterGroup
+                      key={ filter.id }
+                      filterData={ filter }
+                      handleFiltersDataChange={ handleFiltersDataChange }
+                    />
+                  )) };
+                </div>
+              </Scroll>
+            </section>
 
             <footer className={ st["footer"] }>
               <Button

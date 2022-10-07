@@ -136,4 +136,20 @@ export class HelperService {
 
     return res;
   }
+
+  public static ifInclude(array: string[], string: string): boolean {
+    try {
+      array.forEach(item => {
+        const include = string.includes(item);
+
+        if(include) {
+          throw(true);
+        }
+      });
+
+      return false;
+    } catch (val) {
+      return true;
+    }
+  }
 }

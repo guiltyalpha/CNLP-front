@@ -32,7 +32,7 @@ export const FilterSelect = ({
     try {
       filterData.items.forEach((filterItem: IFilterItem) => {
         if(filterItem.title === item.title) {
-          filterItem.status = true;
+          filterItem.status = !filterItem.status;
 
           throw(true);
         }

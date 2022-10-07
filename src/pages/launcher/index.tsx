@@ -62,22 +62,22 @@ export const Launcher = () => {
         items: [
           {
             id: 3,
-            title: "Live",
+            title: "Sale",
             status: false
           },
           {
             id: 4,
-            title: "Whitelisting Open",
+            title: "Ended",
             status: false
           },
           {
             id: 5,
-            title: "Whitelisting Closed",
+            title: "Whitelisting Open",
             status: false
           },
           {
             id: 6,
-            title: "Ended",
+            title: "Whitelisting Closed",
             status: false
           },
         ],
@@ -123,6 +123,70 @@ export const Launcher = () => {
     return activeFilterItem;
   }, [filtersData]);
 
+  const filterString = useMemo(() => {
+    return activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
+  }, [activeFilters]);
+
+  const liveFilteredProjects = useMemo(() => {
+    if(filterString === "") {
+      return liveProjects;
+    }
+
+    const items: IProjects[] = [];
+
+    liveProjects.forEach(project => {
+      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
+
+      const includeType = HelperService.ifInclude(filtersArr, filterString);
+
+      if(includeType) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  }, [liveProjects, filterString, activeFilters]);
+
+  const upcomingFilteredProjects = useMemo(() => {
+    if(filterString === "") {
+      return upcomingProjects;
+    }
+
+    const items: IProjects[] = [];
+
+    upcomingProjects.forEach(project => {
+      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
+
+      const includeType = HelperService.ifInclude(filtersArr, filterString);
+
+      if(includeType) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  }, [upcomingProjects, filterString, activeFilters]);
+
+  const previousFilteredProjects = useMemo(() => {
+    if(filterString === "") {
+      return previousProjects;
+    }
+
+    const items: IProjects[] = [];
+
+    previousProjects.forEach(project => {
+      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
+
+      const includeType = HelperService.ifInclude(filtersArr, filterString);
+
+      if(includeType) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  }, [previousProjects, filterString, activeFilters]);
+
   useEffect(() => {
     getProjects();
 
@@ -161,29 +225,29 @@ export const Launcher = () => {
             />
           </Box>
 
-          { liveProjects.length > 0 && (
+          { liveFilteredProjects.length > 0 && (
             <Box mb={ { xs: 5, sm: 7.5 } }>
               <ProjectGrid
                 title="Live"
-                projects={ liveProjects }
+                projects={ liveFilteredProjects }
               />
             </Box>
           ) }
 
-          { upcomingProjects.length > 0 && (
+          { upcomingFilteredProjects.length > 0 && (
             <Box mb={ { xs: 5, sm: 7.5 } }>
               <ProjectGrid
                 title="Upcoming projects"
-                projects={ upcomingProjects }
+                projects={ upcomingFilteredProjects }
               />
             </Box>
           ) }
 
-          { previousProjects.length > 0 && (
+          { previousFilteredProjects.length > 0 && (
             <Box mb={ { xs: 5, sm: 7.5 } }>
               <ProjectGrid
                 title="Previous projects"
-                projects={ previousProjects }
+                projects={ previousFilteredProjects }
               />
             </Box>
           ) }
