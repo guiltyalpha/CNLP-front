@@ -13,12 +13,14 @@ type Props = {
   filtersData: IFilterData[]
   isDisabled?: boolean
   handleFiltersDataChange: any
+  wrapperId: string
 }
 
 export const FilterWrapped = ({
   filtersData,
   isDisabled,
   handleFiltersDataChange,
+  wrapperId,
 }: Props) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
@@ -53,7 +55,7 @@ export const FilterWrapped = ({
       </Button>
 
       { showList && (
-        <Portal wrapperId="filter-wrapp">
+        <Portal wrapperId={ wrapperId }>
           <section className={ st["menu-wrapper"] }>
             <header className={ classnames(st.header, "c-font-color") }>
               <p className="c-font-20-24 c-fw-500">Filter</p>

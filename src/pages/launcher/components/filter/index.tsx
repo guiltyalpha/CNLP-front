@@ -75,6 +75,7 @@ export const Filter = ({
         <FilterWrapped
           filtersData={ filtersData }
           isDisabled={ isDisabled }
+          wrapperId="launcher-filter"
           handleFiltersDataChange={ handleFiltersDataChange }
         />
       </div>
