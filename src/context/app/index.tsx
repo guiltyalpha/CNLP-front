@@ -114,6 +114,9 @@ export const AppProvider = ({ children }: any) => {
 
   useEffect(() => {
     if(!isConnected) {
+      setIsWalletConnected(false);
+      setIsWalletConnectLoading(false);
+
       return;
     }
 
@@ -145,7 +148,7 @@ export const AppProvider = ({ children }: any) => {
       return;
     }
 
-    if(updateBearer && token) {
+    if(updateBearer && token && address) {
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
