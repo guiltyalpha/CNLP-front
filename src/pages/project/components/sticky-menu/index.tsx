@@ -30,7 +30,7 @@ const SUBMIT_BUTTON_NAMES = {
   NOT_WHITELISTED: "Wallet is not whitelisted",
   REJECTED: "Rejected",
   FAILED: "Failed",
-  SIGN_MESSAGE: "Sign message",
+  SIGN_MESSAGE: "Verify Wallet",
 };
 
 const buttonStyle: {[key: string]: IButtonType} = {
