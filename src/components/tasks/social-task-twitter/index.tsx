@@ -185,7 +185,7 @@ export const SocialTaskTwitter = ({
 
       isTaskLoginClick.current = true;
 
-      console.log("browserName: ", browserName);
+      console.log("browser: ", browserName);
 
       if(browserName === "Safari" || browserName === "Mobile Safari") {
         const a = document.createElement("a");
