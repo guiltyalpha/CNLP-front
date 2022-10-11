@@ -210,18 +210,18 @@ export const SocialTaskDiscord = ({
 
       isTaskLoginClick.current = true;
 
-      console.log("browser", browserName);
+      // if(browserName === "Safari" || browserName === "Mobile Safari") {
+      console.log("b: ", browserName);
 
-      if(browserName === "Safari" || browserName === "Mobile Safari") {
-        const a = document.createElement("a");
-        a.href = data.authorizationUrl;
-        a.target = "_blank";
+      const a = document.createElement("a");
+      a.href = data.authorizationUrl;
+      a.target = "_blank";
 
-        a.click();
-        a.remove();
+      a.click();
+      a.remove();
 
-        return;
-      }
+      return;
+      // }
 
       window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
     } catch (error) {
