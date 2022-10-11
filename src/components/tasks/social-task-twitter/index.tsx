@@ -186,13 +186,17 @@ export const SocialTaskTwitter = ({
       isTaskLoginClick.current = true;
 
       // if(browserName === "Safari" || browserName === "Mobile Safari") {
-      console.log("b: ", browserName);
+      console.log("r: ", browserName);
 
       const a = document.createElement("a");
       a.href = data.authorizationUrl;
       a.target = "_blank";
 
-      a.click();
+      const e = window.document.createEvent("MouseEvents");
+      e.initMouseEvent("click", true, true, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
+      a.dispatchEvent(e);
+
+      // a.click();
       a.remove();
 
       return;
