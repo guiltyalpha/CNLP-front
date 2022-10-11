@@ -206,28 +206,22 @@ export const SocialTaskDiscord = ({
     }
 
     try {
-      const win = window.open();
+      if(browserName === "Safari" || browserName === "Mobile Safari") {
+        const win = window.open();
 
-      const { data } = await discordLogin();
+        const { data } = await discordLogin();
 
-      isTaskLoginClick.current = true;
+        isTaskLoginClick.current = true;
 
-      if(win) {
-        win.location = data.authorizationUrl;
+        if(win) {
+          win.location = data.authorizationUrl;
+        }
+
+        return;
       }
 
-      // if(browserName === "Safari" || browserName === "Mobile Safari") {
-      // console.log("b: ", browserName);
-
-      // const a = document.createElement("a");
-      // a.href = data.authorizationUrl;
-      // a.target = "_blank";
-
-      // a.click();
-      // a.remove();
-
-      return;
-      // }
+      const { data } = await discordLogin();
+      isTaskLoginClick.current = true;
 
       window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
     } catch (error) {

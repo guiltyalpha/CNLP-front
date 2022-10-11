@@ -181,26 +181,22 @@ export const SocialTaskTwitter = ({
     }
 
     try {
+      if(browserName === "Safari" || browserName === "Mobile Safari") {
+        const win = window.open();
+
+        const { data } = await twitterLogin();
+
+        isTaskLoginClick.current = true;
+
+        if(win) {
+          win.location = data.authorizationUrl;
+        }
+
+        return;
+      }
+
       const { data } = await twitterLogin();
-
       isTaskLoginClick.current = true;
-
-      // if(browserName === "Safari" || browserName === "Mobile Safari") {
-      console.log("r: ", browserName);
-
-      const a = document.createElement("a");
-      a.href = data.authorizationUrl;
-      a.target = "_blank";
-
-      const e = window.document.createEvent("MouseEvents");
-      e.initMouseEvent("click", true, true, window, 0, 0, 0, 0, 0, false, false, false, false, 0, null);
-      a.dispatchEvent(e);
-
-      // a.click();
-      a.remove();
-
-      return;
-      // }
 
       window.open(data.authorizationUrl, "twitter-auth", "height=700,width=500");
     } catch (error) {
