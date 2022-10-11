@@ -210,10 +210,12 @@ export const SocialTaskDiscord = ({
 
       isTaskLoginClick.current = true;
 
+      console.log("browserName: ", browserName);
+
       if(browserName === "Safari") {
         const a = document.createElement("a");
         a.href = data.authorizationUrl;
-        a.target = "popup";
+        a.target = "_blank";
 
         a.click();
         a.remove();
