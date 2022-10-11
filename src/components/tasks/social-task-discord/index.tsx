@@ -200,25 +200,31 @@ export const SocialTaskDiscord = ({
     }
   };
 
-  const loginDiscord = async() => {
+  const loginDiscord = async () => {
     if(!discordLogin) {
       return;
     }
 
     try {
+      const win = window.open();
+
       const { data } = await discordLogin();
 
       isTaskLoginClick.current = true;
 
+      if(win) {
+        win.location = data.authorizationUrl;
+      }
+
       // if(browserName === "Safari" || browserName === "Mobile Safari") {
-      console.log("b: ", browserName);
+      // console.log("b: ", browserName);
 
-      const a = document.createElement("a");
-      a.href = data.authorizationUrl;
-      a.target = "_blank";
+      // const a = document.createElement("a");
+      // a.href = data.authorizationUrl;
+      // a.target = "_blank";
 
-      a.click();
-      a.remove();
+      // a.click();
+      // a.remove();
 
       return;
       // }
