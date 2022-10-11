@@ -187,7 +187,7 @@ export const SocialTaskTwitter = ({
 
       console.log("browserName: ", browserName);
 
-      if(browserName === "Safari") {
+      if(browserName === "Safari" || browserName === "Mobile Safari") {
         const a = document.createElement("a");
         a.href = data.authorizationUrl;
         a.target = "_blank";
