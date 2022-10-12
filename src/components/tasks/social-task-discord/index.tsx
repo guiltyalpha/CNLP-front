@@ -206,24 +206,14 @@ export const SocialTaskDiscord = ({
     }
 
     try {
-      if(browserName === "Safari" || browserName === "Mobile Safari") {
-        const win = window.open();
-
-        const { data } = await discordLogin();
-
-        isTaskLoginClick.current = true;
-
-        if(win) {
-          win.location = data.authorizationUrl;
-        }
-
-        return;
-      }
-
+      const win = window.open("", "discord-auth", "height=700,width=500");
       const { data } = await discordLogin();
+
       isTaskLoginClick.current = true;
 
-      window.open(data.authorizationUrl, "discord-auth", "height=700,width=500");
+      if(win) {
+        win.location = data.authorizationUrl;
+      }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     }
