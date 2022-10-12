@@ -83,7 +83,7 @@ export const ConnectWallet = ({
         disabled={ isLoading }
         onClick={ handleConnect }
       >
-        { isWalletHasSignMessage ? "Sign message" : "Login via Wallet" }
+        { isWalletHasSignMessage ? "Verify Wallet" : "Login via Wallet" }
       </Button>
 
       <Box

@@ -298,7 +298,7 @@ export const Dashboard = () => {
         <InfoCard
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
-          actionName={ isWalletHasSignMessage ? "Sign message" : "Connect Wallet" }
+          actionName={ isWalletHasSignMessage ? "Verify Wallet" : "Connect Wallet" }
           loading={ isLoading }
           onClick={ connectWallet }
         />

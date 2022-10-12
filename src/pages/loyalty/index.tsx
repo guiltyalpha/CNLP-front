@@ -82,8 +82,6 @@ export const Loyalty = () => {
   }, [filtersData]);
 
   const activeProjects = useMemo(() => {
-    const filterString = activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
-
     const now = DateTime.now().toUnixInteger();
 
     const projects = loyaltyAllProjects.filter(project => {
@@ -100,39 +98,15 @@ export const Loyalty = () => {
       const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
 
       if(startAt <= now) {
-        if(filterString === "") {
-          current.push(project);
-        } else {
-          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
-
-          if(includeType) {
-            current.push(project);
-          }
-        }
+        current.push(project);
       }
 
       if(project.startAt === null) {
-        if(filterString === "") {
-          tba.push(project);
-        } else {
-          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
-
-          if(includeType) {
-            tba.push(project);
-          }
-        }
+        tba.push(project);
       }
 
       if(startAt >= now) {
-        if(filterString === "") {
-          future.push(project);
-        } else {
-          const includeType = HelperService.ifInclude(project.taskTypes, filterString);
-
-          if(includeType) {
-            future.push(project);
-          }
-        }
+        future.push(project);
       }
     });
 
@@ -167,7 +141,27 @@ export const Loyalty = () => {
     });
 
     return [...current, ...future, ...tba];
-  }, [loyaltyAllProjects, changeStatus, activeFilters]);
+  }, [loyaltyAllProjects, changeStatus]);
+
+  const filteredActiveProjects = useMemo(() => {
+    const filterString = activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
+
+    if(filterString === "") {
+      return activeProjects;
+    }
+
+    const items: ILoyaltyProject[] = [];
+
+    activeProjects.forEach(project => {
+      const includeType = HelperService.ifInclude(project.taskTypes, filterString);
+
+      if(includeType) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  }, [activeProjects, activeFilters]);
 
   const participatedProjects = useMemo(() => {
     const now = DateTime.now().toUnixInteger();
@@ -255,6 +249,8 @@ export const Loyalty = () => {
                 activeFilters={ activeFilters }
                 filtersData={ filtersData }
                 projects={ activeProjects }
+                participatedProjects={ participatedProjects }
+                filteredProjects={ filteredActiveProjects }
                 changeStatus={ changeStatus }
                 setFiltersData={ setFiltersData }
                 setChangeStatus={ setChangeStatus }
