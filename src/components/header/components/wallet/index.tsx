@@ -164,7 +164,7 @@ export const Wallet = () => {
           </Box>
         ) : (
           <>
-            { isWalletHasSignMessage ? "Sign message" : "Connect Wallet" }
+            { isWalletHasSignMessage ? "Verify Wallet" : "Connect Wallet" }
           </>
         ) }
       </Button>

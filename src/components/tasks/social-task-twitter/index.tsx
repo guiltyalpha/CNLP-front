@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
+import { browserName } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
@@ -180,10 +181,14 @@ export const SocialTaskTwitter = ({
     }
 
     try {
+      const win = window.open("", "twitter-auth", "height=700,width=500");
       const { data } = await twitterLogin();
 
       isTaskLoginClick.current = true;
-      window.open(data.authorizationUrl, "twitter-auth", "height=700,width=500");
+
+      if(win) {
+        win.location = data.authorizationUrl;
+      }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     }

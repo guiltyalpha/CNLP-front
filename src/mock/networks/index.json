@@ -1,0 +1,26 @@
+[
+  {
+    "chainId": 97,
+    "name": "BSC_TEST",
+    "rpcUrl": "https://data-seed-prebsc-1-s3.binance.org:8545",
+    "blockExplorerName": "Bscscan",
+    "blockExplorerUrl": "https://testnet.bscscan.com",
+    "currencyName": "BNB",
+    "currencySymbol": "BNB",
+    "currencyDecimals": 18,
+    "icon": "https://cnlp-public-dev.s3.amazonaws.com/4JNnktxHkO.png",
+    "isTestNet": true
+  },
+  {
+    "chainId": 4,
+    "name": "RINKEBY",
+    "rpcUrl": "https://rinkeby.infura.io/v3/2c328961e12344ac8ac38aa2dbe5a75a",
+    "blockExplorerName": "Etherscan",
+    "blockExplorerUrl": "https://rinkeby.etherscan.io/",
+    "currencyName": "Ethereum",
+    "currencySymbol": "ETH",
+    "currencyDecimals": 18,
+    "icon": "https://cnlp-public-dev.s3.amazonaws.com/1s9UufqM0k.png",
+    "isTestNet": true
+  }
+]

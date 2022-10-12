@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
+import classNames from "classnames";
 
 import { ILoyaltyProject, IFilterItem, IFilterData } from "@models";
 
@@ -15,6 +16,8 @@ type Props = {
   changeStatus: boolean
   activeFilters: IFilterItem[]
   filtersData: IFilterData[]
+  filteredProjects: ILoyaltyProject[]
+  participatedProjects: ILoyaltyProject[]
   setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>
   setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
@@ -24,27 +27,37 @@ export const ActiveProjects = ({
   changeStatus,
   activeFilters,
   filtersData,
+  filteredProjects,
+  participatedProjects,
   setFiltersData,
   setChangeStatus,
 }: Props) => {
   const mainProject = useMemo(() => {
-    if(projects.length > 0) {
-      return projects[0];
+    if(filteredProjects.length > 0) {
+      return filteredProjects[0];
     }
 
     return null;
-  }, [projects]);
+  }, [filteredProjects]);
 
   const otherProjects: ILoyaltyProject[] = useMemo(() => {
-    if(projects.length > 1) {
-      const arr = [...projects];
+    if(filteredProjects.length > 1) {
+      const arr = [...filteredProjects];
       arr.shift();
 
       return arr;
     }
 
     return [];
-  }, [projects]);
+  }, [filteredProjects]);
+
+  const message: string = useMemo(() => {
+    if(projects.length === 0 && participatedProjects.length > 0) {
+      return "Congratulations! It seems like you have already participated in all our active projects! Stay tuned, new projects will appear here soon!";
+    }
+
+    return "There are no active projects";
+  }, [participatedProjects, projects]);
 
   return (
     <section>
@@ -60,6 +73,7 @@ export const ActiveProjects = ({
         <Filter
           activeFilters={ activeFilters }
           filtersData={ filtersData }
+          isDisabled={ projects.length === 0 }
           setFiltersData={ setFiltersData }
         />
       </Box>
@@ -84,7 +98,7 @@ export const ActiveProjects = ({
           ))}
         </section>
       ) : (
-        <p className="c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color">Nothing found...</p>
+        <p className={ classNames( st.message, "c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color-9") }>{ message }</p>
       ) }
     </section>
   );

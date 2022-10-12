@@ -115,7 +115,7 @@ export const Launcher = () => {
     filtersData.forEach((filter) => {
       filter.items.forEach((item: IFilterItem) => {
         if(item.status) {
-          activeFilterItem.push(item);
+          activeFilterItem.push({ ...item, category: filter.title });
         }
       });
     });
@@ -123,69 +123,93 @@ export const Launcher = () => {
     return activeFilterItem;
   }, [filtersData]);
 
-  const filterString = useMemo(() => {
-    return activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
+  const filters = useMemo(() => {
+    const selectedFilters: {
+      category: string[]
+      status: string[]
+      network: string[]
+    } = {
+      category: [],
+      status: [],
+      network: [],
+    };
+
+    activeFilters.forEach(filterItem => {
+      if(filterItem.category === "Category") {
+        selectedFilters.category.push(filterItem.title);
+      }
+
+      if(filterItem.category === "Status") {
+        selectedFilters.status.push(filterItem.title);
+      }
+
+      if(filterItem.category === "Network") {
+        selectedFilters.network.push(filterItem.title);
+      }
+    });
+
+    return selectedFilters;
   }, [activeFilters]);
 
+  const checkItems = (projects: IProjects[]) => {
+    const items: IProjects[] = [];
+
+    projects.forEach(project => {
+      const projectCategory = project.isNFT ? "NFT sale" : "Token sale";
+
+      let includeCategory = true;
+      let includeStatus = true;
+      let includeNetwork = true;
+
+      if(filters.category.length > 0) {
+        includeCategory = HelperService.ifInclude(filters.category, projectCategory);
+      }
+
+      if(filters.status.length > 0 && project.status) {
+        includeStatus = HelperService.ifInclude(filters.status, project.status);
+      }
+
+      if(filters.network.length > 0) {
+        includeNetwork = HelperService.ifInclude(filters.network, project.network.networkName);
+      }
+
+      if(includeCategory && includeStatus && includeNetwork) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  };
+
   const liveFilteredProjects = useMemo(() => {
-    if(filterString === "") {
+    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
       return liveProjects;
     }
 
-    const items: IProjects[] = [];
-
-    liveProjects.forEach(project => {
-      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
-
-      const includeType = HelperService.ifInclude(filtersArr, filterString);
-
-      if(includeType) {
-        items.push(project);
-      }
-    });
+    const items = checkItems(liveProjects);
 
     return items;
-  }, [liveProjects, filterString, activeFilters]);
+  }, [liveProjects, filters, activeFilters]);
 
   const upcomingFilteredProjects = useMemo(() => {
-    if(filterString === "") {
+    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
       return upcomingProjects;
     }
 
-    const items: IProjects[] = [];
-
-    upcomingProjects.forEach(project => {
-      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
-
-      const includeType = HelperService.ifInclude(filtersArr, filterString);
-
-      if(includeType) {
-        items.push(project);
-      }
-    });
+    const items = checkItems(upcomingProjects);
 
     return items;
-  }, [upcomingProjects, filterString, activeFilters]);
+  }, [upcomingProjects, filters, activeFilters]);
 
   const previousFilteredProjects = useMemo(() => {
-    if(filterString === "") {
+    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
       return previousProjects;
     }
 
-    const items: IProjects[] = [];
-
-    previousProjects.forEach(project => {
-      const filtersArr = [project.isNFT ? "NFT sale" : "Token sale", project.status, project.network.networkName];
-
-      const includeType = HelperService.ifInclude(filtersArr, filterString);
-
-      if(includeType) {
-        items.push(project);
-      }
-    });
+    const items = checkItems(previousProjects);
 
     return items;
-  }, [previousProjects, filterString, activeFilters]);
+  }, [previousProjects, filters, activeFilters]);
 
   useEffect(() => {
     getProjects();
