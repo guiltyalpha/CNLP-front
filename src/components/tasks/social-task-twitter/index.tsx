@@ -73,6 +73,9 @@ export const SocialTaskTwitter = ({
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const isTaskLoginClick = useRef<boolean>(false);
+  const oauthRequestToken = useRef<string>("");
+  const oauthRequestTokenSecret = useRef<string>("");
+
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
@@ -186,6 +189,9 @@ export const SocialTaskTwitter = ({
 
       isTaskLoginClick.current = true;
 
+      oauthRequestToken.current = data.oauthRequestToken;
+      oauthRequestTokenSecret.current = data.oauthRequestTokenSecret;
+
       if(win) {
         win.location = data.authorizationUrl;
       }
@@ -199,8 +205,14 @@ export const SocialTaskTwitter = ({
       return;
     }
 
+    const data = {
+      oauthVerifier: code,
+      oauthRequestToken: oauthRequestToken.current,
+      oauthRequestTokenSecret: oauthRequestTokenSecret.current
+    };
+
     try {
-      await twitterToken(code);
+      await twitterToken(data);
 
       isTaskLoginClick.current = false;
 
@@ -409,20 +421,22 @@ export const SocialTaskTwitter = ({
             mb={ { xs: 2, md: 0 } }
           >
             <div className={ classnames( st.score, st["score-social-twitter"] ) }>
-              <Icon
-                name={ icons[status] }
-                size="64"
-              />
+              <div className={ st["icon-wrapper"] }>
+                <Icon
+                  name={ icons[status] }
+                  size="24"
+                />
+              </div>
 
               { status === "active" && (
-                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></p>
               ) }
 
               { (status === "done" || status === "expired") && (
                 <div className={ classnames( st.point) }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
                   <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnt</p>
                 </div>
               ) }
             </div>

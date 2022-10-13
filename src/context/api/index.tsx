@@ -57,7 +57,11 @@ export interface IApiContext {
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
   twitterLogin: () => Promise<AxiosResponse<any>>
-  twitterToken: (code: string) => Promise<AxiosResponse<any>>
+  twitterToken: (data: {
+    oauthVerifier: string
+    oauthRequestToken: string
+    oauthRequestTokenSecret: string
+  }) => Promise<AxiosResponse<any>>
 
   discordLogin: () => Promise<AxiosResponse<any>>
   discordToken: (code: string) => Promise<AxiosResponse<any>>
@@ -242,9 +246,13 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const twitterToken = (code: string): Promise<AxiosResponse<any>> => {
+  const twitterToken = (data: {
+    oauthVerifier: string
+    oauthRequestToken: string
+    oauthRequestTokenSecret: string
+  }): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post("twitter/token", { code });
+      return apiHost.post("twitter/token", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });

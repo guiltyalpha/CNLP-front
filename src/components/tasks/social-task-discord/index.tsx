@@ -397,20 +397,22 @@ export const SocialTaskDiscord = ({
             mb={ { xs: 2, md: 0 } }
           >
             <div className={ classnames( st.score, st["score-social-discord"] ) }>
-              <Icon
-                name={ icons[status] }
-                size="64"
-              />
+              <div className={ st["icon-wrapper"] }>
+                <Icon
+                  name={ icons[status] }
+                  size="24"
+                />
+              </div>
 
               { status === "active" && (
-                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
+                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></p>
               ) }
 
               { (status === "done" || status === "expired") && (
                 <div className={ classnames( st.point) }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
                   <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnt</p>
                 </div>
               ) }
             </div>
