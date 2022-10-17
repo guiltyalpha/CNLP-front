@@ -6,7 +6,7 @@ export const SocialAuth = () => {
   const location = useLocation();
 
   useEffect(() => {
-    const code = searchParams.get("code");
+    const code = searchParams.get("oauth_verifier") || searchParams.get("code");
     const error = searchParams.get("error");
 
     if(code) {

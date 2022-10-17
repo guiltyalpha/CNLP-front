@@ -1,6 +1,5 @@
 .wrapper {
   position: relative;
-  padding: 16px;
   display: flex;
   flex-direction: column;
   border-radius: 16px;
@@ -83,17 +82,22 @@
 }
 
 .left {
-  width: 194px;
-  margin: 5px 13px 0 0;
+  padding: 16px 16px 0;
 }
 
 .score {
-  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-.score svg {
-  width: 48px !important;
-  height: 48px !important;
+.icon-wrapper {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  border: 1px solid;
 }
 
 .score-question {
@@ -121,21 +125,12 @@
 }
 
 .point {
-  position: absolute;
-  top: calc(24px - 14px);
-  left: 36px;
-  padding: 4px;
-}
-
-.done .point {
-  position: absolute;
-  top: -5px;
-  left: 36px;
-  padding: 4px;
+  margin-left: 8px;
 }
 
 .content {
   flex: 1;
+  padding: 0 16px 16px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -143,7 +138,7 @@
 
 .timer {
   position: absolute;
-  top: 40px;
+  top: 32px;
   right: 16px;
 }
 
@@ -216,23 +211,8 @@
 }
 
 @media (min-width: 768px) {
-  .score svg {
-    width: 64px !important;
-    height: 64px !important;
-  }
-
-  .point {
-    position: absolute;
-    top: calc(32px - 18px);
-    left: 48px;
-    padding: 4px;
-  }
-
-  .done .point {
-    position: absolute;
-    top: -4px;
-    left: 48px;
-    padding: 4px;
+  .left {
+    width: 188px;
   }
 
   .timer {
@@ -248,7 +228,7 @@
 
   .content {
     flex: 1;
-    padding-left: 13px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
