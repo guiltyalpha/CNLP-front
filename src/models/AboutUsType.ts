@@ -46,8 +46,8 @@ export const aboutPointsData: IAboutPointItem[] = [
   {
     id: 4,
     icon: "menu-calendar",
-    title: "Smart reminder",
-    description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day. Our sophisticated smart reminder tool will help to stay up to date with all crypto events around the globe.",
+    title: "AlphaReminder",
+    description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day. Our sophisticated AlphaReminder tool will help to stay up to date with all crypto events around the globe.",
     soon: true,
     list: []
   },

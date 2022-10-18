@@ -1,55 +1,105 @@
 import classnames from "classnames";
-import { Box, Grid } from "@mui/material";
+import { Box } from "@mui/material";
+import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
+
+import { Icon } from "@components";
 import { IPartner } from "@models";
 
 import st from "./partners.module.css";
 
-export const Partners = (props: { partners: IPartner[] }) => {
+type Props = {
+  partners: IPartner[]
+};
+
+export const Partners = ({
+  partners
+}: Props) => {
   return (
     <Box
       className="c-wrap"
       mt={ { xs: 3, sm: 4.5 } }
+      mb={ { xs: 6, sm: 12.5 } }
+      pr={ { xs: 0, sm: 3, md: 6.87 } }
     >
       <Box
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
+        mb={ 1.5 }
       >Our Partners</Box>
 
-      <Grid
-        container
-        columnSpacing={ { xs: 1.5 } }
-        alignItems="stretch"
-      >
-        { props.partners.map(({ id, image, title, description, link }: IPartner) => (
-          <Grid
-            className={ st.item }
-            item
-            md={ 3 }
-            sm={ 6 }
-            xs={ 12 }
-            mt={ 1.5 }
-            key={ id }
-          >
-            <a
-              className={ classnames(st.partner, "c-text-no-decoration") }
-              rel="noreferrer"
-              target="_blank"
-              href={ link }
-            >
-              <div className={ classnames(st["partner-logo-wrap"]) } >
-                <div className={ classnames(st["partner-logo"]) } style={{ backgroundImage: `url(${image})` }} />
-              </div>
+      { partners.length > 0 && (
+        <Splide
+          className={ st["slider-wrapper"] }
+          options={ {
+            rewind: false,
+            fixedWidth: "266px",
+            gap: 12,
+            pagination: false,
+            trimSpace: false,
+            mediaQuery: "min",
+            perPage: 1,
+            perMove: 1,
+            flickPower: 300,
+            breakpoints: {
+              768: {
+                fixedWidth: "",
+                perPage: 3,
+                perMove: 3,
+              },
+              910: {
+                perPage: 4,
+                perMove: 4,
+              },
+            }
+          } }
+          tag="section"
+          hasTrack={ false }
+        >
+          <div className={ st.list }>
+            <SplideTrack>
+              { partners.map(({ id, image, title, description, link }: IPartner) => (
+                <SplideSlide key={ id }>
+                  <a
+                    className={ classnames(st.partner, "c-text-no-decoration") }
+                    rel="noreferrer"
+                    target="_blank"
+                    href={ link }
+                  >
+                    <div className={ classnames(st["partner-logo-wrap"]) } >
+                      <div className={ classnames(st["partner-logo"]) } style={{ backgroundImage: `url(${image})` }} />
+                    </div>
 
-              <Box
-                className={ classnames(st.title, "c-font-16-22 c-font-bold c-text-center") }
-                mt={ 2.5 }
-              >{ title }</Box>
+                    <Box
+                      className={ classnames(st.title, "c-font-16-22 c-font-bold c-text-center") }
+                      mt={ 2.5 }
+                    >{ title }</Box>
 
-              <div className={ classnames(st.subtitle, "c-font-14-19 c-text-center") }>{ description }</div>
-            </a>
-          </Grid>
-        )) }
-      </Grid>
+                    <div className={ classnames(st.subtitle, "c-font-14-19 c-text-center") }>{ description }</div>
+                  </a>
+                </SplideSlide>
+              ))}
+            </SplideTrack>
+
+            <div className={ classnames(st.nav, "splide__arrows") }>
+              <button className={ classnames(st.btn, "splide__arrow splide__arrow--prev") }>
+                <Icon
+                  size="24"
+                  name="arrow-straight"
+                  style={ { transform: "rotate(-90deg)" } }
+                />
+              </button>
+
+              <button className={ classnames(st.btn, "splide__arrow splide__arrow--next") }>
+                <Icon
+                  size="24"
+                  name="arrow-straight"
+                  style={ { transform: "rotate(90deg)" } }
+                />
+              </button>
+            </div>
+          </div>
+        </Splide>
+      ) }
     </Box>
   );
 };

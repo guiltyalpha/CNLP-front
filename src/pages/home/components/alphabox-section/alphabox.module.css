@@ -1,0 +1,59 @@
+.container {
+  position: relative;
+}
+
+.image {
+  margin: -40px -16px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.image img {
+  width: 750px;
+  height: 503px;
+  object-fit: cover;
+  display: block;
+}
+
+.button {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .content {
+    position: relative;
+    width: 60%;
+    max-width: 550px;
+    z-index: 1;
+  }
+
+  .image {
+    position: absolute;
+    top: -145px;
+    right: 0;
+    width: 100%;
+    max-width: 622px;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .image img {
+    transform: translate(20%, 0);
+  }
+
+  .button {
+    width: initial;
+  }
+}
+
+@media (min-width: 1024px) {
+  .image {
+    overflow: initial;
+  }
+
+  .image img {
+    transform: translate(5%, 0);
+  }
+}

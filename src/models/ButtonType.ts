@@ -48,6 +48,7 @@ export const BtnTypes: any = {
   secondary: {
     color: "var(--button-secondary-text-color)",
     background: "var(--button-secondary-background-color)",
+    backdropFilter: "blur(10px)",
     ":hover": {
       background: "var(--button-secondary-hover-background-color)",
     },

@@ -1,7 +1,7 @@
 import { ReactElement } from "react";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import { CircularProgress, Box } from "@mui/material";
+import { CircularProgress } from "@mui/material";
 
 import { IButtonType, BtnTypes, BtnSizes } from "@models";
 
@@ -10,7 +10,7 @@ type Props = {
   className?: string
   children: ReactElement | string
   loading?: boolean
-  size?: "small" | "medium" | "large" | "task"
+  size?: "small" | "medium" | "task"
   type?: "button" | "submit"
   style: IButtonType
   disabled?: boolean

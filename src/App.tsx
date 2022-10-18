@@ -21,7 +21,6 @@ import {
   Dashboard,
   NotFound,
   Launcher,
-  AboutUs,
   Project,
   Loyalty,
   Home,
@@ -172,7 +171,6 @@ export const App = () => {
                     <Route path="/loyalty" element={ <Loyalty /> } />
                     <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                     <Route path="/online-meetup" element={ <OnlineEvent /> } />
-                    <Route path="/about-us" element={ <AboutUs />} />
                     <Route path="/404" element={ <NotFound />} />
                     <Route path="/:param" element={ <Shortener /> } />
                     <Route path="*" element={ <NotFound /> } />
