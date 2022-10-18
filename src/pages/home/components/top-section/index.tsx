@@ -5,7 +5,6 @@ import { Box } from "@mui/material";
 import { Button } from "@components";
 
 import AlfaGuiltyImg from "@assets/images/AlfaGuilty.png";
-// import AlfaGuiltyImg2 from "@assets/images/AlfaGuilty2.png";
 
 import st from "./top-section.module.css";
 
@@ -25,7 +24,6 @@ export const TopSection = () => {
         <div className={ st.image }>
           <img
             className="lazyload"
-            // srcSet={ `${ AlfaGuiltyImg2 } 2x`}
             src={ AlfaGuiltyImg }
             alt="AlfaGuilty"
           />
