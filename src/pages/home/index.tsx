@@ -3,47 +3,44 @@ import { useContextSelector } from "use-context-selector";
 import { Helmet } from "react-helmet";
 
 import { LoggerService, HelperService } from "@services";
-import { IProjects, IHomeHeroSectionData, IPartner } from "@models";
+import { IProjects, IPartner } from "@models";
 import { WagmiContext, ApiContext } from "@context";
-import { Loader, Button } from "@components";
+import { Loader } from "@components";
 
 import { TopSection } from "./components/top-section";
-import { ApplySection } from "./components/apply-section";
-import { HeroSections } from "./components/hero-section";
-import { ProjectGrid } from "./components/project-grid";
-import { FAQsSection } from "./components/faqs-section";
+
+import { Ecosystem } from "./components/ecosystem";
+import { Launcher } from "./components/launcher-section";
+import { AlphaLoyalty } from "./components/alpha-loyalty-section";
+import { LaunchBlockchain } from "./components/launch-blockchain-section";
+import { AlphaBox } from "./components/alphabox-section";
 import { Partners } from "./components/partners";
+import { FAQsSection } from "./components/faqs-section";
+import { ApplySection } from "./components/apply-section";
 
 export const Home = () => {
   const componentMounted = useRef(true);
 
   const getHomeProjectsData = useContextSelector(ApiContext, state => state.getHomeProjectsData);
-  const getHomeHeroSectionData = useContextSelector(ApiContext, state => state.getHomeHeroSectionData);
   const getHomePartnersData = useContextSelector(ApiContext, state => state.getHomePartnersData);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [upcomingProjects, setUpcomingProjects] = useState<IProjects[] | null>(null);
-  const [liveProjects, setLiveProjects] = useState<IProjects[] | null>(null);
-  const [heroSection, setHeroSection] = useState<IHomeHeroSectionData[]>([]);
+  const [endedProjects, setEndedProjects] = useState<IProjects[] | null>(null);
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    if(!networks || !getHomeProjectsData || !getHomeHeroSectionData || !getHomePartnersData) {
+    if(!networks|| !getHomeProjectsData || !getHomePartnersData) {
       return;
     }
 
     try {
-      const [allProjects, heroSection, partnersData] = await Promise.all([getHomeProjectsData(), getHomeHeroSectionData(), getHomePartnersData()]);
-
+      const [allProjects, partnersData] = await Promise.all([getHomeProjectsData(), getHomePartnersData()]);
       const groupedProjects = HelperService.groupProjects(allProjects.data, networks);
-      const sortedProjects = HelperService.sortProjects(groupedProjects);
 
       if (componentMounted.current) {
-        setLiveProjects(sortedProjects.liveProjects);
-        setUpcomingProjects(sortedProjects.upcomingProjects);
-        setHeroSection(heroSection.data);
+        setEndedProjects(groupedProjects.previousProjects);
         setPartners(partnersData.data);
       }
     } catch (err: any) {
@@ -56,7 +53,6 @@ export const Home = () => {
   };
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-floating-promises
     getProjects();
 
     return () => {
@@ -76,23 +72,15 @@ export const Home = () => {
         <div>
           <TopSection/>
 
-          { heroSection && heroSection.length > 0 && <HeroSections data={ heroSection }/> }
+          <Ecosystem />
 
-          { liveProjects && liveProjects.length > 0 && <ProjectGrid projects={ liveProjects } title="Live"/> }
+          <Launcher data={ endedProjects } />
 
-          { upcomingProjects && upcomingProjects.length > 0 && (
-            <ProjectGrid
-              projects={ upcomingProjects }
-              title="Upcoming projects"
-              nav={
-                <Button
-                  style="link"
-                  href="/launcher"
-                  target="_self"
-                >See all</Button>
-              }
-            />
-          ) }
+          <AlphaLoyalty />
+
+          <LaunchBlockchain />
+
+          <AlphaBox />
 
           { partners && partners.length > 0 && <Partners partners={ partners } /> }
 
