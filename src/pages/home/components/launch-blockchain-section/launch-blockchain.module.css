@@ -11,9 +11,7 @@
   overflow: hidden;
 }
 
-.image img {
-  width: 524px;
-  height: 100%;
+.image picture {
   object-fit: cover;
   display: block;
 }
@@ -22,17 +20,7 @@
   width: 100%;
 }
 
-@media (min-width: 425px) {
-  .image img {
-    width: 120%;
-  }
-}
-
 @media (min-width: 768px) {
-  .container {
-    margin-bottom: 550px !important;
-  }
-
   .content {
     position: relative;
     width: 60%;
@@ -50,10 +38,6 @@
     z-index: 0;
   }
 
-  .image img {
-    width: 1140px;
-  }
-
   .footer {
     position: relative;
     width: 60%;
@@ -68,15 +52,7 @@
 }
 
 @media (min-width: 1024px) {
-  .container {
-    margin-bottom: 470px !important;
-  }
-
   .image {
     top: -70px;
-  }
-
-  .image img {
-    width: 1230px;
   }
 }
