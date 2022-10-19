@@ -27,7 +27,14 @@ export const Item = ({
   };
 
   return (
-    <section className={ st["ecosystem-item"] }>
+    <section
+      className={ classnames(st["ecosystem-item"], { [st["active-link"]]: data.status === "active" } ) }
+      onClick={ () => {
+        if(data.status === "active") {
+          handleClick();
+        }
+      } }
+    >
       <div className={ st.content }>
         <Box
           className="c-font-32-38 c-fw-500"

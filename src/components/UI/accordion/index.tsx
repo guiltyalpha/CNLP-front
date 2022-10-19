@@ -82,79 +82,79 @@ const AccordionSummary = styled((props: AccordionSummaryProps) => (
     expandIcon={<Icon name="menu-close" size="26" /> }
     {...props}
   />
-))(({ theme }) => ({
-  minHeight: "26px",
-  padding: "0",
-  color: "var(--accordion-text-color)",
+))(({ theme }) => (
+  {
+    minHeight: "26px",
+    padding: "0",
+    color: "var(--accordion-text-color)",
 
-  "& .MuiAccordionSummary-content": {
-    margin: "15px 0",
-  },
+    "& .MuiAccordionSummary-content": {
+      margin: "15px 0",
+    },
 
-  "& .MuiTypography-root": {
-    fontSize: "16px",
-    lineHeight: "22px",
-    fontWeight: "500",
-  },
-
-  [theme.breakpoints.up("sm")]: {
     "& .MuiTypography-root": {
-      fontSize: "20px",
-      lineHeight: "24px",
+      fontSize: "16px",
+      lineHeight: "22px",
       fontWeight: "500",
     },
 
-    "& .MuiAccordionSummary-content": {
-      margin: "16px 0",
-    },
-  },
-
-  [theme.breakpoints.up("md")]: {
-    "& .MuiAccordionSummary-content": {
-      margin: "18px 0",
-    },
-  },
-
-  [theme.breakpoints.up("xl")]: {
-    "& .MuiAccordionSummary-content": {
-      margin: "20px 0",
-    },
-  },
-
-  "& .MuiAccordionSummary-expandIconWrapper": {
-    position: "relative",
-    padding: "6px",
-    borderRadius: "6px",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
-    color: "var(--accordion-icon-color)",
-    transition: "background-color .3s",
-
-    "&:hover": {
-      backgroundColor: "var(--accordion-icon-hover-color)",
-    },
-
-    ".c-icon": {
-      transition: "transform .15s",
-      transform: "rotate(45deg)",
-    },
-  },
-
-  [theme.breakpoints.up("sm")]: {
     "& .MuiAccordionSummary-expandIconWrapper": {
-      marginRight: "-6px",
-    },
-  },
+      position: "relative",
+      padding: "6px",
+      borderRadius: "6px",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      color: "var(--accordion-icon-color)",
+      transition: "background-color .3s",
 
-  "& .MuiAccordionSummary-expandIconWrapper.Mui-expanded": {
-    backgroundColor: "var(--accordion-icon-hover-color)",
+      "&:hover": {
+        backgroundColor: "var(--accordion-icon-hover-color)",
+      },
 
-    ".c-icon": {
-      transform: "rotate(90deg)",
+      ".c-icon": {
+        transition: "transform .15s",
+        transform: "rotate(45deg)",
+      },
     },
-  },
-}));
+
+    [theme.breakpoints.up("sm")]: {
+      "& .MuiTypography-root": {
+        fontSize: "20px",
+        lineHeight: "24px",
+        fontWeight: "500",
+      },
+
+      "& .MuiAccordionSummary-content": {
+        margin: "16px 0",
+      },
+
+      "& .MuiAccordionSummary-expandIconWrapper": {
+        marginRight: "-6px",
+      },
+    },
+
+    [theme.breakpoints.up("md")]: {
+      "& .MuiAccordionSummary-content": {
+        margin: "18px 0",
+      },
+    },
+
+    [theme.breakpoints.up("xl")]: {
+      "& .MuiAccordionSummary-content": {
+        margin: "20px 0",
+      },
+    },
+
+    "& .MuiAccordionSummary-expandIconWrapper.Mui-expanded": {
+      backgroundColor: "var(--accordion-icon-hover-color)",
+
+      ".c-icon": {
+        transform: "rotate(90deg)",
+      },
+    },
+  }
+));
 
 const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
   padding: "0 0 15px",

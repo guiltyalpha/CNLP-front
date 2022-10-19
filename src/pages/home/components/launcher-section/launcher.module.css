@@ -87,6 +87,12 @@
   display: none;
 }
 
+.card {
+  position: relative;
+  margin-right: 16px;
+  z-index: 1;
+}
+
 @media (min-width: 768px) {
   .content {
     position: relative;
@@ -149,5 +155,9 @@
 
   .button {
     width: initial;
+  }
+
+  .card {
+    margin-bottom: 16px;
   }
 }

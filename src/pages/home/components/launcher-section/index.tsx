@@ -40,7 +40,7 @@ export const Launcher = ({
             mb={ 1.5 }
           >Guaranteed & lottery-free allocations for real users</Box>
 
-          <p className="c-font-14-20 c-sm-font-20-24 c-font-color">We developed an easy and secure way to provide allocations to all our users. Sophisticated scoring system, allows all investors to get an allocation in our presales.</p>
+          <p className="c-font-14-20 c-sm-font-20-24 c-font-color">We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales.</p>
         </div>
 
         <div className={ st.slider }>
@@ -119,6 +119,22 @@ export const Launcher = ({
                 </div>
               </div>
             </Splide>
+          ) }
+
+          { data && data.length === 1 && (
+            <div className={ st.card }>
+              <ProjectCard
+                id={ data[0].id }
+                linkTitle={ data[0].linkTitle }
+                img={ data[0].previewImage }
+                network={ data[0].network }
+                raise={ data[0].hardcap ? `${ HelperService.addNumberSeparator(data[0].hardcap) } ${ data[0].projectCurrency }` : ""}
+                status={ data[0].status }
+                saleDate={ DateService.formatDateWithYear(data[0].projectStartAt) }
+                projectName={ data[0].projectName }
+                isNFT={ data[0].isNFT }
+              />
+            </div>
           ) }
         </div>
 

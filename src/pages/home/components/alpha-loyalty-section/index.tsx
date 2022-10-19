@@ -23,7 +23,7 @@ export const AlphaLoyalty = () => {
           mb={ 1.5 }
         >Earn crypto with AlphaLoyalty</Box>
 
-        <p className="c-font-14-20 c-sm-font-20-24 c-font-color">$0 investment required. Just sign up for our projects, complete tasks and earn rewards!</p>
+        <p className="c-font-14-20 c-sm-font-20-24 c-font-color">$0 investment required. Just sign up for our projects, complete tasks, and earn rewards!</p>
       </div>
 
       <div className={ st.image }>

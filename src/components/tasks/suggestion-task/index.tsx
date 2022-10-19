@@ -220,18 +220,48 @@ export const SuggestionsTask = ({
 
             <div>
               { status === "active" && (
-                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></p>
+                <Box
+                  component="p"
+                  className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                  ml={ 1 }
+                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
               ) }
 
               { (status === "done" || status === "expired") && (
-                <div className={ classnames( st.point) }>
+                <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnt</p>
-                </div>
+                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                </Box>
               ) }
             </div>
           </div>
+
+          <Box mt={ { xs: 0, md: 1 } }>
+            { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+              <div className={ st.timer }>
+                <TimeStatus
+                  soonStatus={ projectSoonStatus }
+                  expiredStatus={ projectExpiredStatus }
+                  dateCompleted={ data.body.completedAt }
+                  dateStart={ data.startAt }
+                  dateEnd={ data.endAt }
+                  done={ status === "done" }
+                  color="var(--tasks-suggestion-text-color)"
+                  colorfull={ true }
+                  expiredDate={ true }
+                  onComplete={ () => {
+                    handleTaskExpired();
+                  } }
+                />
+              </div>
+            ) }
+
+            { (status === "done" || status === "expired") && (
+              <div className={ classnames( st.point, st["point-desctop"] ) }>
+                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+              </div>
+            ) }
+          </Box>
         </Box>
 
         <section className={ st.content }>
@@ -301,25 +331,6 @@ export const SuggestionsTask = ({
             </>
           ) }
         </section>
-
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
-          <div className={ st.timer }>
-            <TimeStatus
-              soonStatus={ projectSoonStatus }
-              expiredStatus={ projectExpiredStatus }
-              dateCompleted={ data.body.completedAt }
-              dateStart={ data.startAt }
-              dateEnd={ data.endAt }
-              done={ status === "done" }
-              color="var(--tasks-suggestion-text-color)"
-              colorfull={ true }
-              expiredDate={ true }
-              onComplete={ () => {
-                handleTaskExpired();
-              } }
-            />
-          </div>
-        ) }
       </section>
     </Tooltip>
   );

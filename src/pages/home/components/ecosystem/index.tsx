@@ -20,7 +20,7 @@ export const Ecosystem = () => {
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
         mb={ { xs: 1.5, sm: 2.5 } }
-      >AlphaGuilty offers crypto gaining ecosystem</Box>
+      >AlphaGuilty offers a crypto-gaining ecosystem</Box>
 
       <section className={ st.slider }>
         { EcosystemData.length > 0 && (
