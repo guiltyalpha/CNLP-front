@@ -10,9 +10,7 @@
   overflow: hidden;
 }
 
-.image img {
-  width: 750px;
-  height: 503px;
+.image picture {
   object-fit: cover;
   display: block;
 }
@@ -21,9 +19,13 @@
   width: 100%;
 }
 
+.content {
+  position: relative;
+  z-index: 1;
+}
+
 @media (min-width: 768px) {
   .content {
-    position: relative;
     width: 60%;
     max-width: 550px;
     z-index: 1;
@@ -31,16 +33,13 @@
 
   .image {
     position: absolute;
-    top: -145px;
+    top: -225px;
     right: 0;
-    width: 100%;
-    max-width: 622px;
     margin: 0;
-    overflow: hidden;
   }
 
-  .image img {
-    transform: translate(20%, 0);
+  .image picture {
+    transform: translate(27%, 0);
   }
 
   .button {
@@ -49,11 +48,13 @@
 }
 
 @media (min-width: 1024px) {
-  .image {
-    overflow: initial;
+  .image picture {
+    transform: translate(20%, 0);
   }
+}
 
-  .image img {
-    transform: translate(5%, 0);
+@media (min-width: 1540px) {
+  .image picture {
+    transform: translate(0, 0);
   }
 }

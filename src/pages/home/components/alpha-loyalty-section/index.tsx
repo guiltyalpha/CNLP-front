@@ -6,6 +6,9 @@ import { Button } from "@components";
 import st from "./alphabox.module.css";
 
 import alphaloyalty from "@assets/images/alphaloyalty.png";
+import alphaloyalty_X2 from "@assets/images/alphaloyalty-x2.png";
+import alphaloyalty_M from "@assets/images/alphaloyalty-m.png";
+import alphaloyalty_M_X2 from "@assets/images/alphaloyalty-m-x2.png";
 
 export const AlphaLoyalty = () => {
   return (
@@ -24,12 +27,23 @@ export const AlphaLoyalty = () => {
       </div>
 
       <div className={ st.image }>
-        <img
-          className="lazyload"
-          // srcSet={ `${ alphaloyalty2 } 2x`}
-          src={ alphaloyalty }
-          alt="alphaloyalty"
-        />
+        <picture>
+          <source
+            media="(max-width: 768px)"
+            srcSet={ `${ alphaloyalty_M_X2 },
+                      ${ alphaloyalty_M_X2 } 2x` }
+          />
+          <source
+            media="(min-width: 768px)"
+            srcSet={ `${ alphaloyalty },
+            ${ alphaloyalty_X2 } 2x` }
+          />
+          <img
+            className="lazyload"
+            src={ alphaloyalty }
+            alt="alphaloyalty"
+          />
+        </picture>
       </div>
 
       <Box

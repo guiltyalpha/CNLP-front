@@ -5,6 +5,9 @@ import { Box } from "@mui/material";
 import { Button } from "@components";
 
 import AlfaGuiltyImg from "@assets/images/AlfaGuilty.png";
+import AlfaGuiltyImg_X2 from "@assets/images/AlfaGuilty-x2.png";
+import AlfaGuiltyImg_M from "@assets/images/AlfaGuilty-m.png";
+import AlfaGuiltyImg_M_X2 from "@assets/images/AlfaGuilty-m-x2.png";
 
 import st from "./top-section.module.css";
 
@@ -22,11 +25,23 @@ export const TopSection = () => {
         </div>
 
         <div className={ st.image }>
-          <img
-            className="lazyload"
-            src={ AlfaGuiltyImg }
-            alt="AlfaGuilty"
-          />
+          <picture>
+            <source
+              media="(max-width: 768px)"
+              srcSet={ `${ AlfaGuiltyImg_M },
+                        ${ AlfaGuiltyImg_M_X2 } 2x` }
+            />
+            <source
+              media="(min-width: 768px)"
+              srcSet={ `${ AlfaGuiltyImg },
+              ${ AlfaGuiltyImg_X2 } 2x` }
+            />
+            <img
+              className="lazyload"
+              src={ AlfaGuiltyImg }
+              alt="AlfaGuilty"
+            />
+          </picture>
         </div>
 
         <div className={ st.footer }>
