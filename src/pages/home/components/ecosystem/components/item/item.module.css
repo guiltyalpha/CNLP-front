@@ -7,9 +7,31 @@
   flex-direction: column;
   align-items: flex-start;
   color: #000;
-  background-color: #222727;
   border-radius: 16px;
-  transition: background-color .3s;
+}
+
+.ecosystem-item:nth-child(1) {
+  background: linear-gradient(304.12deg, #355d77 0%, #473174 100%);
+}
+
+.ecosystem-item:nth-child(2) {
+  background: linear-gradient(286.22deg, #4d946c -2.58%, #3d7673 42.93%, #385677 87.46%);
+}
+
+.ecosystem-item:nth-child(3) {
+  background: linear-gradient(294.22deg, #8ba054 0%, #488b6e 89.57%);
+}
+
+.ecosystem-item:nth-child(4) {
+  background: linear-gradient(97.36deg, #433b75 -2.63%, #3a5076 37.32%, #346578 96.49%);
+}
+
+.ecosystem-item:nth-child(5) {
+  background: linear-gradient(271.57deg, #539a6a 1.62%, #336478 99.05%);
+}
+
+.ecosystem-item:nth-child(6) {
+  background: linear-gradient(257.99deg, #9da24d 4.51%, #519a6a 88.39%);
 }
 
 .content,
