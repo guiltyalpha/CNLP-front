@@ -55,7 +55,7 @@ export const Ecosystem = () => {
               <SplideTrack>
                 { EcosystemData.map((data: IEcosystemItem) => (
                   <SplideSlide key={ data.id }>
-                    <Item data={ data } />
+                    <Item data={ data } classname={ `${st[`item-${data.id}`]}` } />
                   </SplideSlide>
                 ))}
               </SplideTrack>
@@ -87,6 +87,7 @@ export const Ecosystem = () => {
           <Item
             key={ data.id }
             data={ data }
+            classname={ `${st[`item-${data.id}`]}` }
           />
         ))}
       </section>

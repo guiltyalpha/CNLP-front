@@ -82,6 +82,30 @@
   display: none;
 }
 
+.item-1 {
+  background: linear-gradient(101.7deg, #472f72 8.58%, #395375 99.16%);
+}
+
+.item-2 {
+  background: linear-gradient(98.99deg, #3b5175 6.83%, #377383 94.93%);
+}
+
+.item-3 {
+  background: linear-gradient(98.14deg, #387483 7.03%, #54ab8e 95.97%);
+}
+
+.item-4 {
+  background: linear-gradient(97.53deg, #55ab8e 6.37%, #659a61 95.95%);
+}
+
+.item-5 {
+  background: linear-gradient(101.75deg, #669b62 8.61%, #97b050 94.3%);
+}
+
+.item-6 {
+  background: linear-gradient(101.63deg, #96af50 15.39%, #dca278 129.15%);
+}
+
 @media (min-width: 768px) {
   .slider {
     display: none;
@@ -91,5 +115,55 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .item-1 {
+    background: linear-gradient(294.22deg, #8ba054 0%, #488b6e 89.57%);
+  }
+
+  .item-2 {
+    background: linear-gradient(257.99deg, #9da24d 4.51%, #519a6a 88.39%);
+  }
+
+  .item-3 {
+    background: linear-gradient(286.22deg, #4d946c -2.58%, #3d7673 42.93%, #385677 87.46%);
+  }
+
+  .item-4 {
+    background: linear-gradient(271.57deg, #539a6a 1.62%, #336478 99.05%);
+  }
+
+  .item-5 {
+    background: linear-gradient(304.12deg, #355d77 0%, #473174 100%);
+  }
+
+  .item-6 {
+    background: linear-gradient(97.36deg, #433b75 -2.63%, #3a5076 37.32%, #346578 96.49%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .item-1 {
+    background: linear-gradient(304.12deg, #355d77 0%, #473174 100%);
+  }
+
+  .item-2 {
+    background: linear-gradient(286.22deg, #4d946c -2.58%, #3d7673 42.93%, #385677 87.46%);
+  }
+
+  .item-3 {
+    background: linear-gradient(294.22deg, #8ba054 0%, #488b6e 89.57%);
+  }
+
+  .item-4 {
+    background: linear-gradient(97.36deg, #433b75 -2.63%, #3a5076 37.32%, #346578 96.49%);
+  }
+
+  .item-5 {
+    background: linear-gradient(271.57deg, #539a6a 1.62%, #336478 99.05%);
+  }
+
+  .item-6 {
+    background: linear-gradient(257.99deg, #9da24d 4.51%, #519a6a 88.39%);
   }
 }

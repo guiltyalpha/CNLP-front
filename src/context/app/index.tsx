@@ -108,14 +108,16 @@ export const AppProvider = ({ children }: any) => {
     }
 
     disconnect();
-    updateBearer("");
+    localStorage.removeItem("aw");
+    localStorage.removeItem("au");
     setIsWalletConnected(false);
+    setIsWalletConnectLoading(false);
+    updateBearer("");
   };
 
   useEffect(() => {
     if(!isConnected) {
-      setIsWalletConnected(false);
-      setIsWalletConnectLoading(false);
+      disconnectWallet();
 
       return;
     }
@@ -123,9 +125,10 @@ export const AppProvider = ({ children }: any) => {
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if(wallet !== address || !token) {
+    if(wallet !== address && updateBearer) {
       setIsWalletConnected(false);
       setIsWalletConnectLoading(true);
+      updateBearer("");
 
       localStorage.removeItem("twitterCode");
       localStorage.removeItem("discordCode");
