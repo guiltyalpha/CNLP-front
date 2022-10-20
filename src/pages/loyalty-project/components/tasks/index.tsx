@@ -6,8 +6,11 @@ import { DateTime } from "luxon";
 
 import {
   QuestionTask,
-  SocialTaskTwitter,
-  SocialTaskDiscord,
+  SocialTaskTwitterFollow,
+  SocialTaskTwitterMention,
+  SocialTaskTwitterRetweet,
+  SocialTaskDiscordJoin,
+  SocialTaskDiscordRole,
   SuggestionsTask,
   SuggestionsMinTask,
   ReferalTask,
@@ -279,12 +282,9 @@ export const Tasks = ({
                     );
                   }
 
-                  if(task.type === "followTwitter"
-                  || task.type === "mentionTwitter"
-                  || task.type === "tweetTwitter"
-                  || task.type === "reTweetTwitter") {
+                  if(task.type === "followTwitter") {
                     return (
-                      <SocialTaskTwitter
+                      <SocialTaskTwitterFollow
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }
@@ -297,10 +297,54 @@ export const Tasks = ({
                     );
                   }
 
-                  if(task.type === "joinDiscord"
-                  || task.type === "roleDiscord") {
+                  if(task.type === "mentionTwitter") {
                     return (
-                      <SocialTaskDiscord
+                      <SocialTaskTwitterMention
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "reTweetTwitter") {
+                    return (
+                      <SocialTaskTwitterRetweet
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "joinDiscord") {
+                    return (
+                      <SocialTaskDiscordJoin
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
+
+                  if(task.type === "roleDiscord") {
+                    return (
+                      <SocialTaskDiscordRole
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }

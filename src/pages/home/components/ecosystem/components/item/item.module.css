@@ -1,0 +1,109 @@
+.ecosystem-item {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #000;
+  border-radius: 16px;
+}
+
+.ecosystem-item:nth-child(1) {
+  background: linear-gradient(304.12deg, #355d77 0%, #473174 100%);
+}
+
+.ecosystem-item:nth-child(2) {
+  background: linear-gradient(286.22deg, #4d946c -2.58%, #3d7673 42.93%, #385677 87.46%);
+}
+
+.ecosystem-item:nth-child(3) {
+  background: linear-gradient(294.22deg, #8ba054 0%, #488b6e 89.57%);
+}
+
+.ecosystem-item:nth-child(4) {
+  background: linear-gradient(97.36deg, #433b75 -2.63%, #3a5076 37.32%, #346578 96.49%);
+}
+
+.ecosystem-item:nth-child(5) {
+  background: linear-gradient(271.57deg, #539a6a 1.62%, #336478 99.05%);
+}
+
+.ecosystem-item:nth-child(6) {
+  background: linear-gradient(257.99deg, #9da24d 4.51%, #519a6a 88.39%);
+}
+
+.content,
+.button {
+  position: relative;
+  z-index: 1;
+}
+
+.button {
+  width: 56px;
+  height: 56px;
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgb(16 19 19 / 14%);
+  border: none;
+  border-radius: 50%;
+  transition: background-color .3s;
+}
+
+.ecosystem-item:hover .button {
+  background: #9ef7aa;
+}
+
+.ecosystem-item:active .button {
+  background: #9ef7aa;
+}
+
+.ecosystem-item:visited .button {
+  background: #b5f8be;
+}
+
+.ecosystem-item:focus .button {
+  background: rgb(16 19 19 / 14%);
+  outline: 1px solid var(--button-primary-hover-background-color);
+  outline-offset: 1px;
+}
+
+.ecosystem-item:focus-visible .button,
+.button:focus-visible {
+  outline: 1px solid var(--button-primary-hover-background-color);
+  outline-offset: 1px;
+}
+
+.decor {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  z-index: 0;
+}
+
+.soon {
+  position: relative;
+  margin-top: auto;
+  z-index: 1;
+}
+
+.active-link {
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .ecosystem-item {
+    width: calc(50% - 6px);
+    min-height: 284px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ecosystem-item {
+    width: calc(33.3333% - 8px);
+    min-height: 284px;
+  }
+}

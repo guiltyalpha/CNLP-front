@@ -36,7 +36,6 @@ export const FAQsSection = () => {
     <Box
       className="c-wrap"
       component="section"
-      mt={ { xs: 5, sm: 7.5 } }
     >
       <Box
         component="h3"
