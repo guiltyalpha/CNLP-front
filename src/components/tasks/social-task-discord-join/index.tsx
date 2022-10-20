@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { browserName } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
@@ -99,13 +98,6 @@ export const SocialTaskDiscordJoin = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      joinDiscord: {
-        name: "Join",
-        title: "Join -",
-      },
-    };
-
     const steps = [
       {
         id: 1,
@@ -115,8 +107,8 @@ export const SocialTaskDiscordJoin = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Join",
+        title: "Join -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {

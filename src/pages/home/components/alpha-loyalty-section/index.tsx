@@ -7,7 +7,6 @@ import st from "./alphabox.module.css";
 
 import alphaloyalty from "@assets/images/alphaloyalty.png";
 import alphaloyalty_X2 from "@assets/images/alphaloyalty-x2.png";
-import alphaloyalty_M from "@assets/images/alphaloyalty-m.png";
 import alphaloyalty_M_X2 from "@assets/images/alphaloyalty-m-x2.png";
 
 export const AlphaLoyalty = () => {

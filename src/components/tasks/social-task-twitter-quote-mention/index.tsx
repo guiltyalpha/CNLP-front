@@ -98,13 +98,6 @@ export const SocialTaskTwitterMention = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      mentionTwitter: {
-        name: "Mention",
-        title: "Mention -",
-      },
-    };
-
     const steps = [
       {
         id: 1,
@@ -114,8 +107,8 @@ export const SocialTaskTwitterMention = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Mention",
+        title: "Mention -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {

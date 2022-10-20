@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { browserName } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
@@ -101,13 +100,6 @@ export const SocialTaskDiscordRole = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      roleDiscord: {
-        name: "Role",
-        title: "Role -",
-      }
-    };
-
     const steps = [
       {
         id: 1,

@@ -98,13 +98,6 @@ export const SocialTaskTwitterRetweet = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      reTweetTwitter: {
-        name: "Retweet",
-        title: "Retweet -",
-      },
-    };
-
     const steps = [
       {
         id: 1,
@@ -114,8 +107,8 @@ export const SocialTaskTwitterRetweet = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Retweet",
+        title: "Retweet -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {

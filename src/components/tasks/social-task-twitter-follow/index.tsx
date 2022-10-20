@@ -98,13 +98,6 @@ export const SocialTaskTwitterFollow = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      followTwitter: {
-        name: "Follow",
-        title: "Follow -",
-      },
-    };
-
     const steps = [
       {
         id: 1,
@@ -114,8 +107,8 @@ export const SocialTaskTwitterFollow = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Follow",
+        title: "Follow -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {
