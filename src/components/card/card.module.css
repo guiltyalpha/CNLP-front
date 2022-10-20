@@ -9,12 +9,11 @@
   background-color: var(--card-background-color);
   border-radius: 16px;
   overflow: hidden;
-  transition: transform .3s, background-color .3s;
+  transition: background-color .3s;
 }
 
 .card:not(.loader):hover {
   background-color: var(--card-background-hover-color);
-  transform: scale(1.01);
 }
 
 .img-wrapper {

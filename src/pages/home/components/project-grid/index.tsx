@@ -1,9 +1,7 @@
 import { ReactElement } from "react";
 import { Box } from "@mui/material";
-import { useLocation } from "react-router-dom";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
 import classnames from "classnames";
-import { isDesktop } from "react-device-detect";
 
 import { HelperService, DateService } from "@services";
 import { IProjects } from "@models";
@@ -23,23 +21,12 @@ export const ProjectGrid = ({
   title,
   nav,
 }: Props) => {
-  const { hash } = useLocation();
-
-  const scrollToView = () => {
-    if (hash) {
-      const element = document.querySelector(hash);
-
-      (element as any).scrollIntoView();
-    }
-  };
-
   return (
     <Box
       id="upcoming-project"
       component="section"
       className={ st.wrapper }
       mt={ { xs: 5, sm: 7.5 } }
-      onLoad={ scrollToView }
     >
       <header className={ st.header }>
         <Box
@@ -66,7 +53,6 @@ export const ProjectGrid = ({
             pagination: false,
             trimSpace: false,
             mediaQuery: "min",
-            arrows: isDesktop,
             perPage: 1,
             perMove: 1,
             flickPower: 300,

@@ -1,6 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { browserName } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
@@ -27,17 +26,7 @@ const icons = {
   expired: "loyalty-ended",
 };
 
-//followTwitter
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "followTwitter",
-//   "username": "elonmusk"
-// }
-
-//mentionTwitter
+//quote-mentionTwitter
 // {
 //   "title": "Daily quest",
 //   "points": 500,
@@ -47,17 +36,7 @@ const icons = {
 //   "username": "elonmusk"
 // }
 
-//reTweet
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "reTweetTwitter",
-//   "tweetId": "1234903157580296192"
-// }
-
-export const SocialTaskTwitter = ({
+export const SocialTaskTwitterMention = ({
   data,
   localTasksData,
   localPoints,
@@ -100,7 +79,7 @@ export const SocialTaskTwitter = ({
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
     if(data.status === "done" || data.status === "expired") {
-      setActiveStatus(4);
+      setActiveStatus(5);
     } else {
       setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
     }
@@ -119,25 +98,6 @@ export const SocialTaskTwitter = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      mentionTwitter: {
-        name: "Mention",
-        title: "Mention -",
-      },
-      followTwitter: {
-        name: "Follow",
-        title: "Follow -",
-      },
-      reTweetTwitter: {
-        name: "Retweet",
-        title: "Retweet -",
-      },
-      tweetTwitter: {
-        name: "Tweet",
-        title: "Tweet -",
-      }
-    };
-
     const steps = [
       {
         id: 1,
@@ -147,15 +107,21 @@ export const SocialTaskTwitter = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Mention",
+        title: "Mention -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {
         id: 3,
         name: "Confirm",
-        title: "Confirm",
+        title: "Confirm -",
         status: activeStatus === 3 ? "active" : activeStatus > 3 ? "done" : "",
+      },
+      {
+        id: 4,
+        name: "Gain Likes and retweets",
+        title: "Gain Likes and retweets",
+        status: activeStatus === 4 ? "active" : activeStatus > 4 ? "done" : "",
       },
     ];
 
@@ -253,18 +219,8 @@ export const SocialTaskTwitter = ({
     }
   };
 
-  const followTwitter = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
-    setActiveStatus(3);
-  };
-
   const mentionTwitter = () => {
     window.open(`https://twitter.com/intent/tweet?text=@${data.body.mentionUserName}`, "_blank");
-    setActiveStatus(3);
-  };
-
-  const reTweet = () => {
-    window.open(`https://twitter.com/twitter/status/${data.body.tweetId}`, "_blank");
     setActiveStatus(3);
   };
 
@@ -345,20 +301,8 @@ export const SocialTaskTwitter = ({
       return;
     }
 
-    if(buttonName === "Follow") {
-      followTwitter();
-
-      return;
-    }
-
     if(buttonName === "Mention") {
       mentionTwitter();
-
-      return;
-    }
-
-    if(buttonName === "Retweet") {
-      reTweet();
 
       return;
     }
@@ -429,17 +373,47 @@ export const SocialTaskTwitter = ({
               </div>
 
               { status === "active" && (
-                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></p>
+                <Box
+                  component="p"
+                  className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                  ml={ 1 }
+                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
               ) }
 
               { (status === "done" || status === "expired") && (
-                <div className={ classnames( st.point) }>
+                <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnt</p>
-                </div>
+                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                </Box>
               ) }
             </div>
+
+            <Box mt={ { xs: 0, md: 1 } }>
+              { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+                <div className={ st.timer }>
+                  <TimeStatus
+                    soonStatus={ projectSoonStatus }
+                    expiredStatus={ projectExpiredStatus }
+                    dateCompleted={ data.body.completedAt }
+                    dateStart={ data.startAt }
+                    dateEnd={ data.endAt }
+                    done={ status === "done" }
+                    color="var(--tasks-social-twitter-text-color)"
+                    colorfull={ true }
+                    expiredDate={ true }
+                    onComplete={ () => {
+                      handleTaskExpired();
+                    } }
+                  />
+                </div>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <div className={ classnames(st.point, st["point-desctop"] ) }>
+                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                </div>
+              ) }
+            </Box>
           </Box>
 
           <section className={ st.content }>
@@ -489,25 +463,6 @@ export const SocialTaskTwitter = ({
               ) }
             </div>
           </section>
-
-          { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
-            <div className={ st.timer }>
-              <TimeStatus
-                soonStatus={ projectSoonStatus }
-                expiredStatus={ projectExpiredStatus }
-                dateCompleted={ data.body.completedAt }
-                dateStart={ data.startAt }
-                dateEnd={ data.endAt }
-                done={ status === "done" }
-                color="var(--tasks-social-twitter-text-color)"
-                colorfull={ true }
-                expiredDate={ true }
-                onComplete={ () => {
-                  handleTaskExpired();
-                } }
-              />
-            </div>
-          ) }
         </section>
       </Tooltip>
     </>

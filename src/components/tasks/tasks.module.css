@@ -124,10 +124,6 @@
   color: var(--tasks-suggestion-text-color);
 }
 
-.point {
-  margin-left: 8px;
-}
-
 .content {
   flex: 1;
   padding: 0 16px 16px;
@@ -188,10 +184,6 @@
   color: var(--step-active-item-color);
 }
 
-.step-hide {
-  display: none;
-}
-
 .button-content {
   display: flex;
   justify-content: center;
@@ -210,14 +202,13 @@
   color: var(--tasks-discord-icon-color);
 }
 
+.point-desctop {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .left {
     width: 188px;
-  }
-
-  .timer {
-    top: 6px;
-    right: 8px;
   }
 }
 
@@ -251,5 +242,23 @@
   .social-content {
     flex-direction: row;
     align-items: center;
+  }
+
+  .left {
+    padding: 16px;
+  }
+
+  .point-mobile {
+    display: none;
+  }
+
+  .point-desctop {
+    display: block;
+  }
+
+  .timer {
+    position: relative;
+    top: initial;
+    right: initial;
   }
 }

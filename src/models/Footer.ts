@@ -50,7 +50,7 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   {
     id: 1,
     path: "/calendar",
-    title: "Smart reminder",
+    title: "AlphaReminder",
     disabled: true,
     type: "self",
   },

@@ -8,6 +8,7 @@ type Props = {
   size?: string
   height?: string | number
   width?: string | number
+  style?: any
   onClick?: () => void
 }
 export const Icon = ({
@@ -16,6 +17,7 @@ export const Icon = ({
   height,
   className,
   width,
+  style,
   onClick,
 }: Props) => {
   const vSize = size ? `${ size }px` : "20px";
@@ -26,6 +28,7 @@ export const Icon = ({
     <svg
       className={ classnames(st.icon, className, "c-icon") }
       style={ {
+        ...style,
         width: width ? vWidth : vSize,
         height: height ? vHeight : vSize,
       } }
