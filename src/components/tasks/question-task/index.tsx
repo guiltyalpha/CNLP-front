@@ -5,7 +5,7 @@ import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
 
-import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Input, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -270,10 +270,12 @@ export const QuestionTask = ({
           </Box>
         </Box>
 
-        <section className={ st.content }>
-          <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+        <section className={ classnames(st.content, "c-font-color") }>
+          <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
+          { data.body.description && (
+            <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+          ) }
 
           { status === "active" && (
             <Box

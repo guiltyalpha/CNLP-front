@@ -6,6 +6,7 @@ import { DateTime } from "luxon";
 
 import {
   QuestionTask,
+  // SocialTaskTwitterQuoteRetweet,
   SocialTaskTwitterFollow,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
@@ -326,6 +327,36 @@ export const Tasks = ({
                       />
                     );
                   }
+
+                  // if(task.type === "reTweetQuoteTwitter") {
+                  //   if(task.additionalProgram) {
+                  //     return (
+                  //       <SocialTaskTwitterQuoteRetweet
+                  //         key={ task.id }
+                  //         data={ task }
+                  //         projectSoonStatus={ projectSoonStatus }
+                  //         projectExpiredStatus={ projectExpiredStatus }
+                  //         localTasksData={ localTasksData }
+                  //         localPoints={ localPoints }
+                  //         setLocalTasksData={ setLocalTasksData }
+                  //         setLocalPoints={ setLocalPoints }
+                  //       />
+                  //     );
+                  //   }
+
+                  //   return (
+                  //     <SocialTaskTwitterRetweet
+                  //       key={ task.id }
+                  //       data={ task }
+                  //       projectSoonStatus={ projectSoonStatus }
+                  //       projectExpiredStatus={ projectExpiredStatus }
+                  //       localTasksData={ localTasksData }
+                  //       localPoints={ localPoints }
+                  //       setLocalTasksData={ setLocalTasksData }
+                  //       setLocalPoints={ setLocalPoints }
+                  //     />
+                  //   );
+                  // }
 
                   if(task.type === "joinDiscord") {
                     return (

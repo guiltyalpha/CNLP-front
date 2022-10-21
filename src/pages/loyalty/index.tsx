@@ -208,6 +208,8 @@ export const Loyalty = () => {
     return previousProjects;
   }, [activeProjects, participatedProjects]);
 
+
+  // TODO: update logic
   useEffect(() => {
     getLoyalty();
   }, [isWalletConnected]);

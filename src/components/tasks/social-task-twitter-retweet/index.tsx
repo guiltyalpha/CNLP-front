@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
-import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -427,12 +427,15 @@ export const SocialTaskTwitterRetweet = ({
 
             <div className={ st["social-content"] }>
               <Box
+                className="c-font-color"
                 mr={ { md: 2 } }
                 mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
               >
-                <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+                <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-                { data.body.description && ( <p className="c-font-14-18 c-font-color">{ data.body.description }</p> ) }
+                { data.body.description && (
+                  <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+                ) }
               </Box>
 
               { status === "active" && (

@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
-import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -26,14 +26,34 @@ const icons = {
   expired: "loyalty-ended",
 };
 
-//quote-reTweet
+//reTweetQuoteTwitter
 // {
 //   "title": "Daily quest",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "reTweetTwitter",
-//   "tweetId": "1234903157580296192"
+//   "type": "reTweetQuoteTwitter",
+//   "tweetId": "1234903157580296192",
+//   "description": "test description",
+//   "additionalProgram": ""
+// }
+
+//reTweetQuoteTwitter
+// {
+//   "title": "Daily quest",
+//   "points": 500,
+//   "startAt": "2022-07-05T10:44:21.693Z",
+//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "type": "reTweetQuoteTwitter",
+//   "tweetId": "1234903157580296192",
+//   "description": "test description",
+//   "additionalProgram": {
+//     "description": ["str 1", "str 2"],
+//     "individualDuration":	,
+//     "pointsPerReTweet":	10,
+//     "pointsPerComment": 10,
+//     "pointsPerLike": 10
+//   }
 // }
 
 export const SocialTaskTwitterQuoteRetweet = ({
@@ -433,12 +453,15 @@ export const SocialTaskTwitterQuoteRetweet = ({
 
             <div className={ st["social-content"] }>
               <Box
+                className="c-font-color"
                 mr={ { md: 2 } }
                 mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
               >
-                <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+                <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-                { data.body.description && ( <p className="c-font-14-18 c-font-color">{ data.body.description }</p> ) }
+                { data.body.description && (
+                  <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+                ) }
               </Box>
 
               { status === "active" && (

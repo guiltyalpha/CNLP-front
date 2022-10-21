@@ -1,3 +1,4 @@
+import classnames from "classnames";
 import { ReactElement } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkDirective from "remark-directive";
@@ -34,12 +35,16 @@ export const Markdown = ({
     return <div className={ st[className] }>{ children }</div>;
   };
 
-  const customP = ({ className, children }: any) => {
-    if(children && children[0] && children.length > 1) {
-      return children;
-    }
+  const customP = ({ children }: any) => {
+    return children;
+  };
 
-    return <p className={ st[className] }>{ children }</p>;
+  const customText = ({ children }: any) => {
+    const { tag, classname, text } = JSON.parse(children[0]);
+
+    if(tag === "p") {
+      return <p className={ classnames({ [st[classname]]: classname }) }>{ text }</p>;
+    }
   };
 
   const customA = ({ children }: any) => {
@@ -82,7 +87,8 @@ export const Markdown = ({
         img: customImageBlock,
         div: customDiv,
         section: customSection,
-        p: customP,
+        text: customText as any,
+        p: customP as any,
         a: customA as any,
       } }
       unwrapDisallowed
