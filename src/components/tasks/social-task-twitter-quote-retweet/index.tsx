@@ -46,9 +46,9 @@ const icons = {
 //   "endAt": "2022-09-15T10:40:21.693Z",
 //   "type": "reTweetQuoteTwitter",
 //   "tweetId": "1234903157580296192",
-//   "description": "test description",
+//   "description": ":text[{'tag':'p','classname:'','text':'Retweet AlphaGuilty post on Twitter and get more points!'}]",
 //   "additionalProgram": {
-//     "description": ["str 1", "str 2"],
+//     "description": ":text[{'tag':'p','classname:'','text':'10pnt - each like'}]:text[{'tag':'p','classname:'','text':'10pnt - each like'}]:text[{'tag':'p','classname:'','text':'10pnt - each like'}]",
 //     "individualDuration":	,
 //     "pointsPerReTweet":	10,
 //     "pointsPerComment": 10,
@@ -451,7 +451,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
               )) }
             </Box>
 
-            <div className={ st["social-content"] }>
+            <div>
               <Box
                 className="c-font-color"
                 mr={ { md: 2 } }
@@ -465,24 +465,26 @@ export const SocialTaskTwitterQuoteRetweet = ({
               </Box>
 
               { status === "active" && (
-                <Button
-                  className={ st.button }
-                  style="task"
-                  size="task"
-                  type="button"
-                  loading={ !isLoaded }
-                  disabled={ isDisabled }
-                  onClick={ handleClick }
-                >
-                  <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
-                    <Icon
-                      name="twitter"
-                      size="16"
-                    />
+                <Box mt={ 1 }>
+                  <Button
+                    className={ st.button }
+                    style="task"
+                    size="task"
+                    type="button"
+                    loading={ !isLoaded }
+                    disabled={ isDisabled }
+                    onClick={ handleClick }
+                  >
+                    <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
+                      <Icon
+                        name="twitter"
+                        size="16"
+                      />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
-                  </div>
-                </Button>
+                      <span className={ st["button-text"]}>{ buttonName }</span>
+                    </div>
+                  </Button>
+                </Box>
               ) }
             </div>
           </section>

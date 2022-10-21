@@ -329,7 +329,7 @@ export const Tasks = ({
                   }
 
                   // if(task.type === "reTweetQuoteTwitter") {
-                  //   if(task.additionalProgram) {
+                  //   if(task.body.additionalProgram) {
                   //     return (
                   //       <SocialTaskTwitterQuoteRetweet
                   //         key={ task.id }

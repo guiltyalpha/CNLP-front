@@ -29,8 +29,8 @@ export interface ILoyaltyTask {
     suggestionDescription?: string
     answer?: string
     completedAt: string | number | undefined | null
+    additionalProgram?: any | null
   },
-  additionalProgram: any | null
 }
 
 export enum ELoyaltyTaskTitle {
