@@ -70,23 +70,26 @@ export const Header = ({
         <p className="c-font-16-22 c-sm-font-20-24">{ projectData.project?.shortDescription }</p>
       </Box>
 
-      { projectData && (
+      { projectData.project?.media?.length > 0 && (
         <Box mt={ 1.87 }>
-          <SocialMedia
-            size="20"
-            align="left"
-            web={ projectData.project?.media?.projectSite }
-            instagram={ projectData.project?.media?.instagram }
-            telegram={ projectData.project?.media?.telegram }
-            discord={ projectData.project?.media?.discord }
-            twitter={ projectData.project?.media?.twitter }
-            facebook={ projectData.project?.media?.facebook }
-            reddit={ projectData.project?.media?.reddit }
-            github={ projectData.project?.media?.github }
-            linkedin={ projectData.project?.media?.linkedin }
-            youtube={ projectData.project?.media?.youtube }
-            medium={ projectData.project?.media?.medium }
-          />
+          { projectData.project.media.map((media, im: number) => (
+            <SocialMedia
+              key={ im }
+              size="20"
+              align="left"
+              web={ media.projectSite }
+              instagram={ media.instagram }
+              telegram={ media.telegram }
+              discord={ media.discord }
+              twitter={ media.twitter }
+              facebook={ media.facebook }
+              reddit={ media.reddit }
+              github={ media.github }
+              linkedin={ media.linkedin }
+              youtube={ media.youtube }
+              medium={ media.medium }
+            />
+          )) }
         </Box>
       ) }
 

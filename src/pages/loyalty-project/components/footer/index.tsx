@@ -17,21 +17,24 @@ export const Footer = ({
       </Box>
 
       <Box mt={ 0.75 }>
-        <SocialMedia
-          size="20"
-          align="left"
-          web={ projectData.media.projectSite }
-          instagram={ projectData.media.instagram }
-          telegram={ projectData.media.telegram }
-          discord={ projectData.media.discord }
-          twitter={ projectData.media.twitter }
-          facebook={ projectData.media.facebook }
-          reddit={ projectData.media.reddit }
-          github={ projectData.media.github }
-          linkedin={ projectData.media.linkedin }
-          youtube={ projectData.media.youtube }
-          medium={ projectData.media.medium }
-        />
+        { projectData.media.length > 0 && projectData.media.map((media, im: number) => (
+          <SocialMedia
+            key={ im }
+            size="20"
+            align="left"
+            web={ media.projectSite }
+            instagram={ media.instagram }
+            telegram={ media.telegram }
+            discord={ media.discord }
+            twitter={ media.twitter }
+            facebook={ media.facebook }
+            reddit={ media.reddit }
+            github={ media.github }
+            linkedin={ media.linkedin }
+            youtube={ media.youtube }
+            medium={ media.medium }
+          />
+        )) }
       </Box>
     </footer>
   );

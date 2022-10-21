@@ -73,7 +73,7 @@ export interface ILoyaltyProject {
   linkTitle: string
   loyaltyTasks: ILoyaltyTask[]
   taskTypes: TLoyaltyTaskType[]
-  media: any
+  media: any[]
   bucket: string
   tasks: {
     total: number
