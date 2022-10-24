@@ -432,7 +432,7 @@ export const SocialTaskQuoteTwitterMention = ({
               { (status === "done" || status === "expired") && (
                 <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                  { status === "expired" && <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }pnt</p> }
                 </Box>
               ) }
             </div>
@@ -458,10 +458,8 @@ export const SocialTaskQuoteTwitterMention = ({
                 </div>
               ) }
 
-              { (status === "done" || status === "expired") && (
-                <div className={ st["point-desctop"] }>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-                </div>
+              { status === "expired" && (
+                <p className={ classnames(st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }pnt</p>
               ) }
 
               { data.body?.additionalProgram.additionalProgramEndAt && (
@@ -469,23 +467,23 @@ export const SocialTaskQuoteTwitterMention = ({
                   { data.body?.additionalProgram.totalEarned >= 0 && (
                     <Box
                       component="p"
-                      className="c-font-14-20 c-font-color"
+                      className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                       mb={ { xs: 0, md: 1 } }
-                    >Earned { data.body.additionalProgram.totalEarned }pnt</Box>
+                    >Earned { HelperService.addNumberSeparator(data.body.additionalProgram.totalEarned) }pnt</Box>
                   ) }
 
                   <Box>
                     { data.body?.additionalProgram.likes >= 0 && (
                       <Box
                         component="p"
-                        className="c-font-14-20 c-font-color"
+                        className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                       >Likes: { data.body.additionalProgram.likes }</Box>
                     ) }
 
                     { data.body?.additionalProgram.reTweets >= 0 && (
                       <Box
                         component="p"
-                        className="c-font-14-20 c-font-color"
+                        className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                       >Retweets: { data.body.additionalProgram.reTweets }</Box>
                     ) }
                   </Box>

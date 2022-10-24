@@ -210,7 +210,7 @@ export const ReferalTaskLink = ({
             { (status === "done" || status === "expired") && (
               <Box ml={ 1 }>
                 <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
               </Box>
             ) }
           </div>
@@ -237,9 +237,7 @@ export const ReferalTaskLink = ({
             ) }
 
             { (status === "done" || status === "expired") && (
-              <div className={ classnames(st.point, st["point-desctop"] ) }>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-              </div>
+              <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
             ) }
           </Box>
         </Box>
