@@ -85,11 +85,19 @@ export const SocialTaskTwitterQuoteRetweet = ({
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
-    if(data.status === "done" || data.status === "expired" || data.status === "additionalProgram") {
+    if(data.status === "done" || data.status === "expired") {
       setActiveStatus(5);
-    } else {
-      setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
+
+      return;
     }
+
+    if(data.status === "additionalProgram") {
+      setActiveStatus(4);
+
+      return;
+    }
+
+    setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
   }, [data]);
 
   const status: TStatus = useMemo(() => {
@@ -287,7 +295,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
           }
         );
 
-        setActiveStatus(5);
+        setActiveStatus(4);
 
         return;
       }
@@ -344,7 +352,12 @@ export const SocialTaskTwitterQuoteRetweet = ({
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "expired";
+
+    if(item.body.additionalProgram.additionalProgramEndAt) {
+      item.status = "done";
+    } else {
+      item.status = "expired";
+    }
 
     setLocalTasksData([
       ...localTasksData,
@@ -359,7 +372,12 @@ export const SocialTaskTwitterQuoteRetweet = ({
       }
     );
 
-    setIsExpired(true);
+    if(item.body.additionalProgram.additionalProgramEndAt) {
+      setIsDone(true);
+    } else {
+      setIsExpired(true);
+    }
+
     setActiveStatus(5);
   };
 
