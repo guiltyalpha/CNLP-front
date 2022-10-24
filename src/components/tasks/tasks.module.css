@@ -206,10 +206,6 @@
   display: none;
 }
 
-.conter {
-  height: 100%;
-}
-
 @media (min-width: 768px) {
   .left {
     width: 188px;

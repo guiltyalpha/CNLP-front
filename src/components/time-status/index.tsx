@@ -46,6 +46,10 @@ export const TimeStatus = ({
       return "expiredDate";
     }
 
+    if(dateStart === null && dateEnd !== null) {
+      return "count";
+    }
+
     const now = DateTime.now().toMillis();
     const start = dateStart ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis() : null;
     const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis() : null;

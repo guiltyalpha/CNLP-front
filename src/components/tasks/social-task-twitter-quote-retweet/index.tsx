@@ -161,7 +161,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     }
 
     return false;
-  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+  }, [projectSoonStatus, projectExpiredStatus.status, data, activeStatus]);
 
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
@@ -493,7 +493,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
 
             <div>
               <Box
-                className={ classnames(st.conter, "c-font-color") }
+                className="c-font-color"
                 mr={ { md: 2 } }
                 mb={ { xs: status === "active" && !data.body?.additionalProgram.additionalProgramEndAt ? 2 : 0, md: 0 } }
               >
