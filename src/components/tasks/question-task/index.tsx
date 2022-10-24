@@ -73,6 +73,26 @@ export const QuestionTask = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
   useEffect(() => {
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
@@ -106,7 +126,7 @@ export const QuestionTask = ({
         item.body = {
           ...item.body,
           completedAt: fullfiledData.success.body.completedAt,
-          answer: fullfiledData.success.body.body.answer,
+          answer: fullfiledData.success.body.answer,
         };
 
         setLocalTasksData([
@@ -234,16 +254,16 @@ export const QuestionTask = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <div className={ classnames( st.point) }>
+                <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
                   <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-                </div>
+                </Box>
               ) }
             </div>
           </div>
 
           <Box mt={ { xs: 0, md: 1 } }>
-            { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+            { showTimer && (
               <div className={ st.timer }>
                 <TimeStatus
                   soonStatus={ projectSoonStatus }
@@ -255,6 +275,7 @@ export const QuestionTask = ({
                   color="var(--tasks-question-text-color)"
                   colorfull={ true }
                   expiredDate={ true }
+                  format="MMMM dd"
                   onComplete={ () => {
                     handleTaskExpired();
                   } }

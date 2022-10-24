@@ -6,7 +6,8 @@ import { DateTime } from "luxon";
 
 import {
   QuestionTask,
-  // SocialTaskTwitterQuoteRetweet,
+  SocialTaskTwitterQuoteRetweet,
+  SocialTaskQuoteTwitterMention,
   SocialTaskTwitterFollow,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
@@ -90,7 +91,7 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active") {
+      if(task.status === "active" || task.status === "additionalProgram") {
         if(task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {
@@ -299,6 +300,21 @@ export const Tasks = ({
                   }
 
                   if(task.type === "mentionTwitter") {
+                    if(task.body.additionalProgram) {
+                      return (
+                        <SocialTaskQuoteTwitterMention
+                          key={ task.id }
+                          data={ task }
+                          projectSoonStatus={ projectSoonStatus }
+                          projectExpiredStatus={ projectExpiredStatus }
+                          localTasksData={ localTasksData }
+                          localPoints={ localPoints }
+                          setLocalTasksData={ setLocalTasksData }
+                          setLocalPoints={ setLocalPoints }
+                        />
+                      );
+                    }
+
                     return (
                       <SocialTaskTwitterMention
                         key={ task.id }
@@ -328,35 +344,35 @@ export const Tasks = ({
                     );
                   }
 
-                  // if(task.type === "reTweetQuoteTwitter") {
-                  //   if(task.body.additionalProgram) {
-                  //     return (
-                  //       <SocialTaskTwitterQuoteRetweet
-                  //         key={ task.id }
-                  //         data={ task }
-                  //         projectSoonStatus={ projectSoonStatus }
-                  //         projectExpiredStatus={ projectExpiredStatus }
-                  //         localTasksData={ localTasksData }
-                  //         localPoints={ localPoints }
-                  //         setLocalTasksData={ setLocalTasksData }
-                  //         setLocalPoints={ setLocalPoints }
-                  //       />
-                  //     );
-                  //   }
+                  if(task.type === "reTweetQuoteTwitter") {
+                    if(task.body.additionalProgram) {
+                      return (
+                        <SocialTaskTwitterQuoteRetweet
+                          key={ task.id }
+                          data={ task }
+                          projectSoonStatus={ projectSoonStatus }
+                          projectExpiredStatus={ projectExpiredStatus }
+                          localTasksData={ localTasksData }
+                          localPoints={ localPoints }
+                          setLocalTasksData={ setLocalTasksData }
+                          setLocalPoints={ setLocalPoints }
+                        />
+                      );
+                    }
 
-                  //   return (
-                  //     <SocialTaskTwitterRetweet
-                  //       key={ task.id }
-                  //       data={ task }
-                  //       projectSoonStatus={ projectSoonStatus }
-                  //       projectExpiredStatus={ projectExpiredStatus }
-                  //       localTasksData={ localTasksData }
-                  //       localPoints={ localPoints }
-                  //       setLocalTasksData={ setLocalTasksData }
-                  //       setLocalPoints={ setLocalPoints }
-                  //     />
-                  //   );
-                  // }
+                    return (
+                      <SocialTaskTwitterRetweet
+                        key={ task.id }
+                        data={ task }
+                        projectSoonStatus={ projectSoonStatus }
+                        projectExpiredStatus={ projectExpiredStatus }
+                        localTasksData={ localTasksData }
+                        localPoints={ localPoints }
+                        setLocalTasksData={ setLocalTasksData }
+                        setLocalPoints={ setLocalPoints }
+                      />
+                    );
+                  }
 
                   if(task.type === "joinDiscord") {
                     return (

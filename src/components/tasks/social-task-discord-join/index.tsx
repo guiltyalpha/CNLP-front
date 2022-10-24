@@ -126,6 +126,26 @@ export const SocialTaskDiscordJoin = ({
     return progress[activeStatus - 1]?.name || "Done";
   }, [activeStatus]);
 
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
       return true;
@@ -377,7 +397,7 @@ export const SocialTaskDiscordJoin = ({
             </div>
 
             <Box mt={ { xs: 0, md: 1 } }>
-              { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+              { showTimer && (
                 <div className={ st.timer }>
                   <TimeStatus
                     soonStatus={ projectSoonStatus }
@@ -389,6 +409,7 @@ export const SocialTaskDiscordJoin = ({
                     color="var(--tasks-social-discord-text-color)"
                     colorfull={ true }
                     expiredDate={ true }
+                    format="MMMM dd"
                     onComplete={ () => {
                       handleTaskExpired();
                     } }

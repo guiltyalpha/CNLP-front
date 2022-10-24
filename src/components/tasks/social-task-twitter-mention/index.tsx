@@ -33,7 +33,7 @@ const icons = {
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
 //   "type": "mentionTwitter",
-//   "username": "elonmusk"
+//   "mentionUserName": "elonmusk"
 // }
 
 export const SocialTaskTwitterMention = ({
@@ -125,6 +125,26 @@ export const SocialTaskTwitterMention = ({
   const buttonName = useMemo(() => {
     return progress[activeStatus - 1]?.name || "Done";
   }, [activeStatus]);
+
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
@@ -383,7 +403,7 @@ export const SocialTaskTwitterMention = ({
             </div>
 
             <Box mt={ { xs: 0, md: 1 } }>
-              { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+              { showTimer && (
                 <div className={ st.timer }>
                   <TimeStatus
                     soonStatus={ projectSoonStatus }
@@ -395,6 +415,7 @@ export const SocialTaskTwitterMention = ({
                     color="var(--tasks-social-twitter-text-color)"
                     colorfull={ true }
                     expiredDate={ true }
+                    format="MMMM dd"
                     onComplete={ () => {
                       handleTaskExpired();
                     } }

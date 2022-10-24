@@ -34,21 +34,8 @@ const icons = {
 //   "endAt": "2022-09-15T10:40:21.693Z",
 //   "type": "reTweetQuoteTwitter",
 //   "tweetId": "1234903157580296192",
-//   "description": "test description",
-//   "additionalProgram": ""
-// }
-
-//reTweetQuoteTwitter
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "reTweetQuoteTwitter",
-//   "tweetId": "1234903157580296192",
-//   "description": ":text[{'tag':'p','classname:'','text':'Retweet AlphaGuilty post on Twitter and get more points!'}]",
 //   "additionalProgram": {
-//     "description": ":text[{'tag':'p','classname:'','text':'10pnt - each like'}]:text[{'tag':'p','classname:'','text':'10pnt - each like'}]:text[{'tag':'p','classname:'','text':'10pnt - each like'}]",
+//     "description": ":text[{'tag':'p','classname:'','text':'Retweet AlphaGuilty post on Twitter and get more points!'}]",
 //     "individualDuration":	,
 //     "pointsPerReTweet":	10,
 //     "pointsPerComment": 10,
@@ -98,7 +85,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
-    if(data.status === "done" || data.status === "expired") {
+    if(data.status === "done" || data.status === "expired" || data.status === "additionalProgram") {
       setActiveStatus(5);
     } else {
       setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
@@ -151,6 +138,30 @@ export const SocialTaskTwitterQuoteRetweet = ({
   const buttonName = useMemo(() => {
     return progress[activeStatus - 1]?.name || "Done";
   }, [activeStatus]);
+
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.body?.additionalProgram.additionalProgramEndAt) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
@@ -256,10 +267,11 @@ export const SocialTaskTwitterQuoteRetweet = ({
       if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "done";
+        item.status = "active";
         item.body = {
           ...item.body,
           completedAt: socialData.success.body.completedAt,
+          additionalProgram: socialData.success.body.additionalProgram,
         };
 
         setLocalTasksData([
@@ -275,8 +287,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
           }
         );
 
-        setActiveStatus(4);
-        setIsDone(true);
+        setActiveStatus(5);
 
         return;
       }
@@ -349,7 +360,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     );
 
     setIsExpired(true);
-    setActiveStatus(4);
+    setActiveStatus(5);
   };
 
   useEffect(() => {
@@ -409,18 +420,19 @@ export const SocialTaskTwitterQuoteRetweet = ({
             </div>
 
             <Box mt={ { xs: 0, md: 1 } }>
-              { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+              { showTimer && (
                 <div className={ st.timer }>
                   <TimeStatus
                     soonStatus={ projectSoonStatus }
                     expiredStatus={ projectExpiredStatus }
                     dateCompleted={ data.body.completedAt }
                     dateStart={ data.startAt }
-                    dateEnd={ data.endAt }
+                    dateEnd={ data.body?.additionalProgram.additionalProgramEndAt || data.endAt }
                     done={ status === "done" }
                     color="var(--tasks-social-twitter-text-color)"
                     colorfull={ true }
                     expiredDate={ true }
+                    format="MMMM dd"
                     onComplete={ () => {
                       handleTaskExpired();
                     } }
@@ -429,9 +441,37 @@ export const SocialTaskTwitterQuoteRetweet = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <div className={ classnames(st.point, st["point-desctop"] ) }>
+                <div className={ st["point-desctop"] }>
                   <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
                 </div>
+              ) }
+
+              { data.body?.additionalProgram.additionalProgramEndAt && (
+                <>
+                  { data.body?.additionalProgram.totalEarned >= 0 && (
+                    <Box
+                      component="p"
+                      className="c-font-14-20 c-font-color"
+                      mb={ { xs: 0, md: 1 } }
+                    >Earned { data.body.additionalProgram.totalEarned }pnt</Box>
+                  ) }
+
+                  <Box>
+                    { data.body?.additionalProgram.likes >= 0 && (
+                      <Box
+                        component="p"
+                        className="c-font-14-20 c-font-color"
+                      >Likes: { data.body.additionalProgram.likes }</Box>
+                    ) }
+
+                    { data.body?.additionalProgram.reTweets >= 0 && (
+                      <Box
+                        component="p"
+                        className="c-font-14-20 c-font-color"
+                      >Retweets: { data.body.additionalProgram.reTweets }</Box>
+                    ) }
+                  </Box>
+                </>
               ) }
             </Box>
           </Box>
@@ -453,9 +493,9 @@ export const SocialTaskTwitterQuoteRetweet = ({
 
             <div>
               <Box
-                className="c-font-color"
+                className={ classnames(st.conter, "c-font-color") }
                 mr={ { md: 2 } }
-                mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+                mb={ { xs: status === "active" && !data.body?.additionalProgram.additionalProgramEndAt ? 2 : 0, md: 0 } }
               >
                 <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
@@ -464,7 +504,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 ) }
               </Box>
 
-              { status === "active" && (
+              { (status === "active" && !data.body?.additionalProgram.additionalProgramEndAt) && (
                 <Box mt={ 1 }>
                   <Button
                     className={ st.button }

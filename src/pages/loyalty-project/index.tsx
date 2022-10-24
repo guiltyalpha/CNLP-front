@@ -98,7 +98,6 @@ export const LoyaltyProject = () => {
     }
   };
 
-  // TODO: update logic
   useEffect(() => {
     getProjectData();
 

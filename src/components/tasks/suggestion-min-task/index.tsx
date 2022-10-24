@@ -71,6 +71,26 @@ export const SuggestionsMinTask = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
   useEffect(() => {
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
@@ -95,7 +115,7 @@ export const SuggestionsMinTask = ({
         item.body = {
           ...item.body,
           completedAt: suggestionData.success.body.completedAt,
-          email: suggestionData.success.body.body.email,
+          email: suggestionData.success.body.email,
         };
 
         setLocalTasksData([
@@ -228,7 +248,7 @@ export const SuggestionsMinTask = ({
           </div>
 
           <Box mt={ { xs: 0, md: 1 } }>
-            { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+            { showTimer && (
               <div className={ st.timer }>
                 <TimeStatus
                   soonStatus={ projectSoonStatus }
@@ -240,6 +260,7 @@ export const SuggestionsMinTask = ({
                   color="var(--tasks-suggestion-text-color)"
                   colorfull={ true }
                   expiredDate={ true }
+                  format="MMMM dd"
                   onComplete={ () => {
                     handleTaskExpired();
                   } }
