@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
+import Countdown from "react-countdown";
+import { DateTime } from "luxon";
 
 import { TThemne, TWallet, IWaleltPopup } from "@models";
 import { LoggerService } from "@services";
@@ -47,6 +49,7 @@ export const AppProvider = ({ children }: any) => {
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
   const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
+  const [countDate, setCountDate] = useState<string>("");
 
   const auth = async () => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
@@ -65,6 +68,11 @@ export const AppProvider = ({ children }: any) => {
 
       localStorage.setItem("aw", address);
       localStorage.setItem("au", authData.token);
+
+      const auD = DateTime.now().plus({ minutes: 1 }).toUnixInteger();
+      localStorage.setItem("auD", `${ auD }`);
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
 
       setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
@@ -110,9 +118,11 @@ export const AppProvider = ({ children }: any) => {
     disconnect();
     localStorage.removeItem("aw");
     localStorage.removeItem("au");
+    localStorage.removeItem("auD");
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
     updateBearer("");
+    setCountDate("");
   };
 
   useEffect(() => {
@@ -164,6 +174,21 @@ export const AppProvider = ({ children }: any) => {
     }
   }, [isError]);
 
+  useEffect(() => {
+    const auD = localStorage.getItem("auD");
+
+    if(auD) {
+      const now = DateTime.now().toUnixInteger();
+
+      if(+auD <= now) {
+        disconnectWallet();
+      } else {
+        const date = `${ DateTime.fromSeconds(+auD) }`;
+        setCountDate(date);
+      }
+    }
+  }, []);
+
   const value = {
     theme,
     isBunnerClosed,
@@ -184,8 +209,29 @@ export const AppProvider = ({ children }: any) => {
   };
 
   return (
-    <AppContext.Provider value={ value }>
-      { children }
-    </AppContext.Provider>
+    <>
+      <AppContext.Provider value={ value }>
+        { children }
+      </AppContext.Provider>
+
+      { countDate !== "" && (
+        // <Countdown
+        //   date={ countDate }
+        //   renderer={ () => null }
+        //   onComplete={ () => {
+        //     disconnectWallet();
+        //   } }
+        // />
+        <Countdown
+          date={ countDate }
+          renderer={ ({ formatted }: any) => {
+            return <span className="c-font-color" style={ { position: "fixed", bottom: "20px", right: "20px" } }>{ formatted.days }d : { formatted.hours }h : { formatted.minutes }m : { formatted.seconds }s</span>;
+          } }
+          onComplete={ () => {
+            disconnectWallet();
+          } }
+        />
+      ) }
+    </>
   );
 };
