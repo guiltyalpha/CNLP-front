@@ -28,17 +28,16 @@ const icons = {
 
 //reTweetQuoteTwitter
 // {
-//   "title": "Daily quest",
+//   "title": "Retweet quote twitter",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
 //   "type": "reTweetQuoteTwitter",
+//   "description": ":text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]",
 //   "tweetId": "1234903157580296192",
 //   "additionalProgram": {
-//     "description": ":text[{'tag':'p','classname:'','text':'Retweet AlphaGuilty post on Twitter and get more points!'}]",
-//     "individualDuration":	,
+//     "individualDuration":	30,
 //     "pointsPerReTweet":	10,
-//     "pointsPerComment": 10,
 //     "pointsPerLike": 10
 //   }
 // }

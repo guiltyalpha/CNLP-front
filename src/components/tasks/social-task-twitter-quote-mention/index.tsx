@@ -33,11 +33,10 @@ const icons = {
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-11-15T10:40:21.693Z",
 //   "type": "mentionTwitter",
-//   "description": "test",
+//   "description": ":text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]",
 //   "mentionUserName": "elonmusk",
 //   "additionalProgram": {
-//     "description": ":text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]",
-//     "individualDuration": 360000,
+//     "individualDuration": 30,
 //     "pointsPerReTweet":	10,
 //     "pointsPerLike": 10
 //   }
