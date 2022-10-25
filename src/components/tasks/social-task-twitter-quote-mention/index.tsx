@@ -155,8 +155,12 @@ export const SocialTaskQuoteTwitterMention = ({
       return true;
     }
 
-    if(data.body?.additionalProgram.additionalProgramEndAt) {
+    if(data.body?.additionalProgram.additionalProgramEndAt && data.body?.additionalProgram.individualDuration) {
       return true;
+    }
+
+    if(data.body?.additionalProgram.additionalProgramEndAt && !data.body?.additionalProgram.individualDuration) {
+      return false;
     }
 
     if(data.startAt && data.endAt) {
@@ -274,7 +278,7 @@ export const SocialTaskQuoteTwitterMention = ({
       if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "active";
+        item.status = "additionalProgram";
         item.body = {
           ...item.body,
           completedAt: socialData.success.body.completedAt,
