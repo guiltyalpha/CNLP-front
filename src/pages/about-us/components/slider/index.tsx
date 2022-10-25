@@ -20,7 +20,7 @@ export const Slider = ({
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   return (
-    <section className={ classnames( st.wrap, "c-user-select-none") }>
+    <section className={ st.wrap }>
       <Splide
         ref={ slider }
         options={ {

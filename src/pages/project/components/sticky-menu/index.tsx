@@ -812,7 +812,7 @@ export const StickyMenu = ({
           ) }
 
           { isSaleEnded && (
-            <div className={ classnames(st["label-wrapper"], "c-user-select-none") }>
+            <div className={ classnames(st["label-wrapper"]) }>
               <p className={ st.label }>
                 <span className="c-font-color c-fw-500">SALE ENDED!</span>
               </p>
@@ -823,7 +823,7 @@ export const StickyMenu = ({
             && !exceedingAllocation
             && !isSaleEnded
             && (
-              <div className={ classnames(st["label-wrapper"], "c-user-select-none") }>
+              <div className={ classnames(st["label-wrapper"]) }>
                 <p className={ st.label }>
                   <span className="c-font-color c-fw-500">SOLD OUT!</span>
                 </p>

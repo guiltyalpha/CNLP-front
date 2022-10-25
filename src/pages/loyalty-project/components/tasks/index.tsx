@@ -191,7 +191,7 @@ export const Tasks = ({
 
               { projectData.taskTypes.length > 1 && (
                 <Box
-                  className={ classnames(st["filter-wrapper"], "c-user-select-none") }
+                  className={ classnames(st["filter-wrapper"]) }
                   component="section"
                   mb={ 3 }
                 >

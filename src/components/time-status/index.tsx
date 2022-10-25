@@ -86,6 +86,8 @@ export const TimeStatus = ({
 
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
+      {/* <p>status: { status }</p> */}
+
       { status === "expiredDate" && (
         <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${expiredStatus.date}`).toUTC().toFormat(`${ format }`) }</p>
       ) }
