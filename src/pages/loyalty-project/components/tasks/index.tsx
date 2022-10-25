@@ -188,7 +188,7 @@ export const Tasks = ({
               <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
             ) }
 
-            { tasksList && tasksList.length > 1 && (
+            { projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
                 component="section"
