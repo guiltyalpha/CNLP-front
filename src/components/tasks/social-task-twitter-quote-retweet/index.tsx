@@ -290,11 +290,13 @@ export const SocialTaskTwitterQuoteRetweet = ({
           item
         ]);
 
+        const plus = item.body.additionalProgram ? item.body.additionalProgram.totalEarned : 0;
+
         setLocalPoints(
           {
             total: localPoints.total,
             available: localPoints.available,
-            earned: localPoints.earned + item.points
+            earned: localPoints.earned + plus
           }
         );
 
@@ -356,7 +358,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
-    if(item.body.additionalProgram.additionalProgramEndAt) {
+    if(item.body.additionalProgram && item.body.additionalProgram.additionalProgramEndAt) {
       item.status = "done";
     } else {
       item.status = "expired";
@@ -375,7 +377,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
       }
     );
 
-    if(item.body.additionalProgram.additionalProgramEndAt) {
+    if(item.body.additionalProgram && item.body.additionalProgram.additionalProgramEndAt) {
       setIsDone(true);
     } else {
       setIsExpired(true);
