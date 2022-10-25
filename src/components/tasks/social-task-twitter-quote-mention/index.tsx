@@ -506,7 +506,7 @@ export const SocialTaskQuoteTwitterMention = ({
               )) }
             </Box>
 
-            <div className={ st["social-content"] }>
+            <div>
               <Box
                 className="c-font-color"
                 mr={ { md: 2 } }
@@ -520,24 +520,26 @@ export const SocialTaskQuoteTwitterMention = ({
               </Box>
 
               { (status === "active" && !data.body?.additionalProgram.additionalProgramEndAt) && (
-                <Button
-                  className={ st.button }
-                  style="task"
-                  size="task"
-                  type="button"
-                  loading={ !isLoaded }
-                  disabled={ isDisabled }
-                  onClick={ handleClick }
-                >
-                  <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
-                    <Icon
-                      name="twitter"
-                      size="16"
-                    />
+                <Box mt={ 1 }>
+                  <Button
+                    className={ classnames(st.button, st.button100) }
+                    style="task"
+                    size="task"
+                    type="button"
+                    loading={ !isLoaded }
+                    disabled={ isDisabled }
+                    onClick={ handleClick }
+                  >
+                    <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
+                      <Icon
+                        name="twitter"
+                        size="16"
+                      />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
-                  </div>
-                </Button>
+                      <span className={ st["button-text"]}>{ buttonName }</span>
+                    </div>
+                  </Button>
+                </Box>
               ) }
             </div>
           </section>

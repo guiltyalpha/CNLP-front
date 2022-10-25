@@ -522,7 +522,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
               { (status === "active" && !data.body?.additionalProgram.additionalProgramEndAt) && (
                 <Box mt={ 1 }>
                   <Button
-                    className={ st.button }
+                    className={ classnames(st.button, st.button100) }
                     style="task"
                     size="task"
                     type="button"
