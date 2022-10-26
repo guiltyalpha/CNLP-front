@@ -22,7 +22,7 @@ import st from "./footer.module.css";
 
 export const Footer = () => {
   return (
-    <footer className={ classnames(st["footer-wrapper"]) }>
+    <footer className={ st["footer-wrapper"] }>
       <div className={ classnames(st.footer, "c-wrap") }>
         <section className={ classnames(st.section, st.bl1) }>
           <Link to="/" className={ st.logo }>

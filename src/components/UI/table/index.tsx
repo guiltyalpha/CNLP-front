@@ -74,13 +74,13 @@ const BodyRoot = React.forwardRef(function BodyRoot(
         ) }
 
         { items && items.length === 0 && loaded && (
-          <li className="table-body-empty c-user-select-none">
+          <li className="table-body-empty">
             <p className="table-empty">{ emptyTitle ? emptyTitle : "Nothing found" }</p>
           </li>
         ) }
 
         { !loaded && (
-          <li className="table-body-item c-user-select-none">
+          <li className="table-body-item">
             <ul className="table-body-item-content-list">
               { columns.map((column, ic) => {
                 return (

@@ -206,6 +206,10 @@
   display: none;
 }
 
+.button100 {
+  width: 100%;
+}
+
 @media (min-width: 768px) {
   .left {
     width: 188px;
@@ -260,5 +264,9 @@
     position: relative;
     top: initial;
     right: initial;
+  }
+
+  .button100 {
+    width: auto;
   }
 }
