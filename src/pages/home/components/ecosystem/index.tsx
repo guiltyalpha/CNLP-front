@@ -14,7 +14,7 @@ export const Ecosystem = () => {
     <Box
       className="c-wrap"
       mb={ { xs: 6, sm: 12.5 } }
-      pr={ { xs: 0, sm: 3, md: 6.87 } }
+      pr={ { xs: 0, sm: 3, xl: 6.87 } }
     >
       <Box
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
@@ -55,7 +55,7 @@ export const Ecosystem = () => {
               <SplideTrack>
                 { EcosystemData.map((data: IEcosystemItem) => (
                   <SplideSlide key={ data.id }>
-                    <Item data={ data } />
+                    <Item data={ data } classname={ st[`item-${data.id}`] } />
                   </SplideSlide>
                 ))}
               </SplideTrack>
@@ -87,6 +87,7 @@ export const Ecosystem = () => {
           <Item
             key={ data.id }
             data={ data }
+            classname={ st[`item-${data.id}`] }
           />
         ))}
       </section>

@@ -34,27 +34,30 @@ export const Header = ({
 
           { projectData.projectDescription && (
             <Box mt={ { xs: 1, sm: 1.75 } }>
-              <p className="c-font-16-22 c-sm-font-20-24">{ projectData.shortDescription }</p>
+              <Markdown>{ HelperService.parseMd(projectData.shortDescription) }</Markdown>
             </Box>
           ) }
 
           { projectData.media && (
             <Box mt={ 1.87 }>
-              <SocialMedia
-                size="20"
-                align="left"
-                web={ projectData.media.projectSite }
-                instagram={ projectData.media.instagram }
-                telegram={ projectData.media.telegram }
-                discord={ projectData.media.discord }
-                twitter={ projectData.media.twitter }
-                facebook={ projectData.media.facebook }
-                reddit={ projectData.media.reddit }
-                github={ projectData.media.github }
-                linkedin={ projectData.media.linkedin }
-                youtube={ projectData.media.youtube }
-                medium={ projectData.media.medium }
-              />
+              { projectData.media.length > 0 && projectData.media.map((media, im: number) => (
+                <SocialMedia
+                  key={ im }
+                  size="20"
+                  align="left"
+                  web={ media.projectSite }
+                  instagram={ media.instagram }
+                  telegram={ media.telegram }
+                  discord={ media.discord }
+                  twitter={ media.twitter }
+                  facebook={ media.facebook }
+                  reddit={ media.reddit }
+                  github={ media.github }
+                  linkedin={ media.linkedin }
+                  youtube={ media.youtube }
+                  medium={ media.medium }
+                />
+              )) }
             </Box>
           ) }
 

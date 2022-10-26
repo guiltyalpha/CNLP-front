@@ -9,10 +9,12 @@ import st from "./item.module.css";
 
 type Props = {
   data: IEcosystemItem
+  classname: string
 }
 
 export const Item = ({
-  data
+  data,
+  classname,
 }: Props) => {
   const navigate = useNavigate();
 
@@ -28,7 +30,7 @@ export const Item = ({
 
   return (
     <section
-      className={ classnames(st["ecosystem-item"], { [st["active-link"]]: data.status === "active" } ) }
+      className={ classnames(st["ecosystem-item"], { [st["active-link"]]: data.status === "active" }, classname ) }
       onClick={ () => {
         if(data.status === "active") {
           handleClick();

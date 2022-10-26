@@ -3,6 +3,7 @@ export { SocialTaskTwitterFollow } from "./social-task-twitter-follow";
 export { SocialTaskTwitterMention } from "./social-task-twitter-mention";
 export { SocialTaskTwitterRetweet } from "./social-task-twitter-retweet";
 export { SocialTaskTwitterQuoteRetweet } from "./social-task-twitter-quote-retweet";
+export { SocialTaskQuoteTwitterMention } from "./social-task-twitter-quote-mention";
 export { SocialTaskDiscordJoin } from "./social-task-discord-join";
 export { SocialTaskDiscordRole } from "./social-task-discord-role";
 export { ReferalTaskLink } from "./referal-task-link";

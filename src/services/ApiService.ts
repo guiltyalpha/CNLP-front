@@ -52,6 +52,7 @@ export class ApiService {
             return this.axiosInstance.request(originalRequest);
           } catch (error) {
             console.log("Re auth error");
+            throw error;
           }
         }
 

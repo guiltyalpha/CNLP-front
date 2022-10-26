@@ -24,7 +24,7 @@ export const Picker = ({
   }, [currentItemId]);
 
   return (
-    <section className={ classnames( st.wrapper, "c-user-select-none") }>
+    <section className={ st.wrapper }>
       <div className={ st.items }>
         { data.map((item: IAboutDataItem) => (
           <div

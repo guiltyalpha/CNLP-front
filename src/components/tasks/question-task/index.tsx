@@ -5,7 +5,7 @@ import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
 
-import { Icon, TimeStatus, Input, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Input, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -73,6 +73,26 @@ export const QuestionTask = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
   useEffect(() => {
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
@@ -106,7 +126,7 @@ export const QuestionTask = ({
         item.body = {
           ...item.body,
           completedAt: fullfiledData.success.body.completedAt,
-          answer: fullfiledData.success.body.body.answer,
+          answer: fullfiledData.success.body.answer,
         };
 
         setLocalTasksData([
@@ -234,16 +254,16 @@ export const QuestionTask = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <div className={ classnames( st.point) }>
+                <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-                </div>
+                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                </Box>
               ) }
             </div>
           </div>
 
           <Box mt={ { xs: 0, md: 1 } }>
-            { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+            { showTimer && (
               <div className={ st.timer }>
                 <TimeStatus
                   soonStatus={ projectSoonStatus }
@@ -255,6 +275,7 @@ export const QuestionTask = ({
                   color="var(--tasks-question-text-color)"
                   colorfull={ true }
                   expiredDate={ true }
+                  format="MMMM dd"
                   onComplete={ () => {
                     handleTaskExpired();
                   } }
@@ -263,17 +284,17 @@ export const QuestionTask = ({
             ) }
 
             { (status === "done" || status === "expired") && (
-              <div className={ classnames(st.point, st["point-desctop"] ) }>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-              </div>
+              <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
             ) }
           </Box>
         </Box>
 
-        <section className={ st.content }>
-          <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+        <section className={ classnames(st.content, "c-font-color") }>
+          <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-          <p className="c-font-14-18 c-font-color">{ data.body.description }</p>
+          { data.body.description && (
+            <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+          ) }
 
           { status === "active" && (
             <Box

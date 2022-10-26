@@ -1,12 +1,21 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter";
 export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction";
 export type TTabs = "Tasks" | "Scoreboard";
-export type TStatus = "active" | "done" | "expired";
+export type TStatus = "active" | "done" | "expired" | "additionalProgram";
 
 export interface ILoyaltyTaskPoints {
   total: number
   earned: number
   available: number
+}
+
+export interface IAdditionalProgram {
+  additionalProgramEndAt: string
+  individualDuration: boolean
+  likes: number
+  reTweets: number
+  totalEarned: number
+  tweetId: string
 }
 
 export interface ILoyaltyTask {
@@ -29,7 +38,8 @@ export interface ILoyaltyTask {
     suggestionDescription?: string
     answer?: string
     completedAt: string | number | undefined | null
-  }
+    additionalProgram?: IAdditionalProgram | null
+  },
 }
 
 export enum ELoyaltyTaskTitle {
@@ -44,6 +54,7 @@ export enum ELoyaltyTaskTitle {
   "reTweetTwitter" = "Social interaction",
   "joinDiscord" = "Social interaction",
   "roleDiscord" = "Social interaction",
+  "reTweetQuoteTwitter" = "Social interaction",
 }
 
 export enum ELoyaltyTaskSize {
@@ -72,7 +83,7 @@ export interface ILoyaltyProject {
   linkTitle: string
   loyaltyTasks: ILoyaltyTask[]
   taskTypes: TLoyaltyTaskType[]
-  media: any
+  media: any[]
   bucket: string
   tasks: {
     total: number

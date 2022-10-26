@@ -43,7 +43,7 @@ export const Sidebar = () => {
   }, [location.pathname]);
 
   return (
-    <section className={ classnames(st.wrapper, { [st.opend]: isMenuOpen }, "c-user-select-none") }>
+    <section className={ classnames(st.wrapper, { [st.opend]: isMenuOpen }) }>
       <nav className={ st["nav-wrapper"] }>
         <Scroll
           overflow-behavior="{ x: 'h', y: 's' }"

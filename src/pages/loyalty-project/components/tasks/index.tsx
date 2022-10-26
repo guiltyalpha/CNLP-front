@@ -6,6 +6,8 @@ import { DateTime } from "luxon";
 
 import {
   QuestionTask,
+  SocialTaskTwitterQuoteRetweet,
+  SocialTaskQuoteTwitterMention,
   SocialTaskTwitterFollow,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
@@ -55,21 +57,6 @@ export const Tasks = ({
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
-  const tabs = useMemo(() => {
-    return [
-      {
-        id: 1,
-        tab: "Tasks",
-        title: `Tasks (${ projectData.loyaltyTasks.length })`
-      },
-      {
-        id: 2,
-        tab: "Scoreboard",
-        title: "Scoreboard"
-      }
-    ];
-  }, [projectData]);
-
   const tasks = useMemo(() => {
     if(activeFilter === "All tasks") {
       return localTasksData;
@@ -89,7 +76,7 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active") {
+      if(task.status === "active" || task.status === "additionalProgram") {
         if(task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {
@@ -166,8 +153,23 @@ export const Tasks = ({
       return 0;
     });
 
-    return [...[...active, ...nullable], ...done, ...expired];
+    return [...active, ...nullable, ...done, ...expired];
   }, [tasks]);
+
+  const tabs = useMemo(() => {
+    return [
+      {
+        id: 1,
+        tab: "Tasks",
+        title: `Tasks (${ tasksList && tasksList.length })`
+      },
+      {
+        id: 2,
+        tab: "Scoreboard",
+        title: "Scoreboard"
+      }
+    ];
+  }, [tasksList]);
 
   return (
     <Box component="section">
@@ -181,50 +183,125 @@ export const Tasks = ({
 
       { activeTab === "Tasks" && (
         <>
-          { projectData.loyaltyTasks.length > 0 ? (
-            <section>
-              { !isWalletConnected && (
-                <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
-              ) }
+          <section>
+            { !isWalletConnected && (
+              <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
+            ) }
 
-              { projectData.taskTypes.length > 1 && (
-                <Box
-                  className={ classnames(st["filter-wrapper"], "c-user-select-none") }
-                  component="section"
-                  mb={ 3 }
-                >
-                  <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
-                    <ul className={ st.filter }>
-                      <li>
-                        <button
-                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                          onClick={ () => setActiveFilter("All tasks") }
-                        >All tasks</button>
-                      </li>
+            { projectData.taskTypes.length > 1 && (
+              <Box
+                className={ classnames(st["filter-wrapper"]) }
+                component="section"
+                mb={ 3 }
+              >
+                <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
+                  <ul className={ st.filter }>
+                    <li>
+                      <button
+                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
+                        onClick={ () => setActiveFilter("All tasks") }
+                      >All tasks</button>
+                    </li>
 
-                      { projectData.taskTypes
-                        .filter((value, index, self) => self.indexOf(value) === index)
-                        .map((type, it) => (
-                          <li key={ it }>
-                            <button
-                              className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                              onClick={ () => setActiveFilter(type) }
-                            >
-                              { type }
-                            </button>
-                          </li>
-                        ) )
-                      }
-                    </ul>
-                  </Scroll>
-                </Box>
-              ) }
+                    { projectData.taskTypes
+                      .filter((value, index, self) => self.indexOf(value) === index)
+                      .map((type, it) => (
+                        <li key={ it }>
+                          <button
+                            className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                            onClick={ () => setActiveFilter(type) }
+                          >
+                            { type }
+                          </button>
+                        </li>
+                      ) )
+                    }
+                  </ul>
+                </Scroll>
+              </Box>
+            ) }
 
-              <section className={ st.tasks }>
-                { tasksList && tasksList.map((task: ILoyaltyTask) => {
-                  if(task.type === "fulfilled") {
+            <section className={ st.tasks }>
+              { tasksList && tasksList.map((task: ILoyaltyTask) => {
+                if(task.type === "fulfilled") {
+                  return (
+                    <QuestionTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "suggestion") {
+                  return (
+                    <SuggestionsTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "referralLink") {
+                  return (
+                    <ReferalTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "visitLink") {
+                  return (
+                    <ReferalTaskLink
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "followTwitter") {
+                  return (
+                    <SocialTaskTwitterFollow
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "mentionTwitter") {
+                  if(task.body.additionalProgram) {
                     return (
-                      <QuestionTask
+                      <SocialTaskQuoteTwitterMention
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }
@@ -237,9 +314,39 @@ export const Tasks = ({
                     );
                   }
 
-                  if(task.type === "suggestion") {
+                  return (
+                    <SocialTaskTwitterMention
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "reTweetTwitter") {
+                  return (
+                    <SocialTaskTwitterRetweet
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "reTweetQuoteTwitter") {
+                  if(task.body.additionalProgram) {
                     return (
-                      <SuggestionsTask
+                      <SocialTaskTwitterQuoteRetweet
                         key={ task.id }
                         data={ task }
                         projectSoonStatus={ projectSoonStatus }
@@ -252,131 +359,70 @@ export const Tasks = ({
                     );
                   }
 
-                  if(task.type === "referralLink") {
-                    return (
-                      <ReferalTask
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
+                  return (
+                    <SocialTaskTwitterRetweet
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
 
-                  if(task.type === "visitLink") {
-                    return (
-                      <ReferalTaskLink
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
+                if(task.type === "joinDiscord") {
+                  return (
+                    <SocialTaskDiscordJoin
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
 
-                  if(task.type === "followTwitter") {
-                    return (
-                      <SocialTaskTwitterFollow
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
+                if(task.type === "roleDiscord") {
+                  return (
+                    <SocialTaskDiscordRole
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
 
-                  if(task.type === "mentionTwitter") {
-                    return (
-                      <SocialTaskTwitterMention
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
-
-                  if(task.type === "reTweetTwitter") {
-                    return (
-                      <SocialTaskTwitterRetweet
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
-
-                  if(task.type === "joinDiscord") {
-                    return (
-                      <SocialTaskDiscordJoin
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
-
-                  if(task.type === "roleDiscord") {
-                    return (
-                      <SocialTaskDiscordRole
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
-
-                  if(task.type === "email") {
-                    return (
-                      <SuggestionsMinTask
-                        key={ task.id }
-                        data={ task }
-                        projectSoonStatus={ projectSoonStatus }
-                        projectExpiredStatus={ projectExpiredStatus }
-                        localTasksData={ localTasksData }
-                        localPoints={ localPoints }
-                        setLocalTasksData={ setLocalTasksData }
-                        setLocalPoints={ setLocalPoints }
-                      />
-                    );
-                  }
-                })}
-              </section>
+                if(task.type === "email") {
+                  return (
+                    <SuggestionsMinTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+              })}
             </section>
-          ) : (
+          </section>
+          { tasksList && tasksList.length === 0 && (
             <p className="c-font-16-20 c-font-color">No tasks</p>
-          ) }
+          )}
         </>
       ) }
 

@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 
-import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService } from "@services";
 import { AppContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -62,6 +62,26 @@ export const ReferalTask = ({
 
     return "";
   }, [isWalletConnected, projectSoonStatus]);
+
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   useEffect(() => {
     setIsDone(data.status === "done");
@@ -157,13 +177,13 @@ export const ReferalTask = ({
             { (status === "done" || status === "expired") && (
               <Box ml={ 1 }>
                 <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
               </Box>
             ) }
           </div>
 
           <Box mt={ { xs: 0, md: 1 } }>
-            { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
+            { showTimer && (
               <div className={ st.timer }>
                 <TimeStatus
                   soonStatus={ projectSoonStatus }
@@ -175,6 +195,7 @@ export const ReferalTask = ({
                   color="var(--tasks-referal-text-color)"
                   colorfull={ true }
                   expiredDate={ true }
+                  format="MMMM dd"
                   onComplete={ () => {
                     handleTaskExpired();
                   } }
@@ -183,9 +204,7 @@ export const ReferalTask = ({
             ) }
 
             { (status === "done" || status === "expired") && (
-              <div className={ classnames(st.point, st["point-desctop"] ) }>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
-              </div>
+              <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
             ) }
           </Box>
         </Box>
@@ -193,12 +212,15 @@ export const ReferalTask = ({
         <section className={ st.content }>
           <div className={ st["social-content"] }>
             <Box
+              className="c-font-color"
               mr={ { md: 2 } }
               mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
             >
-              <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+              <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-              { data.body.description && <p className="c-font-14-18 c-font-color">{ data.body.description }</p> }
+              { data.body.description && (
+                <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+              ) }
             </Box>
 
             { status === "active" && (

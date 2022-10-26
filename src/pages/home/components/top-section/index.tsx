@@ -14,7 +14,7 @@ import st from "./top-section.module.css";
 export const TopSection = () => {
   return (
     <Box
-      className={ classnames(st.wrapper, "c-user-select-none") }
+      className={ classnames(st.wrapper) }
       mb={ { xs: 5.62, sm: 12.5, md: -1.87 } }
     >
       <div className={ classnames(st.cont, "c-wrap") }>
