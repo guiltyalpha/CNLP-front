@@ -209,7 +209,7 @@ export const Loyalty = () => {
   }, [activeProjects, participatedProjects]);
 
 
-  // TODO: update logic
+  // TODOR: update logic
   useEffect(() => {
     getLoyalty();
   }, [isWalletConnected]);
