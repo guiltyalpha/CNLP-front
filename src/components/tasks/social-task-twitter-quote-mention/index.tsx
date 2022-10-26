@@ -155,8 +155,12 @@ export const SocialTaskQuoteTwitterMention = ({
       return true;
     }
 
-    if(data.body?.additionalProgram.additionalProgramEndAt) {
+    if(data.body?.additionalProgram.additionalProgramEndAt && data.body?.additionalProgram.individualDuration) {
       return true;
+    }
+
+    if(data.body?.additionalProgram.additionalProgramEndAt && !data.body?.additionalProgram.individualDuration) {
+      return false;
     }
 
     if(data.startAt && data.endAt) {
@@ -274,7 +278,7 @@ export const SocialTaskQuoteTwitterMention = ({
       if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "active";
+        item.status = "additionalProgram";
         item.body = {
           ...item.body,
           completedAt: socialData.success.body.completedAt,
@@ -286,11 +290,13 @@ export const SocialTaskQuoteTwitterMention = ({
           item
         ]);
 
+        const plus = item.body.additionalProgram ? item.body.additionalProgram.totalEarned : 0;
+
         setLocalPoints(
           {
             total: localPoints.total,
             available: localPoints.available,
-            earned: localPoints.earned + item.points
+            earned: localPoints.earned + plus
           }
         );
 
@@ -352,7 +358,7 @@ export const SocialTaskQuoteTwitterMention = ({
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
-    if(item.body.additionalProgram.additionalProgramEndAt) {
+    if(item.body.additionalProgram && item.body.additionalProgram.additionalProgramEndAt) {
       item.status = "done";
     } else {
       item.status = "expired";
@@ -371,7 +377,7 @@ export const SocialTaskQuoteTwitterMention = ({
       }
     );
 
-    if(item.body.additionalProgram.additionalProgramEndAt) {
+    if(item.body.additionalProgram && item.body.additionalProgram.additionalProgramEndAt) {
       setIsDone(true);
     } else {
       setIsExpired(true);

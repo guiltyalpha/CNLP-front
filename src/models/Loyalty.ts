@@ -9,6 +9,15 @@ export interface ILoyaltyTaskPoints {
   available: number
 }
 
+export interface IAdditionalProgram {
+  additionalProgramEndAt: string
+  individualDuration: boolean
+  likes: number
+  reTweets: number
+  totalEarned: number
+  tweetId: string
+}
+
 export interface ILoyaltyTask {
   id: number
   title: string
@@ -29,7 +38,7 @@ export interface ILoyaltyTask {
     suggestionDescription?: string
     answer?: string
     completedAt: string | number | undefined | null
-    additionalProgram?: any | null
+    additionalProgram?: IAdditionalProgram | null
   },
 }
 

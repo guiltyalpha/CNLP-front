@@ -132,10 +132,7 @@ export const LoyaltyProject = () => {
               <Box className={ classnames( st.sticky ) }>
                 <StickyMenu
                   projectData={ projectData }
-                  localTasksData={ localTasksData }
                   localPoints={ localPoints }
-                  projectExpiredStatus={ projectExpiredStatus }
-                  projectSoonStatus={ projectSoonStatus }
                 />
               </Box>
 
