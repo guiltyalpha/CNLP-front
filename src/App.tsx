@@ -153,31 +153,26 @@ export const App = () => {
             { !location.pathname.includes("whitelisting") && <Sidebar /> }
 
             <div className={ st.content }>
-              <Scroll
-                scrollTo={ scrollTo }
-                overflow-behavior="{ x: 'h', y: 's' }"
-              >
-                <div className={ st["pages-wrapper"] }>
-                  <Routes>
-                    <Route path="/" element={ <Home /> }/>
-                    <Route path="/twitter/callback" element={ <SocialAuth />} />
-                    <Route path="/discord/callback" element={ <SocialAuth />} />
-                    <Route path="/project/:id" element={ <Project /> } />
-                    <Route path="/dashboard" element={ <Dashboard /> } />
-                    <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
-                    <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
-                    <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
-                    <Route path="/launcher" element={ <Launcher /> } />
-                    <Route path="/loyalty" element={ <Loyalty /> } />
-                    <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
-                    <Route path="/404" element={ <NotFound />} />
-                    <Route path="/:param" element={ <Shortener /> } />
-                    <Route path="*" element={ <NotFound /> } />
-                  </Routes>
+              <Scroll scrollTo={ scrollTo }>
+                <Routes>
+                  <Route path="/" element={ <Home /> }/>
+                  <Route path="/twitter/callback" element={ <SocialAuth />} />
+                  <Route path="/discord/callback" element={ <SocialAuth />} />
+                  <Route path="/project/:id" element={ <Project /> } />
+                  <Route path="/dashboard" element={ <Dashboard /> } />
+                  <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
+                  <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
+                  <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
+                  <Route path="/launcher" element={ <Launcher /> } />
+                  <Route path="/loyalty" element={ <Loyalty /> } />
+                  <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
+                  <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/404" element={ <NotFound />} />
+                  <Route path="/:param" element={ <Shortener /> } />
+                  <Route path="*" element={ <NotFound /> } />
+                </Routes>
 
-                  { !location.pathname.includes("whitelisting") && <Footer /> }
-                </div>
+                { !location.pathname.includes("whitelisting") && <Footer /> }
               </Scroll>
             </div>
           </div>
