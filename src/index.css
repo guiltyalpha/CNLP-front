@@ -6,10 +6,8 @@
 html,
 body,
 #root {
-  flex: 1;
   width: 100%;
   height: 100%;
-  display: flex;
 }
 
 body {
@@ -35,8 +33,13 @@ p {
   box-sizing: border-box;
 }
 
+.os-host {
+  width: 100%;
+}
+
 .os-content {
   display: flex;
+  flex-direction: column;
 }
 
 .os-theme-dark > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle,
@@ -50,8 +53,18 @@ p {
   background-color: var(--scrollbar-background-color);
 }
 
+.os-theme-dark.scroll-table > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle {
+  width: 2px;
+  background-color: #7e8080;
+}
+
 .os-theme-dark > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
   background-color: var(--scrollbar-background-color);
+  opacity: .8;
+}
+
+.os-theme-dark.scroll-table > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
+  background-color: #7e8080;
   opacity: .8;
 }
 

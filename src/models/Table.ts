@@ -287,14 +287,16 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       },
 
       "@media (min-width: 768px)": {
-        ".table-body-item": {
-          borderRight: "1px solid rgba(39, 42, 42, 1)",
-          borderLeft: "1px solid rgba(39, 42, 42, 1)",
+        borderRight: "1px solid var(--table-border-color)",
+        borderBottom: "1px solid var(--table-border-color)",
+        borderLeft: "1px solid var(--table-border-color)",
+        borderBottomRightRadius: "12px",
+        borderBottomLeftRadius: "12px",
+        overflow: "hidden",
 
+        ".table-body-item": {
           "&:last-of-type": {
-            overflow: "hidden",
-            borderBottomRightRadius: "12px",
-            borderBottomLeftRadius: "12px",
+            borderBottom: "none"
           },
         },
       }
