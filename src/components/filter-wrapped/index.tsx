@@ -75,9 +75,7 @@ export const FilterWrapped = ({
             </header>
 
             <section className={ st["content-wrapper"] }>
-              <Scroll
-                overflow-behavior="{ x: 'h', y: 's' }"
-              >
+              <Scroll>
                 <div className={ st.content }>
                   { filtersData.map(filter => (
                     <FilterGroup
