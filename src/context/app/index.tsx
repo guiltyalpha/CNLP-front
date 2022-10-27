@@ -126,6 +126,21 @@ export const AppProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
+    const auD = localStorage.getItem("auD");
+
+    if(auD) {
+      const now = DateTime.now().toUnixInteger();
+
+      if(+auD <= now) {
+        disconnectWallet();
+      } else {
+        const date = `${ DateTime.fromSeconds(+auD) }`;
+        setCountDate(date);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     if(!isConnected) {
       disconnectWallet();
 
@@ -135,7 +150,7 @@ export const AppProvider = ({ children }: any) => {
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if(wallet !== address && updateBearer) {
+    if((wallet && address) && wallet !== address && updateBearer) {
       setIsWalletConnected(false);
       setIsWalletConnectLoading(true);
       updateBearer("");
@@ -165,7 +180,11 @@ export const AppProvider = ({ children }: any) => {
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
+
+      return;
     }
+
+    auth();
   }, [isConnected, address]);
 
   useEffect(() => {
@@ -173,21 +192,6 @@ export const AppProvider = ({ children }: any) => {
       setIsWalletConnectLoading(false);
     }
   }, [isError]);
-
-  useEffect(() => {
-    const auD = localStorage.getItem("auD");
-
-    if(auD) {
-      const now = DateTime.now().toUnixInteger();
-
-      if(+auD <= now) {
-        disconnectWallet();
-      } else {
-        const date = `${ DateTime.fromSeconds(+auD) }`;
-        setCountDate(date);
-      }
-    }
-  }, []);
 
   const value = {
     theme,
