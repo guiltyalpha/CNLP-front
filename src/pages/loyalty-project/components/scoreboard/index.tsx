@@ -121,6 +121,7 @@ export const Scoreboard = () => {
                 loaded={ true }
                 type="secondary"
                 emptyTitle="You haven't participated in any projects"
+                maxHeight={ 500 }
               />
             </section>
           ) : (

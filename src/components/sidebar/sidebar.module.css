@@ -21,11 +21,11 @@
 .nav-wrapper {
   position: relative;
   flex: 1;
+  display: flex;
   z-index: 2;
 }
 
 .nav {
-  width: 100%;
   margin: 20px 18px 0 20px;
   padding: 0;
   display: flex;
@@ -76,7 +76,6 @@
 
 .footer {
   position: relative;
-  margin-top: auto;
   z-index: 1;
 }
 
@@ -101,6 +100,7 @@
     top: 0;
     left: 0;
     width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
   }
 
   .footer-bord {

@@ -1,5 +1,6 @@
 .wrapper {
   flex: 1;
+  height: 100%;
   display: flex;
   flex-direction: column;
   background-color: var(--app-background-color);
@@ -12,15 +13,8 @@
 }
 
 .content {
-  position: relative;
   flex: 1;
-  max-height: calc(100vh - var(--header-height));
+  width: calc(100% - 260px);
+  height: 100%;
   display: flex;
-  overflow: hidden;
-}
-
-.pages-wrapper {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
 }

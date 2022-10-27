@@ -194,7 +194,7 @@ export const Tasks = ({
                 component="section"
                 mb={ 3 }
               >
-                <Scroll overflow-behavior="{ x: 's', y: 'h' }" visibility="hidden">
+                <Scroll>
                   <ul className={ st.filter }>
                     <li>
                       <button
