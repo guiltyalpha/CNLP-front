@@ -45,9 +45,7 @@ export const Sidebar = () => {
   return (
     <section className={ classnames(st.wrapper, { [st.opend]: isMenuOpen }) }>
       <nav className={ st["nav-wrapper"] }>
-        <Scroll
-          overflow-behavior="{ x: 'h', y: 's' }"
-        >
+        <Scroll>
           <ul className={ st.nav }>
             { menu.map(link => {
               return (link.path || link.sublist) && (
