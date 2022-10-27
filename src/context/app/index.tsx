@@ -77,8 +77,8 @@ export const AppProvider = ({ children }: any) => {
       setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
     } catch (error) {
-      LoggerService.error("Error during authorization", error);
       disconnectWallet();
+      LoggerService.error("Error during authorization", error);
     } finally {
       setIsWalletConnectLoading(false);
     }
@@ -121,6 +121,7 @@ export const AppProvider = ({ children }: any) => {
     localStorage.removeItem("auD");
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
+    setIsWalletHasSignMessage(false);
     updateBearer("");
     setCountDate("");
   };
