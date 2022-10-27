@@ -176,6 +176,11 @@ export const AppProvider = ({ children }: any) => {
       return;
     }
 
+    if((wallet === null) && address && updateBearer) {
+      setIsWalletConnectLoading(false);
+      setIsWalletHasSignMessage(true);
+    }
+
     if(updateBearer && token && address) {
       updateBearer(token);
       setIsWalletConnected(true);
@@ -183,8 +188,6 @@ export const AppProvider = ({ children }: any) => {
 
       return;
     }
-
-    auth();
   }, [isConnected, address]);
 
   useEffect(() => {
