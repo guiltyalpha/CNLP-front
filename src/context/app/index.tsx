@@ -69,7 +69,7 @@ export const AppProvider = ({ children }: any) => {
       localStorage.setItem("aw", address);
       localStorage.setItem("au", authData.token);
 
-      const auD = DateTime.now().plus({ minutes: 1 }).toUnixInteger();
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
       localStorage.setItem("auD", `${ auD }`);
       const date = `${ DateTime.fromSeconds(auD) }`;
       setCountDate(date);
@@ -223,22 +223,22 @@ export const AppProvider = ({ children }: any) => {
       </AppContext.Provider>
 
       { countDate !== "" && (
-        // <Countdown
-        //   date={ countDate }
-        //   renderer={ () => null }
-        //   onComplete={ () => {
-        //     disconnectWallet();
-        //   } }
-        // />
         <Countdown
           date={ countDate }
-          renderer={ ({ formatted }: any) => {
-            return <span className="c-font-color" style={ { position: "fixed", bottom: "20px", right: "20px" } }>{ formatted.days }d : { formatted.hours }h : { formatted.minutes }m : { formatted.seconds }s</span>;
-          } }
+          renderer={ () => null }
           onComplete={ () => {
             disconnectWallet();
           } }
         />
+        // <Countdown
+        //   date={ countDate }
+        //   renderer={ ({ formatted }: any) => {
+        //     return <span className="c-font-color" style={ { position: "fixed", bottom: "20px", right: "20px" } }>{ formatted.days }d : { formatted.hours }h : { formatted.minutes }m : { formatted.seconds }s</span>;
+        //   } }
+        //   onComplete={ () => {
+        //     disconnectWallet();
+        //   } }
+        // />
       ) }
     </>
   );
