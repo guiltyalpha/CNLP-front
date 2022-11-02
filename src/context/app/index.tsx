@@ -230,15 +230,6 @@ export const AppProvider = ({ children }: any) => {
             disconnectWallet();
           } }
         />
-        // <Countdown
-        //   date={ countDate }
-        //   renderer={ ({ formatted }: any) => {
-        //     return <span className="c-font-color" style={ { position: "fixed", bottom: "20px", right: "20px" } }>{ formatted.days }d : { formatted.hours }h : { formatted.minutes }m : { formatted.seconds }s</span>;
-        //   } }
-        //   onComplete={ () => {
-        //     disconnectWallet();
-        //   } }
-        // />
       ) }
     </>
   );
