@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
+import Countdown from "react-countdown";
+import { DateTime } from "luxon";
 
 import { TThemne, TWallet, IWaleltPopup } from "@models";
 import { LoggerService } from "@services";
@@ -47,6 +49,7 @@ export const AppProvider = ({ children }: any) => {
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
   const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
+  const [countDate, setCountDate] = useState<string>("");
 
   const auth = async () => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
@@ -66,11 +69,16 @@ export const AppProvider = ({ children }: any) => {
       localStorage.setItem("aw", address);
       localStorage.setItem("au", authData.token);
 
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD", `${ auD }`);
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+
       setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
     } catch (error) {
-      LoggerService.error("Error during authorization", error);
       disconnectWallet();
+      LoggerService.error("Error during authorization", error);
     } finally {
       setIsWalletConnectLoading(false);
     }
@@ -110,10 +118,28 @@ export const AppProvider = ({ children }: any) => {
     disconnect();
     localStorage.removeItem("aw");
     localStorage.removeItem("au");
+    localStorage.removeItem("auD");
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
+    setIsWalletHasSignMessage(false);
     updateBearer("");
+    setCountDate("");
   };
+
+  useEffect(() => {
+    const auD = localStorage.getItem("auD");
+
+    if(auD) {
+      const now = DateTime.now().toUnixInteger();
+
+      if(+auD <= now) {
+        disconnectWallet();
+      } else {
+        const date = `${ DateTime.fromSeconds(+auD) }`;
+        setCountDate(date);
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if(!isConnected) {
@@ -125,7 +151,7 @@ export const AppProvider = ({ children }: any) => {
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if(wallet !== address && updateBearer) {
+    if((wallet && address) && wallet !== address && updateBearer) {
       setIsWalletConnected(false);
       setIsWalletConnectLoading(true);
       updateBearer("");
@@ -149,6 +175,11 @@ export const AppProvider = ({ children }: any) => {
       setIsWalletHasSignMessage(true);
 
       return;
+    }
+
+    if((wallet === null) && address && updateBearer) {
+      setIsWalletConnectLoading(false);
+      setIsWalletHasSignMessage(true);
     }
 
     if(updateBearer && token && address) {
@@ -184,8 +215,20 @@ export const AppProvider = ({ children }: any) => {
   };
 
   return (
-    <AppContext.Provider value={ value }>
-      { children }
-    </AppContext.Provider>
+    <>
+      <AppContext.Provider value={ value }>
+        { children }
+      </AppContext.Provider>
+
+      { countDate !== "" && (
+        <Countdown
+          date={ countDate }
+          renderer={ () => null }
+          onComplete={ () => {
+            disconnectWallet();
+          } }
+        />
+      ) }
+    </>
   );
 };

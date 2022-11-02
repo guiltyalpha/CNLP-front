@@ -296,7 +296,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
           {
             total: localPoints.total,
             available: localPoints.available,
-            earned: localPoints.earned + plus
+            earned: +localPoints.earned + plus
           }
         );
 
