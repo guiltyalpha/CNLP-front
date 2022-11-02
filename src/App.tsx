@@ -57,6 +57,7 @@ export const App = () => {
   const theme = useContextSelector(AppContext, state => state.theme);
   const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
 
   const sendAnalityc = async () => {
     if(!sendAnalyticsData) {
@@ -134,6 +135,24 @@ export const App = () => {
       sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
     }
   }, [isWalletConnected]);
+
+  const handleStorageChange = (e: any) => {
+    if(e.key !== "401") {
+      return;
+    }
+
+    if(disconnectWallet) {
+      disconnectWallet();
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
 
   return (
     <>

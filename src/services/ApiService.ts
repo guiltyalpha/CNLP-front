@@ -10,6 +10,23 @@ export class ApiService {
         "Content-Type": "application/json",
       }
     });
+
+    this.axiosInstance.interceptors.response.use(
+      (config) => {
+        return config;
+      },
+      (error) => {
+        if(error.response.status === 401 && error.config) {
+          const event = new StorageEvent("storage", {
+            key: "401",
+            newValue: null
+          });
+          window.dispatchEvent( event );
+        }
+
+        throw error;
+      }
+    );
   }
 
   updateBearer(token: string) {
