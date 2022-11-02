@@ -27,7 +27,6 @@ export const LoyaltyProject = () => {
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [isError, setIsError] = useState<boolean>(false);
 
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
@@ -91,7 +90,6 @@ export const LoyaltyProject = () => {
       setLocalTasksData(loyaltyProject.loyaltyTasks);
       setLocalPoints(loyaltyProject.points);
     } catch (error: any) {
-      setIsError(true);
       LoggerService.error("Failed during getRequestData", error);
     } finally {
       setIsLoaded(true);
@@ -116,8 +114,6 @@ export const LoyaltyProject = () => {
         <Loader />
       ) : (
         <>
-          { isError && <Navigate to="/404" /> }
-
           { projectData && (
             <Box
               className={ classnames(st.container) }
