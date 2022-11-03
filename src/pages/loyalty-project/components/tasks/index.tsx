@@ -17,6 +17,7 @@ import {
   SuggestionsMinTask,
   ReferalTask,
   ReferalTaskLink,
+  PartnerTask,
   Tabs,
   Scroll,
 } from "@components";
@@ -223,6 +224,21 @@ export const Tasks = ({
 
             <section className={ st.tasks }>
               { tasksList && tasksList.map((task: ILoyaltyTask) => {
+                if(task.type === "partner") {
+                  return (
+                    <PartnerTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
                 if(task.type === "fulfilled") {
                   return (
                     <QuestionTask

@@ -461,13 +461,13 @@ export const SocialTaskDiscordJoin = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st.discord]: true }) }>
+                  <div className={ classnames(st["button-content"], st.discord) }>
                     <Icon
                       name="discord"
                       size="16"
                     />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
+                    <span>{ buttonName }</span>
                   </div>
                 </Button>
               ) }
