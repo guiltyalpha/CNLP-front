@@ -152,4 +152,17 @@ export class HelperService {
       return true;
     }
   }
+
+  public static getTextWidth(text: string) {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    if(context) {
+      context.font = "normal 14px serif";
+
+      return context.measureText(text).width;
+    }
+
+    return null;
+  }
 }

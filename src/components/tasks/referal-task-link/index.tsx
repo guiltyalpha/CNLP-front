@@ -274,7 +274,7 @@ export const ReferalTaskLink = ({
                     size={ !isDone ? "16" : "12" }
                   />
 
-                  <span className={ st["button-text"]}>{ buttonName }</span>
+                  <span>{ buttonName }</span>
                 </div>
               </Button>
             ) }

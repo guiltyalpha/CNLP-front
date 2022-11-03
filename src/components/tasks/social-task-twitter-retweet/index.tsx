@@ -467,13 +467,13 @@ export const SocialTaskTwitterRetweet = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
+                  <div className={ classnames(st["button-content"], st.twitter) }>
                     <Icon
                       name="twitter"
                       size="16"
                     />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
+                    <span>{ buttonName }</span>
                   </div>
                 </Button>
               ) }
