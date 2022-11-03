@@ -107,8 +107,24 @@ export const Tasks = ({
     });
 
     active.sort((a, b) => {
-      const ta = a.endAt ? DateTime.fromISO(a.endAt).toUnixInteger() : NaN;
-      const tb = b.endAt ? DateTime.fromISO(b.endAt).toUnixInteger() : NaN;
+      let ta: any = null;
+      let tb: any = null;
+
+      if(a.body?.additionalProgram?.additionalProgramEndAt) {
+        ta = DateTime.fromISO(a.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      }
+
+      if(!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
+        ta = DateTime.fromISO(a.endAt).toUnixInteger();
+      }
+
+      if(b.body?.additionalProgram?.additionalProgramEndAt) {
+        tb = DateTime.fromISO(b.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      }
+
+      if(!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
+        tb = DateTime.fromISO(b.endAt).toUnixInteger();
+      }
 
       if(ta < tb) {
         return -1;
