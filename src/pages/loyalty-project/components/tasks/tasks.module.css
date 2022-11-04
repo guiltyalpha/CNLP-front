@@ -6,7 +6,6 @@
 
 .filter-wrapper {
   position: relative;
-  height: 28px;
 }
 
 .filter {
@@ -16,6 +15,10 @@
   align-items: center;
   gap: 8px;
   list-style: none;
+}
+
+.filter li {
+  padding-bottom: 12px;
 }
 
 .filter-item {

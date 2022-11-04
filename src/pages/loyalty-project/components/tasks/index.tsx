@@ -192,9 +192,9 @@ export const Tasks = ({
               <Box
                 className={ classnames(st["filter-wrapper"]) }
                 component="section"
-                mb={ 3 }
+                mb={ 1.5 }
               >
-                <Scroll>
+                <Scroll overflowBehavior={ { x: "scroll", y: "hidden" } } type="table">
                   <ul className={ st.filter }>
                     <li>
                       <button
