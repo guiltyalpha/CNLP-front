@@ -85,22 +85,6 @@ export const Sublinks = ({
                       <span>{ sublink.title }</span>
                     </a>
                   ) }
-
-                  { sublink.type === "reopen" && (
-                    <a
-                      className="c-font-14-17"
-                      href={ sublink.path }
-                      target="_self"
-                      rel="noreferrer"
-                      onClick={ () => {
-                        if( sublink.closeMenu && setIsMenuOpen ) {
-                          setIsMenuOpen(false);
-                        }
-                      } }
-                    >
-                      <span>{ sublink.title }</span>
-                    </a>
-                  ) }
                 </li>
               )) }
             </ul>
