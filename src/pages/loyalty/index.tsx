@@ -169,7 +169,7 @@ export const Loyalty = () => {
     const projects = loyaltyParticipatedProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now < projectEndDate;
+      return now < projectEndDate && project.tasks.total > project.tasks.done;
     });
 
     return projects.sort((a, b) => {

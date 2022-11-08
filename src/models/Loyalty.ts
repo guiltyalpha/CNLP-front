@@ -1,5 +1,5 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter";
-export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner";
+export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction" | "Partner";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired" | "additionalProgram";
 
@@ -55,14 +55,7 @@ export enum ELoyaltyTaskTitle {
   "joinDiscord" = "Social interaction",
   "roleDiscord" = "Social interaction",
   "reTweetQuoteTwitter" = "Social interaction",
-}
-
-export enum ELoyaltyTaskSize {
-  "Quest" = 58,
-  "Suggestions" = 93,
-  "Social interaction" = 125,
-  "Refer friend" = 90,
-  "Visit site" = 70,
+  "partner" = "Partner",
 }
 
 export interface ILoyaltyProjects {

@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   border-radius: 16px;
-  border: 1px solid transparent;
+  border: none;
   border-top: none;
 }
 
@@ -31,12 +31,17 @@
   background: var(--tasks-suggestion-background);
 }
 
+.wrapper-partner {
+  background: var(--tasks-partner-background);
+}
+
 .wrapper-question.done,
 .wrapper-social-twitter.done,
 .wrapper-social-discord.done,
 .wrapper-referal.done,
 .wrapper-referal-link.done,
-.wrapper-suggestion.done {
+.wrapper-suggestion.done,
+.wrapper-partner.done {
   background: transparent;
 }
 
@@ -62,6 +67,10 @@
 
 .wrapper-suggestion.done {
   border: 1px solid var(--tasks-suggestion-text-color);
+}
+
+.wrapper-partner.done {
+  border: 1px solid var(--tasks-partner-text-color);
 }
 
 .blocked {
@@ -110,6 +119,10 @@
 
 .score-social-discord {
   color: var(--tasks-social-discord-text-color);
+}
+
+.score-partner {
+  color: var(--tasks-partner-text-color);
 }
 
 .score-referal {

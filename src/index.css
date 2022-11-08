@@ -55,6 +55,7 @@ p {
 
 .os-theme-dark.scroll-table > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle {
   width: 2px;
+  height: 4px;
   background-color: #7e8080;
 }
 
