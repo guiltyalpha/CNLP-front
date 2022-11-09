@@ -67,7 +67,7 @@ export const ProjectCard = ({
         <Box
           className={ st["info-item"] }
         >
-          <p className="c-font-14-18 c-font-color-2">Points Available:</p>
+          <p className="c-font-14-18 c-font-color-2">Tokens Available:</p>
 
           <div className={ st["info-decor"] } />
 
