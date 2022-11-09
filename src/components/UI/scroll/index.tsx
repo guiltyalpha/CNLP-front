@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from "react";
 import { OverlayScrollbarsComponent } from "overlayscrollbars-react";
+import { OverflowBehavior } from "overlayscrollbars";
 
 interface Props {
   children: any
   scrollTo?: React.MutableRefObject<any>
   type?: "primary" | "table"
+  overflowBehavior?: {
+    x?: OverflowBehavior | undefined;
+    y?: OverflowBehavior | undefined;
+  } | undefined;
 }
 
 export const Scroll = ({
   children,
   scrollTo,
+  overflowBehavior,
   type,
 }: Props) => {
   const scroll = useRef(null);
@@ -36,13 +42,12 @@ export const Scroll = ({
       options={
         {
           paddingAbsolute: true,
-          overflowBehavior: {
-            x: "hidden",
-            y: "scroll"
-          },
+          overflowBehavior: overflowBehavior,
           scrollbars: {
-            autoHide: "never",
+            autoHide: "leave",
+            dragScrolling: true,
             clickScrolling: true,
+            touchSupport: true,
           },
           autoUpdateInterval: 33
         }
@@ -52,3 +57,10 @@ export const Scroll = ({
     </OverlayScrollbarsComponent>
   );
 };
+
+Scroll.defaultProps = {
+  overflowBehavior: {
+    x: "hidden",
+    y: "scroll",
+  }
+} as Partial<Props>;

@@ -17,6 +17,7 @@ import {
   SuggestionsMinTask,
   ReferalTask,
   ReferalTaskLink,
+  PartnerTask,
   Tabs,
   Scroll,
 } from "@components";
@@ -106,8 +107,24 @@ export const Tasks = ({
     });
 
     active.sort((a, b) => {
-      const ta = a.endAt ? DateTime.fromISO(a.endAt).toUnixInteger() : NaN;
-      const tb = b.endAt ? DateTime.fromISO(b.endAt).toUnixInteger() : NaN;
+      let ta: any = null;
+      let tb: any = null;
+
+      if(a.body?.additionalProgram?.additionalProgramEndAt) {
+        ta = DateTime.fromISO(a.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      }
+
+      if(!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
+        ta = DateTime.fromISO(a.endAt).toUnixInteger();
+      }
+
+      if(b.body?.additionalProgram?.additionalProgramEndAt) {
+        tb = DateTime.fromISO(b.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      }
+
+      if(!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
+        tb = DateTime.fromISO(b.endAt).toUnixInteger();
+      }
 
       if(ta < tb) {
         return -1;
@@ -192,9 +209,9 @@ export const Tasks = ({
               <Box
                 className={ classnames(st["filter-wrapper"]) }
                 component="section"
-                mb={ 3 }
+                mb={ 1.5 }
               >
-                <Scroll>
+                <Scroll overflowBehavior={ { x: "scroll", y: "hidden" } } type="table">
                   <ul className={ st.filter }>
                     <li>
                       <button
@@ -223,6 +240,21 @@ export const Tasks = ({
 
             <section className={ st.tasks }>
               { tasksList && tasksList.map((task: ILoyaltyTask) => {
+                if(task.type === "partner") {
+                  return (
+                    <PartnerTask
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
                 if(task.type === "fulfilled") {
                   return (
                     <QuestionTask

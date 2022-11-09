@@ -413,6 +413,8 @@
   --tasks-suggestion-text-color: #4b9557;
   --tasks-discord-icon-color: #5865f2;
   --tasks-twitter-icon-color: #01b3ff;
+  --tasks-partner-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #488450 0%, #0d180e 74.48%);
+  --tasks-partner-text-color: #87f696;
 
   /* steps */
   --step-item-color: var(--color-wr-03);

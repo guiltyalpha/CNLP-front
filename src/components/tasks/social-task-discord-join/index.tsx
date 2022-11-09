@@ -33,7 +33,7 @@ const icons = {
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-21T10:40:21.693Z",
 //   "type": "joinDiscord",
-//   "serverId": "1234903157580296192"
+//   "serverId": "1234903157580296192",
 //   "inviteLink": "1234903157580296192"
 // }
 
@@ -385,13 +385,13 @@ export const SocialTaskDiscordJoin = ({
                   component="p"
                   className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
                   ml={ 1 }
-                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
+                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
               ) }
 
               { (status === "done" || status === "expired") && (
                 <Box ml={ 1 }>
                   <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
                 </Box>
               ) }
             </div>
@@ -418,7 +418,7 @@ export const SocialTaskDiscordJoin = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }pnt</p>
+                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
               ) }
             </Box>
           </Box>
@@ -461,13 +461,13 @@ export const SocialTaskDiscordJoin = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st.discord]: true }) }>
+                  <div className={ classnames(st["button-content"], st.discord) }>
                     <Icon
                       name="discord"
                       size="16"
                     />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
+                    <span>{ buttonName }</span>
                   </div>
                 </Button>
               ) }

@@ -38,7 +38,7 @@ export const StickyMenu = ({
       { projectData && (
         <div className={ st.wrapper }>
           <div className={ st.content }>
-            <p className="c-font-14-19 c-font-color-2 c-text-center">Earned points:</p>
+            <p className="c-font-14-19 c-font-color-2 c-text-center">Earned tokens:</p>
             <p className={ classnames(st.goal, balanceFontSizeClass, "c-fw-500") }>{ HelperService.addNumberSeparator(localPoints.earned) }</p>
           </div>
         </div>
