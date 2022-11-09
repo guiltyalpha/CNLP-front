@@ -33,7 +33,7 @@ const icons = {
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-21T10:40:21.693Z",
 //   "type": "joinDiscord",
-//   "serverId": "1234903157580296192"
+//   "serverId": "1234903157580296192",
 //   "inviteLink": "1234903157580296192"
 // }
 
@@ -461,13 +461,13 @@ export const SocialTaskDiscordJoin = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st.discord]: true }) }>
+                  <div className={ classnames(st["button-content"], st.discord) }>
                     <Icon
                       name="discord"
                       size="16"
                     />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
+                    <span>{ buttonName }</span>
                   </div>
                 </Button>
               ) }

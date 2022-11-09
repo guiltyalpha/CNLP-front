@@ -239,7 +239,7 @@ export const ReferalTask = ({
                     size={ !isPreDone ? "16" : "12" }
                   />
 
-                  <span className={ st["button-text"]}>{ buttonName }</span>
+                  <span>{ buttonName }</span>
                 </div>
               </Button>
             ) }

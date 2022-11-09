@@ -139,7 +139,6 @@ export const MENU: IMenuItem[] = [
         closeMenu: true,
       },
     ],
-    closeMenu: true,
   },
   // {
   //   id: EPATH_IDS.INFO,
@@ -201,6 +200,7 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
+  "/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,

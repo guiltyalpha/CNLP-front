@@ -31,12 +31,12 @@ const icons = {
 //   "title": "Retweet quote twitter",
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "endAt": "2022-11-15T10:40:21.693Z",
 //   "type": "reTweetQuoteTwitter",
 //   "description": ":text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]:text[{\"tag\":\"p\",\"classname\":\"\",\"text\":\"10pnt - each like\"}]",
 //   "tweetId": "1234903157580296192",
 //   "additionalProgram": {
-//     "individualDuration":	30,
+//     "individualDuration": 30,
 //     "pointsPerReTweet":	10,
 //     "pointsPerLike": 10
 //   }
@@ -536,13 +536,13 @@ export const SocialTaskTwitterQuoteRetweet = ({
                     disabled={ isDisabled }
                     onClick={ handleClick }
                   >
-                    <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
+                    <div className={ classnames(st["button-content"], st.twitter) }>
                       <Icon
                         name="twitter"
                         size="16"
                       />
 
-                      <span className={ st["button-text"]}>{ buttonName }</span>
+                      <span>{ buttonName }</span>
                     </div>
                   </Button>
                 </Box>
