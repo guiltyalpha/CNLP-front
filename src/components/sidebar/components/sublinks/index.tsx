@@ -70,11 +70,11 @@ export const Sublinks = ({
                     </NavLink>
                   )}
 
-                  { sublink.type === "redirect" && (
+                  { (sublink.type === "redirect" || sublink.type === "reopen") && (
                     <a
                       className="c-font-14-17"
                       href={ sublink.path }
-                      target="_blank"
+                      target={ link.type === "redirect" ? "_blank" : "_self" }
                       rel="noreferrer"
                       onClick={ () => {
                         if( sublink.closeMenu && setIsMenuOpen ) {
