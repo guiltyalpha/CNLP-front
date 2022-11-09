@@ -70,7 +70,7 @@ export const Sublinks = ({
                     </NavLink>
                   )}
 
-                  { (link.type === "redirect" || link.type === "reopen") && (
+                  { (sublink.type === "redirect" || sublink.type === "reopen") && (
                     <a
                       className="c-font-14-17"
                       href={ sublink.path }
