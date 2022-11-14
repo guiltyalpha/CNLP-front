@@ -103,7 +103,7 @@ export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.KNOWLEDGE,
     icon: "menu-knowledge",
-    title: "Knowledge base",
+    title: "AlphaAcademy",
     status: "active",
     sublist: [
       {
