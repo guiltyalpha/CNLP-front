@@ -4,7 +4,7 @@ export interface IMenuItem {
   title: string
   icon?: string
   sublist?: IMenuItem[]
-  type?: "self" | "redirect"
+  type?: "self" | "redirect" | "reopen"
   status: "active" | "new" | "soon"
   closeMenu?: boolean
 }
@@ -103,14 +103,14 @@ export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.KNOWLEDGE,
     icon: "menu-knowledge",
-    title: "Knowledge base",
+    title: "AlphaAcademy",
     status: "active",
     sublist: [
       {
         id: 2,
-        path: "https://go.alphaguilty.io/medium",
+        path: process.env.REACT_APP_BLOG_HOST || "/",
         title: "Blog",
-        type: "redirect",
+        type: "reopen",
         status: "active",
         closeMenu: true,
       },
