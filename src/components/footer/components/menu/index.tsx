@@ -35,11 +35,11 @@ export const Menu = ({
             </NavLink>
           ) }
 
-          { !link.disabled && link.type !== "self" && (
+          { !link.disabled && ( link.type === "redirect" || link.type === "reopen") && (
             <a
               className={ classnames({ [st.active]: location.pathname === link.path }, st.link, "c-font-16-22") }
               href={ link.path }
-              target="_blank"
+              target={ link.type === "redirect" ? "_blank" : "_self" }
               rel="noreferrer"
             >
               <span>{ link.title }</span>

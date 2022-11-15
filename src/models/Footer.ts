@@ -5,7 +5,7 @@ export interface IMenuLink {
   path: string
   title: string
   disabled: boolean
-  type: "self" | "redirect"
+  type: "self" | "redirect" | "reopen"
 }
 
 export const PRODUCTS_LINKS: IMenuLink[] = [
@@ -35,10 +35,10 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
 export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   {
     id: 3,
-    path: "https://go.alphaguilty.io/medium",
+    path: process.env.REACT_APP_BLOG_HOST || "/",
     title: "Blog",
     disabled: false,
-    type: "redirect",
+    type: "reopen",
   },
   {
     id: 5,

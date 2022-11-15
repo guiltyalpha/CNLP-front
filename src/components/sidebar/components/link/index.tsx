@@ -23,7 +23,7 @@ export const SLink = ({
     <>
       { (status === "active" || status === "new") && (
         <>
-          { link.type === "self" ? (
+          { link.type === "self" && (
             <NavLink
               // @ts-ignore
               to={ link.path }
@@ -45,11 +45,13 @@ export const SLink = ({
 
               { status === "new" && <Box component="span" className="c-button-disabled-new c-font-12-15" mr={ .01 }>NEW</Box> }
             </NavLink>
-          ) : (
+          ) }
+
+          { (link.type === "redirect" || link.type === "reopen") && (
             <a
               className="c-button-main c-font-14-24"
               href={ link.path }
-              target="_blank"
+              target={ link.type === "redirect" ? "_blank" : "_self" }
               rel="noreferrer"
               onClick={ () => {
                 if( link.closeMenu && setIsMenuOpen ) {
