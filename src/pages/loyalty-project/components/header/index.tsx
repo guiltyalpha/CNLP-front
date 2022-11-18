@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 
-import { SocialMedia, Image, TimeStatus, Markdown } from "@components";
+import { Image, TimeStatus, Markdown } from "@components";
 import { HelperService } from "@services";
 import { ILoyaltyProject } from "@models";
 
@@ -35,29 +35,6 @@ export const Header = ({
           { projectData.projectDescription && (
             <Box mt={ { xs: 1, sm: 1.75 } }>
               <Markdown>{ HelperService.parseMd(projectData.shortDescription) }</Markdown>
-            </Box>
-          ) }
-
-          { projectData.media && (
-            <Box mt={ 1.87 }>
-              { projectData.media.length > 0 && projectData.media.map((media, im: number) => (
-                <SocialMedia
-                  key={ im }
-                  size="20"
-                  align="left"
-                  web={ media.projectSite }
-                  instagram={ media.instagram }
-                  telegram={ media.telegram }
-                  discord={ media.discord }
-                  twitter={ media.twitter }
-                  facebook={ media.facebook }
-                  reddit={ media.reddit }
-                  github={ media.github }
-                  linkedin={ media.linkedin }
-                  youtube={ media.youtube }
-                  medium={ media.medium }
-                />
-              )) }
             </Box>
           ) }
 

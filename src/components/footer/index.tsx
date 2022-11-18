@@ -63,7 +63,6 @@ export const Footer = () => {
           <Box mt={ 1.5 }>
             <SocialMedia
               size="20"
-              align="left"
               twitter={ SOCIAL_MEDIA_LINKS.twitter }
               telegram={ SOCIAL_MEDIA_LINKS.telegram }
               discord={ SOCIAL_MEDIA_LINKS.discord }

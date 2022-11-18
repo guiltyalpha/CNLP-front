@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";

@@ -71,6 +71,11 @@
   padding-left: 20px;
 }
 
+.markdown .soc ul,
+.markdown .soc ol {
+  padding-left: 10px;
+}
+
 .markdown a {
   color: var(--markdown-link-color);
   text-decoration: none;
