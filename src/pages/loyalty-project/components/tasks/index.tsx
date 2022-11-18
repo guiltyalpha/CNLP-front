@@ -15,6 +15,7 @@ import {
   SocialTaskDiscordRole,
   SuggestionsTask,
   SuggestionsMinTask,
+  SuggestionsMultipleTask,
   ReferalTask,
   ReferalTaskLink,
   PartnerTask,
@@ -77,7 +78,7 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active" || task.status === "additionalProgram") {
+      if(task.status !== "done" && task.status !== "expired") {
         if(task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {
@@ -449,6 +450,21 @@ export const Tasks = ({
                     />
                   );
                 }
+
+                // if(task.type === "multipleSuggestion") {
+                //   return (
+                //     <SuggestionsMultipleTask
+                //       key={ task.id }
+                //       data={ task }
+                //       projectSoonStatus={ projectSoonStatus }
+                //       projectExpiredStatus={ projectExpiredStatus }
+                //       localTasksData={ localTasksData }
+                //       localPoints={ localPoints }
+                //       setLocalTasksData={ setLocalTasksData }
+                //       setLocalPoints={ setLocalPoints }
+                //     />
+                //   );
+                // }
               })}
             </section>
           </section>

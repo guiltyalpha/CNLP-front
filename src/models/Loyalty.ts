@@ -1,7 +1,7 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner" | "multipleSuggestion";
 export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction" | "Partner";
 export type TTabs = "Tasks" | "Scoreboard";
-export type TStatus = "active" | "done" | "expired" | "additionalProgram";
+export type TStatus = "active" | "done" | "expired" | "pre-done" | "additionalProgram" | "multipleDone";
 
 export interface ILoyaltyTaskPoints {
   total: number
@@ -39,6 +39,8 @@ export interface ILoyaltyTask {
     answer?: string
     completedAt: string | number | undefined | null
     additionalProgram?: IAdditionalProgram | null
+    suggestions?: ILoyaltyMultipleSuggestion[]
+    status?: boolean | string
   },
 }
 
@@ -47,6 +49,7 @@ export enum ELoyaltyTaskTitle {
   "visitLink" = "Visit site",
   "referralLink" = "Refer friend",
   "suggestion" = "Suggestions",
+  "multipleSuggestion" = "Suggestions",
   "email" = "Suggestions",
   "followTwitter" = "Social interaction",
   "mentionTwitter" = "Social interaction",
@@ -100,4 +103,10 @@ export interface IScore {
   projectTasksCount: number
   completedProjectTasksCount: number
   userInfo: IUserInfo | null
+}
+
+export interface ILoyaltyMultipleSuggestion {
+  status: "onReview" | "confirmed" | "rejected"
+  email: string
+  description: string
 }

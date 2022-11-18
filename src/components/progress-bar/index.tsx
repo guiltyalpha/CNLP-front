@@ -6,12 +6,14 @@ type Props = {
   goal: number
   score: number
   height: number
+  backgroundColor?: string
 }
 
 export const ProgressBar = ({
   goal,
   score,
   height,
+  backgroundColor,
 }: Props) => {
   const progress = useMemo(() => {
     if(score === 0) {
@@ -29,7 +31,11 @@ export const ProgressBar = ({
 
   return (
     <div className={ st.wrapper } style={ { height: `${ height }px` } }>
-      <p className={ st.score } style={ { height: `${ height }px`, width: `${ progress }%` } }></p>
+      <p className={ st.score } style={ { height: `${ height }px`, width: `${ progress }%`, backgroundColor: backgroundColor } }></p>
     </div>
   );
 };
+
+ProgressBar.defaultProps = {
+  backgroundColor: "var(--progress-bar-background-color-fill)",
+} as Partial<Props>;

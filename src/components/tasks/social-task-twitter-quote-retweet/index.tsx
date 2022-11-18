@@ -418,83 +418,85 @@ export const SocialTaskTwitterQuoteRetweet = ({
             className={ classnames( st.left ) }
             mb={ { xs: 2, md: 0 } }
           >
-            <div className={ classnames( st.score, st["score-social-twitter"] ) }>
-              <div className={ st["icon-wrapper"] }>
-                <Icon
-                  name={ icons[status] }
-                  size="24"
-                />
-              </div>
-
-              { status === "active" && (
-                <Box
-                  component="p"
-                  className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
-                  ml={ 1 }
-                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
-              ) }
-
-              { (status === "done" || status === "expired") && (
-                <Box ml={ 1 }>
-                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  { status === "expired" && <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }tkn</p> }
-                </Box>
-              ) }
-            </div>
-
-            <Box mt={ { xs: 0, md: 1 } }>
-              { showTimer && (
-                <div className={ st.timer }>
-                  <TimeStatus
-                    soonStatus={ projectSoonStatus }
-                    expiredStatus={ projectExpiredStatus }
-                    dateCompleted={ data.body.completedAt }
-                    dateStart={ data.startAt }
-                    dateEnd={ data.body?.additionalProgram.additionalProgramEndAt || data.endAt }
-                    done={ status === "done" }
-                    color="var(--tasks-social-twitter-text-color)"
-                    colorfull={ true }
-                    expiredDate={ true }
-                    format="MMMM dd"
-                    onComplete={ () => {
-                      handleTaskExpired();
-                    } }
+            <div>
+              <div className={ classnames( st.score, st["score-social-twitter"] ) }>
+                <div className={ st["icon-wrapper"] }>
+                  <Icon
+                    name={ icons[status] }
+                    size="24"
                   />
                 </div>
-              ) }
 
-              { status === "expired" && (
-                <p className={ classnames(st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }tkn</p>
-              ) }
+                { status === "active" && (
+                  <Box
+                    component="p"
+                    className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                    ml={ 1 }
+                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
+                ) }
 
-              { data.body?.additionalProgram.additionalProgramEndAt && (
-                <>
-                  { data.body?.additionalProgram.totalEarned >= 0 && (
-                    <Box
-                      component="p"
-                      className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                      mb={ { xs: 0, md: 1 } }
-                    >Earned { HelperService.addNumberSeparator(data.body.additionalProgram.totalEarned) }tkn</Box>
-                  ) }
-
-                  <Box>
-                    { data.body?.additionalProgram.likes >= 0 && (
-                      <Box
-                        component="p"
-                        className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                      >Likes: { data.body.additionalProgram.likes }</Box>
-                    ) }
-
-                    { data.body?.additionalProgram.reTweets >= 0 && (
-                      <Box
-                        component="p"
-                        className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                      >Retweets: { data.body.additionalProgram.reTweets }</Box>
-                    ) }
+                { (status === "done" || status === "expired") && (
+                  <Box ml={ 1 }>
+                    <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                    { status === "expired" && <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }tkn</p> }
                   </Box>
-                </>
-              ) }
-            </Box>
+                ) }
+              </div>
+
+              <Box mt={ { xs: 0, md: 1 } }>
+                { showTimer && (
+                  <div className={ st.timer }>
+                    <TimeStatus
+                      soonStatus={ projectSoonStatus }
+                      expiredStatus={ projectExpiredStatus }
+                      dateCompleted={ data.body.completedAt }
+                      dateStart={ data.startAt }
+                      dateEnd={ data.body?.additionalProgram.additionalProgramEndAt || data.endAt }
+                      done={ status === "done" }
+                      color="var(--tasks-social-twitter-text-color)"
+                      colorfull={ true }
+                      expiredDate={ true }
+                      format="MMMM dd"
+                      onComplete={ () => {
+                        handleTaskExpired();
+                      } }
+                    />
+                  </div>
+                ) }
+
+                { status === "expired" && (
+                  <p className={ classnames(st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                ) }
+
+                { data.body?.additionalProgram.additionalProgramEndAt && (
+                  <>
+                    { data.body?.additionalProgram.totalEarned >= 0 && (
+                      <Box
+                        component="p"
+                        className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                        mb={ { xs: 0, md: 1 } }
+                      >Earned { HelperService.addNumberSeparator(data.body.additionalProgram.totalEarned) }tkn</Box>
+                    ) }
+
+                    <Box>
+                      { data.body?.additionalProgram.likes >= 0 && (
+                        <Box
+                          component="p"
+                          className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                        >Likes: { data.body.additionalProgram.likes }</Box>
+                      ) }
+
+                      { data.body?.additionalProgram.reTweets >= 0 && (
+                        <Box
+                          component="p"
+                          className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                        >Retweets: { data.body.additionalProgram.reTweets }</Box>
+                      ) }
+                    </Box>
+                  </>
+                ) }
+              </Box>
+            </div>
           </Box>
 
           <section className={ st.content }>

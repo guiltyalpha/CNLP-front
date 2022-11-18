@@ -1,4 +1,5 @@
 export { SuggestionsMinTask } from "./suggestion-min-task";
+export { SuggestionsMultipleTask } from "./suggestion-multiple-task";
 export { SocialTaskTwitterFollow } from "./social-task-twitter-follow";
 export { SocialTaskTwitterMention } from "./social-task-twitter-mention";
 export { SocialTaskTwitterRetweet } from "./social-task-twitter-retweet";
