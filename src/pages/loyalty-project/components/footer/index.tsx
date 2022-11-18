@@ -21,7 +21,6 @@ export const Footer = ({
           <SocialMedia
             key={ im }
             size="20"
-            align="left"
             web={ media.projectSite }
             instagram={ media.instagram }
             telegram={ media.telegram }

@@ -14,7 +14,6 @@ import { Loader } from "@components";
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
-import { Footer } from "./components/footer";
 
 import st from "./loyalty.module.css";
 
@@ -142,13 +141,6 @@ export const LoyaltyProject = () => {
                   setLocalTasksData={ setLocalTasksData }
                   setLocalPoints={ setLocalPoints }
                 />
-              </Box>
-
-              <Box
-                className={ st.footer }
-                mt={ { xs: 2, md: 0 } }
-              >
-                <Footer projectData={ projectData }/>
               </Box>
             </Box>
           ) }

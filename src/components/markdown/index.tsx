@@ -6,6 +6,7 @@ import remarkDirectiveRehype from "remark-directive-rehype";
 import remarkUnwrapImages from "remark-unwrap-images";
 
 import { Button } from "../UI";
+import { SocialMedia } from "../social-media";
 
 import st from "./markdown.module.css";
 
@@ -79,6 +80,31 @@ export const Markdown = ({
     }
   };
 
+  const customSoc = ({ children }: any) => {
+    const data = JSON.parse(children[0]);
+
+    if(data) {
+      return (
+        <div className={ st.soc }>
+          <SocialMedia
+            size="20"
+            web={ data.projectSite }
+            instagram={ data.instagram }
+            telegram={ data.telegram }
+            discord={ data.discord }
+            twitter={ data.twitter }
+            facebook={ data.facebook }
+            reddit={ data.reddit }
+            github={ data.github }
+            linkedin={ data.linkedin }
+            youtube={ data.youtube }
+            medium={ data.medium }
+          />
+        </div>
+      );
+    }
+  };
+
   return (
     <ReactMarkdown
       className={ st.markdown }
@@ -90,6 +116,7 @@ export const Markdown = ({
         text: customText as any,
         p: customP as any,
         a: customA as any,
+        abbr: customSoc as any
       } }
       unwrapDisallowed
     >
