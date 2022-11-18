@@ -143,13 +143,6 @@ export const LoyaltyProject = () => {
                   setLocalPoints={ setLocalPoints }
                 />
               </Box>
-
-              <Box
-                className={ st.footer }
-                mt={ { xs: 2, md: 0 } }
-              >
-                <Footer projectData={ projectData }/>
-              </Box>
             </Box>
           ) }
         </>
