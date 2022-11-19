@@ -4,14 +4,14 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
-import { HelperService } from "@services";
-import { AppContext } from "@context";
+import { HelperService, LoggerService } from "@services";
+import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 
 import st from "../tasks.module.css";
 
 type Props = {
-  data: any
+  data: ILoyaltyTask
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -21,7 +21,7 @@ type Props = {
 }
 
 const icons = {
-  active: "loyalty-referal",
+  active: "medium-nofill",
   done: "loyalty-done",
   expired: "loyalty-ended",
 };
@@ -36,7 +36,7 @@ const icons = {
 //   "link": "https://goolge.com"
 // }
 
-export const ReferalTask = ({
+export const SocialTaskMediumVisitLink = ({
   data,
   localTasksData,
   localPoints,
@@ -45,11 +45,13 @@ export const ReferalTask = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
+  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
+
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
-  const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
   const tooltipStatus = useMemo (() => {
     if(!isWalletConnected) {
@@ -62,6 +64,26 @@ export const ReferalTask = ({
 
     return "";
   }, [isWalletConnected, projectSoonStatus]);
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    return "active";
+  }, [isDone, isExpired]);
+
+  const buttonName = useMemo(() => {
+    if(isDone) {
+      return "Visited";
+    }
+
+    return "Visit site";
+  }, [isDone]);
 
   const showTimer = useMemo(() => {
     if(projectSoonStatus) {
@@ -83,31 +105,6 @@ export const ReferalTask = ({
     return false;
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-  }, [data]);
-
-  const status: TStatus = useMemo(() => {
-    if(isDone) {
-      return "done";
-    }
-
-    if(isExpired) {
-      return "expired";
-    }
-
-    return "active";
-  }, [isDone, isExpired]);
-
-  const buttonName = useMemo(() => {
-    if(isPreDone) {
-      return "Copied";
-    }
-
-    return "Copy link";
-  }, [isPreDone]);
-
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
       return true;
@@ -116,14 +113,45 @@ export const ReferalTask = ({
     return false;
   }, [tooltipStatus]);
 
-  const handleClick = () => {
-    navigator.clipboard.writeText(data.body.redirectLink);
+  const handleClick = async () => {
+    if(!postLoyaltyTaskCompleted) {
+      return;
+    }
 
-    setIsPreDone(true);
+    try {
+      setIsLoaded(false);
+      const { data: referalData } = await postLoyaltyTaskCompleted(data.id, {});
 
-    setTimeout(() => {
-      setIsPreDone(false);
-    }, 5000);
+      if(referalData.success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+        item.status = "done";
+        item.body = {
+          completedAt: referalData.success.body.completedAt,
+        };
+
+        setLocalTasksData([
+          ...localTasksData,
+          item
+        ]);
+
+        setLocalPoints(
+          {
+            total: localPoints.total,
+            available: localPoints.available,
+            earned: localPoints.earned + item.points
+          }
+        );
+
+        setIsDone(true);
+
+        return;
+      }
+    } catch (error) {
+      LoggerService.error("Error during referral task response", error);
+    } finally {
+      setIsLoaded(true);
+    }
   };
 
   const handleTaskExpired = () => {
@@ -147,19 +175,24 @@ export const ReferalTask = ({
     setIsExpired(true);
   };
 
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
   return (
     <Tooltip
       value={ tooltipStatus }
       placement="top"
       followCursor
     >
-      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
+      <section className={ classnames(st.wrapper, st["wrapper-social"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
         <Box
           className={ classnames( st.left ) }
           mb={ { xs: 2, md: 0 } }
         >
           <div>
-            <div className={ classnames( st.score, st["score-referal"] ) }>
+            <div className={ classnames( st.score, st["score-social"] ) }>
               <div className={ st["icon-wrapper"] }>
                 <Icon
                   name={ icons[status] }
@@ -193,7 +226,7 @@ export const ReferalTask = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-referal-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"
@@ -216,7 +249,7 @@ export const ReferalTask = ({
             <Box
               className="c-font-color"
               mr={ { md: 2 } }
-              mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+              mb={ { xs: status === "active" ? 1.5 : 0 } }
             >
               <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
@@ -231,14 +264,16 @@ export const ReferalTask = ({
                 style="task"
                 size="task"
                 type="button"
-                loading={ false }
+                href={ data.body.link }
+                target="_blank"
+                loading={ !isLoaded }
                 disabled={ isDisabled }
                 onClick={ handleClick }
               >
                 <div className={ classnames(st["button-content"]) }>
                   <Icon
-                    name={ !isPreDone ? "link" : "check-mark" }
-                    size={ !isPreDone ? "16" : "12" }
+                    name={ !isDone ? "web" : "check-mark" }
+                    size={ !isDone ? "16" : "12" }
                   />
 
                   <span>{ buttonName }</span>

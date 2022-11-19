@@ -399,22 +399,22 @@
   /* tasks */
   --tasks-error-background-color: var(--color-r1);
   --tasks-block-background-color: transparent;
-  --tasks-question-background: radial-gradient(77.38% 100% at 50% 100%, #2a1f42 0%, #171a1b 89.58%);
-  --tasks-question-text-color: #573a95;
-  --tasks-social-twitter-background: radial-gradient(77.38% 100% at 50% 100%, #124353 0%, #171a1b 89.58%);
-  --tasks-social-twitter-text-color: #01f3ff;
-  --tasks-social-discord-background: radial-gradient(77.38% 100% at 50% 100%, #124353 0%, #171a1b 89.58%);
-  --tasks-social-discord-text-color: #01f3ff;
-  --tasks-referal-background: radial-gradient(77.38% 100% at 50% 100%, #452208 0%, #1b1917 89.58%);
-  --tasks-referal-text-color: #7c3b0c;
-  --tasks-referal-link-background: radial-gradient(77.38% 100% at 50% 100%, #2e420f 0%, #171a1b 89.58%);
-  --tasks-referal-link-text-color: #687d2b;
-  --tasks-suggestion-background: radial-gradient(77.38% 100% at 50% 100%, #284d2d 0%, #171b19 89.58%);
+  --tasks-question-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #212158 0%, #212158 0%, #17181b 74.48%);
+  --tasks-question-text-color: #4d4bc5;
+  --tasks-social-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #0a2b39 0%, #171a1b 74.48%);
+  --tasks-social-text-color: #00b0e8;
+  --tasks-referal-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #392c0a 0%, #1b1a17 74.48%);
+  --tasks-referal-text-color: #b87005;
+  --tasks-referal-link-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #364019 0%, #191b17 74.48%);
+  --tasks-referal-link-text-color: #85a132;
+  --tasks-suggestion-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #284d2d 0%, #171b19 74.48%);
   --tasks-suggestion-text-color: #4b9557;
-  --tasks-discord-icon-color: #5865f2;
-  --tasks-twitter-icon-color: #01b3ff;
-  --tasks-partner-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #488450 0%, #0d180e 74.48%);
+  --tasks-partner-background: radial-gradient(92.64% 119.72% at 57.72% 100%, #207254 0%, #101e12 74.48%);
   --tasks-partner-text-color: #87f696;
+
+  /* tasks additional btn colors */
+  --tasks-discord-icon-color: #5865f2;
+  --tasks-twitter-icon-color: #08c;
   --tasks-rejected-text-color: var(--color-r1);
 
   /* steps */

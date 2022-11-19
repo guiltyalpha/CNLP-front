@@ -273,7 +273,7 @@ export const QuestionTask = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-question-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"
@@ -301,7 +301,7 @@ export const QuestionTask = ({
           { status === "active" && (
             <Box
               component="form"
-              className={ st["form-gorizontal"] }
+              className={ st["form-vertical"] }
               mt={ 1 }
               autoComplete="off"
               onSubmit={ (e: any) => {
@@ -309,10 +309,7 @@ export const QuestionTask = ({
                 formik.handleSubmit();
               } }
             >
-              <Box
-                mb={ { xs: 2, md: 0 } }
-                mr={ { md: 1 } }
-              >
+              <Box mb={ 1 }>
                 <Input
                   className="c-full-width"
                   placeholder="Your answer"

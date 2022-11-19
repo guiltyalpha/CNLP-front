@@ -1,4 +1,4 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner" | "multipleSuggestion";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner" | "multipleSuggestion" | "medium" | "joinTelegram";
 export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction" | "Partner";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired" | "pre-done" | "additionalProgram" | "multipleDone";
@@ -41,6 +41,7 @@ export interface ILoyaltyTask {
     additionalProgram?: IAdditionalProgram | null
     suggestions?: ILoyaltyMultipleSuggestion[]
     status?: boolean | string
+    inviteLink?: string
   },
 }
 
@@ -51,6 +52,7 @@ export enum ELoyaltyTaskTitle {
   "suggestion" = "Suggestions",
   "multipleSuggestion" = "Suggestions",
   "email" = "Suggestions",
+  "medium" = "Social interaction",
   "followTwitter" = "Social interaction",
   "mentionTwitter" = "Social interaction",
   "tweetTwitter" = "Social interaction",
@@ -109,4 +111,9 @@ export interface ILoyaltyMultipleSuggestion {
   status: "onReview" | "confirmed" | "rejected"
   email: string
   description: string
+}
+
+export interface ITelegramData {
+  botId: string
+  botName: string
 }

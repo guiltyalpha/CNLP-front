@@ -39,7 +39,7 @@ const icons = {
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-11-15T10:40:21.693Z",
-//   "type": "email",
+//   "type": "email"
 // }
 
 export const SuggestionsMinTask = ({
@@ -258,7 +258,7 @@ export const SuggestionsMinTask = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-suggestion-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"
@@ -294,7 +294,7 @@ export const SuggestionsMinTask = ({
                 formik.handleSubmit();
               } }
             >
-              <Box mb={ { xs: 2, md: 1 } }>
+              <Box mb={ 1 }>
                 <Input
                   className="c-full-width"
                   placeholder="Your email"

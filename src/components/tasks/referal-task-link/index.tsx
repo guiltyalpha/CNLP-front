@@ -226,7 +226,7 @@ export const ReferalTaskLink = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-referal-link-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"
@@ -249,7 +249,7 @@ export const ReferalTaskLink = ({
             <Box
               className="c-font-color"
               mr={ { md: 2 } }
-              mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+              mb={ { xs: status === "active" ? 1.5 : 0 } }
             >
               <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 

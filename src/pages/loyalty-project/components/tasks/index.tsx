@@ -16,6 +16,8 @@ import {
   SuggestionsTask,
   SuggestionsMinTask,
   SuggestionsMultipleTask,
+  SocialTaskMediumVisitLink,
+  SocialTaskTelegramJoin,
   ReferalTask,
   ReferalTaskLink,
   PartnerTask,
@@ -28,7 +30,8 @@ import {
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
-  ILoyaltyTaskPoints
+  ILoyaltyTaskPoints,
+  ITelegramData,
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
@@ -37,7 +40,8 @@ import { Scoreboard } from "../scoreboard";
 import st from "./tasks.module.css";
 
 type Props = {
-  projectData: ILoyaltyProject
+  projectData: ILoyaltyProject | null
+  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -48,6 +52,7 @@ type Props = {
 
 export const Tasks = ({
   projectData,
+  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -206,7 +211,7 @@ export const Tasks = ({
               <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
             ) }
 
-            { projectData.taskTypes.length > 1 && (
+            { projectData && projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
                 component="section"
@@ -465,6 +470,37 @@ export const Tasks = ({
                 //     />
                 //   );
                 // }
+
+                // if(task.type === "medium") {
+                //   return (
+                //     <SocialTaskMediumVisitLink
+                //       key={ task.id }
+                //       data={ tasks[0] }
+                //       projectSoonStatus={ projectSoonStatus }
+                //       projectExpiredStatus={ projectExpiredStatus }
+                //       localTasksData={ localTasksData }
+                //       localPoints={ localPoints }
+                //       setLocalTasksData={ setLocalTasksData }
+                //       setLocalPoints={ setLocalPoints }
+                //     />
+                //   );
+                // }
+
+                if(task.type === "joinTelegram") {
+                  return (
+                    <SocialTaskTelegramJoin
+                      key={ task.id }
+                      data={ tasks[0] }
+                      telegramData={ telegramData }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
               })}
             </section>
           </section>

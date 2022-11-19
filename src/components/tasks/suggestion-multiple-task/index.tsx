@@ -109,11 +109,6 @@ export const SuggestionsMultipleTask = ({
     return false;
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-  }, [data]);
-
   const sendForm = async () => {
     if(!postLoyaltyTaskCompleted) {
       return;
@@ -251,6 +246,11 @@ export const SuggestionsMultipleTask = ({
   };
 
   useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
+  useEffect(() => {
     if(data.body.suggestions) {
       setSuggestions(data.body.suggestions);
 
@@ -313,7 +313,7 @@ export const SuggestionsMultipleTask = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-suggestion-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"

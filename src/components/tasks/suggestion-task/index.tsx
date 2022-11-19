@@ -40,7 +40,7 @@ const icons = {
 //   "points": 500,
 //   "startAt": "2022-07-05T10:44:21.693Z",
 //   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "suggestion",
+//   "type": "suggestion"
 // }
 
 export const SuggestionsTask = ({
@@ -91,11 +91,6 @@ export const SuggestionsTask = ({
 
     return false;
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
-
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-  }, [data]);
 
   const sendForm = async () => {
     if(!postLoyaltyTaskCompleted) {
@@ -219,6 +214,11 @@ export const SuggestionsTask = ({
     setIsExpired(true);
   };
 
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
   return (
     <Tooltip
       value={ tooltipStatus }
@@ -267,7 +267,7 @@ export const SuggestionsTask = ({
                     dateStart={ data.startAt }
                     dateEnd={ data.endAt }
                     done={ status === "done" }
-                    color="var(--tasks-suggestion-text-color)"
+                    color="var(--text-color-2)"
                     colorfull={ true }
                     expiredDate={ true }
                     format="MMMM dd"
@@ -319,7 +319,7 @@ export const SuggestionsTask = ({
                 />
               </Box>
 
-              <Box mb={ { xs: 2, md: 1 } }>
+              <Box mb={ 1 }>
                 <Input
                   className="c-full-width"
                   placeholder="Your email"

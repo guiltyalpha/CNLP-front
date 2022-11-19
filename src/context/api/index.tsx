@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createContext } from "use-context-selector";
 import { AxiosResponse } from "axios";
+import { TelegramUser } from "telegram-login-button";
 
 import { ApiService, LoggerService } from "@services";
 import {
@@ -65,6 +66,9 @@ export interface IApiContext {
 
   discordLogin: () => Promise<AxiosResponse<any>>
   discordToken: (code: string) => Promise<AxiosResponse<any>>
+
+  telegramLogin: () => Promise<AxiosResponse<any>>
+  telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHomeHeroSectionData[]>>
@@ -275,6 +279,23 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
+  // telegram
+  const telegramLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("telegram/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const telegramValidateUserData = (data: TelegramUser): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("telegram/validate", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   // Home
   const getHomeProjectsData = (): Promise<AxiosResponse<IProjects[]>> => {
     if(apiHost) {
@@ -450,6 +471,9 @@ export const ApiProvider = ({ children }: any) => {
 
     discordLogin,
     discordToken,
+
+    telegramLogin,
+    telegramValidateUserData,
 
     getHomeProjectsData,
     getHomeHeroSectionData,
