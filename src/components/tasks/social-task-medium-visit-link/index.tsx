@@ -46,8 +46,6 @@ export const SocialTaskMediumVisitLink = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  console.log("data: ", data);
-
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);

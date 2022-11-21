@@ -189,20 +189,28 @@ export const SocialTaskTelegramJoin = ({
     }
   };
 
-  const connectTelegram = () => {
+  const connectTelegram = async () => {
     if((window as any).Telegram && telegramData && telegramData.botId) {
-      (window as any).Telegram.Login.auth(
-        { bot_id: telegramData.botId, request_access: true },
-        (data: TelegramUser) => {
-          if (!data) {
-            handleError({ response: { status: 420 } });
+      try {
+        const data: TelegramUser = await new Promise((res, rej) => {
+          (window as any).Telegram.Login.auth(
+            { bot_id: telegramData.botId, request_access: true },
+            (data: TelegramUser) => {
+              if (!data) {
+                rej(null);
+              }
 
-            return;
-          }
+              res(data);
+            }
+          );
+        });
 
+        if(data) {
           validateUserData(data);
         }
-      );
+      } catch (error) {
+        handleError({ response: { status: 420 } });
+      }
     }
   };
 
