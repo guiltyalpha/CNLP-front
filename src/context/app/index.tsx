@@ -158,6 +158,7 @@ export const AppProvider = ({ children }: any) => {
 
       localStorage.removeItem("twitterCode");
       localStorage.removeItem("discordCode");
+      localStorage.removeItem("telegramCode");
 
       const twitterEvent = new StorageEvent("storage", {
         key: "twitterCode",
