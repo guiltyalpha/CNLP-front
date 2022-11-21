@@ -1,0 +1,514 @@
+import { useState, useMemo, useEffect } from "react";
+import { useContextSelector } from "use-context-selector";
+import { FormikProps, useFormik } from "formik";
+import classnames from "classnames";
+import { Box } from "@mui/system";
+import * as yup from "yup";
+import { CircularProgress } from "@mui/material";
+
+import {
+  Icon,
+  TimeStatus,
+  Input,
+  Button,
+  Tooltip,
+  Markdown,
+  ProgressBar
+} from "@components";
+import { HelperService, LoggerService } from "@services";
+import { AppContext, ApiContext } from "@context";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ILoyaltyMultipleSuggestion } from "@models";
+
+import st from "../tasks.module.css";
+
+interface FormFields {
+  description: string
+  email: string
+}
+
+type Props = {
+  data: any
+  localTasksData: ILoyaltyTask[]
+  localPoints: ILoyaltyTaskPoints
+  projectSoonStatus: boolean
+  projectExpiredStatus: any
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
+}
+
+const icons = {
+  active: "loyalty-suggestion",
+  done: "loyalty-done",
+  "pre-done": "loyalty-done",
+  expired: "loyalty-ended",
+};
+
+//multipleSuggestion
+// {
+//   "title": "Suggestion task",
+//   "description": "Sunc ultricies dictum orci, sit amet scelerisque odio inter?",
+//   "points": 500,
+//   "startAt": "2022-07-05T10:44:21.693Z",
+//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "type": "multipleSuggestion",
+//   "attempts": 5,
+//   "pointsPerConfirmed": "50"
+// }
+
+export const SuggestionsMultipleTask = ({
+  data,
+  localTasksData,
+  localPoints,
+  projectSoonStatus,
+  projectExpiredStatus,
+  setLocalTasksData,
+  setLocalPoints,
+}: Props) => {
+  const [suggestions, setSuggestions] = useState<ILoyaltyMultipleSuggestion[]>([]);
+  const [activeSuggesion, setActiveSuggesion] = useState<number>(0);
+  const [attempts, setAttempts] = useState<number>(0);
+
+  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
+
+  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [doneMessage, setDoneMessage] = useState<boolean>(false);
+  const [isExpired, setIsExpired] = useState<boolean>(false);
+  const [isDone, setIsDone] = useState<boolean>(false);
+
+  const tooltipStatus = useMemo (() => {
+    if(!isWalletConnected) {
+      return "Login via Wallet to start task";
+    }
+
+    if(projectSoonStatus) {
+      return "The project hasn't started yet";
+    }
+
+    return "";
+  }, [isWalletConnected, projectSoonStatus]);
+
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
+  const sendForm = async () => {
+    if(!postLoyaltyTaskCompleted) {
+      return;
+    }
+
+    try {
+      setIsLoaded(false);
+      const { data: suggestionData } = await postLoyaltyTaskCompleted(data.id, {
+        description: formik.values.description,
+        email: formik.values.email
+      });
+
+      if(suggestionData.success.status) {
+        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+        const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+
+        const status = suggestionData.success.body.suggestions.length === suggestionData.success.body.attempts ? true : "multipleDone";
+
+        item.body = {
+          ...item.body,
+          suggestions: suggestionData.success.body.suggestions,
+          status: suggestionData.success ? status : true,
+        };
+
+        if(suggestionData.success.body.suggestions.length === suggestionData.success.body.attempts) {
+          setDoneMessage(true);
+        }
+
+        await new Promise((res) => {
+          setTimeout(() => {
+            setLocalTasksData([
+              ...localTasksData,
+              item
+            ]);
+
+            setLocalPoints(
+              {
+                total: localPoints.total,
+                available: localPoints.available,
+                earned: localPoints.earned + item.points
+              }
+            );
+
+            formik.resetForm();
+
+            res(true);
+          }, 1500);
+        } );
+      }
+    } catch (error) {
+      LoggerService.error("Error during referral task response", error);
+    } finally {
+      setIsLoaded(true);
+      setDoneMessage(false);
+    }
+  };
+
+  const initialValues: FormFields = {
+    description: "",
+    email: "",
+  };
+
+  const validationSchema = yup.object({
+    description: yup.string().trim().required("This field is required"),
+    // eslint-disable-next-line no-useless-escape
+    email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
+  });
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: sendForm,
+  });
+
+  const status: TStatus = useMemo(() => {
+    if(isDone) {
+      return "done";
+    }
+
+    if(isExpired) {
+      return "expired";
+    }
+
+    if(suggestions[activeSuggesion] && (suggestions[activeSuggesion].status === "confirmed" || suggestions[activeSuggesion].status === "rejected")) {
+      return "pre-done";
+    }
+
+    return "active";
+  }, [isDone, isExpired, activeSuggesion]);
+
+  const isDisabled = useMemo(() => {
+    if(tooltipStatus !== "") {
+      return true;
+    }
+
+    if(!formik.isValid) {
+      return true;
+    }
+
+    if(formik.values.description === "") {
+      return true;
+    }
+
+    if(formik.values.email === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded, tooltipStatus]);
+
+  const handleTaskExpired = () => {
+    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
+    item.status = "expired";
+
+    setLocalTasksData([
+      ...localTasksData,
+      item
+    ]);
+
+    setLocalPoints(
+      {
+        total: localPoints.total - item.points,
+        available: localPoints.available,
+        earned: localPoints.earned
+      }
+    );
+
+    setIsExpired(true);
+  };
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
+  useEffect(() => {
+    if(data.body.suggestions) {
+      setSuggestions(data.body.suggestions);
+
+      if(data.body.suggestions.length === data.body.attempts) {
+        setActiveSuggesion(data.body.suggestions.length - 1);
+      } else {
+        setActiveSuggesion(data.body.suggestions.length);
+      }
+
+      setAttempts(data.body.attempts);
+    }
+  }, [data, localTasksData]);
+
+  return (
+    <Tooltip
+      value={ tooltipStatus }
+      placement="top"
+      followCursor
+    >
+      <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" && status !== "pre-done" }) }>
+        <Box
+          className={ classnames( st.left ) }
+          mb={ { xs: 2, md: 0 } }
+        >
+          <div>
+            <div className={ classnames( st.score, st["score-suggestion"] ) }>
+              <div className={ st["icon-wrapper"] }>
+                <Icon
+                  name={ icons[status] }
+                  size="24"
+                />
+              </div>
+
+              <div>
+                { status === "active" && (
+                  <Box
+                    component="p"
+                    className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                    ml={ 1 }
+                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
+                ) }
+
+                { (status === "done" || status === "expired" || status === "pre-done") && (
+                  <Box ml={ 1 }>
+                    { (status === "done" || status === "expired") && <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p> }
+                    { status === "pre-done" && <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">DONE!</p> }
+                    <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                  </Box>
+                ) }
+              </div>
+            </div>
+
+            <Box mt={ { xs: 0, md: 1 } }>
+              { showTimer && (
+                <div className={ st.timer }>
+                  <TimeStatus
+                    soonStatus={ projectSoonStatus }
+                    expiredStatus={ projectExpiredStatus }
+                    dateCompleted={ data.body.completedAt }
+                    dateStart={ data.startAt }
+                    dateEnd={ data.endAt }
+                    done={ status === "done" }
+                    color="var(--text-color-2)"
+                    colorfull={ true }
+                    expiredDate={ true }
+                    format="MMMM dd"
+                    onComplete={ () => {
+                      handleTaskExpired();
+                    } }
+                  />
+                </div>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+              ) }
+            </Box>
+          </div>
+
+          <Box
+            className={ st["left-footer"] }
+            mt={ { md: 1 } }
+          >
+            <Box
+              className={ st.progress }
+              mb={ { md: 2 } }
+            >
+              <Box
+                className="c-font-14-20 c-font-color"
+                component="p"
+                mb={ 1 }
+              >{ suggestions.length }/{ data.body.attempts } your inputs</Box>
+
+              <ProgressBar
+                score={ suggestions.length }
+                goal={ data.body.attempts }
+                height={ 2 }
+                backgroundColor={ "#fff" }
+              />
+            </Box>
+
+            { suggestions.length > 0 && (
+              <Box
+                className={ st["buttons-section"] }
+                mt={ { md: "auto" } }
+                mb={ { xs: 1, md: 0 } }
+              >
+                <Button
+                  className={ st["button-arrow"] }
+                  style="task"
+                  size="task"
+                  loading={ !isLoaded }
+                  disabled={ 0 === activeSuggesion }
+                  onClick={ () => setActiveSuggesion(activeSuggesion - 1) }
+                >
+                  <Icon
+                    size="16"
+                    name="arrow-straight"
+                    style={ { transform: "rotate(-90deg)" } }
+                  />
+                </Button>
+
+                <Button
+                  className={ st["button-arrow"] }
+                  style="task"
+                  size="task"
+                  loading={ !isLoaded }
+                  disabled={ suggestions.length === activeSuggesion || attempts - 1 === activeSuggesion }
+                  onClick={ () => setActiveSuggesion(activeSuggesion + 1) }
+                >
+                  <Icon
+                    size="16"
+                    name="arrow-straight"
+                    style={ { transform: "rotate(90deg)" } }
+                  />
+                </Button>
+              </Box>
+            ) }
+          </Box>
+        </Box>
+
+        <section className={ classnames(st.content, "c-font-color") }>
+          { suggestions[activeSuggesion] && (
+            <Box
+              className={ st.status }
+              mb={ .5 }
+            >
+              <li className={ classnames(st["score-suggestion"], "c-font-12-12") }>Send</li>
+              <li
+                className={
+                  classnames({
+                    [st["score-suggestion"]]: suggestions[activeSuggesion].status === "confirmed" || suggestions[activeSuggesion].status === "rejected"
+                  }, "c-font-12-12") }>- In Review</li>
+              { suggestions[activeSuggesion].status !== "onReview" && (
+                <li className={
+                  classnames(
+                    {
+                      [st["score-suggestion"]]: suggestions[activeSuggesion].status === "confirmed",
+                      [st["score-rejected"]]: suggestions[activeSuggesion].status === "rejected",
+                    },
+                    "c-font-12-12"
+                  ) }
+                >- { suggestions[activeSuggesion].status === "confirmed" ? "Approved" : "Not Approved" }</li>
+              ) }
+            </Box>
+          ) }
+
+          <p className="c-font-24-29 c-fw-500">{ data.title }</p>
+
+          { data.body.description && (
+            <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+          ) }
+
+          { !suggestions[activeSuggesion] ? (
+            <>
+              { status === "active" ? (
+                <Box
+                  component="form"
+                  className={ st["form-vertical"] }
+                  mt={ 1 }
+                  autoComplete="off"
+                  onSubmit={ (e: any) => {
+                    e.preventDefault();
+                    formik.handleSubmit();
+                  } }
+                >
+                  <Box mb={ 1 }>
+                    <Input
+                      className="c-full-width"
+                      placeholder="Your answer"
+                      name="description"
+                      styles="secondary"
+                      value={ formik.values.description }
+                      error={ (formik.touched.description && Boolean(formik.errors.description)) }
+                      errortext={ formik.errors.description }
+                      onChange={ (e) => {
+                        formik.setTouched({ ...formik.touched, description: true });
+                        formik.handleChange(e);
+                      } }
+                    />
+                  </Box>
+
+                  <Box mb={ { xs: 2, md: 1 } }>
+                    <Input
+                      className="c-full-width"
+                      placeholder="Your email"
+                      name="email"
+                      styles="secondary"
+                      value={ formik.values.email }
+                      error={ (formik.touched.email && Boolean(formik.errors.email)) }
+                      errortext={ formik.errors.email }
+                      onChange={ (e) => {
+                        formik.setTouched({ ...formik.touched, email: true });
+                        formik.handleChange(e);
+                      } }
+                    />
+                  </Box>
+
+                  <Button
+                    className={ st.button }
+                    style="task"
+                    size="task"
+                    type="submit"
+                    loading={ !isLoaded }
+                    disabled={ isDisabled }
+                  >
+                    Send answer
+                  </Button>
+                </Box>
+              ) : (
+                <>
+                  { (data.body.suggestionDescription || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { status === "expired" ? "-" : data.body.suggestionDescription }</p> }
+
+                  { (data.body.email || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : data.body.email }</p> }
+                </>
+              ) }
+            </>
+          ) : (
+            <Box mt={ .4 }>
+              { suggestions[activeSuggesion].description && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { status === "expired" ? "-" : suggestions[activeSuggesion].description }</p> }
+
+              { suggestions[activeSuggesion].email && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : suggestions[activeSuggesion].email }</p> }
+            </Box>
+          ) }
+        </section>
+
+        { (!isLoaded || doneMessage) && (
+          <section className={ classnames(st.loader, st["score-suggestion"]) }>
+            <CircularProgress color="inherit" />
+
+            <Box
+              className="c-font-16-22 c-font-color"
+              component="p"
+              ml={ 1 }
+            >{ doneMessage ? "Congratulations, you’ve completed all inputs!" : `You sent ${ suggestions.length + 1 } input out of ${ attempts } available` }</Box>
+          </section>
+        ) }
+      </section>
+    </Tooltip>
+  );
+};

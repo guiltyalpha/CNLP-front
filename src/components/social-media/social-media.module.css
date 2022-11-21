@@ -5,10 +5,6 @@
   list-style: none;
 }
 
-.social-network.right {
-  justify-content: flex-end;
-}
-
 .social-network li a {
   width: 40px;
   height: 40px;

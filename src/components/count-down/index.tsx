@@ -16,7 +16,7 @@ export const CountDown = ({
   onComplete,
 }: Props) => {
   return (
-    <p className="c-font-12-15 c-fw-500" style={ { color: color } }>
+    <p className="c-font-14-20 c-fw-500" style={ { color: color } }>
       <Countdown
         date={ date }
         renderer={ renderer }

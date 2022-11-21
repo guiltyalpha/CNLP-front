@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -8,6 +8,7 @@ import {
   QuestionTask,
   SocialTaskTwitterQuoteRetweet,
   SocialTaskQuoteTwitterMention,
+  SocialTaskTwitterVisitLink,
   SocialTaskTwitterFollow,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
@@ -15,6 +16,9 @@ import {
   SocialTaskDiscordRole,
   SuggestionsTask,
   SuggestionsMinTask,
+  // SuggestionsMultipleTask,
+  SocialTaskMediumVisitLink,
+  SocialTaskTelegramJoin,
   ReferalTask,
   ReferalTaskLink,
   PartnerTask,
@@ -27,7 +31,8 @@ import {
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
-  ILoyaltyTaskPoints
+  ILoyaltyTaskPoints,
+  ITelegramData,
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
@@ -36,7 +41,8 @@ import { Scoreboard } from "../scoreboard";
 import st from "./tasks.module.css";
 
 type Props = {
-  projectData: ILoyaltyProject
+  projectData: ILoyaltyProject | null
+  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -47,6 +53,7 @@ type Props = {
 
 export const Tasks = ({
   projectData,
+  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -54,6 +61,8 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
+  const ref = useRef<HTMLDivElement>(null);
+
   const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
@@ -77,7 +86,7 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active" || task.status === "additionalProgram") {
+      if(task.status !== "done" && task.status !== "expired") {
         if(task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {
@@ -173,6 +182,14 @@ export const Tasks = ({
     return [...active, ...nullable, ...done, ...expired];
   }, [tasks]);
 
+  const maxWidth = useMemo(() => {
+    if(ref.current) {
+      return ref.current.offsetWidth;
+    }
+
+    return 0;
+  }, [ref.current]);
+
   const tabs = useMemo(() => {
     return [
       {
@@ -190,7 +207,11 @@ export const Tasks = ({
 
   return (
     <Box component="section">
-      <Box component="section" mb={ 3 }>
+      <Box
+        component="section"
+        mb={ 3 }
+        ref={ ref }
+      >
         <Tabs
           activeTab={ activeTab }
           tabs={ tabs }
@@ -205,9 +226,10 @@ export const Tasks = ({
               <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
             ) }
 
-            { projectData.taskTypes.length > 1 && (
+            { projectData && projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
+                style={ { maxWidth: `${ maxWidth }px` } }
                 component="section"
                 mb={ 1.5 }
               >
@@ -375,6 +397,21 @@ export const Tasks = ({
                   );
                 }
 
+                if(task.type === "checkSpaceTwitter") {
+                  return (
+                    <SocialTaskTwitterVisitLink
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
                 if(task.type === "reTweetQuoteTwitter") {
                   if(task.body.additionalProgram) {
                     return (
@@ -440,6 +477,52 @@ export const Tasks = ({
                     <SuggestionsMinTask
                       key={ task.id }
                       data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                // if(task.type === "multipleSuggestion") {
+                //   return (
+                //     <SuggestionsMultipleTask
+                //       key={ task.id }
+                //       data={ task }
+                //       projectSoonStatus={ projectSoonStatus }
+                //       projectExpiredStatus={ projectExpiredStatus }
+                //       localTasksData={ localTasksData }
+                //       localPoints={ localPoints }
+                //       setLocalTasksData={ setLocalTasksData }
+                //       setLocalPoints={ setLocalPoints }
+                //     />
+                //   );
+                // }
+
+                if(task.type === "medium") {
+                  return (
+                    <SocialTaskMediumVisitLink
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "joinTelegram") {
+                  return (
+                    <SocialTaskTelegramJoin
+                      key={ task.id }
+                      data={ task }
+                      telegramData={ telegramData }
                       projectSoonStatus={ projectSoonStatus }
                       projectExpiredStatus={ projectExpiredStatus }
                       localTasksData={ localTasksData }

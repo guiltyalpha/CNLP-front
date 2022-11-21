@@ -12,7 +12,7 @@ const BootstrapDialog = styled(Dialog)(() => ({
     backgroundColor: "transparent",
   },
   "& .MuiDialogContent-root": {
-    padding: "16px",
+    padding: "0px",
   },
 }));
 
