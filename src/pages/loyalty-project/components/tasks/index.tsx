@@ -490,7 +490,7 @@ export const Tasks = ({
                   return (
                     <SocialTaskMediumVisitLink
                       key={ task.id }
-                      data={ tasks[0] }
+                      data={ task }
                       projectSoonStatus={ projectSoonStatus }
                       projectExpiredStatus={ projectExpiredStatus }
                       localTasksData={ localTasksData }
@@ -505,7 +505,7 @@ export const Tasks = ({
                   return (
                     <SocialTaskTelegramJoin
                       key={ task.id }
-                      data={ tasks[0] }
+                      data={ task }
                       telegramData={ telegramData }
                       projectSoonStatus={ projectSoonStatus }
                       projectExpiredStatus={ projectExpiredStatus }
