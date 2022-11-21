@@ -207,7 +207,11 @@ export const SocialTaskTelegramJoin = ({
 
         if(data) {
           validateUserData(data);
+
+          return;
         }
+
+        handleError({ response: { status: 420 } });
       } catch (error) {
         handleError({ response: { status: 420 } });
       }
