@@ -96,8 +96,8 @@ export const SocialTaskDiscordRole = ({
       },
       {
         id: 2,
-        name: "Confirm",
-        title: "Confirm",
+        name: "Done",
+        title: "Done",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
     ];
@@ -147,12 +147,6 @@ export const SocialTaskDiscordRole = ({
 
     if(buttonName === "Connect") {
       loginDiscord();
-
-      return;
-    }
-
-    if(buttonName === "Join") {
-      joinDiscord();
 
       return;
     }
@@ -224,11 +218,6 @@ export const SocialTaskDiscordRole = ({
     }
   };
 
-  const joinDiscord = () => {
-    window.open(data.body.inviteLink, "_blank");
-    setActiveStatus(3);
-  };
-
   const confirmFlow = async () => {
     if(!postLoyaltyTaskCompleted) {
       return;
@@ -260,7 +249,7 @@ export const SocialTaskDiscordRole = ({
           }
         );
 
-        setActiveStatus(4);
+        setActiveStatus(3);
         setIsDone(true);
 
         return;
@@ -295,12 +284,8 @@ export const SocialTaskDiscordRole = ({
     }
 
     if(code && code === "true" && data.status === "active") {
-      if(data.type === "joinDiscord") {
-        setActiveStatus(2);
-      }
-
       if(data.type === "roleDiscord") {
-        setActiveStatus(3);
+        setActiveStatus(2);
       }
     }
   };
@@ -324,7 +309,7 @@ export const SocialTaskDiscordRole = ({
     );
 
     setIsExpired(true);
-    setActiveStatus(4);
+    setActiveStatus(3);
   };
 
   useEffect(() => {
@@ -332,7 +317,7 @@ export const SocialTaskDiscordRole = ({
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
     if(data.status === "done" || data.status === "expired") {
-      setActiveStatus(4);
+      setActiveStatus(3);
     } else {
       if(data.type === "roleDiscord") {
         setActiveStatus(localStorage.getItem("discordCode") ? 2 : 1);

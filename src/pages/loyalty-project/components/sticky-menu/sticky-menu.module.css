@@ -29,8 +29,5 @@
   .wrapper {
     position: sticky;
     top: 40px;
-    width: 24vw;
-    max-width: 350px;
-    min-width: 263px;
   }
 }
