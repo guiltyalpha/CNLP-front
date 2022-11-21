@@ -26,14 +26,15 @@ const icons = {
   expired: "loyalty-ended",
 };
 
-//referal-task
+//medium
 // {
-//   "title": "Visit Projectnamesite.com and get 960 points",
-//   "points": 960,
+//   "title": "Visit Goolge.com and get 5 points",
+//   "points": 5,
 //   "startAt": "2022-09-15T14:47:11.394Z",
 //   "endAt": "2022-09-15T14:47:11.394Z",
-//   "type": "visitLink",
-//   "link": "https://goolge.com"
+//   "type": "medium",
+//   "link": "https://goolge.com",
+//   "description": "Test description"
 // }
 
 export const SocialTaskMediumVisitLink = ({
