@@ -205,6 +205,9 @@ export const SocialTaskTelegramJoin = ({
           );
         });
 
+        console.log("tData: ", data);
+
+
         if(data) {
           validateUserData(data);
 
@@ -213,8 +216,14 @@ export const SocialTaskTelegramJoin = ({
 
         handleError({ response: { status: 420 } });
       } catch (error) {
+        console.log("tError: ", error);
+
         handleError({ response: { status: 420 } });
       }
+    } else {
+      console.log("tLError");
+
+      handleError({ response: { status: 420 } });
     }
   };
 
@@ -234,6 +243,8 @@ export const SocialTaskTelegramJoin = ({
 
       window.dispatchEvent( event );
     } catch (error) {
+      console.log("t validate error: ", error);
+
       LoggerService.error("Error during referral task response", error);
     }
   };
