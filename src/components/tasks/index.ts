@@ -5,6 +5,7 @@ export { SocialTaskTwitterMention } from "./social-task-twitter-mention";
 export { SocialTaskTwitterRetweet } from "./social-task-twitter-retweet";
 export { SocialTaskTwitterQuoteRetweet } from "./social-task-twitter-quote-retweet";
 export { SocialTaskQuoteTwitterMention } from "./social-task-twitter-quote-mention";
+export { SocialTaskTwitterVisitLink } from "./social-task-twitter-visit-link";
 export { SocialTaskMediumVisitLink } from "./social-task-medium-visit-link";
 export { SocialTaskDiscordJoin } from "./social-task-discord-join";
 export { SocialTaskDiscordRole } from "./social-task-discord-role";

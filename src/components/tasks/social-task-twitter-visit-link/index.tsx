@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
@@ -26,17 +26,16 @@ const icons = {
   expired: "loyalty-ended",
 };
 
-//followTwitter
+//checkSpaceTwitter
 // {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "followTwitter",
-//   "username": "elonmusk"
+//   "title": "checkSpaceTwitter task",
+//   "points": 100,
+//   "type": "checkSpaceTwitter",
+//   "description": "string 3",
+//   "redirectLink": "https://www.google.com/"
 // }
 
-export const SocialTaskTwitterFollow = ({
+export const SocialTaskTwitterVisitLink = ({
   data,
   localTasksData,
   localPoints,
@@ -46,14 +45,8 @@ export const SocialTaskTwitterFollow = ({
   setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
-  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-
-  const isTaskLoginClick = useRef<boolean>(false);
-  const oauthRequestToken = useRef<string>("");
-  const oauthRequestTokenSecret = useRef<string>("");
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -145,14 +138,9 @@ export const SocialTaskTwitterFollow = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect") {
-      loginTwitter();
-
-      return;
-    }
-
-    if(buttonName === "Follow") {
-      followTwitter();
+    if(buttonName === "Join") {
+      window.open(data.body.redirectLink);
+      setActiveStatus(2);
 
       return;
     }
@@ -163,79 +151,11 @@ export const SocialTaskTwitterFollow = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 420) {
-      setIsError(true);
-      setErrorMessage("Authorization error");
-      localStorage.removeItem("twitterCode");
-      const event = new StorageEvent("storage", {
-        key: "twitterCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
-      setActiveStatus(1);
-    }
-
     if(response.status === 400) {
       setIsError(true);
       setErrorMessage("Twitter task not completed");
-      setActiveStatus(2);
+      setActiveStatus(1);
     }
-  };
-
-  const loginTwitter = async() => {
-    if(!twitterLogin) {
-      return;
-    }
-
-    try {
-      const win = window.open("", "twitter-auth", "height=700,width=500");
-      const { data } = await twitterLogin();
-
-      isTaskLoginClick.current = true;
-
-      oauthRequestToken.current = data.oauthRequestToken;
-      oauthRequestTokenSecret.current = data.oauthRequestTokenSecret;
-
-      if(win) {
-        win.location = data.authorizationUrl;
-      }
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
-    }
-  };
-
-  const tokenTwitter = async(code: string) => {
-    if(!twitterToken) {
-      return;
-    }
-
-    const data = {
-      oauthVerifier: code,
-      oauthRequestToken: oauthRequestToken.current,
-      oauthRequestTokenSecret: oauthRequestTokenSecret.current
-    };
-
-    try {
-      await twitterToken(data);
-
-      isTaskLoginClick.current = false;
-
-      localStorage.setItem("twitterCode", "true");
-
-      const event = new StorageEvent("storage", {
-        key: "twitterCode",
-        newValue: "true"
-      });
-
-      window.dispatchEvent( event );
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
-    }
-  };
-
-  const followTwitter = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
-    setActiveStatus(3);
   };
 
   const confirmFlow = async () => {
@@ -269,7 +189,7 @@ export const SocialTaskTwitterFollow = ({
           }
         );
 
-        setActiveStatus(4);
+        setActiveStatus(3);
         setIsDone(true);
 
         return;
@@ -282,30 +202,6 @@ export const SocialTaskTwitterFollow = ({
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
-    }
-  };
-
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "twitterCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code !== "true" && isTaskLoginClick.current) {
-      tokenTwitter(code);
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      setActiveStatus(2);
     }
   };
 
@@ -328,7 +224,7 @@ export const SocialTaskTwitterFollow = ({
     );
 
     setIsExpired(true);
-    setActiveStatus(4);
+    setActiveStatus(3);
   };
 
   useEffect(() => {
@@ -336,19 +232,11 @@ export const SocialTaskTwitterFollow = ({
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
     if(data.status === "done" || data.status === "expired") {
-      setActiveStatus(4);
+      setActiveStatus(3);
     } else {
-      setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
+      setActiveStatus(1);
     }
   }, [data]);
-
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   return (
     <>

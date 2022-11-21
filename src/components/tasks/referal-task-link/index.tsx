@@ -65,11 +65,6 @@ export const ReferalTaskLink = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-  }, [data]);
-
   const status: TStatus = useMemo(() => {
     if(isDone) {
       return "done";
@@ -179,6 +174,11 @@ export const ReferalTaskLink = ({
 
     setIsExpired(true);
   };
+
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
 
   return (
     <Tooltip

@@ -8,6 +8,7 @@ import {
   QuestionTask,
   SocialTaskTwitterQuoteRetweet,
   SocialTaskQuoteTwitterMention,
+  SocialTaskTwitterVisitLink,
   SocialTaskTwitterFollow,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
@@ -384,6 +385,21 @@ export const Tasks = ({
                 if(task.type === "reTweetTwitter") {
                   return (
                     <SocialTaskTwitterRetweet
+                      key={ task.id }
+                      data={ task }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
+
+                if(task.type === "checkSpaceTwitter") {
+                  return (
+                    <SocialTaskTwitterVisitLink
                       key={ task.id }
                       data={ task }
                       projectSoonStatus={ projectSoonStatus }
