@@ -3,7 +3,6 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
-import { useWindowSize } from "@hooks";
 
 import {
   QuestionTask,
@@ -17,7 +16,7 @@ import {
   SuggestionsTask,
   SuggestionsMinTask,
   // SuggestionsMultipleTask,
-  // SocialTaskMediumVisitLink,
+  SocialTaskMediumVisitLink,
   SocialTaskTelegramJoin,
   ReferalTask,
   ReferalTaskLink,
@@ -487,20 +486,20 @@ export const Tasks = ({
                 //   );
                 // }
 
-                // if(task.type === "medium") {
-                //   return (
-                //     <SocialTaskMediumVisitLink
-                //       key={ task.id }
-                //       data={ tasks[0] }
-                //       projectSoonStatus={ projectSoonStatus }
-                //       projectExpiredStatus={ projectExpiredStatus }
-                //       localTasksData={ localTasksData }
-                //       localPoints={ localPoints }
-                //       setLocalTasksData={ setLocalTasksData }
-                //       setLocalPoints={ setLocalPoints }
-                //     />
-                //   );
-                // }
+                if(task.type === "medium") {
+                  return (
+                    <SocialTaskMediumVisitLink
+                      key={ task.id }
+                      data={ tasks[0] }
+                      projectSoonStatus={ projectSoonStatus }
+                      projectExpiredStatus={ projectExpiredStatus }
+                      localTasksData={ localTasksData }
+                      localPoints={ localPoints }
+                      setLocalTasksData={ setLocalTasksData }
+                      setLocalPoints={ setLocalPoints }
+                    />
+                  );
+                }
 
                 if(task.type === "joinTelegram") {
                   return (
