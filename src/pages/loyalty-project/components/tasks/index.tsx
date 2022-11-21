@@ -1,8 +1,9 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { useWindowSize } from "@hooks";
 
 import {
   QuestionTask,
@@ -60,6 +61,8 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
+  const ref = useRef<HTMLDivElement>(null);
+
   const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
@@ -179,6 +182,14 @@ export const Tasks = ({
     return [...active, ...nullable, ...done, ...expired];
   }, [tasks]);
 
+  const maxWidth = useMemo(() => {
+    if(ref.current) {
+      return ref.current.offsetWidth;
+    }
+
+    return 0;
+  }, [ref.current]);
+
   const tabs = useMemo(() => {
     return [
       {
@@ -196,7 +207,11 @@ export const Tasks = ({
 
   return (
     <Box component="section">
-      <Box component="section" mb={ 3 }>
+      <Box
+        component="section"
+        mb={ 3 }
+        ref={ ref }
+      >
         <Tabs
           activeTab={ activeTab }
           tabs={ tabs }
@@ -214,6 +229,7 @@ export const Tasks = ({
             { projectData && projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
+                style={ { maxWidth: `${ maxWidth }px` } }
                 component="section"
                 mb={ 1.5 }
               >
