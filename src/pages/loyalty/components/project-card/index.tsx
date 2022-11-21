@@ -20,8 +20,8 @@ export const ProjectCard = ({
   changeStatus,
   setChangeStatus,
 }: Props) => {
-  const availiblePoints = useMemo(() => {
-    return data.points.available - data.points.earned;
+  const earnedTokens = useMemo(() => {
+    return data.points.earned;
   }, [data]);
 
   return (
@@ -67,11 +67,11 @@ export const ProjectCard = ({
         <Box
           className={ st["info-item"] }
         >
-          <p className="c-font-14-18 c-font-color-2">Points Available:</p>
+          <p className="c-font-14-18 c-font-color-2">Earned Tokens:</p>
 
           <div className={ st["info-decor"] } />
 
-          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(availiblePoints) }</p>
+          <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(earnedTokens) }</p>
         </Box>
       </div>
     </Link>

@@ -30,7 +30,7 @@ export const aboutPointsData: IAboutPointItem[] = [
   {
     id: 2,
     icon: "menu-knowledge",
-    title: "Knowledge base",
+    title: "AlphaAcademy",
     description: "Get private access to our unique knowledge base, with tips and insights from crypto industry leaders and the most acknowledged influencers on WEB 3.0. Hundreds of hours of video content, and thousands of scholarly articles about how crypto works, and how can you conquer the market.",
     soon: false,
     list: []
@@ -46,8 +46,8 @@ export const aboutPointsData: IAboutPointItem[] = [
   {
     id: 4,
     icon: "menu-calendar",
-    title: "Smart reminder",
-    description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day. Our sophisticated smart reminder tool will help to stay up to date with all crypto events around the globe.",
+    title: "AlphaReminder",
+    description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day. Our sophisticated AlphaReminder tool will help to stay up to date with all crypto events around the globe.",
     soon: true,
     list: []
   },

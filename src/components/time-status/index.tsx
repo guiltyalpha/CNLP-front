@@ -17,6 +17,7 @@ type Props = {
   color?: string
   colorfull: boolean
   expiredDate?: boolean
+  format?: string
   onComplete?: () => void
 }
 
@@ -31,6 +32,7 @@ export const TimeStatus = ({
   color,
   colorfull,
   expiredDate,
+  format,
   onComplete,
 }: Props) => {
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
@@ -48,6 +50,14 @@ export const TimeStatus = ({
     const start = dateStart ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis() : null;
     const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis() : null;
     const completed = dateCompleted ? DateTime.fromISO(`${dateCompleted}`).toUTC().toMillis() : null;
+
+    if(start === null && end !== null) {
+      if(end && end >= now) {
+        return "count";
+      }
+
+      return "completed";
+    }
 
     if(completed) {
       return "completed";
@@ -76,12 +86,14 @@ export const TimeStatus = ({
 
   return (
     <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
+      {/* <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>status: { status }</p> */}
+
       { status === "expiredDate" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${expiredStatus.date}`).toUTC().toFormat("MMM dd") }</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${expiredStatus.date}`).toUTC().toFormat(`${ format }`) }</p>
       ) }
 
       { status === "completed" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateCompleted}`).toUTC().toFormat("MMM dd") }</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateCompleted}`).toUTC().toFormat(`${ format }`) }</p>
       ) }
 
       { status === "done" && (
@@ -89,7 +101,7 @@ export const TimeStatus = ({
       ) }
 
       { status === "expired" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>{ expiredDate && dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat("MMM dd") : "EXPIRED"}</p>
+        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>{ expiredDate && dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat(`${ format }`) : "EXPIRED"}</p>
       ) }
 
       { status === "soon" && (
@@ -121,5 +133,6 @@ TimeStatus.defaultProps = {
   color: "var(--timer-color)",
   style: "primary",
   colorfull: false,
-  expiredDate: false
+  expiredDate: false,
+  format: "MMM dd",
 } as Partial<Props>;

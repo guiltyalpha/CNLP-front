@@ -27,3 +27,7 @@
 .slice .label {
   white-space: nowrap;
 }
+
+.label-inv {
+  display: none;
+}

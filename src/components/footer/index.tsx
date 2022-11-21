@@ -22,7 +22,7 @@ import st from "./footer.module.css";
 
 export const Footer = () => {
   return (
-    <footer className={ classnames(st["footer-wrapper"]) }>
+    <footer className={ st["footer-wrapper"] }>
       <div className={ classnames(st.footer, "c-wrap") }>
         <section className={ classnames(st.section, st.bl1) }>
           <Link to="/" className={ st.logo }>
@@ -50,7 +50,7 @@ export const Footer = () => {
         </section>
 
         <section className={ classnames(st.section, st.bl3) }>
-          <h3 className={ classnames(st.title, "c-font-16-22") }>Knowledge base</h3>
+          <h3 className={ classnames(st.title, "c-font-16-22") }>AlphaAcademy</h3>
 
           <Menu links={ KNOWLEDGE_BASE_LINKS } />
         </section>
@@ -63,7 +63,6 @@ export const Footer = () => {
           <Box mt={ 1.5 }>
             <SocialMedia
               size="20"
-              align="left"
               twitter={ SOCIAL_MEDIA_LINKS.twitter }
               telegram={ SOCIAL_MEDIA_LINKS.telegram }
               discord={ SOCIAL_MEDIA_LINKS.discord }

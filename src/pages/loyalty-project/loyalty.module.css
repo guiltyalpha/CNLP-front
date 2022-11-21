@@ -39,7 +39,7 @@
       "tasks sticky"
       "footer sticky";
     column-gap: 30px;
-    grid-template-columns: 3fr 1fr;
+    grid-template-columns: 3fr 350px;
   }
 
   .header {

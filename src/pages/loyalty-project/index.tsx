@@ -1,12 +1,12 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData } from "@models";
 import { ApiContext, AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
@@ -14,7 +14,6 @@ import { Loader } from "@components";
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
-import { Footer } from "./components/footer";
 
 import st from "./loyalty.module.css";
 
@@ -23,11 +22,11 @@ export const LoyaltyProject = () => {
   const { id } = useParams();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
+  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
-  const [isError, setIsError] = useState<boolean>(false);
 
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
@@ -36,6 +35,7 @@ export const LoyaltyProject = () => {
     available: 0,
     earned: 0,
   });
+  const [telegramData, setTelegramData] = useState<ITelegramData | null>(null);
 
   const projectSoonStatus = useMemo(() => {
     if(!projectData) {
@@ -81,17 +81,19 @@ export const LoyaltyProject = () => {
   }, [projectData]);
 
   const getProjectData = async () => {
-    if(!id || !getLoyaltyProjectData) {
+    if(!id || !getLoyaltyProjectData || !telegramLogin) {
       return;
     }
 
     try {
       const { data: loyaltyProject } = await getLoyaltyProjectData(id);
+      const { data: telegramData } = await telegramLogin();
+
       setProjectData(loyaltyProject);
       setLocalTasksData(loyaltyProject.loyaltyTasks);
       setLocalPoints(loyaltyProject.points);
+      setTelegramData(telegramData);
     } catch (error: any) {
-      setIsError(true);
       LoggerService.error("Failed during getRequestData", error);
     } finally {
       setIsLoaded(true);
@@ -116,8 +118,6 @@ export const LoyaltyProject = () => {
         <Loader />
       ) : (
         <>
-          { isError && <Navigate to="/404" /> }
-
           { projectData && (
             <Box
               className={ classnames(st.container) }
@@ -132,16 +132,14 @@ export const LoyaltyProject = () => {
               <Box className={ classnames( st.sticky ) }>
                 <StickyMenu
                   projectData={ projectData }
-                  localTasksData={ localTasksData }
                   localPoints={ localPoints }
-                  projectExpiredStatus={ projectExpiredStatus }
-                  projectSoonStatus={ projectSoonStatus }
                 />
               </Box>
 
               <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
                 <Tasks
                   projectData={ projectData }
+                  telegramData={ telegramData }
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
                   projectSoonStatus={ projectSoonStatus }
@@ -149,13 +147,6 @@ export const LoyaltyProject = () => {
                   setLocalTasksData={ setLocalTasksData }
                   setLocalPoints={ setLocalPoints }
                 />
-              </Box>
-
-              <Box
-                className={ st.footer }
-                mt={ { xs: 2, md: 0 } }
-              >
-                <Footer projectData={ projectData }/>
               </Box>
             </Box>
           ) }

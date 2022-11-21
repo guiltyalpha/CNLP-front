@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
+import Countdown from "react-countdown";
+import { DateTime } from "luxon";
 
 import { TThemne, TWallet, IWaleltPopup } from "@models";
 import { LoggerService } from "@services";
@@ -15,7 +17,7 @@ export interface IAppContext {
   isWalletPopupOpen: IWaleltPopup
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
-  walletLoadingMessage: string
+  isWalletHasSignMessage: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -46,9 +48,10 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-  const [walletLoadingMessage, setWalletLoadingMessage] = useState<string>("");
+  const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
+  const [countDate, setCountDate] = useState<string>("");
 
-  const auth = async() => {
+  const auth = async () => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
       return;
     }
@@ -57,11 +60,8 @@ export const AppProvider = ({ children }: any) => {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
       const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
 
-      setWalletLoadingMessage("Sign message in wallet!");
-
       const signature = await signMessageAsync({ message: message });
 
-      setWalletLoadingMessage("");
       const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
 
       updateBearer(authData.token);
@@ -69,10 +69,16 @@ export const AppProvider = ({ children }: any) => {
       localStorage.setItem("aw", address);
       localStorage.setItem("au", authData.token);
 
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD", `${ auD }`);
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+
+      setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
     } catch (error) {
-      LoggerService.error("Error during authorization", error);
       disconnectWallet();
+      LoggerService.error("Error during authorization", error);
     } finally {
       setIsWalletConnectLoading(false);
     }
@@ -110,24 +116,49 @@ export const AppProvider = ({ children }: any) => {
     }
 
     disconnect();
-    updateBearer("");
+    localStorage.removeItem("aw");
+    localStorage.removeItem("au");
+    localStorage.removeItem("auD");
     setIsWalletConnected(false);
+    setIsWalletConnectLoading(false);
+    setIsWalletHasSignMessage(false);
+    updateBearer("");
+    setCountDate("");
   };
 
   useEffect(() => {
+    const auD = localStorage.getItem("auD");
+
+    if(auD) {
+      const now = DateTime.now().toUnixInteger();
+
+      if(+auD <= now) {
+        disconnectWallet();
+      } else {
+        const date = `${ DateTime.fromSeconds(+auD) }`;
+        setCountDate(date);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
     if(!isConnected) {
+      disconnectWallet();
+
       return;
     }
 
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if(wallet !== address || !token) {
+    if((wallet && address) && wallet !== address && updateBearer) {
       setIsWalletConnected(false);
       setIsWalletConnectLoading(true);
+      updateBearer("");
 
       localStorage.removeItem("twitterCode");
       localStorage.removeItem("discordCode");
+      localStorage.removeItem("telegramCode");
 
       const twitterEvent = new StorageEvent("storage", {
         key: "twitterCode",
@@ -141,12 +172,18 @@ export const AppProvider = ({ children }: any) => {
       });
       window.dispatchEvent( discordEvent );
 
-      auth();
+      setIsWalletConnectLoading(false);
+      setIsWalletHasSignMessage(true);
 
       return;
     }
 
-    if(updateBearer && token) {
+    if((wallet === null) && address && updateBearer) {
+      setIsWalletConnectLoading(false);
+      setIsWalletHasSignMessage(true);
+    }
+
+    if(updateBearer && token && address) {
       updateBearer(token);
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
@@ -166,7 +203,7 @@ export const AppProvider = ({ children }: any) => {
     isWalletPopupOpen,
     isWalletConnected,
     isWalletConnectLoading,
-    walletLoadingMessage,
+    isWalletHasSignMessage,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -179,8 +216,20 @@ export const AppProvider = ({ children }: any) => {
   };
 
   return (
-    <AppContext.Provider value={ value }>
-      { children }
-    </AppContext.Provider>
+    <>
+      <AppContext.Provider value={ value }>
+        { children }
+      </AppContext.Provider>
+
+      { countDate !== "" && (
+        <Countdown
+          date={ countDate }
+          renderer={ () => null }
+          onComplete={ () => {
+            disconnectWallet();
+          } }
+        />
+      ) }
+    </>
   );
 };

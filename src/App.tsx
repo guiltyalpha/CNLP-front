@@ -21,7 +21,6 @@ import {
   Dashboard,
   NotFound,
   Launcher,
-  AboutUs,
   Project,
   Loyalty,
   Home,
@@ -58,6 +57,7 @@ export const App = () => {
   const theme = useContextSelector(AppContext, state => state.theme);
   const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
 
   const sendAnalityc = async () => {
     if(!sendAnalyticsData) {
@@ -136,6 +136,24 @@ export const App = () => {
     }
   }, [isWalletConnected]);
 
+  const handleStorageChange = (e: any) => {
+    if(e.key !== "401") {
+      return;
+    }
+
+    if(disconnectWallet) {
+      disconnectWallet();
+    }
+  };
+
+  useEffect(() => {
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
+
   return (
     <>
       <Icons />
@@ -154,32 +172,26 @@ export const App = () => {
             { !location.pathname.includes("whitelisting") && <Sidebar /> }
 
             <div className={ st.content }>
-              <Scroll
-                scrollTo={ scrollTo }
-                overflow-behavior="{ x: 'h', y: 's' }"
-              >
-                <div className={ st["pages-wrapper"] }>
-                  <Routes>
-                    <Route path="/" element={ <Home /> }/>
-                    <Route path="/twitter/callback" element={ <SocialAuth />} />
-                    <Route path="/discord/callback" element={ <SocialAuth />} />
-                    <Route path="/project/:id" element={ <Project /> } />
-                    <Route path="/dashboard" element={ <Dashboard /> } />
-                    <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
-                    <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
-                    <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
-                    <Route path="/launcher" element={ <Launcher /> } />
-                    <Route path="/loyalty" element={ <Loyalty /> } />
-                    <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                    <Route path="/online-meetup" element={ <OnlineEvent /> } />
-                    <Route path="/about-us" element={ <AboutUs />} />
-                    <Route path="/404" element={ <NotFound />} />
-                    <Route path="/:param" element={ <Shortener /> } />
-                    <Route path="*" element={ <NotFound /> } />
-                  </Routes>
+              <Scroll scrollTo={ scrollTo }>
+                <Routes>
+                  <Route path="/" element={ <Home /> }/>
+                  <Route path="/twitter/callback" element={ <SocialAuth />} />
+                  <Route path="/discord/callback" element={ <SocialAuth />} />
+                  <Route path="/project/:id" element={ <Project /> } />
+                  <Route path="/dashboard" element={ <Dashboard /> } />
+                  <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
+                  <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
+                  <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
+                  <Route path="/launcher" element={ <Launcher /> } />
+                  <Route path="/loyalty" element={ <Loyalty /> } />
+                  <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
+                  <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/404" element={ <NotFound />} />
+                  <Route path="/:param" element={ <Shortener /> } />
+                  <Route path="*" element={ <NotFound /> } />
+                </Routes>
 
-                  { !location.pathname.includes("whitelisting") && <Footer /> }
-                </div>
+                { !location.pathname.includes("whitelisting") && <Footer /> }
               </Scroll>
             </div>
           </div>

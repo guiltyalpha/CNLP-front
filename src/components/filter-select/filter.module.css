@@ -1,0 +1,55 @@
+.wrapper {
+  position: relative;
+}
+
+.select-button {
+  display: block;
+}
+
+.menu-wrapper {
+  position: absolute;
+  top: 41px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 5;
+}
+
+.menu-wrapper .closer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  z-index: 1;
+}
+
+.menu-wrapper .content {
+  position: relative;
+  padding: 16px;
+  background-color: var(--menu-background-color);
+  border: 1px solid var(--menu-border-color);
+  border-radius: 16px;
+  z-index: 2;
+}
+
+.menu-wrapper .items {
+  margin: -10px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.menu-wrapper .item {
+  margin: 0 -10px;
+  display: flex;
+}
+
+.menu-wrapper .item .button {
+  width: 100%;
+  padding: 6px 9px !important;
+  outline: none;
+}

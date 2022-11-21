@@ -8,27 +8,48 @@
 .image {
   position: relative;
   width: 100%;
-  height: 345px;
+  height: 265px;
   margin-left: 65px;
   display: flex;
   justify-content: center;
   z-index: 1;
 }
 
-.image img {
+.image picture {
   position: absolute;
-  top: -105px;
+  top: -125px;
   bottom: -40px;
   width: 650px;
   display: block;
 }
 
-.content {
+.content,
+.footer {
   position: relative;
-  max-width: 496px;
   margin: auto;
   text-align: center;
   z-index: 2;
+}
+
+.footer {
+  max-width: 564px;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.button {
+  width: 100%;
+  max-width: 328px;
 }
 
 @media (min-width: 768px) {
@@ -36,9 +57,23 @@
     min-height: 637px;
   }
 
-  .image img {
-    top: -190px;
-    width: auto;
+  .image {
+    height: 480px;
+    margin-left: 0;
+  }
+
+  .image picture {
+    top: -168px;
+    width: 964px;
+  }
+
+  .buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .button {
+    width: 160px;
   }
 }
 
@@ -50,26 +85,51 @@
     align-items: center;
   }
 
-  /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
-  .wrapper :global(.c-wrap) {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
   .content {
-    max-width: 560px;
+    max-width: 745px;
     margin: 0 auto 0 0;
     text-align: left;
+    grid-area: content;
+  }
+
+  .footer {
+    max-width: 505px;
+    margin: 0 auto 0 0;
+    text-align: left;
+    grid-area: footer;
   }
 
   .image {
+    grid-area: image;
     width: 0;
+    height: 615px;
     margin-right: 120px;
     margin-left: 0;
   }
 
-  .image img {
-    top: -240px;
+  .image picture {
+    top: -185px;
+    width: 1160px;
+  }
+
+  .buttons {
+    justify-content: flex-start;
+  }
+
+  .cont {
+    display: grid;
+    grid-template-areas:
+      "content image"
+      "footer image";
+  }
+}
+
+@media (min-width: 1440px) {
+  .wrapper {
+    padding: 100px 0 40px;
+  }
+
+  .image {
+    margin-right: 0;
   }
 }

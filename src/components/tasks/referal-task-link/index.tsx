@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 
-import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -65,11 +65,6 @@ export const ReferalTaskLink = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-  }, [data]);
-
   const status: TStatus = useMemo(() => {
     if(isDone) {
       return "done";
@@ -89,6 +84,26 @@ export const ReferalTaskLink = ({
 
     return "Visit site";
   }, [isDone]);
+
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
@@ -160,6 +175,11 @@ export const ReferalTaskLink = ({
     setIsExpired(true);
   };
 
+  useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+  }, [data]);
+
   return (
     <Tooltip
       value={ tooltipStatus }
@@ -171,35 +191,71 @@ export const ReferalTaskLink = ({
           className={ classnames( st.left ) }
           mb={ { xs: 2, md: 0 } }
         >
-          <div className={ classnames( st.score, st["score-referal-link"] ) }>
-            <Icon
-              name={ icons[status] }
-              size="64"
-            />
-
-            { status === "active" && (
-              <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
-            ) }
-
-            { (status === "done" || status === "expired") && (
-              <div className={ classnames( st.point) }>
-                <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+          <div>
+            <div className={ classnames( st.score, st["score-referal-link"] ) }>
+              <div className={ st["icon-wrapper"] }>
+                <Icon
+                  name={ icons[status] }
+                  size="24"
+                />
               </div>
-            ) }
+
+              { status === "active" && (
+                <Box
+                  component="p"
+                  className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                  ml={ 1 }
+                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <Box ml={ 1 }>
+                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                </Box>
+              ) }
+            </div>
+
+            <Box mt={ { xs: 0, md: 1 } }>
+              { showTimer && (
+                <div className={ st.timer }>
+                  <TimeStatus
+                    soonStatus={ projectSoonStatus }
+                    expiredStatus={ projectExpiredStatus }
+                    dateCompleted={ data.body.completedAt }
+                    dateStart={ data.startAt }
+                    dateEnd={ data.endAt }
+                    done={ status === "done" }
+                    color="var(--text-color-2)"
+                    colorfull={ true }
+                    expiredDate={ true }
+                    format="MMMM dd"
+                    onComplete={ () => {
+                      handleTaskExpired();
+                    } }
+                  />
+                </div>
+              ) }
+
+              { (status === "done" || status === "expired") && (
+                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+              ) }
+            </Box>
           </div>
         </Box>
 
         <section className={ st.content }>
           <div className={ st["social-content"] }>
             <Box
+              className="c-font-color"
               mr={ { md: 2 } }
-              mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+              mb={ { xs: status === "active" ? 1.5 : 0 } }
             >
-              <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+              <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-              { data.body.description && <p className="c-font-14-18 c-font-color">{ data.body.description }</p> }
+              { data.body.description && (
+                <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+              ) }
             </Box>
 
             { status === "active" && (
@@ -220,31 +276,12 @@ export const ReferalTaskLink = ({
                     size={ !isDone ? "16" : "12" }
                   />
 
-                  <span className={ st["button-text"]}>{ buttonName }</span>
+                  <span>{ buttonName }</span>
                 </div>
               </Button>
             ) }
           </div>
         </section>
-
-        { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
-          <div className={ st.timer }>
-            <TimeStatus
-              soonStatus={ projectSoonStatus }
-              expiredStatus={ projectExpiredStatus }
-              dateCompleted={ data.body.completedAt }
-              dateStart={ data.startAt }
-              dateEnd={ data.endAt }
-              done={ status === "done" }
-              color="var(--tasks-referal-link-text-color)"
-              colorfull={ true }
-              expiredDate={ true }
-              onComplete={ () => {
-                handleTaskExpired();
-              } }
-            />
-          </div>
-        ) }
       </section>
     </Tooltip>
   );

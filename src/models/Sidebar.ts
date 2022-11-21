@@ -4,7 +4,7 @@ export interface IMenuItem {
   title: string
   icon?: string
   sublist?: IMenuItem[]
-  type?: "self" | "redirect"
+  type?: "self" | "redirect" | "reopen"
   status: "active" | "new" | "soon"
   closeMenu?: boolean
 }
@@ -103,14 +103,14 @@ export const MENU: IMenuItem[] = [
   {
     id: EPATH_IDS.KNOWLEDGE,
     icon: "menu-knowledge",
-    title: "Knowledge base",
+    title: "AlphaAcademy",
     status: "active",
     sublist: [
       {
         id: 2,
-        path: "https://go.alphaguilty.io/medium",
+        path: process.env.REACT_APP_BLOG_HOST || "/",
         title: "Blog",
-        type: "redirect",
+        type: "reopen",
         status: "active",
         closeMenu: true,
       },
@@ -139,17 +139,16 @@ export const MENU: IMenuItem[] = [
         closeMenu: true,
       },
     ],
-    closeMenu: true,
   },
-  {
-    id: EPATH_IDS.INFO,
-    path: "/about-us",
-    icon: "menu-info",
-    title: "About us",
-    type: "self",
-    status: "active",
-    closeMenu: true,
-  },
+  // {
+  //   id: EPATH_IDS.INFO,
+  //   path: "/about-us",
+  //   icon: "menu-info",
+  //   title: "About us",
+  //   type: "self",
+  //   status: "active",
+  //   closeMenu: true,
+  // },
   {
     id: EPATH_IDS.MARKETPLACE,
     path: "/marketplace",
@@ -163,7 +162,7 @@ export const MENU: IMenuItem[] = [
     id: EPATH_IDS.CALENDAR,
     path: "/calendar",
     icon: "menu-calendar",
-    title: "Smart reminder",
+    title: "AlphaReminder",
     type: "self",
     status: "soon",
     closeMenu: true,
@@ -201,6 +200,7 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
+  "/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createContext } from "use-context-selector";
 import { AxiosResponse } from "axios";
+import { TelegramUser } from "telegram-login-button";
 
 import { ApiService, LoggerService } from "@services";
 import {
@@ -57,10 +58,17 @@ export interface IApiContext {
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
   twitterLogin: () => Promise<AxiosResponse<any>>
-  twitterToken: (code: string) => Promise<AxiosResponse<any>>
+  twitterToken: (data: {
+    oauthVerifier: string
+    oauthRequestToken: string
+    oauthRequestTokenSecret: string
+  }) => Promise<AxiosResponse<any>>
 
   discordLogin: () => Promise<AxiosResponse<any>>
   discordToken: (code: string) => Promise<AxiosResponse<any>>
+
+  telegramLogin: () => Promise<AxiosResponse<any>>
+  telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHomeHeroSectionData[]>>
@@ -242,9 +250,13 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const twitterToken = (code: string): Promise<AxiosResponse<any>> => {
+  const twitterToken = (data: {
+    oauthVerifier: string
+    oauthRequestToken: string
+    oauthRequestTokenSecret: string
+  }): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post("twitter/token", { code });
+      return apiHost.post("twitter/token", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -262,6 +274,23 @@ export const ApiProvider = ({ children }: any) => {
   const discordToken = (code: string): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post("discord/token", { code });
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // telegram
+  const telegramLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("telegram/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const telegramValidateUserData = (data: TelegramUser): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("telegram/validate", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -442,6 +471,9 @@ export const ApiProvider = ({ children }: any) => {
 
     discordLogin,
     discordToken,
+
+    telegramLogin,
+    telegramValidateUserData,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

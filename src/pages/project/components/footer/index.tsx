@@ -21,23 +21,27 @@ export const Footer = ({
         <h2 className="c-font-32-38">{ projectData.project?.projectName }</h2>
       </Box>
 
-      <Box mt={ 0.75 }>
-        <SocialMedia
-          size="20"
-          align="left"
-          web={ projectData.project?.media?.projectSite }
-          instagram={ projectData.project?.media?.instagram }
-          telegram={ projectData.project?.media?.telegram }
-          discord={ projectData.project?.media?.discord }
-          twitter={ projectData.project?.media?.twitter }
-          facebook={ projectData.project?.media?.facebook }
-          reddit={ projectData.project?.media?.reddit }
-          github={ projectData.project?.media?.github }
-          linkedin={ projectData.project?.media?.linkedin }
-          youtube={ projectData.project?.media?.youtube }
-          medium={ projectData.project?.media?.medium }
-        />
-      </Box>
+      { projectData.project?.media?.length > 0 && (
+        <Box mt={ 0.75 }>
+          { projectData.project.media.map((media, im: number) => (
+            <SocialMedia
+              key={ im }
+              size="20"
+              web={ media.projectSite }
+              instagram={ media.instagram }
+              telegram={ media.telegram }
+              discord={ media.discord }
+              twitter={ media.twitter }
+              facebook={ media.facebook }
+              reddit={ media.reddit }
+              github={ media.github }
+              linkedin={ media.linkedin }
+              youtube={ media.youtube }
+              medium={ media.medium }
+            />
+          )) }
+        </Box>
+      ) }
 
       <Box mt={ 3 } mb={ 5 }>
         { projectData.project?.participateButton &&

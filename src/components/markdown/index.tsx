@@ -1,3 +1,4 @@
+import classnames from "classnames";
 import { ReactElement } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkDirective from "remark-directive";
@@ -5,6 +6,7 @@ import remarkDirectiveRehype from "remark-directive-rehype";
 import remarkUnwrapImages from "remark-unwrap-images";
 
 import { Button } from "../UI";
+import { SocialMedia } from "../social-media";
 
 import st from "./markdown.module.css";
 
@@ -34,12 +36,16 @@ export const Markdown = ({
     return <div className={ st[className] }>{ children }</div>;
   };
 
-  const customP = ({ className, children }: any) => {
-    if(children && children[0] && children.length > 1) {
-      return children;
-    }
+  const customP = ({ children }: any) => {
+    return children;
+  };
 
-    return <p className={ st[className] }>{ children }</p>;
+  const customText = ({ children }: any) => {
+    const { tag, classname, text } = JSON.parse(children[0]);
+
+    if(tag === "p") {
+      return <p className={ classnames({ [st[classname]]: classname }) }>{ text }</p>;
+    }
   };
 
   const customA = ({ children }: any) => {
@@ -74,6 +80,31 @@ export const Markdown = ({
     }
   };
 
+  const customSoc = ({ children }: any) => {
+    const data = JSON.parse(children[0]);
+
+    if(data) {
+      return (
+        <div className={ st.soc }>
+          <SocialMedia
+            size="20"
+            web={ data.projectSite }
+            instagram={ data.instagram }
+            telegram={ data.telegram }
+            discord={ data.discord }
+            twitter={ data.twitter }
+            facebook={ data.facebook }
+            reddit={ data.reddit }
+            github={ data.github }
+            linkedin={ data.linkedin }
+            youtube={ data.youtube }
+            medium={ data.medium }
+          />
+        </div>
+      );
+    }
+  };
+
   return (
     <ReactMarkdown
       className={ st.markdown }
@@ -82,8 +113,10 @@ export const Markdown = ({
         img: customImageBlock,
         div: customDiv,
         section: customSection,
-        p: customP,
+        text: customText as any,
+        p: customP as any,
         a: customA as any,
+        abbr: customSoc as any
       } }
       unwrapDisallowed
     >

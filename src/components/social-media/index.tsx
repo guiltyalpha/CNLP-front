@@ -6,8 +6,6 @@ import { Icon } from "../UI/icon";
 import st from "./social-media.module.css";
 
 type Props = {
-  color: string,
-  align?: "left" | "right",
   size?: string | null,
   instagram?: string | null,
   telegram?: string | null,
@@ -23,8 +21,6 @@ type Props = {
 }
 
 export const SocialMedia = ({
-  color,
-  align,
   size,
   instagram,
   telegram,
@@ -38,13 +34,10 @@ export const SocialMedia = ({
   github,
   linkedin,
 }: Props) => {
-  const classes = classnames(st["social-network"], st[align || "right"], "c-flex");
+  const classes = classnames(st["social-network"], "c-flex");
 
   return (
-    <ul
-      className={ classes }
-      style={ { color: color } }
-    >
+    <ul className={ classes } >
       { web && (
         <li>
           <a
@@ -225,6 +218,3 @@ export const SocialMedia = ({
   );
 };
 
-SocialMedia.defaultProps = {
-  align: "right",
-} as Partial<Props>;

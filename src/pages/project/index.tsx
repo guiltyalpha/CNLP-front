@@ -39,8 +39,10 @@ export const Project = () => {
   const isWalletPopupOpen= useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
+  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
   const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const auth = useContextSelector(AppContext, state => state.auth);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -290,7 +292,7 @@ export const Project = () => {
       return previous + (current.fulfilledAllocation);
     }, 0);
 
-    // TODO check this logic. Allocation
+    // TODOR: check this logic. Allocation
     const summMaxAll = project.sales.reduce((previous, current) => {
       const multiplier = project.isNFT ? current.pricePerToken : 1;
 
@@ -493,7 +495,13 @@ export const Project = () => {
   };
 
   const connectWallet = () => {
-    if(!connectWalletF || !projectData || !projectData.project.chainId) {
+    if(!connectWalletF || !projectData || !projectData.project.chainId || !auth) {
+      return;
+    }
+
+    if(isWalletHasSignMessage) {
+      auth();
+
       return;
     }
 

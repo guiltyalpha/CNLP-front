@@ -13,7 +13,7 @@ export const Banner = () => {
 
   return (
     <section className={ st.wrapper }>
-      <div className={ classNames(st.content, "c-user-select-none") }>
+      <div className={ st.content }>
         { bunnerData.image && (
           <div className={ st.image }>
             <img

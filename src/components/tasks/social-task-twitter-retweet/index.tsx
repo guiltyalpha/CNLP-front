@@ -3,7 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
-import { Icon, TimeStatus, Button, Tooltip } from "@components";
+import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
@@ -26,26 +26,6 @@ const icons = {
   expired: "loyalty-ended",
 };
 
-//followTwitter
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "followTwitter",
-//   "username": "elonmusk"
-// }
-
-//mentionTwitter
-// {
-//   "title": "Daily quest",
-//   "points": 500,
-//   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
-//   "type": "mentionTwitter",
-//   "username": "elonmusk"
-// }
-
 //reTweet
 // {
 //   "title": "Daily quest",
@@ -56,7 +36,7 @@ const icons = {
 //   "tweetId": "1234903157580296192"
 // }
 
-export const SocialTaskTwitter = ({
+export const SocialTaskTwitterRetweet = ({
   data,
   localTasksData,
   localPoints,
@@ -72,6 +52,9 @@ export const SocialTaskTwitter = ({
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const isTaskLoginClick = useRef<boolean>(false);
+  const oauthRequestToken = useRef<string>("");
+  const oauthRequestTokenSecret = useRef<string>("");
+
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
@@ -91,17 +74,6 @@ export const SocialTaskTwitter = ({
     return "";
   }, [isWalletConnected, projectSoonStatus]);
 
-  useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
-
-    if(data.status === "done" || data.status === "expired") {
-      setActiveStatus(4);
-    } else {
-      setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
-    }
-  }, [data]);
-
   const status: TStatus = useMemo(() => {
     if(isDone) {
       return "done";
@@ -115,25 +87,6 @@ export const SocialTaskTwitter = ({
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
-    const btnTypes: any = {
-      mentionTwitter: {
-        name: "Mention",
-        title: "Mention -",
-      },
-      followTwitter: {
-        name: "Follow",
-        title: "Follow -",
-      },
-      reTweetTwitter: {
-        name: "Retweet",
-        title: "Retweet -",
-      },
-      tweetTwitter: {
-        name: "Tweet",
-        title: "Tweet -",
-      }
-    };
-
     const steps = [
       {
         id: 1,
@@ -143,8 +96,8 @@ export const SocialTaskTwitter = ({
       },
       {
         id: 2,
-        name: btnTypes[data.type].name,
-        title: btnTypes[data.type].title,
+        name: "Retweet",
+        title: "Retweet -",
         status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
       },
       {
@@ -162,6 +115,26 @@ export const SocialTaskTwitter = ({
     return progress[activeStatus - 1]?.name || "Done";
   }, [activeStatus]);
 
+  const showTimer = useMemo(() => {
+    if(projectSoonStatus) {
+      return true;
+    }
+
+    if(projectExpiredStatus.status) {
+      return true;
+    }
+
+    if(data.startAt && data.endAt) {
+      return true;
+    }
+
+    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+      return true;
+    }
+
+    return false;
+  }, [projectSoonStatus, projectExpiredStatus.status, data]);
+
   const isDisabled = useMemo(() => {
     if(tooltipStatus !== "") {
       return true;
@@ -174,16 +147,64 @@ export const SocialTaskTwitter = ({
     return false;
   }, [isLoaded, tooltipStatus]);
 
+  const handleClick = () => {
+    setIsError(false);
+    setErrorMessage("");
+
+    if(buttonName === "Connect") {
+      loginTwitter();
+
+      return;
+    }
+
+    if(buttonName === "Retweet") {
+      reTweet();
+
+      return;
+    }
+
+    confirmFlow();
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 420) {
+      setIsError(true);
+      setErrorMessage("Authorization error");
+      localStorage.removeItem("twitterCode");
+      const event = new StorageEvent("storage", {
+        key: "twitterCode",
+        newValue: null
+      });
+      window.dispatchEvent( event );
+      setActiveStatus(1);
+    }
+
+    if(response.status === 400) {
+      setIsError(true);
+      setErrorMessage("Twitter task not completed");
+      setActiveStatus(2);
+    }
+  };
+
   const loginTwitter = async() => {
     if(!twitterLogin) {
       return;
     }
 
     try {
+      const win = window.open("", "twitter-auth", "height=700,width=500");
       const { data } = await twitterLogin();
 
       isTaskLoginClick.current = true;
-      window.open(data.authorizationUrl, "twitter-auth", "height=700,width=500");
+
+      oauthRequestToken.current = data.oauthRequestToken;
+      oauthRequestTokenSecret.current = data.oauthRequestTokenSecret;
+
+      if(win) {
+        win.location = data.authorizationUrl;
+      }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     }
@@ -194,8 +215,14 @@ export const SocialTaskTwitter = ({
       return;
     }
 
+    const data = {
+      oauthVerifier: code,
+      oauthRequestToken: oauthRequestToken.current,
+      oauthRequestTokenSecret: oauthRequestTokenSecret.current
+    };
+
     try {
-      await twitterToken(code);
+      await twitterToken(data);
 
       isTaskLoginClick.current = false;
 
@@ -210,40 +237,6 @@ export const SocialTaskTwitter = ({
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     }
-  };
-
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "twitterCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code !== "true" && isTaskLoginClick.current) {
-      tokenTwitter(code);
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      setActiveStatus(2);
-    }
-  };
-
-  const followTwitter = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
-    setActiveStatus(3);
-  };
-
-  const mentionTwitter = () => {
-    window.open(`https://twitter.com/intent/tweet?text=@${data.body.mentionUserName}`, "_blank");
-    setActiveStatus(3);
   };
 
   const reTweet = () => {
@@ -288,29 +281,9 @@ export const SocialTaskTwitter = ({
         return;
       }
 
-      setIsError(true);
-      setErrorMessage("Twitter task not completed");
-      setActiveStatus(2);
+      handleError({ response: { status: 400 } });
     } catch (error: any) {
-      const { response } = error;
-
-      if(response.status === 420) {
-        setIsError(true);
-        setErrorMessage("Authorization error");
-        localStorage.removeItem("twitterCode");
-        const event = new StorageEvent("storage", {
-          key: "twitterCode",
-          newValue: null
-        });
-        window.dispatchEvent( event );
-        setActiveStatus(1);
-      }
-
-      if(response.status === 400) {
-        setIsError(true);
-        setErrorMessage("Twitter task not completed");
-        setActiveStatus(2);
-      }
+      handleError(error);
 
       LoggerService.error("Error during referral task response", error);
     } finally {
@@ -318,35 +291,28 @@ export const SocialTaskTwitter = ({
     }
   };
 
-  const handleClick = () => {
-    setIsError(false);
-    setErrorMessage("");
+  const handleStorageChange = (e: any) => {
+    if(e.key !== "twitterCode") {
+      return;
+    }
 
-    if(buttonName === "Connect") {
-      loginTwitter();
+    const { newValue: code } = e;
+
+    if(code === null) {
+      setActiveStatus(1);
 
       return;
     }
 
-    if(buttonName === "Follow") {
-      followTwitter();
+    if(code && code !== "true" && isTaskLoginClick.current) {
+      tokenTwitter(code);
 
       return;
     }
 
-    if(buttonName === "Mention") {
-      mentionTwitter();
-
-      return;
+    if(code && code === "true" && data.status === "active") {
+      setActiveStatus(2);
     }
-
-    if(buttonName === "Retweet") {
-      reTweet();
-
-      return;
-    }
-
-    confirmFlow();
   };
 
   const handleTaskExpired = () => {
@@ -372,6 +338,17 @@ export const SocialTaskTwitter = ({
   };
 
   useEffect(() => {
+    setIsDone(data.status === "done");
+    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+
+    if(data.status === "done" || data.status === "expired") {
+      setActiveStatus(4);
+    } else {
+      setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
+    }
+  }, [data]);
+
+  useEffect(() => {
     window.addEventListener("storage", handleStorageChange);
 
     return () => {
@@ -386,7 +363,7 @@ export const SocialTaskTwitter = ({
         placement="top"
         followCursor
       >
-        <section className={ classnames(st.wrapper, st["wrapper-social-twitter"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
+        <section className={ classnames(st.wrapper, st["wrapper-social"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
           { isError && (
             <div className={ st.error }>
               <Icon name="allarm" size="16" />
@@ -403,23 +380,56 @@ export const SocialTaskTwitter = ({
             className={ classnames( st.left ) }
             mb={ { xs: 2, md: 0 } }
           >
-            <div className={ classnames( st.score, st["score-social-twitter"] ) }>
-              <Icon
-                name={ icons[status] }
-                size="64"
-              />
-
-              { status === "active" && (
-                <p className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }>{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnts</span></p>
-              ) }
-
-              { (status === "done" || status === "expired") && (
-                <div className={ classnames( st.point) }>
-                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">{ status === "done" ? "earned " : "" }{ HelperService.addNumberSeparator(data.points) }</p>
-                  <p className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color">pnts</p>
+            <div>
+              <div className={ classnames( st.score, st["score-social"] ) }>
+                <div className={ st["icon-wrapper"] }>
+                  <Icon
+                    name={ icons[status] }
+                    size="24"
+                  />
                 </div>
-              ) }
+
+                { status === "active" && (
+                  <Box
+                    component="p"
+                    className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
+                    ml={ 1 }
+                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
+                ) }
+
+                { (status === "done" || status === "expired") && (
+                  <Box ml={ 1 }>
+                    <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
+                    <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                  </Box>
+                ) }
+              </div>
+
+              <Box mt={ { xs: 0, md: 1 } }>
+                { showTimer && (
+                  <div className={ st.timer }>
+                    <TimeStatus
+                      soonStatus={ projectSoonStatus }
+                      expiredStatus={ projectExpiredStatus }
+                      dateCompleted={ data.body.completedAt }
+                      dateStart={ data.startAt }
+                      dateEnd={ data.endAt }
+                      done={ status === "done" }
+                      color="var(--text-color-2)"
+                      colorfull={ true }
+                      expiredDate={ true }
+                      format="MMMM dd"
+                      onComplete={ () => {
+                        handleTaskExpired();
+                      } }
+                    />
+                  </div>
+                ) }
+
+                { (status === "done" || status === "expired") && (
+                  <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                ) }
+              </Box>
             </div>
           </Box>
 
@@ -432,7 +442,7 @@ export const SocialTaskTwitter = ({
               { progress.map(step => (
                 <li
                   className={ classnames(st.step, { [st["step-active"]]: step.status === "active" }, "c-font-10-13") }
-                  style={ { color: step.status === "done" ? "var(--tasks-social-twitter-text-color)" : "" } }
+                  style={ { color: step.status === "done" ? "var(--tasks-social-text-color)" : "" } }
                   key={ step.id }
                 >{ step.title }</li>
               )) }
@@ -440,12 +450,15 @@ export const SocialTaskTwitter = ({
 
             <div className={ st["social-content"] }>
               <Box
+                className="c-font-color"
                 mr={ { md: 2 } }
-                mb={ { xs: status === "active" ? 2 : 0, md: 0 } }
+                mb={ { xs: status === "active" ? 1.5 : 0 } }
               >
-                <p className="c-font-24-29 c-fw-500 c-font-color">{ data.title }</p>
+                <p className="c-font-24-29 c-fw-500">{ data.title }</p>
 
-                { data.body.description && ( <p className="c-font-14-18 c-font-color">{ data.body.description }</p> ) }
+                { data.body.description && (
+                  <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
+                ) }
               </Box>
 
               { status === "active" && (
@@ -458,37 +471,18 @@ export const SocialTaskTwitter = ({
                   disabled={ isDisabled }
                   onClick={ handleClick }
                 >
-                  <div className={ classnames(st["button-content"], { [st.twitter]: true }) }>
+                  <div className={ classnames(st["button-content"], st.twitter) }>
                     <Icon
                       name="twitter"
                       size="16"
                     />
 
-                    <span className={ st["button-text"]}>{ buttonName }</span>
+                    <span>{ buttonName }</span>
                   </div>
                 </Button>
               ) }
             </div>
           </section>
-
-          { ((data.startAt && data.endAt) || (data.startAt === null && data.endAt === null && data.body.completedAt) || projectSoonStatus || projectExpiredStatus.status) && (
-            <div className={ st.timer }>
-              <TimeStatus
-                soonStatus={ projectSoonStatus }
-                expiredStatus={ projectExpiredStatus }
-                dateCompleted={ data.body.completedAt }
-                dateStart={ data.startAt }
-                dateEnd={ data.endAt }
-                done={ status === "done" }
-                color="var(--tasks-social-twitter-text-color)"
-                colorfull={ true }
-                expiredDate={ true }
-                onComplete={ () => {
-                  handleTaskExpired();
-                } }
-              />
-            </div>
-          ) }
         </section>
       </Tooltip>
     </>

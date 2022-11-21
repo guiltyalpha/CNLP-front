@@ -1,17 +1,11 @@
 // @ts-nocheck
 import { BigNumberish } from "@ethersproject/bignumber";
-import useTheme from "@mui/material/styles/useTheme";
-import useMediaQuery from "@mui/material/useMediaQuery";
 import { DateTime } from "luxon";
 
 import { INetwork, IGroupedProjects, IProjects } from "@models";
 
 export class HelperService {
   public static WALLET_CONNECTION_KEY = "isConnected";
-
-  public static isSmallBP: () => any = () => {
-    return useMediaQuery.bind(this, useTheme().breakpoints.down("sm"));
-  };
 
   public static addNumberSeparator(data: number | string | null, maximumFractionDigits = 6): string | null {
     if (data == null) {
@@ -141,5 +135,34 @@ export class HelperService {
     });
 
     return res;
+  }
+
+  public static ifInclude(array: string[], string: string): boolean {
+    try {
+      array.forEach(item => {
+        const include = string.includes(item);
+
+        if(include) {
+          throw(true);
+        }
+      });
+
+      return false;
+    } catch (val) {
+      return true;
+    }
+  }
+
+  public static getTextWidth(text: string) {
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d");
+
+    if(context) {
+      context.font = "normal 14px serif";
+
+      return context.measureText(text).width;
+    }
+
+    return null;
   }
 }

@@ -99,7 +99,7 @@ export interface IProject {
   subscribeEndAt: string | null
   projectName: string
   shortDescription: string
-  media: IMedia
+  media: IMedia[]
   projectDescription: string
   projectStartAt: string | null
   projectEndAt: string | null

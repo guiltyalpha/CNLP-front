@@ -1,7 +1,7 @@
 import { ReactElement } from "react";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
-import { CircularProgress, Box } from "@mui/material";
+import { CircularProgress } from "@mui/material";
 
 import { IButtonType, BtnTypes, BtnSizes } from "@models";
 
@@ -10,13 +10,12 @@ type Props = {
   className?: string
   children: ReactElement | string
   loading?: boolean
-  size?: "small" | "medium" | "large" | "task"
+  size?: "small" | "medium" | "task"
   type?: "button" | "submit"
   style: IButtonType
   disabled?: boolean
   href?: string
   target?: "_blank" | "_self"
-  loadingMessage?: string
   onClick?: (any?: any) => void
 }
 
@@ -31,7 +30,6 @@ export const Button = styled(({
   href,
   disabled,
   target,
-  loadingMessage,
   onClick
 }: Props) => {
   const navigate = useNavigate();
@@ -58,7 +56,7 @@ export const Button = styled(({
         }
       } }
     >
-      { loading ? <p className="loadtrt">{ loadingMessage && <Box component="span" mr={ 1 }>{ loadingMessage }</Box> } <CircularProgress size={ 16 } color="inherit" /></p> : children }
+      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
     </button>
   ) : (
     <button
@@ -70,7 +68,7 @@ export const Button = styled(({
       type={ type }
       onClick={ onClick }
     >
-      { loading ? <p className="loadtrt">{ loadingMessage && <Box component="span" mr={ 1 }>{ loadingMessage }</Box> } <CircularProgress size={ 16 } color="inherit" /></p> : children }
+      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
     </button>
   );
 })(({ size, style }) => {

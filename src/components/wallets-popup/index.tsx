@@ -35,7 +35,7 @@ export const WalletsPopup = () => {
             className={ st.wrapper }>
 
             <Box
-              className={ classNames( st.button, "c-user-select-none") }
+              className={ st.button }
               onClick={ () => {
                 if(!isMetamaskInstalled) {
                   if(!isInstallClicked) {
@@ -72,7 +72,7 @@ export const WalletsPopup = () => {
             </Box>
 
             <Box
-              className={ classNames( st.button, "c-user-select-none") }
+              className={ st.button }
               onClick={ () => {
                 if(!connectWallet) {
                   return;

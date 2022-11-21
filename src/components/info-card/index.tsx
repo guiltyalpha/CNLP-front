@@ -30,8 +30,6 @@ export const InfoCard = ({
 }: Props) => {
   const theme = useContextSelector(AppContext, state => state.theme);
 
-  const walletLoadingMessage = useContextSelector(AppContext, state => state.walletLoadingMessage);
-
   return (
     <section className={ classnames(st.wrapper, "c-wrap") }>
       <div className={ st.content }>
@@ -89,7 +87,6 @@ export const InfoCard = ({
               style="primary"
               loading={ loading }
               disabled={ loading }
-              loadingMessage={ walletLoadingMessage }
               onClick={ onClick }
             >{ actionName }</Button>
           </Box>

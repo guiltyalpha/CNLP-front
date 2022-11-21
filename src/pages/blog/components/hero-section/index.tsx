@@ -19,7 +19,7 @@ export const HeroSections = ({
   const slider = useRef(null);
 
   return (
-    <section className={ classnames( st.wrap, "c-user-select-none") }>
+    <section className={ st.wrap }>
       { data.length === 1 && (
         <Item data={ data[0] } />
       ) }
