@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -32,6 +32,7 @@ import {
   ILoyaltyTask,
   ELoyaltyTaskTitle,
   ILoyaltyTaskPoints,
+  ITelegramData,
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
@@ -41,6 +42,7 @@ import st from "./tasks.module.css";
 
 type Props = {
   projectData: ILoyaltyProject | null
+  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -51,6 +53,7 @@ type Props = {
 
 export const Tasks = ({
   projectData,
+  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -58,8 +61,6 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const ref = useRef<HTMLDivElement>(null);
-
   const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
@@ -179,14 +180,6 @@ export const Tasks = ({
     return [...active, ...nullable, ...done, ...expired];
   }, [tasks]);
 
-  const maxWidth = useMemo(() => {
-    if(ref.current) {
-      return ref.current.offsetWidth;
-    }
-
-    return 0;
-  }, [ref.current]);
-
   const tabs = useMemo(() => {
     return [
       {
@@ -207,7 +200,6 @@ export const Tasks = ({
       <Box
         component="section"
         mb={ 3 }
-        ref={ ref }
       >
         <Tabs
           activeTab={ activeTab }
@@ -226,34 +218,35 @@ export const Tasks = ({
             { projectData && projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
-                style={ { maxWidth: `${ maxWidth }px` } }
                 component="section"
                 mb={ 1.5 }
               >
-                <Scroll overflowBehavior={ { x: "scroll", y: "hidden" } } type="table">
-                  <ul className={ st.filter }>
-                    <li>
-                      <button
-                        className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                        onClick={ () => setActiveFilter("All tasks") }
-                      >All tasks</button>
-                    </li>
+                <div className={ st["filter-content"] }>
+                  <Scroll overflowBehavior={ { x: "scroll", y: "hidden" } } type="table">
+                    <ul className={ st.filter }>
+                      <li>
+                        <button
+                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
+                          onClick={ () => setActiveFilter("All tasks") }
+                        >All tasks</button>
+                      </li>
 
-                    { projectData.taskTypes
-                      .filter((value, index, self) => self.indexOf(value) === index)
-                      .map((type, it) => (
-                        <li key={ it }>
-                          <button
-                            className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                            onClick={ () => setActiveFilter(type) }
-                          >
-                            { type }
-                          </button>
-                        </li>
-                      ) )
-                    }
-                  </ul>
-                </Scroll>
+                      { projectData.taskTypes
+                        .filter((value, index, self) => self.indexOf(value) === index)
+                        .map((type, it) => (
+                          <li key={ it }>
+                            <button
+                              className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
+                              onClick={ () => setActiveFilter(type) }
+                            >
+                              { type }
+                            </button>
+                          </li>
+                        ) )
+                      }
+                    </ul>
+                  </Scroll>
+                </div>
               </Box>
             ) }
 
@@ -519,6 +512,7 @@ export const Tasks = ({
                     <SocialTaskTelegramJoin
                       key={ task.id }
                       data={ task }
+                      telegramData={ telegramData }
                       projectSoonStatus={ projectSoonStatus }
                       projectExpiredStatus={ projectExpiredStatus }
                       localTasksData={ localTasksData }
