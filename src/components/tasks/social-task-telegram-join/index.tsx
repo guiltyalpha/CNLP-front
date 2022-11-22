@@ -184,7 +184,7 @@ export const SocialTaskTelegramJoin = ({
 
     if(response.status === 435) {
       setIsError(true);
-      setErrorMessage("Authorization is not complete, please click the connect button again.");
+      setErrorMessage("Telegram authorization error, please try to connect again.");
       localStorage.removeItem("telegramCode");
       const event = new StorageEvent("storage", {
         key: "telegramCode",
