@@ -6,13 +6,14 @@ import { Box } from "@mui/system";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData, TelegramUser } from "@models";
 
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
+  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -41,6 +42,7 @@ const icons = {
 
 export const SocialTaskTelegramJoin = ({
   data,
+  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -51,7 +53,6 @@ export const SocialTaskTelegramJoin = ({
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
   const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
-  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -181,6 +182,18 @@ export const SocialTaskTelegramJoin = ({
       setActiveStatus(1);
     }
 
+    if(response.status === 435) {
+      setIsError(true);
+      setErrorMessage("Authorization is not complete, please click the connect button again.");
+      localStorage.removeItem("telegramCode");
+      const event = new StorageEvent("storage", {
+        key: "telegramCode",
+        newValue: null
+      });
+      window.dispatchEvent( event );
+      setActiveStatus(1);
+    }
+
     if(response.status === 400) {
       setIsError(true);
       setErrorMessage("Telegram task not completed");
@@ -189,10 +202,9 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const connectTelegram = async () => {
-    if((window as any).Telegram && telegramLogin) {
+    if((window as any).Telegram && telegramData && telegramData.botId) {
       try {
         setIsLoaded(false);
-        const { data: telegramData } = await telegramLogin();
 
         const data: TelegramUser = await new Promise((res, rej) => {
           (window as any).Telegram.Login.auth(
@@ -209,13 +221,13 @@ export const SocialTaskTelegramJoin = ({
           );
         });
 
-        console.log("R data: ", data);
+        console.log("R data: ", data.first_name || "x");
 
         validateUserData(data);
       } catch (error) {
         console.log("L err: ", error);
 
-        handleError({ response: { status: 420 } });
+        handleError({ response: { status: 435 } });
       } finally {
         setIsLoaded(true);
       }
