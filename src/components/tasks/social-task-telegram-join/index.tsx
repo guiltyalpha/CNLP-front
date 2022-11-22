@@ -6,7 +6,8 @@ import { Box } from "@mui/system";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData, TelegramUser } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
+
 
 import st from "../tasks.module.css";
 
@@ -188,7 +189,7 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const connectTelegram = async () => {
-    if((window as any).Telegram  && telegramLogin) {
+    if((window as any).Telegram && telegramLogin) {
       try {
         setIsLoaded(false);
         const { data: telegramData } = await telegramLogin();
@@ -210,13 +211,7 @@ export const SocialTaskTelegramJoin = ({
 
         console.log("R data: ", data);
 
-        if(data) {
-          validateUserData(data);
-
-          return;
-        }
-
-        handleError({ response: { status: 420 } });
+        validateUserData(data);
       } catch (error) {
         console.log("L err: ", error);
 
@@ -471,34 +466,24 @@ export const SocialTaskTelegramJoin = ({
               </Box>
 
               { status === "active" && (
-                <>
-                  {/* <div className={ st["btn-hide"] }>
-                    <TelegramLoginButton
-                      className={ st["t-button"] }
-                      botName={ telegramData.botName }
-                      dataOnauth={ (user: TelegramUser) => validateUserData(user) }
+                <Button
+                  className={ st.button }
+                  style="task"
+                  size="task"
+                  type="button"
+                  loading={ !isLoaded }
+                  disabled={ isDisabled }
+                  onClick={ handleClick }
+                >
+                  <div className={ classnames(st["button-content"], st.twitter) }>
+                    <Icon
+                      name="telegram"
+                      size="16"
                     />
-                  </div> */}
 
-                  <Button
-                    className={ st.button }
-                    style="task"
-                    size="task"
-                    type="button"
-                    loading={ !isLoaded }
-                    disabled={ isDisabled }
-                    onClick={ handleClick }
-                  >
-                    <div className={ classnames(st["button-content"], st.twitter) }>
-                      <Icon
-                        name="telegram"
-                        size="16"
-                      />
-
-                      <span>{ buttonName }</span>
-                    </div>
-                  </Button>
-                </>
+                    <span>{ buttonName }</span>
+                  </div>
+                </Button>
               ) }
             </div>
           </section>

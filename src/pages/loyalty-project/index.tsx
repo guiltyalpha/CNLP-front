@@ -34,7 +34,6 @@ export const LoyaltyProject = () => {
     available: 0,
     earned: 0,
   });
-  const [telegramData, setTelegramData] = useState<ITelegramData | null>(null);
 
   const projectSoonStatus = useMemo(() => {
     if(!projectData) {
@@ -90,7 +89,6 @@ export const LoyaltyProject = () => {
       setProjectData(loyaltyProject);
       setLocalTasksData(loyaltyProject.loyaltyTasks);
       setLocalPoints(loyaltyProject.points);
-      setTelegramData(telegramData);
     } catch (error: any) {
       LoggerService.error("Failed during getRequestData", error);
     } finally {

@@ -32,7 +32,6 @@ import {
   ILoyaltyTask,
   ELoyaltyTaskTitle,
   ILoyaltyTaskPoints,
-  ITelegramData,
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
