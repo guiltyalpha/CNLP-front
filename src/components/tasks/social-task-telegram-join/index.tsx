@@ -202,8 +202,6 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const connectTelegram = async () => {
-    console.log("...");
-
     if((window as any).Telegram && telegramData && telegramData.botId) {
       try {
         setIsLoaded(false);
@@ -214,6 +212,8 @@ export const SocialTaskTelegramJoin = ({
             (data: TelegramUser) => {
               if (!data) {
                 rej(null);
+
+                return;
               }
 
               res(data);
