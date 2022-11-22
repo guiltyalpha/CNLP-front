@@ -102,10 +102,6 @@
   border: 1px solid;
 }
 
-.btn-hide {
-  display: none;
-}
-
 .score-question {
   color: var(--tasks-question-text-color);
 }
