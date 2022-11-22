@@ -22,7 +22,6 @@ export const LoyaltyProject = () => {
   const { id } = useParams();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
-  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -81,13 +80,12 @@ export const LoyaltyProject = () => {
   }, [projectData]);
 
   const getProjectData = async () => {
-    if(!id || !getLoyaltyProjectData || !telegramLogin) {
+    if(!id || !getLoyaltyProjectData) {
       return;
     }
 
     try {
       const { data: loyaltyProject } = await getLoyaltyProjectData(id);
-      const { data: telegramData } = await telegramLogin();
 
       setProjectData(loyaltyProject);
       setLocalTasksData(loyaltyProject.loyaltyTasks);
@@ -139,7 +137,6 @@ export const LoyaltyProject = () => {
               <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
                 <Tasks
                   projectData={ projectData }
-                  telegramData={ telegramData }
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
                   projectSoonStatus={ projectSoonStatus }

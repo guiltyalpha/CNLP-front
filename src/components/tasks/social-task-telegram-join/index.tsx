@@ -2,18 +2,16 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import TelegramLoginButton, { TelegramUser } from "telegram-login-button";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData, TelegramUser } from "@models";
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
-  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -42,7 +40,6 @@ const icons = {
 
 export const SocialTaskTelegramJoin = ({
   data,
-  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -53,6 +50,7 @@ export const SocialTaskTelegramJoin = ({
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
   const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
+  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -190,12 +188,17 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const connectTelegram = async () => {
-    if((window as any).Telegram && telegramData && telegramData.botId) {
+    if((window as any).Telegram  && telegramLogin) {
       try {
+        setIsLoaded(false);
+        const { data: telegramData } = await telegramLogin();
+
         const data: TelegramUser = await new Promise((res, rej) => {
           (window as any).Telegram.Login.auth(
             { bot_id: telegramData.botId, request_access: true },
             (data: TelegramUser) => {
+              console.log("T data: ", data);
+
               if (!data) {
                 rej(null);
               }
@@ -205,6 +208,8 @@ export const SocialTaskTelegramJoin = ({
           );
         });
 
+        console.log("R data: ", data);
+
         if(data) {
           validateUserData(data);
 
@@ -213,9 +218,15 @@ export const SocialTaskTelegramJoin = ({
 
         handleError({ response: { status: 420 } });
       } catch (error) {
+        console.log("L err: ", error);
+
         handleError({ response: { status: 420 } });
+      } finally {
+        setIsLoaded(true);
       }
     } else {
+      console.log("M err");
+
       handleError({ response: { status: 420 } });
     }
   };
@@ -236,6 +247,8 @@ export const SocialTaskTelegramJoin = ({
 
       window.dispatchEvent( event );
     } catch (error) {
+      console.log("l error: ", error);
+
       LoggerService.error("Error during referral task response", error);
     }
   };
@@ -457,15 +470,15 @@ export const SocialTaskTelegramJoin = ({
                 ) }
               </Box>
 
-              { status === "active" && telegramData && telegramData.botName && (
+              { status === "active" && (
                 <>
-                  <div className={ st["btn-hide"] }>
+                  {/* <div className={ st["btn-hide"] }>
                     <TelegramLoginButton
                       className={ st["t-button"] }
                       botName={ telegramData.botName }
                       dataOnauth={ (user: TelegramUser) => validateUserData(user) }
                     />
-                  </div>
+                  </div> */}
 
                   <Button
                     className={ st.button }
