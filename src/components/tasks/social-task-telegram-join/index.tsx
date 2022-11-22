@@ -211,13 +211,7 @@ export const SocialTaskTelegramJoin = ({
 
         console.log("R data: ", data);
 
-        if(data) {
-          validateUserData(data);
-
-          return;
-        }
-
-        handleError({ response: { status: 420 } });
+        validateUserData(data);
       } catch (error) {
         console.log("L err: ", error);
 
