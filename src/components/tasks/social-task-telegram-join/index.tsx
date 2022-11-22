@@ -210,8 +210,6 @@ export const SocialTaskTelegramJoin = ({
           (window as any).Telegram.Login.auth(
             { bot_id: telegramData.botId, request_access: true },
             (data: TelegramUser) => {
-              console.log("T data: ", data.first_name || "x");
-
               if (!data) {
                 rej(null);
               }
@@ -220,8 +218,6 @@ export const SocialTaskTelegramJoin = ({
             }
           );
         });
-
-        console.log("R data: ", data.first_name || "x");
 
         validateUserData(data);
       } catch (error) {
@@ -254,7 +250,7 @@ export const SocialTaskTelegramJoin = ({
 
       window.dispatchEvent( event );
     } catch (error) {
-      console.log("l error: ", error);
+      console.log("V error: ", error);
 
       LoggerService.error("Error during referral task response", error);
     }
