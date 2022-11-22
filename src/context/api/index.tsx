@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createContext } from "use-context-selector";
 import { AxiosResponse } from "axios";
-import { TelegramUser } from "telegram-login-button";
 
 import { ApiService, LoggerService } from "@services";
 import {
@@ -24,7 +23,8 @@ import {
   IIsWhitelistedStatus,
   ITaskData,
   ILoyaltyProjects,
-  ILoyaltyProject
+  ILoyaltyProject,
+  TelegramUser,
 } from "@models";
 
 export const ApiContext = createContext<Partial<IApiContext>>({});
