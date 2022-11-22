@@ -1,10 +1,18 @@
 version: 0.2
+
+env:
+  exported-variables:
+     - build_number
+
 phases:
   install:
     runtime-versions:
       docker: 19
   pre_build:
     commands:
+      - build_number=${CODEBUILD_BUILD_NUMBER}
+      - curl https://masterofcode-public-scritps.s3.eu-central-1.amazonaws.com/codepipeline_notifications_workplace.sh -o codepipeline_notifications_workplace.sh
+      - bash codepipeline_notifications_workplace.sh -d
       - $(aws ecr get-login --region $AWS_DEFAULT_REGION --no-include-email)
       - REPOSITORY_URI=730249492631.dkr.ecr.us-east-1.amazonaws.com/cnlp-frontend-prod
       - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
@@ -15,10 +23,11 @@ phases:
       - set -o allexport; source ./prod-frontend.env; set +o allexport
       - docker build --build-arg REACT_APP_API_HOST=$REACT_APP_API_HOST --build-arg REACT_APP_ENVIRONMENT=$REACT_APP_ENVIRONMENT --build-arg REACT_APP_GTAG=$REACT_APP_GTAG --build-arg REACT_APP_GTM=$REACT_APP_GTM --build-arg REACT_APP_HJID=$REACT_APP_HJID --build-arg REACT_APP_HJSV=$REACT_APP_HJSV --build-arg REACT_APP_SENTRY_DNS=$REACT_APP_SENTRY_DNS --build-arg REACT_APP_SHORTENER_HOST=$REACT_APP_SHORTENER_HOST --build-arg REACT_APP_ENDPOINT_HOST=$REACT_APP_ENDPOINT_HOST --build-arg REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC=$REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC --build-arg REACT_APP_S3_BUCKET=$REACT_APP_S3_BUCKET --build-arg REACT_APP_INFURA_ID=$REACT_APP_INFURA_ID --build-arg REACT_APP_ONE_SIGNAL=$REACT_APP_ONE_SIGNAL --build-arg REACT_APP_ANALYTICS_HOST=$REACT_APP_ANALYTICS_HOST --build-arg REACT_APP_BLOG_HOST=$REACT_APP_BLOG_HOST -f dockerfile -t $REPOSITORY_URI:latest .
       - docker tag $REPOSITORY_URI:latest $REPOSITORY_URI:$IMAGE_TAG
-  post_build:
-    commands:
       - docker push $REPOSITORY_URI:latest
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - printf '[{"name":"frontend","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
+  post_build:
+    commands:
+      - bash codepipeline_notifications_workplace.sh
 artifacts:
   files: imagedefinitions.json
