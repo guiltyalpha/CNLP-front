@@ -218,7 +218,6 @@ export const Tasks = ({
             { projectData && projectData.taskTypes.length > 1 && (
               <Box
                 className={ classnames(st["filter-wrapper"]) }
-                // style={ { maxWidth: `${ maxWidth }px` } }
                 component="section"
                 mb={ 1.5 }
               >
