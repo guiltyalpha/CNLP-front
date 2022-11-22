@@ -210,7 +210,7 @@ export const SocialTaskTelegramJoin = ({
           (window as any).Telegram.Login.auth(
             { bot_id: telegramData.botId, request_access: true },
             (data: TelegramUser) => {
-              console.log("T data: ", data);
+              console.log("T data: ", data.first_name || "x");
 
               if (!data) {
                 rej(null);
