@@ -202,13 +202,15 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const connectTelegram = async () => {
+    console.log("...");
+
     if((window as any).Telegram && telegramData && telegramData.botId) {
       try {
         setIsLoaded(false);
 
         const data: TelegramUser = await new Promise((res, rej) => {
           (window as any).Telegram.Login.auth(
-            { bot_id: telegramData.botId, request_access: true },
+            { bot_id: telegramData.botId },
             (data: TelegramUser) => {
               if (!data) {
                 rej(null);
