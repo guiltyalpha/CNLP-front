@@ -6,14 +6,13 @@ import { Box } from "@mui/system";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData, TelegramUser } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
 
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
-  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -42,7 +41,6 @@ const icons = {
 
 export const SocialTaskTelegramJoin = ({
   data,
-  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -226,8 +224,6 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const onAuthDone = function (authData: any) {
-    console.log(authData);
-
     if(authData.error) {
       handleError({ response: { status: 420 } });
       setIsLoaded(true);
@@ -288,7 +284,7 @@ export const SocialTaskTelegramJoin = ({
   const connectTelegram = async () => {
     if(telegramLogin) {
       setIsLoaded(false);
-      popup.current = window.open("", "telegram_oauth_bot");
+      popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
 
       try {
         const { data: telegramData } = await telegramLogin();
@@ -302,7 +298,7 @@ export const SocialTaskTelegramJoin = ({
           checkClose(telegramData.botId);
         }
       } catch (error) {
-        console.log(error);
+        LoggerService.error("Error during connect telegram", error);
       }
     }
   };
@@ -323,8 +319,6 @@ export const SocialTaskTelegramJoin = ({
 
       window.dispatchEvent( event );
     } catch (error) {
-      console.log("V error: ", error);
-
       LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
