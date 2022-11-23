@@ -32,7 +32,6 @@ import {
   ILoyaltyTask,
   ELoyaltyTaskTitle,
   ILoyaltyTaskPoints,
-  ITelegramData,
 } from "@models";
 
 import { ConnectWallet } from "../connect-wallet";
@@ -42,7 +41,6 @@ import st from "./tasks.module.css";
 
 type Props = {
   projectData: ILoyaltyProject | null
-  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -53,7 +51,6 @@ type Props = {
 
 export const Tasks = ({
   projectData,
-  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -512,7 +509,6 @@ export const Tasks = ({
                     <SocialTaskTelegramJoin
                       key={ task.id }
                       data={ task }
-                      telegramData={ telegramData }
                       projectSoonStatus={ projectSoonStatus }
                       projectExpiredStatus={ projectExpiredStatus }
                       localTasksData={ localTasksData }

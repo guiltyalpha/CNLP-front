@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData } from "@models";
+import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import { ApiContext, AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
@@ -22,7 +22,6 @@ export const LoyaltyProject = () => {
   const { id } = useParams();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
-  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -35,7 +34,6 @@ export const LoyaltyProject = () => {
     available: 0,
     earned: 0,
   });
-  const [telegramData, setTelegramData] = useState<ITelegramData | null>(null);
 
   const projectSoonStatus = useMemo(() => {
     if(!projectData) {
@@ -81,18 +79,16 @@ export const LoyaltyProject = () => {
   }, [projectData]);
 
   const getProjectData = async () => {
-    if(!id || !getLoyaltyProjectData || !telegramLogin) {
+    if(!id || !getLoyaltyProjectData) {
       return;
     }
 
     try {
       const { data: loyaltyProject } = await getLoyaltyProjectData(id);
-      const { data: telegramData } = await telegramLogin();
 
       setProjectData(loyaltyProject);
       setLocalTasksData(loyaltyProject.loyaltyTasks);
       setLocalPoints(loyaltyProject.points);
-      setTelegramData(telegramData);
     } catch (error: any) {
       LoggerService.error("Failed during getRequestData", error);
     } finally {
@@ -139,7 +135,6 @@ export const LoyaltyProject = () => {
               <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
                 <Tasks
                   projectData={ projectData }
-                  telegramData={ telegramData }
                   localTasksData={ localTasksData }
                   localPoints={ localPoints }
                   projectSoonStatus={ projectSoonStatus }
