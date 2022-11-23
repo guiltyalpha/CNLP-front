@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
@@ -6,14 +6,13 @@ import { Box } from "@mui/system";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ITelegramData, TelegramUser } from "@models";
+import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
 
 
 import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
-  telegramData: ITelegramData | null
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -42,7 +41,6 @@ const icons = {
 
 export const SocialTaskTelegramJoin = ({
   data,
-  telegramData,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -50,9 +48,11 @@ export const SocialTaskTelegramJoin = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
+  const popup = useRef<Window | null>(null);
 
+  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
   const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
+  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -201,38 +201,105 @@ export const SocialTaskTelegramJoin = ({
     }
   };
 
-  const connectTelegram = async () => {
-    if((window as any).Telegram && telegramData && telegramData.botId) {
-      try {
-        setIsLoaded(false);
+  const onMessage = function (event: any) {
+    let data;
 
-        const data: TelegramUser = await new Promise((res, rej) => {
-          (window as any).Telegram.Login.auth(
-            { bot_id: telegramData.botId },
-            (data: TelegramUser) => {
-              if (!data) {
-                rej(null);
+    try {
+      data = JSON.parse(event.data);
+    } catch(e) {
+      data = {};
+    }
 
-                return;
-              }
+    if (data.event == "auth_result") {
+      onAuthDone(data);
+    }
+  };
 
-              res(data);
-            }
-          );
-        });
+  const checkClose = function (bot_id: string) {
+    if (!popup.current || popup.current.closed) {
+      return getAuthData(bot_id);
+    }
 
-        validateUserData(data);
-      } catch (error) {
-        console.log("L err: ", error);
+    setTimeout(checkClose, 100, bot_id);
+  };
 
-        handleError({ response: { status: 435 } });
-      } finally {
-        setIsLoaded(true);
-      }
-    } else {
-      console.log("M err");
-
+  const onAuthDone = function (authData: any) {
+    if(authData.error) {
       handleError({ response: { status: 420 } });
+      setIsLoaded(true);
+    }
+
+    if(authData.user) {
+      validateUserData(authData.user);
+    }
+
+    window.removeEventListener("message", onMessage);
+  };
+
+  const getAuthData = (bot_id: string) => {
+    if (!bot_id) {
+      throw new Error("Bot id required");
+    }
+
+    let xhr: any;
+
+    if (navigator.appName == "Microsoft Internet Explorer") {
+      //@ts-ignore
+      xhr = new ActiveXObject("Microsoft.XMLHTTP");
+    } else {
+      xhr = new XMLHttpRequest();
+    }
+
+    const url = "https://oauth.telegram.org/auth/get";
+
+    xhr.open("POST", url);
+    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState == 4) {
+        if (typeof xhr.responseBody == "undefined" && xhr.responseText) {
+          let result;
+
+          try {
+            result = JSON.parse(xhr.responseText);
+          } catch(e) {
+            result = {};
+          }
+
+          onAuthDone(result);
+        } else {
+          onAuthDone("typeof xhr.responseBody == undefined && xhr.responseText");
+        }
+      }
+    };
+
+    xhr.onerror = function() {
+      onAuthDone("xhr.onerror");
+    };
+
+    xhr.withCredentials = true;
+    xhr.send("bot_id=" + encodeURIComponent(bot_id));
+  };
+
+  const connectTelegram = async () => {
+    if(telegramLogin) {
+      setIsLoaded(false);
+      popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
+
+      try {
+        const { data: telegramData } = await telegramLogin();
+        const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
+
+        if(popup.current) {
+          popup.current.location = popup_url;
+
+          window.addEventListener("message", onMessage);
+          popup.current.focus();
+          checkClose(telegramData.botId);
+        }
+      } catch (error) {
+        LoggerService.error("Error during connect telegram", error);
+      }
     }
   };
 
@@ -252,9 +319,9 @@ export const SocialTaskTelegramJoin = ({
 
       window.dispatchEvent( event );
     } catch (error) {
-      console.log("V error: ", error);
-
       LoggerService.error("Error during referral task response", error);
+    } finally {
+      setIsLoaded(true);
     }
   };
 
