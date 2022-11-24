@@ -1,49 +1,56 @@
-.container {
-  position: relative;
-}
-
-.image {
-  width: 100%;
-  height: auto;
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.image picture {
-  object-fit: cover;
-  display: block;
+/* stylelint-disable value-no-vendor-prefix */
+.decor {
+  width: calc(100% + 32px);
+  height: 350px;
+  margin: 0 -16px -15px;
+  display: inline-block;
+  background-image: url("@assets/images/home-page/launch-m.png");
+  background-image:
+    -webkit-image-set(
+      url("@assets/images/home-page/launch-m.png") 1x,
+      url("@assets/images/home-page/launch-m-2x.png") 2x
+    );
+  background-image:
+    image-set(
+      url("@assets/images/home-page/launch-m.png") 1x,
+      url("@assets/images/home-page/launch-m-2x.png") 2x
+    );
+  background-repeat: no-repeat;
+  background-position: top 0 left -30px;
 }
 
 .button {
   width: 100%;
+  margin-top: 24px;
+}
+
+@media (min-width: 540px) {
+  .decor {
+    background-position: top 0 center;
+  }
 }
 
 @media (min-width: 768px) {
   .content {
-    position: relative;
-    width: 60%;
-    max-width: 550px;
-    margin-left: auto;
-    z-index: 1;
+    text-align: center;
   }
 
-  .image {
-    position: absolute;
-    top: 30px;
-    right: 0;
-    width: 106%;
+  .decor {
+    width: calc(100% + 48px);
+    height: 650px;
     margin: 0;
-    z-index: 0;
-  }
-
-  .footer {
-    position: relative;
-    width: 60%;
-    max-width: 550px;
-    margin-left: auto;
-    z-index: 2;
+    background-image: url("@assets/images/home-page/launch-d.png");
+    background-image:
+      -webkit-image-set(
+        url("@assets/images/home-page/launch-d.png") 1x,
+        url("@assets/images/home-page/launch-d-2x.png") 2x
+      );
+    background-image:
+      image-set(
+        url("@assets/images/home-page/launch-d.png") 1x,
+        url("@assets/images/home-page/launch-d-2x.png") 2x
+      );
+    background-position: top -120px left;
   }
 
   .button {
@@ -52,7 +59,31 @@
 }
 
 @media (min-width: 1024px) {
-  .image {
-    top: -70px;
+  .wrapper {
+    position: relative;
+    margin-top: -160px;
+    padding: 160px 24px 0;
+  }
+
+  .content {
+    max-width: 536px;
+    margin-bottom: 500px;
+    margin-left: auto;
+    text-align: left;
+  }
+
+  .decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 735px;
+    background-position: top -15px left -20px;
+  }
+
+  .title,
+  .text,
+  .button {
+    position: relative;
+    z-index: 1;
   }
 }

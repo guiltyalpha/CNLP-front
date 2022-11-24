@@ -18,7 +18,7 @@ export const Partners = ({
     <Box
       className="c-wrap"
       mt={ { xs: 3, sm: 4.5 } }
-      mb={ { xs: 6, sm: 12.5 } }
+      mb={ { xs: 6, sm: 4.5 } }
       pr={ { xs: 0, sm: 3, xl: 6.87 } }
     >
       <Box

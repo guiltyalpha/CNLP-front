@@ -56,7 +56,10 @@
 .decor {
   position: absolute;
   top: 70px;
+  right: 0;
   left: 0;
+  display: flex;
+  justify-content: center;
   z-index: 0;
 }
 
@@ -79,7 +82,8 @@
 
 @media (min-width: 1024px) {
   .ecosystem-item {
-    width: calc(33.3333% - 8px);
+    width: calc(25% - 9px);
+    height: auto;
     min-height: 284px;
   }
 }

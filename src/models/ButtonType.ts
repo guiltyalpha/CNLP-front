@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
+export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
 
 export const BtnSizes: any = {
   small: {
@@ -33,6 +33,33 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-primary-focus-background-color)",
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
+    },
+    ":focus-visible": {
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": {
+      background: "var(--button-primary-disabled-background-color)",
+      cursor: "not-allowed",
+    },
+  },
+  colorfull: {
+    color: "#87f696",
+    background: "transparent",
+    borderColor: "#87f696",
+    ":hover": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+    },
+    ":active": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+    },
+    ":visited": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+    },
+    ":focus": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },

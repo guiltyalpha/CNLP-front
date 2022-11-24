@@ -1,3 +1,4 @@
+/* stylelint-disable value-no-vendor-prefix */
 .c-wrap {
   width: 100%;
   margin: 0 auto;
@@ -102,7 +103,6 @@
 }
 
 .c-clamp-four-lines {
-  /* stylelint-disable-next-line value-no-vendor-prefix */
   display: -webkit-box;
   overflow: hidden;
   -webkit-line-clamp: 4;
@@ -199,6 +199,24 @@
   opacity: .7;
 }
 
+.background-other {
+  flex: 1;
+  background-image: url("@assets/images/backgrounds/other-bg-m.png");
+  background-image:
+    -webkit-image-set(
+      url("@assets/images/backgrounds/other-bg-m.png") 1x,
+      url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
+    );
+  background-image:
+    image-set(
+      url("@assets/images/backgrounds/other-bg-m.png") 1x,
+      url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
+    );
+  background-repeat: repeat-y;
+  background-position: center;
+  background-size: contain;
+}
+
 @media (min-width: 768px) {
   .c-wrap {
     padding: 0 24px;
@@ -210,6 +228,22 @@
 
   .c-wrap-3 {
     padding: 0 20px;
+  }
+
+  .background-other {
+    background-position: center;
+    background-image: url("@assets/images/backgrounds/other-bg-m.png");
+    background-image:
+      -webkit-image-set(
+        url("@assets/images/backgrounds/other-bg-d.png") 1x,
+        url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
+      );
+    background-image:
+      image-set(
+        url("@assets/images/backgrounds/other-bg-d.png") 1x,
+        url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
+      );
+    background-size: auto;
   }
 }
 
@@ -230,5 +264,11 @@
 @media (min-width: 1440px) {
   .c-wrap {
     padding: 0 55px;
+  }
+}
+
+@media (min-width: 2050px) {
+  .background-other {
+    background-size: contain;
   }
 }

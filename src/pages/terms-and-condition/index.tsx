@@ -5,7 +5,7 @@ import { Link } from "@components";
 
 export const TermsAndCondition = () => {
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>Terms and conditions</title>
       </Helmet>
@@ -349,6 +349,6 @@ export const TermsAndCondition = () => {
           <p>THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY</p>
         </Box>
       </div>
-    </>
+    </div>
   );
 };

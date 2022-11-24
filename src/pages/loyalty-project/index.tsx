@@ -105,48 +105,50 @@ export const LoyaltyProject = () => {
   }, [isWalletConnected]);
 
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>AlphaLoyalty</title>
       </Helmet>
 
-      { !isLoaded ? (
-        <Loader />
-      ) : (
-        <>
-          { projectData && (
-            <Box
-              className={ classnames(st.container) }
-              sx={ { flexDirection: "column" } }
-              mt={ 5 }
-              mb={ 5 }
-            >
-              <div className={ st.header }>
-                <Header projectData={ projectData }/>
-              </div>
+      <Box
+        className={ classnames(st.container) }
+        sx={ { flexDirection: "column" } }
+        mt={ 5 }
+        mb={ 5 }
+      >
+        { !isLoaded ? (
+          <Loader />
+        ) : (
+          <>
+            { projectData && (
+              <>
+                <div className={ st.header }>
+                  <Header projectData={ projectData }/>
+                </div>
 
-              <Box className={ classnames( st.sticky ) }>
-                <StickyMenu
-                  projectData={ projectData }
-                  localPoints={ localPoints }
-                />
-              </Box>
+                <Box className={ classnames( st.sticky ) }>
+                  <StickyMenu
+                    projectData={ projectData }
+                    localPoints={ localPoints }
+                  />
+                </Box>
 
-              <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
-                <Tasks
-                  projectData={ projectData }
-                  localTasksData={ localTasksData }
-                  localPoints={ localPoints }
-                  projectSoonStatus={ projectSoonStatus }
-                  projectExpiredStatus={ projectExpiredStatus }
-                  setLocalTasksData={ setLocalTasksData }
-                  setLocalPoints={ setLocalPoints }
-                />
-              </Box>
-            </Box>
-          ) }
-        </>
-      ) }
-    </>
+                <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
+                  <Tasks
+                    projectData={ projectData }
+                    localTasksData={ localTasksData }
+                    localPoints={ localPoints }
+                    projectSoonStatus={ projectSoonStatus }
+                    projectExpiredStatus={ projectExpiredStatus }
+                    setLocalTasksData={ setLocalTasksData }
+                    setLocalPoints={ setLocalPoints }
+                  />
+                </Box>
+              </>
+            ) }
+          </>
+        ) }
+      </Box>
+    </div>
   );
 };
