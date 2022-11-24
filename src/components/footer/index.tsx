@@ -16,7 +16,7 @@ const SOCIAL_MEDIA_LINKS = {
   discord: "https://go.alphaguilty.io/discord",
   twitter: "https://go.alphaguilty.io/twitter",
   medium: "https://go.alphaguilty.io/medium",
-  tiktok: "https://www.tiktok.com/@alphaguilty",
+  tiktok: "https://go.alphaguilty.io/tiktok",
 };
 
 import st from "./footer.module.css";
