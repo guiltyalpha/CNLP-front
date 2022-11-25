@@ -61,16 +61,17 @@
         url("@assets/images/home-page/hero-d.png") 1x,
         url("@assets/images/home-page/hero-d-2x.png") 2x
       );
-    background-position: right;
+    background-position: center right -135px;
   }
 }
 
 @media (min-width: 768px) {
   .decor {
     width: calc(100% + 48px);
-    height: 819px;
-    margin: -60px -24px -230px;
+    height: 890px;
+    margin: -60px -24px -310px;
     background-size: auto;
+    background-position: center right 16%;
   }
 }
 
@@ -88,8 +89,8 @@
     position: absolute;
     top: 0;
     right: 0;
-    height: 884px;
-    background-position: top 60px right 30%;
+    height: 920px;
+    background-position: top 60px right 45%;
   }
 
   .buttons {
@@ -103,7 +104,7 @@
 
 @media (min-width: 1600px) {
   .wrapper {
-    max-width: 1600px;
+    /* max-width: 1900px; */
     margin-right: auto;
     margin-left: auto;
   }
