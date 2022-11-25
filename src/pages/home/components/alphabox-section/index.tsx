@@ -7,7 +7,7 @@ export const AlphaBox = () => {
   return (
     <Box
       className={ classnames(st.container) }
-      mb={ { xs: 6, sm: 18 } }
+      mb={ { xs: 6, sm: 18, md: 30.5 } }
     >
       <div className={ classnames(st.cont, "c-wrap") }>
         <div className={ st.content }>
