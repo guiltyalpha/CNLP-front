@@ -15,14 +15,14 @@ export const AlphaLoyalty = () => {
         <Box
           className={ classnames(st.title, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
           component="h3"
-          mb={ { xs: 3, sm: 4 } }
+          mb={ { xs: 2 } }
         >Earn crypto with AlphaLoyalty</Box>
 
         <div className={ st.decor }></div>
 
 
-        <p className={ classnames(st.text, "c-font-16-22 c-font-color-3") }>$0 investment required.</p>
-        <p className={ classnames(st.text, "c-font-16-22 c-font-color") }>Just sign up for our projects, complete tasks, and earn rewards!</p>
+        <p className={ classnames(st.text, "c-font-16-22 c-sm-font-20-24 c-font-color-3") }>$0 investment required.</p>
+        <p className={ classnames(st.text, "c-font-16-22 c-sm-font-20-24 c-font-color") }>Just sign up for our projects, complete tasks, and earn rewards!</p>
 
         <Button
           className={ st.button }

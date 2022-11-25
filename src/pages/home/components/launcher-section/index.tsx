@@ -16,7 +16,7 @@ export const Launcher = () => {
           <Box
             className={ classnames(st.title, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
             component="h3"
-            mb={ { xs: 3, sm: 4 } }
+            mb={ { xs: 3, sm: 4, md: 2 } }
           >Guaranteed & lottery-free allocations for real users</Box>
 
           <div className={ st.decor }></div>

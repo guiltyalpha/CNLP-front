@@ -17,7 +17,7 @@ export const LaunchBlockchain = () => {
           <Box
             className={ classnames(st.title, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
             component="h3"
-            mb={ 1.5 }
+            mb={ { xs: 0, md: 2 } }
           >Launch blockchain startup or presale from scratch</Box>
 
           <div className={ st.decor }></div>

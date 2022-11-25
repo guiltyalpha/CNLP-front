@@ -14,7 +14,7 @@ export const AlphaBox = () => {
           <Box
             className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
             component="h3"
-            mb={ 1.5 }
+            mb={ { xs: 0, md: 2 } }
           >Earn more in 1 presale</Box>
 
           <div className={ st.decor }></div>
