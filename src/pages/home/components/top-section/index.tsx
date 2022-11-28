@@ -46,9 +46,9 @@ export const TopSection = () => {
             <Button
               className={ st.button }
               style="colorfull"
-              href="https://go.alphaguilty.io/getintouch"
-              target="_blank"
-            >Accelerator</Button>
+              href="/loyalty"
+              target="_self"
+            >AlphaLoyalty</Button>
           </div>
         </Box>
       </Box>
