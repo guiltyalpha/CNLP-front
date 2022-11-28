@@ -12,6 +12,7 @@ import st from "../tasks.module.css";
 
 type Props = {
   data: any
+  type: "primary" | "sequence"
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -29,9 +30,9 @@ const icons = {
 //roleDiscord
 // {
 //   "title": "Role discord",
-//   "points": 500,
+//   "points": 10,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-21T10:40:21.693Z",
+//   "endAt": "2022-12-21T10:40:21.693Z",
 //   "type": "roleDiscord",
 //   "serverId": "1011642101152362586",
 //   "roleId": "1021684915760287784",
@@ -41,6 +42,7 @@ const icons = {
 
 export const SocialTaskDiscordRole = ({
   data,
+  type,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -110,6 +112,14 @@ export const SocialTaskDiscordRole = ({
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
+    if(data.status === "done") {
+      return false;
+    }
+
+    if(data.status === "expired") {
+      return false;
+    }
+
     if(projectSoonStatus) {
       return true;
     }
@@ -353,10 +363,7 @@ export const SocialTaskDiscordRole = ({
             </div>
           ) }
 
-          <Box
-            className={ classnames( st.left ) }
-            mb={ { xs: 2, md: 0 } }
-          >
+          <Box className={ classnames( st.left ) }>
             <div>
               <div className={ classnames( st.score, st["score-social"] ) }>
                 <div className={ st["icon-wrapper"] }>
@@ -375,10 +382,11 @@ export const SocialTaskDiscordRole = ({
                 ) }
 
                 { (status === "done" || status === "expired") && (
-                  <Box ml={ 1 }>
-                    <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                    <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
-                  </Box>
+                  <Box
+                    className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
+                    component="p"
+                    ml={ 1 }
+                  >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
                 ) }
               </div>
 
@@ -404,7 +412,11 @@ export const SocialTaskDiscordRole = ({
                 ) }
 
                 { (status === "done" || status === "expired") && (
-                  <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                  <Box
+                    className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                    mt={ 1 }
+                    component="p"
+                  >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }tkn</Box>
                 ) }
               </Box>
             </div>
@@ -465,3 +477,7 @@ export const SocialTaskDiscordRole = ({
     </>
   );
 };
+
+SocialTaskDiscordRole.defaultProps = {
+  type: "primary",
+} as Partial<Props>;
