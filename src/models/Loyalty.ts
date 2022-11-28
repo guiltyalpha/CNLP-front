@@ -1,4 +1,4 @@
-export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner" | "multipleSuggestion" | "medium" | "joinTelegram" | "checkSpaceTwitter";
+export type TLoyaltyTaskType = "fulfilled" | "visitLink" | "referralLink"  | "suggestion" | "followTwitter" | "mentionTwitter" | "tweetTwitter" | "reTweetTwitter" | "joinDiscord" | "roleDiscord" | "email" | "reTweetQuoteTwitter" | "partner" | "multipleSuggestion" | "medium" | "joinTelegram" | "checkSpaceTwitter" | "sequence";
 export type TLoyaltyTaskTitle = "Quest" | "Visit site" | "Refer friend" | "Suggestions" | "Social interaction" | "Partner";
 export type TTabs = "Tasks" | "Scoreboard";
 export type TStatus = "active" | "done" | "expired" | "pre-done" | "additionalProgram" | "multipleDone";
@@ -42,7 +42,10 @@ export interface ILoyaltyTask {
     suggestions?: ILoyaltyMultipleSuggestion[]
     status?: boolean | string
     inviteLink?: string
+    attempts?: number
   },
+  tasks: ILoyaltyTask[]
+  "multipleStatus": "active" | "done"
 }
 
 export enum ELoyaltyTaskTitle {

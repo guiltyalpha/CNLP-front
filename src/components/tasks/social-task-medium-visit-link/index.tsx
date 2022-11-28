@@ -12,6 +12,7 @@ import st from "../tasks.module.css";
 
 type Props = {
   data: ILoyaltyTask
+  type: "primary" | "sequence"
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -28,10 +29,10 @@ const icons = {
 
 //medium
 // {
-//   "title": "Visit Goolge.com and get 5 points",
+//   "title": "Medium task",
 //   "points": 5,
 //   "startAt": "2022-09-15T14:47:11.394Z",
-//   "endAt": "2022-09-15T14:47:11.394Z",
+//   "endAt": "2022-12-15T14:47:11.394Z",
 //   "type": "medium",
 //   "link": "https://goolge.com",
 //   "description": "Test description"
@@ -39,6 +40,7 @@ const icons = {
 
 export const SocialTaskMediumVisitLink = ({
   data,
+  type,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -87,6 +89,14 @@ export const SocialTaskMediumVisitLink = ({
   }, [isDone]);
 
   const showTimer = useMemo(() => {
+    if(data.status === "done") {
+      return false;
+    }
+
+    if(data.status === "expired") {
+      return false;
+    }
+
     if(projectSoonStatus) {
       return true;
     }
@@ -188,10 +198,7 @@ export const SocialTaskMediumVisitLink = ({
       followCursor
     >
       <section className={ classnames(st.wrapper, st["wrapper-social"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
-        <Box
-          className={ classnames( st.left ) }
-          mb={ { xs: 2, md: 0 } }
-        >
+        <Box className={ classnames( st.left ) }>
           <div>
             <div className={ classnames( st.score, st["score-social"] ) }>
               <div className={ st["icon-wrapper"] }>
@@ -210,10 +217,11 @@ export const SocialTaskMediumVisitLink = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <Box ml={ 1 }>
-                  <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                  <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
-                </Box>
+                <Box
+                  className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
+                  component="p"
+                  ml={ 1 }
+                >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
               ) }
             </div>
 
@@ -239,7 +247,11 @@ export const SocialTaskMediumVisitLink = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                <Box
+                  className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                  mt={ 1 }
+                  component="p"
+                >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }tkn</Box>
               ) }
             </Box>
           </div>
@@ -287,3 +299,7 @@ export const SocialTaskMediumVisitLink = ({
     </Tooltip>
   );
 };
+
+SocialTaskMediumVisitLink.defaultProps = {
+  type: "primary",
+} as Partial<Props>;

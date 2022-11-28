@@ -18,6 +18,7 @@ interface FormFields {
 
 type Props = {
   data: any
+  type: "primary" | "sequence"
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -36,14 +37,15 @@ const icons = {
 // {
 //   "title": "Email task",
 //   "description": "Email desc?",
-//   "points": 500,
+//   "points": 35,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-11-15T10:40:21.693Z",
+//   "endAt": "2022-12-15T10:40:21.693Z",
 //   "type": "email"
 // }
 
 export const SuggestionsMinTask = ({
   data,
+  type,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -72,6 +74,14 @@ export const SuggestionsMinTask = ({
   }, [isWalletConnected, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
+    if(data.status === "done") {
+      return false;
+    }
+
+    if(data.status === "expired") {
+      return false;
+    }
+
     if(projectSoonStatus) {
       return true;
     }
@@ -217,10 +227,7 @@ export const SuggestionsMinTask = ({
       followCursor
     >
       <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
-        <Box
-          className={ classnames( st.left ) }
-          mb={ { xs: 2, md: 0 } }
-        >
+        <Box className={ classnames( st.left ) }>
           <div>
             <div className={ classnames( st.score, st["score-suggestion"] ) }>
               <div className={ st["icon-wrapper"] }>
@@ -240,10 +247,11 @@ export const SuggestionsMinTask = ({
                 ) }
 
                 { (status === "done" || status === "expired") && (
-                  <Box ml={ 1 }>
-                    <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                    <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
-                  </Box>
+                  <Box
+                    className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
+                    component="p"
+                    ml={ 1 }
+                  >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
                 ) }
               </div>
             </div>
@@ -270,7 +278,11 @@ export const SuggestionsMinTask = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                <Box
+                  className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                  mt={ 1 }
+                  component="p"
+                >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }tkn</Box>
               ) }
             </Box>
           </div>
@@ -331,3 +343,7 @@ export const SuggestionsMinTask = ({
     </Tooltip>
   );
 };
+
+SuggestionsMinTask.defaultProps = {
+  type: "primary",
+} as Partial<Props>;
