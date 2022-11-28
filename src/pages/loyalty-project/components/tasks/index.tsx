@@ -67,7 +67,7 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active" ) {
+      if(task.status === "active" || task.status === "additionalProgram" ) {
         if(task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {

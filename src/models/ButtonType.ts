@@ -47,6 +47,8 @@ export const BtnTypes: any = {
     color: "#87f696",
     background: "transparent",
     borderColor: "#87f696",
+    fontSize: "20px",
+    lineHeight: "24px",
     ":hover": {
       background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
     },

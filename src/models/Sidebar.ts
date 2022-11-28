@@ -80,6 +80,14 @@ export const MENU: IMenuItem[] = [
         status: "active",
         closeMenu: true,
       },
+      {
+        id: 5,
+        path: "https://go.alphaguilty.io/tiktok",
+        title: "TikTok",
+        type: "redirect",
+        status: "active",
+        closeMenu: true,
+      },
     ],
   },
   {

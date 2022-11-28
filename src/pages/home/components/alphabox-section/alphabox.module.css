@@ -6,8 +6,8 @@
 
 .decor {
   width: calc(100% + 32px);
-  height: 425px;
-  margin: -20px -16px -15px;
+  height: 525px;
+  margin: -20px -16px -115px;
   display: inline-block;
   background-image: url("@assets/images/home-page/box-m.png");
   background-image:

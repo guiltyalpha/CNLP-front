@@ -201,6 +201,7 @@
 
 .background-other {
   flex: 1;
+  display: flex;
   background-image: url("@assets/images/backgrounds/other-bg-m.png");
   background-image:
     -webkit-image-set(
@@ -214,7 +215,7 @@
     );
   background-repeat: repeat-y;
   background-position: center;
-  background-size: contain;
+  background-size: cover;
 }
 
 @media (min-width: 768px) {
