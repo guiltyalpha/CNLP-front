@@ -60,7 +60,7 @@ export const Home = () => {
   return (
     <>
       <Helmet>
-        <title>Home</title>
+        <title>Multichain Ecosystem for Boosting Crypto Portfolio</title>
       </Helmet>
 
       <div className={ st.wrapper }>
