@@ -214,7 +214,7 @@ export const Dashboard = () => {
     }
 
     if(isMobile) {
-      connectWalletF(networks[0].chainId, "Metamask");
+      connectWalletF(networks[0].chainId, "WalletConnect");
 
       return;
     }
