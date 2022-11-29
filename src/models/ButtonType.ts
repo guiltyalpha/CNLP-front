@@ -45,7 +45,7 @@ export const BtnTypes: any = {
   },
   colorfull: {
     color: "#87f696",
-    background: "rgb(0 0 0 / 15%)",
+    background: "rgb(0 0 0 / 20%)",
     borderColor: "#87f696",
     fontSize: "16px",
     lineHeight: "22px",
