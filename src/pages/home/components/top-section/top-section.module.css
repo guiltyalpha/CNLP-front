@@ -71,7 +71,7 @@
     height: 890px;
     margin: -60px -24px -310px;
     background-size: auto;
-    background-position: center right 16%;
+    background-position: center right 28%;
   }
 }
 
@@ -90,7 +90,8 @@
     top: 0;
     right: 0;
     height: 920px;
-    background-position: top 60px right 45%;
+    margin-left: 50px;
+    background-position: top 60px left calc(50% + 200px);
   }
 
   .buttons {
@@ -99,13 +100,7 @@
 
   .button {
     max-width: 240px;
-  }
-}
-
-@media (min-width: 1600px) {
-  .wrapper {
-    /* max-width: 1900px; */
-    margin-right: auto;
-    margin-left: auto;
+    font-size: 20px !important;
+    line-height: 24px !important;
   }
 }

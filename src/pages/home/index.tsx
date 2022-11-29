@@ -17,8 +17,6 @@ import { AlphaBox } from "./components/alphabox-section";
 import { Partners } from "./components/partners";
 import { ApplySection } from "./components/apply-section";
 
-import st from "./home.module.css";
-
 export const Home = () => {
   const componentMounted = useRef(true);
 
@@ -58,34 +56,32 @@ export const Home = () => {
   }, []);
 
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>Multichain Ecosystem for Boosting Crypto Portfolio</title>
       </Helmet>
 
-      <div className={ st.wrapper }>
-        { !isLoaded ? (
-          <Loader />
-        ) : (
-          <>
-            <TopSection/>
+      { !isLoaded ? (
+        <Loader />
+      ) : (
+        <>
+          <TopSection/>
 
-            <Ecosystem />
+          <Ecosystem />
 
-            <Launcher />
+          <Launcher />
 
-            <AlphaLoyalty />
+          <AlphaLoyalty />
 
-            <LaunchBlockchain />
+          <LaunchBlockchain />
 
-            <AlphaBox />
+          <AlphaBox />
 
-            { partners && partners.length > 0 && <Partners partners={ partners } /> }
+          { partners && partners.length > 0 && <Partners partners={ partners } /> }
 
-            <ApplySection />
-          </>
-        ) }
-      </div>
-    </>
+          <ApplySection />
+        </>
+      ) }
+    </div>
   );
 };
