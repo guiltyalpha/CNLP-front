@@ -1,0 +1,11 @@
+.tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .tasks {
+    margin: 0;
+  }
+}

@@ -221,7 +221,7 @@ export const Loyalty = () => {
   }, []);
 
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>AlphaLoyalty</title>
       </Helmet>
@@ -265,6 +265,6 @@ export const Loyalty = () => {
           </Box>
         </>
       ) }
-    </>
+    </div>
   );
 };

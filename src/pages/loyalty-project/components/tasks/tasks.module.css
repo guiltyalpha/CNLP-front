@@ -1,9 +1,3 @@
-.tasks {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
 .filter-wrapper {
   position: relative;
   height: 40px;
@@ -50,10 +44,4 @@
   color: var(--filter-active-item-text-color);
   background-color: var(--filter-active-item-background-color);
   cursor: initial;
-}
-
-@media (min-width: 768px) {
-  .tasks {
-    margin: 0;
-  }
 }

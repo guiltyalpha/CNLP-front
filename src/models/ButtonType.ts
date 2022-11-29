@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
+export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
 
 export const BtnSizes: any = {
   small: {
@@ -33,8 +33,33 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-primary-focus-background-color)",
+    },
+    ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
+    },
+    "&:disabled": {
+      background: "var(--button-primary-disabled-background-color)",
+      cursor: "not-allowed",
+    },
+  },
+  colorfull: {
+    color: "#87f696",
+    background: "rgb(0 0 0 / 15%)",
+    borderColor: "#87f696",
+    fontSize: "16px",
+    lineHeight: "22px",
+    ":hover": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    },
+    ":active": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    },
+    ":visited": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    },
+    ":focus": {
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
@@ -60,8 +85,6 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-secondary-focus-background-color)",
-      outline: "2px solid var(--button-primary-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
@@ -87,8 +110,6 @@ export const BtnTypes: any = {
     ":focus": {
       borderColor: "var(--button-ghost-focus-border-color)",
       background: "var(--button-ghost-focus-background-color)",
-      outline: "2px solid var(--button-primary-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
@@ -138,8 +159,6 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-wprimary-focus-background-color)",
-      outline: "2px solid var(--button-wprimary-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-wprimary-border-color)",
@@ -164,8 +183,6 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-checked-focus-background-color)",
-      outline: "2px solid var(--button-checked-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-checked-border-color)",
@@ -191,8 +208,6 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-error-focus-background-color)",
-      outline: "2px solid var(--button-error-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-error-border-color)",
@@ -245,8 +260,6 @@ export const BtnTypes: any = {
     },
     ":focus": {
       background: "var(--button-task-focus-background-color)",
-      outline: "2px solid var(--button-task-hover-background-color)",
-      outlineOffset: "2px",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-task-border-color)",

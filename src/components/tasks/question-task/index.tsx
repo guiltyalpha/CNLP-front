@@ -18,6 +18,7 @@ interface FormFields {
 
 type Props = {
   data: any
+  type: "primary" | "sequence"
   localTasksData: ILoyaltyTask[]
   localPoints: ILoyaltyTaskPoints
   projectSoonStatus: boolean
@@ -34,17 +35,18 @@ const icons = {
 
 //fullfield
 // {
-//   "title": "Fulfilled task",
+//   "title": "Question task",
 //   "description": "test task",
-//   "points": 500,
+//   "points": 10,
 //   "startAt": "2022-07-05T10:44:21.693Z",
-//   "endAt": "2022-09-15T10:40:21.693Z",
+//   "endAt": "2022-12-15T10:40:21.693Z",
 //   "type": "fulfilled",
 //   "answers": ["test1", "test2"]
 // }
 
 export const QuestionTask = ({
   data,
+  type,
   localTasksData,
   localPoints,
   projectSoonStatus,
@@ -74,6 +76,14 @@ export const QuestionTask = ({
   }, [isWalletConnected, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
+    if(data.status === "done") {
+      return false;
+    }
+
+    if(data.status === "expired") {
+      return false;
+    }
+
     if(projectSoonStatus) {
       return true;
     }
@@ -232,10 +242,7 @@ export const QuestionTask = ({
           </div>
         ) }
 
-        <Box
-          className={ classnames( st.left ) }
-          mb={ { xs: 2, md: 0 } }
-        >
+        <Box className={ classnames( st.left ) }>
           <div>
             <div className={ classnames( st.score, st["score-question"] ) }>
               <div className={ st["icon-wrapper"] }>
@@ -255,10 +262,11 @@ export const QuestionTask = ({
                 ) }
 
                 { (status === "done" || status === "expired") && (
-                  <Box ml={ 1 }>
-                    <p className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color">{ status === "done" ? "DONE!" : "EXPIRED" }</p>
-                    <p className={ classnames(st["point-mobile"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
-                  </Box>
+                  <Box
+                    className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
+                    component="p"
+                    ml={ 1 }
+                  >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
                 ) }
               </div>
             </div>
@@ -285,7 +293,11 @@ export const QuestionTask = ({
               ) }
 
               { (status === "done" || status === "expired") && (
-                <p className={ classnames( st["point-desctop"], "c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color") }>{ status === "done" ? "Earned " : "" }{ HelperService.addNumberSeparator(data.points) }tkn</p>
+                <Box
+                  className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                  mt={ 1 }
+                  component="p"
+                >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }tkn</Box>
               ) }
             </Box>
           </div>
@@ -350,3 +362,7 @@ export const QuestionTask = ({
     </Tooltip>
   );
 };
+
+QuestionTask.defaultProps = {
+  type: "primary",
+} as Partial<Props>;
