@@ -45,21 +45,21 @@ export const BtnTypes: any = {
   },
   colorfull: {
     color: "#87f696",
-    background: "transparent",
+    background: "rgb(0 0 0 / 15%)",
     borderColor: "#87f696",
-    fontSize: "20px",
-    lineHeight: "24px",
+    fontSize: "16px",
+    lineHeight: "22px",
     ":hover": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
     },
     ":active": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
     },
     ":visited": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
     },
     ":focus": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 7%) 14.13%, rgb(81 220 94 / 7%) 85.37%)",
+      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
     },
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
