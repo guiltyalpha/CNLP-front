@@ -220,7 +220,7 @@ export const Launcher = () => {
   }, []);
 
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>Launcher</title>
       </Helmet>
@@ -279,6 +279,6 @@ export const Launcher = () => {
       ) : (
         <Loader />
       ) };
-    </>
+    </div>
   );
 };

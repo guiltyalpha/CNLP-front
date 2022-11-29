@@ -39,7 +39,7 @@ export const Item = ({
     >
       <div className={ st.content }>
         <Box
-          className="c-font-32-38 c-fw-500"
+          className="c-font-28-30 c-fw-500"
           mb={ .5 }
         >{ data.title }</Box>
 

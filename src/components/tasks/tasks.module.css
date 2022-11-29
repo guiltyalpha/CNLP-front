@@ -82,9 +82,11 @@
 }
 
 .left {
-  padding: 16px 16px 0;
+  margin: 0 16px 16px;
+  padding: 16px 0;
   display: flex;
   justify-content: space-between;
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 
 .score {
@@ -206,10 +208,6 @@
   color: var(--tasks-discord-icon-color);
 }
 
-.point-desctop {
-  display: none;
-}
-
 .button100 {
   width: 100%;
 }
@@ -296,7 +294,8 @@
 
   .content {
     flex: 1;
-    padding: 16px;
+    margin: 16px 0;
+    padding: 0 16px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -322,9 +321,11 @@
 
   .left {
     width: 188px;
+    margin: 0;
     padding: 16px;
     flex-direction: column;
     justify-content: flex-start;
+    border-bottom: none;
   }
 
   .left-footer {
@@ -338,14 +339,6 @@
 
   .progress {
     order: 1;
-  }
-
-  .point-mobile {
-    display: none;
-  }
-
-  .point-desctop {
-    display: block;
   }
 
   .button100 {

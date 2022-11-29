@@ -214,7 +214,7 @@ export const Dashboard = () => {
     }
 
     if(isMobile) {
-      connectWalletF(networks[0].chainId, "Metamask");
+      connectWalletF(networks[0].chainId, "WalletConnect");
 
       return;
     }
@@ -257,7 +257,7 @@ export const Dashboard = () => {
   }, [isWalletConnected]);
 
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>Dashboard</title>
       </Helmet>
@@ -303,6 +303,6 @@ export const Dashboard = () => {
           onClick={ connectWallet }
         />
       ) }
-    </>
+    </div>
   );
 };

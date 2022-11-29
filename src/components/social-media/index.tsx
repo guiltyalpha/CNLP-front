@@ -18,6 +18,7 @@ type Props = {
   medium?: string | null,
   github?: string | null,
   linkedin?: string | null,
+  tiktok?: string | null,
 }
 
 export const SocialMedia = ({
@@ -33,6 +34,7 @@ export const SocialMedia = ({
   medium,
   github,
   linkedin,
+  tiktok,
 }: Props) => {
   const classes = classnames(st["social-network"], "c-flex");
 
@@ -210,6 +212,23 @@ export const SocialMedia = ({
               height={ size }
               width={ +size + 8 }
               name="medium"
+            />
+          </a>
+        </li>
+      ) }
+
+      { tiktok && (
+        <li>
+          <a
+            href={ tiktok }
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Icon
+              className="c-vertical-middle"
+              height={ size }
+              width={ +size + 8 }
+              name="tiktok"
             />
           </a>
         </li>

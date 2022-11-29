@@ -1,45 +1,64 @@
-.container {
-  position: relative;
-}
-
-.image {
-  margin: -40px -16px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
-
-.image picture {
-  object-fit: cover;
-  display: block;
-}
-
+/* stylelint-disable value-no-vendor-prefix */
 .button {
   width: 100%;
+  margin-top: 24px;
 }
 
-.content {
-  position: relative;
-  z-index: 1;
+.decor {
+  width: calc(100% + 32px);
+  height: 525px;
+  margin: -20px -16px -115px;
+  display: inline-block;
+  background-image: url("@assets/images/home-page/box-m.png");
+  background-image:
+    -webkit-image-set(
+      url("@assets/images/home-page/box-m.png") 1x,
+      url("@assets/images/home-page/box-m-2x.png") 2x
+    );
+  background-image:
+    image-set(
+      url("@assets/images/home-page/box-m.png") 1x,
+      url("@assets/images/home-page/box-m-2x.png") 2x
+    );
+  background-repeat: no-repeat;
+  background-position: top 0 right 38%;
+  background-size: cover;
+}
+
+.text {
+  margin-top: -40px;
+}
+
+@media (min-width: 360px) {
+  .decor {
+    background-size: auto;
+  }
+}
+
+@media (min-width: 500px) {
+  .decor {
+    background-position: top 0 center;
+  }
 }
 
 @media (min-width: 768px) {
   .content {
-    width: 60%;
-    max-width: 550px;
-    z-index: 1;
+    text-align: center;
   }
 
-  .image {
-    position: absolute;
-    top: -190px;
-    right: 0;
-    margin: 0;
-  }
-
-  .image picture {
-    transform: translate(18%, 0);
+  .decor {
+    height: 671px;
+    background-image: url("@assets/images/home-page/box-d.png");
+    background-image:
+      -webkit-image-set(
+        url("@assets/images/home-page/box-d.png") 1x,
+        url("@assets/images/home-page/box-d-2x.png") 2x
+      );
+    background-image:
+      image-set(
+        url("@assets/images/home-page/box-d.png") 1x,
+        url("@assets/images/home-page/box-d-2x.png") 2x
+      );
   }
 
   .button {
@@ -47,12 +66,31 @@
   }
 }
 
-@media (min-width: 1440px) {
-  .image picture {
-    transform: translate(0, 0);
+@media (min-width: 1024px) {
+  .content {
+    max-width: 536px;
+    text-align: left;
   }
 
-  .image {
-    right: calc(100% - 60% - 470px);
+  .cont {
+    position: relative;
+  }
+
+  .text {
+    margin-top: 0;
+  }
+
+  .decor {
+    position: absolute;
+    top: -160px;
+    right: 0;
+    background-position: top 0 right;
+  }
+
+  .title,
+  .text,
+  .button {
+    position: relative;
+    z-index: 1;
   }
 }

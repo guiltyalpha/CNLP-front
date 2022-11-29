@@ -5,7 +5,7 @@ import { Link } from "@components";
 
 export const PrivacyPolicy = () => {
   return (
-    <>
+    <div className="background-other">
       <Helmet>
         <title>Privacy policy</title>
       </Helmet>
@@ -284,6 +284,6 @@ export const PrivacyPolicy = () => {
           <Link href="https://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link> may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at <Link href="https://alphaguilty.io/" target="_blank" rel="noreferrer" underline="hover">alphaguilty.io</Link> and the changes will take effect at the time of publishing. You should review this privacy policy regularly and remain familiar with its terms.
         </Box>
       </div>
-    </>
+    </div>
   );
 };

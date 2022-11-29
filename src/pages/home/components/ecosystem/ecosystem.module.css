@@ -1,5 +1,9 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 /* stylelint-disable selector-class-pattern */
+.wrapper {
+  position: relative;
+  z-index: 3;
+}
 
 .list {
   position: relative;
@@ -83,27 +87,35 @@
 }
 
 .item-1 {
-  background: linear-gradient(101.7deg, #472f72 8.58%, #395375 99.16%);
+  background: linear-gradient(259.12deg, #6568b7 8.06%, #8465b7 91.94%);
 }
 
 .item-2 {
-  background: linear-gradient(98.99deg, #3b5175 6.83%, #377383 94.93%);
+  background: linear-gradient(262.99deg, #6595b7 5.48%, #6568b7 94.52%);
 }
 
 .item-3 {
-  background: linear-gradient(98.14deg, #387483 7.03%, #54ab8e 95.97%);
+  background: linear-gradient(260.64deg, #65b7a3 7.07%, #6595b7 92.93%);
 }
 
 .item-4 {
-  background: linear-gradient(97.53deg, #55ab8e 6.37%, #659a61 95.95%);
+  background: linear-gradient(275.42deg, #65b77c 4.33%, #65b7a4 95.67%);
 }
 
 .item-5 {
-  background: linear-gradient(101.75deg, #669b62 8.61%, #97b050 94.3%);
+  background: linear-gradient(259.12deg, #7fb765 8.06%, #65b77c 91.94%);
 }
 
 .item-6 {
-  background: linear-gradient(101.63deg, #96af50 15.39%, #dca278 129.15%);
+  background: linear-gradient(262.99deg, #a7b765 5.48%, #80b765 93.59%);
+}
+
+.item-7 {
+  background: linear-gradient(260.64deg, #b7aa65 7.07%, #a7b765 92.93%);
+}
+
+.item-8 {
+  background: linear-gradient(275.42deg, #b78765 4.33%, #b7aa65 95.67%);
 }
 
 @media (min-width: 768px) {
@@ -118,52 +130,68 @@
   }
 
   .item-1 {
-    background: linear-gradient(211.48deg, #9ea24e 0%, #8ba054 22.8%, #488b6e 71.16%);
+    background: linear-gradient(23.96deg, #3e7c9f 15.38%, #6b65b7 84.62%);
   }
 
   .item-2 {
-    background: linear-gradient(155.78deg, #9da24d 14.24%, #519a6a 92.2%);
+    background: linear-gradient(16.83deg, #3e7c9f 11.61%, #6b65b7 88.39%);
   }
 
   .item-3 {
-    background: linear-gradient(217.84deg, #4d946c 0%, #3d7673 32.45%, #365e78 78.14%);
+    background: linear-gradient(.87deg, #43a783 .75%, #407ca0 98.23%);
   }
 
   .item-4 {
-    background: linear-gradient(183.77deg, #5e9c66 3.8%, #539a6a 24.45%, #336478 97.89%);
+    background: linear-gradient(359.8deg, #43a783 .18%, #407ca0 98.79%);
   }
 
   .item-5 {
-    background: linear-gradient(222.26deg, #3c6c75 5.11%, #355d77 30.19%, #473174 85.34%);
+    background: linear-gradient(342.12deg, #8da743 12.19%, #43a783 87.81%);
   }
 
   .item-6 {
-    background: linear-gradient(183.77deg, #346578 3.8%, #3a5076 69.84%, #433b75 97.89%);
+    background: linear-gradient(328.51deg, #8da743 19%, #43a783 81%);
+  }
+
+  .item-7 {
+    background: linear-gradient(.32deg, #f9b361 .28%, #8aa746 99.72%);
+  }
+
+  .item-8 {
+    background: linear-gradient(.31deg, #f9b361 .27%, #8aa746 99.73%);
   }
 }
 
 @media (min-width: 1024px) {
   .item-1 {
-    background: linear-gradient(304.12deg, #355d77 0%, #473174 100%);
+    background: linear-gradient(259.12deg, #3e7c9f 8.06%, #6b65b7 91.94%);
   }
 
   .item-2 {
-    background: linear-gradient(286.22deg, #4d946c -2.58%, #3d7673 42.93%, #385677 87.46%);
+    background: linear-gradient(262.99deg, #43a783 6.1%, #407ca0 94.21%);
   }
 
   .item-3 {
-    background: linear-gradient(294.22deg, #8ba054 0%, #488b6e 89.57%);
+    background: linear-gradient(260.64deg, #8da743 4.76%, #43a783 90.61%);
   }
 
   .item-4 {
-    background: linear-gradient(97.36deg, #433b75 -2.63%, #3a5076 37.32%, #346578 96.49%);
+    background: linear-gradient(275.42deg, #f9b361 3.74%, #8aa746 95.08%);
   }
 
   .item-5 {
-    background: linear-gradient(271.57deg, #539a6a 1.62%, #336478 99.05%);
+    background: linear-gradient(259.12deg, #3e7c9f 8.06%, #6b65b7 91.94%);
   }
 
   .item-6 {
-    background: linear-gradient(257.99deg, #9da24d 4.51%, #519a6a 88.39%);
+    background: linear-gradient(262.99deg, #43a783 6.1%, #407ca0 94.21%);
+  }
+
+  .item-7 {
+    background: linear-gradient(260.64deg, #8da743 4.76%, #43a783 90.61%);
+  }
+
+  .item-8 {
+    background: linear-gradient(275.42deg, #f9b361 3.74%, #8aa746 95.08%);
   }
 }

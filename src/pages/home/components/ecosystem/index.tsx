@@ -12,7 +12,7 @@ import st from "./ecosystem.module.css";
 export const Ecosystem = () => {
   return (
     <Box
-      className="c-wrap"
+      className={ classnames(st.wrapper, "c-wrap") }
       mb={ { xs: 6, sm: 12.5 } }
       pr={ { xs: 0, sm: 3, xl: 6.87 } }
     >
