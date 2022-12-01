@@ -1,9 +1,24 @@
+import { useEffect } from "react";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
 import { Link } from "@components";
+import { AppContext } from "@context";
 
 export const PrivacyPolicy = () => {
+  const location = useLocation();
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+
+  useEffect(() => {
+    return () => {
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
+    };
+  }, []);
+
   return (
     <div className="background-other">
       <Helmet>

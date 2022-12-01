@@ -1,10 +1,8 @@
 import OneSignal from "react-onesignal";
-import { useEffect, useRef, useMemo } from "react";
+import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
-import { useAccount } from "wagmi";
-import { v4 as uuidv4 } from "uuid";
-import { DateTime } from "luxon";
+import { useAccount, useConnect } from "wagmi";
 
 import { pageName } from "@services";
 
@@ -33,57 +31,39 @@ import {
   Header,
   Loader,
   Footer,
-  Banner,
   CookiePopup,
   WalletsPopup,
 } from "@components";
 
 import st from "./app.module.css";
 
-let firstTime = true;
-
 export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const { address, connector } = useAccount();
+  const { address, connector, isConnected } = useAccount();
+  const { isError } = useConnect();
 
-  const isInitialLoading = useContextSelector(WagmiContext, state => state.isInitialLoading);
-  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  const isWagmiLoaded = useContextSelector(WagmiContext, state => state.isWagmiLoaded);
+
+  const isAnalyticsDataLoaded = useContextSelector(AnalyticsContext, state => state.isAnalyticsDataLoaded);
+  const userData = useContextSelector(AnalyticsContext, state => state.userData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
-  const setUserIdentify = useContextSelector(AnalyticsContext, state => state.setUserIdentify);
-  const getUserData = useContextSelector(AnalyticsContext, state => state.getUserData);
 
-  const theme = useContextSelector(AppContext, state => state.theme);
-  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const isWalletVerifyClicked = useContextSelector(AppContext, state => state.isWalletVerifyClicked);
+  const isWalletVerifyError = useContextSelector(AppContext, state => state.isWalletVerifyError);
+  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const theme = useContextSelector(AppContext, state => state.theme);
   const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
 
-  const sendAnalityc = async () => {
-    if(!sendAnalyticsData) {
-      return;
-    }
+  useEffect(() => {
+    window.addEventListener("storage", handleStorageChange);
 
-    if(firstTime && getUserData) {
-      const data = await getUserData();
-      const analyticsData = { ...data, type: "Page Visit", currentPageName: pageName(location.pathname) };
-
-      sendAnalyticsData(analyticsData);
-
-      firstTime = false;
-
-      return;
-    }
-
-    sendAnalyticsData({ ...analyticsData, type: "Page Visit", currentPageName: pageName(location.pathname) });
-  };
-
-  const dayX = useMemo(() => {
-    const endDateTimestamp = DateTime.fromISO("2022-09-08");
-    const today = DateTime.now();
-    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
-
-    return dayDifference > 0;
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
   }, []);
 
   useEffect(() => {
@@ -91,15 +71,8 @@ export const App = () => {
   }, [theme]);
 
   useEffect(() => {
-    const cookieAG = localStorage.getItem("cookie-AG");
-
-    if(!cookieAG) {
-      const userId = uuidv4();
-      localStorage.setItem("cookie-AG", userId);
-
-      if(setUserIdentify) {
-        setUserIdentify(userId);
-      }
+    if(!userData) {
+      return;
     }
 
     (async () => {
@@ -107,34 +80,175 @@ export const App = () => {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
         OneSignal.on("subscriptionChange", async (isSubscribed) => {
-          if(isSubscribed && getUserData && sendAnalyticsData) {
-            const data = await getUserData();
+          if(isSubscribed && sendAnalyticsData) {
             const userId = await OneSignal.getUserId();
-            const analyticsData = { ...data, type: "Push Notification Subs", pushNotofocationId: userId };
 
-            sendAnalyticsData(analyticsData);
+            sendAnalyticsData({
+              ...userData,
+              type: "Push Notification Subs",
+              pushNotofocationId: userId || "",
+            });
           }
         });
       }
     })();
-  }, []);
+  }, [userData]);
 
   useEffect(() => {
-    if(scrollTo.current && isInitialLoading) {
+    if(!userData) {
+      return;
+    }
+
+    if(scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded) {
       (scrollTo as any).current(0);
     }
 
-    sendAnalityc();
-  }, [location]);
+    if(sendAnalyticsData
+      && location.pathname !== "/:param"
+      && location.pathname !== "/twitter/callback"
+      && location.pathname !== "/discord/callback"
+      && location.pathname !== "/404"
+    ) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Page Visit",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [location, userData]);
 
   useEffect(() => {
-    if(isWalletConnected && sendAnalyticsData) {
-      const walletAddress = address;
-      const walletType = connector?.name;
-
-      sendAnalyticsData({ ...analyticsData, type: "Wallet Connect", walletAddress, walletType });
+    if(!userData) {
+      return;
     }
-  }, [isWalletConnected]);
+
+    if(isWalletPopupOpen?.status && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isWalletPopupOpen, userData]);
+
+  useEffect(() => {
+    if(!userData) {
+      return;
+    }
+
+    if(isConnected && connector && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Connect done",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isConnected, connector, userData]);
+
+  useEffect(() => {
+    if(!userData) {
+      return;
+    }
+
+    if(isError && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Connect done",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isError, userData]);
+
+  useEffect(() => {
+    if(!userData) {
+      return;
+    }
+
+    if(isWalletVerifyClicked && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Verify click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isWalletVerifyClicked, userData]);
+
+  useEffect(() => {
+    if(!userData) {
+      return;
+    }
+
+    if(isWalletVerifyError && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Verify done",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isWalletVerifyError, userData]);
+
+  useEffect(() => {
+    if(!userData) {
+      return;
+    }
+
+    if(isWalletConnected && sendAnalyticsData) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Verify done",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: isWalletConnected,
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+    }
+  }, [isWalletConnected, userData]);
 
   const handleStorageChange = (e: any) => {
     if(e.key !== "401") {
@@ -146,27 +260,19 @@ export const App = () => {
     }
   };
 
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
-
   return (
     <>
       <Icons />
       <CookiePopup />
 
-      { !isInitialLoading ? (
+      { !isWagmiLoaded || !isAnalyticsDataLoaded ? (
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !isBunnerClosed && dayX && <Banner /> }
           <WalletsPopup />
 
           <Header />
+          {/* <p className="c-font-color">{ prevLocation && prevLocation.current }</p> */}
 
           <div className={ st["content-wrapper"] }>
             { !location.pathname.includes("whitelisting") && <Sidebar /> }

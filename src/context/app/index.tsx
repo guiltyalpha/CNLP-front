@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
 import Countdown from "react-countdown";
@@ -18,6 +18,9 @@ export interface IAppContext {
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
   isWalletHasSignMessage: boolean
+  isWalletVerifyClicked: boolean
+  isWalletVerifyError: boolean
+  prevLocation: React.MutableRefObject<string | null>
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -30,6 +33,7 @@ export interface IAppContext {
 }
 
 export const AppProvider = ({ children }: any) => {
+  const prevLocation = useRef<string | null>(null);
   const { connect, connectors, isError } = useConnect();
   const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
@@ -49,12 +53,16 @@ export const AppProvider = ({ children }: any) => {
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
   const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
+  const [isWalletVerifyClicked, setIsWalletVerifyClicked] = useState<boolean>(false);
+  const [isWalletVerifyError, setIsWalletVerifyError] = useState<boolean>(false);
   const [countDate, setCountDate] = useState<string>("");
 
   const auth = async () => {
     if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
       return;
     }
+
+    setIsWalletVerifyClicked(true);
 
     try {
       const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
@@ -77,10 +85,12 @@ export const AppProvider = ({ children }: any) => {
       setIsWalletHasSignMessage(false);
       setIsWalletConnected(true);
     } catch (error) {
+      setIsWalletVerifyError(true);
       disconnectWallet();
       LoggerService.error("Error during authorization", error);
     } finally {
       setIsWalletConnectLoading(false);
+      setIsWalletVerifyClicked(false);
     }
   };
 
@@ -208,6 +218,9 @@ export const AppProvider = ({ children }: any) => {
     isWalletConnected,
     isWalletConnectLoading,
     isWalletHasSignMessage,
+    isWalletVerifyClicked,
+    isWalletVerifyError,
+    prevLocation,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -221,7 +234,7 @@ export const AppProvider = ({ children }: any) => {
 
   return (
     <>
-      <AppContext.Provider value={ value }>
+      <AppContext.Provider value={ { ...value } }>
         { children }
       </AppContext.Provider>
 

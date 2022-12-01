@@ -16,7 +16,7 @@ import { ApiContext } from "@context";
 export const WagmiContext = createContext<Partial<IWagmiContext>>({});
 
 export interface IWagmiContext {
-  isInitialLoading: boolean
+  isWagmiLoaded: boolean
   networks: INetwork[]
 
   approveToken: (provider: any, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number) => Promise<string | null>
@@ -24,7 +24,7 @@ export interface IWagmiContext {
 }
 
 export const WagmiProvider = ({ children }: any) => {
-  const [isInitialLoading, setIsInitialLoading] = useState<boolean>(false);
+  const [isWagmiLoaded, setIsWagmiLoaded] = useState<boolean>(false);
   const [networks, setNetworks] = useState<INetwork[]>([]);
   const [client, setClient] = useState<any>();
 
@@ -60,7 +60,7 @@ export const WagmiProvider = ({ children }: any) => {
       const { chains, provider, webSocketProvider } = configureChains(
         [...chainsList],
         [
-          infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID }),
+          infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID || "" }),
           jsonRpcProvider({
             priority: 1,
             rpc: (chain) => {
@@ -95,7 +95,7 @@ export const WagmiProvider = ({ children }: any) => {
     } catch (error) {
       LoggerService.error("Networks error", error);
     } finally {
-      setIsInitialLoading(true);
+      setIsWagmiLoaded(true);
     }
   };
 
@@ -149,7 +149,7 @@ export const WagmiProvider = ({ children }: any) => {
   }, []);
 
   const value = {
-    isInitialLoading,
+    isWagmiLoaded,
     networks,
 
     approveToken,
