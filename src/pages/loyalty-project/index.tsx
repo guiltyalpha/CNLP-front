@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
@@ -20,9 +20,11 @@ import st from "./loyalty.module.css";
 export const LoyaltyProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
+  const location = useLocation();
 
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
 
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -98,11 +100,17 @@ export const LoyaltyProject = () => {
 
   useEffect(() => {
     getProjectData();
+  }, [isWalletConnected]);
 
+  useEffect(() => {
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
-  }, [isWalletConnected]);
+  }, [projectData]);
 
   return (
     <div className="background-other">

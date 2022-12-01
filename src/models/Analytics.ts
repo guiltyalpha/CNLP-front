@@ -1,16 +1,21 @@
+type TAnalytics = "Page Visit" | "Connect click - Init" | "Connect done" | "Verify click - Init" | "Verify done" | "Push Notification Subs" | "Email Subscription";
+
 export interface IAnalyticsData {
-  type?: string
-  cookieAG?: string | undefined
-  cookieGA?: string | undefined
-  currentPageName?: string | undefined
-  ipAddress?: string | undefined
-  lang?: string | undefined
-  timezone?: string | undefined
-  userAgent?: string | undefined
-  country?: string | undefined
-  fromAddress?: string | undefined
-  walletType?: string | undefined
-  walletAddress?: string | undefined
-  pushNotofocationId?: string | undefined
-  email?: string | undefined
+  type?: TAnalytics
+  cookieAG?: string
+  cookieGA?: string
+  currentPageName?: string
+  ipAddress?: string
+  lang?: string
+  timezone?: string
+  userAgent?: string
+  country?: string
+  fromAddress?: string
+  previousPage?: string
+  walletConnected?: boolean
+  walletVerifyed?: boolean
+  walletType?: string
+  walletAddress?: string
+  pushNotofocationId?: string
+  email?: string
 }

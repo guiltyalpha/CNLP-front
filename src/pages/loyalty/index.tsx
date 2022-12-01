@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
+import { useLocation } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
@@ -18,9 +19,11 @@ import st from "./loyalty-event.module.css";
 
 export const Loyalty = () => {
   const componentMounted = useRef(true);
+  const location = useLocation();
 
   const getLoyaltyProjectsData = useContextSelector(ApiContext, state => state.getLoyaltyProjectsData);
 
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -217,6 +220,10 @@ export const Loyalty = () => {
   useEffect(() => {
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 
