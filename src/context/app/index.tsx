@@ -119,11 +119,36 @@ export const AppProvider = ({ children }: any) => {
     localStorage.removeItem("aw");
     localStorage.removeItem("au");
     localStorage.removeItem("auD");
+    clearSocialData();
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
     setIsWalletHasSignMessage(false);
     updateBearer("");
     setCountDate("");
+  };
+
+  const clearSocialData = () => {
+    localStorage.removeItem("twitterCode");
+    localStorage.removeItem("discordCode");
+    localStorage.removeItem("telegramCode");
+
+    const twitterEvent = new StorageEvent("storage", {
+      key: "twitterCode",
+      newValue: null
+    });
+    window.dispatchEvent( twitterEvent );
+
+    const discordEvent = new StorageEvent("storage", {
+      key: "discordCode",
+      newValue: null
+    });
+    window.dispatchEvent( discordEvent );
+
+    const telegramEvent = new StorageEvent("telegramCode", {
+      key: "telegramCode",
+      newValue: null
+    });
+    window.dispatchEvent( telegramEvent );
   };
 
   useEffect(() => {
@@ -151,36 +176,15 @@ export const AppProvider = ({ children }: any) => {
     const wallet = localStorage.getItem("aw");
     const token = localStorage.getItem("au");
 
-    if((wallet && address) && wallet !== address && updateBearer) {
+    if(((wallet !== null) && wallet !== address)
+      || ((wallet === null) && address)) {
+      clearSocialData();
+
       setIsWalletConnected(false);
-      setIsWalletConnectLoading(true);
-      updateBearer("");
-
-      localStorage.removeItem("twitterCode");
-      localStorage.removeItem("discordCode");
-      localStorage.removeItem("telegramCode");
-
-      const twitterEvent = new StorageEvent("storage", {
-        key: "twitterCode",
-        newValue: null
-      });
-      window.dispatchEvent( twitterEvent );
-
-      const discordEvent = new StorageEvent("storage", {
-        key: "discordCode",
-        newValue: null
-      });
-      window.dispatchEvent( discordEvent );
-
       setIsWalletConnectLoading(false);
       setIsWalletHasSignMessage(true);
 
       return;
-    }
-
-    if((wallet === null) && address && updateBearer) {
-      setIsWalletConnectLoading(false);
-      setIsWalletHasSignMessage(true);
     }
 
     if(updateBearer && token && address) {
