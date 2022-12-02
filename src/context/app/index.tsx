@@ -234,7 +234,7 @@ export const AppProvider = ({ children }: any) => {
 
   return (
     <>
-      <AppContext.Provider value={ { ...value } }>
+      <AppContext.Provider value={ value }>
         { children }
       </AppContext.Provider>
 
