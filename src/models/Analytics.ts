@@ -1,4 +1,4 @@
-type TAnalytics = "Page Visit" | "Connect click - Init" | "Connect done" | "Verify click - Init" | "Verify done" | "Push Notification Subs" | "Email Subscription";
+type TAnalytics = "Page Visit" | "Wallet Connect click - Init" | "Wallet Connect - done" | "Wallet Verify click - Init" | "Wallet Verify - done" | "Push Notification Subs" | "Email Subscription";
 
 export interface IAnalyticsData {
   type?: TAnalytics

@@ -134,7 +134,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Connect click - Init",
+        type: "Wallet Connect click - Init",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -155,7 +155,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Connect done",
+        type: "Wallet Connect - done",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -176,7 +176,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Connect done",
+        type: "Wallet Connect - done",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -197,7 +197,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Verify click - Init",
+        type: "Wallet Verify click - Init",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -218,7 +218,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Verify done",
+        type: "Wallet Verify - done",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -239,7 +239,7 @@ export const App = () => {
 
       sendAnalyticsData({
         ...userData,
-        type: "Verify done",
+        type: "Wallet Verify - done",
         walletConnected: Boolean(address),
         walletAddress: address,
         walletType: connector?.name,
@@ -272,7 +272,6 @@ export const App = () => {
           <WalletsPopup />
 
           <Header />
-          {/* <p className="c-font-color">{ prevLocation && prevLocation.current }</p> */}
 
           <div className={ st["content-wrapper"] }>
             { !location.pathname.includes("whitelisting") && <Sidebar /> }
