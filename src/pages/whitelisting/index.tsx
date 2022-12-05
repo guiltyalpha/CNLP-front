@@ -11,7 +11,7 @@ import { Helmet } from "react-helmet";
 import { LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
 import { ITaskData, IWhitelistData } from "@models";
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 import { useAccount } from "wagmi";
 
 import { Task } from "./components/social-task";
@@ -31,6 +31,8 @@ export const Whitelisting = () => {
   const componentMounted = useRef(true);
   const recaptchaRef = useRef<ReCAPTCHA>();
   const { projectLinkTitle } = useParams();
+
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const getWhitelistingStepsData = useContextSelector(ApiContext, state => state.getWhitelistingStepsData);
   const postWhitelistingCheckCandidate = useContextSelector(ApiContext, state => state.postWhitelistingCheckCandidate);
@@ -192,6 +194,10 @@ export const Whitelisting = () => {
 
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 

@@ -1,7 +1,11 @@
+import { useEffect } from "react";
 import classnames from "classnames";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
 import { Icon } from "@components";
+import { AppContext } from "@context";
 
 import { Hero } from "./components/hero";
 import { Link } from "./components/link";
@@ -14,6 +18,17 @@ import { ApplySection } from "../home/components/apply-section";
 import st from "./online-event.module.css";
 
 export const OnlineEvent = () => {
+  const location = useLocation();
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+
+  useEffect(() => {
+    return () => {
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
+    };
+  }, []);
+
   return (
     <>
       <Helmet>

@@ -33,7 +33,10 @@ export const Header = ({
           ) }
 
           { projectData.projectDescription && (
-            <Box mt={ { xs: 1, sm: 1.75 } }>
+            <Box
+              className="c-font-16-22 c-sm-font-20-24"
+              mt={ { xs: 1, sm: 1.75 } }
+            >
               <Markdown>{ HelperService.parseMd(projectData.shortDescription) }</Markdown>
             </Box>
           ) }
