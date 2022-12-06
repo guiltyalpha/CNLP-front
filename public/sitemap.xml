@@ -1,7 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-	<urlset xmlns="http://www.google.com/schemas/sitemap/0.84" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+	<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 		<url>
 			<loc>https://alphaguilty.io/</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
 		</url>
-
+		<url>
+			<loc>https://alphaguilty.io/privacy-policy</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/terms-and-condition</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/online-meetup</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/dashboard</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/launcher</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/project/tank-metaverse</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/project/ampere</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/project/lend-by-ten-finance</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/project/lot.trade</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/loyalty</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/loyalty/alphaguilty</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/loyalty/neotech-finance-partnership-program</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/loyalty/dome-arena-and-nftmall-joint-contest</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
+		<url>
+			<loc>https://alphaguilty.io/loyalty/orbiterone-and-amlsafe-special-joint-contest</loc>
+			<lastmod>2022-12-06T07:43:58.921Z</lastmod>
+		</url>
 	</urlset>
