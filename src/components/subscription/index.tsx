@@ -3,7 +3,7 @@ import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
 
-import { AnalyticsContext } from "@context";
+import { AnalyticsContext, AppContext } from "@context";
 import { ApiService, pageName } from "@services";
 import { Icon } from "@components";
 
@@ -15,7 +15,8 @@ export const Subscription = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const analyticsData = useContextSelector(AnalyticsContext, state => state.analyticsData);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const userData = useContextSelector(AnalyticsContext, state => state.userData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
 
   const recaptchaRef = useRef<ReCAPTCHA>();
@@ -43,7 +44,14 @@ export const Subscription = () => {
         await api.post("/email", { email: email, reCaptchaToken: token });
 
         if(sendAnalyticsData) {
-          sendAnalyticsData({ ...analyticsData, type: "Email Subscription", currentPageName: pageName(location.pathname), email: email });
+          const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+          sendAnalyticsData({
+            ...userData,
+            type: "Email Subscription",
+            currentPageName: pageName(location.pathname),
+            email: email, previousPage: pageName(prevLocationValue),
+          });
         }
 
         setIsSuccess(true);

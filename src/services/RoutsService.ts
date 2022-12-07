@@ -1,4 +1,8 @@
-export const pageName = (pathName: string) => {
+export const pageName = (pathName: string | null) => {
+  if(!pathName) {
+    return undefined;
+  }
+
   const pages: any = {
     "/": "Home",
     "/dashboard": "Dashboard",
@@ -16,15 +20,19 @@ export const pageName = (pathName: string) => {
   const pathArr = pathName.split("/");
 
   if(pathArr[1] === "project") {
-    return `Project page | ${pathArr[2]}`;
+    return `Project: ${ pathArr[2] }`;
   }
 
   if(pathArr[1] === "whitelisting") {
-    return `Whitelisting page | ${pathArr[2]}`;
+    return `Whitelisting: ${ pathArr[2] }`;
   }
 
   if(pathArr[1] === "event") {
-    return `Event page | ${pathArr[2]}`;
+    return `Event: ${ pathArr[2] }`;
+  }
+
+  if(pathArr[1] === "loyalty") {
+    return `Loyalty: ${ pathArr[2] }`;
   }
 
   return undefined;

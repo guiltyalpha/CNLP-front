@@ -1,10 +1,11 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
+import { useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IPartner } from "@models";
-import { WagmiContext, ApiContext } from "@context";
+import { WagmiContext, ApiContext, AppContext } from "@context";
 import { Loader } from "@components";
 
 import { TopSection } from "./components/top-section";
@@ -19,8 +20,10 @@ import { ApplySection } from "./components/apply-section";
 
 export const Home = () => {
   const componentMounted = useRef(true);
+  const location = useLocation();
 
   const getHomePartnersData = useContextSelector(ApiContext, state => state.getHomePartnersData);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -52,6 +55,10 @@ export const Home = () => {
 
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 

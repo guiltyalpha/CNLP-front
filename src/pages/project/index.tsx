@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
-import { useParams, Navigate } from "react-router-dom";
+import { useParams, Navigate, useLocation } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 import { Helmet } from "react-helmet";
@@ -23,6 +23,9 @@ import st from "./projects.module.css";
 export const Project = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
+
+  const location = useLocation();
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const getProjectData = useContextSelector(ApiContext, state => state.getProjectData);
   const getProjectAbiData = useContextSelector(ApiContext, state => state.getProjectAbiData);
@@ -540,6 +543,10 @@ export const Project = () => {
 
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 

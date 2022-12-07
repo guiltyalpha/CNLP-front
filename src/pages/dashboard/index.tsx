@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { useLocation } from "react-router-dom";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 import { Helmet } from "react-helmet";
 
@@ -32,10 +33,13 @@ const chainFilterStatuses: IStatusAllocation[] = [
 export const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
+  const location = useLocation();
 
   const getDashboardAllocationsData = useContextSelector(ApiContext, state => state.getDashboardAllocationsData);
   const getDashboardApplicationsData = useContextSelector(ApiContext, state => state.getDashboardApplicationsData);
   const getProjectAbiData = useContextSelector(ApiContext, state => state.getProjectAbiData);
+
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const { address } = useAccount();
 
@@ -229,6 +233,10 @@ export const Dashboard = () => {
 
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 

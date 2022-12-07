@@ -2,9 +2,10 @@ import { useRef, useState, useEffect, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
 
 import { HelperService, LoggerService } from "@services";
-import { WagmiContext, ApiContext } from "@context";
+import { WagmiContext, ApiContext, AppContext } from "@context";
 import { IProjects, IFilterItem, IFilterData } from "@models";
 import { Loader } from "@components";
 
@@ -15,8 +16,10 @@ import st from "./launcher.module.css";
 
 export const Launcher = () => {
   const componentMounted = useRef(true);
+  const location = useLocation();
 
   const getHomeProjectsData = useContextSelector(ApiContext, state => state.getHomeProjectsData);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -216,6 +219,10 @@ export const Launcher = () => {
 
     return () => {
       componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
     };
   }, []);
 
