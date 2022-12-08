@@ -18,7 +18,7 @@ export interface IAnalyticsContext {
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
-  const [cookies, setCookie, removeCookie] = useCookies(["userIp"]);
+  const [cookies, setCookie] = useCookies(["userIp", "_ga"]);
 
   const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] = useState<boolean>(false);
   const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
@@ -38,6 +38,8 @@ export const AnalyticsProvider = ({ children }: any) => {
   };
 
   const getUserData = async () => {
+    console.log(cookies);
+
     let ipAddress: any = cookies.userIp;
 
     if(!ipAddress) {
