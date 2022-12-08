@@ -1,0 +1,18 @@
+.header {
+  display: flex;
+  justify-content: center;
+}
+
+.content {
+  overflow: hidden;
+  transition: height .3s;
+}
+
+.button {
+  color: #fafafa !important;
+  font-weight: 400 !important;
+}
+
+.button:focus-visible {
+  outline: 2px solid #fafafa !important;
+}

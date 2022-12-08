@@ -19,6 +19,7 @@ import {
   Dashboard,
   NotFound,
   Launcher,
+  Account,
   Project,
   Loyalty,
   Home,
@@ -288,6 +289,7 @@ export const App = () => {
                   <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                   <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                   <Route path="/launcher" element={ <Launcher /> } />
+                  <Route path="/account" element={ <Account /> } />
                   <Route path="/loyalty" element={ <Loyalty /> } />
                   <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                   <Route path="/online-meetup" element={ <OnlineEvent /> } />

@@ -2,6 +2,7 @@ export { NumberFormatInput } from "./number-forrmat-input";
 export { SkeletonLoader } from "./skeleton-loader";
 export { Accordions } from "./accordion";
 export { DropList } from "./drop-list";
+export { ShowMore } from "./show-more";
 export { Tooltip } from "./tooltip";
 export { Button } from "./button";
 export { Scroll } from "./scroll";

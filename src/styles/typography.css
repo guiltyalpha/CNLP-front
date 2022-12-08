@@ -1,3 +1,5 @@
+/* stylelint-disable property-no-vendor-prefix */
+/* stylelint-disable value-no-vendor-prefix */
 .c-font-bold {
   font-weight: bold;
 }
@@ -73,6 +75,17 @@
 /* #565959 */
 .c-font-color-9 {
   color: var(--color-b17);
+}
+
+/* #565959 */
+.c-font-grad {
+  background: -webkit-linear-gradient(left, rgb(135 246 150 / 100%), rgb(208 227 86 / 100%));
+  background: -o-linear-gradient(right, rgb(135 246 150 / 100%), rgb(208 227 86 / 100%));
+  background: -moz-linear-gradient(right, rgb(135 246 150 / 100%), rgb(208 227 86 / 100%));
+  background: linear-gradient(to right, rgb(135 246 150 / 100%), rgb(208 227 86 / 100%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .c-fw-400 {
@@ -243,6 +256,11 @@
 
 .c-font-28-36 {
   font-size: 28px;
+  line-height: 36px;
+}
+
+.c-font-32-36 {
+  font-size: 32px;
   line-height: 36px;
 }
 
