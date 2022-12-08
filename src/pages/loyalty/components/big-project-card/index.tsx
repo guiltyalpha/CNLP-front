@@ -69,7 +69,7 @@ export const BigProjectCard = ({
           mt="auto"
           className={ st["info-item"] }
         >
-          <p className="c-font-14-18 c-font-color-2">Earned Tokens:</p>
+          <p className="c-font-14-18 c-font-color-2">Earned Points:</p>
 
           <div className={ st["info-decor"] } />
 

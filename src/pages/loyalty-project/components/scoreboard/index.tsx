@@ -62,7 +62,7 @@ export const Scoreboard = () => {
       align: "center"
     },
     {
-      header: "Tokens on Project",
+      header: "Points on Project",
       render: ({ earnedPoints }: IScore) => (
         <p className="table-content">{ HelperService.addNumberSeparator(earnedPoints) }</p>
       ),

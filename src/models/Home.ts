@@ -55,7 +55,7 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 4,
     title: "Staking",
-    description: "Get more allocation, by staking your tokens",
+    description: "Get more allocation, by staking your points",
     status: "soon",
     statusText: "SOON",
     path: "/",
