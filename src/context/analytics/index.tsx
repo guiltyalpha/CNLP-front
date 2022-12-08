@@ -4,7 +4,7 @@ import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
 import { useCookies } from "react-cookie";
 
-import { getCountry, LoggerService, HelperService } from "@services";
+import { getCountry, LoggerService } from "@services";
 import { ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
 
@@ -38,8 +38,6 @@ export const AnalyticsProvider = ({ children }: any) => {
   };
 
   const getUserData = async () => {
-    console.log(cookies);
-
     let ipAddress: any = cookies.userIp;
 
     if(!ipAddress) {
@@ -52,7 +50,7 @@ export const AnalyticsProvider = ({ children }: any) => {
 
     const lang = window?.navigator?.language || undefined;
     let cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    const cookieGA = HelperService.getCookie("_ga");
+    const cookieGA = cookies["_ga"];
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
