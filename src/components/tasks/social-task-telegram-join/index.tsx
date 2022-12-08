@@ -482,7 +482,7 @@ export const SocialTaskTelegramJoin = ({
                     component="p"
                     className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
                     ml={ 1 }
-                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">tkn</span></Box>
+                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
                 ) }
 
                 { (status === "done" || status === "expired") && (
@@ -520,7 +520,7 @@ export const SocialTaskTelegramJoin = ({
                     className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                     mt={ 1 }
                     component="p"
-                  >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }tkn</Box>
+                  >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }pnt</Box>
                 ) }
               </Box>
             </div>

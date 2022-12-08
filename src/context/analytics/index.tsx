@@ -2,8 +2,9 @@ import { useState, useEffect } from "react";
 import { createContext, useContextSelector  } from "use-context-selector";
 import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
+import { useCookies } from "react-cookie";
 
-import { getCountry, LoggerService, HelperService } from "@services";
+import { getCountry, LoggerService } from "@services";
 import { ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
 
@@ -17,6 +18,8 @@ export interface IAnalyticsContext {
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
+  const [cookies, setCookie] = useCookies(["userIp", "_ga"]);
+
   const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] = useState<boolean>(false);
   const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
 
@@ -35,14 +38,22 @@ export const AnalyticsProvider = ({ children }: any) => {
   };
 
   const getUserData = async () => {
+    let ipAddress: any = cookies.userIp;
+
+    if(!ipAddress) {
+      const ipBody: any = await fetch("https://jsonip.com", { mode: "cors" });
+      const ipParsedBody = await ipBody.json();
+      ipAddress = ipParsedBody.ip;
+
+      setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+    }
+
     const lang = window?.navigator?.language || undefined;
     let cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    const cookieGA = HelperService.getCookie("_ga");
+    const cookieGA = cookies["_ga"];
     const timezone = DateTime.local().offsetNameShort;
     const country = getCountry();
     const userAgent = window?.navigator?.userAgent || undefined;
-    const ipAddressBody: any = await fetch("https://jsonip.com", { mode: "cors" });
-    const ipAddress = await ipAddressBody.json();
     const fromAddress = document.referrer || "direct";
     const previousPage = undefined;
 
@@ -59,7 +70,7 @@ export const AnalyticsProvider = ({ children }: any) => {
       lang,
       timezone,
       userAgent,
-      ipAddress: ipAddress?.ip,
+      ipAddress,
       country,
       fromAddress,
       previousPage,
