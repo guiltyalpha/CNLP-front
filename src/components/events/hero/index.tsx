@@ -47,9 +47,6 @@ export const EventHeroSection = ({
     const parts = Math.ceil(endDateTimestamp.diff(startDateTimestamp, "days").days);
     const partValue = Math.ceil(maxCount / parts);
 
-    console.log("parts: ", parts);
-    console.log("partValue: ", partValue);
-
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 
     if(dayDifference < 0) {
