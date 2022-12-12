@@ -56,7 +56,7 @@ export const TwitterSpace2Event = () => {
             heroImage={ heroImage }
             title="Crypto trends"
             subTitle="to follow in 2023"
-            text="Alphaguilty twitter space with KOL's"
+            text="AlphaGuilty twitter space with KOL's"
             buttonName="Participate in Twitter Space"
             buttonLink="https://go.alphaguilty.io/dec-conf-form"
           />

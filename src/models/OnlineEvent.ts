@@ -47,9 +47,9 @@ export const onlineEventSpeakersData: Speaker[] = [
   {
     image: mishaSitalo,
     name: "Mikhail Sitalo",
-    position: "CEO",
-    project: { name: "Alpha Guilty", link: "https://alphaguilty.io/", logo: alphaguilty },
-    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://go.alphaguilty.io/twitter" },
+    position: "CEO AlphaGuilty",
+    project: { name: "AlphaGuilty", link: "https://alphaguilty.io/", logo: alphaguilty },
+    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
   },
   {
     image: leonLee,
@@ -157,5 +157,12 @@ export const twitter2EventSpeakersData: Speaker[] = [
     position: "Growth",
     project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
     socLinks: { twitter: "https://twitter.com/NickSanschagrin" },
+  },
+  {
+    image: mishaSitalo,
+    name: "Mikhail Sitalo",
+    position: "CEO AlphaGuilty",
+    project: { name: "Alphaguilty", link: "https://alphaguilty.io/", logo: alphaguilty },
+    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
   },
 ];
