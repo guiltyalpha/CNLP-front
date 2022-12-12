@@ -4,12 +4,16 @@ import leonLee from "@assets/images/global-event/speakers/leon-lee-only1.jpeg";
 import berkerZor from "@assets/images/global-event/speakers/berker-zor-babylons.jpg";
 import marielaTanchez from "@assets/images/global-event/speakers/mariela-tanchez-gate-io.jpg";
 import igorPlusa from "@assets/images/global-event/speakers/igor-plusa.jpg";
+import ethanFrancis from "@assets/images/global-event/speakers/ethan-francis-chainstack.jpg";
+import usmanAsim from "@assets/images/global-event/speakers/usman-asim-chainstack.jpg";
+import nickSanschagrin from "@assets/images/global-event/speakers/nick-sanschagrin-chainstack.jpg";
 
 import roseonWorld from "@assets/images/global-event/companys-logo/roseon-world.png";
 import only1 from "@assets/images/global-event/companys-logo/only1.png";
 import babylons from "@assets/images/global-event/companys-logo/babylons.png";
 import gateIo from "@assets/images/global-event/companys-logo/gate-io.png";
 import alphaguilty from "@assets/images/global-event/companys-logo/alphaguilty.png";
+import chainstack from "@assets/images/global-event/companys-logo/сhainstack.png";
 
 export type Agenda = {
   time: string;
@@ -27,12 +31,12 @@ export type Speaker = {
     logo: string | null
   } | null
   socLinks: {
-    linkedin: string
-    twitter: string
+    linkedin?: string
+    twitter?: string
   }
 };
 
-export const speakersData: Speaker[] = [
+export const onlineEventSpeakersData: Speaker[] = [
   {
     image: lynnNguyen,
     name: "Lynn Nguyen",
@@ -43,9 +47,9 @@ export const speakersData: Speaker[] = [
   {
     image: mishaSitalo,
     name: "Mikhail Sitalo",
-    position: "CEO",
-    project: { name: "Alpha Guilty", link: "https://alphaguilty.io/", logo: alphaguilty },
-    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://go.alphaguilty.io/twitter" },
+    position: "CEO AlphaGuilty",
+    project: { name: "AlphaGuilty", link: "https://alphaguilty.io/", logo: alphaguilty },
+    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
   },
   {
     image: leonLee,
@@ -130,4 +134,35 @@ export const agendaData: Agenda[] = [
     title: "Q&A Session",
     speakers: [],
   }
+];
+
+export const twitter2EventSpeakersData: Speaker[] = [
+  {
+    image: ethanFrancis,
+    name: "Ethan Francis",
+    position: "Developer Relations",
+    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    socLinks: { twitter: "https://twitter.com/TABASCOweb3" },
+  },
+  {
+    image: usmanAsim,
+    name: "Usman Asim",
+    position: "Developer Relations - Head of Avalanche Ecosystem",
+    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    socLinks: { twitter: "https://twitter.com/asimfiles" },
+  },
+  {
+    image: nickSanschagrin,
+    name: "Nick Sanschagrin",
+    position: "Growth",
+    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    socLinks: { twitter: "https://twitter.com/NickSanschagrin" },
+  },
+  {
+    image: mishaSitalo,
+    name: "Mikhail Sitalo",
+    position: "CEO AlphaGuilty",
+    project: { name: "Alphaguilty", link: "https://alphaguilty.io/", logo: alphaguilty },
+    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
+  },
 ];

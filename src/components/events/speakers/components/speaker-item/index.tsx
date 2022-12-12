@@ -49,27 +49,31 @@ export const SpeakerItem = ({
 
         <div className={ st["bottom-wrapper"] }>
           <ul className={ st["soc-list"] }>
-            <li className={ st["soc-item"] }>
-              <a
-                className={ st["soc-link"] }
-                href={ socLinks.linkedin }
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="linkedin" />
-              </a>
-            </li>
+            { socLinks.linkedin && (
+              <li className={ st["soc-item"] }>
+                <a
+                  className={ st["soc-link"] }
+                  href={ socLinks.linkedin }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="linkedin" />
+                </a>
+              </li>
+            ) }
 
-            <li className={ st["soc-item"] }>
-              <a
-                className={ st["soc-link"] }
-                href={ socLinks.twitter }
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="twitter" />
-              </a>
-            </li>
+            { socLinks.twitter && (
+              <li className={ st["soc-item"] }>
+                <a
+                  className={ st["soc-link"] }
+                  href={ socLinks.twitter }
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="twitter" />
+                </a>
+              </li>
+            ) }
           </ul>
 
           { project && project.link && project.name && (

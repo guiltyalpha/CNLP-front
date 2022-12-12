@@ -1,14 +1,17 @@
+import { useMemo } from "react";
 import OneSignal from "react-onesignal";
 import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
+import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
 import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 
 import {
+  TwitterSpace2Event,
   TermsAndCondition,
   LoyaltyProject,
   PrivacyPolicy,
@@ -31,6 +34,7 @@ import {
   Header,
   Loader,
   Footer,
+  Banner,
   CookiePopup,
   WalletsPopup,
 } from "@components";
@@ -56,6 +60,7 @@ export const App = () => {
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const theme = useContextSelector(AppContext, state => state.theme);
+  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
   const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
 
   useEffect(() => {
@@ -64,6 +69,14 @@ export const App = () => {
     return () => {
       window.removeEventListener("storage", handleStorageChange);
     };
+  }, []);
+
+  const dayX = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO("2022-12-17");
+    const today = DateTime.now();
+    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
+
+    return dayDifference > 0;
   }, []);
 
   useEffect(() => {
@@ -269,6 +282,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
+          { !isBunnerClosed && dayX && <Banner /> }
           <WalletsPopup />
 
           <Header />
@@ -290,7 +304,8 @@ export const App = () => {
                   <Route path="/launcher" element={ <Launcher /> } />
                   <Route path="/loyalty" element={ <Loyalty /> } />
                   <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                  <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/events/twitterspace2" element={ <TwitterSpace2Event /> } />
                   <Route path="/404" element={ <NotFound />} />
                   <Route path="/:param" element={ <Shortener /> } />
                   <Route path="*" element={ <NotFound /> } />
