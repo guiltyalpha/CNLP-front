@@ -1,4 +1,4 @@
-import image from "@assets/images/global-event/hero.png";
+import image from "@assets/images/bunner/bear2.png";
 
 interface IBunnerData {
   title: string
@@ -7,7 +7,7 @@ interface IBunnerData {
 }
 
 export const bunnerData: IBunnerData = {
-  title: "Online meetup of KOLs among launchpads. Wednesday, September 7th.",
-  linkTo: "/online-meetup",
+  title: "AlphaGuilty twitter space with KOL's about 2023 trends. Friday, December 16th.",
+  linkTo: "/events/twitterspace2",
   image: image,
 };

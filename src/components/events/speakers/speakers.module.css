@@ -1,7 +1,6 @@
 /* stylelint-disable selector-pseudo-class-no-unknown */
 /* stylelint-disable selector-class-pattern */
 .speakers {
-  margin-bottom: 68px;
   padding: 40px 26px 0;
 }
 
@@ -115,7 +114,6 @@
 
 @media screen and (min-width: 1280px) {
   .speakers {
-    margin: 0 57px 108px;
     padding: 0;
   }
 

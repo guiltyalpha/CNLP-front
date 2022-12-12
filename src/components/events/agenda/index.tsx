@@ -9,7 +9,13 @@ import { AgendaItem } from "./agenda-item";
 import agendaImage from "@assets/images/global-event/agendaImage.png";
 import st from "./agenda.module.css";
 
-export const Agenda = () => {
+type Props = {
+  showInfo: boolean
+}
+
+export const EventAgendaSection = ({
+  showInfo
+}: Props) => {
   return (
     <section className={ st.agenda }>
       <img
@@ -22,7 +28,7 @@ export const Agenda = () => {
 
       <p className={ st["agenda-text"] }>
         Join our group and ask your question. Our speakers will form an agenda
-        according to users' questions in Discord.
+        according to users questions in Discord.
       </p>
 
       <Button
@@ -35,13 +41,17 @@ export const Agenda = () => {
         Private Discord group
       </Button>
 
-      <div className={ st["agenda-date"] }>WEDNESDAY, SEPTEMBER.7</div>
+      { showInfo && (
+        <>
+          <div className={ st["agenda-date"] }>WEDNESDAY, SEPTEMBER.7</div>
 
-      <ul className={ st["agenda-list"] }>
-        { agendaData.map((item: any, index: number) => (
-          <AgendaItem key={ index } data={ { ...item } } />
-        )) }
-      </ul>
+          <ul className={ st["agenda-list"] }>
+            { agendaData.map((item: any, index: number) => (
+              <AgendaItem key={ index } data={ { ...item } } />
+            )) }
+          </ul>
+        </>
+      ) }
     </section>
   );
 };
