@@ -21,6 +21,7 @@ export * from "./Sidebar";
 export * from "./Loyalty";
 export * from "./Filter";
 export * from "./Footer";
+export * from "./Charts";
 export * from "./Table";
 export * from "./Theme";
 export * from "./Event";

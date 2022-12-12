@@ -9,10 +9,22 @@
 }
 
 .button {
+  display: flex;
+  align-items: center;
   color: #fafafa !important;
   font-weight: 400 !important;
 }
 
 .button:focus-visible {
   outline: 2px solid #fafafa !important;
+}
+
+.button:hover,
+.button:active,
+.button:focus {
+  text-decoration: none !important;
+}
+
+.button svg {
+  margin: 2px 0 0 4px;
 }

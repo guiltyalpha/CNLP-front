@@ -1,0 +1,22 @@
+.fix {
+  display: flex;
+  min-width: 10px;
+}
+
+.wrapper {
+  position: relative;
+  flex: 1;
+  width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tooltip {
+  padding: .4rem .5rem;
+  color: #fafafa;
+  background: rgb(255 255 255 / 15%);
+  border-radius: 4px;
+}

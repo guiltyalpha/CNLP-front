@@ -17,3 +17,4 @@ export { Tabs } from "./tabs";
 export { Menu } from "./menu";
 export { Link } from "./link";
 export { Icon } from "./icon";
+export * from "./charts";

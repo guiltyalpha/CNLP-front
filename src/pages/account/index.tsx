@@ -8,7 +8,9 @@ import { Helmet } from "react-helmet";
 import { AppContext } from "@context";
 import { Loader } from "@components";
 
+import { AlphaguiltyIncome } from "./components/alphaguilty-income";
 import { AlphaLoyaltyIncome } from "./components/alphaloyalty-income";
+import { ReferralIncome } from "./components/referral-income-month";
 
 import st from "./account.module.css";
 
@@ -56,7 +58,11 @@ export const Account = () => {
             </Box>
 
             <Box className={ st.blocks }>
+              <AlphaguiltyIncome />
+
               <AlphaLoyaltyIncome />
+
+              <ReferralIncome />
             </Box>
           </>
         ) }

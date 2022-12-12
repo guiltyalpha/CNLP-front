@@ -1,5 +1,7 @@
-import { useMemo, useRef, useState } from "react";
-import { Button } from "@components";
+import { useRef, useState } from "react";
+import { Box } from "@mui/material";
+
+import { Button, Icon } from "@components";
 
 import st from "./show-more.module.css";
 
@@ -21,7 +23,15 @@ export const ShowMore = ({
           style="link"
           onClick={ () => setIsOpened(!isOpened) }
         >
-          Show more
+          <>
+            { isOpened ? "Hide" : "Show more" }
+
+            <Icon
+              style={ { transform: isOpened ? "rotate(180deg)" : undefined } }
+              name="menu-select"
+              size="20"
+            />
+          </>
         </Button>
       </header>
 
