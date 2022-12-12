@@ -140,7 +140,15 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "/online-meetup",
+        path: "/events/twitterspace2",
+        title: "Twitter space 2",
+        type: "self",
+        status: "active",
+        closeMenu: true,
+      },
+      {
+        id: 2,
+        path: "/events/online-meetup",
         title: "Online meetup",
         type: "self",
         status: "active",

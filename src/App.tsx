@@ -9,6 +9,7 @@ import { pageName } from "@services";
 import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 
 import {
+  TwitterSpace2Event,
   TermsAndCondition,
   LoyaltyProject,
   PrivacyPolicy,
@@ -290,7 +291,8 @@ export const App = () => {
                   <Route path="/launcher" element={ <Launcher /> } />
                   <Route path="/loyalty" element={ <Loyalty /> } />
                   <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                  <Route path="/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
+                  <Route path="/events/twitterspace2" element={ <TwitterSpace2Event /> } />
                   <Route path="/404" element={ <NotFound />} />
                   <Route path="/:param" element={ <Shortener /> } />
                   <Route path="*" element={ <NotFound /> } />

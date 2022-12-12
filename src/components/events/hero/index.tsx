@@ -5,33 +5,55 @@ import { DateTime } from "luxon";
 
 import { Button, Icon } from "@components";
 
-import heroImage from "@assets/images/global-event/hero.png";
-
 import st from "./hero.module.css";
 
-const MAX_COUNT = 623;
-const START_COUNT_DATE = "2022-08-27";
-const END_COUNT_DATE = "2022-09-07";
+type Props = {
+  maxCount: number
+  startCountDate: string
+  endCountDate: string
+  heroImage: string
+  title: string
+  subTitle: string
+  text: string
+  buttonName: string
+  buttonLink: string
+};
 
-export const Hero = () => {
-  const eventCount = useMemo(() => {
-    const startDateTimestamp = DateTime.fromISO(START_COUNT_DATE);
-    const endDateTimestamp = DateTime.fromISO(END_COUNT_DATE);
+export const EventHeroSection = ({
+  maxCount,
+  startCountDate,
+  endCountDate,
+  heroImage,
+  title,
+  subTitle,
+  text,
+  buttonName,
+  buttonLink,
+}: Props) => {
+  const isEventEnd = useMemo(() => {
     const today = DateTime.now();
-
-    const parts = Math.ceil(endDateTimestamp.diff(startDateTimestamp, "days").days);
-    // const partValue = Math.round(MAX_COUNT / parts) + Math.floor(Math.random() * (10 - 1 + 1) + 1);
-    const partValue = Math.ceil(MAX_COUNT / parts);
+    const endDateTimestamp = DateTime.fromISO(endCountDate);
 
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 
-    // console.log("MAX_COUNT: ", MAX_COUNT);
-    // console.log("parts: ", parts);
-    // console.log("partValue: ", partValue);
-    // console.log("dayDifference: ", dayDifference);
+    return dayDifference < 0;
+  }, [endCountDate]);
+
+  const eventCount = useMemo(() => {
+    const startDateTimestamp = DateTime.fromISO(startCountDate);
+    const endDateTimestamp = DateTime.fromISO(endCountDate);
+    const today = DateTime.now();
+
+    const parts = Math.ceil(endDateTimestamp.diff(startDateTimestamp, "days").days);
+    const partValue = Math.ceil(maxCount / parts);
+
+    console.log("parts: ", parts);
+    console.log("partValue: ", partValue);
+
+    const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 
     if(dayDifference < 0) {
-      return MAX_COUNT;
+      return maxCount;
     }
 
     return (parts - dayDifference) * partValue;
@@ -40,11 +62,10 @@ export const Hero = () => {
   return (
     <div className={ st.hero }>
       <h1 className={ st["caption-header"] }>
-        <span className={ st["caption-green"] }>DeFi investment </span>
-        and Go-To-market strategies on a bear market
+        <span className={ st["caption-green"] }>{ title }</span> { subTitle }
       </h1>
 
-      <p className={ st["sub-caption"] }>Online meetup of KOLs among launchpads</p>
+      <p className={ st["sub-caption"] }>{ text }</p>
 
       <img
         className={ classnames(st["hero-image"], "lazyload") }
@@ -60,7 +81,7 @@ export const Hero = () => {
         <div className={ st["progress-bar"] }>
           <div
             className={ st.progress }
-            style={ { width: `${(eventCount / MAX_COUNT) * 100}%` } }
+            style={ { width: `${(eventCount / maxCount) * 100}%` } }
           ></div>
         </div>
 
@@ -69,10 +90,10 @@ export const Hero = () => {
           className={ st["event-button"] }
           type="button"
           target="_blank"
-          disabled={ true }
-          href="https://go.alphaguilty.io/defi_conf"
+          disabled={ isEventEnd }
+          href={ buttonLink }
         >
-          Participate in online meetup
+          { buttonName }
         </Button>
       </div>
 
