@@ -11,6 +11,10 @@ import { Loader } from "@components";
 import { AlphaguiltyIncome } from "./components/alphaguilty-income";
 import { AlphaLoyaltyIncome } from "./components/alphaloyalty-income";
 import { ReferralIncome } from "./components/referral-income-month";
+import { AvailableReferralIncome } from "./components/available-referral-income";
+import { MonthlyReferralVolume } from "./components/monthly-referral-volume";
+import { MonthlyGroupVolume } from "./components/monthly-group-volume";
+import { AccountBar } from "./components/account-bar";
 
 import st from "./account.module.css";
 
@@ -21,6 +25,7 @@ export const Account = () => {
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [activeState, setActiveState] = useState<string>("Main Activity");
 
   useEffect(() => {
     return () => {
@@ -54,15 +59,28 @@ export const Account = () => {
             >Main Activity</Box>
 
             <Box className={ st.sticky }>
-              <div>Sticky</div>
+              <AccountBar
+                activeState={ activeState }
+                setActiveState={ setActiveState }
+              />
             </Box>
 
             <Box className={ st.blocks }>
-              <AlphaguiltyIncome />
+              <Box mb={ { xs: 1.5, md: 0 } } className={ st.left }>
+                <AlphaguiltyIncome />
 
-              <AlphaLoyaltyIncome />
+                <AlphaLoyaltyIncome />
 
-              <ReferralIncome />
+                <ReferralIncome />
+              </Box>
+
+              <div className={ st.right }>
+                <AvailableReferralIncome />
+
+                <MonthlyReferralVolume />
+
+                <MonthlyGroupVolume />
+              </div>
             </Box>
           </>
         ) }

@@ -59,15 +59,15 @@ export const CustomAreaChart = ({
       <section className={ classnames(st.wrapper, "select-none") }>
         { (title || value) && (
           <header
-            className={ classnames(st.header, "mb-24") }
+            className={ classnames(st.header) }
             ref={ chart }
           >
             { title && (
-              <p className="head-20-28 fw-600 ma-0">{ title }</p>
+              <p className="c-head-20-28 fw-600">{ title }</p>
             )}
 
             { isLoaded && value &&  (
-              <p className="head-20-28 fw-600 ma-0">{ value }</p>
+              <p className="c-head-20-28 fw-600">{ value }</p>
             )}
           </header>
         )}
@@ -78,9 +78,11 @@ export const CustomAreaChart = ({
           >
             <defs>
               <linearGradient id="colorPv" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#88f696" stopOpacity={ .9 }/>
-                <stop offset="61%" stopColor="#88f696" stopOpacity={ .3 }/>
-                <stop offset="95%" stopColor="#88f696" stopOpacity={ .1 }/>
+                <stop offset="0%" stopColor="#88f696" stopOpacity={ .3 }/>
+                <stop offset="25%" stopColor="#88f696" stopOpacity={ .2 }/>
+                <stop offset="45%" stopColor="#88f696" stopOpacity={ .1 }/>
+                <stop offset="76%" stopColor="#88f696" stopOpacity={ .1 }/>
+                <stop offset="96%" stopColor="#88f696" stopOpacity={ 0 }/>
               </linearGradient>
             </defs>
 
@@ -89,20 +91,19 @@ export const CustomAreaChart = ({
               dataKey={ xDataKey }
               tickLine={ xTickLine }
               axisLine={ xAxisLine }
-              interval={ xAxisInterval }
-              tick={ { fill: "rgb(255 255 255 / 20%)", fontSize: "12px" } }
+              interval={ 0 }
+              tick={ { fill: "rgb(255 255 255 / 20%)", fontSize: "8px" } }
               stroke="rgb(255 255 255 / 20%)"
             />
 
             <YAxis
-              dataKey={ yDataKey }
-              tick={ <CustomizedAxisTick customLabel={ label }/> }
+              width={ 15 }
               mirror={ mirrorY }
-              padding={ { bottom: 2 } }
+              dataKey={ yDataKey }
               tickLine={ yTickLine }
               axisLine={ yAxisLine }
-              tickCount={ 5 }
-              hide={ !yAxisLine }
+              interval={ 0 }
+              tick={ { fill: "rgb(255 255 255 / 20%)", fontSize: "8px" } }
               stroke="rgb(255 255 255 / 20%)"
             />
 
@@ -116,7 +117,6 @@ export const CustomAreaChart = ({
               type="monotone"
               dot={ <CustomizedDot /> }
               activeDot={ false }
-              fillOpacity={ .2 }
               dataKey={ yDataKey }
               stroke="transparent"
               fill="url(#colorPv)"
@@ -151,26 +151,6 @@ const CustomTooltip: any = ({ active, payload, label, customLabel }: { active: b
   }
 
   return null;
-};
-
-const CustomizedAxisTick: any = ({ x, y, payload, customLabel }: { x: number, y: number, payload: any, customLabel: string }) => {
-  if(payload.value === 0) {
-    return null;
-  }
-
-  return (
-    <g transform={ `translate(${ x },${ y })` }>
-      <text
-        x={ 0 }
-        y={ 0 }
-        dy={ 16 }
-        textAnchor="start"
-        fill="#fafafa"
-      >
-        {/* { customLabel }{ payload.value } */}
-      </text>
-    </g>
-  );
 };
 
 const CustomizedDot = (props: any) => {

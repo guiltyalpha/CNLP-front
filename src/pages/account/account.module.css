@@ -4,7 +4,8 @@
   padding: 0 16px;
 }
 
-.blocks {
+.left,
+.right {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -23,7 +24,7 @@
       "header header"
       "blocks sticky";
     column-gap: 30px;
-    grid-template-columns: 3fr 350px;
+    grid-template-columns: 1fr 350px;
     /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
     grid-template-rows: auto 1fr;
   }
@@ -34,7 +35,8 @@
 
   .blocks {
     grid-area: blocks;
-    max-width: 334px;
+    display: flex;
+    gap: 12px;
   }
 
   .sticky {

@@ -29,7 +29,7 @@ export const ShowMore = ({
             <Icon
               style={ { transform: isOpened ? "rotate(180deg)" : undefined } }
               name="menu-select"
-              size="20"
+              size="16"
             />
           </>
         </Button>

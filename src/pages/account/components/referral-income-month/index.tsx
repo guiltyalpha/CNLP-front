@@ -83,7 +83,7 @@ export const ReferralIncome = () => {
         label="AL"
         xTickLine={ false }
         yTickLine={ false }
-        mirrorY={ true }
+        mirrorY={ false }
       />
     </section>
   );
