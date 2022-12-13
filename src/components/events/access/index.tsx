@@ -5,7 +5,17 @@ import accessImage from "@assets/images/global-event/access.png";
 
 import st from "./access.module.css";
 
-export const Access = () => {
+type Props = {
+  text: string
+  buttonName: string
+  buttonLink: string
+}
+
+export const EventAccessSection = ({
+  text,
+  buttonName,
+  buttonLink,
+}: Props) => {
   return (
     <section className={ st.access }>
       <h2 className={ st.caption }>Get access to the $ALPHAG token sale!</h2>
@@ -25,19 +35,16 @@ export const Access = () => {
         />
       </div>
 
-      <p className={ st.text }>
-        All conference participants will be granted access to our upcoming token
-        sale. All the details will be announced in our Social Media.
-      </p>
+      <p className={ st.text }>{ text }</p>
 
       <Button
         style="primary"
         className={ st["access-button"] }
         type="button"
-        href="https://discord.com/invite/WEpqA7DPDN"
+        href={ buttonLink }
         target="_blank"
       >
-        Private Discord group
+        { buttonName}
       </Button>
     </section>
   );

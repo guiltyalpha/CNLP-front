@@ -1,16 +1,22 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { Splide, SplideSlide, SplideTrack } from "@splidejs/react-splide";
 
 import { Icon } from "@components";
-import { speakersData, Speaker } from "@models";
+import { Speaker } from "@models";
 
 import { SpeakerItem } from "./components/speaker-item";
 
 import st from "./speakers.module.css";
 
-export const Speakers = () => {
+type Props = {
+  speakersData: Speaker[]
+}
+
+export const EventSpeakersSection = ({
+  speakersData
+}: Props) => {
   const slider = useRef(null);
 
   return (
