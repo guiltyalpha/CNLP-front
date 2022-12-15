@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task";
+export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store";
 
 export const BtnSizes: any = {
   small: {
@@ -268,6 +268,17 @@ export const BtnTypes: any = {
     "&:disabled": {
       color: "var(--button-task-disabled-text-color)",
       cursor: "not-allowed",
+    },
+  },
+  store: {
+    height: "40px",
+    padding: 0,
+    color: "transparent",
+    background: "transparent",
+    border: "none",
+    ":focus-visible": {
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
     },
   },
 };
