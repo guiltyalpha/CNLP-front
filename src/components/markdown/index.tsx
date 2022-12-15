@@ -5,7 +5,7 @@ import remarkDirective from "remark-directive";
 import remarkDirectiveRehype from "remark-directive-rehype";
 import remarkUnwrapImages from "remark-unwrap-images";
 
-import { Button } from "../UI";
+import { Button, Icon } from "../UI";
 import { SocialMedia } from "../social-media";
 
 import st from "./markdown.module.css";
@@ -17,7 +17,7 @@ export const Markdown = ({
   children,
 }: Props) => {
   const customImageBlock = ({ src, alt }: any): ReactElement => {
-    const fullUrl = `${process.env.REACT_APP_S3_BUCKET}/${ src }`;
+    const fullUrl = `${ process.env.REACT_APP_S3_BUCKET }/${ src }`;
 
     return (
       <img
@@ -76,6 +76,40 @@ export const Markdown = ({
           href={ href }
           target="_blank"
         >{ title }</Button>
+      );
+    }
+
+    if(type === "apple-store") {
+      return (
+        <Button
+          className="c-button"
+          style="store"
+          href={ href }
+          target="_blank"
+        >
+          <Icon
+            name="apple-store"
+            height="40"
+            width="136"
+          />
+        </Button>
+      );
+    }
+
+    if(type === "google-store") {
+      return (
+        <Button
+          className="c-button"
+          style="store"
+          href={ href }
+          target="_blank"
+        >
+          <Icon
+            name="google-store"
+            height="40"
+            width="136"
+          />
+        </Button>
       );
     }
   };
