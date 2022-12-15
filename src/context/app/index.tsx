@@ -50,12 +50,16 @@ export const AppProvider = ({ children }: any) => {
     walletConnected: false,
   });
 
+  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
+  const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
+
+  // eslint-disable-next-line @typescript-eslint/require-await
   const loginSocial = async (type: "twitter" | "discord") => {
-    if(!twitterLogin || !discordLogin || !updateBearer ) {
+    if(!twitterLogin || !discordLogin || !removeBearer ) {
       return;
     }
 
-    updateBearer("");
+    removeBearer();
 
     const socialLogin = {
       discord: {
@@ -68,20 +72,21 @@ export const AppProvider = ({ children }: any) => {
       },
     };
 
+
     try {
-      const win = window.open("", socialLogin[type].type, "height=700,width=500");
+      // const win = window.open("", socialLogin[type].type, "height=700,width=500");
       const { data } = await socialLogin[type].fn();
 
-      if(type === "twitter") {
-        socialData.current = {
-          oauthRequestToken: data.oauthRequestToken,
-          oauthRequestTokenSecret: data.oauthRequestTokenSecret,
-        };
-      }
+      // if(type === "twitter") {
+      //   socialData.current = {
+      //     oauthRequestToken: data.oauthRequestToken,
+      //     oauthRequestTokenSecret: data.oauthRequestTokenSecret,
+      //   };
+      // }
 
-      if(win) {
-        win.location = data.authorizationUrl;
-      }
+      // if(win) {
+      //   win.location = data.authorizationUrl;
+      // }
     } catch (error) {
       LoggerService.error(`Error during ${ type } login`, error);
     }
@@ -144,7 +149,6 @@ export const AppProvider = ({ children }: any) => {
 
   const getAuthNonceData = useContextSelector(ApiContext, state => state.getAuthNonceData);
   const postAuthSignatureData = useContextSelector(ApiContext, state => state.postAuthSignatureData);
-  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
 
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
@@ -229,18 +233,13 @@ export const AppProvider = ({ children }: any) => {
     const auD = localStorage.getItem("auD");
     const token = localStorage.getItem("au");
 
-    if(token && updateBearer) {
-      updateBearer(token);
-    }
-
-    if(auD) {
+    if(auD && token) {
       const now = DateTime.now().toUnixInteger();
 
-      if(+auD <= now) {
-        disconnectAccount();
-      } else {
+      if(+auD > now && updateBearer) {
         const date = `${ DateTime.fromSeconds(+auD) }`;
         setCountDate(date);
+        updateBearer(token);
       }
     }
   }, []);

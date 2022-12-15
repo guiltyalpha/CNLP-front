@@ -81,6 +81,7 @@ export interface IApiContext {
   whitelistingRestoreCompletedTask: (list: ITaskData[], name: string) => ITaskData[]
 
   updateBearer: (token: string) => void
+  removeBearer: () => void
 }
 
 export const ApiProvider = ({ children }: any) => {
@@ -420,6 +421,20 @@ export const ApiProvider = ({ children }: any) => {
     }
   };
 
+  const removeBearer = () => {
+    if(apiHost) {
+      apiHost.removeBearer();
+    }
+
+    if(apiShortener) {
+      apiShortener.removeBearer();
+    }
+
+    if(apiAnalytics) {
+      apiAnalytics.removeBearer();
+    }
+  };
+
   const value = {
     apiHost,
     apiShortener,
@@ -472,6 +487,7 @@ export const ApiProvider = ({ children }: any) => {
     whitelistingRestoreCompletedTask,
 
     updateBearer,
+    removeBearer,
   };
 
   return (

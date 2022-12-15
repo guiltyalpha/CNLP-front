@@ -28,16 +28,6 @@ export const SignUp = () => {
     loginSocial(type);
   };
 
-  useEffect(() => {
-    return () => {
-      componentMounted.current = false;
-
-      if(prevLocation) {
-        prevLocation.current = location.pathname;
-      }
-    };
-  }, []);
-
   const handleStorageChange = (e: any) => {
     let type: "twitter" | "discord" = "twitter";
 
@@ -51,6 +41,16 @@ export const SignUp = () => {
       socialAuth(code, type);
     }
   };
+
+  useEffect(() => {
+    return () => {
+      componentMounted.current = false;
+
+      if(prevLocation) {
+        prevLocation.current = location.pathname;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     window.addEventListener("storage", handleStorageChange);
