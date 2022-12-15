@@ -51,10 +51,10 @@ export const SocialTaskDiscordRole = ({
   setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
-  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const loginSocial = useContextSelector(AppContext, state => state.loginSocial);
+  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
 
   const isTaskLoginClick = useRef<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -155,8 +155,9 @@ export const SocialTaskDiscordRole = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect") {
-      loginDiscord();
+    if(buttonName === "Connect" && loginSocial) {
+      loginSocial("discord");
+      isTaskLoginClick.current = true;
 
       return;
     }
@@ -183,48 +184,6 @@ export const SocialTaskDiscordRole = ({
       setIsError(true);
       setErrorMessage("Discord task not completed");
       setActiveStatus(2);
-    }
-  };
-
-  const loginDiscord = async () => {
-    if(!discordLogin) {
-      return;
-    }
-
-    try {
-      const win = window.open("", "discord-auth", "height=700,width=500");
-      const { data } = await discordLogin();
-
-      isTaskLoginClick.current = true;
-
-      if(win) {
-        win.location = data.authorizationUrl;
-      }
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
-    }
-  };
-
-  const tokenDiscord = async(code: string) => {
-    if(!discordToken) {
-      return;
-    }
-
-    try {
-      await discordToken(code);
-
-      isTaskLoginClick.current = false;
-
-      localStorage.setItem("discordCode", "true");
-
-      const event = new StorageEvent("storage", {
-        key: "discordCode",
-        newValue: "true"
-      });
-
-      window.dispatchEvent( event );
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
     }
   };
 
@@ -287,8 +246,9 @@ export const SocialTaskDiscordRole = ({
       return;
     }
 
-    if(code && code !== "true" && isTaskLoginClick.current) {
-      tokenDiscord(code);
+    if(code && code !== "true" && isTaskLoginClick.current && socialAuth) {
+      socialAuth(code, "discord");
+      isTaskLoginClick.current = false;
 
       return;
     }

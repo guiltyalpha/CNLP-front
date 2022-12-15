@@ -18,11 +18,9 @@ export const Wallet = () => {
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const auth = useContextSelector(AppContext, state => state.auth);
-  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
+  const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const shortAddress = useMemo(() => {
@@ -50,13 +48,7 @@ export const Wallet = () => {
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const handleConnect = () => {
-    if(!connectWallet || !auth) {
-      return;
-    }
-
-    if(isWalletHasSignMessage) {
-      auth();
-
+    if(!connectWallet) {
       return;
     }
 
@@ -72,8 +64,8 @@ export const Wallet = () => {
   };
 
   const handleDisconnect = () => {
-    if(disconnectWallet) {
-      disconnectWallet();
+    if(disconnectAccount) {
+      disconnectAccount();
     }
   };
 
@@ -118,7 +110,7 @@ export const Wallet = () => {
             disabled={ isLoading }
             onClick={ handleConnect }
           >
-            { isWalletHasSignMessage ? "Verify Wallet" : "Connect Wallet" }
+            Connect Wallet
           </Button>
         ) }
       </section>

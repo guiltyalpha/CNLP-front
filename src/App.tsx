@@ -25,6 +25,8 @@ import {
   Account,
   Project,
   Loyalty,
+  SignUp,
+  Login,
   Home,
 } from "@pages";
 
@@ -56,13 +58,11 @@ export const App = () => {
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const isWalletVerifyClicked = useContextSelector(AppContext, state => state.isWalletVerifyClicked);
-  const isWalletVerifyError = useContextSelector(AppContext, state => state.isWalletVerifyError);
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const theme = useContextSelector(AppContext, state => state.theme);
   const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
-  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
+  const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
 
   useEffect(() => {
     window.addEventListener("storage", handleStorageChange);
@@ -206,48 +206,6 @@ export const App = () => {
       return;
     }
 
-    if(isWalletVerifyClicked && sendAnalyticsData) {
-      const prevLocationValue = prevLocation ? prevLocation.current : null;
-
-      sendAnalyticsData({
-        ...userData,
-        type: "Wallet Verify click - Init",
-        walletConnected: Boolean(address),
-        walletAddress: address,
-        walletType: connector?.name,
-        walletVerifyed: Boolean(isWalletConnected),
-        currentPageName: pageName(location.pathname),
-        previousPage: pageName(prevLocationValue),
-      });
-    }
-  }, [isWalletVerifyClicked, userData]);
-
-  useEffect(() => {
-    if(!userData) {
-      return;
-    }
-
-    if(isWalletVerifyError && sendAnalyticsData) {
-      const prevLocationValue = prevLocation ? prevLocation.current : null;
-
-      sendAnalyticsData({
-        ...userData,
-        type: "Wallet Verify - done",
-        walletConnected: Boolean(address),
-        walletAddress: address,
-        walletType: connector?.name,
-        walletVerifyed: Boolean(isWalletConnected),
-        currentPageName: pageName(location.pathname),
-        previousPage: pageName(prevLocationValue),
-      });
-    }
-  }, [isWalletVerifyError, userData]);
-
-  useEffect(() => {
-    if(!userData) {
-      return;
-    }
-
     if(isWalletConnected && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
@@ -269,8 +227,8 @@ export const App = () => {
       return;
     }
 
-    if(disconnectWallet) {
-      disconnectWallet();
+    if(disconnectAccount) {
+      disconnectAccount();
     }
   };
 
@@ -297,6 +255,8 @@ export const App = () => {
                   <Route path="/" element={ <Home /> }/>
                   <Route path="/twitter/callback" element={ <SocialAuth />} />
                   <Route path="/discord/callback" element={ <SocialAuth />} />
+                  <Route path="/login" element={ <Login /> } />
+                  <Route path="/sign-up" element={ <SignUp /> } />
                   <Route path="/project/:id" element={ <Project /> } />
                   <Route path="/dashboard" element={ <Dashboard /> } />
                   <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />

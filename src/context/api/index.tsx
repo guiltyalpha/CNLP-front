@@ -57,16 +57,9 @@ export interface IApiContext {
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
+  socialEntry: (type: "twitter" | "discord", data: any) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
-  twitterToken: (data: {
-    oauthVerifier: string
-    oauthRequestToken: string
-    oauthRequestTokenSecret: string
-  }) => Promise<AxiosResponse<any>>
-
   discordLogin: () => Promise<AxiosResponse<any>>
-  discordToken: (code: string) => Promise<AxiosResponse<any>>
-
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
@@ -227,7 +220,7 @@ export const ApiProvider = ({ children }: any) => {
 
   const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post(`loyalty/loyalty-tasks/${id}/completed`, data);
+      return apiHost.post(`loyalty-tasks/${id}/completed`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -236,6 +229,15 @@ export const ApiProvider = ({ children }: any) => {
   const getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get(`loyalty-project/${id}/scoreboard`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // social entry
+  const socialEntry = (type: "twitter" | "discord", data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`entry/${ type }`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -250,30 +252,10 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const twitterToken = (data: {
-    oauthVerifier: string
-    oauthRequestToken: string
-    oauthRequestTokenSecret: string
-  }): Promise<AxiosResponse<any>> => {
-    if(apiHost) {
-      return apiHost.post("twitter/token", data);
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
   // discord
   const discordLogin = (): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get("discord/login");
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  const discordToken = (code: string): Promise<AxiosResponse<any>> => {
-    if(apiHost) {
-      return apiHost.post("discord/token", { code });
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -466,12 +448,9 @@ export const ApiProvider = ({ children }: any) => {
     postLoyaltyTaskCompleted,
     getLoyaltyScoreboard,
 
+    socialEntry,
     twitterLogin,
-    twitterToken,
-
     discordLogin,
-    discordToken,
-
     telegramLogin,
     telegramValidateUserData,
 

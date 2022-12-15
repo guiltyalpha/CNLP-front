@@ -1001,7 +1001,7 @@ export const Icons = () => {
             viewBox="0 0 24 25"
             fill="none"
           >
-            <g clip-path="url(#clip0_6161_74408)">
+            <g clipPath="url(#clip0_6161_74408)">
               <path fillRule="evenodd" clipRule="evenodd" d="M8.99121 6.95076L15.8925 2.96631L18.1987 6.96076L8.99121 6.95076Z" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
               <path d="M17.625 17.4663H22V12.4663H17.625C16.1753 12.4663 15 13.5856 15 14.9663C15 16.347 16.1753 17.4663 17.625 17.4663Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
               <path d="M22 9.21631V21.2163" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>

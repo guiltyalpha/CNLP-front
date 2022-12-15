@@ -19,6 +19,7 @@ export * from "./AppType";
 export * from "./Loading";
 export * from "./Sidebar";
 export * from "./Loyalty";
+export * from "./Account";
 export * from "./Filter";
 export * from "./Footer";
 export * from "./Charts";

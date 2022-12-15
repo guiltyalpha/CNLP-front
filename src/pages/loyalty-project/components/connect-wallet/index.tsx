@@ -22,10 +22,8 @@ export const ConnectWallet = ({
 
   const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
 
   const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const auth = useContextSelector(AppContext, state => state.auth);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
 
   const isLoading = useMemo(() => {
@@ -45,13 +43,7 @@ export const ConnectWallet = ({
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const handleConnect = () => {
-    if(!connectWallet || !auth) {
-      return;
-    }
-
-    if(isWalletHasSignMessage) {
-      auth();
-
+    if(!connectWallet) {
       return;
     }
 
@@ -83,7 +75,7 @@ export const ConnectWallet = ({
         disabled={ isLoading }
         onClick={ handleConnect }
       >
-        { isWalletHasSignMessage ? "Verify Wallet" : "Login via Wallet" }
+        Login via Wallet
       </Button>
 
       <Box

@@ -3,6 +3,9 @@ import classnames from "classnames";
 
 import { Button, Icon } from "@components";
 
+import { User } from "./components/user";
+import { Wallet } from "./components/wallet";
+
 import st from "./account.module.css";
 
 type Props = {
@@ -16,8 +19,16 @@ export const AccountBar = ({
 }: Props) => {
   return (
     <section className={ st.wrapper }>
-      <Box className={ st.header }>
+      <Box mb={ 2 }>
+        <User
+          name="Velvetfrog_99"
+          lvl="Shiller, 6 level"
+          image=""
+        />
+      </Box>
 
+      <Box mb={ 2 }>
+        <Wallet />
       </Box>
 
       <Box
