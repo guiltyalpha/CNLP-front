@@ -36,9 +36,6 @@ export interface IApiContext {
 
   getNetworksData: () => Promise<AxiosResponse<INetwork[]>>
 
-  getAuthNonceData: (wallet: string) => Promise<AxiosResponse<INonce>>
-  postAuthSignatureData: (wallet: string, data: ISignature) => Promise<AxiosResponse<IToken>>
-
   getDashboardAllocationsData: (wallet: string, network: string) => Promise<AxiosResponse<IAllocationsData>>
   getDashboardApplicationsData: (wallet: string) => Promise<any>
   putDashboardUpdateClaimedAllocationData: (data: IClaimedAllocation) => Promise<any>
@@ -104,23 +101,6 @@ export const ApiProvider = ({ children }: any) => {
   const getNetworksData = (): Promise<AxiosResponse<INetwork[]>> => {
     if(apiHost) {
       return apiHost.get<INetwork[]>("networks");
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  // Auth
-  const getAuthNonceData = (wallet: string): Promise<AxiosResponse<INonce>> => {
-    if(apiHost) {
-      return apiHost.get<INonce>(`/auth/${wallet}/nonce`);
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  const postAuthSignatureData = (wallet: string, data: ISignature): Promise<AxiosResponse<IToken>> => {
-    if(apiHost) {
-      return apiHost.post<IToken>(`/auth/${wallet}/signature`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -441,9 +421,6 @@ export const ApiProvider = ({ children }: any) => {
     apiAnalytics,
 
     getNetworksData,
-
-    getAuthNonceData,
-    postAuthSignatureData,
 
     getDashboardAllocationsData,
     getDashboardApplicationsData,

@@ -39,6 +39,10 @@ export interface IAppContext {
 export const AppProvider = ({ children }: any) => {
   const prevLocation = useRef<string | null>(null);
 
+  const [theme] = useState<TThemne>("dark");
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+
   const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
   const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
@@ -74,19 +78,19 @@ export const AppProvider = ({ children }: any) => {
 
 
     try {
-      // const win = window.open("", socialLogin[type].type, "height=700,width=500");
+      const win = window.open("", socialLogin[type].type, "height=700,width=500");
       const { data } = await socialLogin[type].fn();
 
-      // if(type === "twitter") {
-      //   socialData.current = {
-      //     oauthRequestToken: data.oauthRequestToken,
-      //     oauthRequestTokenSecret: data.oauthRequestTokenSecret,
-      //   };
-      // }
+      if(type === "twitter") {
+        socialData.current = {
+          oauthRequestToken: data.oauthRequestToken,
+          oauthRequestTokenSecret: data.oauthRequestTokenSecret,
+        };
+      }
 
-      // if(win) {
-      //   win.location = data.authorizationUrl;
-      // }
+      if(win) {
+        win.location = data.authorizationUrl;
+      }
     } catch (error) {
       LoggerService.error(`Error during ${ type } login`, error);
     }
@@ -147,12 +151,6 @@ export const AppProvider = ({ children }: any) => {
   const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
 
-  const getAuthNonceData = useContextSelector(ApiContext, state => state.getAuthNonceData);
-  const postAuthSignatureData = useContextSelector(ApiContext, state => state.postAuthSignatureData);
-
-  const [theme] = useState<TThemne>("dark");
-  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
     status: false,
     chainId: null
