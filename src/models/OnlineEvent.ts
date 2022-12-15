@@ -7,6 +7,7 @@ import igorPlusa from "@assets/images/global-event/speakers/igor-plusa.jpg";
 import ethanFrancis from "@assets/images/global-event/speakers/ethan-francis-chainstack.jpg";
 import usmanAsim from "@assets/images/global-event/speakers/usman-asim-chainstack.jpg";
 import nickSanschagrin from "@assets/images/global-event/speakers/nick-sanschagrin-chainstack.jpg";
+import fyceeTelos from "@assets/images/global-event/speakers/fycee-telos.png";
 
 import roseonWorld from "@assets/images/global-event/companys-logo/roseon-world.png";
 import only1 from "@assets/images/global-event/companys-logo/only1.png";
@@ -14,6 +15,7 @@ import babylons from "@assets/images/global-event/companys-logo/babylons.png";
 import gateIo from "@assets/images/global-event/companys-logo/gate-io.png";
 import alphaguilty from "@assets/images/global-event/companys-logo/alphaguilty.png";
 import chainstack from "@assets/images/global-event/companys-logo/сhainstack.png";
+import telos from "@assets/images/global-event/companys-logo/telos.png";
 
 export type Agenda = {
   time: string;
@@ -164,5 +166,12 @@ export const twitter2EventSpeakersData: Speaker[] = [
     position: "CEO AlphaGuilty",
     project: { name: "Alphaguilty", link: "https://alphaguilty.io/", logo: alphaguilty },
     socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
+  },
+  {
+    image: fyceeTelos,
+    name: "Fycee",
+    position: "Telos Ambassador",
+    project: { name: "Telos", link: "https://www.telos.net/", logo: telos },
+    socLinks: { twitter: "https://twitter.com/EironFycee" },
   },
 ];
