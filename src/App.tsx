@@ -52,8 +52,9 @@ export const App = () => {
   const { isError } = useConnect();
 
   const isWagmiLoaded = useContextSelector(WagmiContext, state => state.isWagmiLoaded);
-
   const isAnalyticsDataLoaded = useContextSelector(AnalyticsContext, state => state.isAnalyticsDataLoaded);
+  const isAccountLoaded = useContextSelector(AppContext, state => state.isAccountLoaded);
+
   const userData = useContextSelector(AnalyticsContext, state => state.userData);
   const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
 
@@ -113,7 +114,7 @@ export const App = () => {
       return;
     }
 
-    if(scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded) {
+    if(scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded && isAccountLoaded) {
       (scrollTo as any).current(0);
     }
 

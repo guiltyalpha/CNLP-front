@@ -25,6 +25,7 @@ export interface IAppContext {
   isWalletConnectLoading: boolean
   prevLocation: React.MutableRefObject<string | null>
   accountInfo: IAccount | null
+  isAccountLoaded: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -47,6 +48,7 @@ export const AppProvider = ({ children }: any) => {
 
   const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
   const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
+  const googleLogin = useContextSelector(ApiContext, state => state.googleLogin);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
   const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
 
@@ -59,7 +61,7 @@ export const AppProvider = ({ children }: any) => {
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
 
   const loginSocial = async (type: TSocialAuthType) => {
-    if(!twitterLogin || !discordLogin || !removeBearer ) {
+    if(!twitterLogin || !discordLogin || !googleLogin || !removeBearer ) {
       return;
     }
 
@@ -68,12 +70,16 @@ export const AppProvider = ({ children }: any) => {
     const socialLogin = {
       discord: {
         type: "discord-auth",
-        fn: discordLogin
+        fn: discordLogin,
       },
       twitter: {
         type: "twitter-auth",
-        fn: twitterLogin
+        fn: twitterLogin,
       },
+      google: {
+        type: "google-auth",
+        fn: googleLogin,
+      }
     };
 
 
@@ -111,7 +117,7 @@ export const AppProvider = ({ children }: any) => {
       };
     }
 
-    if(type === "discord") {
+    if(type === "discord" || type === "google") {
       data = {
         code,
       };
@@ -322,6 +328,7 @@ export const AppProvider = ({ children }: any) => {
     isWalletConnectLoading,
     prevLocation,
     accountInfo,
+    isAccountLoaded,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,

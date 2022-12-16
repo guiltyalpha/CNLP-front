@@ -16,7 +16,7 @@ export class ApiService {
         return config;
       },
       (error) => {
-        if(error.response.status === 401 && error.config) {
+        if(error?.response?.status === 401 && error.config) {
           const event = new StorageEvent("storage", {
             key: "401",
             newValue: null

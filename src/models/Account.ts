@@ -16,4 +16,4 @@ export interface IPutInvestor {
   referralCode?: string
 }
 
-export type TSocialAuthType = "twitter" | "discord";
+export type TSocialAuthType = "twitter" | "discord" | "google";

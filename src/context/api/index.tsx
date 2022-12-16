@@ -61,6 +61,7 @@ export interface IApiContext {
   putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>
+  googleLogin: () => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
@@ -228,7 +229,7 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const socialEntry = (type: "twitter" | "discord", data: any): Promise<AxiosResponse<any>> => {
+  const socialEntry = (type: TSocialAuthType, data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post(`entry/${ type }`, data);
     }
@@ -257,6 +258,15 @@ export const ApiProvider = ({ children }: any) => {
   const discordLogin = (): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get("discord/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // google
+  const googleLogin = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("google/login");
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -464,6 +474,7 @@ export const ApiProvider = ({ children }: any) => {
     putInvestor,
     twitterLogin,
     discordLogin,
+    googleLogin,
     telegramLogin,
     telegramValidateUserData,
     getAccountUserInfo,
