@@ -56,6 +56,7 @@ export interface IApiContext {
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
+  getAccountUserInfo: () => Promise<AxiosResponse<any>>
   socialEntry: (type: TSocialAuthType, data: any) => Promise<AxiosResponse<any>>
   putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
@@ -218,7 +219,15 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  // social entry
+  // account
+  const getAccountUserInfo = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("investor");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   const socialEntry = (type: "twitter" | "discord", data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post(`entry/${ type }`, data);
@@ -457,6 +466,7 @@ export const ApiProvider = ({ children }: any) => {
     discordLogin,
     telegramLogin,
     telegramValidateUserData,
+    getAccountUserInfo,
 
     getHomeProjectsData,
     getHomeHeroSectionData,

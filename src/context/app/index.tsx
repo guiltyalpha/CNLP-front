@@ -48,10 +48,12 @@ export const AppProvider = ({ children }: any) => {
   const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
   const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
+  const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
 
   const socialData = useRef<any>(null);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({});
+  const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
 
   const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
@@ -135,12 +137,34 @@ export const AppProvider = ({ children }: any) => {
         localStorage.setItem("auD", `${ auD }`);
         const date = `${ DateTime.fromSeconds(auD) }`;
         setCountDate(date);
-
-        setAccountInfo({ username: res.twitterUsername || res.discordUsername, authType: type });
+        getUserInitialInfo();
       }
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
     }
+  };
+
+  // const getUserInitialInfo = async () => {
+  const getUserInitialInfo = () => {
+    console.log("getUserInfo");
+    // const token = localStorage.getItem("au");
+
+    // if(!updateBearer || !token || !getAccountUserInfo) {
+    //   return;
+    // }
+
+    // updateBearer(token);
+    // setupCountDate();
+
+    // try {
+    //   const { data } = await getAccountUserInfo();
+
+    //   setAccountInfo({ username: data.twitterUsername || data.discordUsername, authType: data.authType });
+    // } catch (error) {
+    //   LoggerService.error("Error during get user info", error);
+    // } finally {
+    //   setIsAccountLoaded(true);
+    // }
   };
 
 
@@ -244,8 +268,14 @@ export const AppProvider = ({ children }: any) => {
       const now = DateTime.now().toUnixInteger();
 
       if(+auD > now && updateBearer) {
-        setupCountDate();
-        updateBearer(token);
+        console.log("get");
+
+        // getUserInitialInfo();
+      } else {
+        console.log("disc");
+
+        // disconnect();
+        // setIsAccountLoaded(true);
       }
     }
   }, []);

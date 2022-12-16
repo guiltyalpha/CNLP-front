@@ -61,6 +61,7 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
       integrations: [new BrowserTracing()],
       environment: process.env.REACT_APP_ENVIRONMENT,
       tracesSampleRate: 1.0,
+      release: "0.1.0",
     });
   }
 }
