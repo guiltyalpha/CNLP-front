@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation } from "react-router-dom";
+import { useLocation, Navigate, } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -22,6 +22,7 @@ export const Account = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -36,6 +37,14 @@ export const Account = () => {
       }
     };
   }, []);
+
+  if(!accountInfo?.username) {
+    return (
+      <div className="background-other">
+        <Navigate to="/login" />
+      </div>
+    );
+  }
 
   return (
     <div className="background-other">

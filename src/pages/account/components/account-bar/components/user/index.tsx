@@ -5,8 +5,8 @@ import { Image } from "@components";
 import st from "./user.module.css";
 
 type Props = {
-  image: string
-  name: string
+  image?: string
+  name?: string
   lvl: string
 }
 

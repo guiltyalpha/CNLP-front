@@ -27,7 +27,7 @@ export const Account = () => {
 
   return (
     <>
-      { accountInfo?.connected ? (
+      { accountInfo?.username ? (
         <NavLink
           to="/account"
           className={ linkData => classnames(st.button, st["button-connected"], { [st.active]: linkData.isActive  } ) }
@@ -44,7 +44,7 @@ export const Account = () => {
             ml={ 1.5 }
           >
             { accountInfo.image ? (
-              <Image src={ accountInfo.image } alt={ accountInfo.name } size="10"/>
+              <Image src={ accountInfo.image } alt={ accountInfo.username } size="10"/>
             ) : (
               <Icon
                 name="account-user"

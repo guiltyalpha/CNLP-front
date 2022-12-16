@@ -25,6 +25,8 @@ import {
   ILoyaltyProjects,
   ILoyaltyProject,
   TelegramUser,
+  IPutInvestor,
+  TSocialAuthType,
 } from "@models";
 
 export const ApiContext = createContext<Partial<IApiContext>>({});
@@ -54,7 +56,8 @@ export interface IApiContext {
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
-  socialEntry: (type: "twitter" | "discord", data: any) => Promise<AxiosResponse<any>>
+  socialEntry: (type: TSocialAuthType, data: any) => Promise<AxiosResponse<any>>
+  putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
@@ -219,6 +222,14 @@ export const ApiProvider = ({ children }: any) => {
   const socialEntry = (type: "twitter" | "discord", data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post(`entry/${ type }`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const putInvestor = (data: IPutInvestor): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.put("investor", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -441,6 +452,7 @@ export const ApiProvider = ({ children }: any) => {
     getLoyaltyScoreboard,
 
     socialEntry,
+    putInvestor,
     twitterLogin,
     discordLogin,
     telegramLogin,

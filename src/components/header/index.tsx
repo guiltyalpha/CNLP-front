@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
-import { Account } from "./components/account";
+import { Account } from "@components";
 
 import st from "./header.module.css";
 

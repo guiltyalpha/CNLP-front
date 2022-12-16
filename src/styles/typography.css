@@ -24,6 +24,10 @@
   text-transform: uppercase;
 }
 
+.c-capitalize {
+  text-transform: capitalize;
+}
+
 .c-letter-spacing-2 {
   letter-spacing: 2px;
 }

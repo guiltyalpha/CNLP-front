@@ -1,12 +1,15 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
-import { Loader, Icon } from "@components";
+import { Loader } from "@components";
+
+import { SignUpStep } from "./components/sign-up-step";
+import { ReferralCodeStep } from "./components/referral-code-step";
 
 import st from "./sign-up.module.css";
 
@@ -14,11 +17,13 @@ export const SignUp = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const loginSocial = useContextSelector(AppContext, state => state.loginSocial);
   const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [currentStep, setCurrentStep] = useState<"sign-up" | "referral-code">("sign-up");
 
   const handleLogin = (type: "twitter" | "discord") => {
     if(!loginSocial) {
@@ -29,18 +34,32 @@ export const SignUp = () => {
   };
 
   const handleStorageChange = (e: any) => {
-    let type: "twitter" | "discord" = "twitter";
+    let type: "twitter" | "discord" | null = null;
+
+    if(e.key === "twitterCode") {
+      type = "twitter";
+    }
 
     if(e.key === "discordCode") {
       type = "discord";
     }
 
+    if(type === null) {
+      return;
+    }
+
     const { newValue: code } = e;
 
-    if((e.key === "discordCode" || e.key === "twitterCode") && code && code !== "true" && socialAuth) {
+    if(code && code !== "true" && socialAuth) {
       socialAuth(code, type);
     }
   };
+
+  useEffect(() => {
+    if(accountInfo?.username) {
+      setCurrentStep("referral-code");
+    }
+  }, [accountInfo]);
 
   useEffect(() => {
     return () => {
@@ -75,58 +94,13 @@ export const SignUp = () => {
           <Loader />
         ) : (
           <>
-            <Box
-              className={ classnames(st.header, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
-              component="h3"
-              mb={ { xs: 1 } }
-            >Join AlphaLoyalty</Box>
+            { currentStep === "sign-up" && (
+              <SignUpStep handleLogin={ handleLogin } />
+            ) }
 
-            <Box
-              className={ classnames(st.header, "c-font-20-24 c-fw-500 c-font-color") }
-              component="p"
-              mb={ { xs: 2, md: 3 } }
-            >To create an account, select the registration method</Box>
-
-            <Box
-              className={ st.buttons }
-              mb={ { xs: 2, md: 3 } }
-            >
-              <button
-                className={ classnames(st.button, st["button-twitter"]) }
-                onClick={ () => handleLogin("twitter") }
-              >
-                <Icon
-                  name="twitter"
-                  size="24"
-                />
-
-                <Box
-                  className="c-font-16-22 c-fw-500 c-font-color"
-                  ml={ 2 }
-                >Sign Up via Twitter</Box>
-              </button>
-
-              <button
-                className={ classnames(st.button, st["button-discord"]) }
-                onClick={ () => handleLogin("discord") }
-              >
-                <Icon
-                  name="discord"
-                  size="24"
-                />
-
-                <Box
-                  className="c-font-16-22 c-fw-500 c-font-color"
-                  ml={ 2 }
-                >Sign Up via Discord</Box>
-              </button>
-            </Box>
-
-            <Box
-              className={ classnames(st.header, "c-font-20-24 c-fw-500 c-font-color") }
-              component="p"
-              mb={ { xs: 2, md: 3 } }
-            >Already have an account? Login? <Link to="/login" className={ classnames(st.link, "c-font-color-3") }>Login</Link></Box>
+            { currentStep === "referral-code" && (
+              <ReferralCodeStep accountInfo={ accountInfo }/>
+            ) }
           </>
         ) }
       </Box>

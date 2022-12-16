@@ -1,7 +1,9 @@
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { useContextSelector } from "use-context-selector";
 
 import { Button, Icon } from "@components";
+import { AppContext } from "@context";
 
 import { User } from "./components/user";
 import { Wallet } from "./components/wallet";
@@ -17,13 +19,16 @@ export const AccountBar = ({
   activeState,
   setActiveState,
 }: Props) => {
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
+
   return (
     <section className={ st.wrapper }>
       <Box mb={ 2 }>
         <User
-          name="Velvetfrog_99"
+          name={ accountInfo?.username }
           lvl="Shiller, 6 level"
-          image=""
+          image={ accountInfo?.image }
         />
       </Box>
 
@@ -77,7 +82,10 @@ export const AccountBar = ({
           >Settings</Box>
         </button>
 
-        <button className={ classnames(st.button, { [st.active]: activeState === "Log Out" }) }>
+        <button
+          className={ classnames(st.button, { [st.active]: activeState === "Log Out" }) }
+          onClick={ disconnectAccount }
+        >
           <Icon
             name="account-logout"
             size="24"

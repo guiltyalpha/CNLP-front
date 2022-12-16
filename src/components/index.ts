@@ -12,6 +12,7 @@ export { CountDown } from "./count-down";
 export { InfoCard } from "./info-card";
 export { Markdown } from "./markdown";
 export { Sidebar } from "./sidebar";
+export { Account } from "./account";
 export { Header } from "./header";
 export { Portal } from "./portal";
 export { Points } from "./points";

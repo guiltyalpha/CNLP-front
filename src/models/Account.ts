@@ -1,7 +1,19 @@
 export interface IAccount {
-  connected: boolean
+  username?: string
+  authType?: TSocialAuthType
+  referralCode?: string
   wallet?: string
-  walletConnected: boolean
   image?: string
-  name?: string
+
+  // actual info
+  twitterUsername?: string;
+  discordUsername?: string;
+  googleUsername?: string;
 }
+
+export interface IPutInvestor {
+  wallet?: string
+  referralCode?: string
+}
+
+export type TSocialAuthType = "twitter" | "discord";

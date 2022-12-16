@@ -9,6 +9,7 @@ import {
   TWallet,
   IWaleltPopup,
   IAccount,
+  TSocialAuthType,
 } from "@models";
 import { LoggerService } from "@services";
 import { ApiContext } from "@context";
@@ -32,8 +33,8 @@ export interface IAppContext {
   setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
   disconnectAccount: () => void
-  loginSocial: (type: "twitter" | "discord") => Promise<void>
-  socialAuth: (code: string, type: "twitter" | "discord") => Promise<void>
+  loginSocial: (type: TSocialAuthType) => Promise<void>
+  socialAuth: (code: string, type: TSocialAuthType) => Promise<void>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -42,6 +43,7 @@ export const AppProvider = ({ children }: any) => {
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+  const [countDate, setCountDate] = useState<string>("");
 
   const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
   const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
@@ -49,16 +51,12 @@ export const AppProvider = ({ children }: any) => {
 
   const socialData = useRef<any>(null);
 
-  const [accountInfo, setAccountInfo] = useState<IAccount>({
-    connected: false,
-    walletConnected: false,
-  });
+  const [accountInfo, setAccountInfo] = useState<IAccount>({});
 
   const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
 
-  // eslint-disable-next-line @typescript-eslint/require-await
-  const loginSocial = async (type: "twitter" | "discord") => {
+  const loginSocial = async (type: TSocialAuthType) => {
     if(!twitterLogin || !discordLogin || !removeBearer ) {
       return;
     }
@@ -96,7 +94,7 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  const socialAuth = async(code: string, type: "twitter" | "discord") => {
+  const socialAuth = async (code: string, type: TSocialAuthType) => {
     if(!socialEntry) {
       return;
     }
@@ -137,6 +135,8 @@ export const AppProvider = ({ children }: any) => {
         localStorage.setItem("auD", `${ auD }`);
         const date = `${ DateTime.fromSeconds(auD) }`;
         setCountDate(date);
+
+        setAccountInfo({ username: res.twitterUsername || res.discordUsername, authType: type });
       }
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
@@ -157,7 +157,6 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-  const [countDate, setCountDate] = useState<string>("");
 
 
   const connectWallet = (chainId: string | number | null, connector: TWallet) => {
@@ -187,7 +186,7 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const disconnectAccount = () => {
-    if(!updateBearer) {
+    if(!updateBearer || !removeBearer) {
       return;
     }
 
@@ -199,8 +198,9 @@ export const AppProvider = ({ children }: any) => {
     clearSocialData();
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
-    updateBearer("");
+    removeBearer();
     setCountDate("");
+    setAccountInfo({});
   };
 
   const clearSocialData = () => {
@@ -227,6 +227,15 @@ export const AppProvider = ({ children }: any) => {
     window.dispatchEvent( telegramEvent );
   };
 
+  const setupCountDate = () => {
+    const auD = localStorage.getItem("auD");
+
+    if(auD) {
+      const date = `${ DateTime.fromSeconds(+auD) }`;
+      setCountDate(date);
+    }
+  };
+
   useEffect(() => {
     const auD = localStorage.getItem("auD");
     const token = localStorage.getItem("au");
@@ -235,8 +244,7 @@ export const AppProvider = ({ children }: any) => {
       const now = DateTime.now().toUnixInteger();
 
       if(+auD > now && updateBearer) {
-        const date = `${ DateTime.fromSeconds(+auD) }`;
-        setCountDate(date);
+        setupCountDate();
         updateBearer(token);
       }
     }
