@@ -40,43 +40,47 @@ export const AnalyticsProvider = ({ children }: any) => {
   const getUserData = async () => {
     let ipAddress: any = cookies.userIp;
 
-    if(!ipAddress) {
-      const ipBody: any = await fetch("https://jsonip.com", { mode: "cors" });
-      const ipParsedBody = await ipBody.json();
-      ipAddress = ipParsedBody.ip;
+    try {
+      if(!ipAddress) {
+        const ipBody: any = await fetch("https://jsonip.com", { mode: "cors" });
+        const ipParsedBody = await ipBody.json();
+        ipAddress = ipParsedBody.ip;
 
-      setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+        setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+      }
+
+      const lang = window?.navigator?.language || undefined;
+      let cookieAG = localStorage.getItem("cookie-AG") || undefined;
+      const cookieGA = cookies["_ga"];
+      const timezone = DateTime.local().offsetNameShort;
+      const country = getCountry();
+      const userAgent = window?.navigator?.userAgent || undefined;
+      const fromAddress = document.referrer || "direct";
+      const previousPage = undefined;
+
+      if(!cookieAG) {
+        const userId = uuidv4();
+        localStorage.setItem("cookie-AG", userId);
+
+        cookieAG = userId;
+      }
+
+      setUserData({
+        cookieAG,
+        cookieGA,
+        lang,
+        timezone,
+        userAgent,
+        ipAddress,
+        country,
+        fromAddress,
+        previousPage,
+      });
+    } catch (error) {
+      LoggerService.error("Error during analitycs user data", error);
+    } finally {
+      setIsAnalyticsDataLoaded(true);
     }
-
-    const lang = window?.navigator?.language || undefined;
-    let cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    const cookieGA = cookies["_ga"];
-    const timezone = DateTime.local().offsetNameShort;
-    const country = getCountry();
-    const userAgent = window?.navigator?.userAgent || undefined;
-    const fromAddress = document.referrer || "direct";
-    const previousPage = undefined;
-
-    if(!cookieAG) {
-      const userId = uuidv4();
-      localStorage.setItem("cookie-AG", userId);
-
-      cookieAG = userId;
-    }
-
-    setUserData({
-      cookieAG,
-      cookieGA,
-      lang,
-      timezone,
-      userAgent,
-      ipAddress,
-      country,
-      fromAddress,
-      previousPage,
-    });
-
-    setIsAnalyticsDataLoaded(true);
   };
 
   useEffect(() => {

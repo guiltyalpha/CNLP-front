@@ -2867,7 +2867,7 @@ export const getCountry = () => {
   const timezonesObj = timezones[timezone];
 
   if(timezonesObj) {
-    const _country = timezonesObj.c[0] || undefined;
+    const _country = timezonesObj?.c[0] || undefined;
 
     if(_country) {
       // @ts-ignore
