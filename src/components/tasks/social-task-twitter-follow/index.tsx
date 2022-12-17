@@ -49,10 +49,6 @@ export const SocialTaskTwitterFollow = ({
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const loginSocial = useContextSelector(AppContext, state => state.loginSocial);
-  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
-
-  const isTaskLoginClick = useRef<boolean>(false);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -158,13 +154,6 @@ export const SocialTaskTwitterFollow = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect" && loginSocial) {
-      loginSocial("twitter");
-      isTaskLoginClick.current = true;
-
-      return;
-    }
-
     if(buttonName === "Follow") {
       followTwitter();
 
@@ -180,12 +169,6 @@ export const SocialTaskTwitterFollow = ({
     if(response.status === 420) {
       setIsError(true);
       setErrorMessage("Authorization error");
-      localStorage.removeItem("twitterCode");
-      const event = new StorageEvent("storage", {
-        key: "twitterCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
       setActiveStatus(1);
     }
 
@@ -248,31 +231,6 @@ export const SocialTaskTwitterFollow = ({
     }
   };
 
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "twitterCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code !== "true" && isTaskLoginClick.current && socialAuth) {
-      socialAuth(code, "twitter");
-      isTaskLoginClick.current = false;
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      setActiveStatus(2);
-    }
-  };
-
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -301,18 +259,8 @@ export const SocialTaskTwitterFollow = ({
 
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
-    } else {
-      setActiveStatus(localStorage.getItem("twitterCode") ? 2 : 1);
     }
   }, [data]);
-
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   return (
     <>

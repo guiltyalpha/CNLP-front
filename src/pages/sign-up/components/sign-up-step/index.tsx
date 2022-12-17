@@ -1,18 +1,33 @@
 import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { useContextSelector } from "use-context-selector";
 
-import { Icon } from "@components";
+import { AppContext } from "@context";
+import {
+  DiscordLogin,
+  TwitterLogin,
+} from "@components";
+import {
+  TSocialDataType,
+  TSocialAuthType,
+} from "@models";
 
 import st from "../../sign-up.module.css";
 
-type Props = {
-  handleLogin: (type: "twitter" | "discord") => void
-}
+export const SignUpStep = () => {
+  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
 
-export const SignUpStep = ({
-  handleLogin,
-}: Props) => {
+  const handleAuth = (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!socialAuth) {
+      return;
+    }
+
+    socialAuth(data, type);
+  };
+
   return (
     <>
       <Box
@@ -31,37 +46,27 @@ export const SignUpStep = ({
         className={ st.buttons }
         mb={ { xs: 2, md: 3 } }
       >
-        <button
-          className={ classnames(st.button, st["button-twitter"]) }
-          onClick={ () => handleLogin("twitter") }
-        >
-          <Icon
-            name="twitter"
-            size="24"
-          />
+        { !accountInfo?.username && (
+          <>
+            <TwitterLogin
+              className={ classnames(st.button, st["button-twitter"]) }
+              text="Sign Up via Twitter"
+              handleData={ (data: TSocialDataType) => {
+                handleAuth(data, "twitter");
+              } }
+              isSocialLoaded={ isSocialAuthLoaded }
+            />
 
-          <Box
-            component="span"
-            className="c-font-16-22 c-fw-500 c-font-color"
-            ml={ 2 }
-          >Sign Up via Twitter</Box>
-        </button>
-
-        <button
-          className={ classnames(st.button, st["button-discord"]) }
-          onClick={ () => handleLogin("discord") }
-        >
-          <Icon
-            name="discord"
-            size="24"
-          />
-
-          <Box
-            component="span"
-            className="c-font-16-22 c-fw-500 c-font-color"
-            ml={ 2 }
-          >Sign Up via Discord</Box>
-        </button>
+            <DiscordLogin
+              className={ classnames(st.button, st["button-discord"]) }
+              text="Sign Up via Discord"
+              handleData={ (data: TSocialDataType) => {
+                handleAuth(data, "discord");
+              } }
+              isSocialLoaded={ isSocialAuthLoaded }
+            />
+          </>
+        ) }
       </Box>
 
       <Box

@@ -8,7 +8,6 @@ import { HelperService, LoggerService } from "@services";
 import { AppContext, ApiContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
 
-
 import st from "../tasks.module.css";
 
 type Props = {
@@ -50,11 +49,8 @@ export const SocialTaskTelegramJoin = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const popup = useRef<Window | null>(null);
-
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
   const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
-  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -162,12 +158,6 @@ export const SocialTaskTelegramJoin = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect") {
-      connectTelegram();
-
-      return;
-    }
-
     if(buttonName === "Join") {
       joinTelegram();
 
@@ -183,24 +173,12 @@ export const SocialTaskTelegramJoin = ({
     if(response.status === 420) {
       setIsError(true);
       setErrorMessage("Authorization error");
-      localStorage.removeItem("telegramCode");
-      const event = new StorageEvent("storage", {
-        key: "telegramCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
       setActiveStatus(1);
     }
 
     if(response.status === 435) {
       setIsError(true);
       setErrorMessage("Telegram authorization error, please try to connect again.");
-      localStorage.removeItem("telegramCode");
-      const event = new StorageEvent("storage", {
-        key: "telegramCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
       setActiveStatus(1);
     }
 
@@ -211,108 +189,6 @@ export const SocialTaskTelegramJoin = ({
     }
   };
 
-  const onMessage = function (event: any) {
-    let data;
-
-    try {
-      data = JSON.parse(event.data);
-    } catch(e) {
-      data = {};
-    }
-
-    if (data.event == "auth_result") {
-      onAuthDone(data);
-    }
-  };
-
-  const checkClose = function (bot_id: string) {
-    if (!popup.current || popup.current.closed) {
-      return getAuthData(bot_id);
-    }
-
-    setTimeout(checkClose, 100, bot_id);
-  };
-
-  const onAuthDone = function (authData: any) {
-    if(authData.error) {
-      handleError({ response: { status: 420 } });
-      setIsLoaded(true);
-    }
-
-    if(authData.user) {
-      validateUserData(authData.user);
-    }
-
-    window.removeEventListener("message", onMessage);
-  };
-
-  const getAuthData = (bot_id: string) => {
-    if (!bot_id) {
-      throw new Error("Bot id required");
-    }
-
-    let xhr: any;
-
-    if (navigator.appName == "Microsoft Internet Explorer") {
-      //@ts-ignore
-      xhr = new ActiveXObject("Microsoft.XMLHTTP");
-    } else {
-      xhr = new XMLHttpRequest();
-    }
-
-    const url = "https://oauth.telegram.org/auth/get";
-
-    xhr.open("POST", url);
-    xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded; charset=UTF-8");
-    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState == 4) {
-        if (typeof xhr.responseBody == "undefined" && xhr.responseText) {
-          let result;
-
-          try {
-            result = JSON.parse(xhr.responseText);
-          } catch(e) {
-            result = {};
-          }
-
-          onAuthDone(result);
-        } else {
-          onAuthDone("typeof xhr.responseBody == undefined && xhr.responseText");
-        }
-      }
-    };
-
-    xhr.onerror = function() {
-      onAuthDone("xhr.onerror");
-    };
-
-    xhr.withCredentials = true;
-    xhr.send("bot_id=" + encodeURIComponent(bot_id));
-  };
-
-  const connectTelegram = async () => {
-    if(telegramLogin) {
-      setIsLoaded(false);
-      popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
-
-      try {
-        const { data: telegramData } = await telegramLogin();
-        const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
-
-        if(popup.current) {
-          popup.current.location = popup_url;
-
-          window.addEventListener("message", onMessage);
-          popup.current.focus();
-          checkClose(telegramData.botId);
-        }
-      } catch (error) {
-        LoggerService.error("Error during connect telegram", error);
-      }
-    }
-  };
-
   const validateUserData = async (userData: TelegramUser) => {
     if(!telegramValidateUserData) {
       return;
@@ -320,14 +196,6 @@ export const SocialTaskTelegramJoin = ({
 
     try {
       await telegramValidateUserData(userData);
-
-      localStorage.setItem("telegramCode", "true");
-      const event = new StorageEvent("storage", {
-        key: "telegramCode",
-        newValue: "true"
-      });
-
-      window.dispatchEvent( event );
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     } finally {
@@ -386,24 +254,6 @@ export const SocialTaskTelegramJoin = ({
     }
   };
 
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "telegramCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      setActiveStatus(2);
-    }
-  };
-
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -438,14 +288,6 @@ export const SocialTaskTelegramJoin = ({
       }
     }
   }, [data]);
-
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   return (
     <>

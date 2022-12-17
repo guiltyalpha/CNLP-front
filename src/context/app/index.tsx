@@ -10,6 +10,7 @@ import {
   IWaleltPopup,
   IAccount,
   TSocialAuthType,
+  TSocialDataType,
 } from "@models";
 import { LoggerService } from "@services";
 import { ApiContext } from "@context";
@@ -26,6 +27,7 @@ export interface IAppContext {
   prevLocation: React.MutableRefObject<string | null>
   accountInfo: IAccount | null
   isAccountLoaded: boolean
+  isSocialAuthLoaded: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -34,8 +36,7 @@ export interface IAppContext {
   setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
   disconnectAccount: () => void
-  loginSocial: (type: TSocialAuthType) => Promise<void>
-  socialAuth: (code: string, type: TSocialAuthType) => Promise<void>
+  socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -46,13 +47,9 @@ export const AppProvider = ({ children }: any) => {
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   const [countDate, setCountDate] = useState<string>("");
 
-  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
-  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
-  const googleLogin = useContextSelector(ApiContext, state => state.googleLogin);
+  const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
   const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
-
-  const socialData = useRef<any>(null);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({});
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
@@ -60,80 +57,14 @@ export const AppProvider = ({ children }: any) => {
   const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
 
-  const loginSocial = async (type: TSocialAuthType) => {
-    if(!twitterLogin || !discordLogin || !googleLogin || !removeBearer ) {
-      return;
-    }
-
-    removeBearer();
-
-    const socialLogin = {
-      discord: {
-        type: "discord-auth",
-        fn: discordLogin,
-      },
-      twitter: {
-        type: "twitter-auth",
-        fn: twitterLogin,
-      },
-      google: {
-        type: "google-auth",
-        fn: googleLogin,
-      }
-    };
-
-
-    try {
-      const win = window.open("", socialLogin[type].type, "height=700,width=500");
-      const { data } = await socialLogin[type].fn();
-
-      if(type === "twitter") {
-        socialData.current = {
-          oauthRequestToken: data.oauthRequestToken,
-          oauthRequestTokenSecret: data.oauthRequestTokenSecret,
-        };
-      }
-
-      if(win) {
-        win.location = data.authorizationUrl;
-      }
-    } catch (error) {
-      LoggerService.error(`Error during ${ type } login`, error);
-    }
-  };
-
-  const socialAuth = async (code: string, type: TSocialAuthType) => {
+  const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
     if(!socialEntry) {
       return;
     }
 
-    let data: any = {};
-
-    if(type === "twitter") {
-      data = {
-        oauthVerifier: code,
-        oauthRequestToken: socialData.current.oauthRequestToken,
-        oauthRequestTokenSecret: socialData.current.oauthRequestTokenSecret,
-      };
-    }
-
-    if(type === "discord" || type === "google") {
-      data = {
-        code,
-      };
-    }
-
     try {
+      setIsSocialAuthLoaded(false);
       const { data: res } = await socialEntry(type, data);
-
-      localStorage.setItem(`${ type }Code`, "true");
-
-      const event = new StorageEvent("storage", {
-        key: `${ type }Code`,
-        newValue: "true"
-      });
-
-      window.dispatchEvent( event );
 
       if(res.accessToken && updateBearer) {
         updateBearer(res.accessToken);
@@ -147,6 +78,8 @@ export const AppProvider = ({ children }: any) => {
       }
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
     }
   };
 
@@ -225,36 +158,11 @@ export const AppProvider = ({ children }: any) => {
     localStorage.removeItem("au");
     localStorage.removeItem("auD");
 
-    clearSocialData();
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
     removeBearer();
     setCountDate("");
     setAccountInfo({});
-  };
-
-  const clearSocialData = () => {
-    localStorage.removeItem("twitterCode");
-    localStorage.removeItem("discordCode");
-    localStorage.removeItem("telegramCode");
-
-    const twitterEvent = new StorageEvent("storage", {
-      key: "twitterCode",
-      newValue: null
-    });
-    window.dispatchEvent( twitterEvent );
-
-    const discordEvent = new StorageEvent("storage", {
-      key: "discordCode",
-      newValue: null
-    });
-    window.dispatchEvent( discordEvent );
-
-    const telegramEvent = new StorageEvent("telegramCode", {
-      key: "telegramCode",
-      newValue: null
-    });
-    window.dispatchEvent( telegramEvent );
   };
 
   const setupCountDate = () => {
@@ -329,6 +237,7 @@ export const AppProvider = ({ children }: any) => {
     prevLocation,
     accountInfo,
     isAccountLoaded,
+    isSocialAuthLoaded,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -337,7 +246,6 @@ export const AppProvider = ({ children }: any) => {
     setIsWalletConnectLoading,
     connectWallet,
     disconnectAccount,
-    loginSocial,
     socialAuth,
   };
 

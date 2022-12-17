@@ -17,3 +17,8 @@ export interface IPutInvestor {
 }
 
 export type TSocialAuthType = "twitter" | "discord" | "google";
+export interface TSocialDataType {
+  code: string
+  oauthRequestToken?: string
+  oauthRequestTokenSecret?: string
+}

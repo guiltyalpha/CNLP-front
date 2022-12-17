@@ -27,6 +27,7 @@ import {
   TelegramUser,
   IPutInvestor,
   TSocialAuthType,
+  TSocialDataType,
 } from "@models";
 
 export const ApiContext = createContext<Partial<IApiContext>>({});
@@ -57,7 +58,7 @@ export interface IApiContext {
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
   getAccountUserInfo: () => Promise<AxiosResponse<any>>
-  socialEntry: (type: TSocialAuthType, data: any) => Promise<AxiosResponse<any>>
+  socialEntry: (type: TSocialAuthType, data: TSocialDataType) => Promise<AxiosResponse<any>>
   putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>

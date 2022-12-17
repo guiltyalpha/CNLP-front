@@ -23,6 +23,7 @@ export { Score } from "./score";
 export { Decor } from "./decor";
 export { Like } from "./like";
 export { Card } from "./card";
+export * from "./socials-login";
 export * from "./events";
 export * from "./tasks";
 export * from "./UI";

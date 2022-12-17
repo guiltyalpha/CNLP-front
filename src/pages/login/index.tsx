@@ -7,6 +7,7 @@ import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
 import { Loader, Icon } from "@components";
+import { TSocialAuthType } from "@models";
 
 import st from "./login.module.css";
 
@@ -59,7 +60,10 @@ export const Login = () => {
               className={ st.buttons }
               mb={ { xs: 2, md: 3 } }
             >
-              <button className={ classnames(st.button, st["button-twitter"]) }>
+              {/* <button
+                className={ classnames(st.button, st["button-twitter"]) }
+                onClick={ () => handleLogin("twitter") }
+              >
                 <Icon
                   name="twitter"
                   size="24"
@@ -71,7 +75,10 @@ export const Login = () => {
                 >Twitter</Box>
               </button>
 
-              <button className={ classnames(st.button, st["button-discord"]) }>
+              <button
+                className={ classnames(st.button, st["button-discord"]) }
+                onClick={ () => handleLogin("discord") }
+              >
                 <Icon
                   name="discord"
                   size="24"
@@ -81,7 +88,7 @@ export const Login = () => {
                   className="c-font-16-22 c-fw-500 c-font-color"
                   ml={ 2 }
                 >Discord</Box>
-              </button>
+              </button> */}
             </Box>
 
             <Box

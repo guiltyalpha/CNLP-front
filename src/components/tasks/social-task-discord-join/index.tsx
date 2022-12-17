@@ -51,8 +51,6 @@ export const SocialTaskDiscordJoin = ({
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const loginSocial = useContextSelector(AppContext, state => state.loginSocial);
-  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
 
   const isTaskLoginClick = useRef<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -159,8 +157,7 @@ export const SocialTaskDiscordJoin = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect" && loginSocial) {
-      loginSocial("discord");
+    if(buttonName === "Connect") {
       isTaskLoginClick.current = true;
 
       return;
@@ -181,12 +178,6 @@ export const SocialTaskDiscordJoin = ({
     if(response.status === 420) {
       setIsError(true);
       setErrorMessage("Authorization error");
-      localStorage.removeItem("discordCode");
-      const event = new StorageEvent("storage", {
-        key: "discordCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
       setActiveStatus(1);
     }
 
@@ -248,33 +239,6 @@ export const SocialTaskDiscordJoin = ({
     }
   };
 
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "discordCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code !== "true" && isTaskLoginClick.current && socialAuth) {
-      socialAuth(code, "discord");
-      isTaskLoginClick.current = false;
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      if(data.type === "joinDiscord") {
-        setActiveStatus(2);
-      }
-    }
-  };
-
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -309,14 +273,6 @@ export const SocialTaskDiscordJoin = ({
       }
     }
   }, [data]);
-
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   return (
     <>
