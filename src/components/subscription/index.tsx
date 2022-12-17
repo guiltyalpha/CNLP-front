@@ -43,7 +43,7 @@ export const Subscription = () => {
 
         await api.post("/email", { email: email, reCaptchaToken: token });
 
-        if(sendAnalyticsData) {
+        if(sendAnalyticsData && userData) {
           const prevLocationValue = prevLocation ? prevLocation.current : null;
 
           sendAnalyticsData({
