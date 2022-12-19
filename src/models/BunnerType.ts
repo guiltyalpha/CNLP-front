@@ -7,7 +7,7 @@ interface IBunnerData {
 }
 
 export const bunnerData: IBunnerData = {
-  title: "AlphaGuilty twitter space with KOL's about 2023 trends. Friday, December 16th.",
+  title: "AlphaGuilty twitter space with KOL's about 2023 trends. Date & Time TBA.",
   linkTo: "/events/twitterspace2",
   image: image,
 };
