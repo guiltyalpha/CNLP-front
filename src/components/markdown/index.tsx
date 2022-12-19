@@ -133,6 +133,7 @@ export const Markdown = ({
             linkedin={ data.linkedin }
             youtube={ data.youtube }
             medium={ data.medium }
+            tiktok={ data.tiktok }
           />
         </div>
       );

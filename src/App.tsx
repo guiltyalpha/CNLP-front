@@ -74,7 +74,7 @@ export const App = () => {
   }, []);
 
   const dayX = useMemo(() => {
-    const endDateTimestamp = DateTime.fromISO("2022-12-17");
+    const endDateTimestamp = DateTime.fromISO("2022-12-23");
     const today = DateTime.now();
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 

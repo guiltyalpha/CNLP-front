@@ -4,7 +4,7 @@ import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
 import { useCookies } from "react-cookie";
 
-import { getCountry, LoggerService } from "@services";
+import { LoggerService } from "@services";
 import { ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
 
@@ -18,7 +18,7 @@ export interface IAnalyticsContext {
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
-  const [cookies, setCookie] = useCookies(["userIp", "_ga"]);
+  const [cookies, setCookie] = useCookies(["userIp", "userCountry", "_ga"]);
 
   const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] = useState<boolean>(false);
   const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
@@ -39,44 +39,51 @@ export const AnalyticsProvider = ({ children }: any) => {
 
   const getUserData = async () => {
     let ipAddress: any = cookies.userIp;
+    let userCountry: any = cookies.userCountry;
 
-    if(!ipAddress) {
-      const ipBody: any = await fetch("https://jsonip.com", { mode: "cors" });
-      const ipParsedBody = await ipBody.json();
-      ipAddress = ipParsedBody.ip;
+    try {
+      if(!ipAddress) {
+        const locationData = await fetch("https://api.country.is");
+        const res = await locationData.json();
 
-      setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+        ipAddress = res.ip;
+        userCountry = res?.country;
+
+        setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+        setCookie("userCountry", userCountry, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+      }
+
+      const lang = window?.navigator?.language || undefined;
+      let cookieAG = localStorage.getItem("cookie-AG") || undefined;
+      const cookieGA = cookies["_ga"];
+      const timezone = DateTime.local().offsetNameShort;
+      const userAgent = window?.navigator?.userAgent || undefined;
+      const fromAddress = document.referrer || "direct";
+      const previousPage = undefined;
+
+      if(!cookieAG) {
+        const userId = uuidv4();
+        localStorage.setItem("cookie-AG", userId);
+
+        cookieAG = userId;
+      }
+
+      setUserData({
+        cookieAG,
+        cookieGA,
+        lang,
+        timezone,
+        userAgent,
+        ipAddress,
+        country: userCountry,
+        fromAddress,
+        previousPage,
+      });
+    } catch (error) {
+      LoggerService.error("Error during analitycs user data", error);
+    } finally {
+      setIsAnalyticsDataLoaded(true);
     }
-
-    const lang = window?.navigator?.language || undefined;
-    let cookieAG = localStorage.getItem("cookie-AG") || undefined;
-    const cookieGA = cookies["_ga"];
-    const timezone = DateTime.local().offsetNameShort;
-    const country = getCountry();
-    const userAgent = window?.navigator?.userAgent || undefined;
-    const fromAddress = document.referrer || "direct";
-    const previousPage = undefined;
-
-    if(!cookieAG) {
-      const userId = uuidv4();
-      localStorage.setItem("cookie-AG", userId);
-
-      cookieAG = userId;
-    }
-
-    setUserData({
-      cookieAG,
-      cookieGA,
-      lang,
-      timezone,
-      userAgent,
-      ipAddress,
-      country,
-      fromAddress,
-      previousPage,
-    });
-
-    setIsAnalyticsDataLoaded(true);
   };
 
   useEffect(() => {

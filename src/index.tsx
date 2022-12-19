@@ -63,6 +63,7 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
       tracesSampleRate: 1.0,
       release: "0.1.0",
       ignoreErrors: ["ResizeObserver loop limit exceeded"],
+      release: "0.1.0",
     });
   }
 }
