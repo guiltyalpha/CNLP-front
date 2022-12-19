@@ -124,10 +124,38 @@ export interface ITelegramData {
 }
 
 export interface TelegramUser {
-  id: number;
-  first_name: string;
-  username: string;
-  photo_url: string;
-  auth_date: number;
-  hash: string;
+  id: number
+  first_name: string
+  username: string
+  photo_url: string
+  auth_date: number
+  hash: string
 }
+
+export interface ILoyaltyHeroItem {
+  id?: number
+  text: string
+  icon: string
+  hideArrow: boolean
+}
+
+export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
+  {
+    id: 1,
+    text: "With AlphaLoyalty you can earn crypto by completing tasks of our partners.",
+    icon: "loyalty-crown",
+    hideArrow: false,
+  },
+  {
+    id: 2,
+    text: "Tasks can range from making a retweet to filling out project feedback forms.",
+    icon: "loyalty-report",
+    hideArrow: false,
+  },
+  {
+    id: 3,
+    text: "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens.",
+    icon: "loyalty-every-user",
+    hideArrow: true,
+  },
+];

@@ -50,8 +50,8 @@ export const TwitterSpace2Event = () => {
 
         <div className={ classnames(st.home, "c-wrap") }>
           <EventHeroSection
-            maxCount={ 130 }
-            startCountDate="2022-12-18"
+            maxCount={ 155 }
+            startCountDate="2022-12-11"
             endCountDate="2022-12-23"
             heroImage={ heroImage }
             title="Crypto trends"
