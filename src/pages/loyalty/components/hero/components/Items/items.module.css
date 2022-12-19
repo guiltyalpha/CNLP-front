@@ -94,6 +94,7 @@
   }
 
   .items {
+    max-width: 905px;
     display: flex;
     gap: 40px;
   }
