@@ -9,9 +9,10 @@ export const Item = ({
   text,
   icon,
   hideArrow,
+  width,
 }: ILoyaltyHeroItem) => {
   return (
-    <div className={ st.item }>
+    <div className={ st.item } style={ { width } }>
       <Box mb={ 2 }>
         <Icon
           className="c-font-color-3"
