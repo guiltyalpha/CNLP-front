@@ -18,7 +18,7 @@ import st from "./sidebar.module.css";
 export const Sidebar = () => {
   const location = useLocation();
   const [openedMenu, setOpenedMenu] = useState<number | null>(null);
-  const [menu, setMenu] = useState<IMenuItem[]>(MENU);
+  const [menu] = useState<IMenuItem[]>(MENU);
 
   const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
 
