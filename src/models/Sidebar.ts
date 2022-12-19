@@ -39,7 +39,7 @@ export const MENU: IMenuItem[] = [
     icon: "menu-loyalty",
     title: "AlphaLoyalty",
     type: "self",
-    status: "active",
+    status: "new",
     closeMenu: true,
   },
   {
@@ -84,6 +84,14 @@ export const MENU: IMenuItem[] = [
         id: 5,
         path: "https://go.alphaguilty.io/tiktok",
         title: "TikTok",
+        type: "redirect",
+        status: "active",
+        closeMenu: true,
+      },
+      {
+        id: 6,
+        path: "https://go.alphaguilty.io/tiktok",
+        title: "Youtube",
         type: "redirect",
         status: "active",
         closeMenu: true,
