@@ -56,15 +56,15 @@ export const SuggestionsTask = ({
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
 
   const tooltipStatus = useMemo (() => {
-    if(!isWalletConnected) {
-      return "Login via Wallet to start task";
+    if(!accountInfo?.username) {
+      return "Login to start task";
     }
 
     if(projectSoonStatus) {
@@ -72,7 +72,7 @@ export const SuggestionsTask = ({
     }
 
     return "";
-  }, [isWalletConnected, projectSoonStatus]);
+  }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
     if(data.status === "done") {

@@ -10,7 +10,8 @@ type Props = {
   className?: string
   text?: string
   handleData: any
-  isSocialLoaded?: boolean
+  isSocialLoaded?: boolean,
+  iconSize?: string
 }
 
 export const TwitterLogin = ({
@@ -18,6 +19,7 @@ export const TwitterLogin = ({
   text,
   handleData,
   isSocialLoaded,
+  iconSize,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
@@ -126,7 +128,7 @@ export const TwitterLogin = ({
         <>
           <Icon
             name="twitter"
-            size="16"
+            size={ iconSize }
           />
 
           <Box component="span" ml={ 1 }>{ text }</Box>
@@ -138,5 +140,6 @@ export const TwitterLogin = ({
 
 TwitterLogin.defaultProps = {
   text: "Connect",
-  isSocialLoaded: true
+  isSocialLoaded: true,
+  iconSize: "16",
 } as Partial<Props>;

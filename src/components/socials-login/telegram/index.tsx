@@ -1,16 +1,30 @@
 import { useState, useRef } from "react";
+import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
 import { ApiContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
-export const TelegramLogin = () => {
+type Props = {
+  className?: string
+  text?: string
+  handleData: any
+  isSocialLoaded?: boolean
+  iconSize?: string
+}
+
+export const TelegramLogin = ({
+  className,
+  text,
+  handleData,
+  isSocialLoaded,
+  iconSize,
+}: Props) => {
   const popup = useRef<Window | null>(null);
-  const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [telegramUserData, setTelegramUserData] = useState<any>(null);
 
   const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const onMessage = function (event: any) {
     let data;
@@ -41,7 +55,7 @@ export const TelegramLogin = () => {
     }
 
     if(authData.user) {
-      console.log("onAuthDone - authData.user: ", authData.user);
+      handleData(authData.user);
     }
 
     window.removeEventListener("message", onMessage);
@@ -107,20 +121,25 @@ export const TelegramLogin = () => {
         style="task"
         size="task"
         type="button"
-        loading={ !isLoaded }
+        className={ className }
+        loading={ !isLoaded || !isSocialLoaded }
         onClick={ connectTelegram }
       >
         <div>
           <Icon
             name="telegram"
-            size="16"
+            size={ iconSize }
           />
 
-          <span>Connect</span>
+          <Box component="span" ml={ 1 }>{ text }</Box>
         </div>
       </Button>
-
-      { telegramUserData && <p>{ telegramUserData.id }</p> }
     </>
   );
 };
+
+TelegramLogin.defaultProps = {
+  text: "Connect",
+  isSocialLoaded: true,
+  iconSize: "16",
+} as Partial<Props>;

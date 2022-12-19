@@ -55,7 +55,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
 
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -65,8 +65,8 @@ export const SocialTaskTwitterQuoteRetweet = ({
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo (() => {
-    if(!isWalletConnected) {
-      return "Login via Wallet to start task";
+    if(!accountInfo?.username) {
+      return "Login to start task";
     }
 
     if(projectSoonStatus) {
@@ -74,7 +74,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     }
 
     return "";
-  }, [isWalletConnected, projectSoonStatus]);
+  }, [accountInfo, projectSoonStatus]);
 
   const status: TStatus = useMemo(() => {
     if(isDone) {

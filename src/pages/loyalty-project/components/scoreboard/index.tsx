@@ -11,7 +11,7 @@ import { ApiContext, AppContext } from "@context";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
-import { ConnectWallet } from "../connect-wallet";
+import { ConnectAccount } from "../connect-account";
 
 import st from "./scorebord.module.css";
 
@@ -20,7 +20,7 @@ export const Scoreboard = () => {
 
   const getLoyaltyScoreboard = useContextSelector(ApiContext, state => state.getLoyaltyScoreboard);
 
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [scores, setScores] = useState<IScore[]>([]);
   const [userInfo, setUserInfo] = useState<IUserInfo | null>(null);
@@ -102,7 +102,7 @@ export const Scoreboard = () => {
 
   useEffect(() => {
     getScores();
-  }, [isWalletConnected]);
+  }, [accountInfo]);
 
   return (
     <div style={ { position: "relative" } }>
@@ -126,8 +126,8 @@ export const Scoreboard = () => {
             </section>
           ) : (
             <>
-              { !isWalletConnected ? (
-                <ConnectWallet title="No one has started the tasks, be the first and get the first place"/>
+              { !accountInfo?.username ? (
+                <ConnectAccount title="No one has started the tasks, be the first and get the first place"/>
               ) : (
                 <section className={ st["table-decor"] }>
                   <div className={ st.image }>

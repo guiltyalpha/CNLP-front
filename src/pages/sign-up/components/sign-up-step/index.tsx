@@ -7,6 +7,7 @@ import { AppContext } from "@context";
 import {
   DiscordLogin,
   TwitterLogin,
+  GoogleLogin,
 } from "@components";
 import {
   TSocialDataType,
@@ -55,6 +56,7 @@ export const SignUpStep = () => {
                 handleAuth(data, "twitter");
               } }
               isSocialLoaded={ isSocialAuthLoaded }
+              iconSize="24"
             />
 
             <DiscordLogin
@@ -64,6 +66,17 @@ export const SignUpStep = () => {
                 handleAuth(data, "discord");
               } }
               isSocialLoaded={ isSocialAuthLoaded }
+              iconSize="24"
+            />
+
+            <GoogleLogin
+              className={ classnames(st.button, st["button-google"]) }
+              text="Sign Up via Google"
+              handleData={ (data: TSocialDataType) => {
+                handleAuth(data, "google");
+              } }
+              isSocialLoaded={ isSocialAuthLoaded }
+              iconSize="24"
             />
           </>
         ) }

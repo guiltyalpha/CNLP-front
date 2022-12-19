@@ -11,6 +11,7 @@ type Props = {
   text?: string
   handleData: any
   isSocialLoaded?: boolean
+  iconSize?: string
 }
 
 export const DiscordLogin = ({
@@ -18,6 +19,7 @@ export const DiscordLogin = ({
   text,
   handleData,
   isSocialLoaded,
+  iconSize,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
@@ -100,7 +102,7 @@ export const DiscordLogin = ({
           checkClose();
         }
       } catch (error) {
-        LoggerService.error("Error during connect telegram", error);
+        LoggerService.error("Error during connect discord", error);
       }
     }
   };
@@ -118,7 +120,7 @@ export const DiscordLogin = ({
         <>
           <Icon
             name="discord"
-            size="16"
+            size={ iconSize }
           />
 
           <Box component="span" ml={ 1 }>{ text }</Box>
@@ -127,3 +129,9 @@ export const DiscordLogin = ({
     </>
   );
 };
+
+DiscordLogin.defaultProps = {
+  text: "Connect",
+  isSocialLoaded: true,
+  iconSize: "16",
+} as Partial<Props>;

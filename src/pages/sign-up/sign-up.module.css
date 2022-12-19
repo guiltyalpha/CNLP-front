@@ -34,7 +34,9 @@
 
 .button {
   width: 100%;
-  padding: 14px 16px;
+  height: 48px;
+  padding: 11px 16px !important;
+  line-height: 22px !important;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -63,6 +65,10 @@
 
 .button-discord svg {
   color: #5562ea;
+}
+
+.button-google svg {
+  color: #db4437;
 }
 
 .butt {
