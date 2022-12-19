@@ -11,6 +11,7 @@ import { LoggerService, HelperService } from "@services";
 import { Loader } from "@components";
 import { ApiContext, AppContext } from "@context";
 
+import { Hero } from "./components/hero";
 import { ParticipateProjects } from "./components/participate-projects";
 import { ActiveProjects } from "./components/active-projects";
 import { PreviousProjects } from "./components/previous-projects";
@@ -243,6 +244,10 @@ export const Loyalty = () => {
             mt={ 5 }
             mb={ 5 }
           >
+            <Box mb={ 5 }>
+              <Hero />
+            </Box>
+
             { participatedProjects.length > 0 && (
               <Box mb={ 5 }>
                 <ParticipateProjects
