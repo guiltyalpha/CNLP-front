@@ -1,0 +1,101 @@
+/* stylelint-disable value-no-vendor-prefix */
+.cont {
+  position: relative;
+}
+
+.button {
+  width: 100%;
+}
+
+.decor {
+  width: calc(100% + 64px);
+  height: 256px;
+  margin: -20px -32px;
+  display: inline-block;
+  background-image: url("@assets/images/loyalty/loyalty-m.png");
+  background-image:
+    -webkit-image-set(
+      url("@assets/images/loyalty/loyalty-m.png") 1x,
+      url("@assets/images/loyalty/loyalty-m-2x.png") 2x
+    );
+  background-image:
+    image-set(
+      url("@assets/images/loyalty/loyalty-m.png") 1x,
+      url("@assets/images/loyalty/loyalty-m-2x.png") 2x
+    );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.title,
+.text,
+.button {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 500px) {
+  .decor {
+    height: 410px;
+    margin: 0 -32px -60px;
+  }
+}
+
+@media (min-width: 768px) {
+  .decor {
+    position: absolute;
+    top: -45px;
+    right: 0;
+    height: 545px;
+    background-image: url("@assets/images/loyalty/loyalty-d.png");
+    background-image:
+      -webkit-image-set(
+        url("@assets/images/loyalty/loyalty-d.png") 1x,
+        url("@assets/images/loyalty/loyalty-d-2x.png") 2x
+      );
+    background-image:
+      image-set(
+        url("@assets/images/loyalty/loyalty-d.png") 1x,
+        url("@assets/images/loyalty/loyalty-d-2x.png") 2x
+      );
+    background-position: top 0 right calc(50% - 145px);
+  }
+
+  .title {
+    max-width: 730px;
+  }
+
+  .text {
+    max-width: 392px;
+    margin-top: 0;
+  }
+
+  .button {
+    width: initial;
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .deco {
+    flex: 1;
+    max-width: 546px;
+    border-bottom: 1.5px solid rgb(255 255 255 / 10%);
+  }
+}
+
+@media (min-width: 965px) {
+  .decor {
+    background-position: top 0 right -40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .text {
+    max-width: 617px;
+  }
+}
