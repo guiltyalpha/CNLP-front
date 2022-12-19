@@ -27,7 +27,7 @@ export const Items = () => {
           <Splide
             options={ {
               rewind: false,
-              fixedWidth: "278px",
+              autoWidth: true,
               gap: 40,
               pagination: false,
               trimSpace: false,
@@ -46,6 +46,7 @@ export const Items = () => {
                     text={ item.text }
                     icon={ item.icon }
                     hideArrow={ item.hideArrow }
+                    width={ item.width }
                   />
                 </SplideSlide>
               )) }

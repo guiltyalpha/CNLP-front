@@ -137,6 +137,7 @@ export interface ILoyaltyHeroItem {
   text: string
   icon: string
   hideArrow: boolean
+  width?: number
 }
 
 export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
@@ -145,17 +146,20 @@ export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
     text: "With AlphaLoyalty you can earn crypto by completing tasks of our partners.",
     icon: "loyalty-crown",
     hideArrow: false,
+    width: 278,
   },
   {
     id: 2,
     text: "Tasks can range from making a retweet to filling out project feedback forms.",
     icon: "loyalty-report",
     hideArrow: false,
+    width: 278,
   },
   {
     id: 3,
     text: "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens.",
     icon: "loyalty-every-user",
     hideArrow: true,
+    width: 328,
   },
 ];
