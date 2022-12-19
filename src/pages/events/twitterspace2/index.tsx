@@ -50,9 +50,9 @@ export const TwitterSpace2Event = () => {
 
         <div className={ classnames(st.home, "c-wrap") }>
           <EventHeroSection
-            maxCount={ 155 }
+            maxCount={ 350 }
             startCountDate="2022-12-11"
-            endCountDate="2022-12-23"
+            endCountDate="2023-01-06"
             heroImage={ heroImage }
             title="Crypto trends"
             subTitle="to follow in 2023"
@@ -75,8 +75,8 @@ export const TwitterSpace2Event = () => {
                 title="Twitter space online meetup"
                 buttonName="Listen now"
                 buttonLink="https://twitter.com/i/spaces/1PlJQpoWqgYGE"
-                activeDate="2022-12-23T16:00"
-                disabledDate="2022-12-23T17:30"
+                activeDate="2023-01-06T16:00"
+                disabledDate="2023-01-06T17:30"
               />
             </Box>
 
