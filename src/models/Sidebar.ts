@@ -90,7 +90,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 6,
-        path: "https://go.alphaguilty.io/tiktok",
+        path: "https://go.alphaguilty.io/youtube",
         title: "Youtube",
         type: "redirect",
         status: "active",
