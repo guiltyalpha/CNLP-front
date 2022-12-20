@@ -22,7 +22,7 @@ export const SignUp = () => {
   const [currentStep, setCurrentStep] = useState<"sign-up" | "referral-code">("sign-up");
 
   useEffect(() => {
-    if(accountInfo?.username) {
+    if(accountInfo?.connected && accountInfo?.referralCode === null) {
       setCurrentStep("referral-code");
     }
   }, [accountInfo]);

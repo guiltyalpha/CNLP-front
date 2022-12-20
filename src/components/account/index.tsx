@@ -27,7 +27,7 @@ export const Account = () => {
 
   return (
     <>
-      { accountInfo?.username ? (
+      { accountInfo?.connected ? (
         <NavLink
           to="/account"
           className={ linkData => classnames(st.button, st["button-connected"], { [st.active]: linkData.isActive  } ) }

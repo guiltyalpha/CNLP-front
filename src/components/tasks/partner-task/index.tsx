@@ -64,7 +64,7 @@ export const PartnerTask = ({
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo (() => {
-    if(!accountInfo?.username) {
+    if(!accountInfo?.connected) {
       return "Login to start task";
     }
 

@@ -46,8 +46,8 @@ export const ReferralCodeStep = ({
   }, [accountInfo]);
 
   const userName = useMemo(() =>  {
-    if(accountInfo?.username) {
-      return accountInfo.username;
+    if(accountInfo?.entryUsername) {
+      return accountInfo.entryUsername;
     }
 
     return "";
@@ -109,7 +109,7 @@ export const ReferralCodeStep = ({
           component="span"
           className="c-font-16-22 c-fw-500 c-font-color"
           ml={ 2 }
-        >@{ userName }</Box>
+        >{ userName }</Box>
       </Box>
 
       <Box

@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, Link } from "react-router-dom";
+import { useLocation, Link, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -22,6 +22,8 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
   const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
@@ -31,7 +33,19 @@ export const Login = () => {
       return;
     }
 
+    if(data.error && setIsSocialAuthLoaded) {
+      setIsSocialAuthLoaded(true);
+
+      return;
+    }
+
     socialAuth(data, type);
+  };
+
+  const clickInitFn = () => {
+    if(setIsSocialAuthLoaded) {
+      setIsSocialAuthLoaded(false);
+    }
   };
 
   useEffect(() => {
@@ -43,6 +57,14 @@ export const Login = () => {
       }
     };
   }, []);
+
+  if(accountInfo?.connected) {
+    return (
+      <div className="background-other">
+        <Navigate to="/account" />
+      </div>
+    );
+  }
 
   return (
     <div className="background-other">
@@ -79,6 +101,7 @@ export const Login = () => {
             } }
             isSocialLoaded={ isSocialAuthLoaded }
             iconSize="24"
+            clickInitFn={ clickInitFn }
           />
 
           <DiscordLogin
@@ -89,6 +112,7 @@ export const Login = () => {
             } }
             isSocialLoaded={ isSocialAuthLoaded }
             iconSize="24"
+            clickInitFn={ clickInitFn }
           />
 
           <GoogleLogin
@@ -99,6 +123,7 @@ export const Login = () => {
             } }
             isSocialLoaded={ isSocialAuthLoaded }
             iconSize="24"
+            clickInitFn={ clickInitFn }
           />
         </Box>
 

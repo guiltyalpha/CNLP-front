@@ -1,14 +1,18 @@
-export interface IAccount {
-  username?: string
-  authType?: TSocialAuthType
-  referralCode?: string
-  wallet?: string
-  image?: string
+export type TSettingsTabs = "Personal info" | "Security" | "Delete";
 
-  // actual info
-  twitterUsername?: string;
-  discordUsername?: string;
-  googleUsername?: string;
+export interface IAccount {
+  connected: boolean
+  username?: string
+  entryUsername?: string
+  authType?: TSocialAuthType
+  referralCode: string | null
+  wallet: string | null
+  image?: string
+  connectedAccounts: {
+    discord: string | null
+    telegram: string | null
+    twitter: string | null
+  }
 }
 
 export interface IPutInvestor {
@@ -21,4 +25,5 @@ export interface TSocialDataType {
   code: string
   oauthRequestToken?: string
   oauthRequestTokenSecret?: string
+  error?: string
 }

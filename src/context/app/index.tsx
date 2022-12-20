@@ -25,7 +25,7 @@ export interface IAppContext {
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
   prevLocation: React.MutableRefObject<string | null>
-  accountInfo: IAccount | null
+  accountInfo: IAccount
   isAccountLoaded: boolean
   isSocialAuthLoaded: boolean
 
@@ -37,6 +37,7 @@ export interface IAppContext {
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
   disconnectAccount: () => void
   socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
+  setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -51,30 +52,48 @@ export const AppProvider = ({ children }: any) => {
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
   const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
 
-  const [accountInfo, setAccountInfo] = useState<IAccount>({});
+  const [accountInfo, setAccountInfo] = useState<IAccount>({
+    connected: false,
+    referralCode: null,
+    wallet: null,
+    connectedAccounts: {
+      discord: null,
+      telegram: null,
+      twitter: null,
+    }
+  });
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
 
   const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
 
   const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialEntry) {
+    if(!socialEntry || !getAccountUserInfo) {
       return;
     }
 
     try {
-      setIsSocialAuthLoaded(false);
       const { data: res } = await socialEntry(type, data);
 
       if(res.accessToken && updateBearer) {
         updateBearer(res.accessToken);
-        localStorage.setItem("au", res.accessToken);
+
+        const { data } = await getAccountUserInfo();
+
+        setAccountInfo({
+          connected: true,
+          entryUsername: res.entryUsername,
+          referralCode: res.referralCode,
+          authType: type,
+          ...data,
+        } );
+
+        localStorage.setItem("au-t", res.accessToken);
 
         const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-        localStorage.setItem("auD", `${ auD }`);
+        localStorage.setItem("auD-t", `${ auD }`);
         const date = `${ DateTime.fromSeconds(auD) }`;
         setCountDate(date);
-        getUserInitialInfo();
       }
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
@@ -83,30 +102,29 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  // const getUserInitialInfo = async () => {
-  const getUserInitialInfo = () => {
-    console.log("getUserInfo");
-    // const token = localStorage.getItem("au");
+  const getUserInitialInfo = async () => {
+    const token = localStorage.getItem("au-t");
 
-    // if(!updateBearer || !token || !getAccountUserInfo) {
-    //   return;
-    // }
+    if(!updateBearer || !token || !getAccountUserInfo) {
+      return;
+    }
 
-    // updateBearer(token);
-    // setupCountDate();
+    updateBearer(token);
+    setupCountDate();
 
-    // try {
-    //   const { data } = await getAccountUserInfo();
+    try {
+      const { data } = await getAccountUserInfo();
 
-    //   setAccountInfo({ username: data.twitterUsername || data.discordUsername, authType: data.authType });
-    // } catch (error) {
-    //   LoggerService.error("Error during get user info", error);
-    // } finally {
-    //   setIsAccountLoaded(true);
-    // }
+      setAccountInfo({
+        connected: true,
+        ...data,
+      } );
+    } catch (error) {
+      LoggerService.error("Error during get user info", error);
+    } finally {
+      setIsAccountLoaded(true);
+    }
   };
-
-
 
 
 
@@ -120,7 +138,6 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-
 
   const connectWallet = (chainId: string | number | null, connector: TWallet) => {
     setIsWalletConnectLoading(true);
@@ -155,18 +172,27 @@ export const AppProvider = ({ children }: any) => {
 
     disconnect();
     localStorage.removeItem("aw");
-    localStorage.removeItem("au");
-    localStorage.removeItem("auD");
+    localStorage.removeItem("au-t");
+    localStorage.removeItem("auD-t");
 
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
     removeBearer();
     setCountDate("");
-    setAccountInfo({});
+    setAccountInfo({
+      connected: false,
+      referralCode: null,
+      wallet: null,
+      connectedAccounts: {
+        discord: null,
+        telegram: null,
+        twitter: null,
+      }
+    });
   };
 
   const setupCountDate = () => {
-    const auD = localStorage.getItem("auD");
+    const auD = localStorage.getItem("auD-t");
 
     if(auD) {
       const date = `${ DateTime.fromSeconds(+auD) }`;
@@ -175,22 +201,20 @@ export const AppProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
-    const auD = localStorage.getItem("auD");
-    const token = localStorage.getItem("au");
+    const auD = localStorage.getItem("auD-t");
+    const token = localStorage.getItem("au-t");
 
     if(auD && token) {
       const now = DateTime.now().toUnixInteger();
 
       if(+auD > now && updateBearer) {
-        console.log("get");
-
-        // getUserInitialInfo();
+        getUserInitialInfo();
       } else {
-        console.log("disc");
-
-        // disconnect();
-        // setIsAccountLoaded(true);
+        disconnect();
+        setIsAccountLoaded(true);
       }
+    } else {
+      setIsAccountLoaded(true);
     }
   }, []);
 
@@ -202,7 +226,7 @@ export const AppProvider = ({ children }: any) => {
   //   }
 
   //   const wallet = localStorage.getItem("aw");
-  //   const token = localStorage.getItem("au");
+  //   const token = localStorage.getItem("au-t");
 
   //   if(((wallet !== null) && wallet !== address)
   //     || ((wallet === null) && address)) {
@@ -247,6 +271,7 @@ export const AppProvider = ({ children }: any) => {
     connectWallet,
     disconnectAccount,
     socialAuth,
+    setIsSocialAuthLoaded,
   };
 
   return (

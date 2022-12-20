@@ -122,6 +122,7 @@ export const App = () => {
       && location.pathname !== "/:param"
       && location.pathname !== "/twitter/callback"
       && location.pathname !== "/discord/callback"
+      && location.pathname !== "/google/callback"
       && location.pathname !== "/404"
     ) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
@@ -238,7 +239,7 @@ export const App = () => {
       <Icons />
       <CookiePopup />
 
-      { !isWagmiLoaded || !isAnalyticsDataLoaded ? (
+      { !isWagmiLoaded || !isAnalyticsDataLoaded || !isAccountLoaded ? (
         <Loader />
       ) : (
         <div className={ st.wrapper }>
@@ -256,6 +257,7 @@ export const App = () => {
                   <Route path="/" element={ <Home /> }/>
                   <Route path="/twitter/callback" element={ <SocialAuth />} />
                   <Route path="/discord/callback" element={ <SocialAuth />} />
+                  <Route path="/google/callback" element={ <SocialAuth />} />
                   <Route path="/login" element={ <Login /> } />
                   <Route path="/sign-up" element={ <SignUp /> } />
                   <Route path="/project/:id" element={ <Project /> } />

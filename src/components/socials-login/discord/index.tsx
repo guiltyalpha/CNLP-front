@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -12,6 +12,7 @@ type Props = {
   handleData: any
   isSocialLoaded?: boolean
   iconSize?: string
+  clickInitFn?: any
 }
 
 export const DiscordLogin = ({
@@ -20,12 +21,13 @@ export const DiscordLogin = ({
   handleData,
   isSocialLoaded,
   iconSize,
+  clickInitFn,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
+  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
 
   const onMessage = function (event: any) {
@@ -52,7 +54,7 @@ export const DiscordLogin = ({
 
   const onAuthDone = function (authData: any) {
     if(authData.error) {
-      console.log("onAuthDone - authData.error: ", authData);
+      handleData(authData);
     }
 
     if(authData.code) {
@@ -62,6 +64,7 @@ export const DiscordLogin = ({
     window.removeEventListener("message", onMessage);
 
     setIsLoaded(true);
+
     if(popup.current) {
       popup.current.close();
     }
@@ -86,12 +89,16 @@ export const DiscordLogin = ({
   };
 
   const connectDiscord = async () => {
-    if(discordLogin) {
+    if(clickInitFn) {
+      clickInitFn();
+    }
+
+    if(getSocialEntry) {
       setIsLoaded(false);
       popup.current = window.open("", "discord_oauth", "height=700,width=500");
 
       try {
-        const { data: discordData } = await discordLogin();
+        const { data: discordData } = await getSocialEntry("discord");
         const popup_url = discordData.authorizationUrl;
 
         if(popup.current) {
@@ -103,6 +110,7 @@ export const DiscordLogin = ({
         }
       } catch (error) {
         LoggerService.error("Error during connect discord", error);
+        setIsLoaded(true);
       }
     }
   };

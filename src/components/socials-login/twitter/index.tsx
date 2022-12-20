@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -12,6 +12,7 @@ type Props = {
   handleData: any
   isSocialLoaded?: boolean,
   iconSize?: string
+  clickInitFn?: any
 }
 
 export const TwitterLogin = ({
@@ -20,13 +21,14 @@ export const TwitterLogin = ({
   handleData,
   isSocialLoaded,
   iconSize,
+  clickInitFn,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
   const socialData = useRef<any>({});
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
+  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
 
   const onMessage = function (event: any) {
@@ -53,7 +55,7 @@ export const TwitterLogin = ({
 
   const onAuthDone = function (authData: any) {
     if(authData.error) {
-      console.log("onAuthDone - authData.error: ", authData);
+      handleData(authData);
     }
 
     if(authData.oauthVerifier) {
@@ -63,6 +65,7 @@ export const TwitterLogin = ({
     window.removeEventListener("message", onMessage);
 
     setIsLoaded(true);
+
     if(popup.current) {
       popup.current.close();
     }
@@ -89,13 +92,17 @@ export const TwitterLogin = ({
     }
   };
 
-  const connectDiscord = async () => {
-    if(twitterLogin) {
+  const connectTwitter = async () => {
+    if(clickInitFn) {
+      clickInitFn();
+    }
+
+    if(getSocialEntry) {
       setIsLoaded(false);
       popup.current = window.open("", "twitter_oauth", "height=700,width=500");
 
       try {
-        const { data: twitterData } = await twitterLogin();
+        const { data: twitterData } = await getSocialEntry("twitter");
         const popup_url = twitterData.authorizationUrl;
         socialData.current = {
           oauthRequestToken: twitterData.oauthRequestToken,
@@ -111,6 +118,7 @@ export const TwitterLogin = ({
         }
       } catch (error) {
         LoggerService.error("Error during connect telegram", error);
+        setIsLoaded(true);
       }
     }
   };
@@ -123,7 +131,7 @@ export const TwitterLogin = ({
         type="button"
         className={ className }
         loading={ !isLoaded || !isSocialLoaded }
-        onClick={ connectDiscord }
+        onClick={ connectTwitter }
       >
         <>
           <Icon

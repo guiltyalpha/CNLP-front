@@ -11,7 +11,7 @@ import {
 } from "@components";
 import { AppContext } from "@context";
 import {
-  TTabs,
+  TLoyaltyTabs,
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
@@ -44,7 +44,7 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
+  const [activeTab, setActiveTab] = useState<TLoyaltyTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
@@ -245,7 +245,7 @@ export const Tasks = ({
       { activeTab === "Tasks" && (
         <>
           <section>
-            { !accountInfo?.username && (
+            { !accountInfo?.connected && (
               <ConnectAccount title="Tasks are disabled, to make them available, please login"/>
             ) }
 

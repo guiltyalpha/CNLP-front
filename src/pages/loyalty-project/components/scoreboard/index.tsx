@@ -126,7 +126,7 @@ export const Scoreboard = () => {
             </section>
           ) : (
             <>
-              { !accountInfo?.username ? (
+              { !accountInfo?.connected ? (
                 <ConnectAccount title="No one has started the tasks, be the first and get the first place"/>
               ) : (
                 <section className={ st["table-decor"] }>

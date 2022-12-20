@@ -11,8 +11,8 @@ import { Wallet } from "./components/wallet";
 import st from "./account.module.css";
 
 type Props = {
-  activeState: string
-  setActiveState: React.Dispatch<React.SetStateAction<string>>
+  activeState: "Main Activity" | "Settings"
+  setActiveState: React.Dispatch<React.SetStateAction<"Main Activity" | "Settings">>
 }
 
 export const AccountBar = ({
@@ -56,7 +56,7 @@ export const AccountBar = ({
           >Main Activity</Box>
         </button>
 
-        <button className={ classnames(st.button, { [st.active]: activeState === "AlphaStore" }) }>
+        <button className={ st.button }>
           <Icon
             name="account-marketplace"
             size="24"
@@ -69,7 +69,10 @@ export const AccountBar = ({
           >AlphaStore</Box>
         </button>
 
-        <button className={ classnames(st.button, { [st.active]: activeState === "Settings" }) }>
+        <button
+          className={ classnames(st.button, { [st.active]: activeState === "Settings" }) }
+          onClick={ () => setActiveState("Settings") }
+        >
           <Icon
             name="account-settings"
             size="24"
@@ -83,7 +86,7 @@ export const AccountBar = ({
         </button>
 
         <button
-          className={ classnames(st.button, { [st.active]: activeState === "Log Out" }) }
+          className={ st.button }
           onClick={ disconnectAccount }
         >
           <Icon

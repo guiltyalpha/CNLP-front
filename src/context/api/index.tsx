@@ -59,10 +59,10 @@ export interface IApiContext {
 
   getAccountUserInfo: () => Promise<AxiosResponse<any>>
   socialEntry: (type: TSocialAuthType, data: TSocialDataType) => Promise<AxiosResponse<any>>
+  getSocialEntry: (type: TSocialAuthType) => Promise<AxiosResponse<any>>
   putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>
-  googleLogin: () => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
@@ -238,6 +238,14 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
+  const getSocialEntry = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get(`entry/${ type }`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   const putInvestor = (data: IPutInvestor): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.put("investor", data);
@@ -259,15 +267,6 @@ export const ApiProvider = ({ children }: any) => {
   const discordLogin = (): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get("discord/login");
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  // google
-  const googleLogin = (): Promise<AxiosResponse<any>> => {
-    if(apiHost) {
-      return apiHost.get("google/login");
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -472,10 +471,10 @@ export const ApiProvider = ({ children }: any) => {
     getLoyaltyScoreboard,
 
     socialEntry,
+    getSocialEntry,
     putInvestor,
     twitterLogin,
     discordLogin,
-    googleLogin,
     telegramLogin,
     telegramValidateUserData,
     getAccountUserInfo,

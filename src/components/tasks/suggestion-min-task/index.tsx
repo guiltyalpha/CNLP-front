@@ -62,7 +62,7 @@ export const SuggestionsMinTask = ({
   const [isDone, setIsDone] = useState<boolean>(false);
 
   const tooltipStatus = useMemo (() => {
-    if(!accountInfo?.username) {
+    if(!accountInfo?.connected) {
       return "Login to start task";
     }
 

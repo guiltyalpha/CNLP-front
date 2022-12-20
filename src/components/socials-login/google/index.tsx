@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
-import { ApiContext } from "@context";
+import { ApiContext, AppContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -12,6 +12,7 @@ type Props = {
   handleData: any
   isSocialLoaded?: boolean
   iconSize?: string
+  clickInitFn?: any
 }
 
 export const GoogleLogin = ({
@@ -20,12 +21,13 @@ export const GoogleLogin = ({
   handleData,
   isSocialLoaded,
   iconSize,
+  clickInitFn,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const googleLogin = useContextSelector(ApiContext, state => state.googleLogin);
+  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
 
   const onMessage = function (event: any) {
@@ -52,7 +54,7 @@ export const GoogleLogin = ({
 
   const onAuthDone = function (authData: any) {
     if(authData.error) {
-      console.log("onAuthDone - authData.error: ", authData);
+      handleData(authData);
     }
 
     if(authData.code) {
@@ -62,6 +64,7 @@ export const GoogleLogin = ({
     window.removeEventListener("message", onMessage);
 
     setIsLoaded(true);
+
     if(popup.current) {
       popup.current.close();
     }
@@ -85,13 +88,17 @@ export const GoogleLogin = ({
     }
   };
 
-  const connectDiscord = async () => {
-    if(googleLogin) {
+  const connectGoogle = async () => {
+    if(clickInitFn) {
+      clickInitFn();
+    }
+
+    if(getSocialEntry) {
       setIsLoaded(false);
-      popup.current = window.open("", "discord_oauth", "height=700,width=500");
+      popup.current = window.open("", "google_oauth", "height=700,width=500");
 
       try {
-        const { data: googleData } = await googleLogin();
+        const { data: googleData } = await getSocialEntry("google");
         const popup_url = googleData.authorizationUrl;
 
         if(popup.current) {
@@ -103,6 +110,7 @@ export const GoogleLogin = ({
         }
       } catch (error) {
         LoggerService.error("Error during connect google", error);
+        setIsLoaded(true);
       }
     }
   };
@@ -115,7 +123,7 @@ export const GoogleLogin = ({
         type="button"
         className={ className }
         loading={ !isLoaded || !isSocialLoaded }
-        onClick={ connectDiscord }
+        onClick={ connectGoogle }
       >
         <>
           <Icon

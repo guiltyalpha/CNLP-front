@@ -54,7 +54,7 @@ export const ReferalTask = ({
   const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
   const tooltipStatus = useMemo (() => {
-    if(!accountInfo?.username) {
+    if(!accountInfo?.connected) {
       return "Login via Wallet to start task";
     }
 

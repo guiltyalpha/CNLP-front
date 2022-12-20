@@ -17,6 +17,7 @@ import {
 import st from "../../sign-up.module.css";
 
 export const SignUpStep = () => {
+  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
@@ -27,6 +28,12 @@ export const SignUpStep = () => {
     }
 
     socialAuth(data, type);
+  };
+
+  const clickInitFn = () => {
+    if(setIsSocialAuthLoaded) {
+      setIsSocialAuthLoaded(false);
+    }
   };
 
   return (
@@ -47,7 +54,7 @@ export const SignUpStep = () => {
         className={ st.buttons }
         mb={ { xs: 2, md: 3 } }
       >
-        { !accountInfo?.username && (
+        { !accountInfo?.connected && (
           <>
             <TwitterLogin
               className={ classnames(st.button, st["button-twitter"]) }
@@ -57,6 +64,7 @@ export const SignUpStep = () => {
               } }
               isSocialLoaded={ isSocialAuthLoaded }
               iconSize="24"
+              clickInitFn={ clickInitFn }
             />
 
             <DiscordLogin
@@ -67,6 +75,7 @@ export const SignUpStep = () => {
               } }
               isSocialLoaded={ isSocialAuthLoaded }
               iconSize="24"
+              clickInitFn={ clickInitFn }
             />
 
             <GoogleLogin
@@ -77,6 +86,7 @@ export const SignUpStep = () => {
               } }
               isSocialLoaded={ isSocialAuthLoaded }
               iconSize="24"
+              clickInitFn={ clickInitFn }
             />
           </>
         ) }
