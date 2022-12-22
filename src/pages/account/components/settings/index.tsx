@@ -4,6 +4,7 @@ import { Box } from "@mui/material";
 import { TSettingsTabs } from "@models";
 import { Tabs } from "@components";
 
+import { PersonalInfo } from "./components/personal-info";
 import { Delete } from "./components/delete";
 
 import st from "./settings.module.css";
@@ -40,9 +41,9 @@ export const Settings = () => {
         />
       </Box>
 
-      {/* { activeTab === "Personal info" && <PersonalInfo /> }
+      { activeTab === "Personal info" && <PersonalInfo /> }
 
-      { activeTab === "Security" && <Security /> } */}
+      {/* { activeTab === "Security" && <Security /> } */}
 
       { activeTab === "Delete" && <Delete /> }
     </div>

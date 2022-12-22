@@ -381,7 +381,7 @@ export const SocialTaskDiscordJoin = ({
                 ) }
               </Box>
 
-              { status === "active" && (
+              { accountInfo?.connected && accountInfo?.connectedAccounts.discord && status === "active" && (
                 <Button
                   className={ st.button }
                   style="task"

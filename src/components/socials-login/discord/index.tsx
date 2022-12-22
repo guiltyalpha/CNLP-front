@@ -13,6 +13,7 @@ type Props = {
   isSocialLoaded?: boolean
   iconSize?: string
   clickInitFn?: any
+  type?: "auth" | "task"
 }
 
 export const DiscordLogin = ({
@@ -22,25 +23,19 @@ export const DiscordLogin = ({
   isSocialLoaded,
   iconSize,
   clickInitFn,
+  type,
 }: Props) => {
   const popup = useRef<Window | null>(null);
+  const popupLocation = useRef<string | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
-  const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
+  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
 
   const onMessage = function (event: any) {
-    let data;
-
-    try {
-      data = JSON.parse(event.data);
-    } catch(e) {
-      data = {};
-    }
-
-    if (data.event == "auth_result") {
-      onAuthDone(data);
+    if(event.data.target === "auth_result") {
+      popupLocation.current = event.data.location;
     }
   };
 
@@ -71,12 +66,8 @@ export const DiscordLogin = ({
   };
 
   const getAuthData = () => {
-    if(!socialEntry || !popup.current) {
-      return;
-    }
-
-    if(popup.current && popup.current.location.href) {
-      const params = (new URL(popup.current.location.href)).searchParams;
+    if(popup.current && popupLocation.current) {
+      const params = (new URL(popupLocation.current)).searchParams;
       const code = params.get("code");
       onAuthDone({ code });
 
@@ -89,29 +80,32 @@ export const DiscordLogin = ({
   };
 
   const connectDiscord = async () => {
+    if(!getSocialEntry || !discordLogin) {
+      return;
+    }
+
     if(clickInitFn) {
       clickInitFn();
     }
 
-    if(getSocialEntry) {
-      setIsLoaded(false);
-      popup.current = window.open("", "discord_oauth", "height=700,width=500");
+    setIsLoaded(false);
+    popupLocation.current = null;
+    popup.current = window.open("", "discord_oauth", "height=700,width=500");
 
-      try {
-        const { data: discordData } = await getSocialEntry("discord");
-        const popup_url = discordData.authorizationUrl;
+    try {
+      const { data: discordData } = type === "auth" ? await getSocialEntry("discord") : await discordLogin();
+      const popup_url = discordData.authorizationUrl;
 
-        if(popup.current) {
-          popup.current.location = popup_url;
+      if(popup.current) {
+        popup.current.location = popup_url;
 
-          window.addEventListener("message", onMessage);
-          popup.current.focus();
-          checkClose();
-        }
-      } catch (error) {
-        LoggerService.error("Error during connect discord", error);
-        setIsLoaded(true);
+        window.addEventListener("message", onMessage);
+        popup.current.focus();
+        checkClose();
       }
+    } catch (error) {
+      LoggerService.error("Error during connect discord", error);
+      setIsLoaded(true);
     }
   };
 

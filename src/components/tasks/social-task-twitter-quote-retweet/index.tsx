@@ -438,7 +438,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 ) }
               </Box>
 
-              { (status === "active" && !data.body?.additionalProgram.additionalProgramEndAt) && (
+              { accountInfo?.connected && accountInfo?.connectedAccounts.twitter && (status === "active" && !data.body?.additionalProgram.additionalProgramEndAt) && (
                 <Box mt={ 1 }>
                   <Button
                     className={ classnames(st.button, st.button100) }

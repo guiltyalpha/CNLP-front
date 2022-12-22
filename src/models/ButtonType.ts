@@ -273,7 +273,6 @@ export const BtnTypes: any = {
     },
   },
   task: {
-    padding: "8px 12px",
     color: "var(--button-task-text-color)",
     background: "var(--button-task-background-color)",
     ":hover": {

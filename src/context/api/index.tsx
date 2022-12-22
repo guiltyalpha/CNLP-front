@@ -62,7 +62,9 @@ export interface IApiContext {
   getSocialEntry: (type: TSocialAuthType) => Promise<AxiosResponse<any>>
   putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
+  twitterToken: (data: any) => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>
+  discordToken: (data: any) => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
 
@@ -263,10 +265,26 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
+  const twitterToken = (data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("twitter/token", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   // discord
   const discordLogin = (): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get("discord/login");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const discordToken = (data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post("discord/token", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -474,7 +492,9 @@ export const ApiProvider = ({ children }: any) => {
     getSocialEntry,
     putInvestor,
     twitterLogin,
+    twitterToken,
     discordLogin,
+    discordToken,
     telegramLogin,
     telegramValidateUserData,
     getAccountUserInfo,

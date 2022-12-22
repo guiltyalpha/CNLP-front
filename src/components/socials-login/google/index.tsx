@@ -24,23 +24,15 @@ export const GoogleLogin = ({
   clickInitFn,
 }: Props) => {
   const popup = useRef<Window | null>(null);
+  const popupLocation = useRef<string | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
-  const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
 
   const onMessage = function (event: any) {
-    let data;
-
-    try {
-      data = JSON.parse(event.data);
-    } catch(e) {
-      data = {};
-    }
-
-    if (data.event == "auth_result") {
-      onAuthDone(data);
+    if(event.data.target === "auth_result") {
+      popupLocation.current = event.data.location;
     }
   };
 
@@ -71,12 +63,8 @@ export const GoogleLogin = ({
   };
 
   const getAuthData = () => {
-    if(!socialEntry || !popup.current) {
-      return;
-    }
-
-    if(popup.current && popup.current.location.href) {
-      const params = (new URL(popup.current.location.href)).searchParams;
+    if(popup.current && popupLocation.current) {
+      const params = (new URL(popupLocation.current)).searchParams;
       const code = params.get("code");
       onAuthDone({ code });
 
@@ -89,29 +77,32 @@ export const GoogleLogin = ({
   };
 
   const connectGoogle = async () => {
+    if(!getSocialEntry) {
+      return;
+    }
+
     if(clickInitFn) {
       clickInitFn();
     }
 
-    if(getSocialEntry) {
-      setIsLoaded(false);
-      popup.current = window.open("", "google_oauth", "height=700,width=500");
+    setIsLoaded(false);
+    popupLocation.current = null;
+    popup.current = window.open("", "google_oauth", "height=700,width=500");
 
-      try {
-        const { data: googleData } = await getSocialEntry("google");
-        const popup_url = googleData.authorizationUrl;
+    try {
+      const { data: googleData } = await getSocialEntry("google");
+      const popup_url = googleData.authorizationUrl;
 
-        if(popup.current) {
-          popup.current.location = popup_url;
+      if(popup.current) {
+        popup.current.location = popup_url;
 
-          window.addEventListener("message", onMessage);
-          popup.current.focus();
-          checkClose();
-        }
-      } catch (error) {
-        LoggerService.error("Error during connect google", error);
-        setIsLoaded(true);
+        window.addEventListener("message", onMessage);
+        popup.current.focus();
+        checkClose();
       }
+    } catch (error) {
+      LoggerService.error("Error during connect google", error);
+      setIsLoaded(true);
     }
   };
 

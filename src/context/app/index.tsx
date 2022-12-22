@@ -37,6 +37,7 @@ export interface IAppContext {
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
   disconnectAccount: () => void
   socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
+  socialConnect: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
 }
 
@@ -51,6 +52,9 @@ export const AppProvider = ({ children }: any) => {
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
   const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
+  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
+  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
+  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -68,33 +72,56 @@ export const AppProvider = ({ children }: any) => {
   const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
 
   const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialEntry || !getAccountUserInfo) {
+    if(!socialEntry || !getAccountUserInfo || !updateBearer) {
       return;
     }
 
     try {
       const { data: res } = await socialEntry(type, data);
 
-      if(res.accessToken && updateBearer) {
-        updateBearer(res.accessToken);
+      updateBearer(res.accessToken);
 
-        const { data } = await getAccountUserInfo();
+      const { data: userInfo } = await getAccountUserInfo();
 
-        setAccountInfo({
-          connected: true,
-          entryUsername: res.entryUsername,
-          referralCode: res.referralCode,
-          authType: type,
-          ...data,
-        } );
+      setAccountInfo({
+        connected: true,
+        entryUsername: res.entryUsername,
+        referralCode: res.referralCode,
+        authType: type,
+        ...userInfo,
+      } );
 
-        localStorage.setItem("au-t", res.accessToken);
+      localStorage.setItem("au-t", res.accessToken);
 
-        const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-        localStorage.setItem("auD-t", `${ auD }`);
-        const date = `${ DateTime.fromSeconds(auD) }`;
-        setCountDate(date);
-      }
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+    } catch (error) {
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
+  const socialConnect = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!twitterToken || !discordToken || !telegramValidateUserData) {
+      return;
+    }
+
+    let fn = twitterToken;
+
+    if(type == "discord") {
+      fn = discordToken;
+    }
+
+    if(type === "telegram") {
+      fn = telegramValidateUserData;
+    }
+
+    try {
+      const { data: res } = await fn(data);
+      console.log(res);
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
     } finally {
@@ -271,6 +298,7 @@ export const AppProvider = ({ children }: any) => {
     connectWallet,
     disconnectAccount,
     socialAuth,
+    socialConnect,
     setIsSocialAuthLoaded,
   };
 

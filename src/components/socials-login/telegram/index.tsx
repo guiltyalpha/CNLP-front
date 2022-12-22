@@ -51,7 +51,7 @@ export const TelegramLogin = ({
 
   const onAuthDone = function (authData: any) {
     if(authData.error) {
-      console.log("onAuthDone - authData.error: ", authData);
+      handleData(authData);
     }
 
     if(authData.user) {
@@ -94,24 +94,26 @@ export const TelegramLogin = ({
   };
 
   const connectTelegram = async () => {
-    if(telegramLogin) {
-      setIsLoaded(false);
-      popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
+    if(!telegramLogin) {
+      return;
+    }
 
-      try {
-        const { data: telegramData } = await telegramLogin();
-        const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
+    setIsLoaded(false);
+    popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
 
-        if(popup.current) {
-          popup.current.location = popup_url;
+    try {
+      const { data: telegramData } = await telegramLogin();
+      const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
 
-          window.addEventListener("message", onMessage);
-          popup.current.focus();
-          checkClose(telegramData.botId);
-        }
-      } catch (error) {
-        LoggerService.error("Error during connect telegram", error);
+      if(popup.current) {
+        popup.current.location = popup_url;
+
+        window.addEventListener("message", onMessage);
+        popup.current.focus();
+        checkClose(telegramData.botId);
       }
+    } catch (error) {
+      LoggerService.error("Error during connect telegram", error);
     }
   };
 
@@ -125,14 +127,14 @@ export const TelegramLogin = ({
         loading={ !isLoaded || !isSocialLoaded }
         onClick={ connectTelegram }
       >
-        <div>
+        <>
           <Icon
             name="telegram"
             size={ iconSize }
           />
 
           <Box component="span" ml={ 1 }>{ text }</Box>
-        </div>
+        </>
       </Button>
     </>
   );

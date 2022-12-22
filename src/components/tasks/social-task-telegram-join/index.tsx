@@ -396,7 +396,7 @@ export const SocialTaskTelegramJoin = ({
                 ) }
               </Box>
 
-              { status === "active" && (
+              { accountInfo?.connected && accountInfo?.connectedAccounts.twitter && status === "active" && (
                 <Button
                   className={ st.button }
                   style="task"

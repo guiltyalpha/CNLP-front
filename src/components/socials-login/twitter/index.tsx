@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 
-import { ApiContext, AppContext } from "@context";
+import { ApiContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -13,6 +13,7 @@ type Props = {
   isSocialLoaded?: boolean,
   iconSize?: string
   clickInitFn?: any
+  type?: "auth" | "task"
 }
 
 export const TwitterLogin = ({
@@ -22,26 +23,20 @@ export const TwitterLogin = ({
   isSocialLoaded,
   iconSize,
   clickInitFn,
+  type,
 }: Props) => {
   const popup = useRef<Window | null>(null);
+  const popupLocation = useRef<string | null>(null);
 
   const socialData = useRef<any>({});
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
-  const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
+  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
 
   const onMessage = function (event: any) {
-    let data;
-
-    try {
-      data = JSON.parse(event.data);
-    } catch(e) {
-      data = {};
-    }
-
-    if (data.event == "auth_result") {
-      onAuthDone(data);
+    if(event.data.target === "auth_result") {
+      popupLocation.current = event.data.location;
     }
   };
 
@@ -72,13 +67,9 @@ export const TwitterLogin = ({
   };
 
   const getAuthData = () => {
-    if(!socialEntry || !popup.current) {
-      return;
-    }
-
-    if(popup.current && popup.current.location.href) {
-      const params = (new URL(popup.current.location.href)).searchParams;
-      const oauthVerifier = params.get("oauth_verifier");
+    if(popup.current && popupLocation.current) {
+      const params = (new URL(popupLocation.current)).searchParams;
+      const oauthVerifier = params.get("oauth_verifier") || params.get("oauth_token");
       onAuthDone({
         oauthVerifier: oauthVerifier,
         ...socialData.current,
@@ -93,33 +84,36 @@ export const TwitterLogin = ({
   };
 
   const connectTwitter = async () => {
+    if(!getSocialEntry || !twitterLogin) {
+      return;
+    }
+
     if(clickInitFn) {
       clickInitFn();
     }
 
-    if(getSocialEntry) {
-      setIsLoaded(false);
-      popup.current = window.open("", "twitter_oauth", "height=700,width=500");
+    setIsLoaded(false);
+    popupLocation.current = null;
+    popup.current = window.open("", "twitter_oauth", "height=700,width=500");
 
-      try {
-        const { data: twitterData } = await getSocialEntry("twitter");
-        const popup_url = twitterData.authorizationUrl;
-        socialData.current = {
-          oauthRequestToken: twitterData.oauthRequestToken,
-          oauthRequestTokenSecret: twitterData.oauthRequestTokenSecret,
-        };
+    try {
+      const { data: twitterData } = type === "auth" ? await getSocialEntry("twitter") : await twitterLogin();
+      const popup_url = twitterData.authorizationUrl;
+      socialData.current = {
+        oauthRequestToken: twitterData.oauthRequestToken,
+        oauthRequestTokenSecret: twitterData.oauthRequestTokenSecret,
+      };
 
-        if(popup.current) {
-          popup.current.location = popup_url;
+      if(popup.current) {
+        popup.current.location = popup_url;
 
-          window.addEventListener("message", onMessage);
-          popup.current.focus();
-          checkClose();
-        }
-      } catch (error) {
-        LoggerService.error("Error during connect telegram", error);
-        setIsLoaded(true);
+        window.addEventListener("message", onMessage);
+        popup.current.focus();
+        checkClose();
       }
+    } catch (error) {
+      LoggerService.error("Error during connect twitter", error);
+      setIsLoaded(true);
     }
   };
 
@@ -150,4 +144,5 @@ TwitterLogin.defaultProps = {
   text: "Connect",
   isSocialLoaded: true,
   iconSize: "16",
+  type: "auth",
 } as Partial<Props>;
