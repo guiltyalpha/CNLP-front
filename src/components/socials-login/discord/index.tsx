@@ -117,6 +117,7 @@ export const DiscordLogin = ({
         type="button"
         className={ className }
         loading={ !isLoaded || !isSocialLoaded }
+        disabled={ !isLoaded || !isSocialLoaded }
         onClick={ connectDiscord }
       >
         <>

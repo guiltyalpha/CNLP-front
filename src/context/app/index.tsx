@@ -39,6 +39,7 @@ export interface IAppContext {
   socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   socialConnect: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
+  setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -121,7 +122,15 @@ export const AppProvider = ({ children }: any) => {
 
     try {
       const { data: res } = await fn(data);
-      console.log(res);
+
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          discord: type === "discord" ? res.username : accountInfo.connectedAccounts.discord,
+          telegram: type === "telegram" ? res.username : accountInfo.connectedAccounts.telegram,
+          twitter: type === "twitter" ? res.username : accountInfo.connectedAccounts.twitter,
+        }
+      } );
     } catch (error) {
       LoggerService.error(`Error during ${ type } auth`, error);
     } finally {
@@ -300,6 +309,7 @@ export const AppProvider = ({ children }: any) => {
     socialAuth,
     socialConnect,
     setIsSocialAuthLoaded,
+    setAccountInfo,
   };
 
   return (

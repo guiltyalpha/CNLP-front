@@ -67,6 +67,7 @@ export interface IApiContext {
   discordToken: (data: any) => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
+  socDisconnect: (type: TSocialAuthType) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHomeHeroSectionData[]>>
@@ -307,6 +308,15 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
+  // disconnect
+  const socDisconnect = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`${ type }/disconnect`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
   // Home
   const getHomeProjectsData = (): Promise<AxiosResponse<IProjects[]>> => {
     if(apiHost) {
@@ -497,6 +507,7 @@ export const ApiProvider = ({ children }: any) => {
     discordToken,
     telegramLogin,
     telegramValidateUserData,
+    socDisconnect,
     getAccountUserInfo,
 
     getHomeProjectsData,

@@ -1,11 +1,23 @@
 .content {
+  max-width: 368px;
+}
+
+.text {
   max-width: 328px;
 }
 
 .button {
   width: 100%;
+  max-width: 328px;
   height: 48px;
   display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.butt {
+  min-width: 24px !important;
+  min-height: 24px;
   justify-content: center;
   align-items: center;
 }
@@ -20,4 +32,19 @@
 
 .button-telegram svg {
   color: #08c;
+}
+
+.soc-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.soc {
+  flex: 1;
+  padding: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
 }

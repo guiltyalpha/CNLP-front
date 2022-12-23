@@ -125,6 +125,7 @@ export const TwitterLogin = ({
         type="button"
         className={ className }
         loading={ !isLoaded || !isSocialLoaded }
+        disabled={ !isLoaded || !isSocialLoaded }
         onClick={ connectTwitter }
       >
         <>

@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "colorfull" | "colorfull-error" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store";
+export type IButtonType = "primary" | "colorfull" | "colorfull-error" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store" | "icon";
 
 export const BtnSizes: any = {
   small: {
@@ -15,7 +15,7 @@ export const BtnSizes: any = {
     padding: "8px 12px",
     minWidth: "auto",
     whiteSpace: "nowrap"
-  }
+  },
 };
 
 export const BtnTypes: any = {
@@ -302,6 +302,18 @@ export const BtnTypes: any = {
     color: "transparent",
     background: "transparent",
     border: "none",
+    ":focus-visible": {
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
+    },
+  },
+  icon: {
+    padding: "0",
+    background: "transparent",
+    lineHeight: "1",
+    border: "none",
+    display: "flex",
+    alignItems: "center",
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",

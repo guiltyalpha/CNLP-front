@@ -12,6 +12,7 @@ type Props = {
   handleData: any
   isSocialLoaded?: boolean
   iconSize?: string
+  clickInitFn?: any
 }
 
 export const TelegramLogin = ({
@@ -20,6 +21,7 @@ export const TelegramLogin = ({
   handleData,
   isSocialLoaded,
   iconSize,
+  clickInitFn,
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
@@ -98,6 +100,10 @@ export const TelegramLogin = ({
       return;
     }
 
+    if(clickInitFn) {
+      clickInitFn();
+    }
+
     setIsLoaded(false);
     popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
 
@@ -125,6 +131,7 @@ export const TelegramLogin = ({
         type="button"
         className={ className }
         loading={ !isLoaded || !isSocialLoaded }
+        disabled={ !isLoaded || !isSocialLoaded }
         onClick={ connectTelegram }
       >
         <>
