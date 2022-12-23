@@ -11,7 +11,7 @@ import {
 } from "@components";
 import { AppContext } from "@context";
 import {
-  TTabs,
+  TLoyaltyTabs,
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
@@ -19,7 +19,7 @@ import {
   ILoyaltyMultipleSuggestion,
 } from "@models";
 
-import { ConnectWallet } from "../connect-wallet";
+import { ConnectAccount } from "../connect-account";
 import { Scoreboard } from "../scoreboard";
 import { Items } from "./items";
 
@@ -44,9 +44,9 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
+  const [activeTab, setActiveTab] = useState<TLoyaltyTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const tasks = useMemo(() => {
     if(activeFilter === "All tasks") {
@@ -245,8 +245,8 @@ export const Tasks = ({
       { activeTab === "Tasks" && (
         <>
           <section>
-            { !isWalletConnected && (
-              <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
+            { !accountInfo?.connected && (
+              <ConnectAccount title="Tasks are disabled, to make them available, please login"/>
             ) }
 
             { projectData && projectData.taskTypes.length > 1 && (

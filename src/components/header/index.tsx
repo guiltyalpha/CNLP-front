@@ -5,7 +5,7 @@ import { Box } from "@mui/material";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
-import { Wallet } from "./components/wallet";
+import { Account } from "@components";
 
 import st from "./header.module.css";
 
@@ -76,7 +76,7 @@ export const Header = () => {
           </Box>
 
           <Box className={ st.wallet } sx={ { ml: 1.5 } }>
-            <Wallet />
+            <Account />
           </Box>
         </>
       ) }

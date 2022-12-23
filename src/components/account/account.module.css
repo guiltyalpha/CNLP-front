@@ -1,0 +1,90 @@
+.buttons {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+}
+
+.buttons:hover .decor,
+.buttons.active .decor {
+  opacity: 0;
+}
+
+.decor {
+  width: 1px;
+  height: 20px;
+  background-color: rgb(217 217 217 / 10%);
+  opacity: 1;
+  transition: opacity .3s;
+}
+
+.button {
+  padding: 10px 12px;
+  background-color: transparent;
+  border: none;
+  text-decoration: none;
+  transition: background-color .3s;
+}
+
+.button-left {
+  border-radius: 10px 0 0 10px;
+}
+
+.button-right {
+  border-radius: 0 10px 10px 0;
+}
+
+.button:hover {
+  background-color: rgb(217 217 217 / 5%);
+  cursor: pointer;
+}
+
+.button.active {
+  background-color: rgb(255 255 255 / 5%);
+  cursor: not-allowed;
+}
+
+.button-connected {
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.button-connected:hover {
+  background-color: rgb(217 217 217 / 5%);
+  cursor: pointer;
+}
+
+.button-connected.active {
+  background-color: rgb(255 255 255 / 5%);
+  cursor: not-allowed;
+}
+
+.button-connected:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  outline-offset: 2px;
+}
+
+.button-connected .image,
+.button-connected .svg {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.button-connected .image {
+  color: #000;
+  border: 1px solid transparent;
+}
+
+.button-connected .svg {
+  color: #fafafa;
+  border: 1px solid #fafafa;
+}

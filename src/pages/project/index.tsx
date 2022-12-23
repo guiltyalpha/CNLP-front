@@ -42,10 +42,8 @@ export const Project = () => {
   const isWalletPopupOpen= useContextSelector(AppContext, state => state.isWalletPopupOpen);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
   const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
   const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
-  const auth = useContextSelector(AppContext, state => state.auth);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -498,13 +496,7 @@ export const Project = () => {
   };
 
   const connectWallet = () => {
-    if(!connectWalletF || !projectData || !projectData.project.chainId || !auth) {
-      return;
-    }
-
-    if(isWalletHasSignMessage) {
-      auth();
-
+    if(!connectWalletF || !projectData || !projectData.project.chainId) {
       return;
     }
 

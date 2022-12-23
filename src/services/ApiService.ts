@@ -33,6 +33,10 @@ export class ApiService {
     (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${token}`;
   }
 
+  removeBearer() {
+    delete (this.axiosInstance.defaults.headers as any).authorization;
+  }
+
   get<T>(uri: string): Promise<AxiosResponse<T>> {
     return this.axiosInstance.get(uri);
   }

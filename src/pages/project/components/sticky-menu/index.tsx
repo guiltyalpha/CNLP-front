@@ -30,7 +30,6 @@ const SUBMIT_BUTTON_NAMES = {
   NOT_WHITELISTED: "Wallet is not whitelisted",
   REJECTED: "Rejected",
   FAILED: "Failed",
-  SIGN_MESSAGE: "Verify Wallet",
 };
 
 const buttonStyle: {[key: string]: IButtonType} = {
@@ -101,7 +100,6 @@ export const StickyMenu = ({
 
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
   const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [progress, setProgress] = useState<number>(0);
@@ -155,10 +153,6 @@ export const StickyMenu = ({
 
     if(isPreWhitelist) {
       return SUBMIT_BUTTON_NAMES.APPLY_NOW;
-    }
-
-    if(isWalletHasSignMessage) {
-      return SUBMIT_BUTTON_NAMES.SIGN_MESSAGE;
     }
 
     if(isWhitelist && isUserApplied) {
@@ -253,7 +247,6 @@ export const StickyMenu = ({
     isPostWhitelist,
     isSale,
     isSubscribeAbsent,
-    isWalletHasSignMessage,
   ]);
 
   const isButtonLoading = useMemo(() => {
@@ -295,8 +288,7 @@ export const StickyMenu = ({
       || buttonName === SUBMIT_BUTTON_NAMES.REJECTED
       || buttonName === `${ SUBMIT_BUTTON_NAMES.APPROVE } ${ project.projectCurrency }`
       || buttonName === SUBMIT_BUTTON_NAMES.CONNECT_WALLET
-      || buttonName === SUBMIT_BUTTON_NAMES.SWITCH_NETWORK
-      || buttonName === SUBMIT_BUTTON_NAMES.SIGN_MESSAGE) {
+      || buttonName === SUBMIT_BUTTON_NAMES.SWITCH_NETWORK) {
       return false;
     }
 
@@ -374,7 +366,6 @@ export const StickyMenu = ({
       || buttonName === SUBMIT_BUTTON_NAMES.APPLY_NOW
       || buttonName === SUBMIT_BUTTON_NAMES.APPLIED
       || buttonName === `${ SUBMIT_BUTTON_NAMES.APPROVE } ${ project.projectCurrency }`
-      || buttonName === SUBMIT_BUTTON_NAMES.SIGN_MESSAGE
       || buttonName === "..."
     ) {
       return false;
@@ -422,7 +413,7 @@ export const StickyMenu = ({
   ]);
 
   const handleButtonClick = async () => {
-    if (buttonName === SUBMIT_BUTTON_NAMES.CONNECT_WALLET || buttonName === SUBMIT_BUTTON_NAMES.SIGN_MESSAGE) {
+    if (buttonName === SUBMIT_BUTTON_NAMES.CONNECT_WALLET) {
       connectWallet();
 
       return;
