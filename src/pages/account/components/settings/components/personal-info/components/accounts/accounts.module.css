@@ -1,5 +1,5 @@
 .content {
-  max-width: 368px;
+  max-width: 490px;
 }
 
 .text {
@@ -16,8 +16,9 @@
 }
 
 .butt {
-  min-width: 24px !important;
-  min-height: 24px;
+  min-width: 146px !important;
+  padding: 13px !important;
+  display: flex;
   justify-content: center;
   align-items: center;
 }

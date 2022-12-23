@@ -2,7 +2,6 @@ import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
-import { CircularProgress } from "@mui/material";
 
 import {
   Icon,
@@ -18,6 +17,8 @@ import {
 import { AppContext, ApiContext } from "@context";
 import { LoggerService } from "@services";
 
+import { DisconnectPopup } from "./components/disconnect-popup";
+
 import st from "./accounts.module.css";
 
 interface Accounts {
@@ -26,26 +27,93 @@ interface Accounts {
 
 export const Accounts = () => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const socialConnect = useContextSelector(AppContext, state => state.socialConnect);
   const socDisconnect = useContextSelector(ApiContext, state => state.socDisconnect);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
+  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
+  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
-
+  const [isTwitterError, setIsTwitterError] = useState<string>("");
+  const [isDiscordError, setIsDiscordError] = useState<string>("");
+  const [isTelegramError, setIsTelegramError] = useState<string>("");
+  const [removeType, setRemoveType] = useState<TSocialAuthType | "">("");
 
   const clickInitFn = () => {
-    if(setIsSocialAuthLoaded) {
-      setIsSocialAuthLoaded(false);
-    }
-  };
-
-  const handleConnectAccount = (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialConnect || !setIsSocialAuthLoaded) {
+    if(!setIsSocialAuthLoaded) {
       return;
     }
 
-    socialConnect(data, type);
+    setIsSocialAuthLoaded(false);
+    setIsTwitterError("");
+    setIsDiscordError("");
+    setIsTelegramError("");
+  };
+
+  const handleConnectAccount = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!twitterToken
+      || !discordToken
+      || !telegramValidateUserData
+      || !setAccountInfo
+      || !accountInfo
+      || !setIsSocialAuthLoaded
+      || data.error
+    ) {
+      if(setIsSocialAuthLoaded) {
+        setIsSocialAuthLoaded(true);
+      }
+
+      return;
+    }
+
+    let fn = twitterToken;
+
+    if(type == "discord") {
+      fn = discordToken;
+    }
+
+    if(type === "telegram") {
+      fn = telegramValidateUserData;
+    }
+
+    try {
+      const { data: res } = await fn(data);
+
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          discord: type === "discord" ? res.username : accountInfo.connectedAccounts.discord,
+          telegram: type === "telegram" ? res.username : accountInfo.connectedAccounts.telegram,
+          twitter: type === "twitter" ? res.username : accountInfo.connectedAccounts.twitter,
+        }
+      } );
+    } catch (error: any) {
+      const response = error.response;
+
+      if(response?.status === 409) {
+        const { username } = response.data;
+
+        if(type === "twitter") {
+          setIsTwitterError(`${ username } already in use by another account`);
+        }
+
+        if(type === "discord") {
+          setIsDiscordError(`${ username } already in use by another account`);
+        }
+
+        if(type === "telegram") {
+          setIsTelegramError(`${ username } already in use by another account`);
+        }
+
+        return;
+      }
+
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
   };
 
   const handleRemove = async (type: TSocialAuthType) => {
@@ -88,7 +156,7 @@ export const Accounts = () => {
         >Add your referral code and increase your income</Box>
       </div>
 
-      <Box mb={ 3 }>
+      <Box mb={ isTwitterError ? 2.5 : 3 }>
         { !accountInfo?.connectedAccounts.twitter ? (
           <TwitterLogin
             className={ classnames(st.button, st["button-twitter"]) }
@@ -121,22 +189,42 @@ export const Accounts = () => {
 
             <Button
               className={ classnames(st.butt, "c-font-color") }
-              style="icon"
-              size="small"
-              loading={ !isLoaded }
-              disabled={ !isLoaded }
-              onClick={ () => handleRemove("twitter") }
+              style="task"
+              size="medium"
+              type="button"
+              loading={ !isLoaded || !isSocialAuthLoaded }
+              disabled={ !isLoaded || !isSocialAuthLoaded}
+              onClick={ () => {
+                setRemoveType("twitter");
+                setIsPopupOpen(true);
+              } }
             >
-              <Icon
-                name="menu-close"
-                size="24"
-              />
+              <>
+                <Icon
+                  name="menu-close"
+                  size="20"
+                />
+
+                <Box
+                  className="c-font-16-20 c-fw-500 c-font-color"
+                  component="p"
+                  ml={ 1.25 }
+                >Disconnect</Box>
+              </>
             </Button>
           </div>
         ) }
+
+        { isTwitterError && (
+          <Box
+            component="p"
+            className="c-font-14-20 c-font-color-4"
+            mt={ .5 }
+          >{ isTwitterError }</Box>
+        ) }
       </Box>
 
-      <Box mb={ 3 }>
+      <Box mb={ isDiscordError ? 2.5 : 3 }>
         { !accountInfo?.connectedAccounts.discord ? (
           <DiscordLogin
             className={ classnames(st.button, st["button-discord"]) }
@@ -168,18 +256,38 @@ export const Accounts = () => {
 
             <Button
               className={ classnames(st.butt, "c-font-color") }
-              style="icon"
-              size="small"
-              loading={ !isLoaded }
-              disabled={ !isLoaded }
-              onClick={ () => handleRemove("discord") }
+              style="task"
+              size="medium"
+              type="button"
+              loading={ !isLoaded || !isSocialAuthLoaded }
+              disabled={ !isLoaded || !isSocialAuthLoaded}
+              onClick={ () => {
+                setRemoveType("discord");
+                setIsPopupOpen(true);
+              } }
             >
-              <Icon
-                name="menu-close"
-                size="24"
-              />
+              <>
+                <Icon
+                  name="menu-close"
+                  size="20"
+                />
+
+                <Box
+                  className="c-font-16-20 c-fw-500 c-font-color"
+                  component="p"
+                  ml={ 1.25 }
+                >Disconnect</Box>
+              </>
             </Button>
           </div>
+        ) }
+
+        { isDiscordError && (
+          <Box
+            component="p"
+            className="c-font-14-20 c-font-color-4"
+            mt={ .5 }
+          >{ isDiscordError }</Box>
         ) }
       </Box>
 
@@ -214,19 +322,48 @@ export const Accounts = () => {
 
           <Button
             className={ classnames(st.butt, "c-font-color") }
-            style="icon"
-            size="small"
+            style="task"
+            size="medium"
+            type="button"
             loading={ !isLoaded || !isSocialAuthLoaded }
-            disabled={ !isLoaded }
-            onClick={ () => handleRemove("telegram") }
+            disabled={ !isLoaded || !isSocialAuthLoaded}
+            onClick={ () => {
+              setRemoveType("telegram");
+              setIsPopupOpen(true);
+            } }
           >
-            <Icon
-              name="menu-close"
-              size="24"
-            />
+            <>
+              <Icon
+                name="menu-close"
+                size="20"
+              />
+
+              <Box
+                className="c-font-16-20 c-fw-500 c-font-color"
+                component="p"
+                ml={ 1.25 }
+              >Disconnect</Box>
+            </>
           </Button>
         </div>
       ) }
+
+      { isTelegramError && (
+        <Box
+          component="p"
+          className="c-font-14-20 c-font-color-4"
+          mt={ .5 }
+        >{ isTelegramError }</Box>
+      ) }
+
+      <DisconnectPopup
+        isPopupOpen={ isPopupOpen }
+        accountInfo={ accountInfo }
+        removeType={ removeType }
+        setIsPopupOpen={ setIsPopupOpen }
+        handleRemove={ handleRemove }
+        setRemoveType={ setRemoveType }
+      />
     </div>
   );
 };

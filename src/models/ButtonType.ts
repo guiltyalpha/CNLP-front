@@ -77,23 +77,24 @@ export const BtnTypes: any = {
     fontSize: "16px",
     lineHeight: "22px",
     ":hover": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+      background: "rgba(252, 91, 63, 0.05)",
     },
     ":active": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+      background: "rgba(252, 91, 63, 0.1)",
     },
     ":visited": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+      background: "rgba(252, 91, 63, 0.1)",
     },
     ":focus": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+      background: "rgba(252, 91, 63, 0.05)",
     },
     ":focus-visible": {
       outline: "2px solid #fc5b3f",
+      background: "rgba(252, 91, 63, 0.05)",
       outlineOffset: "2px",
     },
     "&:disabled": {
-      background: "var(--button-primary-disabled-background-color)",
+      background: "rgba(255, 255, 255, 0.1)",
       cursor: "not-allowed",
     },
   },
