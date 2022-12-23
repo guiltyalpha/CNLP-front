@@ -25,10 +25,17 @@ export const Account = () => {
     return HelperService.getShortAddress(address, 6);
   }, [address]);
 
+  const handleClick = (e: any) => {
+    if(location.pathname === "/account") {
+      e.preventDefault();
+    }
+  };
+
   return (
     <>
       { accountInfo?.connected ? (
         <NavLink
+          onClick={ handleClick }
           to="/account"
           className={ linkData => classnames(st.button, st["button-connected"], { [st.active]: linkData.isActive  } ) }
         >

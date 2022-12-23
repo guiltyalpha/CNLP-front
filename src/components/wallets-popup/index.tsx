@@ -24,7 +24,6 @@ export const WalletsPopup = () => {
       { isWalletPopupOpen && isWalletPopupOpen.status && (
         <Modal
           isOpen={ true }
-          isCloseIcon={ false }
           handleClose={ () => {
             if(setIsWalletPopupOpen) {
               setIsWalletPopupOpen({ status: false, chainId: null });
