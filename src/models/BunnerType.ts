@@ -12,4 +12,4 @@ export const bunnerData: IBunnerData = {
   image: image,
 };
 
-export const bunnerDayEnd = "2023-01-06";
+export const bunnerDayEnd = "2023-01-07";
