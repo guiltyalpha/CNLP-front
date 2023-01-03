@@ -17,6 +17,7 @@ const SOCIAL_MEDIA_LINKS = {
   twitter: "https://go.alphaguilty.io/twitter",
   medium: "https://go.alphaguilty.io/medium",
   tiktok: "https://go.alphaguilty.io/tiktok",
+  youtube: "https://go.alphaguilty.io/youtube",
 };
 
 import st from "./footer.module.css";
@@ -69,6 +70,7 @@ export const Footer = () => {
               discord={ SOCIAL_MEDIA_LINKS.discord }
               medium={ SOCIAL_MEDIA_LINKS.medium }
               tiktok={ SOCIAL_MEDIA_LINKS.tiktok }
+              youtube={ SOCIAL_MEDIA_LINKS.youtube }
             />
           </Box>
         </section>
