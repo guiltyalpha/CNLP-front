@@ -9,8 +9,9 @@ import { Helmet } from "react-helmet";
 
 import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation, IProject } from "@models";
 import { LoggerService } from "@services";
-import { WagmiContext, AppContext, ApiContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { InfoCard } from "@components";
+import { dashboardService, projectService } from "@api";
 
 import { Applications } from "./components/applications";
 import { Allocations } from "./components/allocations";
@@ -34,10 +35,6 @@ export const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
   const location = useLocation();
-
-  const getDashboardAllocationsData = useContextSelector(ApiContext, state => state.getDashboardAllocationsData);
-  const getDashboardApplicationsData = useContextSelector(ApiContext, state => state.getDashboardApplicationsData);
-  const getProjectAbiData = useContextSelector(ApiContext, state => state.getProjectAbiData);
 
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
@@ -99,14 +96,14 @@ export const Dashboard = () => {
   };
 
   const getApplications = async () => {
-    if(!address || !getDashboardApplicationsData) {
+    if(!address) {
       return;
     }
 
     try {
       setApplicationsDataLoaded(false);
 
-      const { data } = await getDashboardApplicationsData(address);
+      const { data } = await dashboardService.getDashboardApplicationsData(address);
       setApplicationsList(data.list);
     } catch (error) {
       LoggerService.error("Error during fetching applications data", error);
@@ -116,7 +113,7 @@ export const Dashboard = () => {
   };
 
   const fetchData = async (chainId?: number) => {
-    if(!isWalletConnected || !networks || !chain || !getDashboardAllocationsData || !getProjectAbiData) {
+    if(!isWalletConnected || !networks || !chain) {
       return;
     }
 
@@ -134,9 +131,9 @@ export const Dashboard = () => {
       const { name } = network;
 
       if(address) {
-        const { data: allocations } = await getDashboardAllocationsData(address, name);
-        const { data: projectNFTAbi } = await getProjectAbiData("erc721");
-        const { data: projectTokenAbi } = await getProjectAbiData("erc20");
+        const { data: allocations } = await dashboardService.getDashboardAllocationsData(address, name);
+        const { data: projectNFTAbi } = await projectService.getProjectAbiData("erc721");
+        const { data: projectTokenAbi } = await projectService.getProjectAbiData("erc20");
 
         if (componentMounted.current) {
           setAllocationsData(allocations);

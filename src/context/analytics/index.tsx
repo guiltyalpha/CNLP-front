@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import { createContext, useContextSelector  } from "use-context-selector";
+import { createContext } from "use-context-selector";
 import { DateTime } from "luxon";
 import { v4 as uuidv4 } from "uuid";
 import { useCookies } from "react-cookie";
 
 import { LoggerService } from "@services";
-import { ApiContext } from "@context";
 import { IAnalyticsData } from "@models";
+import { analyticService } from "@api";
 
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
 
@@ -23,15 +23,9 @@ export const AnalyticsProvider = ({ children }: any) => {
   const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] = useState<boolean>(false);
   const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
 
-  const postAnalyticsSendData = useContextSelector(ApiContext, state => state.postAnalyticsSendData);
-
   const sendAnalyticsData = async (data: IAnalyticsData) => {
-    if(!postAnalyticsSendData) {
-      return;
-    }
-
     try {
-      await postAnalyticsSendData(data);
+      await analyticService.postAnalyticsSendData(data);
     } catch (error) {
       LoggerService.error("Error during send analitycs data", error);
     }

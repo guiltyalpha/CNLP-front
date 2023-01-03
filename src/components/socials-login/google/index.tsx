@@ -1,8 +1,7 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 
-import { ApiContext, AppContext } from "@context";
+import { accountService } from "@api";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -27,8 +26,6 @@ export const GoogleLogin = ({
   const popupLocation = useRef<string | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-
-  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
 
   const onMessage = function (event: any) {
     if(event.data.target === "auth_result") {
@@ -77,10 +74,6 @@ export const GoogleLogin = ({
   };
 
   const connectGoogle = async () => {
-    if(!getSocialEntry) {
-      return;
-    }
-
     if(clickInitFn) {
       clickInitFn();
     }
@@ -90,7 +83,7 @@ export const GoogleLogin = ({
     popup.current = window.open("", "google_oauth", "height=700,width=500");
 
     try {
-      const { data: googleData } = await getSocialEntry("google");
+      const { data: googleData } = await accountService.getSocialEntry("google");
       const popup_url = googleData.authorizationUrl;
 
       if(popup.current) {

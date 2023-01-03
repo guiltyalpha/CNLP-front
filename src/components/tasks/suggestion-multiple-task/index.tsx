@@ -16,8 +16,9 @@ import {
   ProgressBar
 } from "@components";
 import { HelperService, LoggerService } from "@services";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ILoyaltyMultipleSuggestion } from "@models";
+import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -71,8 +72,6 @@ export const SuggestionsMultipleTask = ({
   const [attempts, setAttempts] = useState<number>(0);
   const [doneAttempts, setDoneAttempts] = useState<number>(0);
 
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -125,13 +124,9 @@ export const SuggestionsMultipleTask = ({
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   const sendForm = async () => {
-    if(!postLoyaltyTaskCompleted) {
-      return;
-    }
-
     try {
       setIsLoaded(false);
-      const { data: suggestionData } = await postLoyaltyTaskCompleted(data.id, {
+      const { data: suggestionData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {
         description: formik.values.description,
         email: formik.values.email
       });

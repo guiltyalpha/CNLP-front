@@ -1,10 +1,9 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 
-import { ApiContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 type Props = {
   className?: string
@@ -30,9 +29,6 @@ export const TwitterLogin = ({
 
   const socialData = useRef<any>({});
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-
-  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
-  const twitterLogin = useContextSelector(ApiContext, state => state.twitterLogin);
 
   const onMessage = function (event: any) {
     if(event.data.target === "auth_result") {
@@ -84,10 +80,6 @@ export const TwitterLogin = ({
   };
 
   const connectTwitter = async () => {
-    if(!getSocialEntry || !twitterLogin) {
-      return;
-    }
-
     if(clickInitFn) {
       clickInitFn();
     }
@@ -97,7 +89,7 @@ export const TwitterLogin = ({
     popup.current = window.open("", "twitter_oauth", "height=700,width=500");
 
     try {
-      const { data: twitterData } = type === "auth" ? await getSocialEntry("twitter") : await twitterLogin();
+      const { data: twitterData } = type === "auth" ? await accountService.getSocialEntry("twitter") : await accountService.twitterLogin();
       const popup_url = twitterData.authorizationUrl;
       socialData.current = {
         oauthRequestToken: twitterData.oauthRequestToken,

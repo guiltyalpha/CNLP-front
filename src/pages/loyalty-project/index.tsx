@@ -7,9 +7,10 @@ import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
-import { ApiContext, AppContext } from "@context";
+import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
+import { loyaltyService } from "@api";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
@@ -21,8 +22,6 @@ export const LoyaltyProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
-
-  const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
 
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
@@ -81,12 +80,12 @@ export const LoyaltyProject = () => {
   }, [projectData]);
 
   const getProjectData = async () => {
-    if(!id || !getLoyaltyProjectData) {
+    if(!id) {
       return;
     }
 
     try {
-      const { data: loyaltyProject } = await getLoyaltyProjectData(id);
+      const { data: loyaltyProject } = await loyaltyService.getLoyaltyProjectData(id);
 
       setProjectData(loyaltyProject);
       setLocalTasksData(loyaltyProject.loyaltyTasks);

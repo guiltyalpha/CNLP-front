@@ -5,8 +5,9 @@ import { Box } from "@mui/system";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -46,8 +47,6 @@ export const SocialTaskTwitterVisitLink = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -169,13 +168,9 @@ export const SocialTaskTwitterVisitLink = ({
   };
 
   const confirmFlow = async () => {
-    if(!postLoyaltyTaskCompleted) {
-      return;
-    }
-
     try {
       setIsLoaded(false);
-      const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
+      const { data: socialData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
       if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);

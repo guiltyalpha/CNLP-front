@@ -29,7 +29,7 @@ export const LaunchBlockchain = () => {
             style="colorfull"
             href="https://go.alphaguilty.io/getintouch"
             target="_blank"
-          >Get in Touch</Button>
+          ><div>Get in Touch</div></Button>
         </div>
       </div>
     </Box>

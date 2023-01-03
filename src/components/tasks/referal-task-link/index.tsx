@@ -5,8 +5,9 @@ import classnames from "classnames";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -47,8 +48,6 @@ export const ReferalTaskLink = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -124,13 +123,9 @@ export const ReferalTaskLink = ({
   }, [tooltipStatus]);
 
   const handleClick = async () => {
-    if(!postLoyaltyTaskCompleted) {
-      return;
-    }
-
     try {
       setIsLoaded(false);
-      const { data: referalData } = await postLoyaltyTaskCompleted(data.id, {});
+      const { data: referalData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
       if(referalData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);

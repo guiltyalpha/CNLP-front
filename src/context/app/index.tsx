@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from "react";
-import { createContext, useContextSelector } from "use-context-selector";
+import { createContext } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect } from "wagmi";
 import Countdown from "react-countdown";
 import { DateTime } from "luxon";
@@ -13,7 +13,7 @@ import {
   TSocialDataType,
 } from "@models";
 import { LoggerService } from "@services";
-import { ApiContext } from "@context";
+import { accountService } from "@api";
 
 export const AppContext = createContext<Partial<IAppContext>>({});
 
@@ -51,11 +51,6 @@ export const AppProvider = ({ children }: any) => {
   const [countDate, setCountDate] = useState<string>("");
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
-  const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
-  const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
-  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
-  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
-  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -69,20 +64,15 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
 
-  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
-  const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
-
   const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialEntry || !getAccountUserInfo || !updateBearer) {
-      return;
-    }
-
     try {
-      const { data: res } = await socialEntry(type, data);
+      const { data: res } = await accountService.socialEntry(type, data);
 
-      updateBearer(res.accessToken);
+      localStorage.setItem("au-t", res.accessToken);
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
 
-      const { data: userInfo } = await getAccountUserInfo();
+      const { data: userInfo } = await accountService.getAccountUserInfo();
 
       setAccountInfo({
         connected: true,
@@ -92,10 +82,6 @@ export const AppProvider = ({ children }: any) => {
         ...userInfo,
       } );
 
-      localStorage.setItem("au-t", res.accessToken);
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${ auD }`);
       const date = `${ DateTime.fromSeconds(auD) }`;
       setCountDate(date);
     } catch (error) {
@@ -106,18 +92,14 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const socialConnect = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!twitterToken || !discordToken || !telegramValidateUserData) {
-      return;
-    }
-
-    let fn = twitterToken;
+    let fn = accountService.twitterToken;
 
     if(type == "discord") {
-      fn = discordToken;
+      fn = accountService.discordToken;
     }
 
     if(type === "telegram") {
-      fn = telegramValidateUserData;
+      fn = accountService.telegramValidateUserData;
     }
 
     try {
@@ -141,15 +123,15 @@ export const AppProvider = ({ children }: any) => {
   const getUserInitialInfo = async () => {
     const token = localStorage.getItem("au-t");
 
-    if(!updateBearer || !token || !getAccountUserInfo) {
+    if(!token) {
       return;
     }
 
-    updateBearer(token);
+    localStorage.setItem("au-t", token);
     setupCountDate();
 
     try {
-      const { data } = await getAccountUserInfo();
+      const { data } = await accountService.getAccountUserInfo();
 
       setAccountInfo({
         connected: true,
@@ -202,10 +184,6 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const disconnectAccount = () => {
-    if(!updateBearer || !removeBearer) {
-      return;
-    }
-
     disconnect();
     localStorage.removeItem("aw");
     localStorage.removeItem("au-t");
@@ -213,7 +191,6 @@ export const AppProvider = ({ children }: any) => {
 
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
-    removeBearer();
     setCountDate("");
     setAccountInfo({
       connected: false,
@@ -243,7 +220,7 @@ export const AppProvider = ({ children }: any) => {
     if(auD && token) {
       const now = DateTime.now().toUnixInteger();
 
-      if(+auD > now && updateBearer) {
+      if(+auD > now) {
         getUserInitialInfo();
       } else {
         disconnect();

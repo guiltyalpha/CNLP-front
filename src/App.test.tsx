@@ -3,7 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider } from "@context";
 
 import { App } from "./App";
 
@@ -31,19 +31,17 @@ describe("App tests", () => {
 
   test("Is app rendered", async () => {
     render(
-      <ApiProvider>
-        <WagmiProvider>
-          <AppProvider>
-            <AnalyticsProvider>
-              <ThemeProvider theme={ theme }>
-                <BrowserRouter>
-                  <App />
-                </BrowserRouter>
-              </ThemeProvider>
-            </AnalyticsProvider>
-          </AppProvider>
-        </WagmiProvider>
-      </ApiProvider>
+      <WagmiProvider>
+        <AppProvider>
+          <AnalyticsProvider>
+            <ThemeProvider theme={ theme }>
+              <BrowserRouter>
+                <App />
+              </BrowserRouter>
+            </ThemeProvider>
+          </AnalyticsProvider>
+        </AppProvider>
+      </WagmiProvider>
     );
 
     const svgsPresent = await screen.findByTestId("svgs");

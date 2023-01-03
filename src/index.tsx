@@ -15,7 +15,7 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider } from "@context";
 
 import { LoggerService } from "./services";
 import { App } from "./App";
@@ -72,19 +72,17 @@ const rootElement = document.getElementById("root") as HTMLElement;
 const root = createRoot(rootElement!);
 
 root.render(
-  <ApiProvider>
-    <WagmiProvider>
-      <AppProvider>
-        <AnalyticsProvider>
-          <ThemeProvider theme={ theme }>
-            <BrowserRouter>
-              <App/>
-            </BrowserRouter>
-          </ThemeProvider>
-        </AnalyticsProvider>
-      </AppProvider>
-    </WagmiProvider>
-  </ApiProvider>
+  <WagmiProvider>
+    <AppProvider>
+      <AnalyticsProvider>
+        <ThemeProvider theme={ theme }>
+          <BrowserRouter>
+            <App/>
+          </BrowserRouter>
+        </ThemeProvider>
+      </AnalyticsProvider>
+    </AppProvider>
+  </WagmiProvider>
 );
 
 // If you want to start measuring performance in your app, pass a function

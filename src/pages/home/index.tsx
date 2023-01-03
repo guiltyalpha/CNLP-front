@@ -5,8 +5,9 @@ import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IPartner } from "@models";
-import { WagmiContext, ApiContext, AppContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { Loader } from "@components";
+import { homeService } from "@api";
 
 import { TopSection } from "./components/top-section";
 
@@ -22,7 +23,6 @@ export const Home = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const getHomePartnersData = useContextSelector(ApiContext, state => state.getHomePartnersData);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
@@ -31,12 +31,12 @@ export const Home = () => {
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    if(!networks || !getHomePartnersData) {
+    if(!networks) {
       return;
     }
 
     try {
-      const { data: partnersData } = await getHomePartnersData();
+      const { data: partnersData } = await homeService.getHomePartnersData();
 
       if (componentMounted.current) {
         setPartners(partnersData);

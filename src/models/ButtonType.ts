@@ -44,31 +44,79 @@ export const BtnTypes: any = {
     },
   },
   colorfull: {
+    overflow: "hidden",
+    position: "relative",
+    zIndex: "2",
     color: "#87f696",
-    background: "rgb(0 0 0 / 20%)",
-    borderColor: "#87f696",
-    fontSize: "16px",
-    lineHeight: "22px",
-    ":hover": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    border: "none",
+    borderRadius: "10px",
+    background: "linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px top / calc(100% - 20px) 1px no-repeat, linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px bottom / calc(100% - 20px) 1px no-repeat",
+    "&::before, &::after": {
+      content: "''",
+      position: "absolute",
+      height: "calc(100% - 2px)",
+      width: "10px",
+      top: "0",
     },
-    ":active": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "&::before": {
+      left: "0",
+      borderRadius: "10px 0 0px 10px",
+      border: "1px solid #547EBE",
+      borderRight: "none",
     },
-    ":visited": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "&::after": {
+      right: "0",
+      borderRadius: "0 10px 10px 0",
+      border: "1px solid #51DC5E",
+      borderLeft: "none",
     },
-    ":focus": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "& div": {
+      overflow: "hidden",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      top: "0",
+      right: "0",
+      bottom: "0",
+      left: "0",
+      zIndex: "2",
     },
+    "& div::before": {
+      content: "''",
+      position: "absolute",
+      width: "100%",
+      height: "100%",
+      top: "0",
+      left: "0",
+      background: "linear-gradient(55.95deg, #547EBE 0%, #51DC5E 100%) 0 0 / auto 100% no-repeat",
+      opacity: "0",
+      transition: "opacity 0.3s ease 0s",
+      zIndex: "-1",
+    },
+    "&:hover div::before": {
+      opacity: ".5",
+    },
+    // ":hover": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":active": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":visited": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":focus": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
     ":focus-visible": {
+      borderRadius: "10px",
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
-      background: "var(--button-primary-disabled-background-color)",
-      cursor: "not-allowed",
-    },
+    // "&:disabled": {
+    //   background: "var(--button-primary-disabled-background-color)",
+    //   cursor: "not-allowed",
+    // },
   },
   "colorfull-error": {
     color: "#fc5b3f",

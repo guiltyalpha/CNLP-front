@@ -7,9 +7,9 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 
 import { IButtonType, IProjectSale, ISaleData, IWalletTokenData, IProject } from "@models";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { Button, Image } from "@components";
-
+import { projectService } from "@api";
 import {
   LoggerService,
   HelperService,
@@ -91,9 +91,6 @@ export const StickyMenu = ({
   switchNetwork,
 }: Props) => {
   const componentMounted = useRef(true);
-
-  const postProjectSignatureData = useContextSelector(ApiContext, state => state.postProjectSignatureData);
-  const postProjectFulfilledAllocationData = useContextSelector(ApiContext, state => state.postProjectFulfilledAllocationData);
 
   const { address, connector } = useAccount();
   const { chain } = useNetwork();
@@ -516,7 +513,7 @@ export const StickyMenu = ({
   };
 
   const onTransactionSend = async () => {
-    if(!address || !postProjectSignatureData || !postProjectFulfilledAllocationData) {
+    if(!address) {
       return;
     }
 
@@ -533,7 +530,7 @@ export const StickyMenu = ({
     const provider = new etherProvider.Web3Provider(proxy);
 
     try {
-      const { data: signatureData } = await postProjectSignatureData(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
+      const { data: signatureData } = await projectService.postProjectSignatureData(sale.id, { wallet: address, amount: parseFloat(value) || 0 });
       // console.log("signatureData:", signatureData);
 
       const feeData = await provider.getFeeData();
@@ -576,7 +573,7 @@ export const StickyMenu = ({
 
         if(projectContract) {
           await refreshTotalAllocation(projectContract, sale.id, sale.precision, (fulfilledAllocation) => {
-            postProjectFulfilledAllocationData(sale.id, fulfilledAllocation, signatureData.transactionToken)
+            projectService.postProjectFulfilledAllocationData(sale.id, fulfilledAllocation, signatureData.transactionToken)
               .catch((e) => {
                 LoggerService.error("Error during saving data", e);
               });

@@ -5,9 +5,10 @@ import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
 
 import { HelperService, LoggerService } from "@services";
-import { WagmiContext, ApiContext, AppContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { IProjects, IFilterItem, IFilterData } from "@models";
 import { Loader } from "@components";
+import { homeService } from "@api";
 
 import { ProjectGrid } from "./components/project-grid";
 import { Filter } from "./components/filter";
@@ -18,7 +19,6 @@ export const Launcher = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const getHomeProjectsData = useContextSelector(ApiContext, state => state.getHomeProjectsData);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
@@ -30,7 +30,7 @@ export const Launcher = () => {
   const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
 
   const getProjects = async () => {
-    if(!networks || !getHomeProjectsData) {
+    if(!networks) {
       return;
     }
 
@@ -95,7 +95,7 @@ export const Launcher = () => {
     setFiltersData(filterTypes);
 
     try {
-      const { data: allProjects } = await getHomeProjectsData();
+      const { data: allProjects } = await homeService.getHomeProjectsData();
       const groupedProjects = HelperService.groupProjects(allProjects, networks);
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 
