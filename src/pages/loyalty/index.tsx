@@ -9,7 +9,8 @@ import { Helmet } from "react-helmet";
 import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterData, IFilterItem } from "@models";
 import { LoggerService, HelperService } from "@services";
 import { Loader } from "@components";
-import { ApiContext, AppContext } from "@context";
+import { AppContext } from "@context";
+import { loyaltyService } from "@api";
 
 import { Hero } from "./components/hero";
 import { ParticipateProjects } from "./components/participate-projects";
@@ -22,8 +23,6 @@ export const Loyalty = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const getLoyaltyProjectsData = useContextSelector(ApiContext, state => state.getLoyaltyProjectsData);
-
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
 
@@ -35,14 +34,10 @@ export const Loyalty = () => {
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
 
   const getLoyalty = async () => {
-    if(!getLoyaltyProjectsData) {
-      return;
-    }
-
     setIsLoaded(false);
 
     try {
-      const { data: loyaltyProjects } = await getLoyaltyProjectsData();
+      const { data: loyaltyProjects } = await loyaltyService.getLoyaltyProjectsData();
 
       if (componentMounted.current) {
         const filters = loyaltyProjects.taskTypes.map((filterType: TLoyaltyTaskTitle, fi: number) => {

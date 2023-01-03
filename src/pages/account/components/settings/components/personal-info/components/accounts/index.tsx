@@ -14,8 +14,9 @@ import {
   TSocialDataType,
   TSocialAuthType,
 } from "@models";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 import { DisconnectPopup } from "./components/disconnect-popup";
 
@@ -27,12 +28,8 @@ interface Accounts {
 
 export const Accounts = () => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const socDisconnect = useContextSelector(ApiContext, state => state.socDisconnect);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
-  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
-  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
-  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
@@ -53,10 +50,7 @@ export const Accounts = () => {
   };
 
   const handleConnectAccount = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!twitterToken
-      || !discordToken
-      || !telegramValidateUserData
-      || !setAccountInfo
+    if(!setAccountInfo
       || !accountInfo
       || !setIsSocialAuthLoaded
       || data.error
@@ -68,14 +62,14 @@ export const Accounts = () => {
       return;
     }
 
-    let fn = twitterToken;
+    let fn = accountService.twitterToken;
 
     if(type == "discord") {
-      fn = discordToken;
+      fn = accountService.discordToken;
     }
 
     if(type === "telegram") {
-      fn = telegramValidateUserData;
+      fn = accountService.telegramValidateUserData;
     }
 
     try {
@@ -117,13 +111,13 @@ export const Accounts = () => {
   };
 
   const handleRemove = async (type: TSocialAuthType) => {
-    if(!socDisconnect || !setAccountInfo || !accountInfo) {
+    if(!setAccountInfo || !accountInfo) {
       return;
     }
 
     try {
       setIsLoaded(false);
-      await socDisconnect(type);
+      await accountService.socDisconnect(type);
 
       setAccountInfo({
         ...accountInfo,

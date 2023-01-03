@@ -1,8 +1,7 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 
-import { ApiContext, AppContext } from "@context";
+import { accountService } from "@api";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -29,9 +28,6 @@ export const DiscordLogin = ({
   const popupLocation = useRef<string | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-
-  const getSocialEntry = useContextSelector(ApiContext, state => state.getSocialEntry);
-  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
 
   const onMessage = function (event: any) {
     if(event.data.target === "auth_result") {
@@ -80,10 +76,6 @@ export const DiscordLogin = ({
   };
 
   const connectDiscord = async () => {
-    if(!getSocialEntry || !discordLogin) {
-      return;
-    }
-
     if(clickInitFn) {
       clickInitFn();
     }
@@ -93,7 +85,7 @@ export const DiscordLogin = ({
     popup.current = window.open("", "discord_oauth", "height=700,width=500");
 
     try {
-      const { data: discordData } = type === "auth" ? await getSocialEntry("discord") : await discordLogin();
+      const { data: discordData } = type === "auth" ? await accountService.getSocialEntry("discord") : await accountService.discordLogin();
       const popup_url = discordData.authorizationUrl;
 
       if(popup.current) {

@@ -29,7 +29,7 @@ export const AlphaLoyalty = () => {
           style="colorfull"
           href="/loyalty"
           target="_self"
-        >AlphaLoyalty</Button>
+        ><div>AlphaLoyalty</div></Button>
       </div>
     </Box>
   );

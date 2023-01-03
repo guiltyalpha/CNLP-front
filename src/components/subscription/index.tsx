@@ -4,8 +4,9 @@ import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
 
 import { AnalyticsContext, AppContext } from "@context";
-import { ApiService, pageName } from "@services";
+import { pageName } from "@services";
 import { Icon } from "@components";
+import { ApiService } from "@api";
 
 import st from "./subscription.module.css";
 

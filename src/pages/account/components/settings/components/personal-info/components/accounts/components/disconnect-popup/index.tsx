@@ -115,10 +115,7 @@ export const DisconnectPopup = ({
                     setIsPopupOpen(false);
                   } }
                 >
-                  <Box
-                    className="c-font-16-20 c-fw-500 c-font-color"
-                    component="p"
-                  >Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">Cancel</Box>
                 </Button>
               </footer>
             </div>

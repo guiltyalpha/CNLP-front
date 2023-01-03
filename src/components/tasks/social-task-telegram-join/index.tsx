@@ -1,12 +1,14 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
+import { accountService } from "@api";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
+import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -49,9 +51,6 @@ export const SocialTaskTelegramJoin = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
-
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -190,12 +189,8 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const validateUserData = async (userData: TelegramUser) => {
-    if(!telegramValidateUserData) {
-      return;
-    }
-
     try {
-      await telegramValidateUserData(userData);
+      await accountService.telegramValidateUserData(userData);
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
     } finally {
@@ -209,13 +204,9 @@ export const SocialTaskTelegramJoin = ({
   };
 
   const confirmFlow = async () => {
-    if(!postLoyaltyTaskCompleted) {
-      return;
-    }
-
     try {
       setIsLoaded(false);
-      const { data: socialData } = await postLoyaltyTaskCompleted(data.id, {});
+      const { data: socialData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
       if(socialData.success.status) {
         const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);

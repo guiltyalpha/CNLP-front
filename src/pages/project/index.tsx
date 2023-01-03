@@ -11,8 +11,9 @@ import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
-import { WagmiContext, AppContext, ApiContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { Loader } from "@components";
+import { whitelistingService, projectService } from "@api";
 
 import { StickyMenu } from "./components/sticky-menu";
 import { Header } from "./components/header";
@@ -26,11 +27,6 @@ export const Project = () => {
 
   const location = useLocation();
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-
-  const getProjectData = useContextSelector(ApiContext, state => state.getProjectData);
-  const getProjectAbiData = useContextSelector(ApiContext, state => state.getProjectAbiData);
-  const getProjectCurrencyAbiData = useContextSelector(ApiContext, state => state.getProjectCurrencyAbiData);
-  const postWhitelistingCheckCandidate = useContextSelector(ApiContext, state => state.postWhitelistingCheckCandidate);
 
   const { chain } = useNetwork();
   const { address, connector } = useAccount();
@@ -375,12 +371,12 @@ export const Project = () => {
   };
 
   const checkUserWhitelisted = async (projectId: number) => {
-    if(!address || !postWhitelistingCheckCandidate) {
+    if(!address) {
       return;
     }
 
     try {
-      const { data } = await postWhitelistingCheckCandidate(projectId, address);
+      const { data } = await whitelistingService.postWhitelistingCheckCandidate(projectId, address);
       // console.log("isWalletWhitelisted: ", isWalletWhitelisted);
 
       setIsUserApplied(data.isWalletWhitelisted);
@@ -390,10 +386,6 @@ export const Project = () => {
   };
 
   const setupProjectContract = async (projectChainId: number, projectAddress: string, isNFT: boolean) => {
-    if(!getProjectAbiData) {
-      return;
-    }
-
     try {
       const proxy = await connector?.getProvider();
       // console.log("proxe: ", proxy);
@@ -401,7 +393,7 @@ export const Project = () => {
       const provider = new etherProvider.Web3Provider(proxy, projectChainId);
       // console.log("project provider:", provider);
 
-      const { data: abiData } = await getProjectAbiData(isNFT ? "erc721" : "erc20");
+      const { data: abiData } = await projectService.getProjectAbiData(isNFT ? "erc721" : "erc20");
       // console.log("abiData:", abiData);
 
       const contract = new Contract(projectAddress, abiData, provider);
@@ -450,14 +442,10 @@ export const Project = () => {
   };
 
   const getProject = async (id: string) => {
-    if(!getProjectData || !getProjectCurrencyAbiData) {
-      return;
-    }
-
     try {
-      const { data: projectData } = await getProjectData(id);
+      const { data: projectData } = await projectService.getProjectData(id);
 
-      const { data: projectCurrencyAbi } = await getProjectCurrencyAbiData();
+      const { data: projectCurrencyAbi } = await projectService.getProjectCurrencyAbiData();
       setProjectCurrencyAbi(projectCurrencyAbi);
 
       if (projectData.withWhitelist) {

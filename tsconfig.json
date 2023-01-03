@@ -23,6 +23,8 @@
     "noEmit": true,
     "baseUrl": ".",
     "paths": {
+      "@api": ["src/api"],
+      "@api/*": ["src/api/*"],
       "@assets": ["src/assets"],
       "@assets/*": ["src/assets/*"],
       "@services": ["src/services"],

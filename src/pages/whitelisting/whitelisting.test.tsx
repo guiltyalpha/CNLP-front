@@ -4,7 +4,7 @@ import { ThemeProvider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 import { useLocation } from "react-router-dom";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider } from "@context";
 import { server } from "../../mock/server";
 
 import { App } from "../../App";
@@ -43,19 +43,17 @@ describe("Whitelisting tests", () => {
 
   test("Whitelist page rendered", async () => {
     render(
-      <ApiProvider>
-        <WagmiProvider>
-          <AppProvider>
-            <AnalyticsProvider>
-              <ThemeProvider theme={ theme }>
-                <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
-                  <App/>
-                </MemoryRouter>
-              </ThemeProvider>
-            </AnalyticsProvider>
-          </AppProvider>
-        </WagmiProvider>
-      </ApiProvider>
+      <WagmiProvider>
+        <AppProvider>
+          <AnalyticsProvider>
+            <ThemeProvider theme={ theme }>
+              <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
+                <App/>
+              </MemoryRouter>
+            </ThemeProvider>
+          </AnalyticsProvider>
+        </AppProvider>
+      </WagmiProvider>
     );
 
     const whitelistTitle = await screen.findByText("Whitelist 1 whitelist");
@@ -64,19 +62,17 @@ describe("Whitelisting tests", () => {
 
   test("Whitelist form fields is empty by default", async () => {
     render(
-      <ApiProvider>
-        <WagmiProvider>
-          <AppProvider>
-            <AnalyticsProvider>
-              <ThemeProvider theme={ theme }>
-                <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
-                  <App/>
-                </MemoryRouter>
-              </ThemeProvider>
-            </AnalyticsProvider>
-          </AppProvider>
-        </WagmiProvider>
-      </ApiProvider>
+      <WagmiProvider>
+        <AppProvider>
+          <AnalyticsProvider>
+            <ThemeProvider theme={ theme }>
+              <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
+                <App/>
+              </MemoryRouter>
+            </ThemeProvider>
+          </AnalyticsProvider>
+        </AppProvider>
+      </WagmiProvider>
     );
 
     const nameField = await screen.findByPlaceholderText("Your name");

@@ -1,15 +1,14 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
-import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
 
-import { ApiContext } from "@context";
 import { IAccount } from "@models";
 import { Icon, Button, Input } from "@components";
 import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 import st from "../../sign-up.module.css";
 
@@ -25,7 +24,6 @@ export const ReferralCodeStep = ({
   accountInfo,
 }: Props) => {
   const navigate = useNavigate();
-  const putInvestor = useContextSelector(ApiContext, state => state.putInvestor);
 
   const initialValues: FormFields = {
     referralCode: "",
@@ -54,10 +52,6 @@ export const ReferralCodeStep = ({
   }, [accountInfo]);
 
   async function sendForm(values: FormFields) {
-    if(!putInvestor) {
-      return;
-    }
-
     if(values.referralCode === "") {
       navigate("/account");
 
@@ -65,7 +59,7 @@ export const ReferralCodeStep = ({
     }
 
     try {
-      await putInvestor({
+      await accountService.putInvestor({
         referralCode: values.referralCode
       });
 

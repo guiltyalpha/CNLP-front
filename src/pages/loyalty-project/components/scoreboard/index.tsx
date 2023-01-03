@@ -7,7 +7,8 @@ import classnames from "classnames";
 import { HelperService, LoggerService } from "@services";
 import { ITableColumn, IScore, IUserInfo } from "@models";
 import { Table, Icon, Loader } from "@components";
-import { ApiContext, AppContext } from "@context";
+import { AppContext } from "@context";
+import { loyaltyService } from "@api";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
@@ -17,8 +18,6 @@ import st from "./scorebord.module.css";
 
 export const Scoreboard = () => {
   const { id } = useParams();
-
-  const getLoyaltyScoreboard = useContextSelector(ApiContext, state => state.getLoyaltyScoreboard);
 
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
@@ -84,13 +83,13 @@ export const Scoreboard = () => {
   ];
 
   const getScores = async() => {
-    if(!getLoyaltyScoreboard || !id) {
+    if(!id) {
       return;
     }
 
     try {
       setIsLoaded(false);
-      const { data: scoreboardData } = await getLoyaltyScoreboard(id);
+      const { data: scoreboardData } = await loyaltyService.getLoyaltyScoreboard(id);
       setScores(scoreboardData.scoreboard);
       setUserInfo(scoreboardData.userInfo);
     } catch (error) {

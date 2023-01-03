@@ -7,8 +7,9 @@ import * as yup from "yup";
 
 import { Icon, TimeStatus, Input, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
-import { AppContext, ApiContext } from "@context";
+import { AppContext } from "@context";
 import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -53,8 +54,6 @@ export const SuggestionsMinTask = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -107,13 +106,9 @@ export const SuggestionsMinTask = ({
   }, [data]);
 
   const sendForm = async () => {
-    if(!postLoyaltyTaskCompleted) {
-      return;
-    }
-
     try {
       setIsLoaded(false);
-      const { data: suggestionData } = await postLoyaltyTaskCompleted(data.id, {
+      const { data: suggestionData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {
         email: formik.values.email
       });
 

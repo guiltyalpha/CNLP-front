@@ -28,7 +28,7 @@ export const Launcher = () => {
             style="colorfull"
             href="/launcher"
             target="_self"
-          >View Presales</Button>
+          ><div>View Presales</div></Button>
         </div>
       </div>
     </Box>

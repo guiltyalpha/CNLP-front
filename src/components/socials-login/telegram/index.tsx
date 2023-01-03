@@ -1,10 +1,9 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
-import { useContextSelector } from "use-context-selector";
 
-import { ApiContext } from "@context";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 type Props = {
   className?: string
@@ -25,7 +24,6 @@ export const TelegramLogin = ({
 }: Props) => {
   const popup = useRef<Window | null>(null);
 
-  const telegramLogin = useContextSelector(ApiContext, state => state.telegramLogin);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const onMessage = function (event: any) {
@@ -96,10 +94,6 @@ export const TelegramLogin = ({
   };
 
   const connectTelegram = async () => {
-    if(!telegramLogin) {
-      return;
-    }
-
     if(clickInitFn) {
       clickInitFn();
     }
@@ -108,7 +102,7 @@ export const TelegramLogin = ({
     popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
 
     try {
-      const { data: telegramData } = await telegramLogin();
+      const { data: telegramData } = await accountService.telegramLogin();
       const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
 
       if(popup.current) {

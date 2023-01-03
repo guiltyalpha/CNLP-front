@@ -1,4 +1,5 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
+import { DateTime } from "luxon";
 
 export class ApiService {
   private axiosInstance: AxiosInstance;
@@ -9,6 +10,29 @@ export class ApiService {
       headers: {
         "Content-Type": "application/json",
       }
+    });
+
+    this.axiosInstance.interceptors.request.use((config) => {
+      const auD = localStorage.getItem("auD-t");
+      const token = localStorage.getItem("au-t");
+
+      if(!auD || !token) {
+        return config;
+      }
+
+      const now = DateTime.now().toUnixInteger();
+
+      if(config && config.headers) {
+        if(+auD > now) {
+          config.headers.authorization = `Bearer ${ token }`;
+        } else {
+          if(config.headers.authorization) {
+            delete (config.headers.authorization as any).authorization;
+          }
+        }
+      }
+
+      return config;
     });
 
     this.axiosInstance.interceptors.response.use(
@@ -27,14 +51,6 @@ export class ApiService {
         throw error;
       }
     );
-  }
-
-  updateBearer(token: string) {
-    (this.axiosInstance.defaults.headers as any).authorization = `Bearer ${token}`;
-  }
-
-  removeBearer() {
-    delete (this.axiosInstance.defaults.headers as any).authorization;
   }
 
   get<T>(uri: string): Promise<AxiosResponse<T>> {
