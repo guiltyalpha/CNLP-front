@@ -11,3 +11,5 @@ export const bunnerData: IBunnerData = {
   linkTo: "/events/twitterspace2",
   image: image,
 };
+
+export const bunnerDayEnd = "2023-01-06";

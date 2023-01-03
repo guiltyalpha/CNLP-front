@@ -39,6 +39,10 @@ import {
   WalletsPopup,
 } from "@components";
 
+import {
+  bunnerDayEnd,
+} from "@models";
+
 import st from "./app.module.css";
 
 export const App = () => {
@@ -71,8 +75,8 @@ export const App = () => {
     };
   }, []);
 
-  const dayX = useMemo(() => {
-    const endDateTimestamp = DateTime.fromISO("2022-12-23");
+  const isShowBunner = useMemo(() => {
+    const endDateTimestamp = DateTime.fromISO(bunnerDayEnd);
     const today = DateTime.now();
     const dayDifference = Math.ceil(endDateTimestamp.diff(today, "days").days);
 
@@ -282,7 +286,7 @@ export const App = () => {
         <Loader />
       ) : (
         <div className={ st.wrapper }>
-          { !isBunnerClosed && dayX && <Banner /> }
+          { !isBunnerClosed && isShowBunner && <Banner /> }
           <WalletsPopup />
 
           <Header />
