@@ -18,11 +18,11 @@ export const Settings = () => {
       tab: "Personal info",
       title: "Personal info",
     },
-    {
-      id: 2,
-      tab: "Security",
-      title: "Security",
-    },
+    // {
+    //   id: 2,
+    //   tab: "Security",
+    //   title: "Security",
+    // },
     {
       id: 3,
       tab: "Delete",
