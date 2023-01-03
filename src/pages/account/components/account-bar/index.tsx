@@ -23,98 +23,122 @@ export const AccountBar = ({
   const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
 
   return (
-    <section className={ st.wrapper }>
-      <Box mb={ 2 }>
-        <User
-          name={ accountInfo?.username }
-          lvl="Shiller, 6 level"
-          image={ accountInfo?.image }
-        />
-      </Box>
-
-      <Box mb={ 2 }>
-        <Wallet />
-      </Box>
-
+    <>
       <Box
-        className={ st.buttons }
-        mb={ 2 }
+        className={ st.wrapper }
+        mb={ 1.5 }
       >
-        <button
-          className={ classnames(st.button, { [st.active]: activeState === "Main Activity" }) }
-          onClick={ () => setActiveState("Main Activity") }
+        <Box mb={ 2 }>
+          <User
+            name={ accountInfo?.username }
+            lvl="Shiller, 6 level"
+            image={ accountInfo?.image }
+          />
+        </Box>
+
+        <Box mb={ 2 }>
+          <Wallet />
+        </Box>
+
+        <Box
+          className={ st.buttons }
+          mb={ 2 }
         >
+          <button
+            className={ classnames(st.button, { [st.active]: activeState === "Main Activity" }) }
+            onClick={ () => setActiveState("Main Activity") }
+          >
+            <Icon
+              name="account-info"
+              size="24"
+            />
+
+            <Box
+              component="p"
+              className="c-font-12-16"
+              mt={ .75 }
+            >Main Activity</Box>
+          </button>
+
+          <button className={ st.button }>
+            <Icon
+              name="account-marketplace"
+              size="24"
+            />
+
+            <Box
+              component="p"
+              className="c-font-12-16"
+              mt={ .75 }
+            >AlphaStore</Box>
+          </button>
+
+          <button
+            className={ classnames(st.button, { [st.active]: activeState === "Settings" }) }
+            onClick={ () => setActiveState("Settings") }
+          >
+            <Icon
+              name="account-settings"
+              size="24"
+            />
+
+            <Box
+              component="p"
+              className="c-font-12-16"
+              mt={ .75 }
+            >Settings</Box>
+          </button>
+
+          <button
+            className={ st.button }
+            onClick={ disconnectAccount }
+          >
+            <Icon
+              name="account-logout"
+              size="24"
+            />
+
+            <Box
+              component="p"
+              className="c-font-12-16"
+              mt={ .75 }
+            >Log Out</Box>
+          </button>
+        </Box>
+
+        <footer className={ st.footer }>
           <Icon
-            name="account-info"
-            size="24"
+            name="loyalty-email"
+            size="18"
           />
 
-          <Box
-            component="p"
-            className="c-font-12-16"
-            mt={ .75 }
-          >Main Activity</Box>
-        </button>
-
-        <button className={ st.button }>
-          <Icon
-            name="account-marketplace"
-            size="24"
-          />
-
-          <Box
-            component="p"
-            className="c-font-12-16"
-            mt={ .75 }
-          >AlphaStore</Box>
-        </button>
-
-        <button
-          className={ classnames(st.button, { [st.active]: activeState === "Settings" }) }
-          onClick={ () => setActiveState("Settings") }
-        >
-          <Icon
-            name="account-settings"
-            size="24"
-          />
-
-          <Box
-            component="p"
-            className="c-font-12-16"
-            mt={ .75 }
-          >Settings</Box>
-        </button>
-
-        <button
-          className={ st.button }
-          onClick={ disconnectAccount }
-        >
-          <Icon
-            name="account-logout"
-            size="24"
-          />
-
-          <Box
-            component="p"
-            className="c-font-12-16"
-            mt={ .75 }
-          >Log Out</Box>
-        </button>
+          <Button
+            className={ st["footer-button"] }
+            style="link"
+          >
+            Contact Support
+          </Button>
+        </footer>
       </Box>
 
-      <footer className={ st.footer }>
-        <Icon
-          name="account-headset"
-          size="24"
-        />
+      <Button
+        className={ st.btn }
+        style="colorfull"
+        type="button"
+      >
+        <div>
+          <Icon
+            style={ { transform: "rotate(45deg)" } }
+            name="menu-close"
+            size="20"
+          />
 
-        <Button
-          className={ st["footer-button"] }
-          style="link"
-        >
-          Contact Support
-        </Button>
-      </footer>
-    </section>
+          <Box
+            component="p"
+            ml={ 1.5 }
+          >Add new referrals</Box>
+        </div>
+      </Button>
+    </>
   );
 };

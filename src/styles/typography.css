@@ -108,6 +108,11 @@
   font-weight: 700;
 }
 
+.c-font-8-8 {
+  font-size: 8px;
+  line-height: 8px;
+}
+
 .c-font-10-10 {
   font-size: 10px;
   line-height: 10px;
@@ -176,6 +181,11 @@
 .c-font-13-28 {
   font-size: 13px;
   line-height: 28px;
+}
+
+.c-font-14-14 {
+  font-size: 14px;
+  line-height: 14px;
 }
 
 .c-font-14-15 {

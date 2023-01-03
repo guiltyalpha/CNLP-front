@@ -1149,7 +1149,43 @@ export const Icons = () => {
             <path d="M20.5 7.96616L12 2.96631L3.5 7.96616V17.9662L12 22.9663L20.5 17.9662V7.96616Z" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M12 11.4663V16.4663" stroke="currentColor" strokeWidth="1.5"/>
             <path d="M16 9.46631V16.4663" stroke="currentColor" strokeWidth="1.5"/>
-            <path d="M8 13.4663V16.4663" stroke="currentColor" strokeWidth="1.5"/></symbol>
+            <path d="M8 13.4663V16.4663" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
+
+          <symbol
+            id="loyalty-add-user"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path d="M9.5 10.9663C11.433 10.9663 13 9.39931 13 7.46631C13 5.53331 11.433 3.96631 9.5 3.96631C7.567 3.96631 6 5.53331 6 7.46631C6 9.39931 7.567 10.9663 9.5 10.9663Z" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M18.5 15V22" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M15 18.4663L22 18.4664" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M13 14.9663H9.4C7.1598 14.9663 6.0397 14.9663 5.18405 15.4023C4.43139 15.7858 3.81947 16.3977 3.43598 17.1504C3 18.006 3 19.1261 3 21.3663V21.9663H13" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
+
+          <symbol
+            id="loyalty-curve"
+            viewBox="0 0 46 64"
+            fill="none"
+          >
+            <path fillRule="evenodd" clipRule="evenodd" d="M46 59.6661C41.7946 61.7984 37.0377 63 32 63C14.8792 63 1 49.1208 1 32C1 14.8792 14.8792 1 32 1C37.0377 1 41.7946 2.20163 46 4.3339V3.21693C41.7712 1.15623 37.0206 0 32 0C14.3269 0 0 14.3269 0 32C0 49.6731 14.3269 64 32 64C37.0206 64 41.7712 62.8438 46 60.7831V59.6661Z" fill="url(#paint0_linear_7941_111488)"/>
+
+            <defs>
+              <linearGradient id="paint0_linear_7941_111488" x1="46" y1="29.3333" x2="8.22008e-09" y2="29.3333" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#D0E356"/>
+                <stop offset="1" stopColor="#87F696"/>
+              </linearGradient>
+            </defs>
+          </symbol>
+
+          <symbol
+            id="loyalty-email"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path d="M12 5.46631H22V20.4663H2V12.9663V5.46631H12Z" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M2 5.46631L12 12.9663L22 5.46631" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
         </defs>
       </svg>
     </div>

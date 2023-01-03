@@ -4,6 +4,10 @@
   flex-direction: column;
 }
 
+.progress:last-child {
+  margin-bottom: 0;
+}
+
 .progress-wrapper {
   position: relative;
   width: 100%;

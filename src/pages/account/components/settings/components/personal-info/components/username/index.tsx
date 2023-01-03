@@ -1,9 +1,13 @@
+import { useState } from "react";
 import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
 
-import { Icon, Button, Input } from "@components";
+import { Button, Input } from "@components";
 import { LoggerService } from "@services";
+import { accountService } from "@api";
+import { AppContext } from "@context";
 
 import st from "./username.module.css";
 
@@ -12,6 +16,10 @@ interface FormFields {
 }
 
 export const Username = () => {
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const initialValues: FormFields = {
     username: "",
   };
@@ -27,26 +35,40 @@ export const Username = () => {
     onSubmit: sendForm,
   });
 
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 400 && response.code === 1) {
+      formik.setErrors({ username: "Username is already in use!" });
+
+      return;
+    }
+
+    LoggerService.error("Data fetching error", error);
+  };
+
   async function sendForm(values: FormFields) {
-    // if(!putInvestor) {
-    //   return;
-    // }
+    if(values.username === "" || !setAccountInfo || !accountInfo) {
+      return;
+    }
 
-    // if(values.referralCode === "") {
-    //   navigate("/account");
+    setIsLoaded(false);
 
-    //   return;
-    // }
+    try {
+      await accountService.putInvestor({
+        username: values.username
+      });
 
-    // try {
-    //   await putInvestor({
-    //     referralCode: values.referralCode
-    //   });
-
-    //   navigate("/account");
-    // } catch (err: any) {
-    //   LoggerService.error("Data fetching error", err);
-    // }
+      setAccountInfo({
+        ...accountInfo,
+        username: values.username,
+      });
+      formik.resetForm();
+    } catch (error: any) {
+      handleError(error);
+    } finally {
+      setIsLoaded(true);
+    }
   }
 
   return (
@@ -92,7 +114,8 @@ export const Username = () => {
             type="submit"
             style="task"
             size="medium"
-            disabled={ Boolean(formik.errors.username) || formik.values.username === "" }
+            loading={ !isLoaded }
+            disabled={ Boolean(formik.errors.username) || formik.values.username === "" || !isLoaded }
           >Save</Button>
         </form>
       </div>
