@@ -61,8 +61,8 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
       integrations: [new BrowserTracing()],
       environment: process.env.REACT_APP_ENVIRONMENT,
       tracesSampleRate: 1.0,
-      ignoreErrors: ["ResizeObserver loop limit exceeded"],
       release: "0.1.0",
+      ignoreErrors: ["ResizeObserver loop limit exceeded"],
     });
   }
 }

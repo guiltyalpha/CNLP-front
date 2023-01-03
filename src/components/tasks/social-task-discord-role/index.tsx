@@ -51,12 +51,9 @@ export const SocialTaskDiscordRole = ({
   setLocalPoints,
 }: Props) => {
   const postLoyaltyTaskCompleted = useContextSelector(ApiContext, state => state.postLoyaltyTaskCompleted);
-  const discordLogin = useContextSelector(ApiContext, state => state.discordLogin);
-  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
 
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
-  const isTaskLoginClick = useRef<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
@@ -65,8 +62,8 @@ export const SocialTaskDiscordRole = ({
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo (() => {
-    if(!isWalletConnected) {
-      return "Login via Wallet to start task";
+    if(!accountInfo?.connected) {
+      return "Login to start task";
     }
 
     if(projectSoonStatus) {
@@ -74,7 +71,7 @@ export const SocialTaskDiscordRole = ({
     }
 
     return "";
-  }, [isWalletConnected, projectSoonStatus]);
+  }, [accountInfo, projectSoonStatus]);
 
   const status: TStatus = useMemo(() => {
     if(isDone) {
@@ -155,12 +152,6 @@ export const SocialTaskDiscordRole = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Connect") {
-      loginDiscord();
-
-      return;
-    }
-
     confirmFlow();
   };
 
@@ -170,12 +161,6 @@ export const SocialTaskDiscordRole = ({
     if(response.status === 420) {
       setIsError(true);
       setErrorMessage("Authorization error");
-      localStorage.removeItem("discordCode");
-      const event = new StorageEvent("storage", {
-        key: "discordCode",
-        newValue: null
-      });
-      window.dispatchEvent( event );
       setActiveStatus(1);
     }
 
@@ -183,48 +168,6 @@ export const SocialTaskDiscordRole = ({
       setIsError(true);
       setErrorMessage("Discord task not completed");
       setActiveStatus(2);
-    }
-  };
-
-  const loginDiscord = async () => {
-    if(!discordLogin) {
-      return;
-    }
-
-    try {
-      const win = window.open("", "discord-auth", "height=700,width=500");
-      const { data } = await discordLogin();
-
-      isTaskLoginClick.current = true;
-
-      if(win) {
-        win.location = data.authorizationUrl;
-      }
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
-    }
-  };
-
-  const tokenDiscord = async(code: string) => {
-    if(!discordToken) {
-      return;
-    }
-
-    try {
-      await discordToken(code);
-
-      isTaskLoginClick.current = false;
-
-      localStorage.setItem("discordCode", "true");
-
-      const event = new StorageEvent("storage", {
-        key: "discordCode",
-        newValue: "true"
-      });
-
-      window.dispatchEvent( event );
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
     }
   };
 
@@ -274,32 +217,6 @@ export const SocialTaskDiscordRole = ({
     }
   };
 
-  const handleStorageChange = (e: any) => {
-    if(e.key !== "discordCode") {
-      return;
-    }
-
-    const { newValue: code } = e;
-
-    if(code === null) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if(code && code !== "true" && isTaskLoginClick.current) {
-      tokenDiscord(code);
-
-      return;
-    }
-
-    if(code && code === "true" && data.status === "active") {
-      if(data.type === "roleDiscord") {
-        setActiveStatus(2);
-      }
-    }
-  };
-
   const handleTaskExpired = () => {
     const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
@@ -328,20 +245,8 @@ export const SocialTaskDiscordRole = ({
 
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(3);
-    } else {
-      if(data.type === "roleDiscord") {
-        setActiveStatus(localStorage.getItem("discordCode") ? 2 : 1);
-      }
     }
   }, [data]);
-
-  useEffect(() => {
-    window.addEventListener("storage", handleStorageChange);
-
-    return () => {
-      window.removeEventListener("storage", handleStorageChange);
-    };
-  }, []);
 
   return (
     <>
@@ -450,7 +355,7 @@ export const SocialTaskDiscordRole = ({
                 ) }
               </Box>
 
-              { status === "active" && (
+              { accountInfo?.connected && accountInfo?.connectedAccounts.discord && status === "active" && (
                 <Button
                   className={ st.button }
                   style="task"

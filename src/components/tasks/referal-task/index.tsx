@@ -47,14 +47,14 @@ export const ReferalTask = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
   const tooltipStatus = useMemo (() => {
-    if(!isWalletConnected) {
+    if(!accountInfo?.connected) {
       return "Login via Wallet to start task";
     }
 
@@ -63,7 +63,7 @@ export const ReferalTask = ({
     }
 
     return "";
-  }, [isWalletConnected, projectSoonStatus]);
+  }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
     if(data.status === "done") {

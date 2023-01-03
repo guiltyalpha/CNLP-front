@@ -25,7 +25,7 @@ export const LoyaltyProject = () => {
   const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
 
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
@@ -100,7 +100,7 @@ export const LoyaltyProject = () => {
 
   useEffect(() => {
     getProjectData();
-  }, [isWalletConnected]);
+  }, [accountInfo]);
 
   useEffect(() => {
     return () => {

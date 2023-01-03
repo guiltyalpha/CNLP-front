@@ -1,0 +1,51 @@
+.content {
+  max-width: 490px;
+}
+
+.text {
+  max-width: 328px;
+}
+
+.button {
+  width: 100%;
+  max-width: 328px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.butt {
+  min-width: 146px !important;
+  padding: 13px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button-twitter svg {
+  color: #1d9bf0;
+}
+
+.button-discord svg {
+  color: #5562ea;
+}
+
+.button-telegram svg {
+  color: #08c;
+}
+
+.soc-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.soc {
+  flex: 1;
+  padding: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+}

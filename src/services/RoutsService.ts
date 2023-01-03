@@ -11,6 +11,9 @@ export const pageName = (pathName: string | null) => {
     "/launcher": "Launcher",
     "/loyalty": "Loyalty",
     "/online-meetup": "Online meetup",
+    "/account": "Account",
+    "/login": "Login",
+    "/sign-up": "Sign Up",
   };
 
   if(pages[pathName]) {

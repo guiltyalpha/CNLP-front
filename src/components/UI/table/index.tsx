@@ -12,7 +12,7 @@ const HeaderRoot = React.forwardRef(function HeaderRoot(
     className?: string
     columns: ITableColumn<any>[]
     mobile: number
-    type: "primary" | "secondary"
+    type: "primary" | "secondary" | "third"
   },
   ref: React.ForwardedRef<any>,
 ) {
@@ -42,7 +42,7 @@ const BodyRoot = React.forwardRef(function BodyRoot(
     items: any[]
     emptyTitle?: string
     mobile: number
-    type: "primary" | "secondary"
+    type: "primary" | "secondary" | "third"
     loaded: boolean
     maxHeight?: number
   },
@@ -199,7 +199,7 @@ interface ITable {
   emptyTitle?: string
   mobile: number
   loaded?: boolean
-  type: "primary" | "secondary"
+  type: "primary" | "secondary" | "third"
   maxHeight?: number
 }
 

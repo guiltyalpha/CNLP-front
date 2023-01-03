@@ -12,5 +12,8 @@ export { Launcher } from "./launcher";
 export { AboutUs } from "./about-us";
 export { Project } from "./project";
 export { Loyalty } from "./loyalty";
+export { Account } from "./account";
+export { SignUp } from "./sign-up";
 export { Event } from "./event";
+export { Login } from "./login";
 export { Home } from "./home";

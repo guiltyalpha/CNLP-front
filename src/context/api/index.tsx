@@ -25,6 +25,9 @@ import {
   ILoyaltyProjects,
   ILoyaltyProject,
   TelegramUser,
+  IPutInvestor,
+  TSocialAuthType,
+  TSocialDataType,
 } from "@models";
 
 export const ApiContext = createContext<Partial<IApiContext>>({});
@@ -35,9 +38,6 @@ export interface IApiContext {
   apiAnalytics: ApiService | null
 
   getNetworksData: () => Promise<AxiosResponse<INetwork[]>>
-
-  getAuthNonceData: (wallet: string) => Promise<AxiosResponse<INonce>>
-  postAuthSignatureData: (wallet: string, data: ISignature) => Promise<AxiosResponse<IToken>>
 
   getDashboardAllocationsData: (wallet: string, network: string) => Promise<AxiosResponse<IAllocationsData>>
   getDashboardApplicationsData: (wallet: string) => Promise<any>
@@ -57,18 +57,17 @@ export interface IApiContext {
   postLoyaltyTaskCompleted: (id: number, data: any) => Promise<AxiosResponse<any>>
   getLoyaltyScoreboard: (id: string) => Promise<AxiosResponse<any>>
 
+  getAccountUserInfo: () => Promise<AxiosResponse<any>>
+  socialEntry: (type: TSocialAuthType, data: TSocialDataType) => Promise<AxiosResponse<any>>
+  getSocialEntry: (type: TSocialAuthType) => Promise<AxiosResponse<any>>
+  putInvestor: (data: IPutInvestor) => Promise<AxiosResponse<any>>
   twitterLogin: () => Promise<AxiosResponse<any>>
-  twitterToken: (data: {
-    oauthVerifier: string
-    oauthRequestToken: string
-    oauthRequestTokenSecret: string
-  }) => Promise<AxiosResponse<any>>
-
+  twitterToken: (data: any) => Promise<AxiosResponse<any>>
   discordLogin: () => Promise<AxiosResponse<any>>
-  discordToken: (code: string) => Promise<AxiosResponse<any>>
-
+  discordToken: (data: any) => Promise<AxiosResponse<any>>
   telegramLogin: () => Promise<AxiosResponse<any>>
   telegramValidateUserData: (data: TelegramUser) => Promise<AxiosResponse<any>>
+  socDisconnect: (type: TSocialAuthType) => Promise<AxiosResponse<any>>
 
   getHomeProjectsData: () => Promise<AxiosResponse<IProjects[]>>
   getHomeHeroSectionData: () => Promise<AxiosResponse<IHomeHeroSectionData[]>>
@@ -88,6 +87,7 @@ export interface IApiContext {
   whitelistingRestoreCompletedTask: (list: ITaskData[], name: string) => ITaskData[]
 
   updateBearer: (token: string) => void
+  removeBearer: () => void
 }
 
 export const ApiProvider = ({ children }: any) => {
@@ -110,23 +110,6 @@ export const ApiProvider = ({ children }: any) => {
   const getNetworksData = (): Promise<AxiosResponse<INetwork[]>> => {
     if(apiHost) {
       return apiHost.get<INetwork[]>("networks");
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  // Auth
-  const getAuthNonceData = (wallet: string): Promise<AxiosResponse<INonce>> => {
-    if(apiHost) {
-      return apiHost.get<INonce>(`/auth/${wallet}/nonce`);
-    }
-
-    return Promise.reject({ message: "Invalid api address" });
-  };
-
-  const postAuthSignatureData = (wallet: string, data: ISignature): Promise<AxiosResponse<IToken>> => {
-    if(apiHost) {
-      return apiHost.post<IToken>(`/auth/${wallet}/signature`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -227,7 +210,7 @@ export const ApiProvider = ({ children }: any) => {
 
   const postLoyaltyTaskCompleted = (id: number, data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post(`loyalty/loyalty-tasks/${id}/completed`, data);
+      return apiHost.post(`loyalty-tasks/${id}/completed`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -236,6 +219,39 @@ export const ApiProvider = ({ children }: any) => {
   const getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.get(`loyalty-project/${id}/scoreboard`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // account
+  const getAccountUserInfo = (): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get("investor");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const socialEntry = (type: TSocialAuthType, data: any): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`entry/${ type }`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const getSocialEntry = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.get(`entry/${ type }`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  const putInvestor = (data: IPutInvestor): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.put("investor", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -250,11 +266,7 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const twitterToken = (data: {
-    oauthVerifier: string
-    oauthRequestToken: string
-    oauthRequestTokenSecret: string
-  }): Promise<AxiosResponse<any>> => {
+  const twitterToken = (data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post("twitter/token", data);
     }
@@ -271,9 +283,9 @@ export const ApiProvider = ({ children }: any) => {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  const discordToken = (code: string): Promise<AxiosResponse<any>> => {
+  const discordToken = (data: any): Promise<AxiosResponse<any>> => {
     if(apiHost) {
-      return apiHost.post("discord/token", { code });
+      return apiHost.post("discord/token", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -291,6 +303,15 @@ export const ApiProvider = ({ children }: any) => {
   const telegramValidateUserData = (data: TelegramUser): Promise<AxiosResponse<any>> => {
     if(apiHost) {
       return apiHost.post("telegram/validate", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  // disconnect
+  const socDisconnect = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
+    if(apiHost) {
+      return apiHost.post(`${ type }/disconnect`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -438,15 +459,26 @@ export const ApiProvider = ({ children }: any) => {
     }
   };
 
+  const removeBearer = () => {
+    if(apiHost) {
+      apiHost.removeBearer();
+    }
+
+    if(apiShortener) {
+      apiShortener.removeBearer();
+    }
+
+    if(apiAnalytics) {
+      apiAnalytics.removeBearer();
+    }
+  };
+
   const value = {
     apiHost,
     apiShortener,
     apiAnalytics,
 
     getNetworksData,
-
-    getAuthNonceData,
-    postAuthSignatureData,
 
     getDashboardAllocationsData,
     getDashboardApplicationsData,
@@ -466,14 +498,17 @@ export const ApiProvider = ({ children }: any) => {
     postLoyaltyTaskCompleted,
     getLoyaltyScoreboard,
 
+    socialEntry,
+    getSocialEntry,
+    putInvestor,
     twitterLogin,
     twitterToken,
-
     discordLogin,
     discordToken,
-
     telegramLogin,
     telegramValidateUserData,
+    socDisconnect,
+    getAccountUserInfo,
 
     getHomeProjectsData,
     getHomeHeroSectionData,
@@ -493,6 +528,7 @@ export const ApiProvider = ({ children }: any) => {
     whitelistingRestoreCompletedTask,
 
     updateBearer,
+    removeBearer,
   };
 
   return (

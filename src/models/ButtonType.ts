@@ -1,4 +1,4 @@
-export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store";
+export type IButtonType = "primary" | "colorfull" | "colorfull-error" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store" | "icon";
 
 export const BtnSizes: any = {
   small: {
@@ -15,7 +15,7 @@ export const BtnSizes: any = {
     padding: "8px 12px",
     minWidth: "auto",
     whiteSpace: "nowrap"
-  }
+  },
 };
 
 export const BtnTypes: any = {
@@ -67,6 +67,34 @@ export const BtnTypes: any = {
     },
     "&:disabled": {
       background: "var(--button-primary-disabled-background-color)",
+      cursor: "not-allowed",
+    },
+  },
+  "colorfull-error": {
+    color: "#fc5b3f",
+    background: "rgb(0 0 0 / 20%)",
+    borderColor: "#fc5b3f",
+    fontSize: "16px",
+    lineHeight: "22px",
+    ":hover": {
+      background: "rgba(252, 91, 63, 0.05)",
+    },
+    ":active": {
+      background: "rgba(252, 91, 63, 0.1)",
+    },
+    ":visited": {
+      background: "rgba(252, 91, 63, 0.1)",
+    },
+    ":focus": {
+      background: "rgba(252, 91, 63, 0.05)",
+    },
+    ":focus-visible": {
+      outline: "2px solid #fc5b3f",
+      background: "rgba(252, 91, 63, 0.05)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": {
+      background: "rgba(255, 255, 255, 0.1)",
       cursor: "not-allowed",
     },
   },
@@ -246,7 +274,6 @@ export const BtnTypes: any = {
     },
   },
   task: {
-    padding: "8px 12px",
     color: "var(--button-task-text-color)",
     background: "var(--button-task-background-color)",
     ":hover": {
@@ -276,6 +303,18 @@ export const BtnTypes: any = {
     color: "transparent",
     background: "transparent",
     border: "none",
+    ":focus-visible": {
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
+    },
+  },
+  icon: {
+    padding: "0",
+    background: "transparent",
+    lineHeight: "1",
+    border: "none",
+    display: "flex",
+    alignItems: "center",
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",

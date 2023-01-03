@@ -199,6 +199,10 @@
   opacity: .7;
 }
 
+.c-inline-block {
+  display: inline-block;
+}
+
 .background-other {
   flex: 1;
   display: flex;

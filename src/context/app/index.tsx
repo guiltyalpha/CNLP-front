@@ -1,10 +1,17 @@
 import { useEffect, useState, useRef } from "react";
 import { createContext, useContextSelector } from "use-context-selector";
-import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
+import { useConnect, useAccount, useDisconnect } from "wagmi";
 import Countdown from "react-countdown";
 import { DateTime } from "luxon";
 
-import { TThemne, TWallet, IWaleltPopup } from "@models";
+import {
+  TThemne,
+  TWallet,
+  IWaleltPopup,
+  IAccount,
+  TSocialAuthType,
+  TSocialDataType,
+} from "@models";
 import { LoggerService } from "@services";
 import { ApiContext } from "@context";
 
@@ -17,10 +24,10 @@ export interface IAppContext {
   isWalletPopupOpen: IWaleltPopup
   isWalletConnected: boolean
   isWalletConnectLoading: boolean
-  isWalletHasSignMessage: boolean
-  isWalletVerifyClicked: boolean
-  isWalletVerifyError: boolean
   prevLocation: React.MutableRefObject<string | null>
+  accountInfo: IAccount
+  isAccountLoaded: boolean
+  isSocialAuthLoaded: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -28,71 +35,145 @@ export interface IAppContext {
   setIsWalletConnected: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
-  disconnectWallet: () => void
-  auth: () => Promise<void>
+  disconnectAccount: () => void
+  socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
+  socialConnect: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
+  setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
+  setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>
 }
 
 export const AppProvider = ({ children }: any) => {
   const prevLocation = useRef<string | null>(null);
-  const { connect, connectors, isError } = useConnect();
-  const { address, isConnected } = useAccount();
-  const { disconnect } = useDisconnect();
-  const { signMessageAsync } = useSignMessage();
-
-  const getAuthNonceData = useContextSelector(ApiContext, state => state.getAuthNonceData);
-  const postAuthSignatureData = useContextSelector(ApiContext, state => state.postAuthSignatureData);
-  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
 
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+  const [countDate, setCountDate] = useState<string>("");
+
+  const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
+  const socialEntry = useContextSelector(ApiContext, state => state.socialEntry);
+  const getAccountUserInfo = useContextSelector(ApiContext, state => state.getAccountUserInfo);
+  const twitterToken = useContextSelector(ApiContext, state => state.twitterToken);
+  const discordToken = useContextSelector(ApiContext, state => state.discordToken);
+  const telegramValidateUserData = useContextSelector(ApiContext, state => state.telegramValidateUserData);
+
+  const [accountInfo, setAccountInfo] = useState<IAccount>({
+    connected: false,
+    referralCode: null,
+    wallet: null,
+    connectedAccounts: {
+      discord: null,
+      telegram: null,
+      twitter: null,
+    }
+  });
+  const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
+
+  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
+  const removeBearer = useContextSelector(ApiContext, state => state.removeBearer);
+
+  const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!socialEntry || !getAccountUserInfo || !updateBearer) {
+      return;
+    }
+
+    try {
+      const { data: res } = await socialEntry(type, data);
+
+      updateBearer(res.accessToken);
+
+      const { data: userInfo } = await getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        entryUsername: res.entryUsername,
+        referralCode: res.referralCode,
+        authType: type,
+        ...userInfo,
+      } );
+
+      localStorage.setItem("au-t", res.accessToken);
+
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+    } catch (error) {
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
+  const socialConnect = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!twitterToken || !discordToken || !telegramValidateUserData) {
+      return;
+    }
+
+    let fn = twitterToken;
+
+    if(type == "discord") {
+      fn = discordToken;
+    }
+
+    if(type === "telegram") {
+      fn = telegramValidateUserData;
+    }
+
+    try {
+      const { data: res } = await fn(data);
+
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          discord: type === "discord" ? res.username : accountInfo.connectedAccounts.discord,
+          telegram: type === "telegram" ? res.username : accountInfo.connectedAccounts.telegram,
+          twitter: type === "twitter" ? res.username : accountInfo.connectedAccounts.twitter,
+        }
+      } );
+    } catch (error) {
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
+  const getUserInitialInfo = async () => {
+    const token = localStorage.getItem("au-t");
+
+    if(!updateBearer || !token || !getAccountUserInfo) {
+      return;
+    }
+
+    updateBearer(token);
+    setupCountDate();
+
+    try {
+      const { data } = await getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...data,
+      } );
+    } catch (error) {
+      LoggerService.error("Error during get user info", error);
+    } finally {
+      setIsAccountLoaded(true);
+    }
+  };
+
+
+
+  const { connect, connectors, isError } = useConnect();
+  const { address, isConnected } = useAccount();
+  const { disconnect } = useDisconnect();
+
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
     status: false,
     chainId: null
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-  const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
-  const [isWalletVerifyClicked, setIsWalletVerifyClicked] = useState<boolean>(false);
-  const [isWalletVerifyError, setIsWalletVerifyError] = useState<boolean>(false);
-  const [countDate, setCountDate] = useState<string>("");
-
-  const auth = async () => {
-    if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
-      return;
-    }
-
-    setIsWalletVerifyClicked(true);
-
-    try {
-      const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
-      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
-
-      const signature = await signMessageAsync({ message: message });
-
-      const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
-
-      updateBearer(authData.token);
-
-      localStorage.setItem("aw", address);
-      localStorage.setItem("au", authData.token);
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD", `${ auD }`);
-      const date = `${ DateTime.fromSeconds(auD) }`;
-      setCountDate(date);
-
-      setIsWalletHasSignMessage(false);
-      setIsWalletConnected(true);
-    } catch (error) {
-      setIsWalletVerifyError(true);
-      disconnectWallet();
-      LoggerService.error("Error during authorization", error);
-    } finally {
-      setIsWalletConnectLoading(false);
-      setIsWalletVerifyClicked(false);
-    }
-  };
 
   const connectWallet = (chainId: string | number | null, connector: TWallet) => {
     setIsWalletConnectLoading(true);
@@ -120,89 +201,85 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  const disconnectWallet = () => {
-    if(!updateBearer) {
+  const disconnectAccount = () => {
+    if(!updateBearer || !removeBearer) {
       return;
     }
 
     disconnect();
     localStorage.removeItem("aw");
-    localStorage.removeItem("au");
-    localStorage.removeItem("auD");
-    clearSocialData();
+    localStorage.removeItem("au-t");
+    localStorage.removeItem("auD-t");
+
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
-    setIsWalletHasSignMessage(false);
-    updateBearer("");
+    removeBearer();
     setCountDate("");
+    setAccountInfo({
+      connected: false,
+      referralCode: null,
+      wallet: null,
+      connectedAccounts: {
+        discord: null,
+        telegram: null,
+        twitter: null,
+      }
+    });
   };
 
-  const clearSocialData = () => {
-    localStorage.removeItem("twitterCode");
-    localStorage.removeItem("discordCode");
-    localStorage.removeItem("telegramCode");
+  const setupCountDate = () => {
+    const auD = localStorage.getItem("auD-t");
 
-    const twitterEvent = new StorageEvent("storage", {
-      key: "twitterCode",
-      newValue: null
-    });
-    window.dispatchEvent( twitterEvent );
-
-    const discordEvent = new StorageEvent("storage", {
-      key: "discordCode",
-      newValue: null
-    });
-    window.dispatchEvent( discordEvent );
-
-    const telegramEvent = new StorageEvent("telegramCode", {
-      key: "telegramCode",
-      newValue: null
-    });
-    window.dispatchEvent( telegramEvent );
+    if(auD) {
+      const date = `${ DateTime.fromSeconds(+auD) }`;
+      setCountDate(date);
+    }
   };
 
   useEffect(() => {
-    const auD = localStorage.getItem("auD");
+    const auD = localStorage.getItem("auD-t");
+    const token = localStorage.getItem("au-t");
 
-    if(auD) {
+    if(auD && token) {
       const now = DateTime.now().toUnixInteger();
 
-      if(+auD <= now) {
-        disconnectWallet();
+      if(+auD > now && updateBearer) {
+        getUserInitialInfo();
       } else {
-        const date = `${ DateTime.fromSeconds(+auD) }`;
-        setCountDate(date);
+        disconnect();
+        setIsAccountLoaded(true);
       }
+    } else {
+      setIsAccountLoaded(true);
     }
   }, []);
 
-  useEffect(() => {
-    if(!isConnected) {
-      disconnectWallet();
+  // useEffect(() => {
+  //   if(!isConnected) {
+  //     disconnectAccount();
 
-      return;
-    }
+  //     return;
+  //   }
 
-    const wallet = localStorage.getItem("aw");
-    const token = localStorage.getItem("au");
+  //   const wallet = localStorage.getItem("aw");
+  //   const token = localStorage.getItem("au-t");
 
-    if(((wallet !== null) && wallet !== address)
-      || ((wallet === null) && address)) {
-      clearSocialData();
+  //   if(((wallet !== null) && wallet !== address)
+  //     || ((wallet === null) && address)) {
+  //     clearSocialData();
 
-      setIsWalletConnected(false);
-      setIsWalletConnectLoading(false);
-      setIsWalletHasSignMessage(true);
+  //     setIsWalletConnected(false);
+  //     setIsWalletConnectLoading(false);
 
-      return;
-    }
+  //     return;
+  //   }
 
-    if(updateBearer && token && address) {
-      updateBearer(token);
-      setIsWalletConnected(true);
-      setIsWalletConnectLoading(false);
-    }
-  }, [isConnected, address]);
+  //   if(updateBearer && token && address) {
+  //     updateBearer(token);
+  //     setIsWalletConnected(true);
+  //     setIsWalletConnectLoading(false);
+  //   }
+  // }, [isConnected, address]);
 
   useEffect(() => {
     if(isError) {
@@ -217,10 +294,10 @@ export const AppProvider = ({ children }: any) => {
     isWalletPopupOpen,
     isWalletConnected,
     isWalletConnectLoading,
-    isWalletHasSignMessage,
-    isWalletVerifyClicked,
-    isWalletVerifyError,
     prevLocation,
+    accountInfo,
+    isAccountLoaded,
+    isSocialAuthLoaded,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -228,8 +305,11 @@ export const AppProvider = ({ children }: any) => {
     setIsWalletConnected,
     setIsWalletConnectLoading,
     connectWallet,
-    disconnectWallet,
-    auth,
+    disconnectAccount,
+    socialAuth,
+    socialConnect,
+    setIsSocialAuthLoaded,
+    setAccountInfo,
   };
 
   return (
@@ -243,7 +323,7 @@ export const AppProvider = ({ children }: any) => {
           date={ countDate }
           renderer={ () => null }
           onComplete={ () => {
-            disconnectWallet();
+            disconnectAccount();
           } }
         />
       ) }
