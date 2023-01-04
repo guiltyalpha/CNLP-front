@@ -414,7 +414,9 @@
 
   /* tasks additional btn colors */
   --tasks-discord-icon-color: #5865f2;
-  --tasks-twitter-icon-color: #08c;
+  --tasks-twitter-icon-color: #1d9bf0;
+  --tasks-telegram-icon-color: #24aaec;
+  --tasks-google-icon-color: #db4437;
   --tasks-rejected-text-color: var(--color-r1);
 
   /* steps */

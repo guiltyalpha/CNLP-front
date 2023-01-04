@@ -196,16 +196,16 @@
   align-items: center;
 }
 
-.button-content svg {
-  margin-right: 8px;
-}
-
 .button:not(:disabled) .button-content.twitter svg {
   color: var(--tasks-twitter-icon-color);
 }
 
 .button:not(:disabled) .button-content.discord svg {
   color: var(--tasks-discord-icon-color);
+}
+
+.button:not(:disabled) .button-content.telegram svg {
+  color: var(--tasks-telegram-icon-color);
 }
 
 .button100 {

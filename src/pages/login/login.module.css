@@ -55,18 +55,6 @@
   text-decoration: none !important;
 }
 
-.button-twitter svg {
-  color: #1d9bf0;
-}
-
-.button-discord svg {
-  color: #5562ea;
-}
-
-.button-google svg {
-  color: #db4437;
-}
-
 @media (min-width: 768px) {
   .container {
     padding: 0 24px;

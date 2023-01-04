@@ -3,11 +3,29 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
-import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
-import { HelperService, LoggerService } from "@services";
+import {
+  Icon,
+  TimeStatus,
+  Button,
+  Tooltip,
+  Markdown,
+  TwitterLogin,
+} from "@components";
+import {
+  HelperService,
+  LoggerService,
+} from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
-import { loyaltyService } from "@api";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  TSocialDataType,
+} from "@models";
+import {
+  loyaltyService,
+  accountService,
+} from "@api";
 
 import st from "../tasks.module.css";
 
@@ -49,6 +67,9 @@ export const SocialTaskTwitterFollow = ({
   setLocalPoints,
 }: Props) => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
+  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -150,6 +171,36 @@ export const SocialTaskTwitterFollow = ({
     return false;
   }, [isLoaded, tooltipStatus]);
 
+  const handleConnectAccount = async (data: TSocialDataType) => {
+    if(!setAccountInfo
+      || !accountInfo
+      || !setIsSocialAuthLoaded
+      || data.error
+    ) {
+      if(setIsSocialAuthLoaded) {
+        setIsSocialAuthLoaded(true);
+      }
+
+      return;
+    }
+
+    try {
+      const { data: res } = await accountService.twitterToken(data);
+
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          ...accountInfo.connectedAccounts,
+          twitter: res.username,
+        }
+      } );
+    } catch (error: any) {
+      handleError(error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
   const handleClick = () => {
     setIsError(false);
     setErrorMessage("");
@@ -166,21 +217,27 @@ export const SocialTaskTwitterFollow = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 420) {
-      setIsError(true);
-      setErrorMessage("Authorization error");
-      setActiveStatus(1);
-    }
-
     if(response.status === 400) {
       setIsError(true);
       setErrorMessage("Twitter task not completed");
       setActiveStatus(2);
+
+      return;
     }
+
+    if(response.status === 409) {
+      const { username } = response.data;
+      setIsError(true);
+      setErrorMessage(`This Twitter account "${ username }" is already in other account on Platform. To use, disable it in another account.`);
+
+      return;
+    }
+
+    LoggerService.error("Error during social task - 'twitter follow'", error);
   };
 
   const followTwitter = () => {
-    window.open(`https://twitter.com/intent/follow?screen_name=${data.body.username}`, "_blank");
+    window.open(`https://twitter.com/intent/follow?screen_name=${ data.body.username }`, "_blank");
     setActiveStatus(3);
   };
 
@@ -220,8 +277,6 @@ export const SocialTaskTwitterFollow = ({
       handleError({ response: { status: 400 } });
     } catch (error: any) {
       handleError(error);
-
-      LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
     }
@@ -255,6 +310,8 @@ export const SocialTaskTwitterFollow = ({
 
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
+    } else {
+      setActiveStatus(accountInfo?.connectedAccounts.twitter ? 2 : 1);
     }
   }, [data]);
 
@@ -365,7 +422,7 @@ export const SocialTaskTwitterFollow = ({
                 ) }
               </Box>
 
-              { accountInfo?.connected && accountInfo?.connectedAccounts.twitter && status === "active" && (
+              { accountInfo?.connectedAccounts.twitter && status === "active" && (
                 <Button
                   className={ st.button }
                   style="task"
@@ -381,9 +438,28 @@ export const SocialTaskTwitterFollow = ({
                       size="16"
                     />
 
-                    <span>{ buttonName }</span>
+                    <Box component="span" ml={ 1 }>{ buttonName }</Box>
                   </div>
                 </Button>
+              ) }
+
+              { !accountInfo?.connectedAccounts.twitter && status === "active" && (
+                <TwitterLogin
+                  className={ classnames(st["button-content"], st.discord) }
+                  text="Connect"
+                  handleData={ (data: TSocialDataType) => {
+                    handleConnectAccount(data);
+                  } }
+                  iconSize="16"
+                  isSocialLoaded={ isLoaded && isSocialAuthLoaded }
+                  clickInitFn={ () => {
+                    if(!setIsSocialAuthLoaded) {
+                      return;
+                    }
+
+                    setIsSocialAuthLoaded(false);
+                  } }
+                />
               ) }
             </div>
           </section>

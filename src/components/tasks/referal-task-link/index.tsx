@@ -3,10 +3,23 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 
-import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
-import { HelperService, LoggerService } from "@services";
+import {
+  Icon,
+  TimeStatus,
+  Button,
+  Tooltip,
+  Markdown,
+} from "@components";
+import {
+  HelperService,
+  LoggerService,
+} from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+} from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -283,7 +296,7 @@ export const ReferalTaskLink = ({
                     size={ !isDone ? "16" : "12" }
                   />
 
-                  <span>{ buttonName }</span>
+                  <Box component="span" ml={ 1 }>{ buttonName }</Box>
                 </div>
               </Button>
             ) }

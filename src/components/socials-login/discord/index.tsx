@@ -114,6 +114,7 @@ export const DiscordLogin = ({
       >
         <>
           <Icon
+            style={ { color: "var(--tasks-discord-icon-color)" } }
             name="discord"
             size={ iconSize }
           />

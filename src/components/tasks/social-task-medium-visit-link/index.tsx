@@ -284,7 +284,7 @@ export const SocialTaskMediumVisitLink = ({
                     size={ !isDone ? "16" : "12" }
                   />
 
-                  <span>{ buttonName }</span>
+                  <Box component="span" ml={ 1 }>{ buttonName }</Box>
                 </div>
               </Button>
             ) }

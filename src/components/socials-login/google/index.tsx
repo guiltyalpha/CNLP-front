@@ -112,6 +112,7 @@ export const GoogleLogin = ({
       >
         <>
           <Icon
+            style={ { color: "var(--tasks-google-icon-color)" } }
             name="google"
             size={ iconSize }
           />

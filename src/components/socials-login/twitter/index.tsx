@@ -122,6 +122,7 @@ export const TwitterLogin = ({
       >
         <>
           <Icon
+            style={ { color: "var(--tasks-twitter-icon-color)" } }
             name="twitter"
             size={ iconSize }
           />

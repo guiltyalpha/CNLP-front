@@ -3,12 +3,29 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 
-import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
-import { HelperService, LoggerService } from "@services";
+import {
+  Icon,
+  TimeStatus,
+  Button,
+  Tooltip,
+  Markdown,
+  TelegramLogin,
+} from "@components";
+import {
+  HelperService,
+  LoggerService,
+} from "@services";
 import { AppContext } from "@context";
-import { accountService } from "@api";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, TelegramUser } from "@models";
-import { loyaltyService } from "@api";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  TelegramUser,
+} from "@models";
+import {
+  loyaltyService,
+  accountService,
+} from "@api";
 
 import st from "../tasks.module.css";
 
@@ -52,6 +69,9 @@ export const SocialTaskTelegramJoin = ({
   setLocalPoints,
 }: Props) => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
+  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -153,6 +173,35 @@ export const SocialTaskTelegramJoin = ({
     return false;
   }, [isLoaded, tooltipStatus]);
 
+  const handleConnectAccount = async (data: TelegramUser) => {
+    if(!setAccountInfo
+      || !accountInfo
+      || !setIsSocialAuthLoaded
+    ) {
+      if(setIsSocialAuthLoaded) {
+        setIsSocialAuthLoaded(true);
+      }
+
+      return;
+    }
+
+    try {
+      const { data: res } = await accountService.telegramValidateUserData(data);
+
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          ...accountInfo.connectedAccounts,
+          telegram: res.username,
+        }
+      } );
+    } catch (error: any) {
+      handleError(error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
   const handleClick = () => {
     setIsError(false);
     setErrorMessage("");
@@ -169,33 +218,23 @@ export const SocialTaskTelegramJoin = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 420) {
-      setIsError(true);
-      setErrorMessage("Authorization error");
-      setActiveStatus(1);
-    }
-
-    if(response.status === 435) {
-      setIsError(true);
-      setErrorMessage("Telegram authorization error, please try to connect again.");
-      setActiveStatus(1);
-    }
-
     if(response.status === 400) {
       setIsError(true);
       setErrorMessage("Telegram task not completed");
       setActiveStatus(2);
-    }
-  };
 
-  const validateUserData = async (userData: TelegramUser) => {
-    try {
-      await accountService.telegramValidateUserData(userData);
-    } catch (error) {
-      LoggerService.error("Error during referral task response", error);
-    } finally {
-      setIsLoaded(true);
+      return;
     }
+
+    if(response.status === 409) {
+      const { username } = response.data;
+      setIsError(true);
+      setErrorMessage(`This Discord account "${ username }" is already in other account on Platform. To use, disable it in another account.`);
+
+      return;
+    }
+
+    LoggerService.error("Error during social task - 'telegram join'", error);
   };
 
   const joinTelegram = () => {
@@ -239,7 +278,6 @@ export const SocialTaskTelegramJoin = ({
       handleError({ response: { status: 400 } });
     } catch (error: any) {
       handleError(error);
-      LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
     }
@@ -274,9 +312,7 @@ export const SocialTaskTelegramJoin = ({
     if(data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
     } else {
-      if(data.type === "joinTelegram") {
-        setActiveStatus(localStorage.getItem("telegramCode") ? 2 : 1);
-      }
+      setActiveStatus(accountInfo?.connectedAccounts.telegram ? 2 : 1);
     }
   }, [data]);
 
@@ -387,7 +423,7 @@ export const SocialTaskTelegramJoin = ({
                 ) }
               </Box>
 
-              { accountInfo?.connected && accountInfo?.connectedAccounts.twitter && status === "active" && (
+              { accountInfo?.connectedAccounts.telegram && status === "active" && (
                 <Button
                   className={ st.button }
                   style="task"
@@ -403,9 +439,28 @@ export const SocialTaskTelegramJoin = ({
                       size="16"
                     />
 
-                    <span>{ buttonName }</span>
+                    <Box component="span" ml={ 1 }>{ buttonName }</Box>
                   </div>
                 </Button>
+              ) }
+
+              { !accountInfo?.connectedAccounts.telegram && status === "active" && (
+                <TelegramLogin
+                  className={ classnames(st["button-content"], st.discord) }
+                  text="Connect"
+                  handleData={ (data: TelegramUser) => {
+                    handleConnectAccount(data);
+                  } }
+                  iconSize="16"
+                  isSocialLoaded={ isLoaded && isSocialAuthLoaded }
+                  clickInitFn={ () => {
+                    if(!setIsSocialAuthLoaded) {
+                      return;
+                    }
+
+                    setIsSocialAuthLoaded(false);
+                  } }
+                />
               ) }
             </div>
           </section>

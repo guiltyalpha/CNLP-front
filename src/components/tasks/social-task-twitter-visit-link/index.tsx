@@ -164,7 +164,11 @@ export const SocialTaskTwitterVisitLink = ({
       setIsError(true);
       setErrorMessage("Twitter task not completed");
       setActiveStatus(1);
+
+      return;
     }
+
+    LoggerService.error("Error during referral task response", error);
   };
 
   const confirmFlow = async () => {
@@ -203,8 +207,6 @@ export const SocialTaskTwitterVisitLink = ({
       handleError({ response: { status: 400 } });
     } catch (error: any) {
       handleError(error);
-
-      LoggerService.error("Error during referral task response", error);
     } finally {
       setIsLoaded(true);
     }
@@ -366,7 +368,7 @@ export const SocialTaskTwitterVisitLink = ({
                       size="16"
                     />
 
-                    <span>{ buttonName }</span>
+                    <Box component="span" ml={ 1 }>{ buttonName }</Box>
                   </div>
                 </Button>
               ) }

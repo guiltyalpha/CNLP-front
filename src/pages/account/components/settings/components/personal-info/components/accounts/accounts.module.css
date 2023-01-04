@@ -24,15 +24,15 @@
 }
 
 .button-twitter svg {
-  color: #1d9bf0;
+  color: var(--tasks-twitter-icon-color);
 }
 
 .button-discord svg {
-  color: #5562ea;
+  color: var(--tasks-discord-icon-color);
 }
 
 .button-telegram svg {
-  color: #08c;
+  color: var(--tasks-telegram-icon-color);
 }
 
 .soc-wrapper {

@@ -130,6 +130,7 @@ export const TelegramLogin = ({
       >
         <>
           <Icon
+            style={ { color: "var(--tasks-telegram-icon-color)" } }
             name="telegram"
             size={ iconSize }
           />
