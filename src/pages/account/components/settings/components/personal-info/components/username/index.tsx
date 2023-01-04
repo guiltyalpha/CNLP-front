@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
@@ -21,7 +21,7 @@ export const Username = () => {
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const initialValues: FormFields = {
-    username: "",
+    username: accountInfo?.username || "",
   };
 
   const validationSchema = yup.object({
@@ -47,6 +47,26 @@ export const Username = () => {
     LoggerService.error("Data fetching error", error);
   };
 
+  const isDisabled = useMemo(() => {
+    if(formik.errors.username) {
+      return true;
+    }
+
+    if(formik.values.username === "") {
+      return true;
+    }
+
+    if(formik.values.username === accountInfo?.username) {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded, accountInfo]);
+
   async function sendForm(values: FormFields) {
     if(values.username === "" || !setAccountInfo || !accountInfo) {
       return;
@@ -63,7 +83,6 @@ export const Username = () => {
         ...accountInfo,
         username: values.username,
       });
-      formik.resetForm();
     } catch (error: any) {
       handleError(error);
     } finally {
@@ -115,7 +134,7 @@ export const Username = () => {
             style="task"
             size="medium"
             loading={ !isLoaded }
-            disabled={ Boolean(formik.errors.username) || formik.values.username === "" || !isLoaded }
+            disabled={ isDisabled }
           >Save</Button>
         </form>
       </div>

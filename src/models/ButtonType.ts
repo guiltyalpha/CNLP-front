@@ -142,7 +142,9 @@ export const BtnTypes: any = {
       outlineOffset: "2px",
     },
     "&:disabled": {
-      background: "rgba(255, 255, 255, 0.1)",
+      color: "rgba(255, 255, 255, 0.1)",
+      background: "rgba(0, 0, 0, 0.25)",
+      borderColor: "rgba(255, 255, 255, 0.1)",
       cursor: "not-allowed",
     },
   },

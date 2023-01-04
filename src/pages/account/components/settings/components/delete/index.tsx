@@ -1,9 +1,13 @@
+import { useState, useMemo } from "react";
 import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
+import { useNavigate } from "react-router-dom";
 
-import { Icon, Button, Input } from "@components";
+import { Button, Input } from "@components";
 import { LoggerService } from "@services";
+import { AppContext } from "@context";
 
 import st from "./delete.module.css";
 
@@ -12,6 +16,12 @@ interface FormFields {
 }
 
 export const Delete = () => {
+  const navigate = useNavigate();
+
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
   const initialValues: FormFields = {
     username: "",
   };
@@ -27,26 +37,52 @@ export const Delete = () => {
     onSubmit: sendForm,
   });
 
-  async function sendForm(values: FormFields) {
-    // if(!putInvestor) {
-    //   return;
-    // }
+  const isDisabled = useMemo(() => {
+    if(formik.errors.username) {
+      return true;
+    }
 
-    // if(values.referralCode === "") {
-    //   navigate("/account");
+    if(formik.values.username === "") {
+      return true;
+    }
 
-    //   return;
-    // }
+    if(!isLoaded) {
+      return true;
+    }
 
-    // try {
+    return false;
+  }, [formik, isLoaded]);
+
+  // async function sendForm(values: FormFields) {
+  function sendForm(values: FormFields) {
+    if(values.username === "" || !setAccountInfo) {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    try {
     //   await putInvestor({
     //     referralCode: values.referralCode
     //   });
 
-    //   navigate("/account");
-    // } catch (err: any) {
-    //   LoggerService.error("Data fetching error", err);
-    // }
+      setAccountInfo({
+        connected: false,
+        referralCode: null,
+        wallet: null,
+        connectedAccounts: {
+          discord: null,
+          telegram: null,
+          twitter: null,
+        }
+      });
+
+      navigate("/login");
+    } catch (err: any) {
+      LoggerService.error("Data fetching error", err);
+    } finally {
+      setIsLoaded(true);
+    }
   }
 
   return (
@@ -90,6 +126,8 @@ export const Delete = () => {
           className={ st.butt }
           type="submit"
           style="colorfull-error"
+          loading={ !isLoaded }
+          disabled={ isDisabled }
         >Delete</Button>
       </form>
     </div>
