@@ -22,7 +22,6 @@ export const Scoreboard = () => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
   const [scores, setScores] = useState<IScore[]>([]);
-  const [userInfo, setUserInfo] = useState<IUserInfo | null>(null);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   const columns: ITableColumn<IScore>[] = [
@@ -33,7 +32,7 @@ export const Scoreboard = () => {
           { place < 4 && (
             <Icon
               className={ classnames("table-content", st.decor) }
-              name={ `place-${place}` }
+              name={ `place-${ place }` }
               size="24"
             />
           ) }
@@ -45,9 +44,9 @@ export const Scoreboard = () => {
       align: "center"
     },
     {
-      header: "Wallet",
+      header: "Name",
       render: ({ wallet }: IScore) => {
-        const isUser = userInfo ? HelperService.getShortAddress(userInfo.wallet, 4) === wallet : false;
+        const isUser = accountInfo?.username ? accountInfo?.username === wallet : false;
 
         return (
           <>
@@ -91,7 +90,6 @@ export const Scoreboard = () => {
       setIsLoaded(false);
       const { data: scoreboardData } = await loyaltyService.getLoyaltyScoreboard(id);
       setScores(scoreboardData.scoreboard);
-      setUserInfo(scoreboardData.userInfo);
     } catch (error) {
       LoggerService.error("Failed during getScores", error);
     } finally {
