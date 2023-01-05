@@ -9,6 +9,8 @@ import { Button, Input } from "@components";
 import { LoggerService } from "@services";
 import { AppContext } from "@context";
 
+import { DeletePopup } from "./components/delete-popup";
+
 import st from "./delete.module.css";
 
 interface FormFields {
@@ -18,9 +20,11 @@ interface FormFields {
 export const Delete = () => {
   const navigate = useNavigate();
 
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
-
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
+
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
 
   const initialValues: FormFields = {
     username: "",
@@ -46,12 +50,16 @@ export const Delete = () => {
       return true;
     }
 
+    if(formik.values.username !== accountInfo?.username) {
+      return true;
+    }
+
     if(!isLoaded) {
       return true;
     }
 
     return false;
-  }, [formik, isLoaded]);
+  }, [formik, isLoaded, accountInfo]);
 
   // async function sendForm(values: FormFields) {
   function sendForm(values: FormFields) {
@@ -104,7 +112,12 @@ export const Delete = () => {
         autoComplete="off"
         onSubmit={ (e) => {
           e.preventDefault();
-          formik.handleSubmit();
+
+          if(accountInfo?.username !== formik.values.username) {
+            return;
+          }
+
+          setIsPopupOpen(true);
         } }
       >
         <Box mb={ { xs: 2, md: 3 } }>
@@ -130,6 +143,14 @@ export const Delete = () => {
           disabled={ isDisabled }
         >Delete</Button>
       </form>
+
+      <DeletePopup
+        isPopupOpen={ isPopupOpen }
+        setIsPopupOpen={ setIsPopupOpen }
+        handleDelete={ () => {
+          formik.handleSubmit();
+        } }
+      />
     </div>
   );
 };

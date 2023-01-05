@@ -1164,6 +1164,17 @@ export const Icons = () => {
           </symbol>
 
           <symbol
+            id="loyalty-delete-user"
+            viewBox="0 0 24 25"
+            fill="none"
+          >
+            <path d="M9.5 10.9663C11.433 10.9663 13 9.39931 13 7.46631C13 5.53331 11.433 3.96631 9.5 3.96631C7.567 3.96631 6 5.53331 6 7.46631C6 9.39931 7.567 10.9663 9.5 10.9663Z" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M16.5 16.4663L20.5 20.4663" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M16.5 20.4663L20.5 16.4663" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M13.5 14.9663H9.4C7.1598 14.9663 6.0397 14.9663 5.18405 15.4023C4.43139 15.7858 3.81947 16.3977 3.43598 17.1504C3 18.006 3 19.1261 3 21.3663V21.9663H13.5" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
+
+          <symbol
             id="loyalty-curve"
             viewBox="0 0 46 64"
             fill="none"
