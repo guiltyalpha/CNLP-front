@@ -61,9 +61,11 @@ export const Scoreboard = () => {
     },
     {
       header: "Points on Project",
-      render: ({ earnedPoints }: IScore) => (
-        <p className="table-content">{ HelperService.addNumberSeparator(earnedPoints) }</p>
-      ),
+      render: ({ earnedPoints }: IScore) => {
+        const number = earnedPoints.toFixed(2);
+
+        return <p className="table-content">{ HelperService.addNumberSeparator(number) }</p>;
+      },
       width: "31%",
       align: "center"
     },
