@@ -67,6 +67,16 @@ export const AppProvider = ({ children }: any) => {
     }
   });
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
+  const { connect, connectors, isError } = useConnect();
+  const { address } = useAccount();
+  const { disconnect } = useDisconnect();
+
+  const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
+    status: false,
+    chainId: null
+  });
+  const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
+  const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
 
   const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
     try {
@@ -148,19 +158,6 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-
-
-  const { connect, connectors, isError } = useConnect();
-  const { address, isConnected } = useAccount();
-  const { disconnect } = useDisconnect();
-
-  const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
-    status: false,
-    chainId: null
-  });
-  const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
-  const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-
   const connectWallet = (chainId: string | number | null, connector: TWallet) => {
     setIsWalletConnectLoading(true);
 
@@ -235,32 +232,15 @@ export const AppProvider = ({ children }: any) => {
     }
   }, []);
 
-  // useEffect(() => {
-  //   if(!isConnected) {
-  //     disconnectAccount();
+  useEffect(() => {
+    if(address) {
+      setIsWalletConnected(true);
+    } else {
+      setIsWalletConnected(false);
+    }
 
-  //     return;
-  //   }
-
-  //   const wallet = localStorage.getItem("aw");
-  //   const token = localStorage.getItem("au-t");
-
-  //   if(((wallet !== null) && wallet !== address)
-  //     || ((wallet === null) && address)) {
-  //     clearSocialData();
-
-  //     setIsWalletConnected(false);
-  //     setIsWalletConnectLoading(false);
-
-  //     return;
-  //   }
-
-  //   if(updateBearer && token && address) {
-  //     updateBearer(token);
-  //     setIsWalletConnected(true);
-  //     setIsWalletConnectLoading(false);
-  //   }
-  // }, [isConnected, address]);
+    setIsWalletConnectLoading(false);
+  }, [address]);
 
   useEffect(() => {
     if(isError) {

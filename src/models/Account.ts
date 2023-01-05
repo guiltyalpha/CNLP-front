@@ -6,7 +6,7 @@ export interface IAccount {
   entryUsername?: string
   authType?: TSocialAuthType
   referralCode: string | null
-  wallet: string | null
+  wallet: any
   image?: string
   connectedAccounts: {
     discord: string | null
