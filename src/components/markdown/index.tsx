@@ -37,7 +37,7 @@ export const Markdown = ({
   };
 
   const customP = ({ children }: any) => {
-    return children;
+    return <div>{ children }</div>;
   };
 
   const customText = ({ children }: any) => {

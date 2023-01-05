@@ -155,9 +155,9 @@ export const Wallet = () => {
             </Box>
           </Box>
         ) : (
-          <>
+          <span>
             Connect Wallet
-          </>
+          </span>
         ) }
       </Button>
 

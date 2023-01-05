@@ -749,8 +749,7 @@ export const StickyMenu = ({
 
                   <p className="c-font-14-19 c-font-color c-nowrap c-text-right">{ HelperService.addNumberSeparator(Math.round(availableAllocation)) } { project.isNFT ? "NFT" : project.projectCurrency }</p>
                 </Box>
-              )
-              }
+              ) }
             </>
           }
 

@@ -50,7 +50,7 @@ export const Scoreboard = () => {
 
         return (
           <>
-            { isUser && ( <div className="decor"></div> ) }
+            { isUser && <div className="decor"/> }
 
             <p className="table-content">{ wallet }</p>
           </>

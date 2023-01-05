@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { Box } from "@mui/material";
 
 import { Button, Icon } from "@components";
 
@@ -24,7 +23,7 @@ export const ShowMore = ({
           onClick={ () => setIsOpened(!isOpened) }
         >
           <>
-            { isOpened ? "Hide" : "Show more" }
+            { isOpened ? <span>Hide</span> : <span>Show more</span> }
 
             <Icon
               style={ { transform: isOpened ? "rotate(180deg)" : undefined } }

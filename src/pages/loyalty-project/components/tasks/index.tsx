@@ -294,6 +294,7 @@ export const Tasks = ({
               setLocalPoints={ setLocalPoints }
             />
           </section>
+
           { tasksList && tasksList.length === 0 && (
             <p className="c-font-16-20 c-font-color">No tasks</p>
           )}
