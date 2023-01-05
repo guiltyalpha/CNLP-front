@@ -53,6 +53,7 @@
 }
 
 .button {
+  height: 64px;
   padding: 16px;
   display: flex;
   justify-content: center;
