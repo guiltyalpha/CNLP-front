@@ -11,6 +11,7 @@ import {
   IAccount,
   TSocialAuthType,
   TSocialDataType,
+  IRestrictionForCreation,
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
@@ -28,6 +29,7 @@ export interface IAppContext {
   accountInfo: IAccount
   isAccountLoaded: boolean
   isSocialAuthLoaded: boolean
+  isRestrictionForCreationPopupOpen: IRestrictionForCreation | null
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -40,6 +42,7 @@ export interface IAppContext {
   socialConnect: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
   setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>
+  setIsRestrictionForCreationPopupOpen: React.Dispatch<React.SetStateAction<IRestrictionForCreation | null>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -51,6 +54,7 @@ export const AppProvider = ({ children }: any) => {
   const [countDate, setCountDate] = useState<string>("");
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
+  const [isRestrictionForCreationPopupOpen, setIsRestrictionForCreationPopupOpen] = useState<IRestrictionForCreation | null>(null);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -275,6 +279,7 @@ export const AppProvider = ({ children }: any) => {
     accountInfo,
     isAccountLoaded,
     isSocialAuthLoaded,
+    isRestrictionForCreationPopupOpen,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -287,6 +292,7 @@ export const AppProvider = ({ children }: any) => {
     socialConnect,
     setIsSocialAuthLoaded,
     setAccountInfo,
+    setIsRestrictionForCreationPopupOpen,
   };
 
   return (

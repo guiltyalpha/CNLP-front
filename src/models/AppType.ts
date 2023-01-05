@@ -12,3 +12,9 @@ export interface IAppState {
   isBunnerClosed: boolean
   isWalletPopupOpen: IWaleltPopup
 }
+
+export interface IRestrictionForCreation {
+  open: boolean
+  type: string
+  username: string
+}

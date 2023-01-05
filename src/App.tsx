@@ -40,6 +40,7 @@ import {
   Banner,
   CookiePopup,
   WalletsPopup,
+  RestrictionForCreationPopup,
 } from "@components";
 
 import {
@@ -249,6 +250,7 @@ export const App = () => {
         <div className={ st.wrapper }>
           { !isBunnerClosed && isShowBunner && <Banner /> }
           <WalletsPopup />
+          <RestrictionForCreationPopup />
 
           <Header />
 

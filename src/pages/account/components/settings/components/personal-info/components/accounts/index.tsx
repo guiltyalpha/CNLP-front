@@ -30,12 +30,10 @@ export const Accounts = () => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
-  const [isTwitterError, setIsTwitterError] = useState<string>("");
-  const [isDiscordError, setIsDiscordError] = useState<string>("");
-  const [isTelegramError, setIsTelegramError] = useState<string>("");
   const [removeType, setRemoveType] = useState<TSocialAuthType | "">("");
 
   const clickInitFn = () => {
@@ -44,9 +42,6 @@ export const Accounts = () => {
     }
 
     setIsSocialAuthLoaded(false);
-    setIsTwitterError("");
-    setIsDiscordError("");
-    setIsTelegramError("");
   };
 
   const handleConnectAccount = async (data: TSocialDataType, type: TSocialAuthType) => {
@@ -86,19 +81,31 @@ export const Accounts = () => {
     } catch (error: any) {
       const response = error.response;
 
-      if(response?.status === 409) {
+      if(response?.status === 409 && setIsRestrictionForCreationPopupOpen) {
         const { username } = response.data;
 
         if(type === "twitter") {
-          setIsTwitterError(`${ username } already in use by another account`);
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "twitter",
+            username: username,
+          });
         }
 
         if(type === "discord") {
-          setIsDiscordError(`${ username } already in use by another account`);
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "discord",
+            username: username,
+          });
         }
 
         if(type === "telegram") {
-          setIsTelegramError(`${ username } already in use by another account`);
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "telegram",
+            username: username,
+          });
         }
 
         return;
@@ -150,7 +157,7 @@ export const Accounts = () => {
         >Add your referral code and increase your income</Box>
       </div>
 
-      <Box mb={ isTwitterError ? 2.5 : 3 }>
+      <Box mb={ 3 }>
         { !accountInfo?.connectedAccounts.twitter ? (
           <TwitterLogin
             className={ classnames(st.button, st["button-twitter"]) }
@@ -208,17 +215,9 @@ export const Accounts = () => {
             </Button>
           </div>
         ) }
-
-        { isTwitterError && (
-          <Box
-            component="p"
-            className="c-font-14-20 c-font-color-4"
-            mt={ .5 }
-          >{ isTwitterError }</Box>
-        ) }
       </Box>
 
-      <Box mb={ isDiscordError ? 2.5 : 3 }>
+      <Box mb={ 3 }>
         { !accountInfo?.connectedAccounts.discord ? (
           <DiscordLogin
             className={ classnames(st.button, st["button-discord"]) }
@@ -274,14 +273,6 @@ export const Accounts = () => {
               </>
             </Button>
           </div>
-        ) }
-
-        { isDiscordError && (
-          <Box
-            component="p"
-            className="c-font-14-20 c-font-color-4"
-            mt={ .5 }
-          >{ isDiscordError }</Box>
         ) }
       </Box>
 
@@ -340,14 +331,6 @@ export const Accounts = () => {
             </>
           </Button>
         </div>
-      ) }
-
-      { isTelegramError && (
-        <Box
-          component="p"
-          className="c-font-14-20 c-font-color-4"
-          mt={ .5 }
-        >{ isTelegramError }</Box>
       ) }
 
       <DisconnectPopup

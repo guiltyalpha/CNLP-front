@@ -76,6 +76,7 @@ export const SocialTaskQuoteTwitterMention = ({
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -245,10 +246,14 @@ export const SocialTaskQuoteTwitterMention = ({
       return;
     }
 
-    if(response.status === 409) {
+    if(response.status === 409 && setIsRestrictionForCreationPopupOpen) {
       const { username } = response.data;
-      setIsError(true);
-      setErrorMessage(`This Twitter account "${ username }" is already in other account on Platform. To use, disable it in another account.`);
+
+      setIsRestrictionForCreationPopupOpen({
+        open: true,
+        type: "twitter",
+        username: username,
+      });
 
       return;
     }

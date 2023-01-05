@@ -136,7 +136,7 @@ export const ReferralCodeStep = ({
           className={ st.butt }
           type="submit"
           style="colorfull"
-        >Continue</Button>
+        ><div>Continue</div></Button>
       </form>
 
       <Box

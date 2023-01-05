@@ -1,0 +1,93 @@
+import classnames from "classnames";
+import { Box } from "@mui/material";
+import { useContextSelector } from "use-context-selector";
+
+import { Icon, Modal, Button } from "@components";
+import { AppContext } from "@context";
+
+import st from "./restriction-for-creation.module.css";
+
+export const RestrictionForCreationPopup = () => {
+  const isRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.isRestrictionForCreationPopupOpen);
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
+
+  return (
+    <>
+      { isRestrictionForCreationPopupOpen && isRestrictionForCreationPopupOpen.open && (
+        <Modal
+          isOpen={ true }
+          handleClose={ () => {
+            if(setIsRestrictionForCreationPopupOpen) {
+              setIsRestrictionForCreationPopupOpen(null);
+            }
+          } }
+        >
+          <section className={ st.wrapper }>
+            <header className={ st.header }>
+              <Box
+                className={ classnames(st.title, "c-font-24-26 c-fw-500 c-font-color") }
+                component="p"
+              >Restriction for creation</Box>
+
+              <Button
+                className="c-font-color"
+                style="icon"
+                type="button"
+                onClick={ () => {
+                  if(setIsRestrictionForCreationPopupOpen) {
+                    setIsRestrictionForCreationPopupOpen(null);
+                  }
+                } }
+              >
+                <Icon
+                  name="menu-close"
+                  size="24"
+                />
+              </Button>
+            </header>
+
+            <div className={ st.content }>
+              <Box
+                className={ classnames(st.soc, st[`button-${ isRestrictionForCreationPopupOpen.type }`]) }
+                mb={ 3 }
+              >
+                <Icon
+                  name={ isRestrictionForCreationPopupOpen.type }
+                  size="24"
+                />
+
+                <Box
+                  className="c-font-16-22 c-fw-500 c-font-color"
+                  component="p"
+                  ml={ 1.25 }
+                >{ isRestrictionForCreationPopupOpen.username }</Box>
+              </Box>
+
+              <Box
+                className="c-font-16-22 c-font-color"
+                component="p"
+                mb={ 3 }
+              >This { isRestrictionForCreationPopupOpen.type } account is already used in other account on Platform. To use, disable it in another account.</Box>
+
+              <footer className={ st.footer }>
+                <Button
+                  className={ classnames(st.butt, "c-font-color") }
+                  style="colorfull"
+                  size="medium"
+                  type="button"
+                  onClick={ () => {
+                    if(setIsRestrictionForCreationPopupOpen) {
+                      setIsRestrictionForCreationPopupOpen(null);
+                    }
+                  } }
+                >
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">OK</Box>
+                </Button>
+              </footer>
+            </div>
+          </section>
+        </Modal>
+      ) }
+    </>
+  );
+};
