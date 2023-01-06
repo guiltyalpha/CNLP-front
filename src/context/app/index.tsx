@@ -30,6 +30,7 @@ export interface IAppContext {
   isAccountLoaded: boolean
   isSocialAuthLoaded: boolean
   isRestrictionForCreationPopupOpen: IRestrictionForCreation | null
+  isInviteReferralsPopupOpen: boolean
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -43,6 +44,7 @@ export interface IAppContext {
   setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
   setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>
   setIsRestrictionForCreationPopupOpen: React.Dispatch<React.SetStateAction<IRestrictionForCreation | null>>
+  setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -55,6 +57,7 @@ export const AppProvider = ({ children }: any) => {
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const [isRestrictionForCreationPopupOpen, setIsRestrictionForCreationPopupOpen] = useState<IRestrictionForCreation | null>(null);
+  const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] = useState<boolean>(false);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -260,6 +263,7 @@ export const AppProvider = ({ children }: any) => {
     isAccountLoaded,
     isSocialAuthLoaded,
     isRestrictionForCreationPopupOpen,
+    isInviteReferralsPopupOpen,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -273,6 +277,7 @@ export const AppProvider = ({ children }: any) => {
     setIsSocialAuthLoaded,
     setAccountInfo,
     setIsRestrictionForCreationPopupOpen,
+    setIsInviteReferralsPopupOpen,
   };
 
   return (

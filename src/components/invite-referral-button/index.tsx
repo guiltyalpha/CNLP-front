@@ -1,6 +1,8 @@
 import { Box } from "@mui/system";
+import { useContextSelector } from "use-context-selector";
 
 import { Icon } from "@components";
+import { AppContext } from "@context";
 
 import st from "./invite-referral-button.module.css";
 
@@ -11,8 +13,17 @@ type Props = {
 export const InviteReferralButton = ({
   children
 }: Props) => {
+  const setIsInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.setIsInviteReferralsPopupOpen);
+
   return (
-    <button className={ st.button }>
+    <button
+      className={ st.button }
+      onClick={ () => {
+        if(setIsInviteReferralsPopupOpen) {
+          setIsInviteReferralsPopupOpen(true);
+        }
+      } }
+    >
       <Box
         mr="auto"
         ml={ .5 }

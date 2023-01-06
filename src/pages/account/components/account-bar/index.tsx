@@ -21,6 +21,7 @@ export const AccountBar = ({
 }: Props) => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
+  const setIsInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.setIsInviteReferralsPopupOpen);
 
   return (
     <>
@@ -70,6 +71,7 @@ export const AccountBar = ({
             style="task"
             size="medium"
             type="button"
+            disabled={ true }
           >
             <>
               <Icon
@@ -147,6 +149,11 @@ export const AccountBar = ({
         className={ st.btn }
         style="colorfull"
         type="button"
+        onClick={ () => {
+          if(setIsInviteReferralsPopupOpen) {
+            setIsInviteReferralsPopupOpen(true);
+          }
+        } }
       >
         <div>
           <Icon

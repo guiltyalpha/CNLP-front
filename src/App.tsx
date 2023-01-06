@@ -41,6 +41,7 @@ import {
   CookiePopup,
   WalletsPopup,
   RestrictionForCreationPopup,
+  InviteReferralsPopup,
 } from "@components";
 
 import {
@@ -251,6 +252,7 @@ export const App = () => {
           { !isBunnerClosed && isShowBunner && <Banner /> }
           <WalletsPopup />
           <RestrictionForCreationPopup />
+          <InviteReferralsPopup />
 
           <Header />
 

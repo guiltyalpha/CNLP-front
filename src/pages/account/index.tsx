@@ -11,6 +11,7 @@ import { Loader } from "@components";
 import { AccountBar } from "./components/account-bar";
 import { MainActivity } from "./components/main-activity";
 import { Settings } from "./components/settings";
+import { Banner } from "./components/bunner";
 
 import st from "./account.module.css";
 
@@ -22,6 +23,7 @@ export const Account = () => {
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   const [activeState, setActiveState] = useState<"Main Activity" | "Settings">("Main Activity");
 
   useEffect(() => {
@@ -47,6 +49,13 @@ export const Account = () => {
       <Helmet>
         <title>Account</title>
       </Helmet>
+
+      { !accountInfo?.referralCode && !isBunnerClosed && (
+        <Banner
+          setIsBunnerClosed={ setIsBunnerClosed }
+          setActiveState={ setActiveState }
+        />
+      ) }
 
       <Box
         className={ classnames(st.container) }
