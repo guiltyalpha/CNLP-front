@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom";
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";
 import { AppContext } from "@context";
+import { accountService } from "@api";
 
 import { DeletePopup } from "./components/delete-popup";
 
@@ -61,8 +62,7 @@ export const Delete = () => {
     return false;
   }, [formik, isLoaded, accountInfo]);
 
-  // async function sendForm(values: FormFields) {
-  function sendForm(values: FormFields) {
+  async function sendForm(values: FormFields) {
     if(values.username === "" || !setAccountInfo) {
       return;
     }
@@ -70,9 +70,7 @@ export const Delete = () => {
     setIsLoaded(false);
 
     try {
-    //   await putInvestor({
-    //     referralCode: values.referralCode
-    //   });
+      await accountService.deleteInvestor();
 
       setAccountInfo({
         connected: false,

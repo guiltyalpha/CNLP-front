@@ -102,6 +102,14 @@ class AccountService {
 
     return Promise.reject({ message: "Invalid api address" });
   };
+
+  deleteInvestor = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.delete("investor");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
 }
 
 export const accountService = new AccountService();

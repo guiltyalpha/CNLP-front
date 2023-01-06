@@ -4,6 +4,7 @@ import { useLocation, Link, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 import {
@@ -15,6 +16,8 @@ import {
   TSocialDataType,
   TSocialAuthType,
 } from "@models";
+import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 import st from "./login.module.css";
 
@@ -23,13 +26,14 @@ export const Login = () => {
   const location = useLocation();
 
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
-  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
-  const handleAuth = (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialAuth) {
+  const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
       return;
     }
 
@@ -39,7 +43,30 @@ export const Login = () => {
       return;
     }
 
-    socialAuth(data, type);
+    try {
+      const { data: res } = await accountService.socialEntry(type, data);
+
+      localStorage.setItem("au-t", res.accessToken);
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
+
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        entryUsername: res.entryUsername,
+        referralCode: res.referralCode,
+        authType: type,
+        ...userInfo,
+      } );
+
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+    } catch (error) {
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
   };
 
   const clickInitFn = () => {

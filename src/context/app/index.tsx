@@ -39,12 +39,12 @@ export interface IAppContext {
   setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
   connectWallet: (chianId: string | number | null, connector: TWallet) => void
   disconnectAccount: () => void
-  socialAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   socialConnect: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
   setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>
   setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>
   setIsRestrictionForCreationPopupOpen: React.Dispatch<React.SetStateAction<IRestrictionForCreation | null>>
   setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setCountDate: React.Dispatch<React.SetStateAction<string>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -80,33 +80,6 @@ export const AppProvider = ({ children }: any) => {
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
   const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-
-  const socialAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    try {
-      const { data: res } = await accountService.socialEntry(type, data);
-
-      localStorage.setItem("au-t", res.accessToken);
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${ auD }`);
-
-      const { data: userInfo } = await accountService.getAccountUserInfo();
-
-      setAccountInfo({
-        connected: true,
-        entryUsername: res.entryUsername,
-        referralCode: res.referralCode,
-        authType: type,
-        ...userInfo,
-      } );
-
-      const date = `${ DateTime.fromSeconds(auD) }`;
-      setCountDate(date);
-    } catch (error) {
-      LoggerService.error(`Error during ${ type } auth`, error);
-    } finally {
-      setIsSocialAuthLoaded(true);
-    }
-  };
 
   const socialConnect = async (data: TSocialDataType, type: TSocialAuthType) => {
     let fn = accountService.twitterToken;
@@ -272,12 +245,12 @@ export const AppProvider = ({ children }: any) => {
     setIsWalletConnectLoading,
     connectWallet,
     disconnectAccount,
-    socialAuth,
     socialConnect,
     setIsSocialAuthLoaded,
     setAccountInfo,
     setIsRestrictionForCreationPopupOpen,
     setIsInviteReferralsPopupOpen,
+    setCountDate,
   };
 
   return (

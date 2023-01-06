@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 import {
@@ -13,21 +14,86 @@ import {
   TSocialDataType,
   TSocialAuthType,
 } from "@models";
+import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 import st from "../../sign-up.module.css";
 
 export const SignUpStep = () => {
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const socialAuth = useContextSelector(AppContext, state => state.socialAuth);
 
-  const handleAuth = (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!socialAuth) {
+  const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
+    if(!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
       return;
     }
 
-    socialAuth(data, type);
+    if(data.error && setIsSocialAuthLoaded) {
+      setIsSocialAuthLoaded(true);
+
+      return;
+    }
+
+    try {
+      const { data: res } = await accountService.socialEntry(type, data);
+
+      localStorage.setItem("au-t", res.accessToken);
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
+
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        entryUsername: res.entryUsername,
+        referralCode: res.referralCode,
+        authType: type,
+        ...userInfo,
+      } );
+
+      const date = `${ DateTime.fromSeconds(auD) }`;
+      setCountDate(date);
+    } catch (error: any) {
+      const response = error.response;
+
+      if(response?.status === 409 && setIsRestrictionForCreationPopupOpen) {
+        const { username } = response.data;
+
+        if(type === "twitter") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "twitter",
+            username: username,
+          });
+        }
+
+        if(type === "discord") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "discord",
+            username: username,
+          });
+        }
+
+        if(type === "telegram") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "telegram",
+            username: username,
+          });
+        }
+
+        return;
+      }
+
+      LoggerService.error(`Error during ${ type } auth`, error);
+    } finally {
+      setIsSocialAuthLoaded(true);
+    }
   };
 
   const clickInitFn = () => {
