@@ -110,6 +110,14 @@ class AccountService {
 
     return Promise.reject({ message: "Invalid api address" });
   };
+
+  getInvestorStatistics = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.get("project-currency-abi");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
 }
 
 export const accountService = new AccountService();

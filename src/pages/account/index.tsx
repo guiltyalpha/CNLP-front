@@ -7,6 +7,9 @@ import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
 import { Loader } from "@components";
+import { IInvestorStatistic } from "@models";
+import { LoggerService } from "@services";
+import { accountService } from "@api";
 
 import { AccountBar } from "./components/account-bar";
 import { MainActivity } from "./components/main-activity";
@@ -21,12 +24,28 @@ export const Account = () => {
 
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const [investorStatistic, setInvestorStatistic] = useState<IInvestorStatistic | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   const [activeState, setActiveState] = useState<"Main Activity" | "Settings">("Main Activity");
 
+  // const getAccountInfo = async () => {
+  const getAccountInfo = () => {
+    try {
+      // const data = await accountService.getInvestorStatistics();
+
+      // console.log(data);
+    } catch (error) {
+      LoggerService.error("Error during fetch data", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
   useEffect(() => {
+    getAccountInfo();
+
     return () => {
       componentMounted.current = false;
 
@@ -80,7 +99,7 @@ export const Account = () => {
             </Box>
 
             <Box className={ st.blocks }>
-              { activeState === "Main Activity" && <MainActivity /> }
+              { activeState === "Main Activity" && <MainActivity investorStatistic={ investorStatistic } /> }
 
               { activeState === "Settings" && <Settings /> }
             </Box>

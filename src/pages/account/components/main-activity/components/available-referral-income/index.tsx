@@ -2,10 +2,17 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 
 import { Button } from "@components";
+import { IInvestorStatistic } from "@models";
 
 import st from "./available-referral-income.module.css";
 
-export const AvailableReferralIncome = () => {
+type Props = {
+  investorStatistic: IInvestorStatistic | null
+}
+
+export const AvailableReferralIncome = ({
+  investorStatistic,
+}: Props) => {
   return (
     <section className={ st.content }>
       <Box

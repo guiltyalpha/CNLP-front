@@ -1,5 +1,7 @@
 import { Box } from "@mui/material";
 
+import { IInvestorStatistic } from "@models";
+
 import { AlphaguiltyIncome } from "./components/alphaguilty-income";
 import { AlphaLoyaltyIncome } from "./components/alphaloyalty-income";
 import { ReferralIncome } from "./components/referral-income-month";
@@ -9,23 +11,29 @@ import { MonthlyReferralVolume } from "./components/monthly-referral-volume";
 
 import st from "./main-activity.module.css";
 
-export const MainActivity = () => {
+type Props = {
+  investorStatistic: IInvestorStatistic | null
+}
+
+export const MainActivity = ({
+  investorStatistic,
+}: Props) => {
   return (
     <>
       <Box mb={ { xs: 1.5, md: 0 } } className={ st.left }>
-        <AlphaguiltyIncome />
+        <AlphaguiltyIncome investorStatistic={ investorStatistic }/>
 
-        <AlphaLoyaltyIncome />
+        <AlphaLoyaltyIncome investorStatistic={ investorStatistic }/>
 
-        <ReferralIncome />
+        <ReferralIncome investorStatistic={ investorStatistic }/>
       </Box>
 
       <div className={ st.right }>
-        <AvailableReferralIncome />
+        <AvailableReferralIncome investorStatistic={ investorStatistic }/>
 
-        <CurrentReferralRank />
+        <CurrentReferralRank investorStatistic={ investorStatistic }/>
 
-        <MonthlyReferralVolume />
+        <MonthlyReferralVolume investorStatistic={ investorStatistic }/>
       </div>
     </>
   );

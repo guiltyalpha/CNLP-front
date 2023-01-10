@@ -5,12 +5,16 @@ import { Link } from "react-router-dom";
 
 import { ShowMore, Table, Gauge } from "@components";
 import { HelperService } from "@services";
-import { ITableColumn } from "@models";
+import { ITableColumn, IInvestorStatistic } from "@models";
 
 import { Info } from "./components/info";
 import { Lvl } from "./components/lvl";
 
 import st from "./alphaguilty-income.module.css";
+
+type Props = {
+  investorStatistic: IInvestorStatistic | null
+}
 
 interface IScore {
   id: string
@@ -19,9 +23,9 @@ interface IScore {
   levels: string
 }
 
-export const AlphaguiltyIncome = () => {
-  const [isLoaded, setIsLoaded] = useState<boolean>(true);
-
+export const AlphaguiltyIncome = ({
+  investorStatistic,
+}: Props) => {
   const scores: IScore[] = [
     {
       id: "1",
