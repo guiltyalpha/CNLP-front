@@ -25,6 +25,7 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
   const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
@@ -62,7 +63,39 @@ export const Login = () => {
 
       const date = `${ DateTime.fromSeconds(auD) }`;
       setCountDate(date);
-    } catch (error) {
+    } catch (error: any) {
+      const response = error.response;
+
+      if(response?.status === 409 && setIsRestrictionForCreationPopupOpen) {
+        const { username } = response.data;
+
+        if(type === "twitter") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "twitter",
+            username: username,
+          });
+        }
+
+        if(type === "discord") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "discord",
+            username: username,
+          });
+        }
+
+        if(type === "telegram") {
+          setIsRestrictionForCreationPopupOpen({
+            open: true,
+            type: "telegram",
+            username: username,
+          });
+        }
+
+        return;
+      }
+
       LoggerService.error(`Error during ${ type } auth`, error);
     } finally {
       setIsSocialAuthLoaded(true);
