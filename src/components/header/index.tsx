@@ -97,7 +97,7 @@ export const Header = () => {
             style="checked"
             size="small"
             target="_self"
-            href="/loyalty"
+            href="/quest"
           >
             <Box sx={ { display: "flex", alignItems: "center" } }>
               <Icon

@@ -53,7 +53,7 @@ export const CurrentReferralRank = () => {
         <p className="c-font-14-20 c-font-color">Current Referral Rank</p>
 
         <Link
-          to="/loyalty"
+          to="/quest"
           className={ classnames(st.link, "c-font-14-20") }
         >FAQ</Link>
       </Box>

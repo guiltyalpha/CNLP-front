@@ -15,7 +15,7 @@ export const AlphaLoyaltyIncome = () => {
         <p className="c-font-14-20 c-font-color">AlphaLoyalty Income</p>
 
         <Link
-          to="/loyalty"
+          to="/quest"
           className={ classnames(st.link, "c-font-14-20") }
         >All projects</Link>
       </Box>
