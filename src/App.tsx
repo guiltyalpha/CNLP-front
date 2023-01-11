@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import OneSignal from "react-onesignal";
 import { useEffect, useRef } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
 import { DateTime } from "luxon";
@@ -13,6 +13,7 @@ import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 import {
   TwitterSpace2Event,
   TermsAndCondition,
+  LoyaltyProject,
   QuestProject,
   PrivacyPolicy,
   Whitelisting,
@@ -278,6 +279,8 @@ export const App = () => {
                   <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                   <Route path="/launcher" element={ <Launcher /> } />
                   <Route path="/account" element={ <Account /> } />
+                  <Route path="/loyalty" element={ <Navigate to="/quest" replace /> } />
+                  <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                   <Route path="/quest" element={ <Quest /> } />
                   <Route path="/quest/:id" element={ <QuestProject /> } />
                   <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
