@@ -12,7 +12,7 @@ import { TopSection } from "./components/top-section";
 
 import { Ecosystem } from "./components/ecosystem";
 import { Launcher } from "./components/launcher-section";
-import { AlphaLoyalty } from "./components/alpha-loyalty-section";
+import { AlphaQuest } from "./components/alpha-quest-section";
 import { LaunchBlockchain } from "./components/launch-blockchain-section";
 import { AlphaBox } from "./components/alphabox-section";
 import { Partners } from "./components/partners";
@@ -78,7 +78,7 @@ export const Home = () => {
 
           <Launcher />
 
-          <AlphaLoyalty />
+          <AlphaQuest />
 
           <LaunchBlockchain />
 

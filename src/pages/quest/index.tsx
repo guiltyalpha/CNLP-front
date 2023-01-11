@@ -18,7 +18,7 @@ import { PreviousProjects } from "./components/previous-projects";
 
 import st from "./loyalty-event.module.css";
 
-export const Loyalty = () => {
+export const Quest = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -212,8 +212,6 @@ export const Loyalty = () => {
     return previousProjects;
   }, [activeProjects, participatedProjects]);
 
-
-  // TODOR: update logic
   useEffect(() => {
     getLoyalty();
   }, [isWalletConnected]);
@@ -231,7 +229,7 @@ export const Loyalty = () => {
   return (
     <div className="background-other">
       <Helmet>
-        <title>AlphaLoyalty</title>
+        <title>AlphaQuest</title>
       </Helmet>
 
       { !isLoaded ? (
