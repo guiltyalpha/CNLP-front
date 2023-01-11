@@ -71,45 +71,6 @@ const rootElement = document.getElementById("root") as HTMLElement;
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(rootElement!);
 
-// Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.
-// Google translate error:
-
-if (typeof Node === "function" && Node.prototype) {
-  // eslint-disable-next-line @typescript-eslint/unbound-method
-  const originalRemoveChild = Node.prototype.removeChild;
-  //@ts-ignore
-  Node.prototype.removeChild = function(child) {
-    if (child.parentNode !== this) {
-      if (console) {
-        console.error("Cannot remove a child from a different parent", child, this);
-      }
-
-      return child;
-    }
-
-    // @ts-ignore
-    // eslint-disable-next-line prefer-rest-params
-    return originalRemoveChild.apply(this, arguments);
-  };
-
-  // eslint-disable-next-line @typescript-eslint/unbound-method
-  const originalInsertBefore = Node.prototype.insertBefore;
-  //@ts-ignore
-  Node.prototype.insertBefore = function(newNode, referenceNode) {
-    if (referenceNode && referenceNode.parentNode !== this) {
-      if (console) {
-        console.error("Cannot insert before a reference node from a different parent", referenceNode, this);
-      }
-
-      return newNode;
-    }
-
-    // @ts-ignore
-    // eslint-disable-next-line prefer-rest-params
-    return originalInsertBefore.apply(this, arguments);
-  };
-}
-
 root.render(
   <ApiProvider>
     <WagmiProvider>
