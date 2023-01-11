@@ -143,7 +143,7 @@ export interface ILoyaltyHeroItem {
 export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
   {
     id: 1,
-    text: "With AlphaLoyalty you can earn crypto by completing tasks of our partners.",
+    text: "With AlphaQuest you can earn crypto by completing tasks of our partners.",
     icon: "loyalty-crown",
     hideArrow: false,
     width: 278,

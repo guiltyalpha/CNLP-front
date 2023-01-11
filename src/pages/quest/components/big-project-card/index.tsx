@@ -27,7 +27,7 @@ export const BigProjectCard = ({
 
   return (
     <Link
-      to={ `/loyalty/${data.linkTitle}` }
+      to={ `/quest/${data.linkTitle}` }
       className={ st.wrapper }
     >
       <div className={ st.image }>

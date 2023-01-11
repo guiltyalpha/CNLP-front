@@ -110,7 +110,7 @@ export const Header = () => {
                 component="span"
                 sx={ { ml: 1 } }
               >
-                AlphaLoyalty
+                AlphaQuest
               </Box>
             </Box>
           </Button>

@@ -5,7 +5,7 @@ import { Button } from "@components";
 
 import st from "./alphabox.module.css";
 
-export const AlphaLoyalty = () => {
+export const AlphaQuest = () => {
   return (
     <Box
       className={ classnames(st.container, "c-wrap") }
@@ -16,7 +16,7 @@ export const AlphaLoyalty = () => {
           className={ classnames(st.title, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
           component="h3"
           mb={ { xs: 2 } }
-        >Earn crypto with AlphaLoyalty</Box>
+        >Earn crypto with AlphaQuest</Box>
 
         <div className={ st.decor }></div>
 
@@ -27,9 +27,9 @@ export const AlphaLoyalty = () => {
         <Button
           className={ st.button }
           style="colorfull"
-          href="/loyalty"
+          href="/quest"
           target="_self"
-        ><div>AlphaLoyalty</div></Button>
+        ><div>AlphaQuest</div></Button>
       </div>
     </Box>
   );

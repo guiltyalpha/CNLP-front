@@ -28,7 +28,7 @@ export const SmallProjectCard = ({
 
   return (
     <Link
-      to={ `/loyalty/${data.linkTitle}` }
+      to={ `/quest/${ data.linkTitle }` }
       className={ classnames(st.wrapper, { [st.ended]: ended }) }
     >
       <div className={ st.image }>

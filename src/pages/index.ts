@@ -1,5 +1,5 @@
 export { TermsAndCondition } from "./terms-and-condition";
-export { LoyaltyProject } from "./loyalty-project";
+export { QuestProject } from "./quest-project";
 export { PrivacyPolicy } from "./privacy-policy";
 export { Whitelisting } from "./whitelisting";
 export { OnlineEvent } from "./events/online-event";
@@ -12,8 +12,8 @@ export { Launcher } from "./launcher";
 export { Referral } from "./referral";
 export { AboutUs } from "./about-us";
 export { Project } from "./project";
-export { Loyalty } from "./loyalty";
 export { Account } from "./account";
 export { SignUp } from "./sign-up";
 export { Login } from "./login";
+export { Quest } from "./quest";
 export { Home } from "./home";

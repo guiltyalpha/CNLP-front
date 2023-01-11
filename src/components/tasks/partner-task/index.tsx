@@ -202,7 +202,7 @@ export const PartnerTask = ({
   };
 
   const goToProject = () => {
-    window.open(`/loyalty/${data.body.partnerProjectLink}`);
+    window.open(`/quest/${data.body.partnerProjectLink}`);
 
     setActiveStatus(2);
   };
