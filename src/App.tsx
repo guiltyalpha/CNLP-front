@@ -13,7 +13,7 @@ import { WagmiContext, AnalyticsContext, AppContext } from "@context";
 import {
   TwitterSpace2Event,
   TermsAndCondition,
-  LoyaltyProject,
+  QuestProject,
   PrivacyPolicy,
   Whitelisting,
   OnlineEvent,
@@ -23,7 +23,7 @@ import {
   NotFound,
   Launcher,
   Project,
-  Loyalty,
+  Quest,
   Home,
 } from "@pages";
 
@@ -306,8 +306,8 @@ export const App = () => {
                   <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
                   <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
                   <Route path="/launcher" element={ <Launcher /> } />
-                  <Route path="/loyalty" element={ <Loyalty /> } />
-                  <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
+                  <Route path="/quest" element={ <Quest /> } />
+                  <Route path="/quest/:id" element={ <QuestProject /> } />
                   <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
                   <Route path="/events/twitterspace2" element={ <TwitterSpace2Event /> } />
                   <Route path="/404" element={ <NotFound />} />

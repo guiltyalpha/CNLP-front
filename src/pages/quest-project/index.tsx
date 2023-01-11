@@ -17,7 +17,7 @@ import { StickyMenu } from "./components/sticky-menu";
 
 import st from "./loyalty.module.css";
 
-export const LoyaltyProject = () => {
+export const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
@@ -115,7 +115,7 @@ export const LoyaltyProject = () => {
   return (
     <div className="background-other">
       <Helmet>
-        <title>AlphaLoyalty</title>
+        <title>AlphaQuest</title>
       </Helmet>
 
       <Box
