@@ -31,6 +31,9 @@ export interface IAppContext {
   isSocialAuthLoaded: boolean
   isRestrictionForCreationPopupOpen: IRestrictionForCreation | null
   isInviteReferralsPopupOpen: boolean
+  localReferralCode: string
+  isAccountMenuOpen: boolean
+  accountPageActiveTab: "Main Activity" | "Settings"
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -45,6 +48,9 @@ export interface IAppContext {
   setIsRestrictionForCreationPopupOpen: React.Dispatch<React.SetStateAction<IRestrictionForCreation | null>>
   setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
   setCountDate: React.Dispatch<React.SetStateAction<string>>
+  setLocalReferralCode: React.Dispatch<React.SetStateAction<string>>
+  setIsAccountMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
+  setAccountPageActiveTab: React.Dispatch<React.SetStateAction<"Main Activity" | "Settings">>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -54,10 +60,13 @@ export const AppProvider = ({ children }: any) => {
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
   const [countDate, setCountDate] = useState<string>("");
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
+  const [accountPageActiveTab, setAccountPageActiveTab] = useState<"Main Activity" | "Settings">("Main Activity");
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const [isRestrictionForCreationPopupOpen, setIsRestrictionForCreationPopupOpen] = useState<IRestrictionForCreation | null>(null);
   const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] = useState<boolean>(false);
+  const [localReferralCode, setLocalReferralCode] = useState<string>("");
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -237,6 +246,9 @@ export const AppProvider = ({ children }: any) => {
     isSocialAuthLoaded,
     isRestrictionForCreationPopupOpen,
     isInviteReferralsPopupOpen,
+    localReferralCode,
+    isAccountMenuOpen,
+    accountPageActiveTab,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -251,6 +263,9 @@ export const AppProvider = ({ children }: any) => {
     setIsRestrictionForCreationPopupOpen,
     setIsInviteReferralsPopupOpen,
     setCountDate,
+    setLocalReferralCode,
+    setIsAccountMenuOpen,
+    setAccountPageActiveTab,
   };
 
   return (

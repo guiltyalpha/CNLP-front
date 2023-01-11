@@ -1,18 +1,20 @@
 import classNames from "classnames";
+import { useContextSelector } from "use-context-selector";
 
 import { Icon, Button } from "@components";
+import { AppContext } from "@context";
 
 import st from "./banner.module.css";
 
 type Props = {
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
-  setActiveState: React.Dispatch<React.SetStateAction<"Main Activity" | "Settings">>
 }
 
 export const Banner = ({
   setIsBunnerClosed,
-  setActiveState,
 }: Props) => {
+  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
+
   return (
     <section className={ st.wrapper }>
       <div className={ st.content }>
@@ -22,7 +24,11 @@ export const Banner = ({
           className={ st.link }
           style="link"
           type="button"
-          onClick={ () => setActiveState("Settings") }
+          onClick={ () => {
+            if(setAccountPageActiveTab) {
+              setAccountPageActiveTab("Settings");
+            }
+          } }
         >setting section</Button>
       </div>
 

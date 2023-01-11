@@ -22,6 +22,7 @@ import {
   Dashboard,
   NotFound,
   Launcher,
+  Referral,
   Account,
   Project,
   Loyalty,
@@ -40,6 +41,7 @@ import {
   Banner,
   CookiePopup,
   WalletsPopup,
+  AccountSidebar,
   RestrictionForCreationPopup,
   InviteReferralsPopup,
 } from "@components";
@@ -258,6 +260,7 @@ export const App = () => {
 
           <div className={ st["content-wrapper"] }>
             { !location.pathname.includes("whitelisting") && <Sidebar /> }
+            { <AccountSidebar /> }
 
             <div className={ st.content }>
               <Scroll scrollTo={ scrollTo }>
@@ -279,6 +282,7 @@ export const App = () => {
                   <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
                   <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
                   <Route path="/events/twitterspace2" element={ <TwitterSpace2Event /> } />
+                  <Route path="/referral" element={ <Referral /> } />
                   <Route path="/404" element={ <NotFound />} />
                   <Route path="/:param" element={ <Shortener /> } />
                   <Route path="*" element={ <NotFound /> } />

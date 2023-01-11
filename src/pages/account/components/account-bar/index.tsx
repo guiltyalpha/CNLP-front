@@ -10,18 +10,12 @@ import { Wallet } from "./components/wallet";
 
 import st from "./account.module.css";
 
-type Props = {
-  activeState: "Main Activity" | "Settings"
-  setActiveState: React.Dispatch<React.SetStateAction<"Main Activity" | "Settings">>
-}
-
-export const AccountBar = ({
-  activeState,
-  setActiveState,
-}: Props) => {
+export const AccountBar = () => {
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
   const setIsInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.setIsInviteReferralsPopupOpen);
+  const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
+  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
 
   return (
     <>
@@ -46,15 +40,19 @@ export const AccountBar = ({
           mb={ 2 }
         >
           <Button
-            className={ classnames(st.button, { [st.active]: activeState === "Main Activity" }) }
+            className={ classnames(st.button, { [st.active]: accountPageActiveTab === "Main Activity" }) }
             style="task"
             size="medium"
             type="button"
-            onClick={ () => setActiveState("Main Activity") }
+            onClick={ () => {
+              if(setAccountPageActiveTab) {
+                setAccountPageActiveTab("Main Activity");
+              }
+            } }
           >
             <>
               <Icon
-                name="account-info"
+                name="account-main-activity"
                 size="24"
               />
 
@@ -88,11 +86,15 @@ export const AccountBar = ({
           </Button>
 
           <Button
-            className={ classnames(st.button, { [st.active]: activeState === "Settings" }) }
+            className={ classnames(st.button, { [st.active]: accountPageActiveTab === "Settings" }) }
             style="task"
             size="medium"
             type="button"
-            onClick={ () => setActiveState("Settings") }
+            onClick={ () => {
+              if(setAccountPageActiveTab) {
+                setAccountPageActiveTab("Settings");
+              }
+            } }
           >
             <>
               <Icon

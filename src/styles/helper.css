@@ -140,6 +140,11 @@
   margin-right: 8px;
 }
 
+.c-button-main:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  outline-offset: 2px;
+}
+
 .c-button-disabled,
 .c-button-disabled:hover,
 .c-button-disabled.active {

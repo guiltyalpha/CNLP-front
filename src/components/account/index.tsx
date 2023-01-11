@@ -14,6 +14,7 @@ import st from "./account.module.css";
 export const Account = () => {
   const location = useLocation();
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
 
   const { address } = useAccount();
 
@@ -65,14 +66,24 @@ export const Account = () => {
           <NavLink
             to="/login"
             className={ linkData => classnames(st.button, st["button-left"], { [st.active]: linkData.isActive }, "c-font-16-20 c-font-color") }
-          > Login</NavLink>
+            onClick={ () => {
+              if(setIsMenuOpen) {
+                setIsMenuOpen(false);
+              }
+            } }
+          >Login</NavLink>
 
           <div className={ st.decor }></div>
 
           <NavLink
             to="/sign-up"
             className={ linkData => classnames(st.button, st["button-right"], { [st.active]: linkData.isActive }, "c-font-16-20 c-font-color") }
-          > Sign Up</NavLink>
+            onClick={ () => {
+              if(setIsMenuOpen) {
+                setIsMenuOpen(false);
+              }
+            } }
+          >Sign Up</NavLink>
         </div>
       ) }
     </>

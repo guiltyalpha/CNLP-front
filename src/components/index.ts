@@ -1,6 +1,7 @@
 export { RestrictionForCreationPopup } from "./restriction-for-creation-popup";
 export { InviteReferralsPopup } from "./invite-referrals-popup";
 export { InviteReferralButton } from "./invite-referral-button";
+export { AccountSidebar } from "./account-sidebar";
 export { FilterWrapped } from "./filter-wrapped";
 export { WalletsPopup } from "./wallets-popup";
 export { FilterSelect } from "./filter-select";

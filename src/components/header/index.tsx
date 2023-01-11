@@ -1,9 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
-import { isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
+import classnames from "classnames";
 import { Box } from "@mui/material";
 
-import { Button, Icon } from "@components";
+import { Button, Icon, Image } from "@components";
 import { AppContext } from "@context";
 import { Account } from "@components";
 
@@ -12,11 +12,41 @@ import st from "./header.module.css";
 export const Header = () => {
   const location = useLocation();
 
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
+  const isAccountMenuOpen = useContextSelector(AppContext, state => state.isAccountMenuOpen);
   const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
+  const setIsAccountMenuOpen = useContextSelector(AppContext, state => state.setIsAccountMenuOpen);
 
   return (
     <header className={ st.header }>
+      { accountInfo?.connected && (
+        <Box className={ st["account-wrapper"] } mr="auto">
+          <Button
+            className={ classnames( st.account, { [st.image]: accountInfo.image, [st.svg]: !accountInfo.image }) }
+            style="icon"
+            size="small"
+            onClick={ () => {
+              if(!setIsAccountMenuOpen || !setIsMenuOpen) {
+                return;
+              }
+
+              setIsMenuOpen(false);
+              setIsAccountMenuOpen(true);
+            }}
+          >
+            { accountInfo.image ? (
+              <Image src={ accountInfo.image } alt={ accountInfo.username } size="10"/>
+            ) : (
+              <Icon
+                name="account-user"
+                size="24"
+              />
+            ) }
+          </Button>
+        </Box>
+      ) }
+
       <Link
         className={ st.logo }
         to="/"
@@ -34,52 +64,62 @@ export const Header = () => {
       </Link>
 
       { !location.pathname.includes("whitelisting") && (
-        <Box className={ st.menu } sx={ { ml: "auto" } }>
+        <Button
+          className={ st.menu } sx={ { ml: "auto" } }
+          style="icon"
+          size="small"
+          onClick={ () => {
+            if(!setIsMenuOpen || !setIsAccountMenuOpen) {
+              return;
+            }
+
+            if(isMenuOpen || isAccountMenuOpen) {
+              setIsMenuOpen(false);
+              setIsAccountMenuOpen(false);
+            }
+
+            if(!isMenuOpen && !isAccountMenuOpen) {
+              setIsMenuOpen(true);
+            }
+          } }
+        >
           <Icon
-            name={ isMenuOpen ? "menu-close" : "menu-open" }
+            name={ isMenuOpen || isAccountMenuOpen ? "menu-close" : "menu-open" }
             height="24"
             width="24"
-            onClick={ () => {
-              if(setIsMenuOpen) {
-                setIsMenuOpen(!isMenuOpen);
-              }
-            } }
           />
-        </Box>
+        </Button>
       ) }
 
+      <>
+        <Box className={ st.wallet } sx={ { ml: "auto" } }>
+          <Button
+            style="checked"
+            size="small"
+            target="_self"
+            href="/loyalty"
+          >
+            <Box sx={ { display: "flex", alignItems: "center" } }>
+              <Icon
+                name="menu-loyalty"
+                width="18"
+                height="18"
+              />
 
-      { !isMobile && (
-        <>
-          <Box className={ st.wallet } sx={ { ml: "auto" } }>
-            <Button
-              style="checked"
-              size="small"
-              target="_self"
-              href="/loyalty"
-            >
-              <Box sx={ { display: "flex", alignItems: "center" } }>
-                <Icon
-                  name="menu-loyalty"
-                  width="18"
-                  height="18"
-                />
-
-                <Box
-                  component="span"
-                  sx={ { ml: 1 } }
-                >
-                  AlphaLoyalty
-                </Box>
+              <Box
+                component="span"
+                sx={ { ml: 1 } }
+              >
+                AlphaLoyalty
               </Box>
-            </Button>
-          </Box>
+            </Box>
+          </Button>
+        </Box>
 
-          <Box className={ st.wallet } sx={ { ml: 1.5 } }>
-            <Account />
-          </Box>
-        </>
-      ) }
+        <Box className={ st.wallet } sx={ { ml: 1.5 } }>
+          <Account />
+        </Box>
+      </>
     </header>
   );
 };

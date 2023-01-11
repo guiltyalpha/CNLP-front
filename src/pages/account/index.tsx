@@ -28,7 +28,8 @@ export const Account = () => {
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
-  const [activeState, setActiveState] = useState<"Main Activity" | "Settings">("Main Activity");
+
+  const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
 
   // const getAccountInfo = async () => {
   const getAccountInfo = () => {
@@ -72,7 +73,6 @@ export const Account = () => {
       { !accountInfo?.referralCode && !isBunnerClosed && (
         <Banner
           setIsBunnerClosed={ setIsBunnerClosed }
-          setActiveState={ setActiveState }
         />
       ) }
 
@@ -89,19 +89,16 @@ export const Account = () => {
               className={ classnames(st.header, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
               component="h3"
               mb={ { md: 3 } }
-            >{ activeState }</Box>
+            >{ accountPageActiveTab }</Box>
 
             <Box className={ st.sticky }>
-              <AccountBar
-                activeState={ activeState }
-                setActiveState={ setActiveState }
-              />
+              <AccountBar />
             </Box>
 
             <Box className={ st.blocks }>
-              { activeState === "Main Activity" && <MainActivity investorStatistic={ investorStatistic } /> }
+              { accountPageActiveTab === "Main Activity" && <MainActivity investorStatistic={ investorStatistic } /> }
 
-              { activeState === "Settings" && <Settings /> }
+              { accountPageActiveTab === "Settings" && <Settings /> }
             </Box>
           </>
         ) }

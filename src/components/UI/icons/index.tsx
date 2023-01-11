@@ -1063,6 +1063,17 @@ export const Icons = () => {
           </symbol>
 
           <symbol
+            id="account-main-activity"
+            viewBox="0 0 24 25"
+            fill="none"
+          >
+            <path d="M21 5H3C2.44771 5 2 5.50368 2 6.125V19.875C2 20.4963 2.44771 21 3 21H21C21.5523 21 22 20.4963 22 19.875V6.125C22 5.50368 21.5523 5 21 5Z" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M12 9V17" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M16 12V17" stroke="currentColor" strokeWidth="1.5"/>
+            <path d="M8 11V17" stroke="currentColor" strokeWidth="1.5"/>
+          </symbol>
+
+          <symbol
             id="google-store"
             viewBox="0 0 136 40"
             fill="none"

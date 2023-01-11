@@ -19,9 +19,12 @@
 }
 
 .button {
+  flex: 1;
   padding: 10px 12px;
   background-color: transparent;
   border: none;
+  text-align: center;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color .3s;
 }
@@ -32,6 +35,12 @@
 
 .button-right {
   border-radius: 0 10px 10px 0;
+}
+
+.button-left:focus-visible,
+.button-right:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  outline-offset: 2px;
 }
 
 .button:hover {

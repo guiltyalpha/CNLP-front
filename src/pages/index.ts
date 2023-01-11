@@ -9,6 +9,7 @@ export { Dashboard } from "./dashboard";
 export { Shortener } from "./shortener";
 export { NotFound } from "./not-found";
 export { Launcher } from "./launcher";
+export { Referral } from "./referral";
 export { AboutUs } from "./about-us";
 export { Project } from "./project";
 export { Loyalty } from "./loyalty";

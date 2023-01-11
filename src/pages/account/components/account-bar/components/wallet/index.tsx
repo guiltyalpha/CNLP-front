@@ -10,7 +10,6 @@ import { AppContext } from "@context";
 
 import st from "./wallet.module.css";
 
-
 export const Wallet = () => {
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);

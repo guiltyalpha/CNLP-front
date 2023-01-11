@@ -3,6 +3,6 @@ export const SocialAuth = () => {
   window.close();
 
   return (
-    <></>
+    <div style={ { flex: 1 } }></div>
   );
 };

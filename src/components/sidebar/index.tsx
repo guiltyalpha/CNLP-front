@@ -4,14 +4,12 @@ import classnames from "classnames";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 
-import { Scroll, Decor } from "@components";
+import { Scroll, Decor, Account } from "@components";
 import { AppContext } from "@context";
 import { PATHS, MENU, IMenuItem } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
-
-import { Wallet } from "./components/wallet";
 
 import st from "./sidebar.module.css";
 
@@ -20,6 +18,7 @@ export const Sidebar = () => {
   const [openedMenu, setOpenedMenu] = useState<number | null>(null);
   const [menu] = useState<IMenuItem[]>(MENU);
 
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
 
   const defineOpenedMenu = (path: string) => {
@@ -73,7 +72,14 @@ export const Sidebar = () => {
       </nav>
 
       <footer className={ st.footer }>
-        <Wallet />
+        { !accountInfo?.connected && (
+          <Box
+            className={ st.account }
+            mx={ 2 } mb={ 2 }
+          >
+            <Account />
+          </Box>
+        ) }
 
         <div className={ st["footer-bord"] }>
           <div className={ st["footer-content"] }>
