@@ -46,9 +46,9 @@ export const TopSection = () => {
             <Button
               className={ st.button }
               style="colorfull"
-              href="/loyalty"
+              href="/quest"
               target="_self"
-            >AlphaLoyalty</Button>
+            >AlphaQuest</Button>
           </div>
         </Box>
       </Box>

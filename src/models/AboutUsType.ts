@@ -38,8 +38,8 @@ export const aboutPointsData: IAboutPointItem[] = [
   {
     id: 3,
     icon: "menu-loyalty",
-    title: "AlphaLoyalty  Program",
-    description: "AlphaLoyalty is a core feature of our community & social hub. This unique mechanic allows AlphaGuilty users to become a real part of our product. Each user can help our ecosystem grow better, stronger, and improve each day, increasing our mutual value and the value of all our projects",
+    title: "AlphaQuest  Program",
+    description: "AlphaQuest is a core feature of our community & social hub. This unique mechanic allows AlphaGuilty users to become a real part of our product. Each user can help our ecosystem grow better, stronger, and improve each day, increasing our mutual value and the value of all our projects",
     soon: false,
     list: []
   },

@@ -56,7 +56,7 @@ export const Header = () => {
               style="checked"
               size="small"
               target="_self"
-              href="/loyalty"
+              href="/quest"
             >
               <Box sx={ { display: "flex", alignItems: "center" } }>
                 <Icon
@@ -69,7 +69,7 @@ export const Header = () => {
                   component="span"
                   sx={ { ml: 1 } }
                 >
-                  AlphaLoyalty
+                  AlphaQuest
                 </Box>
               </Box>
             </Button>

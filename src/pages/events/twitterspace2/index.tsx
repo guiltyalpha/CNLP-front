@@ -64,9 +64,9 @@ export const TwitterSpace2Event = () => {
           <div className={ st.wrapper }>
             <Box mb={ { md: 10 } }>
               <EventAccessSection
-                text="All twitter space participants can earn AlphaLoyalty tokens for social activity. All details in the link below."
-                buttonName="AlphaLoyalty"
-                buttonLink="https://alphaguilty.io/loyalty/alphaguilty"
+                text="All twitter space participants can earn AlphaQuest tokens for social activity. All details in the link below."
+                buttonName="AlphaQuest"
+                buttonLink="https://alphaguilty.io/quest/alphaguilty"
               />
             </Box>
 

@@ -4,18 +4,14 @@ import { ILoyaltyProject } from "@models";
 
 import { SmallProjectCard } from "../small-project-card";
 
-import st from "./participate-projects.module.css";
+import st from "./previous-projects.module.css";
 
 type Props = {
   projects: ILoyaltyProject[]
-  changeStatus: boolean
-  setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
 }
 
-export const ParticipateProjects = ({
-  projects,
-  changeStatus,
-  setChangeStatus,
+export const PreviousProjects = ({
+  projects
 }: Props) => {
   return (
     <section>
@@ -23,15 +19,11 @@ export const ParticipateProjects = ({
         component="h3"
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         mb={ 2 }
-      >Your AlphaLoyalty projects</Box>
+      >Ended AlphaQuest projects</Box>
 
       <section className={ st.items }>
         { projects.map((item: ILoyaltyProject) => (
-          <SmallProjectCard
-            key={ item.id } data={ item }
-            changeStatus={ changeStatus }
-            setChangeStatus={ setChangeStatus }
-          />
+          <SmallProjectCard key={ item.id } data={ item } ended={ true }/>
         ))}
       </section>
     </section>

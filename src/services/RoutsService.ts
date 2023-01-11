@@ -9,7 +9,7 @@ export const pageName = (pathName: string | null) => {
     "/terms-and-condition": "Terms and condition",
     "/privacy-policy": "Privacy policy",
     "/launcher": "Launcher",
-    "/loyalty": "Loyalty",
+    "/quest": "Quest",
     "/online-meetup": "Online meetup",
   };
 
@@ -31,8 +31,8 @@ export const pageName = (pathName: string | null) => {
     return `Event: ${ pathArr[2] }`;
   }
 
-  if(pathArr[1] === "loyalty") {
-    return `Loyalty: ${ pathArr[2] }`;
+  if(pathArr[1] === "quest") {
+    return `Quest: ${ pathArr[2] }`;
   }
 
   return undefined;

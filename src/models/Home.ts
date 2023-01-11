@@ -34,11 +34,11 @@ export const Ecosystem: IEcosystemItem[] = [
   },
   {
     id: 2,
-    title: "AlphaLoyalty",
+    title: "AlphaQuest",
     description: "Earn crypto, allocations, and gifts with $0 investment",
     status: "active",
     statusText: "",
-    path: "/loyalty",
+    path: "/quest",
     type: "self",
     icon: "ecosystem-loyalty",
   },
