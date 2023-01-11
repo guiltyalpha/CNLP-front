@@ -45,7 +45,6 @@ export const AccountSidebar = () => {
       <nav className={ st["nav-wrapper"] }>
         <Scroll>
           <div className={ st.nav }>
-
             <Button
               className={ classnames(st.button, "c-button-main", { active: accountPageActiveTab === "Main Activity" && location.pathname === "/account" }) }
               style="icon"
@@ -67,7 +66,7 @@ export const AccountSidebar = () => {
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main") }
+              className={ classnames(st.button, "c-button-main", { "c-button-disabled": true }) }
               style="icon"
               size="small"
               type="button"
@@ -107,7 +106,7 @@ export const AccountSidebar = () => {
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main") }
+              className={ classnames(st.button, "c-button-main", { "c-button-disabled": true }) }
               style="icon"
               size="small"
               type="button"

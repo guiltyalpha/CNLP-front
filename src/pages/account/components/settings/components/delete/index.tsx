@@ -76,6 +76,8 @@ export const Delete = () => {
         connected: false,
         referralCode: null,
         wallet: null,
+        username: "",
+        newInvestor: false,
         connectedAccounts: {
           discord: null,
           telegram: null,

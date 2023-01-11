@@ -141,6 +141,7 @@ export const AccountBar = () => {
           <Button
             className={ st["footer-button"] }
             style="link"
+            disabled={ true }
           >
             Contact Support
           </Button>

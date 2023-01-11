@@ -43,6 +43,7 @@
     "react-markdown": "^8.0.3",
     "react-number-format": "^4.9.3",
     "react-onesignal": "^2.0.4",
+    "react-phone-input-2": "^2.15.1",
     "react-router-dom": "^6.4.3",
     "recharts": "^2.2.0",
     "remark-directive": "^2.0.1",

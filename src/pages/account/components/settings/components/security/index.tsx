@@ -4,6 +4,7 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
 import { useNavigate } from "react-router-dom";
+import PhoneInput from "react-phone-input-2";
 
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";
@@ -73,6 +74,8 @@ export const Security = () => {
         connected: false,
         referralCode: null,
         wallet: null,
+        username: "",
+        newInvestor: false,
         connectedAccounts: {
           discord: null,
           telegram: null,
@@ -114,6 +117,8 @@ export const Security = () => {
             }
           } }
         >
+          <PhoneInput
+          />
           {/* <Box mb={ { xs: 2, md: 3 } }>
             <Input
               className="c-full-width"

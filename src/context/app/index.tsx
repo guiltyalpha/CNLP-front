@@ -73,6 +73,8 @@ export const AppProvider = ({ children }: any) => {
     connected: false,
     referralCode: null,
     wallet: null,
+    username: "",
+    newInvestor: false,
     connectedAccounts: {
       discord: null,
       telegram: null,
@@ -183,6 +185,8 @@ export const AppProvider = ({ children }: any) => {
       connected: false,
       referralCode: null,
       wallet: null,
+      username: "",
+      newInvestor: false,
       connectedAccounts: {
         discord: null,
         telegram: null,

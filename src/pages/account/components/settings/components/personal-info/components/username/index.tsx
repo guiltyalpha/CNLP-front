@@ -38,8 +38,8 @@ export const Username = () => {
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 400 && response.code === 1) {
-      formik.setErrors({ username: "Username is already in use!" });
+    if(response.status === 400 && response.data.errorCode === 1000) {
+      formik.setErrors({ username: "Username already exist!" });
 
       return;
     }

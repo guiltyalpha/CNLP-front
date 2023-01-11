@@ -1,10 +1,49 @@
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
+
+import { AppContext } from "@context";
+import { IALoyaltyProjects } from "@models";
 
 import st from "./alphaloyalty-income.module.css";
 
 export const AlphaLoyaltyIncome = () => {
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+
+  const alphaLoyalty: number = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty) {
+      return accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const totalProjects: number = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects) {
+      return accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const totalTasks: number = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks) {
+      return accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const loyaltyProjects: IALoyaltyProjects[] = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects) {
+      return accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects;
+    }
+
+    return [];
+  }, [accountInfo]);
+
   return (
     <section className={ st.content }>
       <Box
@@ -21,36 +60,49 @@ export const AlphaLoyaltyIncome = () => {
       </Box>
 
       <Box className={ st.cont }>
-        <p className="c-font-grad c-font-32-36 c-inline-block">74.53AL</p>
+        <p className="c-font-grad c-font-32-36 c-inline-block">{ alphaLoyalty }AL</p>
 
-        <p className="c-font-14-20 c-font-color">You did 96 Tasks in 40 Projects</p>
+        { totalProjects === 0 ? (
+          <p className="c-font-14-20 c-font-color">You haven't started yet</p>
+        ) : (
+          <p className="c-font-14-20 c-font-color">You did { totalTasks } Tasks in { totalProjects } Projects</p>
+        ) }
 
-        <Box
-          component="p"
-          className="c-font-14-20 c-font-color-3"
-          mt={ 2 }
-          mb={ 1 }
-        >
-          Top 3 projects
-        </Box>
+        { loyaltyProjects.length > 0 ? (
+          <>
+            <Box
+              component="p"
+              className="c-font-14-20 c-font-color-3"
+              mt={ 2 }
+              mb={ 1 }
+            >
+              Top 3 projects
+            </Box>
 
-        <Box className={ st.info }>
-          <Box className={ st["info-item"] }>
-            <p className={ classnames(st["info-item-title"], "c-font-12-16 c-font-color") }>OrbiterOne & AMLSafe spec</p>
+            <Box className={ st.info }>
+              { loyaltyProjects.map((project: IALoyaltyProjects) => (
+                <Box
+                  className={ st["info-item"] }
+                  key={ project.loyaltyProjectsName }
+                >
+                  <p className={ classnames(st["info-item-title"], "c-font-12-16 c-font-color") }>{ project.loyaltyProjectsName }</p>
 
-            <div className={ st["info-decor"] } />
+                  <div className={ st["info-decor"] } />
 
-            <p className="c-font-12-16 c-font-color c-nowrap c-text-right">40.16AL</p>
+                  <p className="c-font-12-16 c-font-color c-nowrap c-text-right">{ project.amount }AL</p>
+                </Box>
+              ) )}
+            </Box>
+          </>
+        ) : (
+          <Box
+            component="p"
+            className="c-font-14-20 c-font-color-3"
+            mt={ 2 }
+          >
+            The best projects will be shown here
           </Box>
-
-          <Box className={ st["info-item"] }>
-            <p className={ classnames(st["info-item-title"], "c-font-12-16 c-font-color") }>Creature Hunters</p>
-
-            <div className={ st["info-decor"] } />
-
-            <p className="c-font-12-16 c-font-color c-nowrap c-text-right">18.79AL</p>
-          </Box>
-        </Box>
+        ) }
       </Box>
     </section>
   );

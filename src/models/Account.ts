@@ -1,21 +1,6 @@
 export type TSettingsTabs = "Personal info" | "Security" | "Delete";
 export type TAccountTabs = "Main Activity" | "Settings";
 
-export interface IAccount {
-  connected: boolean
-  username?: string
-  entryUsername?: string
-  authType?: TSocialAuthType
-  referralCode: string | null
-  wallet: any
-  image?: string
-  connectedAccounts: {
-    discord: string | null
-    telegram: string | null
-    twitter: string | null
-  }
-}
-
 export interface IPutInvestor {
   username?: string
   wallet?: string
@@ -106,55 +91,56 @@ export const ranksItems: IRankScore[] = [
   },
 ];
 
-export interface IResponseInvestorDto {
-  newInvestor: boolean;
-  wallet: string | null;
-  username: string;
-  referralCode: string | null;
+export interface IAccount {
+  connected: boolean
+  entryUsername?: string
+  authType?: TSocialAuthType
+  image?: string
+  newInvestor: boolean
+  wallet: string | null
+  username: string
+  referralCode: string | null
   connectedAccounts: {
-    twitter: string | null;
-    discord: string | null;
-    telegram: string | null;
-  };
-  referralInfo: {
-    code: string;
+    twitter: string | null
+    discord: string | null
+    telegram: string | null
+  }
+  referralInfo?: {
+    code: string
     alphaGultyIncome: {
-      totalTokens: number;
-      currentLevel: Level;
-      levels: Level[];
-      namedLevels: Level[];
-      referralIncome: number;
-      alphaLoyalty: number;
-    };
+      totalTokens: number
+      currentLevel: Level
+      levels: Level[]
+      namedLevels: Level[]
+      referralIncome: number
+      alphaLoyalty: number
+    }
     alphaLoyaltyIncome: {
-      alphaLoyalty: number;
-      totalProjects: number;
-      totalTasks: number;
-      loyaltyProjects: LoyaltyProjects[];
-    };
+      alphaLoyalty: number
+      totalProjects: number
+      totalTasks: number
+      loyaltyProjects: IALoyaltyProjects[]
+    }
     referralIncomeByMounth: {
-      avarageByMounth: number;
-      referralIncomeByMounth: ReferralInfoHistory[];
-    };
-    availableReferralIncome: {
-      availableToClaim: number;
-      referralIncomesLastMounth: number;
-    };
+      avarageByMounth: number
+      referralIncomeByMounth: ReferralInfoHistory[]
+    }
+    availableReferralIncome: IAvailableReferralIncome
     currentReferralRank: {
-      currentRank: ReferralRanksRule;
-      nextRanks: ReferralRanksRule[];
-      referralRankReachedVolume: number;
-      volumeForNextRank: number;
-    };
+      currentRank: ReferralRanksRule
+      nextRanks: ReferralRanksRule[]
+      referralRankReachedVolume: number
+      volumeForNextRank: number
+    }
     monthlyReferralVolume: {
-      monthlyReferralVolume: number;
-      referralTotal: number;
-      ranksTotal: number;
-      currentProfit: number;
-      monthlyGroupVolume: number;
-      referralsByRanks: ReferralByRanksRule;
-    };
-  };
+      monthlyReferralVolume: number
+      referralTotal: number
+      ranksTotal: number
+      currentProfit: number
+      monthlyGroupVolume: number
+      referralsByRanks: ReferralByRanksRule
+    }
+  }
 }
 
 interface Level {
@@ -163,7 +149,7 @@ interface Level {
   name: string;
 }
 
-interface LoyaltyProjects {
+export interface IALoyaltyProjects {
   amount: number;
   loyaltyProjectsName: string;
 }
@@ -181,4 +167,9 @@ export interface ReferralRanksRule {
 
 export interface ReferralByRanksRule {
   [key: string]: { total: number; gropVolume: number };
+}
+
+export interface IAvailableReferralIncome {
+  availableToClaim: number
+  referralIncomesLastMounth: number
 }

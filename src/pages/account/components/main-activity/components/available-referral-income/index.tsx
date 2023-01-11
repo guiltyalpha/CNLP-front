@@ -1,11 +1,32 @@
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { useContextSelector } from "use-context-selector";
 
 import { Button } from "@components";
+import { AppContext } from "@context";
 
 import st from "./available-referral-income.module.css";
 
 export const AvailableReferralIncome = () => {
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+
+  const availableToClaim: number = useMemo(() => {
+    if(accountInfo?.referralInfo?.availableReferralIncome.availableToClaim) {
+      return accountInfo?.referralInfo?.availableReferralIncome.availableToClaim;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const referralIncomesLastMounth: number = useMemo(() => {
+    if(accountInfo?.referralInfo?.availableReferralIncome.referralIncomesLastMounth) {
+      return accountInfo?.referralInfo?.availableReferralIncome.referralIncomesLastMounth;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
   return (
     <section className={ st.content }>
       <Box
@@ -20,13 +41,14 @@ export const AvailableReferralIncome = () => {
         component="p"
         className={ classnames(st.title, "c-font-grad c-font-32-36 c-inline-block") }
         mb={ 2 }
-      >273.45AL <Box component="span" className="c-font-12-16" ml={ .5 }>+33.9 last month</Box></Box>
+      >{ availableToClaim && availableToClaim > 0 ? `${ availableToClaim }AL` : "0 AL" } { referralIncomesLastMounth && referralIncomesLastMounth > 0 ? <Box component="span" className="c-font-12-16" ml={ .5 }>+{ referralIncomesLastMounth } last month</Box> : null }</Box>
 
       <Button
         className={ st.button }
         style="task"
         size="task"
         type="button"
+        disabled={ availableToClaim === 0 }
       >Claim</Button>
     </section>
   );
