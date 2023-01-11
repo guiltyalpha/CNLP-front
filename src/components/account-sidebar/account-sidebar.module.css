@@ -54,6 +54,13 @@
   padding: 11px !important;
 }
 
+.footer {
+  margin: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 @media (min-width: 1280px) {
   .wrapper {
     display: none;

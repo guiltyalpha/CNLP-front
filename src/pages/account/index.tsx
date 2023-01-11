@@ -7,7 +7,6 @@ import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
 import { Loader } from "@components";
-import { IInvestorStatistic } from "@models";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
 
@@ -24,7 +23,6 @@ export const Account = () => {
 
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const [investorStatistic, setInvestorStatistic] = useState<IInvestorStatistic | null>(null);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
@@ -96,7 +94,7 @@ export const Account = () => {
             </Box>
 
             <Box className={ st.blocks }>
-              { accountPageActiveTab === "Main Activity" && <MainActivity investorStatistic={ investorStatistic } /> }
+              { accountPageActiveTab === "Main Activity" && <MainActivity /> }
 
               { accountPageActiveTab === "Settings" && <Settings /> }
             </Box>

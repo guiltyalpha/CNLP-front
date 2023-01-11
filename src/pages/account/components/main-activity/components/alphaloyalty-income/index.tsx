@@ -2,17 +2,9 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 
-import { IInvestorStatistic } from "@models";
-
 import st from "./alphaloyalty-income.module.css";
 
-type Props = {
-  investorStatistic: IInvestorStatistic | null
-}
-
-export const AlphaLoyaltyIncome = ({
-  investorStatistic,
-}: Props) => {
+export const AlphaLoyaltyIncome = () => {
   return (
     <section className={ st.content }>
       <Box

@@ -3,17 +3,11 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 
 import { CustomAreaChart, Icon } from "@components";
-import { ChartData, IInvestorStatistic } from "@models";
+import { ChartData } from "@models";
 
 import st from "./referral-income.module.css";
 
-type Props = {
-  investorStatistic: IInvestorStatistic | null
-}
-
-export const ReferralIncome = ({
-  investorStatistic,
-}: Props) => {
+export const ReferralIncome = () => {
   const [data, setData] = useState<ChartData[]>([
     // {
     //   name: "Dec",

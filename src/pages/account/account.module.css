@@ -4,13 +4,17 @@
   padding: 0 16px;
 }
 
+.sticky {
+  display: none;
+}
+
 @media (min-width: 768px) {
   .container {
     padding: 0 24px;
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .container {
     display: grid;
     grid-template-areas:
@@ -33,6 +37,7 @@
   }
 
   .sticky {
+    display: block;
     grid-area: sticky;
   }
 }

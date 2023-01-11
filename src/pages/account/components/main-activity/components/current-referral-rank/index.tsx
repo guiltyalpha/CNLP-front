@@ -2,7 +2,7 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 
-import { ITableColumn, IRankScore, ranksItems, IInvestorStatistic } from "@models";
+import { ITableColumn, IRankScore, ranksItems } from "@models";
 import {
   ShowMore,
   Table,
@@ -14,13 +14,7 @@ import { Profit } from "./components/profit";
 
 import st from "./current-referral-rank.module.css";
 
-type Props = {
-  investorStatistic: IInvestorStatistic | null
-}
-
-export const CurrentReferralRank = ({
-  investorStatistic,
-}: Props) => {
+export const CurrentReferralRank = () => {
   const level = "H";
 
   const columns: ITableColumn<IRankScore>[] = [

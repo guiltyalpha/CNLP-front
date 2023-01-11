@@ -7,6 +7,7 @@ import { DateTime } from "luxon";
 import {
   TThemne,
   TWallet,
+  TAccountTabs,
   IWaleltPopup,
   IAccount,
   TSocialAuthType,
@@ -33,7 +34,7 @@ export interface IAppContext {
   isInviteReferralsPopupOpen: boolean
   localReferralCode: string
   isAccountMenuOpen: boolean
-  accountPageActiveTab: "Main Activity" | "Settings"
+  accountPageActiveTab: TAccountTabs
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>

@@ -3,19 +3,12 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 
 import { InviteReferralButton } from "@components";
-import { IInvestorStatistic } from "@models";
 
 import { Progress } from "./components/progress";
 
 import st from "./monthly-referral-volume.module.css";
 
-type Props = {
-  investorStatistic: IInvestorStatistic | null
-}
-
-export const MonthlyReferralVolume = ({
-  investorStatistic,
-}: Props) => {
+export const MonthlyReferralVolume = () => {
   const [activeFilter, setActiveFilter] = useState<string>("Top 5 groups");
 
   return (
