@@ -49,7 +49,7 @@ export const Referral = () => {
 
       setAccountInfo({
         ...accountInfo,
-        referralCode: values.referralCode,
+        newInvestor: false,
       });
     } catch (err: any) {
       LoggerService.error("Data fetching error", err);
@@ -65,52 +65,46 @@ export const Referral = () => {
           className="c-font-20-24 c-fw-500 c-font-color"
           component="p"
           mb={ .5 }
-        >Referral { accountInfo?.referralCode ? "code:" : "" }</Box>
+        >Referral</Box>
 
-        { accountInfo?.referralCode ? (
-          <p className="c-font-14-20 c-font-color">{ accountInfo?.referralCode }</p>
-        ) : (
-          <>
-            <Box
-              className="c-font-14-20 c-font-color"
-              component="p"
-              mb={ 3 }
-            >Add your referral code and increase your income</Box>
+        <Box
+          className="c-font-14-20 c-font-color"
+          component="p"
+          mb={ 3 }
+        >Add your referral code and increase your income</Box>
 
-            <form
-              className={ st.form }
-              autoComplete="off"
-              onSubmit={ (e) => {
-                e.preventDefault();
-                formik.handleSubmit();
+        <form
+          className={ st.form }
+          autoComplete="off"
+          onSubmit={ (e) => {
+            e.preventDefault();
+            formik.handleSubmit();
+          } }
+        >
+          <Box mb={ { xs: 2, md: 3 } }>
+            <Input
+              className="c-full-width"
+              placeholder="Referral code"
+              name="referralCode"
+              value={ formik.values.referralCode }
+              error={ (formik.touched.referralCode && Boolean(formik.errors.referralCode)) }
+              errortext={ formik.errors.referralCode }
+              onChange={ (e) => {
+                formik.setTouched({ ...formik.touched, referralCode: true });
+                formik.handleChange(e);
               } }
-            >
-              <Box mb={ { xs: 2, md: 3 } }>
-                <Input
-                  className="c-full-width"
-                  placeholder="Referral code"
-                  name="referralCode"
-                  value={ formik.values.referralCode }
-                  error={ (formik.touched.referralCode && Boolean(formik.errors.referralCode)) }
-                  errortext={ formik.errors.referralCode }
-                  onChange={ (e) => {
-                    formik.setTouched({ ...formik.touched, referralCode: true });
-                    formik.handleChange(e);
-                  } }
-                />
-              </Box>
+            />
+          </Box>
 
-              <Button
-                className={ st.butt }
-                type="submit"
-                style="task"
-                size="medium"
-                loading={ !isLoaded }
-                disabled={ Boolean(formik.errors.referralCode) || formik.values.referralCode === "" || !isLoaded }
-              >Add Code</Button>
-            </form>
-          </>
-        ) }
+          <Button
+            className={ st.butt }
+            type="submit"
+            style="task"
+            size="medium"
+            loading={ !isLoaded }
+            disabled={ Boolean(formik.errors.referralCode) || formik.values.referralCode === "" || !isLoaded }
+          >Add Code</Button>
+        </form>
       </div>
     </div>
   );

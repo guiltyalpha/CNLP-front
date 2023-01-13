@@ -32,7 +32,7 @@ export const Header = () => {
               }
 
               setIsMenuOpen(false);
-              setIsAccountMenuOpen(true);
+              setIsAccountMenuOpen(!isAccountMenuOpen);
             }}
           >
             { accountInfo.image ? (
@@ -48,7 +48,7 @@ export const Header = () => {
       ) }
 
       <Link
-        className={ st.logo }
+        className={ classnames(st.logo, { [st.acc]: accountInfo?.connected }) }
         to="/"
         onClick={ () => {
           if(location.pathname === "/") {

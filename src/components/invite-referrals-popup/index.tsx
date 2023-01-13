@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -9,18 +10,32 @@ import { AppContext } from "@context";
 import st from "./invite-referrals-popup.module.css";
 
 export const InviteReferralsPopup = () => {
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const isInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.isInviteReferralsPopupOpen);
   const setIsInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.setIsInviteReferralsPopupOpen);
 
   const [isLinkCopied, setIsLinkCopied] = useState<boolean>(false);
   const [isCodeCopied, setIsCodeCopied] = useState<boolean>(false);
 
-  const link = "https://alphaguilty.io/link96ys40";
-  const code = "37504096";
+  const referralCode: string | null = useMemo(() => {
+    if(accountInfo?.referralInfo?.code) {
+      return accountInfo?.referralInfo?.code;
+    }
+
+    return null;
+  }, [accountInfo]);
+
+  const referralLink = useMemo(() => {
+    return `${ window.location.origin }/referral?code=${ referralCode }`;
+  }, [referralCode]);
 
   const handleCopy = (type: "link" | "code") => {
+    if(!referralCode) {
+      return;
+    }
+
     if(type === "link") {
-      navigator.clipboard.writeText(link);
+      navigator.clipboard.writeText(referralLink);
       setIsLinkCopied(true);
 
       setTimeout(() => {
@@ -31,7 +46,7 @@ export const InviteReferralsPopup = () => {
     }
 
     setIsCodeCopied(true);
-    navigator.clipboard.writeText(code);
+    navigator.clipboard.writeText(referralCode);
 
     setTimeout(() => {
       setIsCodeCopied(false);
@@ -88,7 +103,7 @@ export const InviteReferralsPopup = () => {
                     <Box
                       className="c-font-14-20 c-font-color"
                       mr={ 1 }
-                    >{ link }</Box>
+                    >{ referralLink }</Box>
 
                     <Box ml="auto">
                       <Button
@@ -116,7 +131,7 @@ export const InviteReferralsPopup = () => {
                     <Box
                       className="c-font-14-20 c-font-color"
                       mr={ 1 }
-                    >{ code }</Box>
+                    >{ referralCode }</Box>
 
                     <Box ml="auto">
                       <Button

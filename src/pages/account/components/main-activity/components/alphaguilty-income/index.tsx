@@ -1,85 +1,101 @@
-import { useState } from "react";
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
+import { AppContext } from "@context";
 import { ShowMore, Table, Gauge } from "@components";
 import { HelperService } from "@services";
-import { ITableColumn } from "@models";
+import { ITableColumn, ILevel } from "@models";
 
 import { Info } from "./components/info";
 import { Lvl } from "./components/lvl";
 
 import st from "./alphaguilty-income.module.css";
 
-interface IScore {
-  id: string
-  points: string
-  names: string
-  levels: string
-}
-
 export const AlphaguiltyIncome = () => {
-  const scores: IScore[] = [
-    {
-      id: "1",
-      points: "1000",
-      names: "Shiller",
-      levels: "1-3",
-    },
-    {
-      id: "2",
-      points: "3000",
-      names: "Ape",
-      levels: "4-6",
-    },
-    {
-      id: "3",
-      points: "5000",
-      names: "Great Ape",
-      levels: "7-10",
-    },
-    {
-      id: "4",
-      points: "8000",
-      names: "Degen",
-      levels: "11-15",
-    },
-    {
-      id: "5",
-      points: "10000",
-      names: "Guilty",
-      levels: "16-20",
-    },
-    {
-      id: "6",
-      points: "15000",
-      names: "Alpha",
-      levels: "21-25",
-    },
-  ];
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
-  const columns: ITableColumn<IScore>[] = [
+  const alphaLoyalty = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.alphaLoyalty) {
+      return accountInfo.referralInfo.alphaGultyIncome.alphaLoyalty;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const referralIncome = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.referralIncome) {
+      return accountInfo.referralInfo.alphaGultyIncome.referralIncome;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const totalTokens = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.totalTokens) {
+      return accountInfo.referralInfo.alphaGultyIncome.totalTokens;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const namedLevels = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.namedLevels) {
+      return accountInfo.referralInfo.alphaGultyIncome.namedLevels;
+    }
+
+    return [];
+  }, [accountInfo]);
+
+  const currentLevel: ILevel | null = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.currentLevel) {
+      return accountInfo.referralInfo.alphaGultyIncome.currentLevel;
+    }
+
+    return null;
+  }, [accountInfo]);
+
+  const nextLevel = useMemo(() => {
+    const levelIndex = namedLevels.findIndex((level: ILevel) => level.name === currentLevel?.name);
+
+    if(levelIndex !== -1 && namedLevels[levelIndex + 1]) {
+      return namedLevels[levelIndex + 1];
+    }
+
+    return null;
+  }, [namedLevels]);
+
+  const levels: ILevel[] = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.levels) {
+      return accountInfo.referralInfo.alphaGultyIncome.levels;
+    }
+
+    return [];
+  }, [accountInfo]);
+
+  const columns: ITableColumn<ILevel>[] = [
     {
       header: "Place",
-      render: ({ points }: IScore) => (
-        <p className="table-content">{ HelperService.addNumberSeparator(points) }Al</p>
+      render: ({ tokensFrom }: ILevel) => (
+        <p className="table-content">{ HelperService.addNumberSeparator(tokensFrom) }Al</p>
       ),
       width: "33%",
       align: "center"
     },
     {
       header: "Profit",
-      render: ({ names }: IScore) => (
-        <p className="table-content">{ names }</p>
+      render: ({ name }: ILevel) => (
+        <p className="table-content">{ name }</p>
       ),
       width: "33%",
       align: "center"
     },
     {
       header: "Places",
-      render: ({ levels }: IScore) => (
-        <p className="table-content">{ levels }</p>
+      render: ({ number }: ILevel) => (
+        <p className="table-content">{ number }</p>
       ),
       width: "33%",
       align: "center"
@@ -102,11 +118,10 @@ export const AlphaguiltyIncome = () => {
 
       <Box mb={ 2 }>
         <Gauge
-          value={ 85 }
-          min={ 0 }
-          max={ 100 }
-          label="label"
-          units="$"
+          totalTokens={ totalTokens }
+          currentLevel={ currentLevel }
+          levels={ levels }
+          nextLevel={ nextLevel }
         />
       </Box>
 
@@ -117,13 +132,13 @@ export const AlphaguiltyIncome = () => {
         <Info
           title="Referral Income"
           subtitle="Claimed"
-          points="346.9"
+          points={ referralIncome }
         />
 
         <Info
           title="AlphaLoyalty"
           subtitle=""
-          points="74.5"
+          points={ alphaLoyalty }
         />
       </Box>
 
@@ -131,12 +146,12 @@ export const AlphaguiltyIncome = () => {
         className={ st.footer }
         mb={ 1.5 }
       >
-        { scores.length > 0 && scores.map((score: IScore) => (
+        { namedLevels.length > 0 && namedLevels.map((level: ILevel) => (
           <Lvl
-            key={ score.id }
+            key={ level.name }
             image=""
-            points={ score.points }
-            names={ score.names }
+            points={ level.tokensFrom }
+            name={ level.name }
           />
         ))}
       </Box>
@@ -155,7 +170,7 @@ export const AlphaguiltyIncome = () => {
           <Table
             mobile={ 0 }
             columns={ columns }
-            items={ scores }
+            items={ namedLevels }
             loaded={ true }
             type="third"
           />

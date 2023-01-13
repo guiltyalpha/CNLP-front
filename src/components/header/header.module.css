@@ -14,11 +14,14 @@
   max-width: 146px;
   height: 25px;
   margin-right: auto;
-  margin-left: auto;
   display: inline-flex;
   align-items: center;
   color: var(--header-logo-color);
   outline: none;
+}
+
+.logo.acc {
+  margin-left: auto;
 }
 
 .logo:focus-visible {
@@ -70,6 +73,10 @@
     width: 187px;
     height: 32px;
     margin-right: 20px;
+    margin-left: 0;
+  }
+
+  .logo.acc {
     margin-left: 0;
   }
 

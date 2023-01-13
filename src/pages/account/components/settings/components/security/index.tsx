@@ -72,7 +72,6 @@ export const Security = () => {
 
       setAccountInfo({
         connected: false,
-        referralCode: null,
         wallet: null,
         username: "",
         newInvestor: false,

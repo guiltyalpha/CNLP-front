@@ -1,9 +1,11 @@
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
+import { ILevel } from "@models";
 
 import { User } from "./components/user";
 import { Wallet } from "./components/wallet";
@@ -17,6 +19,14 @@ export const AccountBar = () => {
   const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
   const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
 
+  const currentLevel: ILevel | null = useMemo(() => {
+    if(accountInfo?.referralInfo?.alphaGultyIncome.currentLevel) {
+      return accountInfo.referralInfo.alphaGultyIncome.currentLevel;
+    }
+
+    return null;
+  }, [accountInfo]);
+
   return (
     <>
       <Box
@@ -26,7 +36,7 @@ export const AccountBar = () => {
         <Box mb={ 2 }>
           <User
             name={ accountInfo?.username }
-            lvl="Shiller, 6 level"
+            lvl={ currentLevel ? `${ currentLevel.name}, ${ currentLevel.number } level` : "" }
             image={ accountInfo?.image }
           />
         </Box>
@@ -141,7 +151,9 @@ export const AccountBar = () => {
           <Button
             className={ st["footer-button"] }
             style="link"
-            disabled={ true }
+            type="button"
+            target="_blank"
+            href="mailto:support@alphaguilty.io"
           >
             Contact Support
           </Button>

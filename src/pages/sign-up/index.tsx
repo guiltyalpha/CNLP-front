@@ -17,16 +17,9 @@ export const SignUp = () => {
   const location = useLocation();
 
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const localReferralCode = useContextSelector(AppContext, state => state.localReferralCode);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const [currentStep, setCurrentStep] = useState<"sign-up" | "referral-code">("sign-up");
-
-  useEffect(() => {
-    if(accountInfo?.connected && accountInfo?.referralCode === null && localReferralCode === "") {
-      setCurrentStep("referral-code");
-    }
-  }, [accountInfo, localReferralCode]);
 
   useEffect(() => {
     return () => {
@@ -50,7 +43,9 @@ export const SignUp = () => {
         mb={ 5 }
       >
         { currentStep === "sign-up" && (
-          <SignUpStep />
+          <SignUpStep
+            setCurrentStep={ setCurrentStep }
+          />
         ) }
 
         { currentStep === "referral-code" && (

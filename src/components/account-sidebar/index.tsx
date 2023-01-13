@@ -106,10 +106,12 @@ export const AccountSidebar = () => {
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main", { "c-button-disabled": true }) }
+              className={ classnames(st.button, "c-button-main") }
               style="icon"
               size="small"
               type="button"
+              target="_blank"
+              href="mailto:support@alphaguilty.io"
             >
               <>
                 <Icon

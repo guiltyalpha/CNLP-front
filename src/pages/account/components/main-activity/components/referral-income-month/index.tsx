@@ -1,63 +1,40 @@
-import { useState } from "react";
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { useContextSelector } from "use-context-selector";
+import { DateTime } from "luxon";
 
+import { AppContext } from "@context";
 import { CustomAreaChart, Icon } from "@components";
-import { ChartData } from "@models";
+import { IReferralInfoHistory } from "@models";
 
 import st from "./referral-income.module.css";
 
 export const ReferralIncome = () => {
-  const [data, setData] = useState<ChartData[]>([
-    // {
-    //   name: "Dec",
-    //   value: 20
-    // },
-    // {
-    //   name: "Jan",
-    //   value: 45
-    // },
-    // {
-    //   name: "Feb",
-    //   value: 55
-    // },
-    // {
-    //   name: "Mar",
-    //   value: 68
-    // },
-    // {
-    //   name: "Apr",
-    //   value: 45
-    // },
-    // {
-    //   name: "May",
-    //   value: 50
-    // },
-    // {
-    //   name: "Jun",
-    //   value: 56
-    // },
-    // {
-    //   name: "Jul",
-    //   value: 32
-    // },
-    // {
-    //   name: "Aug",
-    //   value: 20
-    // },
-    // {
-    //   name: "Sep",
-    //   value: 25
-    // },
-    // {
-    //   name: "Oct",
-    //   value: 40
-    // },
-    // {
-    //   name: "Nov",
-    //   value: 50
-    // },
-  ]);
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+
+  const avarageByMounth = useMemo(() => {
+    if(accountInfo?.referralInfo?.referralIncomeByMounth.avarageByMounth) {
+      return accountInfo.referralInfo.referralIncomeByMounth.avarageByMounth;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const referralIncomeByMounth = useMemo(() => {
+    if(accountInfo?.referralInfo?.referralIncomeByMounth.referralIncomeByMounth) {
+      const data = accountInfo.referralInfo.referralIncomeByMounth.referralIncomeByMounth.map((item: IReferralInfoHistory) => (
+        {
+          name: DateTime.fromISO(`${ item.createdAt }`).toUTC().toFormat(`${ "MMM" }`),
+          value: item.amount,
+        }
+      ) );
+
+      return data;
+    }
+
+    return [];
+  }, [accountInfo]);
 
   return (
     <section className={ st.content }>
@@ -70,10 +47,10 @@ export const ReferralIncome = () => {
       </Box>
 
       <Box className={ st.cont } mb={ 1 }>
-        <p className={ classnames(st.title, "c-font-grad c-font-32-36 c-inline-block") }>74.53AL <Box component="span" className="c-font-12-16" ml={ .5 }>average/month</Box></p>
+        <p className={ classnames(st.title, "c-font-grad c-font-32-36 c-inline-block") }>{ avarageByMounth }AL <Box component="span" className="c-font-12-16" ml={ .5 }>average/month</Box></p>
       </Box>
 
-      { data.length === 0 ? (
+      { referralIncomeByMounth.length === 0 ? (
         <Box
           ml={ -.5 }
           mb={ 1 }
@@ -86,7 +63,7 @@ export const ReferralIncome = () => {
         </Box>
       ) : (
         <CustomAreaChart
-          data={ data }
+          data={ referralIncomeByMounth }
           xDataKey="name"
           yDataKey="value"
           height={ 136 }

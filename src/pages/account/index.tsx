@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useLocation, Navigate } from "react-router-dom";
 import classnames from "classnames";
@@ -7,8 +7,6 @@ import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
 import { Loader } from "@components";
-import { LoggerService } from "@services";
-import { accountService } from "@api";
 
 import { AccountBar } from "./components/account-bar";
 import { MainActivity } from "./components/main-activity";
@@ -29,22 +27,25 @@ export const Account = () => {
 
   const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
 
-  // const getAccountInfo = async () => {
-  const getAccountInfo = () => {
-    try {
-      // const data = await accountService.getInvestorStatistics();
-
-      // console.log(data);
-    } catch (error) {
-      LoggerService.error("Error during fetch data", error);
-    } finally {
-      setIsLoaded(true);
+  const showBunner = useMemo(() => {
+    if(isBunnerClosed) {
+      return false;
     }
-  };
+
+    if(accountInfo?.username && accountInfo.security?.twoFactorAuth) {
+      return false;
+    }
+
+    const isSettingBunnerClosed = localStorage.getItem("settingBunner");
+
+    if(isSettingBunnerClosed) {
+      return false;
+    }
+
+    return true;
+  }, [isBunnerClosed, accountInfo]);
 
   useEffect(() => {
-    getAccountInfo();
-
     return () => {
       componentMounted.current = false;
 
@@ -68,7 +69,7 @@ export const Account = () => {
         <title>Account</title>
       </Helmet>
 
-      { !accountInfo?.referralCode && !isBunnerClosed && (
+      { showBunner && (
         <Banner
           setIsBunnerClosed={ setIsBunnerClosed }
         />
@@ -86,7 +87,7 @@ export const Account = () => {
             <Box
               className={ classnames(st.header, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
               component="h3"
-              mb={ { md: 3 } }
+              mb={ { xs: 2, md: 3 } }
             >{ accountPageActiveTab }</Box>
 
             <Box className={ st.sticky }>

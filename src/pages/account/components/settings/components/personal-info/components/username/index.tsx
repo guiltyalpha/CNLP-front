@@ -39,7 +39,7 @@ export const Username = () => {
     const { response } = error;
 
     if(response.status === 400 && response.data.errorCode === 1000) {
-      formik.setErrors({ username: "Username already exist!" });
+      formik.setErrors({ username: "This username is already taken. Please try another!" });
 
       return;
     }

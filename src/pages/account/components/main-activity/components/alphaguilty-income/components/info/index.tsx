@@ -5,7 +5,7 @@ import st from "./info.module.css";
 type Props = {
   title: string
   subtitle: string
-  points: string
+  points: number
 }
 
 export const Info = ({
@@ -16,7 +16,7 @@ export const Info = ({
   return (
     <section className={ st.content }>
       <p className="c-font-12-16 c-font-color">{ title }</p>
-      <p className="c-font-12-16 c-font-color-3">{ subtitle } { HelperService.addNumberSeparator(points) }Al</p>
+      <p className="c-font-12-16 c-font-color-3">{ subtitle } { HelperService.addNumberSeparator(points) }AL</p>
     </section>
   );
 };

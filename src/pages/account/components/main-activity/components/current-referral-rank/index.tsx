@@ -1,12 +1,15 @@
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
-import { ITableColumn, IRankScore, ranksItems } from "@models";
+import { AppContext } from "@context";
+import { ITableColumn, ReferralRanksRule } from "@models";
 import {
   ShowMore,
   Table,
-  TimeStatus,
+  CountDown,
   InviteReferralButton,
 } from "@components";
 
@@ -15,29 +18,79 @@ import { Profit } from "./components/profit";
 import st from "./current-referral-rank.module.css";
 
 export const CurrentReferralRank = () => {
-  const level = "H";
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
 
-  const columns: ITableColumn<IRankScore>[] = [
+  const lastDay = useMemo(() => {
+    const date = new Date();
+
+    return new Date(date.getFullYear(), date.getMonth() + 1, 1);
+  }, []);
+
+  const currentRank: ReferralRanksRule = useMemo(() => {
+    if(accountInfo?.referralInfo?.currentReferralRank.currentRank && accountInfo?.referralInfo?.currentReferralRank.currentRank.name) {
+      return accountInfo.referralInfo.currentReferralRank.currentRank;
+    }
+
+    return {
+      profit: 0,
+      tokensFrom: 0,
+      name: "N",
+    };
+  }, [accountInfo]);
+
+  const nextRank: ReferralRanksRule | null = useMemo(() => {
+    if(accountInfo?.referralInfo?.currentReferralRank.nextRanks) {
+      return accountInfo.referralInfo.currentReferralRank.nextRanks[0] || null;
+    }
+
+    return null;
+  }, [accountInfo]);
+
+  const nextRanks: ReferralRanksRule[] = useMemo(() => {
+    if(accountInfo?.referralInfo?.currentReferralRank.nextRanks) {
+      return accountInfo.referralInfo.currentReferralRank.nextRanks;
+    }
+
+    return [];
+  }, [accountInfo]);
+
+  const referralRankReachedVolume = useMemo(() => {
+    if(accountInfo?.referralInfo?.currentReferralRank.referralRankReachedVolume) {
+      return accountInfo.referralInfo.currentReferralRank.referralRankReachedVolume;
+    }
+
+    return 0;
+  }, [accountInfo]);
+
+  const referralRankProgress = useMemo(() => {
+    if(referralRankReachedVolume && nextRank?.tokensFrom) {
+      return referralRankReachedVolume * 100 / nextRank?.tokensFrom;
+    }
+
+    return 0;
+  }, [referralRankReachedVolume, nextRank]);
+
+  const columns: ITableColumn<ReferralRanksRule>[] = [
     {
       header: "Level",
-      render: ({ level }: IRankScore) => (
-        <p className="table-content">{ level }</p>
+      render: ({ name }: ReferralRanksRule) => (
+        <p className="table-content">{ name }</p>
       ),
       width: "20%",
       align: "center"
     },
     {
       header: "Group Income",
-      render: ({ income }: IRankScore) => (
-        <p className="table-content">{ income }AL</p>
+      render: ({ tokensFrom }: ReferralRanksRule) => (
+        <p className="table-content">{ tokensFrom }AL</p>
       ),
       width: "60%",
       align: "center"
     },
     {
       header: "Your Max. Percent",
-      render: ({ percent }: IRankScore) => (
-        <p className="table-content">{ percent }%</p>
+      render: ({ profit }: ReferralRanksRule) => (
+        <p className="table-content">{ profit }%</p>
       ),
       width: "20%",
       align: "center"
@@ -68,19 +121,16 @@ export const CurrentReferralRank = () => {
           mr={ 1 }
         >Will reset</Box>
 
-        <TimeStatus
-          // dateStart={ data.startAt }
-          // dateEnd={ data.endAt }
-          color="var(--text-color-2)"
-          colorfull={ true }
-          expiredDate={ true }
-          format="MMMM dd"
+        <CountDown
+          date={ `${ lastDay }` }
+          color="#87f696"
         />
       </Box>
 
       <Box mb={ 2 }>
         <Profit
-          level={ level }
+          currentRank={ currentRank }
+          nextRanks={ nextRanks }
         />
       </Box>
 
@@ -94,53 +144,61 @@ export const CurrentReferralRank = () => {
 
             <div className={ st["info-decor"] } />
 
-            <p className="c-font-12-16 c-font-color c-nowrap c-text-right">1487.03AL</p>
+            <p className="c-font-12-16 c-font-color c-nowrap c-text-right">{ referralRankReachedVolume }AL</p>
           </Box>
         </Box>
 
         <Box className={ st.progress }>
           <div className={ st["progress-wrapper"] }>
-            <p className={ st["progress-score"] } style={ { width: `${ 35 }%` } }></p>
-            <p className={ st["progress-score-point"] } style={ { left: `calc(${ 35 }% - 4px)` } }></p>
+            <p className={ st["progress-score"] } style={ { width: `${ referralRankProgress }%` } }></p>
+            <p className={ st["progress-score-point"] } style={ { left: `calc(${ referralRankProgress }% - 4px)` } }></p>
           </div>
 
           <div className={ st["progress-footer"] }>
-            <p className="c-font-12-16 c-font-color-2">1000AL - Rank A</p>
+            { currentRank && currentRank.name && <p className="c-font-12-16 c-font-color-2">{ currentRank.tokensFrom }AL - Rank { currentRank.name }</p> }
 
-            <p className="c-font-12-16 c-font-color-2">3000AL - Rank B</p>
+            { nextRank && nextRank.name && (
+              <Box
+                component="p"
+                className="c-font-12-16 c-font-color-2"
+                ml="auto"
+              >{ nextRank.tokensFrom }AL - Rank { nextRank.name }</Box>
+            ) }
           </div>
         </Box>
+      </Box>
 
+      <Box mb={ 2 }>
         <InviteReferralButton>
           <Box
             className="c-font-12-16 c-font-color"
             component="p"
           >
-            You need 1,2634,97AL to get the next referral level
+            You need { nextRank?.tokensFrom }AL to get the next referral level
           </Box>
         </InviteReferralButton>
-
-        <ShowMore>
-          <Box>
-            <Box
-              component="p"
-              className="c-font-14-20 c-font-color"
-              mt={ 1 }
-              mb={ 1 }
-            >
-              AlphaReferrals rules
-            </Box>
-
-            <Table
-              mobile={ 0 }
-              columns={ columns }
-              items={ ranksItems }
-              loaded={ true }
-              type="third"
-            />
-          </Box>
-        </ShowMore>
       </Box>
+
+      <ShowMore>
+        <Box>
+          <Box
+            component="p"
+            className="c-font-14-20 c-font-color"
+            mt={ 1 }
+            mb={ 1 }
+          >
+            AlphaReferrals rules
+          </Box>
+
+          <Table
+            mobile={ 0 }
+            columns={ columns }
+            items={ nextRanks }
+            loaded={ true }
+            type="third"
+          />
+        </Box>
+      </ShowMore>
     </section>
   );
 };

@@ -71,7 +71,6 @@ export const AppProvider = ({ children }: any) => {
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
-    referralCode: null,
     wallet: null,
     username: "",
     newInvestor: false,
@@ -183,7 +182,6 @@ export const AppProvider = ({ children }: any) => {
     setCountDate("");
     setAccountInfo({
       connected: false,
-      referralCode: null,
       wallet: null,
       username: "",
       newInvestor: false,

@@ -14,7 +14,7 @@ export const AlphaLoyaltyIncome = () => {
 
   const alphaLoyalty: number = useMemo(() => {
     if(accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty) {
-      return accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty;
+      return accountInfo.referralInfo.alphaLoyaltyIncome.alphaLoyalty;
     }
 
     return 0;
@@ -22,7 +22,7 @@ export const AlphaLoyaltyIncome = () => {
 
   const totalProjects: number = useMemo(() => {
     if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects) {
-      return accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects;
+      return accountInfo.referralInfo.alphaLoyaltyIncome.totalProjects;
     }
 
     return 0;
@@ -30,7 +30,7 @@ export const AlphaLoyaltyIncome = () => {
 
   const totalTasks: number = useMemo(() => {
     if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks) {
-      return accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks;
+      return accountInfo.referralInfo.alphaLoyaltyIncome.totalTasks;
     }
 
     return 0;
@@ -38,7 +38,7 @@ export const AlphaLoyaltyIncome = () => {
 
   const loyaltyProjects: IALoyaltyProjects[] = useMemo(() => {
     if(accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects) {
-      return accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects;
+      return accountInfo.referralInfo.alphaLoyaltyIncome.loyaltyProjects;
     }
 
     return [];

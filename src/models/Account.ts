@@ -15,82 +15,6 @@ export interface TSocialDataType {
   error?: string
 }
 
-export interface IRankScore {
-  id: string
-  level: string
-  income: string
-  percent: string
-}
-
-export const ranksItems: IRankScore[] = [
-  {
-    id: "1",
-    level: "A",
-    income: "1000",
-    percent: "5",
-  },
-  {
-    id: "2",
-    level: "B",
-    income: "3000",
-    percent: "7",
-  },
-  {
-    id: "3",
-    level: "C",
-    income: "5000",
-    percent: "9",
-  },
-  {
-    id: "4",
-    level: "D",
-    income: "10000",
-    percent: "11",
-  },
-  {
-    id: "5",
-    level: "E",
-    income: "25000",
-    percent: "13",
-  },
-  {
-    id: "6",
-    level: "F",
-    income: "50000",
-    percent: "15",
-  },
-  {
-    id: "7",
-    level: "G",
-    income: "75000",
-    percent: "17",
-  },
-  {
-    id: "8",
-    level: "H",
-    income: "125000",
-    percent: "19",
-  },
-  {
-    id: "9",
-    level: "I",
-    income: "150000",
-    percent: "21",
-  },
-  {
-    id: "10",
-    level: "J",
-    income: "300000",
-    percent: "23",
-  },
-  {
-    id: "11",
-    level: "K",
-    income: "500000",
-    percent: "25",
-  },
-];
-
 export interface IAccount {
   connected: boolean
   entryUsername?: string
@@ -99,19 +23,22 @@ export interface IAccount {
   newInvestor: boolean
   wallet: string | null
   username: string
-  referralCode: string | null
   connectedAccounts: {
     twitter: string | null
     discord: string | null
     telegram: string | null
   }
+  security?: {
+    twoFactorAuth: boolean,
+    phoneNumber: string | null
+  }
   referralInfo?: {
     code: string
     alphaGultyIncome: {
       totalTokens: number
-      currentLevel: Level
-      levels: Level[]
-      namedLevels: Level[]
+      currentLevel: ILevel | null
+      levels: ILevel[]
+      namedLevels: ILevel[]
       referralIncome: number
       alphaLoyalty: number
     }
@@ -123,11 +50,11 @@ export interface IAccount {
     }
     referralIncomeByMounth: {
       avarageByMounth: number
-      referralIncomeByMounth: ReferralInfoHistory[]
+      referralIncomeByMounth: IReferralInfoHistory[]
     }
     availableReferralIncome: IAvailableReferralIncome
     currentReferralRank: {
-      currentRank: ReferralRanksRule
+      currentRank: ReferralRanksRule | null
       nextRanks: ReferralRanksRule[]
       referralRankReachedVolume: number
       volumeForNextRank: number
@@ -138,12 +65,12 @@ export interface IAccount {
       ranksTotal: number
       currentProfit: number
       monthlyGroupVolume: number
-      referralsByRanks: ReferralByRanksRule
+      referralsByRanks: IReferralByRanksRule | null
     }
   }
 }
 
-interface Level {
+export interface ILevel {
   number: number;
   tokensFrom: number;
   name: string;
@@ -154,7 +81,7 @@ export interface IALoyaltyProjects {
   loyaltyProjectsName: string;
 }
 
-interface ReferralInfoHistory {
+export interface IReferralInfoHistory {
   amount: number;
   createdAt: Date;
 }
@@ -165,7 +92,7 @@ export interface ReferralRanksRule {
   name: string;
 }
 
-export interface ReferralByRanksRule {
+export interface IReferralByRanksRule {
   [key: string]: { total: number; gropVolume: number };
 }
 

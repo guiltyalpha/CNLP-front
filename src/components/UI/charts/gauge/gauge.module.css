@@ -1,43 +1,18 @@
 .wrapper {
   position: relative;
+  margin-top: -10px;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.lvl-l,
-.lvl-r {
-  position: absolute;
-  top: 43px;
-  padding-bottom: 2px;
-  color: rgb(255 255 255 / 30%);
-}
-
-.lvl-l::after,
-.lvl-r::after {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  content: "";
-  width: 1px;
-  height: 4px;
-  display: inline-block;
-  background-color: rgb(255 255 255 / 30%);
-}
-
-.lvl-l {
-  left: calc(50% - 115px);
-  transform: rotate(-45deg);
-}
-
-.lvl-r {
-  right: calc(50% - 115px);
-  transform: rotate(45deg);
+.wrapper text {
+  position: relative;
 }
 
 .cont {
   position: absolute;
-  top: 90px;
+  top: 120px;
   right: 0;
   left: 0;
   display: flex;
@@ -46,7 +21,7 @@
 }
 
 .footer {
-  width: 291px;
+  width: 301px;
   display: flex;
   justify-content: space-between;
 }

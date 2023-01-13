@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
@@ -19,13 +19,38 @@ import { accountService } from "@api";
 
 import st from "../../sign-up.module.css";
 
-export const SignUpStep = () => {
+type Props = {
+  setCurrentStep: React.Dispatch<React.SetStateAction<"sign-up" | "referral-code">>
+}
+
+export const SignUpStep = ({
+  setCurrentStep,
+}: Props) => {
+  const navigate = useNavigate();
+
   const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
+  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
   const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
   const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
+  const localReferralCode = useContextSelector(AppContext, state => state.localReferralCode);
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+
+  const addCode = (code: string) => {
+    if(!setAccountPageActiveTab) {
+      return;
+    }
+
+    try {
+      navigate("/account");
+      setAccountPageActiveTab("Settings");
+
+      console.log("code: ", code);
+    } catch (error) {
+      LoggerService.error("Error during adding referral code", error);
+    }
+  };
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
     if(!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
@@ -50,13 +75,24 @@ export const SignUpStep = () => {
       setAccountInfo({
         connected: true,
         entryUsername: res.entryUsername,
-        referralCode: res.referralCode,
         authType: type,
         ...userInfo,
       } );
 
       const date = `${ DateTime.fromSeconds(auD) }`;
       setCountDate(date);
+
+      if(!userInfo.newInvestor) {
+        navigate("/account");
+
+        return;
+      }
+
+      if(localReferralCode) {
+        addCode(localReferralCode);
+      } else {
+        setCurrentStep("referral-code");
+      }
     } catch (error: any) {
       const response = error.response;
 
