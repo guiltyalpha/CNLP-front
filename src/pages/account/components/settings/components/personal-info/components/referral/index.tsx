@@ -3,6 +3,7 @@ import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
+import { Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";

@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Account } from "@components";
 

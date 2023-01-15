@@ -8,6 +8,7 @@ import classnames from "classnames";
 import { useAccount } from "wagmi";
 import * as yup from "yup";
 import { Helmet } from "react-helmet";
+import { Trans } from "@lingui/macro";
 
 import { LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
@@ -415,7 +416,7 @@ export const Whitelisting = () => {
                   component="h2"
                   className="c-font-20-24 c-sm-font-32-40 c-font-color"
                 >
-                  Social media
+                  <Trans>Social media</Trans>
                 </Box>
 
                 <Box
@@ -457,7 +458,7 @@ export const Whitelisting = () => {
                 type="submit"
                 disabled={!formik.isValid || !tasksDone}
               >
-                Submit Application
+                <Trans>Submit Application</Trans>
               </Button>
             </Box>
           </form>

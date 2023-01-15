@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Link } from "@components";
 import { AppContext } from "@context";
@@ -175,7 +176,7 @@ export const PrivacyPolicy = () => {
             Location data
           </Box>
 
-          <p>IP address</p>
+          <p><Trans>IP address</Trans></p>
         </Box>
 
         <Box
@@ -278,7 +279,7 @@ export const PrivacyPolicy = () => {
               To establish, exercise or defend any legal claims.
             </Box>
 
-            <li>Manage job applications.</li>
+            <li><Trans>Manage job applications.</Trans></li>
           </Box>
 
           <Box component="p" sx={{ mb: 1 }}>

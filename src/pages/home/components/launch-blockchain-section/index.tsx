@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 

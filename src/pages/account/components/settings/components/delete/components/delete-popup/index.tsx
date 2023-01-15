@@ -1,5 +1,6 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 
@@ -90,7 +91,9 @@ export const DeletePopup = ({
                     handleCancelDelete();
                   }}
                 >
-                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">
+                    Cancel
+                  </Box>
                 </Button>
               </footer>
             </div>

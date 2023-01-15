@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Button, Decor } from "@components";
 import { AppContext } from "@context";
@@ -18,7 +19,7 @@ export const ApplySection = () => {
           component="h1"
           sx={{ fontWeight: 500 }}
         >
-          Have a great project?
+          <Trans>Have a great project?</Trans>
         </Box>
 
         <Box

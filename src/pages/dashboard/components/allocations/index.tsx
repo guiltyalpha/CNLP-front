@@ -1,6 +1,7 @@
 import React from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import {
   IDropListItem,

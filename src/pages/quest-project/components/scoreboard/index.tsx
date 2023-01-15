@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { useParams } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
 import { ITableColumn, IScore, IUserInfo } from "@models";

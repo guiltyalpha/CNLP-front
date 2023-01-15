@@ -1,6 +1,9 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
+import { i18n } from "@lingui/core";
+import { en, uk, vi, es } from "make-plural/plurals";
+
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";
@@ -16,7 +19,7 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider, TranslatorProvider, DEFAULT_LOCALE } from "@context";
 
 import { LoggerService } from "./services";
 import { App } from "./App";
@@ -70,6 +73,16 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod") {
     });
   }
 }
+
+// We have to load and activate the default locale before dynamic loading
+i18n.loadLocaleData({
+  en: { plurals: en },
+  uk: { plurals: uk },
+  vi: { plurals: vi },
+  es: { plurals: es },
+});
+i18n.load(DEFAULT_LOCALE, {});
+i18n.activate(DEFAULT_LOCALE);
 
 const rootElement = document.getElementById("root") as HTMLElement;
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion

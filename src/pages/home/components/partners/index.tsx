@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { IPartner } from "@models";

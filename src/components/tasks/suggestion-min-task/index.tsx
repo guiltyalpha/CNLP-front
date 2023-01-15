@@ -4,6 +4,7 @@ import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
+import { Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -351,7 +352,7 @@ export const SuggestionsMinTask = ({
                 loading={!isLoaded}
                 disabled={isDisabled}
               >
-                Send answer
+                <Trans>Send answer</Trans>
               </Button>
             </Box>
           ) : (

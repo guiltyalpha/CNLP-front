@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AnalyticsContext, AppContext } from "@context";
 import { pageName } from "@services";

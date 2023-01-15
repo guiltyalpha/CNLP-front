@@ -1,5 +1,6 @@
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { ReferralRanksRule } from "@models";

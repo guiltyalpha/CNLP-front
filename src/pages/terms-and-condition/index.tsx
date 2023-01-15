@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Link } from "@components";
 import { AppContext } from "@context";
@@ -397,7 +398,7 @@ export const TermsAndCondition = () => {
             and if necessary.
           </Box>
 
-          <p className="c-my-32">AML & SANCTIONS COMPLIANCE.</p>
+          <p className="c-my-32"><Trans>AML & SANCTIONS COMPLIANCE.</Trans></p>
 
           <p>
             AlphaGuilty expressly prohibits and rejects the use of the Service

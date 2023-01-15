@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
 

@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { IFilterData, IFilterItem } from "@models";
 import { Button, Icon, FilterSelect, FilterWrapped } from "@components";
@@ -128,7 +129,7 @@ export const Filter = ({
             size="small"
             onClick={handleClear}
           >
-            <Box className="c-font-14-18">Clear all filter</Box>
+            <Box className="c-font-14-18"><Trans>Clear all filter</Trans></Box>
           </Button>
         </footer>
       )}

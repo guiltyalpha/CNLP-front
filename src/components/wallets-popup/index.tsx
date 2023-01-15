@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import classNames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal } from "@components";
 import { AppContext } from "@context";

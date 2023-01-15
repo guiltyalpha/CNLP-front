@@ -3,6 +3,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";

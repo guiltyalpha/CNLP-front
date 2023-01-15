@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { useSwitchNetwork, useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
+import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";

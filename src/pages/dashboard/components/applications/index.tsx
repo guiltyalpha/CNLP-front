@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import classNames from "classnames";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { ITableColumn, IApplication, IDropListItem, IProject } from "@models";
 import { Table, Link } from "@components";

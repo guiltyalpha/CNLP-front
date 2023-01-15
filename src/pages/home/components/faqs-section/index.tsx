@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { IAccordionItem } from "@models";
 import { Accordions } from "@components";

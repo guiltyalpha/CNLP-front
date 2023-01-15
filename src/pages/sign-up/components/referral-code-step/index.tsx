@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
+import { Trans } from "@lingui/macro";
 
 import { IAccount } from "@models";
 import { Icon, Button, Input } from "@components";

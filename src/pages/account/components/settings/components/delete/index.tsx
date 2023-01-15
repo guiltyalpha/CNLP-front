@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useNavigate } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { accountService } from "@api";

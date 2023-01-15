@@ -2,6 +2,7 @@ import { useEffect, useRef, useMemo, useState } from "react";
 import { providers, Contract } from "ethers";
 import { Box, CircularProgress, Grid } from "@mui/material";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
+import { Trans } from "@lingui/macro";
 
 import { DateService, HelperService, LoggerService } from "@services";
 import {

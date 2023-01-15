@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Image, LabelsGroup, Score, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";

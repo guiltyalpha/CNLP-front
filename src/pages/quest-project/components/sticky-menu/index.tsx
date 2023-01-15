@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { ILoyaltyProject, ILoyaltyTaskPoints } from "@models";

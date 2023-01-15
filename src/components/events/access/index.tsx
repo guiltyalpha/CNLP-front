@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
 import accessImage from "@assets/images/global-event/access.png";

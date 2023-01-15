@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Scroll, Decor, Account } from "@components";
 import { AppContext } from "@context";
@@ -87,7 +88,7 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-20-26")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              Have a great project?
+              <Trans>Have a great project?</Trans>
             </Box>
 
             <Box
@@ -98,7 +99,7 @@ export const Sidebar = () => {
               target="_blank"
               rel="noreferrer"
             >
-              Get in Touch
+              <Trans>Get in Touch</Trans>
             </Box>
           </div>
 

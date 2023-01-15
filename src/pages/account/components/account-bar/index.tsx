@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
 import { AppContext } from "@context";
@@ -149,7 +150,7 @@ export const AccountBar = () => {
             target="_blank"
             href="mailto:support@alphaguilty.io"
           >
-            Contact Support
+            <Trans>Contact Support</Trans>
           </Button>
         </footer>
       </Box>

@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 
@@ -36,7 +37,7 @@ export const EventAgendaSection = ({ showInfo }: Props) => {
         href="https://discord.com/invite/WEpqA7DPDN"
         target="_blank"
       >
-        Private Discord group
+        <Trans>Private Discord group</Trans>
       </Button>
 
       {showInfo && (

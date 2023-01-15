@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button, SocialMedia, Markdown } from "@components";
 import { HelperService } from "@services";
@@ -50,7 +51,7 @@ export const Footer = ({ projectData }: Props) => {
             href={projectData.project.participateButton}
             target="_blank"
           >
-            Buy Now
+            <Trans>Buy Now</Trans>
           </Button>
         )}
       </Box>

@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
 

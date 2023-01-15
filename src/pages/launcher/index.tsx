@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
 import { WagmiContext, AppContext } from "@context";

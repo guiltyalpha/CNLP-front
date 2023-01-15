@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 import { TSocialAuthType, IAccount } from "@models";
@@ -118,7 +119,9 @@ export const DisconnectPopup = ({
                     setIsPopupOpen(false);
                   }}
                 >
-                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">
+                    Cancel
+                  </Box>
                 </Button>
               </footer>
             </div>

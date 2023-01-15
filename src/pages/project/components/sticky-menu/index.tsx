@@ -5,6 +5,7 @@ import { useAccount, useNetwork } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import {
   IButtonType,
