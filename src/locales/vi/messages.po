@@ -6,6 +6,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: @lingui/cli\n"
 "Language: vi\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:25
 msgid "$0 investment required."
@@ -196,7 +202,6 @@ msgstr ""
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:33
 #: src/pages/home/components/top-section/index.tsx:52
 #: src/pages/loyalty/components/hero/index.tsx:23
-#: src/pages/loyalty-project/index.tsx:118
 msgid "AlphaLoyalty"
 msgstr ""
 
@@ -345,8 +350,8 @@ msgid "Current Referral Rank"
 msgstr ""
 
 #: src/pages/dashboard/index.tsx:260
-msgid "Dashboard"
-msgstr ""
+#~ msgid "Dashboard"
+#~ msgstr ""
 
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:85
 #: src/pages/account/components/settings/components/delete/index.tsx:143
@@ -581,7 +586,6 @@ msgid "Launch blockchain startup or presale from scratch"
 msgstr ""
 
 #: src/pages/home/components/top-section/index.tsx:45
-#: src/pages/launcher/index.tsx:233
 #: src/pages/launcher/index.tsx:251
 msgid "Launcher"
 msgstr ""
@@ -604,9 +608,7 @@ msgid "Log Out"
 msgstr ""
 
 #: src/components/account/index.tsx:69
-#: src/pages/login/index.tsx:133
 #: src/pages/sign-up/components/sign-up-step/index.tsx:166
-#: src/pages/sign-up/index.tsx:44
 msgid "Login"
 msgstr ""
 
@@ -647,8 +649,8 @@ msgid "Monthly vol. for referral rank transfer"
 msgstr ""
 
 #: src/pages/home/index.tsx:69
-msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
-msgstr ""
+#~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
+#~ msgstr ""
 
 #: src/pages/home/components/top-section/index.tsx:24
 msgid "Multichain ecosystem"
@@ -691,8 +693,8 @@ msgid "No waiver by AlphaGuilty of any breach of any provision of this Agreement
 msgstr ""
 
 #: src/pages/not-found/index.tsx:9
-msgid "Not found"
-msgstr ""
+#~ msgid "Not found"
+#~ msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:340
 msgid "Nothing in this Agreement shall create or be deemed to create a partnership, agency, trust arrangement, fiduciary relationship or joint venture between you and AlphaGuilty."
@@ -758,7 +760,6 @@ msgstr ""
 msgid "Privacy Policy"
 msgstr ""
 
-#: src/pages/privacy-policy/index.tsx:26
 #: src/pages/sign-up/components/referral-code-step/index.tsx:148
 msgid "Privacy policy"
 msgstr ""
@@ -772,8 +773,8 @@ msgid "Product"
 msgstr ""
 
 #: src/pages/project/index.tsx:537
-msgid "Project"
-msgstr ""
+#~ msgid "Project"
+#~ msgstr ""
 
 #: src/components/project-card/index.tsx:60
 msgid "Raise:"
@@ -902,8 +903,8 @@ msgid "Terms & Conditions"
 msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:26
-msgid "Terms and conditions"
-msgstr ""
+#~ msgid "Terms and conditions"
+#~ msgstr ""
 
 #: src/pages/loyalty-project/components/connect-account/index.tsx:35
 #: src/pages/whitelisting/index.tsx:435
@@ -1079,8 +1080,8 @@ msgid "When an account is disabled, all progress associated with it will be dele
 msgstr ""
 
 #: src/pages/whitelisting/index.tsx:201
-msgid "Whitelist"
-msgstr ""
+#~ msgid "Whitelist"
+#~ msgstr ""
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:76
 msgid "Will reset"

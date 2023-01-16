@@ -8,6 +8,7 @@ import { AppContext } from "@context";
 import { Account } from "@components";
 
 import st from "./header.module.css";
+import LanguagesSelector from "./components/languages-selector";
 
 export const Header = () => {
   const location = useLocation();
@@ -75,10 +76,13 @@ export const Header = () => {
         <Icon name="logo" height="32" width="187" />
       </Link>
 
+      <Box sx={{ ml: "auto", mr: "12px", alignSelf: "flex-start" }}>
+        <LanguagesSelector />
+      </Box>
+
       {!location.pathname.includes("whitelisting") && (
         <Button
           className={st.menu}
-          sx={{ ml: "auto" }}
           style="icon"
           size="small"
           onClick={() => {
@@ -105,7 +109,7 @@ export const Header = () => {
       )}
 
       <>
-        <Box className={st.wallet} sx={{ ml: "auto" }}>
+        <Box className={st.wallet}>
           <Button style="checked" size="small" target="_self" href="/quest">
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Icon name="menu-loyalty" width="18" height="18" />

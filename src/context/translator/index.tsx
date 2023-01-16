@@ -3,11 +3,32 @@ import { createContext } from "use-context-selector";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 
-export type ILanguage = "en" | "uk" | "es" | "vi"
+interface IlanguageObject {
+  name: string;
+  value: ILanguage;
+  icon: string;
+}
+
+interface ILanguages {
+  en: IlanguageObject;
+  uk: IlanguageObject;
+  es: IlanguageObject;
+  vi: IlanguageObject;
+}
+
+export const LANGUAGES: ILanguages = {
+  en: { name: "ENG", value: "en", icon: "usa" },
+  uk: { name: "UKR", value: "uk", icon: "usa" },
+  es: { name: "ESP", value: "es", icon: "usa" },
+  vi: { name: "VIE", value: "vi", icon: "usa" },
+};
+
+export type ILanguage = keyof typeof LANGUAGES;
 
 export interface ITranslatorContext {
-    language: ILanguage
-    setLanguage: (language:ILanguage)=>void
+  language: ILanguage;
+  loadLocale: (language: ILanguage) => void;
+  languages: IlanguageObject[];
 }
 
 export const DEFAULT_LOCALE = "en";
@@ -16,20 +37,23 @@ export const TranslatorContext = createContext<Partial<ITranslatorContext>>({});
 
 export const TranslatorProvider = ({ children }: any) => {
   const [language, setLanguage] = useState<ILanguage>(DEFAULT_LOCALE);
+  const [languages, setLanguages] = useState<IlanguageObject[]>(Object.values(LANGUAGES));
 
-  const loadLocale = useCallback(async(locale: ILanguage) => {
+  const loadLocale = useCallback(async (locale: ILanguage) => {
     const { messages } = await import(`@locales/${locale}/messages`);
+    setLanguage(locale);
     i18n.load(locale, messages);
     i18n.activate(locale);
-  },[]);
-
-  // useEffect(() => {
-  //   loadLocale(language);
-  // },[language,loadLocale]);
+    setLanguages((prev) => [
+      LANGUAGES[locale],
+      ...prev.filter((item) => item.value !== locale),
+    ]);
+  }, []);
 
   const value: ITranslatorContext = {
+    languages,
     language,
-    setLanguage
+    loadLocale,
   };
 
   return (
