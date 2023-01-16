@@ -13,6 +13,7 @@ import {
   TSocialAuthType,
   TSocialDataType,
   IRestrictionForCreation,
+  IReferralPopupResult,
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
@@ -35,6 +36,7 @@ export interface IAppContext {
   localReferralCode: string
   isAccountMenuOpen: boolean
   accountPageActiveTab: TAccountTabs
+  isReferralPopupResultOpen: IReferralPopupResult | null
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
@@ -52,6 +54,7 @@ export interface IAppContext {
   setLocalReferralCode: React.Dispatch<React.SetStateAction<string>>
   setIsAccountMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
   setAccountPageActiveTab: React.Dispatch<React.SetStateAction<"Main Activity" | "Settings">>
+  setIsReferralPopupResultOpen: React.Dispatch<React.SetStateAction<IReferralPopupResult | null>>
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -67,6 +70,7 @@ export const AppProvider = ({ children }: any) => {
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const [isRestrictionForCreationPopupOpen, setIsRestrictionForCreationPopupOpen] = useState<IRestrictionForCreation | null>(null);
   const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] = useState<boolean>(false);
+  const [isReferralPopupResultOpen, setIsReferralPopupResultOpen] = useState<IReferralPopupResult | null>(null);
   const [localReferralCode, setLocalReferralCode] = useState<string>("");
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
@@ -128,7 +132,6 @@ export const AppProvider = ({ children }: any) => {
       return;
     }
 
-    localStorage.setItem("au-t", token);
     setupCountDate();
 
     try {
@@ -252,6 +255,7 @@ export const AppProvider = ({ children }: any) => {
     localReferralCode,
     isAccountMenuOpen,
     accountPageActiveTab,
+    isReferralPopupResultOpen,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -269,6 +273,7 @@ export const AppProvider = ({ children }: any) => {
     setLocalReferralCode,
     setIsAccountMenuOpen,
     setAccountPageActiveTab,
+    setIsReferralPopupResultOpen,
   };
 
   return (

@@ -1,0 +1,36 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+.form {
+  max-width: 328px;
+}
+
+.butt {
+  width: 100%;
+}
+
+.input {
+  width: 100% !important;
+  height: auto !important;
+  padding: 12px 16px 12px 52px !important;
+  color: var(--input-primary-text-color);
+  background-color: transparent !important;
+  border: 1px solid var(--input-primary-border-color) !important;
+  font-family: var(--font-family-1) !important;
+  font-size: 16px !important;
+  line-height: 22px !important;
+  border-radius: 10px !important;
+  outline: none;
+}
+
+.pre-head {
+  display: flex;
+  align-items: center;
+}
+
+.link:disabled {
+  color: rgb(255 255 255 / 20%) !important;
+}
+
+.link {
+  color: rgb(255 255 255 / 30%) !important;
+  font-weight: 400 !important;
+}

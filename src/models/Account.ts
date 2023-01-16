@@ -65,35 +65,38 @@ export interface IAccount {
       ranksTotal: number
       currentProfit: number
       monthlyGroupVolume: number
-      referralsByRanks: IReferralByRanksRule | null
+      referralsByRanks: IReferralByRanksRule[]
     }
   }
 }
 
 export interface ILevel {
-  number: number;
-  tokensFrom: number;
-  name: string;
+  number: number
+  place: string
+  tokensFrom: number
+  name: string
 }
 
 export interface IALoyaltyProjects {
-  amount: number;
-  loyaltyProjectsName: string;
+  amount: number
+  loyaltyProjectsName: string
 }
 
 export interface IReferralInfoHistory {
-  amount: number;
-  createdAt: Date;
+  amount: number
+  createdAt: Date
 }
 
 export interface ReferralRanksRule {
-  profit: number;
-  tokensFrom: number;
-  name: string;
+  profit: number
+  tokensFrom: number
+  name: string
 }
 
 export interface IReferralByRanksRule {
-  [key: string]: { total: number; gropVolume: number };
+  name: string;
+  total: number;
+  gropVolume: number;
 }
 
 export interface IAvailableReferralIncome {

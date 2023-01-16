@@ -194,7 +194,7 @@ export const Gauge = ({
               fill="rgba(255, 255, 255, 0.3)"
               textAnchor="middle"
               rotate={ Math.round(part[0] / 2) }
-              style={ { transform: "translate(50.5%, 85.5%)", fontSize: "10px", } }
+              style={ { transform: "translate(50.5%, 85.5%)", fontSize: "10px" } }
             >
               { part[2] }
             </text>

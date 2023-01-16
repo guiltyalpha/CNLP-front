@@ -55,16 +55,16 @@ export const MonthlyReferralVolume = () => {
     return 0;
   }, [accountInfo]);
 
-  const referralsByRanks: IReferralByRanksRule | null = useMemo(() => {
+  const referralsByRanks: IReferralByRanksRule[] = useMemo(() => {
     if(accountInfo?.referralInfo?.monthlyReferralVolume.referralsByRanks) {
-      if(activeFilter === "Top 5 groups" && Object.keys(accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks).length > 5) {
-        return Object.fromEntries(Object.entries(accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks).slice(0, 5));
+      if(activeFilter === "Top 5 groups" && accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks.length > 5) {
+        return accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks.slice(0, 5);
       }
 
       return accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks;
     }
 
-    return null;
+    return [];
   }, [accountInfo, activeFilter]);
 
   const highestVal: number | null = useMemo(() => {
@@ -74,8 +74,8 @@ export const MonthlyReferralVolume = () => {
 
     const values: number[] = [];
 
-    Object.keys(referralsByRanks).forEach(value => (
-      values.push(referralsByRanks[value].total)
+    referralsByRanks.forEach(value => (
+      values.push(value.total)
     ) );
 
     return Math.max(...values);
@@ -136,13 +136,13 @@ export const MonthlyReferralVolume = () => {
             </Box>
           ) }
 
-          { Object.keys(referralsByRanks).map((item) => (
+          { referralsByRanks.map((item) => (
             <Progress
-              key={ item }
-              users={ referralsByRanks[item].gropVolume }
-              score={ referralsByRanks[item].total }
-              progress={ referralsByRanks[item].total * 100 / highestVal } // Check this
-              label={ item }
+              key={ item.name }
+              users={ item.gropVolume }
+              score={ item.total }
+              progress={ item.total * 100 / highestVal }
+              label={ item.name }
             />
           ) ) }
         </Box>

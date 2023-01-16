@@ -94,8 +94,8 @@ export const AlphaguiltyIncome = () => {
     },
     {
       header: "Places",
-      render: ({ number }: ILevel) => (
-        <p className="table-content">{ number }</p>
+      render: ({ place }: ILevel) => (
+        <p className="table-content">{ place }</p>
       ),
       width: "33%",
       align: "center"

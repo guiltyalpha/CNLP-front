@@ -119,7 +119,7 @@ export const Delete = () => {
           setIsPopupOpen(true);
         } }
       >
-        <Box mb={ { xs: 2, md: 3 } }>
+        <Box mb={ { xs: 2, md: formik.errors.username ? 2 : 3  } }>
           <Input
             className="c-full-width"
             placeholder="Username"

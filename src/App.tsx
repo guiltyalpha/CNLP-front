@@ -45,6 +45,7 @@ import {
   AccountSidebar,
   RestrictionForCreationPopup,
   InviteReferralsPopup,
+  ReferralPopupResult,
 } from "@components";
 
 import {
@@ -255,6 +256,7 @@ export const App = () => {
           { !isBunnerClosed && isShowBunner && <Banner /> }
           <WalletsPopup />
           <RestrictionForCreationPopup />
+          <ReferralPopupResult />
           <InviteReferralsPopup />
 
           <Header />

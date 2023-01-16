@@ -60,15 +60,15 @@
 }
 
 .button-twitter svg {
-  color: #1d9bf0;
+  color: var(--tasks-twitter-icon-color);
 }
 
 .button-discord svg {
-  color: #5562ea;
+  color: var(--tasks-discord-icon-color);
 }
 
 .button-google svg {
-  color: #db4437;
+  color: var(--tasks-google-icon-color);
 }
 
 .butt {

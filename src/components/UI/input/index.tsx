@@ -84,6 +84,7 @@ interface Props extends InputUnstyledProps {
   errortext?: string
   name?: string
   styles?: IInputType
+  type?: "text" | "number" | "password"
 }
 
 export const Input = ({
@@ -95,6 +96,7 @@ export const Input = ({
   value,
   error,
   errortext,
+  type,
   onChange,
 }: Props) => {
   return (
@@ -106,6 +108,7 @@ export const Input = ({
       placeholder={ placeholder }
       value={ value }
       error={ error }
+      type={ type }
       errortext={ errortext }
       onChange={ onChange }
     />
@@ -114,4 +117,5 @@ export const Input = ({
 
 Input.defaultProps = {
   styles: "primary",
+  type: "text",
 } as Partial<Props>;

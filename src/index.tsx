@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";
+import "react-phone-input-2/lib/style.css";
 import "./index.css";
 
 import reportWebVitals from "./reportWebVitals";
