@@ -6,6 +6,7 @@ import {
   IPutInvestor,
   TSocialAuthType,
   TSocialDataType,
+  I2FaData,
 } from "@models";
 
 class AccountService {
@@ -114,6 +115,70 @@ class AccountService {
   getInvestorStatistics = (): Promise<AxiosResponse<any>> => {
     if(this.apiService) {
       return this.apiService.get("project-currency-abi");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faEntryCode = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("entry/2fa/login",);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faEntryConfirm = (code: I2FaData): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("entry/2fa/confirm", code);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faEntryRetry = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("entry/2fa/retry");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faConnect = (data: I2FaData): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("2fa/connect", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faConnectConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("2fa/connect/confirm", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faDisconnect = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("/2fa/disconnect");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faDisconnectConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("/2fa/disconnect/confirm", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  post2faRetry = (): Promise<AxiosResponse<any>> => {
+    if(this.apiService) {
+      return this.apiService.post("2fa/retry");
     }
 
     return Promise.reject({ message: "Invalid api address" });

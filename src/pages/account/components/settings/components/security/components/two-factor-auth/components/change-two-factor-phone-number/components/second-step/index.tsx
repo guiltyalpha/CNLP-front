@@ -1,0 +1,224 @@
+import { useMemo, useState } from "react";
+import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
+import { Box } from "@mui/material";
+import * as yup from "yup";
+import { DateTime } from "luxon";
+import Countdown from "react-countdown";
+import { LoggerService } from "@services";
+
+import { Button, Input } from "@components";
+import { AppContext } from "@context";
+import { accountService } from "@api";
+
+import st from "./second-step.module.css";
+
+interface FormFields {
+  code: string
+}
+
+type Props = {
+  currentDate: number| null
+  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
+}
+
+export const TwoFactorSecondStep = ({
+  currentDate,
+  setCurrentStep,
+  setCurrentDate,
+}: Props) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
+
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+
+  const sendCode = async (values: FormFields) => {
+    if(values.code === "" || !setAccountInfo || !accountInfo) {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    try {
+      await accountService.post2faDisconnectConfirm({
+        code: values.code
+      });
+
+      setCurrentStep("third");
+    } catch (error: any) {
+      const { response } = error;
+
+      if(response.status === 400 && response.data.errorCode === 1001) {
+        formik.setErrors({ code: "Wrong code" });
+
+        return;
+      }
+
+      LoggerService.error("Data fetching error", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  const reSendCode = async () => {
+    setIsLoaded(false);
+
+    try {
+      await accountService.post2faRetry();
+
+      const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+      setCurrentDate(time);
+      setIsResendDisabled(true);
+    } catch (err: any) {
+      LoggerService.error("Data fetching error", err);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  const initialValues: FormFields = {
+    code: "",
+  };
+
+  const validationSchema = yup.object({
+    code: yup.string()
+      .trim()
+      .min(6, "Min length 6")
+      .required("This field is required"),
+  });
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: sendCode,
+  });
+
+  const endTime = useMemo(() => {
+    if(currentDate) {
+      return `${ DateTime.fromSeconds(currentDate) }`;
+    }
+
+
+    return null;
+  }, [currentDate]);
+
+  const isDisabled = useMemo(() => {
+    if(formik.errors.code) {
+      return true;
+    }
+
+    if(formik.values.code === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded, accountInfo]);
+
+  return (
+    <>
+      <Box
+        className="c-font-14-20 c-font-color"
+        component="p"
+      >Enter the code you received via SMS</Box>
+
+      <Box
+        className={ st["pre-head"] }
+        mb={ 1.2 }
+      >
+        <Box
+          component="p"
+          className="c-font-14-20 c-font-color"
+          mr={ 1 }
+        >The code is active during</Box>
+
+        { endTime && (
+          <p className="c-font-14-20 c-fw-500 c-font-color">
+            <Countdown
+              date={ endTime }
+              renderer={ ({ formatted }: any) => {
+                return <span>{ formatted.minutes }m : { formatted.seconds }s</span>;
+              } }
+              zeroPadTime={ 2 }
+              zeroPadDays={ 2 }
+              onComplete={ () => {
+                setIsResendDisabled(false);
+              } }
+            />
+          </p>
+        ) }
+      </Box>
+
+      <Box
+        className={ st.form }
+        component="form"
+        mb={ 2 }
+        autoComplete="off"
+        onSubmit={ (e: any) => {
+          e.preventDefault();
+          formik.handleSubmit();
+        } }
+      >
+        <Box mb={ { xs: 2, md: formik.errors.code ? 2 : 3 } }>
+          <Input
+            className="c-full-width"
+            placeholder="Enter code"
+            name="code"
+            type="text"
+            value={ formik.values.code }
+            error={ (formik.touched.code && Boolean(formik.errors.code)) }
+            errortext={ formik.errors.code }
+            onChange={ (e) => {
+              const { value } = e.target;
+              const regex = /^(0*[0-9][0-9]*(\.[0-9]*)?|0*\.[0-9]*[1-9][0-9]*)$/;
+
+              if (!value || regex.test(value.toString())) {
+                formik.setTouched({ ...formik.touched, code: true });
+                formik.handleChange(e);
+              }
+            } }
+          />
+        </Box>
+
+        <Box mb={ 2 }>
+          <Button
+            className={ st.button }
+            type="submit"
+            style="task"
+            loading={ !isLoaded }
+            disabled={ isDisabled }
+          >Confirm</Button>
+        </Box>
+      </Box>
+
+      <div className={ st.footer }>
+        <Button
+          className={ st.link }
+          type="button"
+          style="icon"
+          loading={ !isLoaded }
+          disabled={ isResendDisabled || !isLoaded }
+          onClick={ () => {
+            setCurrentDate(null);
+            reSendCode();
+          } }
+        >Resend SMS code</Button>
+
+        <Button
+          className={ st.link }
+          type="button"
+          style="icon"
+          loading={ !isLoaded }
+          disabled={ !isLoaded }
+          onClick={ () => setCurrentStep("first") }
+        >Cancel</Button>
+      </div>
+    </>
+  );
+};

@@ -132,7 +132,12 @@ export const AppProvider = ({ children }: any) => {
       return;
     }
 
-    setupCountDate();
+    const auD = localStorage.getItem("auD-t");
+
+    if(auD) {
+      const date = `${ DateTime.fromSeconds(+auD) }`;
+      setCountDate(date);
+    }
 
     try {
       const { data } = await accountService.getAccountUserInfo();
@@ -176,9 +181,10 @@ export const AppProvider = ({ children }: any) => {
 
   const disconnectAccount = () => {
     disconnect();
-    localStorage.removeItem("aw");
     localStorage.removeItem("au-t");
     localStorage.removeItem("auD-t");
+    localStorage.removeItem("entryUN");
+    localStorage.removeItem("entryType");
 
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
@@ -194,15 +200,6 @@ export const AppProvider = ({ children }: any) => {
         twitter: null,
       }
     });
-  };
-
-  const setupCountDate = () => {
-    const auD = localStorage.getItem("auD-t");
-
-    if(auD) {
-      const date = `${ DateTime.fromSeconds(+auD) }`;
-      setCountDate(date);
-    }
   };
 
   useEffect(() => {

@@ -96,14 +96,8 @@ export const Username = () => {
         <Box
           className="c-font-20-24 c-fw-500 c-font-color"
           component="p"
-          mb={ .5 }
-        >Username</Box>
-
-        <Box
-          className="c-font-14-20 c-font-color"
-          component="p"
           mb={ 3 }
-        >By default, the name is part of your wallet number</Box>
+        >Username</Box>
 
         <form
           className={ st.form }

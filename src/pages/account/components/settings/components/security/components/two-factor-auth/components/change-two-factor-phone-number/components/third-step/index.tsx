@@ -1,31 +1,58 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
-import { Box } from "@mui/material";
-import * as yup from "yup";
 import PhoneInput from "react-phone-input-2";
+import { Box } from "@mui/material";
+import { DateTime } from "luxon";
+import * as yup from "yup";
 
 import { Button } from "@components";
+import { accountService } from "@api";
+import { LoggerService } from "@services";
 import { AppContext, AnalyticsContext } from "@context";
 
-import st from "./first-step.module.css";
+import st from "./third-step.module.css";
 
 interface FormFields {
   phone: string
 }
 
 type Props = {
-  isFirstStepLoaded: boolean
-  setIsFirstStepLoaded: React.Dispatch<React.SetStateAction<boolean>>
-  sendForm: (values: FormFields) => Promise<void>
+  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
 }
 
-export const TwoFactorFirstStep = ({
-  isFirstStepLoaded,
-  sendForm,
+export const TwoFactorThirdStep = ({
+  setCurrentStep,
+  setCurrentDate,
 }: Props) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const userData = useContextSelector(AnalyticsContext, state => state.userData);
+
+  const sendPhone = async (values: FormFields) => {
+    if(values.phone === "") {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    try {
+      await accountService.post2faConnect({
+        phoneNumber: `+${ values.phone }`,
+      });
+
+      setCurrentStep("second");
+
+      const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+      setCurrentDate(time);
+    } catch (err: any) {
+      LoggerService.error("Data fetching error", err);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
 
   const initialValues: FormFields = {
     phone: "",
@@ -39,7 +66,7 @@ export const TwoFactorFirstStep = ({
     initialValues,
     validateOnBlur: true,
     validationSchema: validationSchema,
-    onSubmit: sendForm,
+    onSubmit: sendPhone,
   });
 
   const isDisabled = useMemo(() => {
@@ -51,12 +78,12 @@ export const TwoFactorFirstStep = ({
       return true;
     }
 
-    if(!isFirstStepLoaded) {
+    if(!isLoaded) {
       return true;
     }
 
     return false;
-  }, [formik, isFirstStepLoaded, accountInfo]);
+  }, [formik, isLoaded, accountInfo]);
 
   const userCountry = useMemo(() => {
     if(userData?.country) {
@@ -67,22 +94,20 @@ export const TwoFactorFirstStep = ({
   }, [userData]);
 
   return (
-    <div className={ st.form }>
+    <>
       <Box
         className="c-font-14-20 c-font-color"
         component="p"
-        mb={ 2 }
+        mb={ 1.2 }
       >Enter your phone number</Box>
 
-      <form
+      <Box
         className={ st.form }
+        component="form"
         autoComplete="off"
-        onSubmit={ (e) => {
+        onSubmit={ (e: any) => {
           e.preventDefault();
-
-          if(accountInfo?.username !== formik.values.phone) {
-            return;
-          }
+          formik.handleSubmit();
         } }
       >
         <Box mb={ 3 }>
@@ -107,13 +132,13 @@ export const TwoFactorFirstStep = ({
         </Box>
 
         <Button
-          className={ st.butt }
+          className={ st.button }
           type="submit"
           style="task"
-          loading={ !isFirstStepLoaded }
+          loading={ !isLoaded }
           disabled={ isDisabled }
         >Send</Button>
-      </form>
-    </div>
+      </Box>
+    </>
   );
 };

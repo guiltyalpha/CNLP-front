@@ -1,0 +1,145 @@
+import { useMemo, useState } from "react";
+import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
+import PhoneInput from "react-phone-input-2";
+import { Box } from "@mui/material";
+import { DateTime } from "luxon";
+import * as yup from "yup";
+
+import { Button } from "@components";
+import { accountService } from "@api";
+import { LoggerService } from "@services";
+import { AppContext, AnalyticsContext } from "@context";
+
+import st from "./first-step.module.css";
+
+interface FormFields {
+  phone: string
+}
+
+type Props = {
+  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
+}
+
+export const TwoFactorFirstStep = ({
+  setCurrentStep,
+  setCurrentDate,
+}: Props) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const userData = useContextSelector(AnalyticsContext, state => state.userData);
+
+  const sendPhone = async (values: FormFields) => {
+    if(values.phone === "") {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    try {
+      await accountService.post2faConnect({
+        phoneNumber: `+${ values.phone }`,
+      });
+
+      setCurrentStep("second");
+
+      const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+      setCurrentDate(time);
+    } catch (err: any) {
+      LoggerService.error("Data fetching error", err);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
+  const initialValues: FormFields = {
+    phone: "",
+  };
+
+  const validationSchema = yup.object({
+    phone: yup.string().trim().required("This field is required"),
+  });
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: sendPhone,
+  });
+
+  const isDisabled = useMemo(() => {
+    if(formik.errors.phone) {
+      return true;
+    }
+
+    if(formik.values.phone === "") {
+      return true;
+    }
+
+    if(!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded, accountInfo]);
+
+  const userCountry = useMemo(() => {
+    if(userData?.country) {
+      return userData.country.toLowerCase();
+    }
+
+    return "";
+  }, [userData]);
+
+  return (
+    <>
+      <Box
+        className="c-font-14-20 c-font-color"
+        component="p"
+        mb={ 1.2 }
+      >Enter your phone number</Box>
+
+      <Box
+        className={ st.form }
+        component="form"
+        mb={ 2 }
+        autoComplete="off"
+        onSubmit={ (e: any) => {
+          e.preventDefault();
+          formik.handleSubmit();
+        } }
+      >
+        <Box mb={ 3 }>
+          <PhoneInput
+            containerClass={ st["number-wrapper"] }
+            inputClass={ st.input }
+            buttonClass={ st["input-button"] }
+            country={ userCountry }
+            value={ formik.values.phone }
+            specialLabel=""
+            placeholder="Enter your phone number"
+            onChange={ (phone) => {
+              formik.setTouched({ ...formik.touched, phone: true });
+              formik.handleChange({
+                target: {
+                  name: "phone",
+                  value: phone,
+                }
+              });
+            } }
+          />
+        </Box>
+
+        <Button
+          className={ st.button }
+          type="submit"
+          style="task"
+          loading={ !isLoaded }
+          disabled={ isDisabled }
+        >Send</Button>
+      </Box>
+    </>
+  );
+};

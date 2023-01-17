@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, Link, Navigate } from "react-router-dom";
+import { useLocation, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -8,16 +8,15 @@ import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 import {
-  DiscordLogin,
-  TwitterLogin,
-  GoogleLogin,
-} from "@components";
-import {
   TSocialDataType,
   TSocialAuthType,
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
+
+import { InitStep } from "./components/init-step";
+import { CodeStep } from "./components/code-step";
+import { ConfirmStep } from "./components/confirm-step";
 
 import st from "./login.module.css";
 
@@ -25,13 +24,16 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const [currentStep, setCurrentStep] = useState<"login" | "code" | "confirm">("login");
+  const [currentDate, setCurrentDate] = useState<number | null>(null);
+  const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
+
+  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
   const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
   const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
   const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
   const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
     if(!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
@@ -48,6 +50,16 @@ export const Login = () => {
       const { data: res } = await accountService.socialEntry(type, data);
 
       localStorage.setItem("au-t", res.accessToken);
+      localStorage.setItem("entryUN", res.entryUsername);
+      localStorage.setItem("entryType", type);
+
+      if(res.twoFactorAuth) {
+        setUserPhoneNumber(res.phoneNumber);
+        setCurrentStep("code");
+
+        return;
+      }
+
       const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
       localStorage.setItem("auD-t", `${ auD }`);
 
@@ -55,9 +67,6 @@ export const Login = () => {
 
       setAccountInfo({
         connected: true,
-        entryUsername: res.entryUsername,
-        referralCode: res.referralCode,
-        authType: type,
         ...userInfo,
       } );
 
@@ -102,12 +111,6 @@ export const Login = () => {
     }
   };
 
-  const clickInitFn = () => {
-    if(setIsSocialAuthLoaded) {
-      setIsSocialAuthLoaded(false);
-    }
-  };
-
   useEffect(() => {
     return () => {
       componentMounted.current = false;
@@ -137,61 +140,26 @@ export const Login = () => {
         mt={ 5 }
         mb={ 5 }
       >
-        <Box
-          className={ classnames(st.header, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
-          component="h3"
-          mb={ { xs: 1 } }
-        >Welcome to AlphaLoyalty</Box>
+        { currentStep === "login" && (
+          <InitStep handleAuth={ handleAuth } />
+        ) }
 
-        <Box
-          className={ classnames(st.header, "c-font-20-24 c-fw-500 c-font-color") }
-          component="p"
-          mb={ { xs: 2, md: 3 } }
-        >Login with</Box>
-
-        <Box
-          className={ st.buttons }
-          mb={ { xs: 2, md: 3 } }
-        >
-          <TwitterLogin
-            className={ classnames(st.button, st["button-twitter"]) }
-            text="Twitter"
-            handleData={ (data: TSocialDataType) => {
-              handleAuth(data, "twitter");
-            } }
-            isSocialLoaded={ isSocialAuthLoaded }
-            iconSize="24"
-            clickInitFn={ clickInitFn }
+        { currentStep === "code" && (
+          <CodeStep
+            userPhoneNumber={ userPhoneNumber }
+            setCurrentStep={ setCurrentStep }
+            setCurrentDate={ setCurrentDate }
           />
+        ) }
 
-          <DiscordLogin
-            className={ classnames(st.button, st["button-discord"]) }
-            text="Discord"
-            handleData={ (data: TSocialDataType) => {
-              handleAuth(data, "discord");
-            } }
-            isSocialLoaded={ isSocialAuthLoaded }
-            iconSize="24"
-            clickInitFn={ clickInitFn }
+        { currentStep === "confirm" && (
+          <ConfirmStep
+            userPhoneNumber={ userPhoneNumber }
+            currentDate={ currentDate }
+            setCurrentDate={ setCurrentDate }
+            setCurrentStep={ setCurrentStep }
           />
-
-          <GoogleLogin
-            className={ classnames(st.button, st["button-google"]) }
-            text="Google"
-            handleData={ (data: TSocialDataType) => {
-              handleAuth(data, "google");
-            } }
-            isSocialLoaded={ isSocialAuthLoaded }
-            iconSize="24"
-            clickInitFn={ clickInitFn }
-          />
-        </Box>
-
-        <Box
-          className={ classnames(st.header, "c-font-20-24 c-fw-500 c-font-color") }
-          component="p"
-          mb={ { xs: 2, md: 3 } }
-        >No account? <Link to="/sign-up" className={ classnames(st.link, "c-font-color-3") }>Create one!</Link></Box>
+        ) }
       </Box>
     </div>
   );

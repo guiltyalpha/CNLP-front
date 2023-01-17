@@ -35,17 +35,21 @@ export const ReferralCodeStep = ({
     onSubmit: sendForm,
   });
 
-  const iconName = useMemo(() =>  {
-    if(accountInfo?.authType) {
-      return accountInfo.authType;
+  const entryType = useMemo(() =>  {
+    const authType = localStorage.getItem("entryType");
+
+    if(authType) {
+      return authType;
     }
 
     return "";
   }, [accountInfo]);
 
-  const userName = useMemo(() =>  {
-    if(accountInfo?.entryUsername) {
-      return accountInfo.entryUsername;
+  const entryUserName = useMemo(() =>  {
+    const userName = localStorage.getItem("entryUN");
+
+    if(userName) {
+      return userName;
     }
 
     return "";
@@ -87,15 +91,15 @@ export const ReferralCodeStep = ({
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
         mb={ { xs: 2, md: 3 } }
-      >You signed up with <span className="c-capitalize">{ iconName }</span></Box>
+      >You signed up with <span className="c-capitalize">{ entryType }</span></Box>
 
       <Box
-        className={ classnames(st["user-label"], st[`button-${ iconName }`]) }
+        className={ classnames(st["user-label"], st[`button-${ entryType }`]) }
         component="p"
         mb={ { xs: 2, md: 3 } }
       >
         <Icon
-          name={ iconName }
+          name={ entryType }
           size="24"
         />
 
@@ -103,7 +107,7 @@ export const ReferralCodeStep = ({
           component="span"
           className="c-font-16-22 c-fw-500 c-font-color"
           ml={ 2 }
-        >{ userName }</Box>
+        >{ entryUserName }</Box>
       </Box>
 
       <Box

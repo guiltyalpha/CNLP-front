@@ -17,8 +17,6 @@ export interface TSocialDataType {
 
 export interface IAccount {
   connected: boolean
-  entryUsername?: string
-  authType?: TSocialAuthType
   image?: string
   newInvestor: boolean
   wallet: string | null
@@ -102,4 +100,9 @@ export interface IReferralByRanksRule {
 export interface IAvailableReferralIncome {
   availableToClaim: number
   referralIncomesLastMounth: number
+}
+
+export interface I2FaData {
+  phoneNumber?: string
+  code?: string
 }

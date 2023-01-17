@@ -113,10 +113,18 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    // "&:disabled": {
-    //   background: "var(--button-primary-disabled-background-color)",
-    //   cursor: "not-allowed",
-    // },
+    "&:disabled": {
+      background: "#3F4646",
+      color: "#101313",
+      cursor: "not-allowed",
+
+      "&::before": {
+        border: "none"
+      },
+      "&::after": {
+        border: "none",
+      },
+    },
   },
   "colorfull-error": {
     color: "#fc5b3f",
@@ -368,6 +376,10 @@ export const BtnTypes: any = {
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
+    },
+    "&:disabled": {
+      color: "var(--button-task-disabled-text-color)",
+      cursor: "not-allowed",
     },
   },
 };

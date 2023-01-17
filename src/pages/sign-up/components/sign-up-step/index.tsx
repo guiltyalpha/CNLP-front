@@ -67,6 +67,9 @@ export const SignUpStep = ({
       const { data: res } = await accountService.socialEntry(type, data);
 
       localStorage.setItem("au-t", res.accessToken);
+      localStorage.setItem("entryUN", res.entryUsername);
+      localStorage.setItem("entryType", type);
+
       const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
       localStorage.setItem("auD-t", `${ auD }`);
 
@@ -74,8 +77,6 @@ export const SignUpStep = ({
 
       setAccountInfo({
         connected: true,
-        entryUsername: res.entryUsername,
-        authType: type,
         ...userInfo,
       } );
 
