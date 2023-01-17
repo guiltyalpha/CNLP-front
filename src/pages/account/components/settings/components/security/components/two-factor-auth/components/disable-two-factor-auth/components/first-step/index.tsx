@@ -11,12 +11,14 @@ import { AppContext } from "@context";
 import st from "./first-step.module.css";
 
 type Props = {
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
   setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
 }
 
 export const TwoFactorFirstStep = ({
+  setIsReqError,
   setCurrentStep,
   setCurrentDate,
   setActiveFlow,
@@ -34,11 +36,23 @@ export const TwoFactorFirstStep = ({
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    LoggerService.error("Error during adding phone for 2fa", error);
   };
 
   const isDisabled = useMemo(() => {

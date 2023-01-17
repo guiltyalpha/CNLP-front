@@ -7,10 +7,12 @@ import { TwoFactorThirdStep } from "./components/third-step";
 import { TwoFactorFourthStep } from "./components/fourth-step";
 
 type Props = {
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
 }
 
 export const ChangeTwoFactorPhoneNumber = ({
+  setIsReqError,
   setActiveFlow,
 }: Props) => {
   const [currentDate, setCurrentDate] = useState<number | null>(null);
@@ -26,6 +28,7 @@ export const ChangeTwoFactorPhoneNumber = ({
 
       { currentStep === "first" && (
         <TwoFactorFirstStep
+          setIsReqError={ setIsReqError }
           setActiveFlow={ setActiveFlow }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
@@ -35,6 +38,7 @@ export const ChangeTwoFactorPhoneNumber = ({
       { currentStep === "second" && (
         <TwoFactorSecondStep
           currentDate={ currentDate }
+          setIsReqError={ setIsReqError }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
         />
@@ -42,6 +46,7 @@ export const ChangeTwoFactorPhoneNumber = ({
 
       { currentStep === "third" && (
         <TwoFactorThirdStep
+          setIsReqError={ setIsReqError }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
         />
@@ -50,6 +55,8 @@ export const ChangeTwoFactorPhoneNumber = ({
       { currentStep === "fourth" && (
         <TwoFactorFourthStep
           currentDate={ currentDate }
+          setIsReqError={ setIsReqError }
+          setActiveFlow={ setActiveFlow }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
         />

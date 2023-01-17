@@ -4,7 +4,13 @@ import { Box } from "@mui/material";
 import { TwoFactorFirstStep } from "./components/first-step";
 import { TwoFactorSecondStep } from "./components/second-step";
 
-export const AddingTwoFactorAuth = () => {
+type Props = {
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
+}
+
+export const AddingTwoFactorAuth = ({
+  setIsReqError,
+}: Props) => {
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [currentStep, setCurrentStep] = useState<"first" | "second">("first");
 
@@ -24,6 +30,7 @@ export const AddingTwoFactorAuth = () => {
 
       { currentStep === "first" && (
         <TwoFactorFirstStep
+          setIsReqError={ setIsReqError }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
         />
@@ -31,6 +38,7 @@ export const AddingTwoFactorAuth = () => {
 
       { currentStep === "second" && (
         <TwoFactorSecondStep
+          setIsReqError={ setIsReqError }
           currentDate={ currentDate }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }

@@ -17,6 +17,7 @@ import { accountService } from "@api";
 import { InitStep } from "./components/init-step";
 import { CodeStep } from "./components/code-step";
 import { ConfirmStep } from "./components/confirm-step";
+import { LimitMessage } from "./components/limit-message";
 
 import st from "./login.module.css";
 
@@ -27,6 +28,7 @@ export const Login = () => {
   const [currentStep, setCurrentStep] = useState<"login" | "code" | "confirm">("login");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
+  const [isReqError, setIsReqError] = useState<boolean>(false);
 
   const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
@@ -50,6 +52,9 @@ export const Login = () => {
       const { data: res } = await accountService.socialEntry(type, data);
 
       localStorage.setItem("au-t", res.accessToken);
+      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
+      localStorage.setItem("auD-t", `${ auD }`);
+
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
 
@@ -59,9 +64,6 @@ export const Login = () => {
 
         return;
       }
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${ auD }`);
 
       const { data: userInfo } = await accountService.getAccountUserInfo();
 
@@ -119,7 +121,7 @@ export const Login = () => {
         prevLocation.current = location.pathname;
       }
     };
-  }, []);
+  }, [accountInfo]);
 
   if(accountInfo?.connected) {
     return (
@@ -140,25 +142,31 @@ export const Login = () => {
         mt={ 5 }
         mb={ 5 }
       >
-        { currentStep === "login" && (
+        { !isReqError && currentStep === "login" && (
           <InitStep handleAuth={ handleAuth } />
         ) }
 
-        { currentStep === "code" && (
+        { !isReqError && currentStep === "code" && (
           <CodeStep
             userPhoneNumber={ userPhoneNumber }
+            setIsReqError={ setIsReqError }
             setCurrentStep={ setCurrentStep }
             setCurrentDate={ setCurrentDate }
           />
         ) }
 
-        { currentStep === "confirm" && (
+        { !isReqError && currentStep === "confirm" && (
           <ConfirmStep
-            userPhoneNumber={ userPhoneNumber }
             currentDate={ currentDate }
+            userPhoneNumber={ userPhoneNumber }
+            setIsReqError={ setIsReqError }
             setCurrentDate={ setCurrentDate }
             setCurrentStep={ setCurrentStep }
           />
+        ) }
+
+        { isReqError && (
+          <LimitMessage />
         ) }
       </Box>
     </div>

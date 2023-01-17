@@ -20,6 +20,7 @@ interface FormFields {
 type Props = {
   currentDate: number| null
   userPhoneNumber: number | null
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"login" | "code" | "confirm">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
 }
@@ -27,6 +28,7 @@ type Props = {
 export const ConfirmStep = ({
   currentDate,
   userPhoneNumber,
+  setIsReqError,
   setCurrentStep,
   setCurrentDate,
 }: Props) => {
@@ -64,15 +66,7 @@ export const ConfirmStep = ({
       const date = `${ DateTime.fromSeconds(auD) }`;
       setCountDate(date);
     } catch (error: any) {
-      const { response } = error;
-
-      if(response.status === 400 && response.data.errorCode === 1001) {
-        formik.setErrors({ code: "Wrong code" });
-
-        return;
-      }
-
-      LoggerService.error("Data fetching error", error);
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
@@ -87,11 +81,29 @@ export const ConfirmStep = ({
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
       setIsResendDisabled(true);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    if(response.status === 400 && response.data.errorCode === 1001) {
+      formik.setErrors({ code: "Wrong code" });
+
+      return;
+    }
+
+    LoggerService.error("Error during login entry code", error);
   };
 
   const initialValues: FormFields = {
@@ -161,7 +173,7 @@ export const ConfirmStep = ({
         >The code is active during</Box>
 
         { endTime && (
-          <p className="c-font-14-20 c-fw-500 c-font-color">
+          <p className="c-font-20-24 c-fw-500 c-font-color">
             <Countdown
               date={ endTime }
               renderer={ ({ formatted }: any) => {

@@ -10,12 +10,14 @@ import st from "./code-step.module.css";
 
 type Props = {
   userPhoneNumber: number | null
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"login" | "code" | "confirm">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
 }
 
 export const CodeStep = ({
   userPhoneNumber,
+  setIsReqError,
   setCurrentDate,
   setCurrentStep,
 }: Props) => {
@@ -31,11 +33,23 @@ export const CodeStep = ({
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    LoggerService.error("Error during login entry code", error);
   };
 
   return (
@@ -68,6 +82,7 @@ export const CodeStep = ({
           style="icon"
           onClick={ () => {
             localStorage.removeItem("au-t");
+            localStorage.removeItem("auD-t");
             localStorage.removeItem("entryUN");
             localStorage.removeItem("entryType");
 

@@ -18,11 +18,13 @@ interface FormFields {
 }
 
 type Props = {
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
 }
 
 export const TwoFactorThirdStep = ({
+  setIsReqError,
   setCurrentStep,
   setCurrentDate,
 }: Props) => {
@@ -47,11 +49,23 @@ export const TwoFactorThirdStep = ({
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    LoggerService.error("Error during social task - 'discord join'", error);
   };
 
   const initialValues: FormFields = {

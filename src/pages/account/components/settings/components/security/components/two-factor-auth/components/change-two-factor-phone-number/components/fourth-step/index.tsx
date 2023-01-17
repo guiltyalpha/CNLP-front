@@ -19,14 +19,18 @@ interface FormFields {
 
 type Props = {
   currentDate: number| null
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
+  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
 }
 
 export const TwoFactorFourthStep = ({
   currentDate,
+  setIsReqError,
   setCurrentStep,
   setCurrentDate,
+  setActiveFlow,
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
@@ -53,16 +57,10 @@ export const TwoFactorFourthStep = ({
           phoneNumber: data.phoneNumber,
         },
       });
+
+      setActiveFlow(null);
     } catch (error: any) {
-      const { response } = error;
-
-      if(response.status === 400 && response.data.errorCode === 1001) {
-        formik.setErrors({ code: "Wrong code" });
-
-        return;
-      }
-
-      LoggerService.error("Data fetching error", error);
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
@@ -77,11 +75,29 @@ export const TwoFactorFourthStep = ({
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
       setIsResendDisabled(true);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    if(response.status === 400 && response.data.errorCode === 1001) {
+      formik.setErrors({ code: "Wrong code" });
+
+      return;
+    }
+
+    LoggerService.error("Error during social task - 'discord join'", error);
   };
 
   const initialValues: FormFields = {

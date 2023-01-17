@@ -19,12 +19,14 @@ interface FormFields {
 
 type Props = {
   currentDate: number| null
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
 }
 
 export const TwoFactorSecondStep = ({
   currentDate,
+  setIsReqError,
   setCurrentStep,
   setCurrentDate,
 }: Props) => {
@@ -54,15 +56,7 @@ export const TwoFactorSecondStep = ({
         },
       });
     } catch (error: any) {
-      const { response } = error;
-
-      if(response.status === 400 && response.data.errorCode === 1001) {
-        formik.setErrors({ code: "Wrong code" });
-
-        return;
-      }
-
-      LoggerService.error("Data fetching error", error);
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
@@ -77,11 +71,29 @@ export const TwoFactorSecondStep = ({
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);
       setIsResendDisabled(true);
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+    } catch (error: any) {
+      handleError(error);
     } finally {
       setIsLoaded(true);
     }
+  };
+
+  const handleError = (error: any) => {
+    const { response } = error;
+
+    if(response.status === 429) {
+      setIsReqError(true);
+
+      return;
+    }
+
+    if(response.status === 400 && response.data.errorCode === 1001) {
+      formik.setErrors({ code: "Wrong code" });
+
+      return;
+    }
+
+    LoggerService.error("Error during social task - 'discord join'", error);
   };
 
   const initialValues: FormFields = {
