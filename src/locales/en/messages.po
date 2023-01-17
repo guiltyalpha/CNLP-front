@@ -14,20 +14,20 @@ msgstr ""
 "Plural-Forms: \n"
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:25
-msgid "$0 investment required."
-msgstr "$0 investment required."
+#~ msgid "$0 investment required."
+#~ msgstr "$0 investment required."
 
 #: src/pages/loyalty/components/hero/index.tsx:23
-msgid "$0 investment, instant rewards!"
-msgstr "$0 investment, instant rewards!"
+#~ msgid "$0 investment, instant rewards!"
+#~ msgstr "$0 investment, instant rewards!"
 
 #: src/pages/terms-and-condition/index.tsx:40
 msgid "(the \"Service\"). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it."
 msgstr "(the \"Service\"). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it."
 
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:31
-msgid "+33.9 last month"
-msgstr "+33.9 last month"
+#~ msgid "+33.9 last month"
+#~ msgstr "+33.9 last month"
 
 #: src/pages/terms-and-condition/index.tsx:46
 msgid "1. Grant of License"
@@ -38,8 +38,8 @@ msgid "10. Amendment"
 msgstr "10. Amendment"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:115
-msgid "1000AL - Rank A"
-msgstr "1000AL - Rank A"
+#~ msgid "1000AL - Rank A"
+#~ msgstr "1000AL - Rank A"
 
 #: src/pages/terms-and-condition/index.tsx:285
 msgid "11. Governing Law"
@@ -66,20 +66,20 @@ msgid "2. No Warranties"
 msgstr "2. No Warranties"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:35
-msgid "3,750 Referrals"
-msgstr "3,750 Referrals"
+#~ msgid "3,750 Referrals"
+#~ msgstr "3,750 Referrals"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
-msgid "3,750 referrals"
-msgstr "3,750 referrals"
+#~ msgid "3,750 referrals"
+#~ msgstr "3,750 referrals"
 
 #: src/pages/terms-and-condition/index.tsx:97
 msgid "3. Authority / Terms of Service"
 msgstr "3. Authority / Terms of Service"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
-msgid "3000AL - Rank B"
-msgstr "3000AL - Rank B"
+#~ msgid "3000AL - Rank B"
+#~ msgstr "3000AL - Rank B"
 
 #: src/pages/terms-and-condition/index.tsx:109
 msgid "4. Your Representations and Warranties"
@@ -114,15 +114,14 @@ msgid "Access to Personal Information"
 msgstr "Access to Personal Information"
 
 #: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:111
-msgid "Add Code"
-msgstr "Add Code"
+#~ msgid "Add Code"
+#~ msgstr "Add Code"
 
-#: src/pages/account/components/account-bar/index.tsx:169
+#: src/pages/account/components/account-bar/index.tsx:184
 msgid "Add new referrals"
 msgstr "Add new referrals"
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:158
-#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:79
 msgid "Add your referral code and increase your income"
 msgstr "Add your referral code and increase your income"
 
@@ -131,18 +130,18 @@ msgid "Agree"
 msgstr "Agree"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:68
-msgid "All"
-msgstr "All"
+#~ msgid "All"
+#~ msgstr "All"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:29
-msgid "All projects"
-msgstr "All projects"
+#~ msgid "All projects"
+#~ msgstr "All projects"
 
 #: src/components/footer/index.tsx:56
 msgid "AlphaAcademy"
 msgstr "AlphaAcademy"
 
-#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:102
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
 msgid "AlphaGuilty Incom"
 msgstr "AlphaGuilty Incom"
 
@@ -202,26 +201,26 @@ msgstr "AlphaGuilty reserves the right, at any time, to ask for any KYC document
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:33
 #: src/pages/home/components/top-section/index.tsx:52
 #: src/pages/loyalty/components/hero/index.tsx:23
-msgid "AlphaLoyalty"
-msgstr "AlphaLoyalty"
+#~ msgid "AlphaLoyalty"
+#~ msgstr "AlphaLoyalty"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:24
-msgid "AlphaLoyalty Income"
-msgstr "AlphaLoyalty Income"
+#~ msgid "AlphaLoyalty Income"
+#~ msgstr "AlphaLoyalty Income"
 
-#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:159
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:168
 msgid "AlphaLoyalty Levels"
 msgstr "AlphaLoyalty Levels"
 
 #: src/pages/loyalty/components/hero/index.tsx:31
-msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
-msgstr "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+#~ msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+#~ msgstr "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:138
-msgid "AlphaReferrals rules"
-msgstr "AlphaReferrals rules"
+#~ msgid "AlphaReferrals rules"
+#~ msgstr "AlphaReferrals rules"
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:166
+#: src/pages/sign-up/components/sign-up-step/index.tsx:203
 msgid "Already have an account?"
 msgstr "Already have an account?"
 
@@ -245,8 +244,8 @@ msgid "Are you sure you want to delete your account? All your data and achieveme
 msgstr "Are you sure you want to delete your account? All your data and achievements will be lost!"
 
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:24
-msgid "Available Referral Income"
-msgstr "Available Referral Income"
+#~ msgid "Available Referral Income"
+#~ msgstr "Available Referral Income"
 
 #: src/pages/project/components/sticky-menu/index.tsx:747
 msgid "Available allocation:"
@@ -261,15 +260,15 @@ msgstr "Available now:"
 msgid "Buy Now"
 msgstr "Buy Now"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:148
+#: src/pages/sign-up/components/referral-code-step/index.tsx:152
 msgid "By creating account i agree with"
 msgstr "By creating account i agree with"
 
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:107
-msgid "By default, the name is part of your wallet number"
-msgstr "By default, the name is part of your wallet number"
+#~ msgid "By default, the name is part of your wallet number"
+#~ msgstr "By default, the name is part of your wallet number"
 
-#: src/pages/loyalty-project/components/connect-account/index.tsx:35
+#: src/pages/quest-project/components/connect-account/index.tsx:35
 msgid "By login, you agree to the"
 msgstr "By login, you agree to the"
 
@@ -295,15 +294,15 @@ msgid "Cancel"
 msgstr "Cancel"
 
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:38
-msgid "Claim"
-msgstr "Claim"
+#~ msgid "Claim"
+#~ msgstr "Claim"
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:231
 msgid "Claimed:"
 msgstr "Claimed:"
 
 #: src/pages/launcher/components/filter/index.tsx:130
-#: src/pages/loyalty/components/filter/index.tsx:130
+#: src/pages/quest/components/filter/index.tsx:130
 msgid "Clear all filter"
 msgstr "Clear all filter"
 
@@ -312,12 +311,11 @@ msgid "Collection Purposes"
 msgstr "Collection Purposes"
 
 #: src/pages/loyalty/components/hero/index.tsx:43
-msgid "Complete first task and get reward"
-msgstr "Complete first task and get reward"
+#~ msgid "Complete first task and get reward"
+#~ msgstr "Complete first task and get reward"
 
 #: src/components/header/components/wallet/index.tsx:160
-#: src/components/sidebar/components/wallet/index.tsx:114
-#: src/pages/account/components/account-bar/components/wallet/index.tsx:113
+#: src/pages/account/components/account-bar/components/wallet/index.tsx:112
 msgid "Connect Wallet"
 msgstr "Connect Wallet"
 
@@ -329,32 +327,31 @@ msgstr "Connect your accounts"
 msgid "Contact Details"
 msgstr "Contact Details"
 
-#: src/pages/account/components/account-bar/index.tsx:144
+#: src/pages/account/components/account-bar/index.tsx:159
 msgid "Contact Support"
 msgstr "Contact Support"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:140
+#: src/pages/sign-up/components/referral-code-step/index.tsx:144
 msgid "Continue"
 msgstr "Continue"
 
 #: src/pages/login/index.tsx:195
-msgid "Create one!"
-msgstr "Create one!"
+#~ msgid "Create one!"
+#~ msgstr "Create one!"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:56
-msgid "Creature Hunters"
-msgstr "Creature Hunters"
+#~ msgid "Creature Hunters"
+#~ msgstr "Creature Hunters"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:60
-msgid "Current Referral Rank"
-msgstr "Current Referral Rank"
+#~ msgid "Current Referral Rank"
+#~ msgstr "Current Referral Rank"
 
 #: src/pages/dashboard/index.tsx:260
 #~ msgid "Dashboard"
 #~ msgstr "Dashboard"
 
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:85
-#: src/pages/account/components/settings/components/delete/index.tsx:143
 msgid "Delete"
 msgstr "Delete"
 
@@ -363,14 +360,13 @@ msgid "Delete account"
 msgstr "Delete account"
 
 #: src/pages/account/components/settings/components/delete/index.tsx:101
-msgid "Delete your account"
-msgstr "Delete your account"
+#~ msgid "Delete your account"
+#~ msgstr "Delete your account"
 
 #: src/pages/privacy-policy/index.tsx:184
 msgid "Direct Marketing and Opting Out"
 msgstr "Direct Marketing and Opting Out"
 
-#: src/components/sidebar/components/wallet/index.tsx:102
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:106
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:214
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:273
@@ -378,7 +374,7 @@ msgstr "Direct Marketing and Opting Out"
 msgid "Disconnect"
 msgstr "Disconnect"
 
-#: src/pages/account/components/account-bar/components/wallet/index.tsx:89
+#: src/pages/account/components/account-bar/components/wallet/index.tsx:88
 msgid "Disconnect Wallet"
 msgstr "Disconnect Wallet"
 
@@ -387,20 +383,20 @@ msgid "Disconnect account"
 msgstr "Disconnect account"
 
 #: src/pages/account/components/settings/components/security/index.tsx:104
-msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
-msgstr "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
+#~ msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
+#~ msgstr "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 
 #: src/pages/terms-and-condition/index.tsx:166
 msgid "EXPLOITS & BUGS. The Service is provided as is, and any exploitation of the Service or errors in program logic and/or code (bugs) constitutes a Prohibited Use and a material breach of this Agreement. Any funds the user may misappropriate in this manner pursuant to this clause shall be considered void and the immediate property of AlphaGuilty, without limit."
 msgstr "EXPLOITS & BUGS. The Service is provided as is, and any exploitation of the Service or errors in program logic and/or code (bugs) constitutes a Prohibited Use and a material breach of this Agreement. Any funds the user may misappropriate in this manner pursuant to this clause shall be considered void and the immediate property of AlphaGuilty, without limit."
 
 #: src/pages/loyalty/components/hero/index.tsx:23
-msgid "Earn crypto with"
-msgstr "Earn crypto with"
+#~ msgid "Earn crypto with"
+#~ msgstr "Earn crypto with"
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:20
-msgid "Earn crypto with AlphaLoyalty"
-msgstr "Earn crypto with AlphaLoyalty"
+#~ msgid "Earn crypto with AlphaLoyalty"
+#~ msgstr "Earn crypto with AlphaLoyalty"
 
 #: src/pages/home/components/alphabox-section/index.tsx:19
 msgid "Earn more in 1 presale"
@@ -428,13 +424,13 @@ msgstr "Earn more in 1 presale"
 msgid "Earned"
 msgstr "Earned"
 
-#: src/pages/loyalty/components/big-project-card/index.tsx:73
-#: src/pages/loyalty/components/project-card/index.tsx:71
-#: src/pages/loyalty/components/small-project-card/index.tsx:82
+#: src/pages/quest/components/big-project-card/index.tsx:73
+#: src/pages/quest/components/project-card/index.tsx:71
+#: src/pages/quest/components/small-project-card/index.tsx:82
 msgid "Earned Points:"
 msgstr "Earned Points:"
 
-#: src/pages/loyalty-project/components/sticky-menu/index.tsx:42
+#: src/pages/quest-project/components/sticky-menu/index.tsx:42
 msgid "Earned points:"
 msgstr "Earned points:"
 
@@ -450,19 +446,18 @@ msgid "Email:"
 msgstr "Email:"
 
 #: src/pages/loyalty/components/previous-projects/index.tsx:23
-msgid "Ended AlphaLoyalty projects"
-msgstr "Ended AlphaLoyalty projects"
+#~ msgid "Ended AlphaLoyalty projects"
+#~ msgstr "Ended AlphaLoyalty projects"
 
 #: src/pages/account/components/settings/components/delete/index.tsx:107
-msgid "Enter your details to delete your account"
-msgstr "Enter your details to delete your account"
+#~ msgid "Enter your details to delete your account"
+#~ msgstr "Enter your details to delete your account"
 
 #: src/components/events/hero/index.tsx:75
 msgid "Event participants"
 msgstr "Event participants"
 
-#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:107
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:65
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:117
 msgid "FAQ"
 msgstr "FAQ"
 
@@ -486,7 +481,7 @@ msgstr "From time to time we may contact you in relation to the management and a
 msgid "Get access to the $ALPHAG token sale!"
 msgstr "Get access to the $ALPHAG token sale!"
 
-#: src/components/sidebar/index.tsx:97
+#: src/components/sidebar/index.tsx:103
 #: src/pages/home/components/apply-section/index.tsx:42
 #: src/pages/home/components/launch-blockchain-section/index.tsx:33
 msgid "Get in Touch"
@@ -500,7 +495,7 @@ msgstr "Goal of pre-sale has been reached"
 msgid "Guaranteed & lottery-free allocations for real users"
 msgstr "Guaranteed & lottery-free allocations for real users"
 
-#: src/components/sidebar/index.tsx:86
+#: src/components/sidebar/index.tsx:92
 #: src/pages/home/components/apply-section/index.tsx:25
 msgid "Have a great project?"
 msgstr "Have a great project?"
@@ -529,7 +524,7 @@ msgstr "If a User wishes to make a complaint, please contact AlphaGuilty's custo
 msgid "If a provision of this Agreement is or becomes illegal, invalid or unenforceable in any jurisdiction, that shall not affect the validity or enforceability in that jurisdiction of any other provision hereof or the validity or enforceability in other jurisdictions of that or any other provision hereof."
 msgstr "If a provision of this Agreement is or becomes illegal, invalid or unenforceable in any jurisdiction, that shall not affect the validity or enforceability in that jurisdiction of any other provision hereof or the validity or enforceability in other jurisdictions of that or any other provision hereof."
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:85
+#: src/pages/sign-up/components/referral-code-step/index.tsx:89
 msgid "If you have a code, you can add it here or later in the settings"
 msgstr "If you have a code, you can add it here or later in the settings"
 
@@ -549,11 +544,11 @@ msgstr "In using the website, you agree to be bound by the terms of this Privacy
 msgid "Information posted on bulletin boards or communicated within a social media environment (for example, Facebook, Twitter, Chat Rooms) becomes public information."
 msgstr "Information posted on bulletin boards or communicated within a social media environment (for example, Facebook, Twitter, Chat Rooms) becomes public information."
 
-#: src/components/invite-referrals-popup/index.tsx:114
+#: src/components/invite-referrals-popup/index.tsx:129
 msgid "Invite Code"
 msgstr "Invite Code"
 
-#: src/components/invite-referrals-popup/index.tsx:58
+#: src/components/invite-referrals-popup/index.tsx:73
 msgid "Invite Referrals"
 msgstr "Invite Referrals"
 
@@ -561,21 +556,21 @@ msgstr "Invite Referrals"
 msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
 msgstr "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:112
+#: src/pages/sign-up/components/sign-up-step/index.tsx:149
 msgid "Join AlphaLoyalty"
 msgstr "Join AlphaLoyalty"
 
 #: src/pages/loyalty/components/active-projects/index.tsx:69
-msgid "Join new AlphaLoyalty projects"
-msgstr "Join new AlphaLoyalty projects"
+#~ msgid "Join new AlphaLoyalty projects"
+#~ msgstr "Join new AlphaLoyalty projects"
 
 #: src/components/events/agenda/index.tsx:31
 msgid "Join our group and ask your question. Our speakers will form an agenda according to users questions in Discord."
 msgstr "Join our group and ask your question. Our speakers will form an agenda according to users questions in Discord."
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:26
-msgid "Just sign up for our projects, complete tasks, and earn rewards!"
-msgstr "Just sign up for our projects, complete tasks, and earn rewards!"
+#~ msgid "Just sign up for our projects, complete tasks, and earn rewards!"
+#~ msgstr "Just sign up for our projects, complete tasks, and earn rewards!"
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:256
 msgid "Last claim:"
@@ -603,20 +598,19 @@ msgstr "Likes:"
 msgid "Location data"
 msgstr "Location data"
 
-#: src/pages/account/components/account-bar/index.tsx:129
+#: src/pages/account/components/account-bar/index.tsx:141
 msgid "Log Out"
 msgstr "Log Out"
 
-#: src/components/account/index.tsx:69
-#: src/pages/sign-up/components/sign-up-step/index.tsx:166
+#: src/pages/sign-up/components/sign-up-step/index.tsx:203
 msgid "Login"
 msgstr "Login"
 
 #: src/pages/login/index.tsx:151
-msgid "Login with"
-msgstr "Login with"
+#~ msgid "Login with"
+#~ msgstr "Login with"
 
-#: src/pages/account/components/account-bar/index.tsx:66
+#: src/pages/account/components/account-bar/index.tsx:74
 msgid "Main Activity"
 msgstr "Main Activity"
 
@@ -633,20 +627,20 @@ msgid "Management of your Personal Information"
 msgstr "Management of your Personal Information"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:60
-msgid "Max. referral profit"
-msgstr "Max. referral profit"
+#~ msgid "Max. referral profit"
+#~ msgstr "Max. referral profit"
 
 #: src/pages/project/components/sticky-menu/index.tsx:735
 msgid "Min/Max allocation:"
 msgstr "Min/Max allocation:"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:29
-msgid "Monthly Referral Volume"
-msgstr "Monthly Referral Volume"
+#~ msgid "Monthly Referral Volume"
+#~ msgstr "Monthly Referral Volume"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:100
-msgid "Monthly vol. for referral rank transfer"
-msgstr "Monthly vol. for referral rank transfer"
+#~ msgid "Monthly vol. for referral rank transfer"
+#~ msgstr "Monthly vol. for referral rank transfer"
 
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
@@ -673,18 +667,18 @@ msgid "No Available Tokens"
 msgstr "No Available Tokens"
 
 #: src/pages/login/index.tsx:195
-msgid "No account?"
-msgstr "No account?"
+#~ msgid "No account?"
+#~ msgstr "No account?"
 
 #: src/pages/home/components/top-section/index.tsx:37
 msgid "No more bots. No more lotteries. Just real allocation and community"
 msgstr "No more bots. No more lotteries. Just real allocation and community"
 
-#: src/pages/loyalty-project/components/scoreboard/index.tsx:141
+#: src/pages/quest-project/components/scoreboard/index.tsx:141
 msgid "No one has started the tasks, be the first and get the first place"
 msgstr "No one has started the tasks, be the first and get the first place"
 
-#: src/pages/loyalty-project/components/tasks/index.tsx:300
+#: src/pages/quest-project/components/tasks/index.tsx:300
 msgid "No tasks"
 msgstr "No tasks"
 
@@ -717,8 +711,8 @@ msgid "Occasionally we may use your Personal Information to inform you about"
 msgstr "Occasionally we may use your Personal Information to inform you about"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:48
-msgid "OrbiterOne & AMLSafe spec"
-msgstr "OrbiterOne & AMLSafe spec"
+#~ msgid "OrbiterOne & AMLSafe spec"
+#~ msgstr "OrbiterOne & AMLSafe spec"
 
 #: src/pages/dashboard/components/allocations/index.tsx:112
 msgid "Ouch! Something went wrong"
@@ -754,13 +748,13 @@ msgid "Prior to your use of the Service and on an ongoing basis you represent, w
 msgstr "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
 
 #: src/components/footer/index.tsx:45
-#: src/pages/loyalty-project/components/connect-account/index.tsx:35
 #: src/pages/privacy-policy/index.tsx:34
+#: src/pages/quest-project/components/connect-account/index.tsx:35
 #: src/pages/whitelisting/index.tsx:444
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:148
+#: src/pages/sign-up/components/referral-code-step/index.tsx:152
 msgid "Privacy policy"
 msgstr "Privacy policy"
 
@@ -782,18 +776,18 @@ msgstr "Raise:"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:53
 #: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:81
-msgid "Rank"
-msgstr "Rank"
+#~ msgid "Rank"
+#~ msgstr "Rank"
 
 #: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:69
-msgid "Referral"
-msgstr "Referral"
+#~ msgid "Referral"
+#~ msgstr "Referral"
 
 #: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:76
-msgid "Referral Income by Month"
-msgstr "Referral Income by Month"
+#~ msgid "Referral Income by Month"
+#~ msgstr "Referral Income by Month"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:79
+#: src/pages/sign-up/components/referral-code-step/index.tsx:83
 msgid "Referral code"
 msgstr "Referral code"
 
@@ -831,7 +825,7 @@ msgstr "Sale Date:"
 msgid "Sale date:"
 msgstr "Sale date:"
 
-#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:139
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:133
 msgid "Save"
 msgstr "Save"
 
@@ -844,7 +838,6 @@ msgid "Security of Personal Information"
 msgstr "Security of Personal Information"
 
 #: src/components/tasks/question-task/index.tsx:348
-#: src/pages/account/components/settings/components/security/index.tsx:139
 msgid "Send"
 msgstr "Send"
 
@@ -854,7 +847,7 @@ msgstr "Send"
 msgid "Send answer"
 msgstr "Send answer"
 
-#: src/pages/account/components/account-bar/index.tsx:108
+#: src/pages/account/components/account-bar/index.tsx:120
 msgid "Settings"
 msgstr "Settings"
 
@@ -871,8 +864,8 @@ msgid "Show more"
 msgstr "Show more"
 
 #: src/components/account/index.tsx:76
-msgid "Sign Up"
-msgstr "Sign Up"
+#~ msgid "Sign Up"
+#~ msgstr "Sign Up"
 
 #: src/pages/whitelisting/index.tsx:381
 msgid "Social media"
@@ -906,7 +899,7 @@ msgstr "Terms & Conditions"
 #~ msgid "Terms and conditions"
 #~ msgstr "Terms and conditions"
 
-#: src/pages/loyalty-project/components/connect-account/index.tsx:35
+#: src/pages/quest-project/components/connect-account/index.tsx:35
 #: src/pages/whitelisting/index.tsx:435
 msgid "Terms of Service"
 msgstr "Terms of Service"
@@ -963,7 +956,7 @@ msgstr "To comply with alphaguilty.io’s legal and statutory obligations."
 msgid "To create aggregate data about Users through demographic profiling, statistical analysis of the database to provide to potential and existing AlphaGuilty holders, and to allow for more efficient operation of alphaguilty.io’s business."
 msgstr "To create aggregate data about Users through demographic profiling, statistical analysis of the database to provide to potential and existing AlphaGuilty holders, and to allow for more efficient operation of alphaguilty.io’s business."
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:118
+#: src/pages/sign-up/components/sign-up-step/index.tsx:155
 msgid "To create an account, select the registration method"
 msgstr "To create an account, select the registration method"
 
@@ -975,7 +968,7 @@ msgstr "To establish, exercise or defend any legal claims."
 msgid "To identify you as a User for security purposes and to comply with our legal obligations."
 msgstr "To identify you as a User for security purposes and to comply with our legal obligations."
 
-#: src/components/invite-referrals-popup/index.tsx:82
+#: src/components/invite-referrals-popup/index.tsx:97
 msgid "To invite new AlphaGuilty users and increase your referral income, share this information."
 msgstr "To invite new AlphaGuilty users and increase your referral income, share this information."
 
@@ -1000,20 +993,20 @@ msgid "To upgrade and enhance your experience within the website or over the tel
 msgstr "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:43
-msgid "Top 3 projects"
-msgstr "Top 3 projects"
+#~ msgid "Top 3 projects"
+#~ msgstr "Top 3 projects"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:61
-msgid "Top 5"
-msgstr "Top 5"
+#~ msgid "Top 5"
+#~ msgstr "Top 5"
 
 #: src/pages/dashboard/components/allocations/index.tsx:117
 msgid "Try again"
 msgstr "Try again"
 
 #: src/pages/account/components/settings/components/security/index.tsx:98
-msgid "Two-Factor Authentication"
-msgstr "Two-Factor Authentication"
+#~ msgid "Two-Factor Authentication"
+#~ msgstr "Two-Factor Authentication"
 
 #: src/pages/privacy-policy/index.tsx:251
 msgid "Ultimately, you are solely responsible for maintaining the secrecy of your username, password and any account information. Please be careful whenever using the Internet and our website."
@@ -1032,8 +1025,8 @@ msgid "Use of Website"
 msgstr "Use of Website"
 
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:101
-msgid "Username"
-msgstr "Username"
+#~ msgid "Username"
+#~ msgstr "Username"
 
 #: src/pages/home/components/launcher-section/index.tsx:32
 msgid "View Presales"
@@ -1072,8 +1065,8 @@ msgid "Website Use"
 msgstr "Website Use"
 
 #: src/pages/login/index.tsx:145
-msgid "Welcome to AlphaLoyalty"
-msgstr "Welcome to AlphaLoyalty"
+#~ msgid "Welcome to AlphaLoyalty"
+#~ msgstr "Welcome to AlphaLoyalty"
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:86
 msgid "When an account is disabled, all progress associated with it will be deleted."
@@ -1084,8 +1077,8 @@ msgstr "When an account is disabled, all progress associated with it will be del
 #~ msgstr "Whitelist"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:76
-msgid "Will reset"
-msgstr "Will reset"
+#~ msgid "Will reset"
+#~ msgstr "Will reset"
 
 #: src/pages/terms-and-condition/index.tsx:234
 msgid "Without prejudice to any other rights, if a User breaches in whole or in part any provision contained herein, AlphaGuilty reserves the right to take such action as it sees fit, including terminating this Agreement or any other agreement in place with the User and/or taking legal action against such User."
@@ -1104,12 +1097,12 @@ msgid "You agree to the rules of the Service provided and described on the"
 msgstr "You agree to the rules of the Service provided and described on the"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:35
-msgid "You did 96 Tasks in 40 Projects"
-msgstr "You did 96 Tasks in 40 Projects"
+#~ msgid "You did 96 Tasks in 40 Projects"
+#~ msgstr "You did 96 Tasks in 40 Projects"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
-msgid "You get max"
-msgstr "You get max"
+#~ msgid "You get max"
+#~ msgstr "You get max"
 
 #: src/pages/privacy-policy/index.tsx:264
 msgid "You may access the Personal Information collected by"
@@ -1120,20 +1113,20 @@ msgid "You may choose to deal with us on an anonymous basis or to use a pseudony
 msgstr "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:126
-msgid "You need 1,2634,97AL to get the next referral level"
-msgstr "You need 1,2634,97AL to get the next referral level"
+#~ msgid "You need 1,2634,97AL to get the next referral level"
+#~ msgstr "You need 1,2634,97AL to get the next referral level"
 
 #: src/pages/sign-up/components/referral-code-step/index.tsx:91
-msgid "You signed up with"
-msgstr "You signed up with"
+#~ msgid "You signed up with"
+#~ msgstr "You signed up with"
 
 #: src/pages/terms-and-condition/index.tsx:140
 msgid "You warrant that should you discover a bug or error that may lead to an exploit of the Service or other loss of funds from AlphaGuilty, you have the responsibility to notify AlphaGuilty at"
 msgstr "You warrant that should you discover a bug or error that may lead to an exploit of the Service or other loss of funds from AlphaGuilty, you have the responsibility to notify AlphaGuilty at"
 
 #: src/pages/loyalty/components/participate-projects/index.tsx:27
-msgid "Your AlphaLoyalty projects"
-msgstr "Your AlphaLoyalty projects"
+#~ msgid "Your AlphaLoyalty projects"
+#~ msgstr "Your AlphaLoyalty projects"
 
 #: src/components/tasks/question-task/index.tsx:237
 msgid "Your answer"
@@ -1151,7 +1144,7 @@ msgstr "account is already used in other account on Platform. To use, disable it
 msgid "account. These communications can be via any of the modes of contact recorded when registering as a User. Such communication does not affect your opt-in or opt-out status for direct marketing communications."
 msgstr "account. These communications can be via any of the modes of contact recorded when registering as a User. Such communication does not affect your opt-in or opt-out status for direct marketing communications."
 
-#: src/pages/loyalty-project/components/connect-account/index.tsx:35
+#: src/pages/quest-project/components/connect-account/index.tsx:35
 #: src/pages/whitelisting/index.tsx:437
 msgid "and"
 msgstr "and"
@@ -1173,8 +1166,8 @@ msgid "at all or in any particular form, you may contact us at any time by email
 msgstr "at all or in any particular form, you may contact us at any time by email to"
 
 #: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:80
-msgid "average/month"
-msgstr "average/month"
+#~ msgid "average/month"
+#~ msgstr "average/month"
 
 #: src/pages/privacy-policy/index.tsx:193
 msgid "believes may be of interest or of benefit to you. We may do this via email, SMS, telephone or mail. If you no longer wish to receive marketing or promotional material from"
@@ -1209,8 +1202,8 @@ msgid "for boosting crypto portfolio"
 msgstr "for boosting crypto portfolio"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:60
-msgid "from group volume"
-msgstr "from group volume"
+#~ msgid "from group volume"
+#~ msgstr "from group volume"
 
 #: src/pages/privacy-policy/index.tsx:54
 msgid "has no control."
@@ -1249,12 +1242,12 @@ msgid "may review, change and update this Privacy Policy to reflect our current 
 msgstr "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
-msgid "of AL tokens from your monthly group volume"
-msgstr "of AL tokens from your monthly group volume"
+#~ msgid "of AL tokens from your monthly group volume"
+#~ msgstr "of AL tokens from your monthly group volume"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
-msgid "on 7 ranks, invite new and increase your income"
-msgstr "on 7 ranks, invite new and increase your income"
+#~ msgid "on 7 ranks, invite new and increase your income"
+#~ msgstr "on 7 ranks, invite new and increase your income"
 
 #: src/components/cookie-popup/index.tsx:40
 msgid "privacy policy"
@@ -1269,8 +1262,8 @@ msgid "receives your transmission,"
 msgstr "receives your transmission,"
 
 #: src/pages/account/components/bunner/index.tsx:28
-msgid "setting section"
-msgstr "setting section"
+#~ msgid "setting section"
+#~ msgstr "setting section"
 
 #: src/pages/terms-and-condition/index.tsx:133
 msgid "the telecommunications networks, blockchain networks (such as Binance Smart Chain and Ethereum) and Internet access services required for you to access and use the Service are entirely beyond the control of AlphaGuilty and AlphaGuilty shall have no liability whatsoever for any outages, slowness, capacity constraints or other deficiencies affecting the same; and"

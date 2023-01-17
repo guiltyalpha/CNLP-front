@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { InviteReferralButton } from "@components";

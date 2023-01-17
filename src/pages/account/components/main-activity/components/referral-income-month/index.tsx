@@ -3,6 +3,7 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { CustomAreaChart, Icon } from "@components";
