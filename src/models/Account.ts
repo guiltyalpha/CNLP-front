@@ -2,93 +2,93 @@ export type TSettingsTabs = "Personal info" | "Security" | "Delete";
 export type TAccountTabs = "Main Activity" | "Settings";
 
 export interface IPutInvestor {
-  username?: string
-  wallet?: string
-  referralCode?: string
+  username?: string;
+  wallet?: string;
+  referralCode?: string;
 }
 
 export type TSocialAuthType = "twitter" | "discord" | "google" | "telegram";
 export interface TSocialDataType {
-  code: string
-  oauthRequestToken?: string
-  oauthRequestTokenSecret?: string
-  error?: string
+  code: string;
+  oauthRequestToken?: string;
+  oauthRequestTokenSecret?: string;
+  error?: string;
 }
 
 export interface IAccount {
-  connected: boolean
-  image?: string
-  newInvestor: boolean
-  wallet: string | null
-  username: string
+  connected: boolean;
+  image?: string;
+  newInvestor: boolean;
+  wallet: string | null;
+  username: string;
   connectedAccounts: {
-    twitter: string | null
-    discord: string | null
-    telegram: string | null
-  }
+    twitter: string | null;
+    discord: string | null;
+    telegram: string | null;
+  };
   security?: {
-    twoFactorAuth: boolean,
-    phoneNumber: string | null
-  }
+    twoFactorAuth: boolean;
+    phoneNumber: string | null;
+  };
   referralInfo?: {
-    code: string
+    code: string;
     alphaGultyIncome: {
-      totalTokens: number
-      currentLevel: ILevel | null
-      levels: ILevel[]
-      namedLevels: ILevel[]
-      referralIncome: number
-      alphaLoyalty: number
-    }
+      totalTokens: number;
+      currentLevel: ILevel | null;
+      levels: ILevel[];
+      namedLevels: ILevel[];
+      referralIncome: number;
+      alphaLoyalty: number;
+    };
     alphaLoyaltyIncome: {
-      alphaLoyalty: number
-      totalProjects: number
-      totalTasks: number
-      loyaltyProjects: IALoyaltyProjects[]
-    }
+      alphaLoyalty: number;
+      totalProjects: number;
+      totalTasks: number;
+      loyaltyProjects: IALoyaltyProjects[];
+    };
     referralIncomeByMounth: {
-      avarageByMounth: number
-      referralIncomeByMounth: IReferralInfoHistory[]
-    }
-    availableReferralIncome: IAvailableReferralIncome
+      avarageByMounth: number;
+      referralIncomeByMounth: IReferralInfoHistory[];
+    };
+    availableReferralIncome: IAvailableReferralIncome;
     currentReferralRank: {
-      currentRank: ReferralRanksRule | null
-      nextRanks: ReferralRanksRule[]
-      referralRankReachedVolume: number
-      volumeForNextRank: number
-    }
+      currentRank: ReferralRanksRule | null;
+      nextRanks: ReferralRanksRule[];
+      referralRankReachedVolume: number;
+      volumeForNextRank: number;
+    };
     monthlyReferralVolume: {
-      monthlyReferralVolume: number
-      referralTotal: number
-      ranksTotal: number
-      currentProfit: number
-      monthlyGroupVolume: number
-      referralsByRanks: IReferralByRanksRule[]
-    }
-  }
+      monthlyReferralVolume: number;
+      referralTotal: number;
+      ranksTotal: number;
+      currentProfit: number;
+      monthlyGroupVolume: number;
+      referralsByRanks: IReferralByRanksRule[];
+    };
+  };
 }
 
 export interface ILevel {
-  number: number
-  place: string
-  tokensFrom: number
-  name: string
+  number: number;
+  place: string;
+  tokensFrom: number;
+  name: string;
 }
 
 export interface IALoyaltyProjects {
-  amount: number
-  loyaltyProjectsName: string
+  amount: number;
+  loyaltyProjectsName: string;
 }
 
 export interface IReferralInfoHistory {
-  amount: number
-  createdAt: Date
+  amount: number;
+  createdAt: Date;
 }
 
 export interface ReferralRanksRule {
-  profit: number
-  tokensFrom: number
-  name: string
+  profit: number;
+  tokensFrom: number;
+  name: string;
 }
 
 export interface IReferralByRanksRule {
@@ -98,11 +98,11 @@ export interface IReferralByRanksRule {
 }
 
 export interface IAvailableReferralIncome {
-  availableToClaim: number
-  referralIncomesLastMounth: number
+  availableToClaim: number;
+  referralIncomesLastMounth: number;
 }
 
 export interface I2FaData {
-  phoneNumber?: string
-  code?: string
+  phoneNumber?: string;
+  code?: string;
 }

@@ -1,5 +1,5 @@
 export const pageName = (pathName: string | null) => {
-  if(!pathName) {
+  if (!pathName) {
     return undefined;
   }
 
@@ -16,26 +16,26 @@ export const pageName = (pathName: string | null) => {
     "/sign-up": "Sign Up",
   };
 
-  if(pages[pathName]) {
+  if (pages[pathName]) {
     return pages[pathName];
   }
 
   const pathArr = pathName.split("/");
 
-  if(pathArr[1] === "project") {
-    return `Project: ${ pathArr[2] }`;
+  if (pathArr[1] === "project") {
+    return `Project: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "whitelisting") {
-    return `Whitelisting: ${ pathArr[2] }`;
+  if (pathArr[1] === "whitelisting") {
+    return `Whitelisting: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "event") {
-    return `Event: ${ pathArr[2] }`;
+  if (pathArr[1] === "event") {
+    return `Event: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "quest") {
-    return `Quest: ${ pathArr[2] }`;
+  if (pathArr[1] === "quest") {
+    return `Quest: ${pathArr[2]}`;
   }
 
   return undefined;

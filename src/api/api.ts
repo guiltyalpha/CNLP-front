@@ -9,24 +9,24 @@ export class ApiService {
       baseURL: baseURL,
       headers: {
         "Content-Type": "application/json",
-      }
+      },
     });
 
-    this.axiosInstance.interceptors.request.use((config) => {
+    this.axiosInstance.interceptors.request.use(config => {
       const auD = localStorage.getItem("auD-t");
       const token = localStorage.getItem("au-t");
 
-      if(!auD || !token) {
+      if (!auD || !token) {
         return config;
       }
 
       const now = DateTime.now().toUnixInteger();
 
-      if(config && config.headers) {
-        if(+auD > now) {
-          config.headers.authorization = `Bearer ${ token }`;
+      if (config && config.headers) {
+        if (+auD > now) {
+          config.headers.authorization = `Bearer ${token}`;
         } else {
-          if(config.headers.authorization) {
+          if (config.headers.authorization) {
             delete (config.headers.authorization as any).authorization;
           }
         }
@@ -36,20 +36,20 @@ export class ApiService {
     });
 
     this.axiosInstance.interceptors.response.use(
-      (config) => {
+      config => {
         return config;
       },
-      (error) => {
-        if(error?.response?.status === 401 && error.config) {
+      error => {
+        if (error?.response?.status === 401 && error.config) {
           const event = new StorageEvent("storage", {
             key: "401",
-            newValue: null
+            newValue: null,
           });
-          window.dispatchEvent( event );
+          window.dispatchEvent(event);
         }
 
         throw error;
-      }
+      },
     );
   }
 

@@ -1,19 +1,19 @@
 import { CSSProperties, HTMLAttributeAnchorTarget, ReactElement } from "react";
 import { createTheme, ThemeProvider } from "@mui/material/styles";
-import { useNavigate } from"react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Link as Lnk } from "@mui/material";
 
 type Props = {
-  className?: string
-  style?: CSSProperties
-  href?: string
-  to?: string
-  rel?: "noreferrer"
-  underline?: "none" | "hover" | "always"
-  target?: HTMLAttributeAnchorTarget
-  children: string | ReactElement
-  onClick?: () => void
-}
+  className?: string;
+  style?: CSSProperties;
+  href?: string;
+  to?: string;
+  rel?: "noreferrer";
+  underline?: "none" | "hover" | "always";
+  target?: HTMLAttributeAnchorTarget;
+  children: string | ReactElement;
+  onClick?: () => void;
+};
 
 export const Link = ({
   className,
@@ -42,35 +42,35 @@ export const Link = ({
   });
 
   return (
-    <ThemeProvider theme={ theme }>
-      { to ? (
+    <ThemeProvider theme={theme}>
+      {to ? (
         <Lnk
-          onClick={ () => {
+          onClick={() => {
             navigate(to);
 
-            if(onClick) {
+            if (onClick) {
               onClick();
             }
-          } }
-          style={ { ...style, cursor: "pointer" } }
-          underline={ underline }
-          className={ className }
+          }}
+          style={{ ...style, cursor: "pointer" }}
+          underline={underline}
+          className={className}
         >
-          { children }
+          {children}
         </Lnk>
       ) : (
         <Lnk
-          onClick={ onClick }
-          style={ style }
-          href={ href }
-          target={ target }
-          rel={ rel }
-          underline={ underline }
-          className={ className }
+          onClick={onClick}
+          style={style}
+          href={href}
+          target={target}
+          rel={rel}
+          underline={underline}
+          className={className}
         >
-          { children }
+          {children}
         </Lnk>
-      ) }
+      )}
     </ThemeProvider>
   );
 };

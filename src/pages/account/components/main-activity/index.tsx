@@ -12,7 +12,7 @@ import st from "./main-activity.module.css";
 export const MainActivity = () => {
   return (
     <>
-      <Box mb={ { xs: 1.5, md: 0 } } className={ st.left }>
+      <Box mb={{ xs: 1.5, md: 0 }} className={st.left}>
         <AlphaguiltyIncome />
 
         <AlphaLoyaltyIncome />
@@ -20,7 +20,7 @@ export const MainActivity = () => {
         <ReferralIncome />
       </Box>
 
-      <div className={ st.right }>
+      <div className={st.right}>
         <AvailableReferralIncome />
 
         <CurrentReferralRank />

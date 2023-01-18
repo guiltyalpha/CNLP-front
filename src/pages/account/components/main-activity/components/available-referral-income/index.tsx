@@ -9,47 +9,65 @@ import { AppContext } from "@context";
 import st from "./available-referral-income.module.css";
 
 export const AvailableReferralIncome = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const availableToClaim: number = useMemo(() => {
-    if(accountInfo?.referralInfo?.availableReferralIncome.availableToClaim) {
-      return accountInfo?.referralInfo?.availableReferralIncome.availableToClaim;
+    if (accountInfo?.referralInfo?.availableReferralIncome.availableToClaim) {
+      return accountInfo?.referralInfo?.availableReferralIncome
+        .availableToClaim;
     }
 
     return 0;
   }, [accountInfo]);
 
   const referralIncomesLastMounth: number = useMemo(() => {
-    if(accountInfo?.referralInfo?.availableReferralIncome.referralIncomesLastMounth) {
-      return accountInfo?.referralInfo?.availableReferralIncome.referralIncomesLastMounth;
+    if (
+      accountInfo?.referralInfo?.availableReferralIncome
+        .referralIncomesLastMounth
+    ) {
+      return accountInfo?.referralInfo?.availableReferralIncome
+        .referralIncomesLastMounth;
     }
 
     return 0;
   }, [accountInfo]);
 
   return (
-    <section className={ st.content }>
-      <Box
-        component="header"
-        className={ st.header }
-        mb={ 1.5 }
-      >
+    <section className={st.content}>
+      <Box component="header" className={st.header} mb={1.5}>
         <p className="c-font-14-20 c-font-color">Available Referral Income</p>
       </Box>
 
       <Box
         component="p"
-        className={ classnames(st.title, "c-font-grad c-font-32-36 c-inline-block") }
-        mb={ 2 }
-      >{ availableToClaim && availableToClaim > 0 ? `${ availableToClaim }AL` : "0 AL" } { referralIncomesLastMounth && referralIncomesLastMounth > 0 ? <Box component="span" className="c-font-12-16" ml={ .5 }>+{ referralIncomesLastMounth } last month</Box> : null }</Box>
+        className={classnames(
+          st.title,
+          "c-font-grad c-font-32-36 c-inline-block",
+        )}
+        mb={2}
+      >
+        {availableToClaim && availableToClaim > 0
+          ? `${availableToClaim}AL`
+          : "0 AL"}{" "}
+        {referralIncomesLastMounth && referralIncomesLastMounth > 0 ? (
+          <Box component="span" className="c-font-12-16" ml={0.5}>
+            +{referralIncomesLastMounth} last month
+          </Box>
+        ) : null}
+      </Box>
 
       <Button
-        className={ st.button }
+        className={st.button}
         style="task"
         size="task"
         type="button"
-        disabled={ availableToClaim === 0 }
-      >Claim</Button>
+        disabled={availableToClaim === 0}
+      >
+        Claim
+      </Button>
     </section>
   );
 };

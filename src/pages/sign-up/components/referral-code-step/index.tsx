@@ -13,16 +13,14 @@ import { accountService } from "@api";
 import st from "../../sign-up.module.css";
 
 type Props = {
-  accountInfo: IAccount | null | undefined
-}
+  accountInfo: IAccount | null | undefined;
+};
 
 interface FormFields {
-  referralCode: string
+  referralCode: string;
 }
 
-export const ReferralCodeStep = ({
-  accountInfo,
-}: Props) => {
+export const ReferralCodeStep = ({ accountInfo }: Props) => {
   const navigate = useNavigate();
 
   const initialValues: FormFields = {
@@ -35,20 +33,20 @@ export const ReferralCodeStep = ({
     onSubmit: sendForm,
   });
 
-  const entryType = useMemo(() =>  {
+  const entryType = useMemo(() => {
     const authType = localStorage.getItem("entryType");
 
-    if(authType) {
+    if (authType) {
       return authType;
     }
 
     return "";
   }, [accountInfo]);
 
-  const entryUserName = useMemo(() =>  {
+  const entryUserName = useMemo(() => {
     const userName = localStorage.getItem("entryUN");
 
-    if(userName) {
+    if (userName) {
       return userName;
     }
 
@@ -56,7 +54,7 @@ export const ReferralCodeStep = ({
   }, [accountInfo]);
 
   async function sendForm(values: FormFields) {
-    if(values.referralCode === "") {
+    if (values.referralCode === "") {
       navigate("/account");
 
       return;
@@ -64,7 +62,7 @@ export const ReferralCodeStep = ({
 
     try {
       await accountService.putInvestor({
-        referralCode: values.referralCode
+        referralCode: values.referralCode,
       });
 
       navigate("/account");
@@ -78,77 +76,85 @@ export const ReferralCodeStep = ({
       <Box
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
-        mb={ { xs: 1 } }
-      >Referral code</Box>
-
-      <Box
-        className="c-font-20-24 c-fw-500 c-font-color"
-        component="p"
-        mb={ { xs: 2, md: 3 } }
-      >If you have a code, you can add it here or later in the settings</Box>
-
-      <Box
-        className="c-font-20-24 c-fw-500 c-font-color"
-        component="p"
-        mb={ { xs: 2, md: 3 } }
-      >You signed up with <span className="c-capitalize">{ entryType }</span></Box>
-
-      <Box
-        className={ classnames(st["user-label"], st[`button-${ entryType }`]) }
-        component="p"
-        mb={ { xs: 2, md: 3 } }
+        mb={{ xs: 1 }}
       >
-        <Icon
-          name={ entryType }
-          size="24"
-        />
+        Referral code
+      </Box>
+
+      <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        If you have a code, you can add it here or later in the settings
+      </Box>
+
+      <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        You signed up with <span className="c-capitalize">{entryType}</span>
+      </Box>
+
+      <Box
+        className={classnames(st["user-label"], st[`button-${entryType}`])}
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        <Icon name={entryType} size="24" />
 
         <Box
           component="span"
           className="c-font-16-22 c-fw-500 c-font-color"
-          ml={ 2 }
-        >{ entryUserName }</Box>
+          ml={2}
+        >
+          {entryUserName}
+        </Box>
       </Box>
 
-      <Box
-        mb={ { xs: 2, md: 3 } }
-        className={ st.decor }
-      />
+      <Box mb={{ xs: 2, md: 3 }} className={st.decor} />
 
       <form
-        className={ st.form }
+        className={st.form}
         autoComplete="off"
-        onSubmit={ (e) => {
+        onSubmit={e => {
           e.preventDefault();
           formik.handleSubmit();
-        } }
+        }}
       >
-        <Box mb={ { xs: 2, md: 3 } }>
+        <Box mb={{ xs: 2, md: 3 }}>
           <Input
             className="c-full-width"
             placeholder="Add Referral Code"
             name="referralCode"
-            value={ formik.values.referralCode }
-            onChange={ (e) => {
+            value={formik.values.referralCode}
+            onChange={e => {
               formik.setTouched({ ...formik.touched, referralCode: true });
               formik.handleChange(e);
-            } }
+            }}
           />
         </Box>
 
-        <Button
-          className={ st.butt }
-          type="submit"
-          style="colorfull"
-        ><div>Continue</div></Button>
+        <Button className={st.butt} type="submit" style="colorfull">
+          <div>Continue</div>
+        </Button>
       </form>
 
       <Box
         className="c-font-14-20 c-font-color-2"
         component="p"
-        mt={ { xs: 2, md: 3 } }
-        mb={ { xs: 2, md: 3 } }
-      >By creating account i agree with <Link to="/privacy-policy" className={ classnames(st["link-u"], "c-font-color-2") }>Privacy policy</Link></Box>
+        mt={{ xs: 2, md: 3 }}
+        mb={{ xs: 2, md: 3 }}
+      >
+        By creating account i agree with{" "}
+        <Link
+          to="/privacy-policy"
+          className={classnames(st["link-u"], "c-font-color-2")}
+        >
+          Privacy policy
+        </Link>
+      </Box>
     </>
   );
 };

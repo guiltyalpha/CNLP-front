@@ -12,22 +12,19 @@ import { NumberInput } from "../number-input";
 
 import st from "./calculator.module.css";
 
-const STABLECOIN_UNITS = [
-  "USDT",
-  "BUSD",
-];
+const STABLECOIN_UNITS = ["USDT", "BUSD"];
 
 type Props = {
-  project: IProject
-  sale: IProjectSale
-  availableAllocation: number
-  totalAllocation: number
-  tokenInputValue: string
-  currencyInputValue: string
-  tokenInfo: IWalletTokenData
-  setIsStickyMenuInvalid: React.Dispatch<React.SetStateAction<boolean>>
-  setTokenInputValue: React.Dispatch<React.SetStateAction<string>>
-  setCurrencyInputValue: React.Dispatch<React.SetStateAction<string>>
+  project: IProject;
+  sale: IProjectSale;
+  availableAllocation: number;
+  totalAllocation: number;
+  tokenInputValue: string;
+  currencyInputValue: string;
+  tokenInfo: IWalletTokenData;
+  setIsStickyMenuInvalid: React.Dispatch<React.SetStateAction<boolean>>;
+  setTokenInputValue: React.Dispatch<React.SetStateAction<string>>;
+  setCurrencyInputValue: React.Dispatch<React.SetStateAction<string>>;
 };
 
 export const Calculator = ({
@@ -42,13 +39,17 @@ export const Calculator = ({
   setTokenInputValue,
   setCurrencyInputValue,
 }: Props) => {
-  const [isCurrencyTooltipEnabled, setCurrencyTooltipEnabled] = useState<boolean>(false);
-  const [isTokenTooltipEnabled, setTokenTooltipEnabled] = useState<boolean>(false);
+  const [isCurrencyTooltipEnabled, setCurrencyTooltipEnabled] =
+    useState<boolean>(false);
+  const [isTokenTooltipEnabled, setTokenTooltipEnabled] =
+    useState<boolean>(false);
   const [tokenError, setTokenError] = useState<string>("");
   const [currencyError, setCurrencyError] = useState<string>("");
 
-  const tooltipCurrencyInputHelperRef: RefObject<HTMLDivElement> = React.createRef();
-  const tooltipTokenInputHelperRef: RefObject<HTMLDivElement> = React.createRef();
+  const tooltipCurrencyInputHelperRef: RefObject<HTMLDivElement> =
+    React.createRef();
+  const tooltipTokenInputHelperRef: RefObject<HTMLDivElement> =
+    React.createRef();
   const currencyInputRef: RefObject<HTMLInputElement> = React.createRef();
   const tokenInputRef: RefObject<HTMLInputElement> = React.createRef();
 
@@ -57,7 +58,10 @@ export const Calculator = ({
   };
 
   const onMaxClick = () => {
-    const value = availableAllocation > (sale.hardCap - totalAllocation) ? sale.hardCap - totalAllocation : availableAllocation;
+    const value =
+      availableAllocation > sale.hardCap - totalAllocation
+        ? sale.hardCap - totalAllocation
+        : availableAllocation;
 
     if (value < 0.00001) {
       return;
@@ -69,7 +73,10 @@ export const Calculator = ({
     changeFn({ floatValue: value, formattedValue, value: formattedValue });
   };
 
-  const validateOnTokenChange = (value: number | null, currency: number): void => {
+  const validateOnTokenChange = (
+    value: number | null,
+    currency: number,
+  ): void => {
     if (!project || value === null) {
       return;
     }
@@ -83,18 +90,25 @@ export const Calculator = ({
 
     if (currency > tokenInfo.balance) {
       setIsStickyMenuInvalid(true);
-      setCurrencyError("Not enough money on balance to participate in pre-sale");
+      setCurrencyError(
+        "Not enough money on balance to participate in pre-sale",
+      );
     }
 
     if (project.isNFT) {
       if (sale.minAllocation && value < +sale.minAllocation) {
         setIsStickyMenuInvalid(true);
-        setTokenError("The allocation you’ve entered is not enough. Please check the amount for minimum allocation.");
+        setTokenError(
+          "The allocation you’ve entered is not enough. Please check the amount for minimum allocation.",
+        );
 
         return;
       }
 
-      if (value > availableAllocation || value > (sale.hardCap - totalAllocation)) {
+      if (
+        value > availableAllocation ||
+        value > sale.hardCap - totalAllocation
+      ) {
         setIsStickyMenuInvalid(true);
         setTokenError("Available allocation exceeded");
 
@@ -103,12 +117,17 @@ export const Calculator = ({
     } else {
       if (sale.minAllocation && currency < +sale.minAllocation) {
         setIsStickyMenuInvalid(true);
-        setCurrencyError("The allocation you’ve entered is not enough. Please check the amount for minimum allocation.");
+        setCurrencyError(
+          "The allocation you’ve entered is not enough. Please check the amount for minimum allocation.",
+        );
 
         return;
       }
 
-      if (currency > availableAllocation || currency > (sale.hardCap - totalAllocation)) {
+      if (
+        currency > availableAllocation ||
+        currency > sale.hardCap - totalAllocation
+      ) {
         setIsStickyMenuInvalid(true);
         setCurrencyError("Available allocation exceeded");
 
@@ -119,7 +138,10 @@ export const Calculator = ({
     return;
   };
 
-  const validateOnCurrencyChange = (value: number | null, token: number): void => {
+  const validateOnCurrencyChange = (
+    value: number | null,
+    token: number,
+  ): void => {
     if (!project || value === null) {
       return;
     }
@@ -133,18 +155,25 @@ export const Calculator = ({
 
     if (value > tokenInfo.balance) {
       setIsStickyMenuInvalid(true);
-      setCurrencyError("Not enough money on balance to participate in pre-sale");
+      setCurrencyError(
+        "Not enough money on balance to participate in pre-sale",
+      );
     }
 
     if (project.isNFT) {
       if (sale.minAllocation && token < +sale.minAllocation) {
         setIsStickyMenuInvalid(true);
-        setTokenError("The allocation you’ve entered is not enough. Please check the amount for minimum allocation.");
+        setTokenError(
+          "The allocation you’ve entered is not enough. Please check the amount for minimum allocation.",
+        );
 
         return;
       }
 
-      if (token > availableAllocation || value > (sale.hardCap - totalAllocation)) {
+      if (
+        token > availableAllocation ||
+        value > sale.hardCap - totalAllocation
+      ) {
         setIsStickyMenuInvalid(true);
         setTokenError("Available allocation exceeded");
 
@@ -153,12 +182,17 @@ export const Calculator = ({
     } else {
       if (sale.minAllocation && value < +sale.minAllocation) {
         setIsStickyMenuInvalid(true);
-        setCurrencyError("The allocation you’ve entered is not enough. Please check the amount for minimum allocation.");
+        setCurrencyError(
+          "The allocation you’ve entered is not enough. Please check the amount for minimum allocation.",
+        );
 
         return;
       }
 
-      if (value > availableAllocation || value > (sale.hardCap - totalAllocation)) {
+      if (
+        value > availableAllocation ||
+        value > sale.hardCap - totalAllocation
+      ) {
         setIsStickyMenuInvalid(true);
         setCurrencyError("Available allocation exceeded");
 
@@ -180,8 +214,11 @@ export const Calculator = ({
       }
 
       const value = sale?.pricePerToken ? sale.pricePerToken * floatValue : 0;
-      const rounderIndex = STABLECOIN_UNITS.includes(project.projectCurrency) ? 100 : 1000000;
-      const inputValue = value === 0 ? "" : Math.ceil(value * rounderIndex) / rounderIndex;
+      const rounderIndex = STABLECOIN_UNITS.includes(project.projectCurrency)
+        ? 100
+        : 1000000;
+      const inputValue =
+        value === 0 ? "" : Math.ceil(value * rounderIndex) / rounderIndex;
 
       setCurrencyInputValue(HelperService.addNumberSeparator(inputValue));
       validateOnTokenChange(data.floatValue, value);
@@ -207,100 +244,135 @@ export const Calculator = ({
   };
 
   useEffect(() => {
-    setCurrencyTooltipEnabled((tooltipCurrencyInputHelperRef as any).current.offsetWidth > (currencyInputRef as any).current.offsetWidth - 24);
+    setCurrencyTooltipEnabled(
+      (tooltipCurrencyInputHelperRef as any).current.offsetWidth >
+        (currencyInputRef as any).current.offsetWidth - 24,
+    );
   }, [tooltipCurrencyInputHelperRef, currencyInputRef]);
 
   useEffect(() => {
-    setTokenTooltipEnabled((tooltipTokenInputHelperRef as any).current.offsetWidth > (tokenInputRef as any).current.offsetWidth - 24);
+    setTokenTooltipEnabled(
+      (tooltipTokenInputHelperRef as any).current.offsetWidth >
+        (tokenInputRef as any).current.offsetWidth - 24,
+    );
   }, [tooltipTokenInputHelperRef, tokenInputRef]);
 
   return (
-    <div className={ st.calculator }>
-      <div className={ classnames(st.form, { [st.error]: tokenError || currencyError } ) }>
-        <Box className={ classnames(st["input-wrap"], { [st.disabled]: project.isNFT }) }>
+    <div className={st.calculator}>
+      <div
+        className={classnames(st.form, {
+          [st.error]: tokenError || currencyError,
+        })}
+      >
+        <Box
+          className={classnames(st["input-wrap"], {
+            [st.disabled]: project.isNFT,
+          })}
+        >
+          <div
+            className={st["tooltip-helper"]}
+            ref={tooltipCurrencyInputHelperRef}
+          >
+            {currencyInputValue}
+          </div>
 
-          <div className={ st["tooltip-helper"] } ref={ tooltipCurrencyInputHelperRef }>{ currencyInputValue }</div>
-
-          <div className={ st["tooltip-helper"] } ref={ tooltipTokenInputHelperRef }>{ currencyInputValue }</div>
+          <div
+            className={st["tooltip-helper"]}
+            ref={tooltipTokenInputHelperRef}
+          >
+            {currencyInputValue}
+          </div>
 
           <Tooltip
-            value={ isCurrencyTooltipEnabled ? currencyInputValue : "" }
+            value={isCurrencyTooltipEnabled ? currencyInputValue : ""}
             placement="top"
             arrow
           >
-            <div className={ st.input }>
+            <div className={st.input}>
               <NumberInput
-                getInputRef={ currencyInputRef }
-                className={ st["text-field"] }
-                decimalScale={ getDecimalScale() }
-                disabled={ project.isNFT }
-                value={ currencyInputValue }
-                onValueChange={ onCurrencyChange() }
+                getInputRef={currencyInputRef}
+                className={st["text-field"]}
+                decimalScale={getDecimalScale()}
+                disabled={project.isNFT}
+                value={currencyInputValue}
+                onValueChange={onCurrencyChange()}
               />
 
-              <p className={ classnames(st["text-field-text"], "c-font-16-22") }>{ project.projectCurrency }</p>
+              <p className={classnames(st["text-field-text"], "c-font-16-22")}>
+                {project.projectCurrency}
+              </p>
             </div>
           </Tooltip>
 
-          { !project.isNFT && (
-            <Box className={ st["btn-wrapper"] }>
+          {!project.isNFT && (
+            <Box className={st["btn-wrapper"]}>
               <button
-                className={ classnames(st.btn, "c-font-16-22") }
+                className={classnames(st.btn, "c-font-16-22")}
                 type="button"
-                onClick={ onMaxClick }
-              >MAX</button>
+                onClick={onMaxClick}
+              >
+                MAX
+              </button>
             </Box>
-          ) }
+          )}
         </Box>
 
-        <div className={ st.decor }>
-          <div className={ st.icon } style={ { transform: project.isNFT ? "rotate(90deg)" : undefined } }>
-            <Icon name={ project.isNFT ? "link-arrow-left" : "arrows-exchange" } size={ project.isNFT ? "16" : "20" } />
+        <div className={st.decor}>
+          <div
+            className={st.icon}
+            style={{ transform: project.isNFT ? "rotate(90deg)" : undefined }}
+          >
+            <Icon
+              name={project.isNFT ? "link-arrow-left" : "arrows-exchange"}
+              size={project.isNFT ? "16" : "20"}
+            />
           </div>
         </div>
 
-        <Box className={ st["input-wrap"] }>
+        <Box className={st["input-wrap"]}>
           <Tooltip
-            value={ isTokenTooltipEnabled ? tokenInputValue : "" }
+            value={isTokenTooltipEnabled ? tokenInputValue : ""}
             placement="top"
             arrow
           >
-            <div className={ st.input }>
+            <div className={st.input}>
               <NumberInput
-                getInputRef={ tokenInputRef }
-                className={ st["text-field"] }
-                decimalScale={ project.isNFT ? 0 : 2 }
-                value={ tokenInputValue }
-                onValueChange={ onTokenChange() }
+                getInputRef={tokenInputRef}
+                className={st["text-field"]}
+                decimalScale={project.isNFT ? 0 : 2}
+                value={tokenInputValue}
+                onValueChange={onTokenChange()}
               />
 
-              <p className={ classnames(st["text-field-text"], "c-font-16-22") }>{ project.isNFT ? "NFT" : project.tokenSymbol }</p>
+              <p className={classnames(st["text-field-text"], "c-font-16-22")}>
+                {project.isNFT ? "NFT" : project.tokenSymbol}
+              </p>
             </div>
           </Tooltip>
 
-          <Box className={ st["btn-wrapper"] }>
+          <Box className={st["btn-wrapper"]}>
             <button
-              className={ classnames(st.btn, "c-font-16-22") }
+              className={classnames(st.btn, "c-font-16-22")}
               type="button"
-              onClick={ onMaxClick }
-            >MAX</button>
+              onClick={onMaxClick}
+            >
+              MAX
+            </button>
           </Box>
         </Box>
       </div>
 
-      { currencyError && (
-        <Box
-          className="c-font-14-20 c-text-error c-text-center "
-          mt={ 0.5 }
-        >{ currencyError }</Box>
-      ) }
+      {currencyError && (
+        <Box className="c-font-14-20 c-text-error c-text-center " mt={0.5}>
+          {currencyError}
+        </Box>
+      )}
 
-      { tokenError && (
-        <Box
-          className="c-font-14-20 c-text-error c-text-center "
-          mt={ 0.5 }
-        >{ tokenError }</Box>
-      ) }
+      {tokenError && (
+        <Box className="c-font-14-20 c-text-error c-text-center " mt={0.5}>
+          {tokenError}
+        </Box>
+      )}
     </div>
   );
 };

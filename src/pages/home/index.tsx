@@ -23,7 +23,10 @@ export const Home = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -31,7 +34,7 @@ export const Home = () => {
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    if(!networks) {
+    if (!networks) {
       return;
     }
 
@@ -56,7 +59,7 @@ export const Home = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -68,11 +71,11 @@ export const Home = () => {
         <title>Multichain Ecosystem for Boosting Crypto Portfolio</title>
       </Helmet>
 
-      { !isLoaded ? (
+      {!isLoaded ? (
         <Loader />
       ) : (
         <>
-          <TopSection/>
+          <TopSection />
 
           <Ecosystem />
 
@@ -84,11 +87,11 @@ export const Home = () => {
 
           <AlphaBox />
 
-          { partners && partners.length > 0 && <Partners partners={ partners } /> }
+          {partners && partners.length > 0 && <Partners partners={partners} />}
 
           <ApplySection />
         </>
-      ) }
+      )}
     </div>
   );
 };

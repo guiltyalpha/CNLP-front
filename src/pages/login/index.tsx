@@ -7,10 +7,7 @@ import { Helmet } from "react-helmet";
 import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
-import {
-  TSocialDataType,
-  TSocialAuthType,
-} from "@models";
+import { TSocialDataType, TSocialAuthType } from "@models";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
 
@@ -25,24 +22,44 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const [currentStep, setCurrentStep] = useState<"login" | "code" | "confirm">("login");
+  const [currentStep, setCurrentStep] = useState<"login" | "code" | "confirm">(
+    "login",
+  );
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [isReqError, setIsReqError] = useState<boolean>(false);
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
-  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
-  const setCountDate = useContextSelector(AppContext, state => state.setCountDate);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsRestrictionForCreationPopupOpen,
+  );
+  const setIsSocialAuthLoaded = useContextSelector(
+    AppContext,
+    state => state.setIsSocialAuthLoaded,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
+  const setCountDate = useContextSelector(
+    AppContext,
+    state => state.setCountDate,
+  );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if(!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
+    if (!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
       return;
     }
 
-    if(data.error && setIsSocialAuthLoaded) {
+    if (data.error && setIsSocialAuthLoaded) {
       setIsSocialAuthLoaded(true);
 
       return;
@@ -53,12 +70,12 @@ export const Login = () => {
 
       localStorage.setItem("au-t", res.accessToken);
       const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${ auD }`);
+      localStorage.setItem("auD-t", `${auD}`);
 
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
 
-      if(res.twoFactorAuth) {
+      if (res.twoFactorAuth) {
         setUserPhoneNumber(res.phoneNumber);
         setCurrentStep("code");
 
@@ -70,17 +87,17 @@ export const Login = () => {
       setAccountInfo({
         connected: true,
         ...userInfo,
-      } );
+      });
 
-      const date = `${ DateTime.fromSeconds(auD) }`;
+      const date = `${DateTime.fromSeconds(auD)}`;
       setCountDate(date);
     } catch (error: any) {
       const response = error.response;
 
-      if(response?.status === 409 && setIsRestrictionForCreationPopupOpen) {
+      if (response?.status === 409 && setIsRestrictionForCreationPopupOpen) {
         const { username } = response.data;
 
-        if(type === "twitter") {
+        if (type === "twitter") {
           setIsRestrictionForCreationPopupOpen({
             open: true,
             type: "twitter",
@@ -88,7 +105,7 @@ export const Login = () => {
           });
         }
 
-        if(type === "discord") {
+        if (type === "discord") {
           setIsRestrictionForCreationPopupOpen({
             open: true,
             type: "discord",
@@ -96,7 +113,7 @@ export const Login = () => {
           });
         }
 
-        if(type === "telegram") {
+        if (type === "telegram") {
           setIsRestrictionForCreationPopupOpen({
             open: true,
             type: "telegram",
@@ -107,7 +124,7 @@ export const Login = () => {
         return;
       }
 
-      LoggerService.error(`Error during ${ type } auth`, error);
+      LoggerService.error(`Error during ${type} auth`, error);
     } finally {
       setIsSocialAuthLoaded(true);
     }
@@ -117,13 +134,13 @@ export const Login = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
   }, [accountInfo]);
 
-  if(accountInfo?.connected) {
+  if (accountInfo?.connected) {
     return (
       <div className="background-other">
         <Navigate to="/account" />
@@ -137,37 +154,31 @@ export const Login = () => {
         <title>Login</title>
       </Helmet>
 
-      <Box
-        className={ classnames(st.container) }
-        mt={ 5 }
-        mb={ 5 }
-      >
-        { !isReqError && currentStep === "login" && (
-          <InitStep handleAuth={ handleAuth } />
-        ) }
+      <Box className={classnames(st.container)} mt={5} mb={5}>
+        {!isReqError && currentStep === "login" && (
+          <InitStep handleAuth={handleAuth} />
+        )}
 
-        { !isReqError && currentStep === "code" && (
+        {!isReqError && currentStep === "code" && (
           <CodeStep
-            userPhoneNumber={ userPhoneNumber }
-            setIsReqError={ setIsReqError }
-            setCurrentStep={ setCurrentStep }
-            setCurrentDate={ setCurrentDate }
+            userPhoneNumber={userPhoneNumber}
+            setIsReqError={setIsReqError}
+            setCurrentStep={setCurrentStep}
+            setCurrentDate={setCurrentDate}
           />
-        ) }
+        )}
 
-        { !isReqError && currentStep === "confirm" && (
+        {!isReqError && currentStep === "confirm" && (
           <ConfirmStep
-            currentDate={ currentDate }
-            userPhoneNumber={ userPhoneNumber }
-            setIsReqError={ setIsReqError }
-            setCurrentDate={ setCurrentDate }
-            setCurrentStep={ setCurrentStep }
+            currentDate={currentDate}
+            userPhoneNumber={userPhoneNumber}
+            setIsReqError={setIsReqError}
+            setCurrentDate={setCurrentDate}
+            setCurrentStep={setCurrentStep}
           />
-        ) }
+        )}
 
-        { isReqError && (
-          <LimitMessage />
-        ) }
+        {isReqError && <LimitMessage />}
       </Box>
     </div>
   );

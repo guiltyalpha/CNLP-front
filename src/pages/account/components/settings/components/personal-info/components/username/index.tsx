@@ -12,12 +12,18 @@ import { AppContext } from "@context";
 import st from "./username.module.css";
 
 interface FormFields {
-  username: string
+  username: string;
 }
 
 export const Username = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const initialValues: FormFields = {
@@ -38,8 +44,10 @@ export const Username = () => {
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 400 && response.data.errorCode === 1000) {
-      formik.setErrors({ username: "This username is already taken. Please try another!" });
+    if (response.status === 400 && response.data.errorCode === 1000) {
+      formik.setErrors({
+        username: "This username is already taken. Please try another!",
+      });
 
       return;
     }
@@ -48,19 +56,19 @@ export const Username = () => {
   };
 
   const isDisabled = useMemo(() => {
-    if(formik.errors.username) {
+    if (formik.errors.username) {
       return true;
     }
 
-    if(formik.values.username === "") {
+    if (formik.values.username === "") {
       return true;
     }
 
-    if(formik.values.username === accountInfo?.username) {
+    if (formik.values.username === accountInfo?.username) {
       return true;
     }
 
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -68,7 +76,7 @@ export const Username = () => {
   }, [formik, isLoaded, accountInfo]);
 
   async function sendForm(values: FormFields) {
-    if(values.username === "" || !setAccountInfo || !accountInfo) {
+    if (values.username === "" || !setAccountInfo || !accountInfo) {
       return;
     }
 
@@ -76,7 +84,7 @@ export const Username = () => {
 
     try {
       await accountService.putInvestor({
-        username: values.username
+        username: values.username,
       });
 
       setAccountInfo({
@@ -91,45 +99,49 @@ export const Username = () => {
   }
 
   return (
-    <div className={ st.wrapper }>
-      <div className={ st.content }>
+    <div className={st.wrapper}>
+      <div className={st.content}>
         <Box
           className="c-font-20-24 c-fw-500 c-font-color"
           component="p"
-          mb={ 3 }
-        >Username</Box>
+          mb={3}
+        >
+          Username
+        </Box>
 
         <form
-          className={ st.form }
+          className={st.form}
           autoComplete="off"
-          onSubmit={ (e) => {
+          onSubmit={e => {
             e.preventDefault();
             formik.handleSubmit();
-          } }
+          }}
         >
-          <Box mb={ { xs: 2, md: formik.errors.username ? 2 : 3  } }>
+          <Box mb={{ xs: 2, md: formik.errors.username ? 2 : 3 }}>
             <Input
               className="c-full-width"
               placeholder="Username"
               name="username"
-              value={ formik.values.username }
-              error={ (formik.touched.username && Boolean(formik.errors.username)) }
-              errortext={ formik.errors.username }
-              onChange={ (e) => {
+              value={formik.values.username}
+              error={formik.touched.username && Boolean(formik.errors.username)}
+              errortext={formik.errors.username}
+              onChange={e => {
                 formik.setTouched({ ...formik.touched, username: true });
                 formik.handleChange(e);
-              } }
+              }}
             />
           </Box>
 
           <Button
-            className={ st.butt }
+            className={st.butt}
             type="submit"
             style="task"
             size="medium"
-            loading={ !isLoaded }
-            disabled={ isDisabled }
-          >Save</Button>
+            loading={!isLoaded}
+            disabled={isDisabled}
+          >
+            Save
+          </Button>
         </form>
       </div>
     </div>

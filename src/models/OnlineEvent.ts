@@ -24,18 +24,18 @@ export type Agenda = {
 };
 
 export type Speaker = {
-  image: string
-  name: string
-  position: string
+  image: string;
+  name: string;
+  position: string;
   project: {
-    name: string | null
-    link: string | null
-    logo: string | null
-  } | null
+    name: string | null;
+    link: string | null;
+    logo: string | null;
+  } | null;
   socLinks: {
-    linkedin?: string
-    twitter?: string
-  }
+    linkedin?: string;
+    twitter?: string;
+  };
 };
 
 export const onlineEventSpeakersData: Speaker[] = [
@@ -43,43 +43,73 @@ export const onlineEventSpeakersData: Speaker[] = [
     image: lynnNguyen,
     name: "Lynn Nguyen",
     position: "Head of Partnerships",
-    project: { name: "Roseon World", link: "https://roseon.world/", logo: roseonWorld },
-    socLinks: { linkedin: "https://www.linkedin.com/in/lynnnguyen268/", twitter: "https://twitter.com/lynn_roseon" },
+    project: {
+      name: "Roseon World",
+      link: "https://roseon.world/",
+      logo: roseonWorld,
+    },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/lynnnguyen268/",
+      twitter: "https://twitter.com/lynn_roseon",
+    },
   },
   {
     image: mishaSitalo,
     name: "Mikhail Sitalo",
     position: "CEO AlphaGuilty",
-    project: { name: "AlphaGuilty", link: "https://alphaguilty.io/", logo: alphaguilty },
-    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
+    project: {
+      name: "AlphaGuilty",
+      link: "https://alphaguilty.io/",
+      logo: alphaguilty,
+    },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/michaelsitalo/",
+      twitter: "https://twitter.com/sitalomcap",
+    },
   },
   {
     image: leonLee,
     name: "Leon Lee",
     position: "Founder and CEO",
     project: { name: "Only1", link: "https://only1.app", logo: only1 },
-    socLinks: { linkedin: "https://www.linkedin.com/in/leon-lee-ba4822108/", twitter: "https://twitter.com/leon_only1" },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/leon-lee-ba4822108/",
+      twitter: "https://twitter.com/leon_only1",
+    },
   },
   {
     image: berkerZor,
     name: "Berker Zor",
     position: "Business Developer",
     project: { name: "Babylons", link: "https://babylons.io/", logo: babylons },
-    socLinks: { linkedin: "https://www.linkedin.com/in/berker-zor-59588b225/", twitter: "https://twitter.com/babylonsnft" },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/berker-zor-59588b225/",
+      twitter: "https://twitter.com/babylonsnft",
+    },
   },
   {
     image: marielaTanchez,
     name: "Mariela Tanchez",
     position: "Global Head of Business Development",
-    project: { name: "Gate.io", link: "https://www.gate.io/ru/nft", logo: gateIo },
-    socLinks: { linkedin: "https://www.linkedin.com/in/mariela-t%C3%A1nchez-3ba36554/", twitter: "https://twitter.com/mtanchezm" },
+    project: {
+      name: "Gate.io",
+      link: "https://www.gate.io/ru/nft",
+      logo: gateIo,
+    },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/mariela-t%C3%A1nchez-3ba36554/",
+      twitter: "https://twitter.com/mtanchezm",
+    },
   },
   {
     image: igorPlusa,
     name: "Igor Płusa",
     position: "Entrepreneur | Advisor | Digital Assets Investor",
     project: null,
-    socLinks: { linkedin: "https://www.linkedin.com/in/igor-plusa-6b5250103/", twitter: "https://mobile.twitter.com/igor_gamelounge" },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/igor-plusa-6b5250103/",
+      twitter: "https://mobile.twitter.com/igor_gamelounge",
+    },
   },
 ];
 
@@ -93,7 +123,11 @@ export const agendaData: Agenda[] = [
     time: "3:10 PM - 3:20 PM GMT +2",
     title: "How to benefit from your partners on a bear market",
     speakers: [
-      { name: "Lynn Nguyen", position: "Head of Partnerships", avatar: lynnNguyen },
+      {
+        name: "Lynn Nguyen",
+        position: "Head of Partnerships",
+        avatar: lynnNguyen,
+      },
     ],
   },
   {
@@ -112,30 +146,41 @@ export const agendaData: Agenda[] = [
   },
   {
     time: "3:40 PM - 3:50 PM GMT +2",
-    title: "\"Safety guidelines\" of launchpads  could damage the ecosystem in the long run ",
+    title:
+      '"Safety guidelines" of launchpads  could damage the ecosystem in the long run ',
     speakers: [
       { name: "Berker Zor", position: "Business Developer", avatar: berkerZor },
     ],
   },
   {
     time: "3:50 AM - 4 PM GMT +2",
-    title: "How to continue in crypto during bear market without risking assets",
+    title:
+      "How to continue in crypto during bear market without risking assets",
     speakers: [
-      { name: "Mariela Tanchez", position: "Global Head of Business Development", avatar: marielaTanchez },
+      {
+        name: "Mariela Tanchez",
+        position: "Global Head of Business Development",
+        avatar: marielaTanchez,
+      },
     ],
   },
   {
     time: "4 PM - 4:10 PM GMT +2",
-    title: "How to create token economy to support your ecosystem during bear market",
+    title:
+      "How to create token economy to support your ecosystem during bear market",
     speakers: [
-      { name: "Igor Płusa", position: "Entrepreneur | Advisor | Digital Assets Investor", avatar: igorPlusa },
+      {
+        name: "Igor Płusa",
+        position: "Entrepreneur | Advisor | Digital Assets Investor",
+        avatar: igorPlusa,
+      },
     ],
   },
   {
     time: "4:10 PM - 4:50 PM GMT +2",
     title: "Q&A Session",
     speakers: [],
-  }
+  },
 ];
 
 export const twitter2EventSpeakersData: Speaker[] = [
@@ -143,29 +188,48 @@ export const twitter2EventSpeakersData: Speaker[] = [
     image: ethanFrancis,
     name: "Ethan Francis",
     position: "Developer Relations",
-    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    project: {
+      name: "Chainstack",
+      link: "https://chainstack.com/",
+      logo: chainstack,
+    },
     socLinks: { twitter: "https://twitter.com/TABASCOweb3" },
   },
   {
     image: usmanAsim,
     name: "Usman Asim",
     position: "Developer Relations - Head of Avalanche Ecosystem",
-    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    project: {
+      name: "Chainstack",
+      link: "https://chainstack.com/",
+      logo: chainstack,
+    },
     socLinks: { twitter: "https://twitter.com/asimfiles" },
   },
   {
     image: nickSanschagrin,
     name: "Nick Sanschagrin",
     position: "Growth",
-    project: { name: "Chainstack", link: "https://chainstack.com/", logo: chainstack },
+    project: {
+      name: "Chainstack",
+      link: "https://chainstack.com/",
+      logo: chainstack,
+    },
     socLinks: { twitter: "https://twitter.com/NickSanschagrin" },
   },
   {
     image: mishaSitalo,
     name: "Mikhail Sitalo",
     position: "CEO AlphaGuilty",
-    project: { name: "Alphaguilty", link: "https://alphaguilty.io/", logo: alphaguilty },
-    socLinks: { linkedin: "https://www.linkedin.com/in/michaelsitalo/", twitter: "https://twitter.com/sitalomcap" },
+    project: {
+      name: "Alphaguilty",
+      link: "https://alphaguilty.io/",
+      logo: alphaguilty,
+    },
+    socLinks: {
+      linkedin: "https://www.linkedin.com/in/michaelsitalo/",
+      twitter: "https://twitter.com/sitalomcap",
+    },
   },
   {
     image: fyceeTelos,

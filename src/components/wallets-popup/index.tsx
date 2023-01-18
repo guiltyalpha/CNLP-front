@@ -11,9 +11,18 @@ import st from "./wallets-popup.module.css";
 export const WalletsPopup = () => {
   const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
 
-  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const connectWallet = useContextSelector(
+    AppContext,
+    state => state.connectWallet,
+  );
+  const isWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.isWalletPopupOpen,
+  );
+  const setIsWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsWalletPopupOpen,
+  );
 
   const isMetamaskInstalled = useMemo(() => {
     return window && window.ethereum;
@@ -21,24 +30,24 @@ export const WalletsPopup = () => {
 
   return (
     <>
-      { isWalletPopupOpen && isWalletPopupOpen.status && (
+      {isWalletPopupOpen && isWalletPopupOpen.status && (
         <Modal
-          isOpen={ true }
-          handleClose={ () => {
-            if(setIsWalletPopupOpen) {
+          isOpen={true}
+          handleClose={() => {
+            if (setIsWalletPopupOpen) {
               setIsWalletPopupOpen({ status: false, chainId: null });
             }
-          } }
+          }}
         >
-          <section
-            className={ st.wrapper }>
-
+          <section className={st.wrapper}>
             <Box
-              className={ st.button }
-              onClick={ () => {
-                if(!isMetamaskInstalled) {
-                  if(!isInstallClicked) {
-                    window.open("https://metamask.io/download/", "_blank")?.focus();
+              className={st.button}
+              onClick={() => {
+                if (!isMetamaskInstalled) {
+                  if (!isInstallClicked) {
+                    window
+                      .open("https://metamask.io/download/", "_blank")
+                      ?.focus();
                     setIsInstallClicked(true);
                   } else {
                     location.reload();
@@ -47,59 +56,73 @@ export const WalletsPopup = () => {
                   return;
                 }
 
-                if(!connectWallet) {
+                if (!connectWallet) {
                   return;
                 }
 
-                if(isWalletPopupOpen.chainId) {
+                if (isWalletPopupOpen.chainId) {
                   connectWallet(isWalletPopupOpen.chainId, "Metamask");
                 } else {
                   connectWallet(null, "Metamask");
                 }
 
-                if(setIsWalletPopupOpen) {
+                if (setIsWalletPopupOpen) {
                   setIsWalletPopupOpen({ status: false, chainId: null });
                 }
-              } }
+              }}
             >
-              <Icon name="metamask-logo" size="55"/>
+              <Icon name="metamask-logo" size="55" />
 
-              <p className={ classNames( st.title, "c-fw-700 c-font-24-31" ) }>MetaMask</p>
-              <p className={ classNames( st["sub-title"], "c-fw-500 c-font-16-22" ) }>
-                { isMetamaskInstalled ? "Connect to your MetaMask wallet" : !isInstallClicked ? "Install Metamask" : "Reload Page" }
+              <p className={classNames(st.title, "c-fw-700 c-font-24-31")}>
+                MetaMask
+              </p>
+              <p
+                className={classNames(st["sub-title"], "c-fw-500 c-font-16-22")}
+              >
+                {isMetamaskInstalled
+                  ? "Connect to your MetaMask wallet"
+                  : !isInstallClicked
+                  ? "Install Metamask"
+                  : "Reload Page"}
               </p>
             </Box>
 
             <Box
-              className={ st.button }
-              onClick={ () => {
-                if(!connectWallet) {
+              className={st.button}
+              onClick={() => {
+                if (!connectWallet) {
                   return;
                 }
 
-                if(isWalletPopupOpen.chainId) {
+                if (isWalletPopupOpen.chainId) {
                   connectWallet(isWalletPopupOpen.chainId, "WalletConnect");
                 } else {
                   connectWallet(null, "WalletConnect");
                 }
 
-                if(setIsWalletPopupOpen) {
+                if (setIsWalletPopupOpen) {
                   setIsWalletPopupOpen({ status: false, chainId: null });
                 }
-              } }
+              }}
             >
-              <Icon name="wallet-connect" size="45"/>
+              <Icon name="wallet-connect" size="45" />
 
               <Box
                 component="p"
-                className={ classNames( st.title, "c-fw-700 c-font-24-31" ) }
-                mt={ .4 }
-              >WalletConnect</Box>
-              <p className={ classNames( st["sub-title"], "c-fw-500 c-font-16-22" ) }>Scan with WalletConnect to connect</p>
+                className={classNames(st.title, "c-fw-700 c-font-24-31")}
+                mt={0.4}
+              >
+                WalletConnect
+              </Box>
+              <p
+                className={classNames(st["sub-title"], "c-fw-500 c-font-16-22")}
+              >
+                Scan with WalletConnect to connect
+              </p>
             </Box>
           </section>
         </Modal>
-      ) }
+      )}
     </>
   );
 };

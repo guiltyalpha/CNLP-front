@@ -26,7 +26,7 @@ describe("App tests", () => {
   beforeAll(() => {
     const { getComputedStyle } = window;
 
-    window.getComputedStyle = (elt) => getComputedStyle(elt);
+    window.getComputedStyle = elt => getComputedStyle(elt);
   });
 
   test("Is app rendered", async () => {
@@ -34,14 +34,14 @@ describe("App tests", () => {
       <WagmiProvider>
         <AppProvider>
           <AnalyticsProvider>
-            <ThemeProvider theme={ theme }>
+            <ThemeProvider theme={theme}>
               <BrowserRouter>
                 <App />
               </BrowserRouter>
             </ThemeProvider>
           </AnalyticsProvider>
         </AppProvider>
-      </WagmiProvider>
+      </WagmiProvider>,
     );
 
     const svgsPresent = await screen.findByTestId("svgs");

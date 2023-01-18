@@ -9,12 +9,21 @@ export const Referral = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const setLocalReferralCode = useContextSelector(AppContext, state => state.setLocalReferralCode);
-  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const setLocalReferralCode = useContextSelector(
+    AppContext,
+    state => state.setLocalReferralCode,
+  );
+  const setAccountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.setAccountPageActiveTab,
+  );
 
   const addCode = (code: string) => {
-    if(!setAccountPageActiveTab) {
+    if (!setAccountPageActiveTab) {
       return;
     }
 
@@ -31,22 +40,20 @@ export const Referral = () => {
   useEffect(() => {
     const code = searchParams.get("code");
 
-    if(accountInfo?.connected && code) {
-      if(accountInfo?.newInvestor) {
+    if (accountInfo?.connected && code) {
+      if (accountInfo?.newInvestor) {
         addCode(code);
       }
 
       return;
     }
 
-    if(setLocalReferralCode) {
+    if (setLocalReferralCode) {
       setLocalReferralCode("code");
     }
 
     navigate("/sign-up");
   }, [accountInfo]);
 
-  return (
-    <div style={ { flex: 1 } }></div>
-  );
+  return <div style={{ flex: 1 }}></div>;
 };

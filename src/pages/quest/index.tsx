@@ -6,7 +6,12 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, TLoyaltyTaskTitle, IFilterData, IFilterItem } from "@models";
+import {
+  ILoyaltyProject,
+  TLoyaltyTaskTitle,
+  IFilterData,
+  IFilterItem,
+} from "@models";
 import { LoggerService, HelperService } from "@services";
 import { Loader } from "@components";
 import { AppContext } from "@context";
@@ -23,12 +28,21 @@ export const Quest = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<ILoyaltyProject[]>([]);
-  const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] = useState<ILoyaltyProject[]>([]);
+  const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<
+    ILoyaltyProject[]
+  >([]);
+  const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] =
+    useState<ILoyaltyProject[]>([]);
   const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
 
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
@@ -37,23 +51,26 @@ export const Quest = () => {
     setIsLoaded(false);
 
     try {
-      const { data: loyaltyProjects } = await loyaltyService.getLoyaltyProjectsData();
+      const { data: loyaltyProjects } =
+        await loyaltyService.getLoyaltyProjectsData();
 
       if (componentMounted.current) {
-        const filters = loyaltyProjects.taskTypes.map((filterType: TLoyaltyTaskTitle, fi: number) => {
-          return {
-            id: fi,
-            title: filterType,
-            status: false
-          };
-        });
+        const filters = loyaltyProjects.taskTypes.map(
+          (filterType: TLoyaltyTaskTitle, fi: number) => {
+            return {
+              id: fi,
+              title: filterType,
+              status: false,
+            };
+          },
+        );
 
         setFiltersData([
           {
             id: 1,
             title: "Tasks type",
-            items: filters
-          }
+            items: filters,
+          },
         ]);
 
         setLoyaltyAllProjects(loyaltyProjects.all);
@@ -69,9 +86,9 @@ export const Quest = () => {
   const activeFilters = useMemo(() => {
     const activeFilterItem: IFilterItem[] = [];
 
-    filtersData.forEach((filter) => {
+    filtersData.forEach(filter => {
       filter.items.forEach((item: IFilterItem) => {
-        if(item.status) {
+        if (item.status) {
           activeFilterItem.push(item);
         }
       });
@@ -96,15 +113,15 @@ export const Quest = () => {
     projects.forEach(project => {
       const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
 
-      if(startAt <= now) {
+      if (startAt <= now) {
         current.push(project);
       }
 
-      if(project.startAt === null) {
+      if (project.startAt === null) {
         tba.push(project);
       }
 
-      if(startAt >= now) {
+      if (startAt >= now) {
         future.push(project);
       }
     });
@@ -143,18 +160,24 @@ export const Quest = () => {
   }, [loyaltyAllProjects, changeStatus]);
 
   const filteredActiveProjects = useMemo(() => {
-    const filterString = activeFilters.reduce((previousValue, currentValue) => `${previousValue} ${currentValue.title}`, "");
+    const filterString = activeFilters.reduce(
+      (previousValue, currentValue) => `${previousValue} ${currentValue.title}`,
+      "",
+    );
 
-    if(filterString === "") {
+    if (filterString === "") {
       return activeProjects;
     }
 
     const items: ILoyaltyProject[] = [];
 
     activeProjects.forEach(project => {
-      const includeType = HelperService.ifInclude(project.taskTypes, filterString);
+      const includeType = HelperService.ifInclude(
+        project.taskTypes,
+        filterString,
+      );
 
-      if(includeType) {
+      if (includeType) {
         items.push(project);
       }
     });
@@ -193,13 +216,19 @@ export const Quest = () => {
     const participatedProjects = loyaltyParticipatedProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
+      return (
+        now >= projectEndDate ||
+        (project.tasks.total === project.tasks.done && project.tasks.done > 0)
+      );
     });
 
     const activeProjects = loyaltyAllProjects.filter(project => {
       const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
 
-      return now >= projectEndDate || (project.tasks.total === project.tasks.done && project.tasks.done > 0);
+      return (
+        now >= projectEndDate ||
+        (project.tasks.total === project.tasks.done && project.tasks.done > 0)
+      );
     });
 
     const previousProjects = [...activeProjects, ...participatedProjects];
@@ -215,7 +244,7 @@ export const Quest = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -227,49 +256,49 @@ export const Quest = () => {
         <title>AlphaQuest</title>
       </Helmet>
 
-      { !isLoaded ? (
+      {!isLoaded ? (
         <Loader />
       ) : (
         <>
           <Box
             component="section"
-            className={ classnames(st.wrapper, "c-wrap") }
-            mt={ 5 }
-            mb={ 5 }
+            className={classnames(st.wrapper, "c-wrap")}
+            mt={5}
+            mb={5}
           >
-            <Box mb={ 5 }>
+            <Box mb={5}>
               <Hero />
             </Box>
 
-            { participatedProjects.length > 0 && (
-              <Box mb={ 5 }>
+            {participatedProjects.length > 0 && (
+              <Box mb={5}>
                 <ParticipateProjects
-                  projects={ participatedProjects }
-                  changeStatus={ changeStatus }
-                  setChangeStatus={ setChangeStatus }
+                  projects={participatedProjects}
+                  changeStatus={changeStatus}
+                  setChangeStatus={setChangeStatus}
                 />
               </Box>
-            ) }
+            )}
 
-            <Box mb={ 5 }>
+            <Box mb={5}>
               <ActiveProjects
-                activeFilters={ activeFilters }
-                filtersData={ filtersData }
-                projects={ activeProjects }
-                participatedProjects={ participatedProjects }
-                filteredProjects={ filteredActiveProjects }
-                changeStatus={ changeStatus }
-                setFiltersData={ setFiltersData }
-                setChangeStatus={ setChangeStatus }
+                activeFilters={activeFilters}
+                filtersData={filtersData}
+                projects={activeProjects}
+                participatedProjects={participatedProjects}
+                filteredProjects={filteredActiveProjects}
+                changeStatus={changeStatus}
+                setFiltersData={setFiltersData}
+                setChangeStatus={setChangeStatus}
               />
             </Box>
 
-            { previousProjects.length > 0 && (
-              <PreviousProjects projects={ previousProjects }/>
-            ) }
+            {previousProjects.length > 0 && (
+              <PreviousProjects projects={previousProjects} />
+            )}
           </Box>
         </>
-      ) }
+      )}
     </div>
   );
 };

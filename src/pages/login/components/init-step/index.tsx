@@ -4,30 +4,27 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 
 import { AppContext } from "@context";
-import {
-  DiscordLogin,
-  TwitterLogin,
-  GoogleLogin,
-} from "@components";
-import {
-  TSocialAuthType,
-  TSocialDataType,
-} from "@models";
+import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";
+import { TSocialAuthType, TSocialDataType } from "@models";
 
 import st from "./init-step.module.css";
 
 type Props = {
-  handleAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>
-}
+  handleAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>;
+};
 
-export const InitStep = ({
-  handleAuth,
-}: Props) => {
-  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
-  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
+export const InitStep = ({ handleAuth }: Props) => {
+  const setIsSocialAuthLoaded = useContextSelector(
+    AppContext,
+    state => state.setIsSocialAuthLoaded,
+  );
+  const isSocialAuthLoaded = useContextSelector(
+    AppContext,
+    state => state.isSocialAuthLoaded,
+  );
 
   const clickInitFn = () => {
-    if(setIsSocialAuthLoaded) {
+    if (setIsSocialAuthLoaded) {
       setIsSocialAuthLoaded(false);
     }
   };
@@ -37,58 +34,64 @@ export const InitStep = ({
       <Box
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
-        mb={ { xs: 1 } }
-      >Welcome to AlphaLoyalty</Box>
+        mb={{ xs: 1 }}
+      >
+        Welcome to AlphaLoyalty
+      </Box>
 
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={ { xs: 2, md: 3 } }
-      >Login with</Box>
-
-      <Box
-        className={ st.buttons }
-        mb={ { xs: 2, md: 3 } }
+        mb={{ xs: 2, md: 3 }}
       >
+        Login with
+      </Box>
+
+      <Box className={st.buttons} mb={{ xs: 2, md: 3 }}>
         <TwitterLogin
-          className={ classnames(st.button, st["button-twitter"]) }
+          className={classnames(st.button, st["button-twitter"])}
           text="Twitter"
-          handleData={ (data: TSocialDataType) => {
+          handleData={(data: TSocialDataType) => {
             handleAuth(data, "twitter");
-          } }
-          isSocialLoaded={ isSocialAuthLoaded }
+          }}
+          isSocialLoaded={isSocialAuthLoaded}
           iconSize="24"
-          clickInitFn={ clickInitFn }
+          clickInitFn={clickInitFn}
         />
 
         <DiscordLogin
-          className={ classnames(st.button, st["button-discord"]) }
+          className={classnames(st.button, st["button-discord"])}
           text="Discord"
-          handleData={ (data: TSocialDataType) => {
+          handleData={(data: TSocialDataType) => {
             handleAuth(data, "discord");
-          } }
-          isSocialLoaded={ isSocialAuthLoaded }
+          }}
+          isSocialLoaded={isSocialAuthLoaded}
           iconSize="24"
-          clickInitFn={ clickInitFn }
+          clickInitFn={clickInitFn}
         />
 
         <GoogleLogin
-          className={ classnames(st.button, st["button-google"]) }
+          className={classnames(st.button, st["button-google"])}
           text="Google"
-          handleData={ (data: TSocialDataType) => {
+          handleData={(data: TSocialDataType) => {
             handleAuth(data, "google");
-          } }
-          isSocialLoaded={ isSocialAuthLoaded }
+          }}
+          isSocialLoaded={isSocialAuthLoaded}
           iconSize="24"
-          clickInitFn={ clickInitFn }
+          clickInitFn={clickInitFn}
         />
       </Box>
 
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={ { xs: 2, md: 3 } }
-      >No account? <Link to="/sign-up" className={ classnames(st.link, "c-font-color-3") }>Create one!</Link></Box>
+        mb={{ xs: 2, md: 3 }}
+      >
+        No account?{" "}
+        <Link to="/sign-up" className={classnames(st.link, "c-font-color-3")}>
+          Create one!
+        </Link>
+      </Box>
     </>
   );
 };

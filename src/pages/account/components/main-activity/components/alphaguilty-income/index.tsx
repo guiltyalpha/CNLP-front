@@ -15,10 +15,13 @@ import { Lvl } from "./components/lvl";
 import st from "./alphaguilty-income.module.css";
 
 export const AlphaguiltyIncome = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const alphaLoyalty = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.alphaLoyalty) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.alphaLoyalty) {
       return accountInfo.referralInfo.alphaGultyIncome.alphaLoyalty;
     }
 
@@ -26,7 +29,7 @@ export const AlphaguiltyIncome = () => {
   }, [accountInfo]);
 
   const referralIncome = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.referralIncome) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.referralIncome) {
       return accountInfo.referralInfo.alphaGultyIncome.referralIncome;
     }
 
@@ -34,7 +37,7 @@ export const AlphaguiltyIncome = () => {
   }, [accountInfo]);
 
   const totalTokens = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.totalTokens) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.totalTokens) {
       return accountInfo.referralInfo.alphaGultyIncome.totalTokens;
     }
 
@@ -42,7 +45,7 @@ export const AlphaguiltyIncome = () => {
   }, [accountInfo]);
 
   const namedLevels = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.namedLevels) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.namedLevels) {
       return accountInfo.referralInfo.alphaGultyIncome.namedLevels;
     }
 
@@ -50,7 +53,7 @@ export const AlphaguiltyIncome = () => {
   }, [accountInfo]);
 
   const currentLevel: ILevel | null = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.currentLevel) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel) {
       return accountInfo.referralInfo.alphaGultyIncome.currentLevel;
     }
 
@@ -58,9 +61,11 @@ export const AlphaguiltyIncome = () => {
   }, [accountInfo]);
 
   const nextLevel = useMemo(() => {
-    const levelIndex = namedLevels.findIndex((level: ILevel) => level.name === currentLevel?.name);
+    const levelIndex = namedLevels.findIndex(
+      (level: ILevel) => level.name === currentLevel?.name,
+    );
 
-    if(levelIndex !== -1 && namedLevels[levelIndex + 1]) {
+    if (levelIndex !== -1 && namedLevels[levelIndex + 1]) {
       return namedLevels[levelIndex + 1];
     }
 
@@ -68,7 +73,7 @@ export const AlphaguiltyIncome = () => {
   }, [namedLevels]);
 
   const levels: ILevel[] = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaGultyIncome.levels) {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.levels) {
       return accountInfo.referralInfo.alphaGultyIncome.levels;
     }
 
@@ -79,81 +84,66 @@ export const AlphaguiltyIncome = () => {
     {
       header: "Place",
       render: ({ tokensFrom }: ILevel) => (
-        <p className="table-content">{ HelperService.addNumberSeparator(tokensFrom) }Al</p>
+        <p className="table-content">
+          {HelperService.addNumberSeparator(tokensFrom)}Al
+        </p>
       ),
       width: "33%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Profit",
-      render: ({ name }: ILevel) => (
-        <p className="table-content">{ name }</p>
-      ),
+      render: ({ name }: ILevel) => <p className="table-content">{name}</p>,
       width: "33%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Places",
-      render: ({ place }: ILevel) => (
-        <p className="table-content">{ place }</p>
-      ),
+      render: ({ place }: ILevel) => <p className="table-content">{place}</p>,
       width: "33%",
-      align: "center"
+      align: "center",
     },
   ];
 
   return (
-    <section className={ st.content }>
-      <Box
-        component="header"
-        className={ st.header }
-      >
+    <section className={st.content}>
+      <Box component="header" className={st.header}>
         <p className="c-font-14-20 c-font-color">AlphaGuilty Income</p>
 
-        <Link
-          to="/quest"
-          className={ classnames(st.link, "c-font-14-20") }
-        >FAQ</Link>
+        <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+          FAQ
+        </Link>
       </Box>
 
-      <Box mb={ 2 }>
+      <Box mb={2}>
         <Gauge
-          totalTokens={ totalTokens }
-          currentLevel={ currentLevel }
-          levels={ levels }
-          nextLevel={ nextLevel }
+          totalTokens={totalTokens}
+          currentLevel={currentLevel}
+          levels={levels}
+          nextLevel={nextLevel}
         />
       </Box>
 
-      <Box
-        className={ st.info }
-        mb={ 2 }
-      >
+      <Box className={st.info} mb={2}>
         <Info
           title="Referral Income"
           subtitle="Claimed"
-          points={ referralIncome }
+          points={referralIncome}
         />
 
-        <Info
-          title="AlphaLoyalty"
-          subtitle=""
-          points={ alphaLoyalty }
-        />
+        <Info title="AlphaLoyalty" subtitle="" points={alphaLoyalty} />
       </Box>
 
-      <Box
-        className={ st.footer }
-        mb={ 1.5 }
-      >
-        { namedLevels.length > 0 && namedLevels.map((level: ILevel) => (
-          <Lvl
-            key={ level.name }
-            image=""
-            points={ level.tokensFrom }
-            name={ level.name }
-          />
-        ))}
+      <Box className={st.footer} mb={1.5}>
+        {namedLevels.length > 0 &&
+          namedLevels.map((level: ILevel) => (
+            <Lvl
+              key={level.name}
+              image=""
+              points={level.tokensFrom}
+              name={level.name}
+            />
+          ))}
       </Box>
 
       <ShowMore>
@@ -161,17 +151,17 @@ export const AlphaguiltyIncome = () => {
           <Box
             component="p"
             className="c-font-14-20 c-font-color"
-            mt={ 1 }
-            mb={ 1 }
+            mt={1}
+            mb={1}
           >
             AlphaLoyalty Levels
           </Box>
 
           <Table
-            mobile={ 0 }
-            columns={ columns }
-            items={ namedLevels }
-            loaded={ true }
+            mobile={0}
+            columns={columns}
+            items={namedLevels}
+            loaded={true}
             type="third"
           />
         </Box>

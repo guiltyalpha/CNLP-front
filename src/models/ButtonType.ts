@@ -1,20 +1,34 @@
-export type IButtonType = "primary" | "colorfull" | "colorfull-error" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store" | "icon";
+export type IButtonType =
+  | "primary"
+  | "colorfull"
+  | "colorfull-error"
+  | "secondary"
+  | "outlined"
+  | "ghost"
+  | "link"
+  | "w-primary"
+  | "checked"
+  | "checked-disabled"
+  | "error"
+  | "task"
+  | "store"
+  | "icon";
 
 export const BtnSizes: any = {
   small: {
     padding: "9px 20px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
   medium: {
     padding: "13px 24px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
   task: {
     padding: "8px 12px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
 };
 
@@ -50,7 +64,8 @@ export const BtnTypes: any = {
     color: "#87f696",
     border: "none",
     borderRadius: "10px",
-    background: "linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px top / calc(100% - 20px) 1px no-repeat, linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px bottom / calc(100% - 20px) 1px no-repeat",
+    background:
+      "linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px top / calc(100% - 20px) 1px no-repeat, linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px bottom / calc(100% - 20px) 1px no-repeat",
     "&::before, &::after": {
       content: "''",
       position: "absolute",
@@ -88,7 +103,8 @@ export const BtnTypes: any = {
       height: "100%",
       top: "0",
       left: "0",
-      background: "linear-gradient(55.95deg, #547EBE 0%, #51DC5E 100%) 0 0 / auto 100% no-repeat",
+      background:
+        "linear-gradient(55.95deg, #547EBE 0%, #51DC5E 100%) 0 0 / auto 100% no-repeat",
       opacity: "0",
       transition: "opacity 0.3s ease 0s",
       zIndex: "-1",
@@ -119,7 +135,7 @@ export const BtnTypes: any = {
       cursor: "not-allowed",
 
       "&::before": {
-        border: "none"
+        border: "none",
       },
       "&::after": {
         border: "none",

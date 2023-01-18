@@ -16,16 +16,24 @@ export const SignUp = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
-  const [currentStep, setCurrentStep] = useState<"sign-up" | "referral-code">("sign-up");
+  const [currentStep, setCurrentStep] = useState<"sign-up" | "referral-code">(
+    "sign-up",
+  );
 
   useEffect(() => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -37,20 +45,14 @@ export const SignUp = () => {
         <title>Login</title>
       </Helmet>
 
-      <Box
-        className={ classnames(st.container) }
-        mt={ 5 }
-        mb={ 5 }
-      >
-        { currentStep === "sign-up" && (
-          <SignUpStep
-            setCurrentStep={ setCurrentStep }
-          />
-        ) }
+      <Box className={classnames(st.container)} mt={5} mb={5}>
+        {currentStep === "sign-up" && (
+          <SignUpStep setCurrentStep={setCurrentStep} />
+        )}
 
-        { currentStep === "referral-code" && (
-          <ReferralCodeStep accountInfo={ accountInfo }/>
-        ) }
+        {currentStep === "referral-code" && (
+          <ReferralCodeStep accountInfo={accountInfo} />
+        )}
       </Box>
     </div>
   );

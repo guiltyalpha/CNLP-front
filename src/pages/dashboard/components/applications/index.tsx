@@ -8,10 +8,10 @@ import { Table, Link } from "@components";
 import st from "./applications.module.css";
 
 type Props = {
-  projects: IProject[]
-  dataLoaded: boolean
-  listOfNetworks: IDropListItem[]
-}
+  projects: IProject[];
+  dataLoaded: boolean;
+  listOfNetworks: IDropListItem[];
+};
 
 export const Applications = ({
   projects,
@@ -21,13 +21,24 @@ export const Applications = ({
   const columns: ITableColumn<IApplication>[] = [
     {
       header: "Project Name",
-      render: ({ projectName, linkTitle, status }: { projectName: string, linkTitle: string, status: string }) => (
+      render: ({
+        projectName,
+        linkTitle,
+        status,
+      }: {
+        projectName: string;
+        linkTitle: string;
+        status: string;
+      }) => (
         <Link
-          style={ { color: "var(--table-body-text-color)", opacity: status !== "Whitelisted" ? .5 : 1 } }
+          style={{
+            color: "var(--table-body-text-color)",
+            opacity: status !== "Whitelisted" ? 0.5 : 1,
+          }}
           underline="hover"
-          to={ `/project/${linkTitle}` }
+          to={`/project/${linkTitle}`}
         >
-          { projectName }
+          {projectName}
         </Link>
       ),
       width: "27%",
@@ -35,47 +46,59 @@ export const Applications = ({
     {
       header: "Network",
       render: ({ projectNetwork, status }: IApplication) => {
-        const network = listOfNetworks.find(network => network.name === projectNetwork);
+        const network = listOfNetworks.find(
+          network => network.name === projectNetwork,
+        );
 
         return (
           <>
-            { network?.img && (
+            {network?.img && (
               <img
                 className="lazyload"
-                src={ network?.img }
-                style={ { opacity: status !== "Whitelisted" ? .5 : 1 } }
-                alt={ projectNetwork }
+                src={network?.img}
+                style={{ opacity: status !== "Whitelisted" ? 0.5 : 1 }}
+                alt={projectNetwork}
                 width="28"
                 height="28"
               />
-            ) }
+            )}
           </>
         );
       },
       width: "10%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Sale date",
       render: ({ projectStartAt, projectEndAt, status }: IApplication) => {
         let date;
 
-        if(projectStartAt && projectEndAt) {
-          const daysDifference = Math.ceil(DateTime.fromISO(projectStartAt).toUTC().diff(DateTime.fromISO(projectEndAt).toUTC(), "days").days);
+        if (projectStartAt && projectEndAt) {
+          const daysDifference = Math.ceil(
+            DateTime.fromISO(projectStartAt)
+              .toUTC()
+              .diff(DateTime.fromISO(projectEndAt).toUTC(), "days").days,
+          );
 
-          if(daysDifference === 0) {
-            date = `${DateTime.fromISO(projectStartAt).toUTC().toFormat("MMM dd, HH:mm")} - ${DateTime.fromISO(projectEndAt).toUTC().toFormat("HH:mm")} UTC`;
+          if (daysDifference === 0) {
+            date = `${DateTime.fromISO(projectStartAt)
+              .toUTC()
+              .toFormat("MMM dd, HH:mm")} - ${DateTime.fromISO(projectEndAt)
+              .toUTC()
+              .toFormat("HH:mm")} UTC`;
           } else {
-            date = `${DateTime.fromISO(projectStartAt).toUTC().toFormat("MMM dd, HH:mm")} - ${DateTime.fromISO(projectEndAt).toUTC().toFormat("MMM dd, HH:mm")} UTC`;
+            date = `${DateTime.fromISO(projectStartAt)
+              .toUTC()
+              .toFormat("MMM dd, HH:mm")} - ${DateTime.fromISO(projectEndAt)
+              .toUTC()
+              .toFormat("MMM dd, HH:mm")} UTC`;
           }
         } else {
           date = "TBA";
         }
 
         return (
-          <p style={ { opacity: status !== "Whitelisted" ? .5 : 1 } }>
-            { date }
-          </p>
+          <p style={{ opacity: status !== "Whitelisted" ? 0.5 : 1 }}>{date}</p>
         );
       },
       width: "28%",
@@ -87,7 +110,15 @@ export const Applications = ({
         const classStatus = projStatus.toLowerCase().replace(" ", "-");
 
         return (
-          <p className={ classNames(st[classStatus], "c-font-13-28 c-letter-spacing-2 c-fw-500") } style={ { opacity: status !== "Whitelisted" ? .5 : 1 } }>{ projStatus.toUpperCase() }</p>
+          <p
+            className={classNames(
+              st[classStatus],
+              "c-font-13-28 c-letter-spacing-2 c-fw-500",
+            )}
+            style={{ opacity: status !== "Whitelisted" ? 0.5 : 1 }}
+          >
+            {projStatus.toUpperCase()}
+          </p>
         );
       },
       width: "23%",
@@ -95,16 +126,13 @@ export const Applications = ({
     {
       header: "Options",
       render: ({ linkTitle }: { linkTitle: string }) => (
-        <Link
-          underline="hover"
-          to={ `/project/${linkTitle}` }
-        >
-            Details
+        <Link underline="hover" to={`/project/${linkTitle}`}>
+          Details
         </Link>
       ),
       hideHeader: true,
       width: "12%",
-      align: "flex-end"
+      align: "flex-end",
     },
   ];
 
@@ -113,14 +141,16 @@ export const Applications = ({
       <Box
         component="p"
         className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500"
-        mb={ 1.375 }
-      >Your applications</Box>
+        mb={1.375}
+      >
+        Your applications
+      </Box>
 
       <Table
-        mobile={ 1085 }
-        columns={ columns }
-        items={ projects }
-        loaded={ dataLoaded }
+        mobile={1085}
+        columns={columns}
+        items={projects}
+        loaded={dataLoaded}
         emptyTitle="You haven't participated in any projects"
       />
     </>

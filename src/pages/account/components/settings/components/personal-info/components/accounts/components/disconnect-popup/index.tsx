@@ -8,13 +8,13 @@ import { TSocialAuthType, IAccount } from "@models";
 import st from "./disconnect-popup.module.css";
 
 type Props = {
-  isPopupOpen: boolean
-  accountInfo: IAccount | undefined
-  removeType: TSocialAuthType | ""
-  setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
-  handleRemove: (type: TSocialAuthType) => Promise<void>
-  setRemoveType: React.Dispatch<React.SetStateAction<"" | TSocialAuthType>>
-}
+  isPopupOpen: boolean;
+  accountInfo: IAccount | undefined;
+  removeType: TSocialAuthType | "";
+  setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  handleRemove: (type: TSocialAuthType) => Promise<void>;
+  setRemoveType: React.Dispatch<React.SetStateAction<"" | TSocialAuthType>>;
+};
 
 export const DisconnectPopup = ({
   isPopupOpen,
@@ -30,90 +30,93 @@ export const DisconnectPopup = ({
 
   return (
     <>
-      { isPopupOpen && (
+      {isPopupOpen && (
         <Modal
-          isOpen={ true }
-          handleClose={ () => {
+          isOpen={true}
+          handleClose={() => {
             setRemoveType("");
             setIsPopupOpen(false);
-          } }
+          }}
         >
-          <section className={ st.wrapper }>
-            <header className={ st.header }>
+          <section className={st.wrapper}>
+            <header className={st.header}>
               <Box
-                className={ classnames(st.title, "c-font-24-26 c-fw-500 c-font-color") }
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
                 component="p"
-              >Disconnect account</Box>
+              >
+                Disconnect account
+              </Box>
 
               <Button
                 className="c-font-color"
                 style="icon"
                 type="button"
-                onClick={ () => {
+                onClick={() => {
                   setRemoveType("");
                   setIsPopupOpen(false);
-                } }
+                }}
               >
-                <Icon
-                  name="menu-close"
-                  size="24"
-                />
+                <Icon name="menu-close" size="24" />
               </Button>
             </header>
 
-            <div className={ st.content }>
+            <div className={st.content}>
               <Box
-                className={ classnames(st.soc, st[`button-${ removeType }`]) }
-                mb={ 3 }
+                className={classnames(st.soc, st[`button-${removeType}`])}
+                mb={3}
               >
-                <Icon
-                  name={ removeType }
-                  size="24"
-                />
+                <Icon name={removeType} size="24" />
 
                 <Box
                   className="c-font-16-22 c-fw-500 c-font-color"
                   component="p"
-                  ml={ 1.25 }
-                >{ username }</Box>
+                  ml={1.25}
+                >
+                  {username}
+                </Box>
               </Box>
 
-              <Box
-                className="c-font-16-22 c-font-color"
-                component="p"
-                mb={ 3 }
-              >Are you sure? If you'll disconnect an account, all progress in the ongoing tasks will be deleted.</Box>
+              <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
+                Are you sure? If you'll disconnect an account, all progress in
+                the ongoing tasks will be deleted.
+              </Box>
 
-              <footer className={ st.footer }>
+              <footer className={st.footer}>
                 <Button
-                  className={ st.butt }
+                  className={st.butt}
                   style="colorfull-error"
                   size="medium"
                   type="button"
-                  onClick={ () => {
+                  onClick={() => {
                     setRemoveType("");
                     setIsPopupOpen(false);
 
-                    if(removeType === "discord" || removeType === "telegram" || removeType === "twitter") {
+                    if (
+                      removeType === "discord" ||
+                      removeType === "telegram" ||
+                      removeType === "twitter"
+                    ) {
                       handleRemove(removeType);
                     }
-                  } }
+                  }}
                 >
-                  <Box
-                    className="c-font-16-20 c-fw-500"
-                    component="p"
-                  >Disconnect</Box>
+                  <Box className="c-font-16-20 c-fw-500" component="p">
+                    Disconnect
+                  </Box>
                 </Button>
 
                 <Button
-                  className={ st.butt }
+                  className={st.butt}
                   style="colorfull"
                   size="medium"
                   type="button"
-                  onClick={ () => {
+                  onClick={() => {
                     setRemoveType("");
                     setIsPopupOpen(false);
-                  } }
+                  }}
                 >
                   <Box className="c-font-16-20 c-fw-500">Cancel</Box>
                 </Button>
@@ -121,7 +124,7 @@ export const DisconnectPopup = ({
             </div>
           </section>
         </Modal>
-      ) }
+      )}
     </>
   );
 };

@@ -8,12 +8,12 @@ import speakerImage from "@assets/images/global-event/speaker.png";
 import st from "./link.module.css";
 
 type Props = {
-  title: string
-  buttonName: string
-  buttonLink: string
-  activeDate: string
-  disabledDate: string
-}
+  title: string;
+  buttonName: string;
+  buttonLink: string;
+  activeDate: string;
+  disabledDate: string;
+};
 
 export const EventLinkSection = ({
   title,
@@ -27,10 +27,14 @@ export const EventLinkSection = ({
     const activeDateTimestamp = DateTime.fromISO(activeDate).toUTC();
     const disablesDateTimestamp = DateTime.fromISO(disabledDate).toUTC();
 
-    const activeDifference = Math.ceil(activeDateTimestamp.diff(today, "minutes").minutes);
-    const disaledDifference = Math.ceil(disablesDateTimestamp.diff(today, "minutes").minutes);
+    const activeDifference = Math.ceil(
+      activeDateTimestamp.diff(today, "minutes").minutes,
+    );
+    const disaledDifference = Math.ceil(
+      disablesDateTimestamp.diff(today, "minutes").minutes,
+    );
 
-    if(activeDifference <= 0 && disaledDifference > 0 ) {
+    if (activeDifference <= 0 && disaledDifference > 0) {
       return false;
     }
 
@@ -38,25 +42,25 @@ export const EventLinkSection = ({
   }, [activeDate]);
 
   return (
-    <section className={ st.link }>
-      <div className={ st.wrapper }>
+    <section className={st.link}>
+      <div className={st.wrapper}>
         <img
-          className={ classnames(st.image, "lazyload") }
-          src={ speakerImage }
+          className={classnames(st.image, "lazyload")}
+          src={speakerImage}
           alt="speaker image"
         />
 
-        <h2 className={ st.caption }>{ title }</h2>
+        <h2 className={st.caption}>{title}</h2>
 
         <Button
-          className={ st.btn }
+          className={st.btn}
           style="primary"
           type="button"
-          href={ buttonLink }
-          disabled={ isDisabled }
+          href={buttonLink}
+          disabled={isDisabled}
           target="_blank"
         >
-          { buttonName }
+          {buttonName}
         </Button>
       </div>
     </section>
