@@ -1,12 +1,12 @@
 export interface IMenuItem {
-  id: number
-  path?: string
-  title: string
-  icon?: string
-  sublist?: IMenuItem[]
-  type?: "self" | "redirect" | "reopen"
-  status: "active" | "new" | "soon"
-  closeMenu?: boolean
+  id: number;
+  path?: string;
+  title: string;
+  icon?: string;
+  sublist?: IMenuItem[];
+  type?: "self" | "redirect" | "reopen";
+  status: "active" | "new" | "soon";
+  closeMenu?: boolean;
 }
 
 export enum EPATH_IDS {

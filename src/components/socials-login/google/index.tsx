@@ -6,13 +6,13 @@ import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
 type Props = {
-  className?: string
-  text?: string
-  handleData: any
-  isSocialLoaded?: boolean
-  iconSize?: string
-  clickInitFn?: any
-}
+  className?: string;
+  text?: string;
+  handleData: any;
+  isSocialLoaded?: boolean;
+  iconSize?: string;
+  clickInitFn?: any;
+};
 
 export const GoogleLogin = ({
   className,
@@ -28,7 +28,7 @@ export const GoogleLogin = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const onMessage = function (event: any) {
-    if(event.data.target === "auth_result") {
+    if (event.data.target === "auth_result") {
       popupLocation.current = event.data.location;
     }
   };
@@ -42,11 +42,11 @@ export const GoogleLogin = ({
   };
 
   const onAuthDone = function (authData: any) {
-    if(authData.error) {
+    if (authData.error) {
       handleData(authData);
     }
 
-    if(authData.code) {
+    if (authData.code) {
       handleData(authData);
     }
 
@@ -54,27 +54,27 @@ export const GoogleLogin = ({
 
     setIsLoaded(true);
 
-    if(popup.current) {
+    if (popup.current) {
       popup.current.close();
     }
   };
 
   const getAuthData = () => {
-    if(popup.current && popupLocation.current) {
-      const params = (new URL(popupLocation.current)).searchParams;
+    if (popup.current && popupLocation.current) {
+      const params = new URL(popupLocation.current).searchParams;
       const code = params.get("code");
       onAuthDone({ code });
 
       return;
     }
 
-    if(popup.current && popup.current.closed) {
+    if (popup.current && popup.current.closed) {
       onAuthDone({ error: "Not_authorized" });
     }
   };
 
   const connectGoogle = async () => {
-    if(clickInitFn) {
+    if (clickInitFn) {
       clickInitFn();
     }
 
@@ -83,10 +83,12 @@ export const GoogleLogin = ({
     popup.current = window.open("", "google_oauth", "height=700,width=500");
 
     try {
-      const { data: googleData } = await accountService.getSocialEntry("google");
+      const { data: googleData } = await accountService.getSocialEntry(
+        "google",
+      );
       const popup_url = googleData.authorizationUrl;
 
-      if(popup.current) {
+      if (popup.current) {
         popup.current.location = popup_url;
 
         window.addEventListener("message", onMessage);
@@ -105,19 +107,21 @@ export const GoogleLogin = ({
         style="task"
         size="task"
         type="button"
-        className={ className }
-        loading={ !isLoaded || !isSocialLoaded }
-        disabled={ !isLoaded || !isSocialLoaded }
-        onClick={ connectGoogle }
+        className={className}
+        loading={!isLoaded || !isSocialLoaded}
+        disabled={!isLoaded || !isSocialLoaded}
+        onClick={connectGoogle}
       >
         <>
           <Icon
-            style={ { color: "var(--tasks-google-icon-color)" } }
+            style={{ color: "var(--tasks-google-icon-color)" }}
             name="google"
-            size={ iconSize }
+            size={iconSize}
           />
 
-          <Box component="span" ml={ 1 }>{ text }</Box>
+          <Box component="span" ml={1}>
+            {text}
+          </Box>
         </>
       </Button>
     </>

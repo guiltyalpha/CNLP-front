@@ -6,14 +6,14 @@ import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
 type Props = {
-  className?: string
-  text?: string
-  handleData: any
-  isSocialLoaded?: boolean
-  iconSize?: string
-  clickInitFn?: any
-  type?: "auth" | "task"
-}
+  className?: string;
+  text?: string;
+  handleData: any;
+  isSocialLoaded?: boolean;
+  iconSize?: string;
+  clickInitFn?: any;
+  type?: "auth" | "task";
+};
 
 export const DiscordLogin = ({
   className,
@@ -30,7 +30,7 @@ export const DiscordLogin = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const onMessage = function (event: any) {
-    if(event.data.target === "auth_result") {
+    if (event.data.target === "auth_result") {
       popupLocation.current = event.data.location;
     }
   };
@@ -44,11 +44,11 @@ export const DiscordLogin = ({
   };
 
   const onAuthDone = function (authData: any) {
-    if(authData.error) {
+    if (authData.error) {
       handleData(authData);
     }
 
-    if(authData.code) {
+    if (authData.code) {
       handleData(authData);
     }
 
@@ -56,27 +56,27 @@ export const DiscordLogin = ({
 
     setIsLoaded(true);
 
-    if(popup.current) {
+    if (popup.current) {
       popup.current.close();
     }
   };
 
   const getAuthData = () => {
-    if(popup.current && popupLocation.current) {
-      const params = (new URL(popupLocation.current)).searchParams;
+    if (popup.current && popupLocation.current) {
+      const params = new URL(popupLocation.current).searchParams;
       const code = params.get("code");
       onAuthDone({ code });
 
       return;
     }
 
-    if(popup.current && popup.current.closed) {
+    if (popup.current && popup.current.closed) {
       onAuthDone({ error: "Not_authorized" });
     }
   };
 
   const connectDiscord = async () => {
-    if(clickInitFn) {
+    if (clickInitFn) {
       clickInitFn();
     }
 
@@ -85,10 +85,13 @@ export const DiscordLogin = ({
     popup.current = window.open("", "discord_oauth", "height=700,width=500");
 
     try {
-      const { data: discordData } = type === "auth" ? await accountService.getSocialEntry("discord") : await accountService.discordLogin();
+      const { data: discordData } =
+        type === "auth"
+          ? await accountService.getSocialEntry("discord")
+          : await accountService.discordLogin();
       const popup_url = discordData.authorizationUrl;
 
-      if(popup.current) {
+      if (popup.current) {
         popup.current.location = popup_url;
 
         window.addEventListener("message", onMessage);
@@ -107,19 +110,21 @@ export const DiscordLogin = ({
         style="task"
         size="task"
         type="button"
-        className={ className }
-        loading={ !isLoaded || !isSocialLoaded }
-        disabled={ !isLoaded || !isSocialLoaded }
-        onClick={ connectDiscord }
+        className={className}
+        loading={!isLoaded || !isSocialLoaded}
+        disabled={!isLoaded || !isSocialLoaded}
+        onClick={connectDiscord}
       >
         <>
           <Icon
-            style={ { color: "var(--tasks-discord-icon-color)" } }
+            style={{ color: "var(--tasks-discord-icon-color)" }}
             name="discord"
-            size={ iconSize }
+            size={iconSize}
           />
 
-          <Box component="span" ml={ 1 }>{ text }</Box>
+          <Box component="span" ml={1}>
+            {text}
+          </Box>
         </>
       </Button>
     </>

@@ -13,13 +13,19 @@ import st from "./account.module.css";
 
 export const Account = () => {
   const location = useLocation();
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const setIsMenuOpen = useContextSelector(
+    AppContext,
+    state => state.setIsMenuOpen,
+  );
 
   const { address } = useAccount();
 
   const shortAddress = useMemo(() => {
-    if(!address) {
+    if (!address) {
       return;
     }
 
@@ -27,65 +33,96 @@ export const Account = () => {
   }, [address]);
 
   const handleClick = (e: any) => {
-    if(location.pathname === "/account") {
+    if (location.pathname === "/account") {
       e.preventDefault();
     }
   };
 
   return (
     <>
-      { accountInfo?.connected ? (
+      {accountInfo?.connected ? (
         <NavLink
-          onClick={ handleClick }
+          onClick={handleClick}
           to="/account"
-          className={ linkData => classnames(st.button, st["button-connected"], { [st.active]: linkData.isActive  } ) }
+          className={linkData =>
+            classnames(st.button, st["button-connected"], {
+              [st.active]: linkData.isActive,
+            })
+          }
         >
-          <Box
-            className="c-font-16-20 c-font-color"
-            mr={ 1.5 }
-          >{ accountInfo.wallet ? shortAddress : "Connect wallet" }</Box>
+          <Box className="c-font-16-20 c-font-color" mr={1.5}>
+            {accountInfo.wallet ? shortAddress : "Connect wallet"}
+          </Box>
 
-          <div className={ st.decor }></div>
+          <div className={st.decor}></div>
 
           <Box
-            className={ classnames({ [st.image]: accountInfo.image, [st.svg]: !accountInfo.image }) }
-            ml={ 1.5 }
+            className={classnames({
+              [st.image]: accountInfo.image,
+              [st.svg]: !accountInfo.image,
+            })}
+            ml={1.5}
           >
-            { accountInfo.image ? (
-              <Image src={ accountInfo.image } alt={ accountInfo.username } size="10"/>
-            ) : (
-              <Icon
-                name="account-user"
-                size="24"
+            {accountInfo.image ? (
+              <Image
+                src={accountInfo.image}
+                alt={accountInfo.username}
+                size="10"
               />
-            ) }
+            ) : (
+              <Icon name="account-user" size="24" />
+            )}
           </Box>
         </NavLink>
       ) : (
-        <div className={ classnames(st.buttons, { [st.active]: location.pathname === "/login" || location.pathname === "/sign-up" } ) }>
+        <div
+          className={classnames(st.buttons, {
+            [st.active]:
+              location.pathname === "/login" ||
+              location.pathname === "/sign-up",
+          })}
+        >
           <NavLink
             to="/login"
-            className={ linkData => classnames(st.button, st["button-left"], { [st.active]: linkData.isActive }, "c-font-16-20 c-font-color") }
-            onClick={ () => {
-              if(setIsMenuOpen) {
+            className={linkData =>
+              classnames(
+                st.button,
+                st["button-left"],
+                { [st.active]: linkData.isActive },
+                "c-font-16-20 c-font-color",
+              )
+            }
+            onClick={() => {
+              if (setIsMenuOpen) {
                 setIsMenuOpen(false);
               }
-            } }
-          >Login</NavLink>
+            }}
+          >
+            Login
+          </NavLink>
 
-          <div className={ st.decor }></div>
+          <div className={st.decor}></div>
 
           <NavLink
             to="/sign-up"
-            className={ linkData => classnames(st.button, st["button-right"], { [st.active]: linkData.isActive }, "c-font-16-20 c-font-color") }
-            onClick={ () => {
-              if(setIsMenuOpen) {
+            className={linkData =>
+              classnames(
+                st.button,
+                st["button-right"],
+                { [st.active]: linkData.isActive },
+                "c-font-16-20 c-font-color",
+              )
+            }
+            onClick={() => {
+              if (setIsMenuOpen) {
                 setIsMenuOpen(false);
               }
-            } }
-          >Sign Up</NavLink>
+            }}
+          >
+            Sign Up
+          </NavLink>
         </div>
-      ) }
+      )}
     </>
   );
 };

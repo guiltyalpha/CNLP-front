@@ -7,46 +7,47 @@ import { AppContext } from "@context";
 import st from "./banner.module.css";
 
 type Props = {
-  setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
-}
+  setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
-export const Banner = ({
-  setIsBunnerClosed,
-}: Props) => {
-  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
+export const Banner = ({ setIsBunnerClosed }: Props) => {
+  const setAccountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.setAccountPageActiveTab,
+  );
 
   return (
-    <section className={ st.wrapper }>
-      <div className={ st.content }>
-        <p className={ classNames("c-font-16-22 c-fw-500") }>Please complete the account setup in the</p>
+    <section className={st.wrapper}>
+      <div className={st.content}>
+        <p className={classNames("c-font-16-22 c-fw-500")}>
+          Please complete the account setup in the
+        </p>
 
         <Button
-          className={ st.link }
+          className={st.link}
           style="link"
           type="button"
-          onClick={ () => {
-            if(setAccountPageActiveTab) {
+          onClick={() => {
+            if (setAccountPageActiveTab) {
               setAccountPageActiveTab("Settings");
             }
-          } }
-        >setting section</Button>
+          }}
+        >
+          setting section
+        </Button>
       </div>
 
       <button
-        className={ st.close }
+        className={st.close}
         type="button"
-        onClick={ () => {
-          if(setIsBunnerClosed) {
+        onClick={() => {
+          if (setIsBunnerClosed) {
             localStorage.setItem("settingBunner", "true");
             setIsBunnerClosed(true);
           }
-        } }
+        }}
       >
-        <Icon
-          name="menu-close"
-          height="17"
-          width="17"
-        />
+        <Icon name="menu-close" height="17" width="17" />
       </button>
     </section>
   );

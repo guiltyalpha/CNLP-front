@@ -13,30 +13,35 @@ import {
   Button,
   Tooltip,
   Markdown,
-  ProgressBar
+  ProgressBar,
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints, ILoyaltyMultipleSuggestion } from "@models";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  ILoyaltyMultipleSuggestion,
+} from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
 
 interface FormFields {
-  description: string
-  email: string
+  description: string;
+  email: string;
 }
 
 type Props = {
-  data: ILoyaltyTask
-  type: "primary" | "sequence"
-  localTasksData: ILoyaltyTask[]
-  localPoints: ILoyaltyTaskPoints
-  projectSoonStatus: boolean
-  projectExpiredStatus: any
-  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
-}
+  data: ILoyaltyTask;
+  type: "primary" | "sequence";
+  localTasksData: ILoyaltyTask[];
+  localPoints: ILoyaltyTaskPoints;
+  projectSoonStatus: boolean;
+  projectExpiredStatus: any;
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+};
 
 const icons = {
   active: "loyalty-suggestion",
@@ -67,24 +72,29 @@ export const SuggestionsMultipleTask = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [suggestions, setSuggestions] = useState<ILoyaltyMultipleSuggestion[]>([]);
+  const [suggestions, setSuggestions] = useState<ILoyaltyMultipleSuggestion[]>(
+    [],
+  );
   const [activeSuggesion, setActiveSuggesion] = useState<number>(0);
   const [attempts, setAttempts] = useState<number>(0);
   const [doneAttempts, setDoneAttempts] = useState<number>(0);
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [doneMessage, setDoneMessage] = useState<boolean>(false);
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
 
-  const tooltipStatus = useMemo (() => {
-    if(!accountInfo?.connected) {
+  const tooltipStatus = useMemo(() => {
+    if (!accountInfo?.connected) {
       return "Login to start task";
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return "The project hasn't started yet";
     }
 
@@ -92,31 +102,31 @@ export const SuggestionsMultipleTask = ({
   }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
-    if(data.status === "done") {
+    if (data.status === "done") {
       return false;
     }
 
-    if(data.status === "expired") {
+    if (data.status === "expired") {
       return false;
     }
 
-    if(data.multipleStatus === "done") {
+    if (data.multipleStatus === "done") {
       return false;
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return true;
     }
 
-    if(projectExpiredStatus.status) {
+    if (projectExpiredStatus.status) {
       return true;
     }
 
-    if(data.startAt && data.endAt) {
+    if (data.startAt && data.endAt) {
       return true;
     }
 
-    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+    if (data.startAt === null && data.endAt === null && data.body.completedAt) {
       return true;
     }
 
@@ -126,16 +136,23 @@ export const SuggestionsMultipleTask = ({
   const sendForm = async () => {
     try {
       setIsLoaded(false);
-      const { data: suggestionData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {
-        description: formik.values.description,
-        email: formik.values.email
-      });
+      const { data: suggestionData } =
+        await loyaltyService.postLoyaltyTaskCompleted(data.id, {
+          description: formik.values.description,
+          email: formik.values.email,
+        });
 
-      if(suggestionData.success.status) {
-        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+      if (suggestionData.success.status) {
+        const index = localTasksData.findIndex(
+          (task: ILoyaltyTask) => task.id === data.id,
+        );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
-        const status = suggestionData.success.body.suggestions.length === suggestionData.success.body.attempts ? true : "multipleDone";
+        const status =
+          suggestionData.success.body.suggestions.length ===
+          suggestionData.success.body.attempts
+            ? true
+            : "multipleDone";
 
         item.body = {
           ...item.body,
@@ -143,30 +160,28 @@ export const SuggestionsMultipleTask = ({
           status: suggestionData.success ? status : true,
         };
 
-        if(suggestionData.success.body.suggestions.length === suggestionData.success.body.attempts) {
+        if (
+          suggestionData.success.body.suggestions.length ===
+          suggestionData.success.body.attempts
+        ) {
           setDoneMessage(true);
         }
 
-        await new Promise((res) => {
+        await new Promise(res => {
           setTimeout(() => {
-            setLocalTasksData([
-              ...localTasksData,
-              item
-            ]);
+            setLocalTasksData([...localTasksData, item]);
 
-            setLocalPoints(
-              {
-                total: localPoints.total,
-                available: localPoints.available,
-                earned: localPoints.earned + item.points
-              }
-            );
+            setLocalPoints({
+              total: localPoints.total,
+              available: localPoints.available,
+              earned: localPoints.earned + item.points,
+            });
 
             formik.resetForm();
 
             res(true);
           }, 1500);
-        } );
+        });
       }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);
@@ -183,8 +198,15 @@ export const SuggestionsMultipleTask = ({
 
   const validationSchema = yup.object({
     description: yup.string().trim().required("This field is required"),
-    // eslint-disable-next-line no-useless-escape
-    email: yup.string().trim().required("This field is required").matches(/^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/, "The email you've entered is invalid"),
+    email: yup
+      .string()
+      .trim()
+      .required("This field is required")
+      .matches(
+        // eslint-disable-next-line no-useless-escape
+        /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+        "The email you've entered is invalid",
+      ),
   });
 
   const formik: FormikProps<FormFields> = useFormik({
@@ -195,15 +217,19 @@ export const SuggestionsMultipleTask = ({
   });
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if (isDone) {
       return "done";
     }
 
-    if(isExpired) {
+    if (isExpired) {
       return "expired";
     }
 
-    if(suggestions[activeSuggesion] && (suggestions[activeSuggesion].status === "confirmed" || suggestions[activeSuggesion].status === "rejected")) {
+    if (
+      suggestions[activeSuggesion] &&
+      (suggestions[activeSuggesion].status === "confirmed" ||
+        suggestions[activeSuggesion].status === "rejected")
+    ) {
       return "pre-done";
     }
 
@@ -211,23 +237,23 @@ export const SuggestionsMultipleTask = ({
   }, [isDone, isExpired, activeSuggesion]);
 
   const isDisabled = useMemo(() => {
-    if(tooltipStatus !== "") {
+    if (tooltipStatus !== "") {
       return true;
     }
 
-    if(!formik.isValid) {
+    if (!formik.isValid) {
       return true;
     }
 
-    if(formik.values.description === "") {
+    if (formik.values.description === "") {
       return true;
     }
 
-    if(formik.values.email === "") {
+    if (formik.values.email === "") {
       return true;
     }
 
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -235,15 +261,22 @@ export const SuggestionsMultipleTask = ({
   }, [formik, isLoaded, tooltipStatus]);
 
   const disableNextNav = useMemo(() => {
-    if(suggestions.length === activeSuggesion) {
+    if (suggestions.length === activeSuggesion) {
       return true;
     }
 
-    if(data.multipleStatus === "active" && suggestions.length === activeSuggesion + 1 && doneAttempts === attempts) {
+    if (
+      data.multipleStatus === "active" &&
+      suggestions.length === activeSuggesion + 1 &&
+      doneAttempts === attempts
+    ) {
       return true;
     }
 
-    if(data.multipleStatus === "done" && suggestions.length === activeSuggesion + 1) {
+    if (
+      data.multipleStatus === "done" &&
+      suggestions.length === activeSuggesion + 1
+    ) {
       return true;
     }
 
@@ -251,22 +284,19 @@ export const SuggestionsMultipleTask = ({
   }, [suggestions, activeSuggesion, doneAttempts]);
 
   const handleTaskExpired = () => {
-    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const index = localTasksData.findIndex(
+      (task: ILoyaltyTask) => task.id === data.id,
+    );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
     item.status = "expired";
 
-    setLocalTasksData([
-      ...localTasksData,
-      item
-    ]);
+    setLocalTasksData([...localTasksData, item]);
 
-    setLocalPoints(
-      {
-        total: localPoints.total - item.points,
-        available: localPoints.available,
-        earned: localPoints.earned
-      }
-    );
+    setLocalPoints({
+      total: localPoints.total - item.points,
+      available: localPoints.available,
+      earned: localPoints.earned,
+    });
 
     setIsExpired(true);
   };
@@ -277,22 +307,30 @@ export const SuggestionsMultipleTask = ({
   }, [data]);
 
   useEffect(() => {
-    if(data.body.attempts) {
+    if (data.body.attempts) {
       const suggestions = data.body.suggestions || [];
-      const doneSuggestions = suggestions.filter((task: ILoyaltyMultipleSuggestion) => task.status === "confirmed" || task.status === "rejected");
-      const activeSuggesion = suggestions.filter((task: ILoyaltyMultipleSuggestion) => task.status === "onReview");
+      const doneSuggestions = suggestions.filter(
+        (task: ILoyaltyMultipleSuggestion) =>
+          task.status === "confirmed" || task.status === "rejected",
+      );
+      const activeSuggesion = suggestions.filter(
+        (task: ILoyaltyMultipleSuggestion) => task.status === "onReview",
+      );
 
-      if(data.multipleStatus === "done") {
+      if (data.multipleStatus === "done") {
         setSuggestions(doneSuggestions);
         setDoneAttempts(doneSuggestions.length);
         setActiveSuggesion(0);
       }
 
-      if(data.multipleStatus === "active") {
+      if (data.multipleStatus === "active") {
         setSuggestions(activeSuggesion);
         setDoneAttempts(activeSuggesion.length + doneSuggestions.length);
 
-        if(activeSuggesion.length === data.body.attempts - doneSuggestions.length) {
+        if (
+          activeSuggesion.length ===
+          data.body.attempts - doneSuggestions.length
+        ) {
           setActiveSuggesion(activeSuggesion.length - 1);
         } else {
           setActiveSuggesion(activeSuggesion.length);
@@ -304,91 +342,97 @@ export const SuggestionsMultipleTask = ({
   }, [data, localTasksData]);
 
   return (
-    <Tooltip
-      value={ tooltipStatus }
-      placement="top"
-      followCursor
-    >
-      <section className={ classnames(st.wrapper, st["wrapper-suggestion"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" && status !== "pre-done" }) }>
-        <Box className={ classnames( st.left ) }>
+    <Tooltip value={tooltipStatus} placement="top" followCursor>
+      <section
+        className={classnames(st.wrapper, st["wrapper-suggestion"], {
+          [st.blocked]: tooltipStatus !== "",
+          [st.done]: status !== "active" && status !== "pre-done",
+        })}
+      >
+        <Box className={classnames(st.left)}>
           <div>
-            <div className={ classnames( st.score, st["score-suggestion"] ) }>
-              <div className={ st["icon-wrapper"] }>
-                <Icon
-                  name={ icons[status] }
-                  size="24"
-                />
+            <div className={classnames(st.score, st["score-suggestion"])}>
+              <div className={st["icon-wrapper"]}>
+                <Icon name={icons[status]} size="24" />
               </div>
 
               <div>
-                { status === "active" && (
+                {status === "active" && (
                   <Box
                     component="p"
-                    className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
-                    ml={ 1 }
-                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
-                ) }
+                    className={classnames(
+                      st.point,
+                      "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color",
+                    )}
+                    ml={1}
+                  >
+                    {HelperService.addNumberSeparator(data.points)}
+                    <span className="c-font-14-16 c-fw-500 c-font-color">
+                      pnt
+                    </span>
+                  </Box>
+                )}
 
-                { (status === "done" || status === "expired") && (
+                {(status === "done" || status === "expired") && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
-                    ml={ 1 }
-                  >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
-                ) }
+                    ml={1}
+                  >
+                    {status === "done" ? "DONE!" : "EXPIRED"}
+                  </Box>
+                )}
               </div>
             </div>
 
-            <Box mt={ { xs: 0, md: 1 } }>
-              { showTimer && (
-                <div className={ st.timer }>
+            <Box mt={{ xs: 0, md: 1 }}>
+              {showTimer && (
+                <div className={st.timer}>
                   <TimeStatus
-                    soonStatus={ projectSoonStatus }
-                    expiredStatus={ projectExpiredStatus }
-                    dateCompleted={ data.body.completedAt }
-                    dateStart={ data.startAt }
-                    dateEnd={ data.endAt }
-                    done={ status === "done" }
+                    soonStatus={projectSoonStatus}
+                    expiredStatus={projectExpiredStatus}
+                    dateCompleted={data.body.completedAt}
+                    dateStart={data.startAt}
+                    dateEnd={data.endAt}
+                    done={status === "done"}
                     color="var(--text-color-2)"
-                    colorfull={ true }
-                    expiredDate={ true }
+                    colorfull={true}
+                    expiredDate={true}
                     format="MMMM dd"
-                    onComplete={ () => {
+                    onComplete={() => {
                       handleTaskExpired();
-                    } }
+                    }}
                   />
                 </div>
-              ) }
+              )}
 
-              { (status === "done" || status === "expired") && (
+              {(status === "done" || status === "expired") && (
                 <Box
                   className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                  mt={ 1 }
+                  mt={1}
                   component="p"
-                >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }pnt</Box>
-              ) }
+                >
+                  Earned{" "}
+                  {status === "done"
+                    ? HelperService.addNumberSeparator(data.points)
+                    : 0}
+                  pnt
+                </Box>
+              )}
             </Box>
           </div>
 
-          <Box
-            className={ st["left-footer"] }
-            mt={ { md: 1 } }
-          >
-            <Box
-              className={ st.progress }
-              mb={ { md: 2 } }
-            >
-              <Box
-                className="c-font-14-20 c-font-color"
-                component="p"
-                mb={ 1 }
-              >{ doneAttempts }/{ attempts } your inputs</Box>
+          <Box className={st["left-footer"]} mt={{ md: 1 }}>
+            <Box className={st.progress} mb={{ md: 2 }}>
+              <Box className="c-font-14-20 c-font-color" component="p" mb={1}>
+                {doneAttempts}/{attempts} your inputs
+              </Box>
 
               <ProgressBar
-                score={ doneAttempts }
-                goal={ attempts }
-                height={ 2 }
-                backgroundColor={ "#fff" }
+                score={doneAttempts}
+                goal={attempts}
+                height={2}
+                backgroundColor={"#fff"}
               />
             </Box>
 
@@ -416,162 +460,213 @@ export const SuggestionsMultipleTask = ({
               mb={ 1 }
             >attempts : { attempts }</Box> */}
 
-            { suggestions.length >= 1 && (
+            {suggestions.length >= 1 && (
               <Box
-                className={ st["buttons-section"] }
-                mt={ { md: "auto" } }
-                mb={ { xs: 1, md: 0 } }
+                className={st["buttons-section"]}
+                mt={{ md: "auto" }}
+                mb={{ xs: 1, md: 0 }}
               >
                 <Button
-                  className={ st["button-arrow"] }
+                  className={st["button-arrow"]}
                   style="task"
                   size="task"
-                  loading={ !isLoaded }
-                  disabled={ activeSuggesion === 0 }
-                  onClick={ () => setActiveSuggesion(activeSuggesion - 1) }
+                  loading={!isLoaded}
+                  disabled={activeSuggesion === 0}
+                  onClick={() => setActiveSuggesion(activeSuggesion - 1)}
                 >
                   <Icon
                     size="16"
                     name="arrow-straight"
-                    style={ { transform: "rotate(-90deg)" } }
+                    style={{ transform: "rotate(-90deg)" }}
                   />
                 </Button>
 
                 <Button
-                  className={ st["button-arrow"] }
+                  className={st["button-arrow"]}
                   style="task"
                   size="task"
-                  loading={ !isLoaded }
-                  disabled={ disableNextNav }
-                  onClick={ () => setActiveSuggesion(activeSuggesion + 1) }
+                  loading={!isLoaded}
+                  disabled={disableNextNav}
+                  onClick={() => setActiveSuggesion(activeSuggesion + 1)}
                 >
                   <Icon
                     size="16"
                     name="arrow-straight"
-                    style={ { transform: "rotate(90deg)" } }
+                    style={{ transform: "rotate(90deg)" }}
                   />
                 </Button>
               </Box>
-            ) }
+            )}
           </Box>
         </Box>
 
-        <section className={ classnames(st.content, "c-font-color") }>
-          { suggestions[activeSuggesion] && (
-            <Box
-              className={ st.status }
-              mb={ .5 }
-            >
-              <li className={ classnames(st["score-suggestion"], "c-font-12-12") }>Send</li>
+        <section className={classnames(st.content, "c-font-color")}>
+          {suggestions[activeSuggesion] && (
+            <Box className={st.status} mb={0.5}>
               <li
-                className={
-                  classnames({
-                    [st["score-suggestion"]]: suggestions[activeSuggesion].status === "confirmed" || suggestions[activeSuggesion].status === "rejected"
-                  }, "c-font-12-12") }>- In Review</li>
-              { suggestions[activeSuggesion].status !== "onReview" && (
-                <li className={
-                  classnames(
+                className={classnames(st["score-suggestion"], "c-font-12-12")}
+              >
+                Send
+              </li>
+              <li
+                className={classnames(
+                  {
+                    [st["score-suggestion"]]:
+                      suggestions[activeSuggesion].status === "confirmed" ||
+                      suggestions[activeSuggesion].status === "rejected",
+                  },
+                  "c-font-12-12",
+                )}
+              >
+                - In Review
+              </li>
+              {suggestions[activeSuggesion].status !== "onReview" && (
+                <li
+                  className={classnames(
                     {
-                      [st["score-suggestion"]]: suggestions[activeSuggesion].status === "confirmed",
-                      [st["score-rejected"]]: suggestions[activeSuggesion].status === "rejected",
+                      [st["score-suggestion"]]:
+                        suggestions[activeSuggesion].status === "confirmed",
+                      [st["score-rejected"]]:
+                        suggestions[activeSuggesion].status === "rejected",
                     },
-                    "c-font-12-12"
-                  ) }
-                >- { suggestions[activeSuggesion].status === "confirmed" ? "Approved" : "Not Approved" }</li>
-              ) }
+                    "c-font-12-12",
+                  )}
+                >
+                  -{" "}
+                  {suggestions[activeSuggesion].status === "confirmed"
+                    ? "Approved"
+                    : "Not Approved"}
+                </li>
+              )}
             </Box>
-          ) }
+          )}
 
-          <p className="c-font-24-29 c-fw-500">{ data.title }</p>
+          <p className="c-font-24-29 c-fw-500">{data.title}</p>
 
-          { data.body.description && (
-            <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
-          ) }
+          {data.body.description && (
+            <Markdown>{HelperService.parseMd(data.body.description)}</Markdown>
+          )}
 
-          { !suggestions[activeSuggesion] ? (
+          {!suggestions[activeSuggesion] ? (
             <>
-              { status === "active" ? (
+              {status === "active" ? (
                 <Box
                   component="form"
-                  className={ st["form-vertical"] }
-                  mt={ 1 }
+                  className={st["form-vertical"]}
+                  mt={1}
                   autoComplete="off"
-                  onSubmit={ (e: any) => {
+                  onSubmit={(e: any) => {
                     e.preventDefault();
                     formik.handleSubmit();
-                  } }
+                  }}
                 >
-                  <Box mb={ 1 }>
+                  <Box mb={1}>
                     <Input
                       className="c-full-width"
                       placeholder="Your answer"
                       name="description"
                       styles="secondary"
-                      value={ formik.values.description }
-                      error={ (formik.touched.description && Boolean(formik.errors.description)) }
-                      errortext={ formik.errors.description }
-                      onChange={ (e) => {
-                        formik.setTouched({ ...formik.touched, description: true });
+                      value={formik.values.description}
+                      error={
+                        formik.touched.description &&
+                        Boolean(formik.errors.description)
+                      }
+                      errortext={formik.errors.description}
+                      onChange={e => {
+                        formik.setTouched({
+                          ...formik.touched,
+                          description: true,
+                        });
                         formik.handleChange(e);
-                      } }
+                      }}
                     />
                   </Box>
 
-                  <Box mb={ 1 }>
+                  <Box mb={1}>
                     <Input
                       className="c-full-width"
                       placeholder="Your email"
                       name="email"
                       styles="secondary"
-                      value={ formik.values.email }
-                      error={ (formik.touched.email && Boolean(formik.errors.email)) }
-                      errortext={ formik.errors.email }
-                      onChange={ (e) => {
+                      value={formik.values.email}
+                      error={
+                        formik.touched.email && Boolean(formik.errors.email)
+                      }
+                      errortext={formik.errors.email}
+                      onChange={e => {
                         formik.setTouched({ ...formik.touched, email: true });
                         formik.handleChange(e);
-                      } }
+                      }}
                     />
                   </Box>
 
                   <Button
-                    className={ st.button }
+                    className={st.button}
                     style="task"
                     size="task"
                     type="submit"
-                    loading={ !isLoaded }
-                    disabled={ isDisabled }
+                    loading={!isLoaded}
+                    disabled={isDisabled}
                   >
                     Send answer
                   </Button>
                 </Box>
               ) : (
                 <>
-                  { (data.body.suggestionDescription || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { status === "expired" ? "-" : data.body.suggestionDescription }</p> }
+                  {(data.body.suggestionDescription ||
+                    status === "expired") && (
+                    <p className="c-font-14-18 c-fw-700 c-font-color">
+                      Answer:{" "}
+                      {status === "expired"
+                        ? "-"
+                        : data.body.suggestionDescription}
+                    </p>
+                  )}
 
-                  { (data.body.email || status === "expired") && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : data.body.email }</p> }
+                  {(data.body.email || status === "expired") && (
+                    <p className="c-font-14-18 c-fw-700 c-font-color">
+                      Email: {status === "expired" ? "-" : data.body.email}
+                    </p>
+                  )}
                 </>
-              ) }
+              )}
             </>
           ) : (
-            <Box mt={ .4 }>
-              { suggestions[activeSuggesion].description && <p className="c-font-14-18 c-fw-700 c-font-color">Answer: { status === "expired" ? "-" : suggestions[activeSuggesion].description }</p> }
+            <Box mt={0.4}>
+              {suggestions[activeSuggesion].description && (
+                <p className="c-font-14-18 c-fw-700 c-font-color">
+                  Answer:{" "}
+                  {status === "expired"
+                    ? "-"
+                    : suggestions[activeSuggesion].description}
+                </p>
+              )}
 
-              { suggestions[activeSuggesion].email && <p className="c-font-14-18 c-fw-700 c-font-color">Email: { status === "expired" ? "-" : suggestions[activeSuggesion].email }</p> }
+              {suggestions[activeSuggesion].email && (
+                <p className="c-font-14-18 c-fw-700 c-font-color">
+                  Email:{" "}
+                  {status === "expired"
+                    ? "-"
+                    : suggestions[activeSuggesion].email}
+                </p>
+              )}
             </Box>
-          ) }
+          )}
         </section>
 
-        { (!isLoaded || doneMessage) && (
-          <section className={ classnames(st.loader, st["score-suggestion"]) }>
+        {(!isLoaded || doneMessage) && (
+          <section className={classnames(st.loader, st["score-suggestion"])}>
             <CircularProgress color="inherit" />
 
-            <Box
-              className="c-font-16-22 c-font-color"
-              component="p"
-              ml={ 1 }
-            >{ doneMessage ? "Congratulations, you’ve completed all inputs!" : `You sent ${ doneAttempts + 1 } input out of ${ attempts } available` }</Box>
+            <Box className="c-font-16-22 c-font-color" component="p" ml={1}>
+              {doneMessage
+                ? "Congratulations, you’ve completed all inputs!"
+                : `You sent ${
+                    doneAttempts + 1
+                  } input out of ${attempts} available`}
+            </Box>
           </section>
-        ) }
+        )}
       </section>
     </Tooltip>
   );

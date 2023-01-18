@@ -11,26 +11,27 @@ export const ApplySection = () => {
   const theme = useContextSelector(AppContext, state => state.theme);
 
   return (
-    <Box
-      className={ classnames(st.wrapper, "c-wrap") }
-      component="section"
-    >
-      <div className={ st.content }>
+    <Box className={classnames(st.wrapper, "c-wrap")} component="section">
+      <div className={st.content}>
         <Box
           className="c-font-20-24 c-sm-font-32-38 c-md-font-48-56 c-font-color"
           component="h1"
-          sx={ { fontWeight: 500 } }
+          sx={{ fontWeight: 500 }}
         >
           Have a great project?
         </Box>
 
         <Box
-          className={ classnames(st.text, "c-font-14-19 c-sm-font-16-22 c-md-font-20-28  c-font-color") }
+          className={classnames(
+            st.text,
+            "c-font-14-19 c-sm-font-16-22 c-md-font-20-28  c-font-color",
+          )}
           component="p"
-          mt={ 2 }
-          mb={ { xs: 2.5 } }
+          mt={2}
+          mb={{ xs: 2.5 }}
         >
-          AlphaGuilty is a community governed launchpad to help you launch your projects in a way that is fair for all.
+          AlphaGuilty is a community governed launchpad to help you launch your
+          projects in a way that is fair for all.
         </Box>
 
         <Button
@@ -38,11 +39,12 @@ export const ApplySection = () => {
           style="secondary"
           href="https://go.alphaguilty.io/getintouch"
           target="_blank"
-        >Get in Touch</Button>
+        >
+          Get in Touch
+        </Button>
       </div>
 
-      { theme === "dark" && <Decor icon /> }
+      {theme === "dark" && <Decor icon />}
     </Box>
   );
 };
-

@@ -8,19 +8,22 @@ import { Referral } from "./components/referral";
 import { Accounts } from "./components/accounts";
 
 export const PersonalInfo = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   return (
     <>
-      <Box mb={ 3 }>
+      <Box mb={3}>
         <Username />
       </Box>
 
-      { accountInfo?.newInvestor && (
-        <Box mb={ 3 }>
+      {accountInfo?.newInvestor && (
+        <Box mb={3}>
           <Referral />
         </Box>
-      ) }
+      )}
 
       <Accounts />
     </>

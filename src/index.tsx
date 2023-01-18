@@ -36,8 +36,11 @@ const theme = createTheme({
   },
 });
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
-  if(process && process.env && process.env.REACT_APP_GTM) {
+if (
+  process.env.REACT_APP_ENVIRONMENT === "prod" ||
+  process.env.REACT_APP_ENVIRONMENT === "stage"
+) {
+  if (process && process.env && process.env.REACT_APP_GTM) {
     const gtmId = process.env.REACT_APP_GTM || "";
 
     TagManager.initialize({ gtmId });
@@ -45,18 +48,18 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRO
 }
 
 if (process.env.REACT_APP_ENVIRONMENT === "prod") {
-  if(process && process.env && process.env.REACT_APP_GTAG) {
+  if (process && process.env && process.env.REACT_APP_GTAG) {
     install(process.env.REACT_APP_GTAG);
   }
 
-  if(process && process.env && process.env.REACT_APP_HJID) {
+  if (process && process.env && process.env.REACT_APP_HJID) {
     const hjid = +process.env.REACT_APP_HJID;
 
     hotjar.initialize(hjid, hjid);
     LoggerService.log("GTM and Hotjar are initialised");
   }
 
-  if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
+  if (process && process.env && process.env.REACT_APP_SENTRY_DNS) {
     Sentry.init({
       dsn: process.env.REACT_APP_SENTRY_DNS,
       integrations: [new BrowserTracing()],
@@ -76,14 +79,14 @@ root.render(
   <WagmiProvider>
     <AppProvider>
       <AnalyticsProvider>
-        <ThemeProvider theme={ theme }>
+        <ThemeProvider theme={theme}>
           <BrowserRouter>
-            <App/>
+            <App />
           </BrowserRouter>
         </ThemeProvider>
       </AnalyticsProvider>
     </AppProvider>
-  </WagmiProvider>
+  </WagmiProvider>,
 );
 
 // If you want to start measuring performance in your app, pass a function

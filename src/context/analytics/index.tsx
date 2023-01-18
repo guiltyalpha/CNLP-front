@@ -11,17 +11,20 @@ import { analyticService } from "@api";
 export const AnalyticsContext = createContext<Partial<IAnalyticsContext>>({});
 
 export interface IAnalyticsContext {
-  isAnalyticsDataLoaded: boolean
-  userData: Partial<IAnalyticsData> | null
-  sendAnalyticsData: (data: IAnalyticsData) => void
-  getUserData: () => Promise<any>
+  isAnalyticsDataLoaded: boolean;
+  userData: Partial<IAnalyticsData> | null;
+  sendAnalyticsData: (data: IAnalyticsData) => void;
+  getUserData: () => Promise<any>;
 }
 
 export const AnalyticsProvider = ({ children }: any) => {
   const [cookies, setCookie] = useCookies(["userIp", "userCountry", "_ga"]);
 
-  const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] = useState<boolean>(false);
-  const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(null);
+  const [isAnalyticsDataLoaded, setIsAnalyticsDataLoaded] =
+    useState<boolean>(false);
+  const [userData, setUserData] = useState<Partial<IAnalyticsData> | null>(
+    null,
+  );
 
   const sendAnalyticsData = async (data: IAnalyticsData) => {
     try {
@@ -36,15 +39,19 @@ export const AnalyticsProvider = ({ children }: any) => {
     let userCountry: any = cookies.userCountry;
 
     try {
-      if(!ipAddress) {
+      if (!ipAddress) {
         const locationData = await fetch("https://api.country.is");
         const res = await locationData.json();
 
         ipAddress = res.ip;
         userCountry = res?.country;
 
-        setCookie("userIp", ipAddress, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
-        setCookie("userCountry", userCountry, { expires: DateTime.now().plus({ minutes: 1440 }).toJSDate() });
+        setCookie("userIp", ipAddress, {
+          expires: DateTime.now().plus({ minutes: 1440 }).toJSDate(),
+        });
+        setCookie("userCountry", userCountry, {
+          expires: DateTime.now().plus({ minutes: 1440 }).toJSDate(),
+        });
       }
 
       const lang = window?.navigator?.language || undefined;
@@ -55,7 +62,7 @@ export const AnalyticsProvider = ({ children }: any) => {
       const fromAddress = document.referrer || "direct";
       const previousPage = undefined;
 
-      if(!cookieAG) {
+      if (!cookieAG) {
         const userId = uuidv4();
         localStorage.setItem("cookie-AG", userId);
 
@@ -93,8 +100,8 @@ export const AnalyticsProvider = ({ children }: any) => {
   };
 
   return (
-    <AnalyticsContext.Provider value={ value }>
-      { children }
+    <AnalyticsContext.Provider value={value}>
+      {children}
     </AnalyticsContext.Provider>
   );
 };

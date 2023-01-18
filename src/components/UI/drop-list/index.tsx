@@ -5,7 +5,7 @@ import {
   FormControl,
   Select,
   SelectChangeEvent,
-  ThemeProvider
+  ThemeProvider,
 } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 
@@ -95,10 +95,12 @@ export const DropList = ({
   }, [selectedValue]);
 
   return (
-    <ThemeProvider theme={ theme }>
-      <div className={ className }>
-        <FormControl sx={ { minWidth: 240 } } size="small">
-          { placeholder && <InputLabel id={ placeholder }>{ placeholder }</InputLabel> }
+    <ThemeProvider theme={theme}>
+      <div className={className}>
+        <FormControl sx={{ minWidth: 240 }} size="small">
+          {placeholder && (
+            <InputLabel id={placeholder}>{placeholder}</InputLabel>
+          )}
 
           <Select
             style={{ borderRadius: 0 }}
@@ -106,30 +108,30 @@ export const DropList = ({
             label={placeholder}
             onChange={handleChange}
           >
-            {
-              items.map(({ name, value, img }: IDropListItem, index) => (
-                <MenuItem value={ value } key={ index }>
-                  <div className="c-flex-between c-flex-grow">
-                    <div>
-                      { !!img &&
-                        <img
-                          className="c-vertical-middle lazyload"
-                          src={ img }
-                          alt="network icon"
-                          style={ { maxHeight: "20px", maxWidth: "20px", marginRight: "8px" } }
-                        />
-                      }
+            {items.map(({ name, value, img }: IDropListItem, index) => (
+              <MenuItem value={value} key={index}>
+                <div className="c-flex-between c-flex-grow">
+                  <div>
+                    {!!img && (
+                      <img
+                        className="c-vertical-middle lazyload"
+                        src={img}
+                        alt="network icon"
+                        style={{
+                          maxHeight: "20px",
+                          maxWidth: "20px",
+                          marginRight: "8px",
+                        }}
+                      />
+                    )}
 
-                      <span className="c-vertical-middle">{name}</span>
-                    </div>
-
-                    { value === selected &&
-                      <Icon name="check-mark" />
-                    }
+                    <span className="c-vertical-middle">{name}</span>
                   </div>
-                </MenuItem>
-              ))
-            }
+
+                  {value === selected && <Icon name="check-mark" />}
+                </div>
+              </MenuItem>
+            ))}
           </Select>
         </FormControl>
       </div>

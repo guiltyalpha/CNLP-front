@@ -9,16 +9,16 @@ import { Skeleton } from "./components/skeleton";
 import st from "./card.module.css";
 
 type Props = {
-  imgUrl?: string
-  imgAlt?: string
-  status?: EProjectStatus | null
-  title?: string
-  info?: ReactElement
-  children?: ReactElement
-  loaded?: boolean
-  network?: INetwork | null
-  isNFT?: boolean
-}
+  imgUrl?: string;
+  imgAlt?: string;
+  status?: EProjectStatus | null;
+  title?: string;
+  info?: ReactElement;
+  children?: ReactElement;
+  loaded?: boolean;
+  network?: INetwork | null;
+  isNFT?: boolean;
+};
 
 export const Card = ({
   imgUrl,
@@ -32,62 +32,57 @@ export const Card = ({
   isNFT,
 }: Props) => {
   return (
-    <div className={ classnames(st.card, { [st.loader]: !loaded }) }>
-      { loaded && (
-        <div className={ st["img-wrapper"] }>
-          { status && (
-            <Status status={ status }/>
-          ) }
+    <div className={classnames(st.card, { [st.loader]: !loaded })}>
+      {loaded && (
+        <div className={st["img-wrapper"]}>
+          {status && <Status status={status} />}
 
-          { (imgUrl || imgUrl === "") && (
-            <Image src={ imgUrl } alt={ imgAlt }/>
-          ) }
+          {(imgUrl || imgUrl === "") && <Image src={imgUrl} alt={imgAlt} />}
         </div>
-      ) }
+      )}
 
-      { loaded && (
-        <div className={ st.info }>
-          <div className={ st.header }>
-            { isNFT !== undefined && (
+      {loaded && (
+        <div className={st.info}>
+          <div className={st.header}>
+            {isNFT !== undefined && (
               <p className="c-fw-500 c-font-12-24 c-uppercase c-font-color-3">
-                { isNFT ? "NFT sale" : "Token sale" }
+                {isNFT ? "NFT sale" : "Token sale"}
               </p>
-            ) }
+            )}
 
-            { title && (
-              <p className={ classnames( st.title, "c-font-bold c-font-20-24 c-font-color") }>{ title }</p>
-            ) }
+            {title && (
+              <p
+                className={classnames(
+                  st.title,
+                  "c-font-bold c-font-20-24 c-font-color",
+                )}
+              >
+                {title}
+              </p>
+            )}
 
-            { !!network && network.icon && (
-              <div className={ st.network }>
+            {!!network && network.icon && (
+              <div className={st.network}>
                 <img
                   className="c-vertical-middle lazyload"
-                  src={ network.icon }
+                  src={network.icon}
                   alt="network"
                 />
               </div>
-            ) }
+            )}
           </div>
 
-          { children && (
-            <>
-              { children }
-            </>
-          ) }
+          {children && <>{children}</>}
 
-          { info && loaded && (
-            <>
-              { info }
-            </>
-          ) }
+          {info && loaded && <>{info}</>}
         </div>
-      ) }
+      )}
 
-      { !loaded && <Skeleton /> }
+      {!loaded && <Skeleton />}
     </div>
   );
 };
 
 Card.defaultProps = {
-  loaded: true
+  loaded: true,
 };

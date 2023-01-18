@@ -12,22 +12,37 @@ import st from "./header.module.css";
 export const Header = () => {
   const location = useLocation();
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
   const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
-  const isAccountMenuOpen = useContextSelector(AppContext, state => state.isAccountMenuOpen);
-  const setIsMenuOpen = useContextSelector(AppContext, state => state.setIsMenuOpen);
-  const setIsAccountMenuOpen = useContextSelector(AppContext, state => state.setIsAccountMenuOpen);
+  const isAccountMenuOpen = useContextSelector(
+    AppContext,
+    state => state.isAccountMenuOpen,
+  );
+  const setIsMenuOpen = useContextSelector(
+    AppContext,
+    state => state.setIsMenuOpen,
+  );
+  const setIsAccountMenuOpen = useContextSelector(
+    AppContext,
+    state => state.setIsAccountMenuOpen,
+  );
 
   return (
-    <header className={ st.header }>
-      { accountInfo?.connected && (
-        <Box className={ st["account-wrapper"] } mr="auto">
+    <header className={st.header}>
+      {accountInfo?.connected && (
+        <Box className={st["account-wrapper"]} mr="auto">
           <Button
-            className={ classnames( st.account, { [st.image]: accountInfo.image, [st.svg]: !accountInfo.image }) }
+            className={classnames(st.account, {
+              [st.image]: accountInfo.image,
+              [st.svg]: !accountInfo.image,
+            })}
             style="icon"
             size="small"
-            onClick={ () => {
-              if(!setIsAccountMenuOpen || !setIsMenuOpen) {
+            onClick={() => {
+              if (!setIsAccountMenuOpen || !setIsMenuOpen) {
                 return;
               }
 
@@ -35,88 +50,74 @@ export const Header = () => {
               setIsAccountMenuOpen(!isAccountMenuOpen);
             }}
           >
-            { accountInfo.image ? (
-              <Image src={ accountInfo.image } alt={ accountInfo.username } size="10"/>
-            ) : (
-              <Icon
-                name="account-user"
-                size="24"
+            {accountInfo.image ? (
+              <Image
+                src={accountInfo.image}
+                alt={accountInfo.username}
+                size="10"
               />
-            ) }
+            ) : (
+              <Icon name="account-user" size="24" />
+            )}
           </Button>
         </Box>
-      ) }
+      )}
 
       <Link
-        className={ classnames(st.logo, { [st.acc]: accountInfo?.connected }) }
+        className={classnames(st.logo, { [st.acc]: accountInfo?.connected })}
         to="/"
-        onClick={ () => {
-          if(location.pathname === "/") {
+        onClick={() => {
+          if (location.pathname === "/") {
             window.location.reload();
           }
-        } }
+        }}
       >
-        <Icon
-          name="logo"
-          height="32"
-          width="187"
-        />
+        <Icon name="logo" height="32" width="187" />
       </Link>
 
-      { !location.pathname.includes("whitelisting") && (
+      {!location.pathname.includes("whitelisting") && (
         <Button
-          className={ st.menu } sx={ { ml: "auto" } }
+          className={st.menu}
+          sx={{ ml: "auto" }}
           style="icon"
           size="small"
-          onClick={ () => {
-            if(!setIsMenuOpen || !setIsAccountMenuOpen) {
+          onClick={() => {
+            if (!setIsMenuOpen || !setIsAccountMenuOpen) {
               return;
             }
 
-            if(isMenuOpen || isAccountMenuOpen) {
+            if (isMenuOpen || isAccountMenuOpen) {
               setIsMenuOpen(false);
               setIsAccountMenuOpen(false);
             }
 
-            if(!isMenuOpen && !isAccountMenuOpen) {
+            if (!isMenuOpen && !isAccountMenuOpen) {
               setIsMenuOpen(true);
             }
-          } }
+          }}
         >
           <Icon
-            name={ isMenuOpen || isAccountMenuOpen ? "menu-close" : "menu-open" }
+            name={isMenuOpen || isAccountMenuOpen ? "menu-close" : "menu-open"}
             height="24"
             width="24"
           />
         </Button>
-      ) }
+      )}
 
       <>
-        <Box className={ st.wallet } sx={ { ml: "auto" } }>
-          <Button
-            style="checked"
-            size="small"
-            target="_self"
-            href="/quest"
-          >
-            <Box sx={ { display: "flex", alignItems: "center" } }>
-              <Icon
-                name="menu-loyalty"
-                width="18"
-                height="18"
-              />
+        <Box className={st.wallet} sx={{ ml: "auto" }}>
+          <Button style="checked" size="small" target="_self" href="/quest">
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <Icon name="menu-loyalty" width="18" height="18" />
 
-              <Box
-                component="span"
-                sx={ { ml: 1 } }
-              >
+              <Box component="span" sx={{ ml: 1 }}>
                 AlphaQuest
               </Box>
             </Box>
           </Button>
         </Box>
 
-        <Box className={ st.wallet } sx={ { ml: 1.5 } }>
+        <Box className={st.wallet} sx={{ ml: 1.5 }}>
           <Account />
         </Box>
       </>

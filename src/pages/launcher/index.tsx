@@ -19,7 +19,10 @@ export const Launcher = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -30,7 +33,7 @@ export const Launcher = () => {
   const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
 
   const getProjects = async () => {
-    if(!networks) {
+    if (!networks) {
       return;
     }
 
@@ -38,7 +41,7 @@ export const Launcher = () => {
       return {
         id: i + 7,
         title: network.name,
-        status: false
+        status: false,
       };
     });
 
@@ -55,7 +58,7 @@ export const Launcher = () => {
           {
             id: 2,
             title: "NFT sale",
-            status: false
+            status: false,
           },
         ],
       },
@@ -66,29 +69,29 @@ export const Launcher = () => {
           {
             id: 3,
             title: "Sale",
-            status: false
+            status: false,
           },
           {
             id: 4,
             title: "Ended",
-            status: false
+            status: false,
           },
           {
             id: 5,
             title: "Whitelisting Open",
-            status: false
+            status: false,
           },
           {
             id: 6,
             title: "Whitelisting Closed",
-            status: false
+            status: false,
           },
         ],
       },
       {
         id: 3,
         title: "Network",
-        items: networksList
+        items: networksList,
       },
     ];
 
@@ -96,7 +99,10 @@ export const Launcher = () => {
 
     try {
       const { data: allProjects } = await homeService.getHomeProjectsData();
-      const groupedProjects = HelperService.groupProjects(allProjects, networks);
+      const groupedProjects = HelperService.groupProjects(
+        allProjects,
+        networks,
+      );
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 
       if (componentMounted.current) {
@@ -106,7 +112,10 @@ export const Launcher = () => {
         setIsLoaded(true);
       }
     } catch (err: any) {
-      LoggerService.error("Error during getting projects on launcher page", err);
+      LoggerService.error(
+        "Error during getting projects on launcher page",
+        err,
+      );
     } finally {
       setIsLoaded(true);
     }
@@ -115,9 +124,9 @@ export const Launcher = () => {
   const activeFilters = useMemo(() => {
     const activeFilterItem: IFilterItem[] = [];
 
-    filtersData.forEach((filter) => {
+    filtersData.forEach(filter => {
       filter.items.forEach((item: IFilterItem) => {
-        if(item.status) {
+        if (item.status) {
           activeFilterItem.push({ ...item, category: filter.title });
         }
       });
@@ -128,9 +137,9 @@ export const Launcher = () => {
 
   const filters = useMemo(() => {
     const selectedFilters: {
-      category: string[]
-      status: string[]
-      network: string[]
+      category: string[];
+      status: string[];
+      network: string[];
     } = {
       category: [],
       status: [],
@@ -138,15 +147,15 @@ export const Launcher = () => {
     };
 
     activeFilters.forEach(filterItem => {
-      if(filterItem.category === "Category") {
+      if (filterItem.category === "Category") {
         selectedFilters.category.push(filterItem.title);
       }
 
-      if(filterItem.category === "Status") {
+      if (filterItem.category === "Status") {
         selectedFilters.status.push(filterItem.title);
       }
 
-      if(filterItem.category === "Network") {
+      if (filterItem.category === "Network") {
         selectedFilters.network.push(filterItem.title);
       }
     });
@@ -164,19 +173,25 @@ export const Launcher = () => {
       let includeStatus = true;
       let includeNetwork = true;
 
-      if(filters.category.length > 0) {
-        includeCategory = HelperService.ifInclude(filters.category, projectCategory);
+      if (filters.category.length > 0) {
+        includeCategory = HelperService.ifInclude(
+          filters.category,
+          projectCategory,
+        );
       }
 
-      if(filters.status.length > 0 && project.status) {
+      if (filters.status.length > 0 && project.status) {
         includeStatus = HelperService.ifInclude(filters.status, project.status);
       }
 
-      if(filters.network.length > 0) {
-        includeNetwork = HelperService.ifInclude(filters.network, project.network.networkName);
+      if (filters.network.length > 0) {
+        includeNetwork = HelperService.ifInclude(
+          filters.network,
+          project.network.networkName,
+        );
       }
 
-      if(includeCategory && includeStatus && includeNetwork) {
+      if (includeCategory && includeStatus && includeNetwork) {
         items.push(project);
       }
     });
@@ -185,7 +200,11 @@ export const Launcher = () => {
   };
 
   const liveFilteredProjects = useMemo(() => {
-    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
+    if (
+      filters.category.length === 0 &&
+      filters.status.length === 0 &&
+      filters.network.length === 0
+    ) {
       return liveProjects;
     }
 
@@ -195,7 +214,11 @@ export const Launcher = () => {
   }, [liveProjects, filters, activeFilters]);
 
   const upcomingFilteredProjects = useMemo(() => {
-    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
+    if (
+      filters.category.length === 0 &&
+      filters.status.length === 0 &&
+      filters.network.length === 0
+    ) {
       return upcomingProjects;
     }
 
@@ -205,7 +228,11 @@ export const Launcher = () => {
   }, [upcomingProjects, filters, activeFilters]);
 
   const previousFilteredProjects = useMemo(() => {
-    if(filters.category.length === 0 && filters.status.length === 0 && filters.network.length === 0) {
+    if (
+      filters.category.length === 0 &&
+      filters.status.length === 0 &&
+      filters.network.length === 0
+    ) {
       return previousProjects;
     }
 
@@ -220,7 +247,7 @@ export const Launcher = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -231,61 +258,57 @@ export const Launcher = () => {
       <Helmet>
         <title>Launcher</title>
       </Helmet>
-
-      { isLoaded ? (
+      {isLoaded ? (
         <Box
           className="c-wrap"
           component="section"
-          mt={ { xs: 3, sm: 5 } }
-          sx={ { flex: 1 } }
+          mt={{ xs: 3, sm: 5 }}
+          sx={{ flex: 1 }}
         >
-          <Box
-            className={ st.header }
-            mb={ { xs: 3, sm: 5 } }
-          >
+          <Box className={st.header} mb={{ xs: 3, sm: 5 }}>
             <Box
               component="h3"
               className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
-              mb={ 3 }
-            >Launcher</Box>
+              mb={3}
+            >
+              Launcher
+            </Box>
 
             <Filter
-              activeFilters={ activeFilters }
-              filtersData={ filtersData }
-              setFiltersData={ setFiltersData }
+              activeFilters={activeFilters}
+              filtersData={filtersData}
+              setFiltersData={setFiltersData}
             />
           </Box>
 
-          { liveFilteredProjects.length > 0 && (
-            <Box mb={ { xs: 5, sm: 7.5 } }>
-              <ProjectGrid
-                title="Live"
-                projects={ liveFilteredProjects }
-              />
+          {liveFilteredProjects.length > 0 && (
+            <Box mb={{ xs: 5, sm: 7.5 }}>
+              <ProjectGrid title="Live" projects={liveFilteredProjects} />
             </Box>
-          ) }
+          )}
 
-          { upcomingFilteredProjects.length > 0 && (
-            <Box mb={ { xs: 5, sm: 7.5 } }>
+          {upcomingFilteredProjects.length > 0 && (
+            <Box mb={{ xs: 5, sm: 7.5 }}>
               <ProjectGrid
                 title="Upcoming projects"
-                projects={ upcomingFilteredProjects }
+                projects={upcomingFilteredProjects}
               />
             </Box>
-          ) }
+          )}
 
-          { previousFilteredProjects.length > 0 && (
-            <Box mb={ { xs: 5, sm: 7.5 } }>
+          {previousFilteredProjects.length > 0 && (
+            <Box mb={{ xs: 5, sm: 7.5 }}>
               <ProjectGrid
                 title="Previous projects"
-                projects={ previousFilteredProjects }
+                projects={previousFilteredProjects}
               />
             </Box>
-          ) }
+          )}
         </Box>
       ) : (
         <Loader />
-      ) };
+      )}
+      ;
     </div>
   );
 };

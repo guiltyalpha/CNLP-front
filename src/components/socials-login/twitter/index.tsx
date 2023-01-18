@@ -6,14 +6,14 @@ import { LoggerService } from "@services";
 import { accountService } from "@api";
 
 type Props = {
-  className?: string
-  text?: string
-  handleData: any
-  isSocialLoaded?: boolean,
-  iconSize?: string
-  clickInitFn?: any
-  type?: "auth" | "task"
-}
+  className?: string;
+  text?: string;
+  handleData: any;
+  isSocialLoaded?: boolean;
+  iconSize?: string;
+  clickInitFn?: any;
+  type?: "auth" | "task";
+};
 
 export const TwitterLogin = ({
   className,
@@ -31,7 +31,7 @@ export const TwitterLogin = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const onMessage = function (event: any) {
-    if(event.data.target === "auth_result") {
+    if (event.data.target === "auth_result") {
       popupLocation.current = event.data.location;
     }
   };
@@ -45,11 +45,11 @@ export const TwitterLogin = ({
   };
 
   const onAuthDone = function (authData: any) {
-    if(authData.error) {
+    if (authData.error) {
       handleData(authData);
     }
 
-    if(authData.oauthVerifier) {
+    if (authData.oauthVerifier) {
       handleData(authData);
     }
 
@@ -57,15 +57,16 @@ export const TwitterLogin = ({
 
     setIsLoaded(true);
 
-    if(popup.current) {
+    if (popup.current) {
       popup.current.close();
     }
   };
 
   const getAuthData = () => {
-    if(popup.current && popupLocation.current) {
-      const params = (new URL(popupLocation.current)).searchParams;
-      const oauthVerifier = params.get("oauth_verifier") || params.get("oauth_token");
+    if (popup.current && popupLocation.current) {
+      const params = new URL(popupLocation.current).searchParams;
+      const oauthVerifier =
+        params.get("oauth_verifier") || params.get("oauth_token");
       onAuthDone({
         oauthVerifier: oauthVerifier,
         ...socialData.current,
@@ -74,13 +75,13 @@ export const TwitterLogin = ({
       return;
     }
 
-    if(popup.current && popup.current.closed) {
+    if (popup.current && popup.current.closed) {
       onAuthDone({ error: "Not_authorized" });
     }
   };
 
   const connectTwitter = async () => {
-    if(clickInitFn) {
+    if (clickInitFn) {
       clickInitFn();
     }
 
@@ -89,14 +90,17 @@ export const TwitterLogin = ({
     popup.current = window.open("", "twitter_oauth", "height=700,width=500");
 
     try {
-      const { data: twitterData } = type === "auth" ? await accountService.getSocialEntry("twitter") : await accountService.twitterLogin();
+      const { data: twitterData } =
+        type === "auth"
+          ? await accountService.getSocialEntry("twitter")
+          : await accountService.twitterLogin();
       const popup_url = twitterData.authorizationUrl;
       socialData.current = {
         oauthRequestToken: twitterData.oauthRequestToken,
         oauthRequestTokenSecret: twitterData.oauthRequestTokenSecret,
       };
 
-      if(popup.current) {
+      if (popup.current) {
         popup.current.location = popup_url;
 
         window.addEventListener("message", onMessage);
@@ -115,19 +119,21 @@ export const TwitterLogin = ({
         style="task"
         size="task"
         type="button"
-        className={ className }
-        loading={ !isLoaded || !isSocialLoaded }
-        disabled={ !isLoaded || !isSocialLoaded }
-        onClick={ connectTwitter }
+        className={className}
+        loading={!isLoaded || !isSocialLoaded}
+        disabled={!isLoaded || !isSocialLoaded}
+        onClick={connectTwitter}
       >
         <>
           <Icon
-            style={ { color: "var(--tasks-twitter-icon-color)" } }
+            style={{ color: "var(--tasks-twitter-icon-color)" }}
             name="twitter"
-            size={ iconSize }
+            size={iconSize}
           />
 
-          <Box component="span" ml={ 1 }>{ text }</Box>
+          <Box component="span" ml={1}>
+            {text}
+          </Box>
         </>
       </Button>
     </>

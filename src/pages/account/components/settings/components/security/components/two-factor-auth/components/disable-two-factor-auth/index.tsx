@@ -5,9 +5,11 @@ import { TwoFactorFirstStep } from "./components/first-step";
 import { TwoFactorSecondStep } from "./components/second-step";
 
 type Props = {
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
-}
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setActiveFlow: React.Dispatch<
+    React.SetStateAction<"Change number" | "Remove 2fa" | null>
+  >;
+};
 
 export const DisableTwoFactorAuth = ({
   setIsReqError,
@@ -18,29 +20,27 @@ export const DisableTwoFactorAuth = ({
 
   return (
     <>
-      <Box
-        className="c-font-20-24 c-fw-500 c-font-color"
-        component="p"
-        mb={ 3 }
-      >Disable two-factor authentication</Box>
+      <Box className="c-font-20-24 c-fw-500 c-font-color" component="p" mb={3}>
+        Disable two-factor authentication
+      </Box>
 
-      { currentStep === "first" && (
+      {currentStep === "first" && (
         <TwoFactorFirstStep
-          setIsReqError={ setIsReqError }
-          setActiveFlow={ setActiveFlow }
-          setCurrentStep={ setCurrentStep }
-          setCurrentDate={ setCurrentDate }
+          setIsReqError={setIsReqError}
+          setActiveFlow={setActiveFlow}
+          setCurrentStep={setCurrentStep}
+          setCurrentDate={setCurrentDate}
         />
-      ) }
+      )}
 
-      { currentStep === "second" && (
+      {currentStep === "second" && (
         <TwoFactorSecondStep
-          currentDate={ currentDate }
-          setIsReqError={ setIsReqError }
-          setCurrentStep={ setCurrentStep }
-          setCurrentDate={ setCurrentDate }
+          currentDate={currentDate}
+          setIsReqError={setIsReqError}
+          setCurrentStep={setCurrentStep}
+          setCurrentDate={setCurrentDate}
         />
-      ) }
+      )}
     </>
   );
 };

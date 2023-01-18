@@ -6,7 +6,7 @@ import { VerificationInfo } from "./components/verification-info";
 export const Security = () => {
   return (
     <>
-      <Box mb={ 3 }>
+      <Box mb={3}>
         <TwoFactorAuth />
       </Box>
 

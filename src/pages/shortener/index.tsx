@@ -12,7 +12,7 @@ export const Shortener = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   const getShortenerInfo = async () => {
-    if(!param) {
+    if (!param) {
       return;
     }
 
@@ -20,8 +20,8 @@ export const Shortener = () => {
       const regex = new RegExp(/^https?:\/\//m);
       const { data } = await shortenerService.getShortenerData(param);
 
-      if(data && data.redirectUrl && regex.test(`${ data.redirectUrl }`)) {
-        window.location.replace(`${ data.redirectUrl }`);
+      if (data && data.redirectUrl && regex.test(`${data.redirectUrl}`)) {
+        window.location.replace(`${data.redirectUrl}`);
       } else {
         if (componentMounted.current) {
           setRedirectUrl("404");
@@ -48,7 +48,7 @@ export const Shortener = () => {
 
   return (
     <>
-      { !isLoaded ? <Loader /> : ( redirectUrl === "404" && <Navigate to="/404" />) }
+      {!isLoaded ? <Loader /> : redirectUrl === "404" && <Navigate to="/404" />}
     </>
   );
 };

@@ -10,10 +10,13 @@ import { IALoyaltyProjects } from "@models";
 import st from "./alphaloyalty-income.module.css";
 
 export const AlphaLoyaltyIncome = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const alphaLoyalty: number = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty) {
+    if (accountInfo?.referralInfo?.alphaLoyaltyIncome.alphaLoyalty) {
       return accountInfo.referralInfo.alphaLoyaltyIncome.alphaLoyalty;
     }
 
@@ -21,7 +24,7 @@ export const AlphaLoyaltyIncome = () => {
   }, [accountInfo]);
 
   const totalProjects: number = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects) {
+    if (accountInfo?.referralInfo?.alphaLoyaltyIncome.totalProjects) {
       return accountInfo.referralInfo.alphaLoyaltyIncome.totalProjects;
     }
 
@@ -29,7 +32,7 @@ export const AlphaLoyaltyIncome = () => {
   }, [accountInfo]);
 
   const totalTasks: number = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks) {
+    if (accountInfo?.referralInfo?.alphaLoyaltyIncome.totalTasks) {
       return accountInfo.referralInfo.alphaLoyaltyIncome.totalTasks;
     }
 
@@ -37,7 +40,7 @@ export const AlphaLoyaltyIncome = () => {
   }, [accountInfo]);
 
   const loyaltyProjects: IALoyaltyProjects[] = useMemo(() => {
-    if(accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects) {
+    if (accountInfo?.referralInfo?.alphaLoyaltyIncome.loyaltyProjects) {
       return accountInfo.referralInfo.alphaLoyaltyIncome.loyaltyProjects;
     }
 
@@ -45,64 +48,68 @@ export const AlphaLoyaltyIncome = () => {
   }, [accountInfo]);
 
   return (
-    <section className={ st.content }>
-      <Box
-        component="header"
-        className={ st.header }
-        mb={ 1.5 }
-      >
+    <section className={st.content}>
+      <Box component="header" className={st.header} mb={1.5}>
         <p className="c-font-14-20 c-font-color">AlphaLoyalty Income</p>
 
-        <Link
-          to="/quest"
-          className={ classnames(st.link, "c-font-14-20") }
-        >All projects</Link>
+        <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+          All projects
+        </Link>
       </Box>
 
-      <Box className={ st.cont }>
-        <p className="c-font-grad c-font-32-36 c-inline-block">{ alphaLoyalty }AL</p>
+      <Box className={st.cont}>
+        <p className="c-font-grad c-font-32-36 c-inline-block">
+          {alphaLoyalty}AL
+        </p>
 
-        { totalProjects === 0 ? (
+        {totalProjects === 0 ? (
           <p className="c-font-14-20 c-font-color">You haven't started yet</p>
         ) : (
-          <p className="c-font-14-20 c-font-color">You did { totalTasks } Tasks in { totalProjects } Projects</p>
-        ) }
+          <p className="c-font-14-20 c-font-color">
+            You did {totalTasks} Tasks in {totalProjects} Projects
+          </p>
+        )}
 
-        { loyaltyProjects.length > 0 ? (
+        {loyaltyProjects.length > 0 ? (
           <>
             <Box
               component="p"
               className="c-font-14-20 c-font-color-3"
-              mt={ 2 }
-              mb={ 1 }
+              mt={2}
+              mb={1}
             >
               Top 3 projects
             </Box>
 
-            <Box className={ st.info }>
-              { loyaltyProjects.map((project: IALoyaltyProjects) => (
+            <Box className={st.info}>
+              {loyaltyProjects.map((project: IALoyaltyProjects) => (
                 <Box
-                  className={ st["info-item"] }
-                  key={ project.loyaltyProjectsName }
+                  className={st["info-item"]}
+                  key={project.loyaltyProjectsName}
                 >
-                  <p className={ classnames(st["info-item-title"], "c-font-12-16 c-font-color") }>{ project.loyaltyProjectsName }</p>
+                  <p
+                    className={classnames(
+                      st["info-item-title"],
+                      "c-font-12-16 c-font-color",
+                    )}
+                  >
+                    {project.loyaltyProjectsName}
+                  </p>
 
-                  <div className={ st["info-decor"] } />
+                  <div className={st["info-decor"]} />
 
-                  <p className="c-font-12-16 c-font-color c-nowrap c-text-right">{ project.amount }AL</p>
+                  <p className="c-font-12-16 c-font-color c-nowrap c-text-right">
+                    {project.amount}AL
+                  </p>
                 </Box>
-              ) )}
+              ))}
             </Box>
           </>
         ) : (
-          <Box
-            component="p"
-            className="c-font-14-20 c-font-color-3"
-            mt={ 2 }
-          >
+          <Box component="p" className="c-font-14-20 c-font-color-3" mt={2}>
             The best projects will be shown here
           </Box>
-        ) }
+        )}
       </Box>
     </section>
   );
