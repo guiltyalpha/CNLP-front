@@ -43,7 +43,10 @@ export const TwoFactorFirstStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;
@@ -53,7 +56,7 @@ export const TwoFactorFirstStep = ({
   };
 
   const isDisabled = useMemo(() => {
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -78,30 +81,25 @@ export const TwoFactorFirstStep = ({
         Pass Two-Factor Authentication to delete your account
       </Box>
 
-      <Box
-        className="c-font-14-20 c-font-color"
-        component="p"
-        mb={ 3 }
-      >Enter your details to delete your account</Box>
+      <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
+        Enter your details to delete your account
+      </Box>
 
-      <Box
-        className="c-font-14-20 c-font-color"
-        component="p"
-        mb={ 1.2 }
-      >Pass Two-Factor Authentication to delete your account</Box>
+      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
+        Pass Two-Factor Authentication to delete your account
+      </Box>
 
-      <Box
-        className={ st.form }
-        mb={ 2 }
-      >
+      <Box className={st.form} mb={2}>
         <Button
           className={st.button}
           type="submit"
           style="task"
-          loading={ !isLoaded }
-          disabled={ isDisabled }
-          onClick={ sendCode }
-        >Send</Button>
+          loading={!isLoaded}
+          disabled={isDisabled}
+          onClick={sendCode}
+        >
+          Send
+        </Button>
       </Box>
 
       <div className={st.footer}>

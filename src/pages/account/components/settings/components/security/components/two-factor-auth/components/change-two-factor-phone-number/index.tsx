@@ -48,10 +48,10 @@ export const ChangeTwoFactorPhoneNumber = ({
 
       {currentStep === "third" && (
         <TwoFactorThirdStep
-          setIsReqError={ setIsReqError }
-          setCurrentStep={ setCurrentStep }
-          setActiveFlow={ setActiveFlow }
-          setCurrentDate={ setCurrentDate }
+          setIsReqError={setIsReqError}
+          setCurrentStep={setCurrentStep}
+          setActiveFlow={setActiveFlow}
+          setCurrentDate={setCurrentDate}
         />
       )}
 

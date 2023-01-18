@@ -18,11 +18,15 @@ interface FormFields {
 }
 
 type Props = {
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
-}
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<
+    React.SetStateAction<"first" | "second" | "third" | "fourth">
+  >;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+  setActiveFlow: React.Dispatch<
+    React.SetStateAction<"Change number" | "Remove 2fa" | null>
+  >;
+};
 
 export const TwoFactorThirdStep = ({
   setIsReqError,
@@ -67,7 +71,10 @@ export const TwoFactorThirdStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;
@@ -122,8 +129,8 @@ export const TwoFactorThirdStep = ({
       </Box>
 
       <Box
-        className={ st.form }
-        mb={ 2 }
+        className={st.form}
+        mb={2}
         component="form"
         autoComplete="off"
         onSubmit={(e: any) => {
@@ -163,13 +170,15 @@ export const TwoFactorThirdStep = ({
         </Button>
       </Box>
 
-      <Box className={ st.footer }>
+      <Box className={st.footer}>
         <Button
-          className={ st.link }
+          className={st.link}
           type="button"
           style="icon"
-          onClick={ () => setActiveFlow(null) }
-        >Cancel</Button>
+          onClick={() => setActiveFlow(null)}
+        >
+          Cancel
+        </Button>
       </Box>
     </>
   );

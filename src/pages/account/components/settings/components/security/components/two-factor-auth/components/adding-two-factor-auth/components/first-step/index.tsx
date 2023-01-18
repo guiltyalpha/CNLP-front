@@ -30,7 +30,10 @@ export const TwoFactorFirstStep = ({
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const userData = useContextSelector(AnalyticsContext, state => state.userData);
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
 
   const sendPhone = async (values: FormFields) => {
     if (values.phone === "") {
@@ -58,7 +61,10 @@ export const TwoFactorFirstStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;

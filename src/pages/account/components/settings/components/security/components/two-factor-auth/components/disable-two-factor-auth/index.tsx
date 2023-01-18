@@ -35,11 +35,11 @@ export const DisableTwoFactorAuth = ({
 
       {currentStep === "second" && (
         <TwoFactorSecondStep
-          currentDate={ currentDate }
-          setIsReqError={ setIsReqError }
-          setCurrentStep={ setCurrentStep }
-          setCurrentDate={ setCurrentDate }
-          setActiveFlow={ setActiveFlow }
+          currentDate={currentDate}
+          setIsReqError={setIsReqError}
+          setCurrentStep={setCurrentStep}
+          setCurrentDate={setCurrentDate}
+          setActiveFlow={setActiveFlow}
         />
       )}
     </>

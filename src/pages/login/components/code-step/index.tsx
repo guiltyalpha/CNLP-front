@@ -45,7 +45,10 @@ export const CodeStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;

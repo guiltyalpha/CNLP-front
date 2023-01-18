@@ -18,12 +18,14 @@ interface FormFields {
 }
 
 type Props = {
-  currentDate: number| null
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
-}
+  currentDate: number | null;
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+  setActiveFlow: React.Dispatch<
+    React.SetStateAction<"Change number" | "Remove 2fa" | null>
+  >;
+};
 
 export const TwoFactorSecondStep = ({
   currentDate,
@@ -53,7 +55,7 @@ export const TwoFactorSecondStep = ({
 
     try {
       await accountService.post2faDisconnectConfirm({
-        code: values.code
+        code: values.code,
       });
 
       setAccountInfo({
@@ -91,7 +93,10 @@ export const TwoFactorSecondStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;

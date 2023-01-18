@@ -120,7 +120,7 @@ class AccountService {
   };
 
   deleteInvestor2FaCode = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.delete("investor/2fa/code");
     }
 
@@ -128,7 +128,7 @@ class AccountService {
   };
 
   deleteInvestor2FaConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.delete("investor/2fa/confirm", { data });
     }
 

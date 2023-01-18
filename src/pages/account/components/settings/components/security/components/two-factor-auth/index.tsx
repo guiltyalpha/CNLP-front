@@ -30,23 +30,26 @@ export const TwoFactorAuth = () => {
           <ActivTwoFactorAuth setActiveFlow={setActiveFlow} />
         )}
 
-      { !isReqError && !accountInfo?.security?.twoFactorAuth && activeFlow !== "Change number" && activeFlow !== "Remove 2fa" && (
-        <AddingTwoFactorAuth setIsReqError={ setIsReqError } />
-      ) }
+      {!isReqError &&
+        !accountInfo?.security?.twoFactorAuth &&
+        activeFlow !== "Change number" &&
+        activeFlow !== "Remove 2fa" && (
+          <AddingTwoFactorAuth setIsReqError={setIsReqError} />
+        )}
 
-      { !isReqError && activeFlow === "Change number" && (
+      {!isReqError && activeFlow === "Change number" && (
         <ChangeTwoFactorPhoneNumber
-          setIsReqError={ setIsReqError }
-          setActiveFlow={ setActiveFlow }
+          setIsReqError={setIsReqError}
+          setActiveFlow={setActiveFlow}
         />
-      ) }
+      )}
 
-      { !isReqError && activeFlow === "Remove 2fa" && (
+      {!isReqError && activeFlow === "Remove 2fa" && (
         <DisableTwoFactorAuth
-          setIsReqError={ setIsReqError }
-          setActiveFlow={ setActiveFlow }
+          setIsReqError={setIsReqError}
+          setActiveFlow={setActiveFlow}
         />
-      ) }
+      )}
 
       {isReqError && <LimitMessage />}
     </div>

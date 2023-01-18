@@ -29,7 +29,10 @@ export const TwoFactorFirstStep = ({
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const sendCode = async () => {
     setIsLoaded(false);
@@ -51,7 +54,10 @@ export const TwoFactorFirstStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
+    if (
+      response.status === 429 ||
+      (response.status === 400 && response.data.errorCode === 1003)
+    ) {
       setIsReqError(true);
 
       return;
@@ -61,7 +67,7 @@ export const TwoFactorFirstStep = ({
   };
 
   const isDisabled = useMemo(() => {
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -83,10 +89,7 @@ export const TwoFactorFirstStep = ({
         {userPhone !== "" && `which ends on ${userPhone}`}
       </Box>
 
-      <Box
-        className={ st.form }
-        mb={ 2 }
-      >
+      <Box className={st.form} mb={2}>
         <Button
           className={st.button}
           type="submit"
