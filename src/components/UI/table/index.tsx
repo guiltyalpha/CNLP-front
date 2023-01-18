@@ -9,27 +9,28 @@ import { SkeletonLoader } from "../skeleton-loader";
 
 const HeaderRoot = React.forwardRef(function HeaderRoot(
   props: {
-    className?: string
-    columns: ITableColumn<any>[]
-    mobile: number
-    type: "primary" | "secondary" | "third"
+    className?: string;
+    columns: ITableColumn<any>[];
+    mobile: number;
+    type: "primary" | "secondary" | "third";
   },
   ref: React.ForwardedRef<any>,
 ) {
   const { className, columns, ...other } = props;
 
   return (
-    <header className={ className } ref={ ref } { ...other }>
+    <header className={className} ref={ref} {...other}>
       <ul className="table-header-list">
-        { columns && columns.map((column, ic) => (
-          <li
-            className="table-header-item"
-            key={ ic }
-            style={ { width: column.width, justifyContent: column.align } }
-          >
-            { !column.hideHeader && column.header }
-          </li>
-        )) }
+        {columns &&
+          columns.map((column, ic) => (
+            <li
+              className="table-header-item"
+              key={ic}
+              style={{ width: column.width, justifyContent: column.align }}
+            >
+              {!column.hideHeader && column.header}
+            </li>
+          ))}
       </ul>
     </header>
   );
@@ -37,170 +38,176 @@ const HeaderRoot = React.forwardRef(function HeaderRoot(
 
 const BodyRoot = React.forwardRef(function BodyRoot(
   props: {
-    className?: string
-    columns: ITableColumn<any>[]
-    items: any[]
-    emptyTitle?: string
-    mobile: number
-    type: "primary" | "secondary" | "third"
-    loaded: boolean
-    maxHeight?: number
+    className?: string;
+    columns: ITableColumn<any>[];
+    items: any[];
+    emptyTitle?: string;
+    mobile: number;
+    type: "primary" | "secondary" | "third";
+    loaded: boolean;
+    maxHeight?: number;
   },
   ref: React.ForwardedRef<any>,
 ) {
-  const { className, columns, items, maxHeight, emptyTitle, loaded, ...other } = props;
+  const { className, columns, items, maxHeight, emptyTitle, loaded, ...other } =
+    props;
   const { width } = useWindowSize();
   const table = useRef<HTMLUListElement>(null);
   const [tableHeight, setTableHeight] = useState<number>(0);
 
   useEffect(() => {
-    if(table.current) {
+    if (table.current) {
       setTableHeight(table.current.offsetHeight);
     }
   }, [width]);
 
   return (
-    <section className={ className } ref={ ref } { ...other }>
-      { maxHeight ? (
-        <div style={ { height: `${ tableHeight }px`, maxHeight: `${ maxHeight }px`, display: "flex" } }>
+    <section className={className} ref={ref} {...other}>
+      {maxHeight ? (
+        <div
+          style={{
+            height: `${tableHeight}px`,
+            maxHeight: `${maxHeight}px`,
+            display: "flex",
+          }}
+        >
           <Scroll type="table">
-            <ul
-              className="table-body-list"
-              ref={ table }
-            >
-              { items && items.length > 0 && loaded && (
+            <ul className="table-body-list" ref={table}>
+              {items &&
+                items.length > 0 &&
+                loaded &&
                 items.map((item, ii) => (
-                  <li className="table-body-item" key={ ii }>
+                  <li className="table-body-item" key={ii}>
                     <ul className="table-body-item-content-list">
-                      { columns.map((column, ic) => {
+                      {columns.map((column, ic) => {
                         return (
                           <li
                             className="table-body-item-content-list-item"
-                            key={ ic }
-                            style={ { width: column.width, justifyContent: column.align } }
+                            key={ic}
+                            style={{
+                              width: column.width,
+                              justifyContent: column.align,
+                            }}
                           >
-                            <p className="table-body-item-content-list-item-head">{ !column.hideHeader && column.header }</p>
+                            <p className="table-body-item-content-list-item-head">
+                              {!column.hideHeader && column.header}
+                            </p>
 
-                            { (column as any).render(item) }
+                            {(column as any).render(item)}
                           </li>
                         );
-                      }) }
+                      })}
                     </ul>
                   </li>
-                ))
-              ) }
+                ))}
 
-              { items && items.length === 0 && loaded && (
+              {items && items.length === 0 && loaded && (
                 <li className="table-body-empty">
-                  <p className="table-empty">{ emptyTitle ? emptyTitle : "Nothing found" }</p>
+                  <p className="table-empty">
+                    {emptyTitle ? emptyTitle : "Nothing found"}
+                  </p>
                 </li>
-              ) }
+              )}
 
-              { !loaded && (
+              {!loaded && (
                 <li className="table-body-item">
                   <ul className="table-body-item-content-list">
-                    { columns.map((column, ic) => {
+                    {columns.map((column, ic) => {
                       return (
                         <li
                           className="table-body-item-content-list-item"
-                          key={ ic }
-                          style={ { width: column.width } }
+                          key={ic}
+                          style={{ width: column.width }}
                         >
-                          <SkeletonLoader
-                            height="22px"
-                            width="100%"
-                          />
+                          <SkeletonLoader height="22px" width="100%" />
                         </li>
                       );
-                    }) }
+                    })}
                   </ul>
                 </li>
-              ) }
+              )}
             </ul>
           </Scroll>
         </div>
       ) : (
         <ul className="table-body-list">
-          { items && items.length > 0 && loaded && (
+          {items &&
+            items.length > 0 &&
+            loaded &&
             items.map((item, ii) => (
-              <li className="table-body-item" key={ ii }>
+              <li className="table-body-item" key={ii}>
                 <ul className="table-body-item-content-list">
-                  { columns.map((column, ic) => {
+                  {columns.map((column, ic) => {
                     return (
                       <li
                         className="table-body-item-content-list-item"
-                        key={ ic }
-                        style={ { width: column.width, justifyContent: column.align } }
+                        key={ic}
+                        style={{
+                          width: column.width,
+                          justifyContent: column.align,
+                        }}
                       >
-                        <p className="table-body-item-content-list-item-head">{ !column.hideHeader && column.header }</p>
+                        <p className="table-body-item-content-list-item-head">
+                          {!column.hideHeader && column.header}
+                        </p>
 
-                        { (column as any).render(item) }
+                        {(column as any).render(item)}
                       </li>
                     );
-                  }) }
+                  })}
                 </ul>
               </li>
-            ))
-          ) }
+            ))}
 
-          { items && items.length === 0 && loaded && (
+          {items && items.length === 0 && loaded && (
             <li className="table-body-empty">
-              <p className="table-empty">{ emptyTitle ? emptyTitle : "Nothing found" }</p>
+              <p className="table-empty">
+                {emptyTitle ? emptyTitle : "Nothing found"}
+              </p>
             </li>
-          ) }
+          )}
 
-          { !loaded && (
+          {!loaded && (
             <li className="table-body-item">
               <ul className="table-body-item-content-list">
-                { columns.map((column, ic) => {
+                {columns.map((column, ic) => {
                   return (
                     <li
                       className="table-body-item-content-list-item"
-                      key={ ic }
-                      style={ { width: column.width } }
+                      key={ic}
+                      style={{ width: column.width }}
                     >
-                      <SkeletonLoader
-                        height="22px"
-                        width="100%"
-                      />
+                      <SkeletonLoader height="22px" width="100%" />
                     </li>
                   );
-                }) }
+                })}
               </ul>
             </li>
-          ) }
+          )}
         </ul>
-      ) }
+      )}
     </section>
   );
 });
 
-const Root = styled("section")(
-  ({ theme }) => ({
+const Root = styled("section")(({ theme }) => ({}));
 
-  }),
-);
+const Header = styled(HeaderRoot)(({ theme, mobile, type }) => ({
+  ...TableTypesHead(type, mobile),
+}));
 
-const Header = styled(HeaderRoot)(
-  ({ theme, mobile, type }) => ({
-    ...TableTypesHead(type, mobile)
-  }),
-);
-
-const Body = styled(BodyRoot)(
-  ({ theme, mobile, type }) => ({
-    ...TableTypesBody(type, mobile)
-  }),
-);
+const Body = styled(BodyRoot)(({ theme, mobile, type }) => ({
+  ...TableTypesBody(type, mobile),
+}));
 
 interface ITable {
-  columns: ITableColumn<any>[]
-  items: any[] | []
-  emptyTitle?: string
-  mobile: number
-  loaded?: boolean
-  type: "primary" | "secondary" | "third"
-  maxHeight?: number
+  columns: ITableColumn<any>[];
+  items: any[] | [];
+  emptyTitle?: string;
+  mobile: number;
+  loaded?: boolean;
+  type: "primary" | "secondary" | "third";
+  maxHeight?: number;
 }
 
 export const Table = ({
@@ -210,25 +217,21 @@ export const Table = ({
   mobile,
   loaded,
   type,
-  maxHeight
+  maxHeight,
 }: ITable) => {
   return (
     <Root>
-      <Header
-        columns={ columns }
-        mobile={ mobile }
-        type={ type }
-      />
+      <Header columns={columns} mobile={mobile} type={type} />
 
       <Body
-        columns={ columns }
-        items={ items }
-        emptyTitle={ emptyTitle }
-        mobile={ mobile }
-        type={ type }
+        columns={columns}
+        items={items}
+        emptyTitle={emptyTitle}
+        mobile={mobile}
+        type={type}
         // @ts-ignore
-        loaded={ loaded }
-        maxHeight={ maxHeight }
+        loaded={loaded}
+        maxHeight={maxHeight}
       />
     </Root>
   );
@@ -236,5 +239,5 @@ export const Table = ({
 
 Table.defaultProps = {
   loaded: true,
-  type: "primary"
+  type: "primary",
 } as Partial<ITable>;

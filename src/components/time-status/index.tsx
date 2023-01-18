@@ -7,19 +7,19 @@ import { CountDown } from "@components";
 import st from "./time-status.module.css";
 
 type Props = {
-  style?: "primary" | "secondary"
-  soonStatus: boolean
-  expiredStatus?: any
-  dateStart: string | number | null | undefined
-  dateEnd: string | number | null | undefined
-  done?: boolean
-  dateCompleted?: string | number | null
-  color?: string
-  colorfull: boolean
-  expiredDate?: boolean
-  format?: string
-  onComplete?: () => void
-}
+  style?: "primary" | "secondary";
+  soonStatus: boolean;
+  expiredStatus?: any;
+  dateStart: string | number | null | undefined;
+  dateEnd: string | number | null | undefined;
+  done?: boolean;
+  dateCompleted?: string | number | null;
+  color?: string;
+  colorfull: boolean;
+  expiredDate?: boolean;
+  format?: string;
+  onComplete?: () => void;
+};
 
 export const TimeStatus = ({
   style,
@@ -38,91 +38,133 @@ export const TimeStatus = ({
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
 
   const status = useMemo(() => {
-    if(soonStatus) {
+    if (soonStatus) {
       return "soon";
     }
 
-    if(expiredStatus && expiredStatus.status) {
+    if (expiredStatus && expiredStatus.status) {
       return "expiredDate";
     }
 
     const now = DateTime.now().toMillis();
-    const start = dateStart ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis() : null;
-    const end = dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis() : null;
-    const completed = dateCompleted ? DateTime.fromISO(`${dateCompleted}`).toUTC().toMillis() : null;
+    const start = dateStart
+      ? DateTime.fromISO(`${dateStart}`).toUTC().toMillis()
+      : null;
+    const end = dateEnd
+      ? DateTime.fromISO(`${dateEnd}`).toUTC().toMillis()
+      : null;
+    const completed = dateCompleted
+      ? DateTime.fromISO(`${dateCompleted}`).toUTC().toMillis()
+      : null;
 
-    if(start === null && end !== null) {
-      if(end && end >= now) {
+    if (start === null && end !== null) {
+      if (end && end >= now) {
         return "count";
       }
 
       return "completed";
     }
 
-    if(completed) {
+    if (completed) {
       return "completed";
     }
 
-    if(done) {
+    if (done) {
       return "done";
     }
 
-    if(end && end < now) {
+    if (end && end < now) {
       return "expired";
     }
 
-    if(start === null) {
+    if (start === null) {
       return "soon";
     }
 
-    if(start !== null && start > now) {
+    if (start !== null && start > now) {
       return "date";
     }
 
-    if(start !== null && start <= now) {
+    if (start !== null && start <= now) {
       return "count";
     }
   }, [dateStart, changeStatus, done]);
 
   return (
-    <section className={ classnames({ [st["secondary"]]: style === "secondary" }) }>
-      { status === "expiredDate" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${expiredStatus.date}`).toUTC().toFormat(`${ format }`) }</p>
-      ) }
+    <section
+      className={classnames({ [st["secondary"]]: style === "secondary" })}
+    >
+      {status === "expiredDate" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color }}
+        >
+          {DateTime.fromISO(`${expiredStatus.date}`)
+            .toUTC()
+            .toFormat(`${format}`)}
+        </p>
+      )}
 
-      { status === "completed" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateCompleted}`).toUTC().toFormat(`${ format }`) }</p>
-      ) }
+      {status === "completed" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color }}
+        >
+          {DateTime.fromISO(`${dateCompleted}`).toUTC().toFormat(`${format}`)}
+        </p>
+      )}
 
-      { status === "done" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>DONE</p>
-      ) }
+      {status === "done" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color, filter: colorfull ? "" : "grayscale(1)" }}
+        >
+          DONE
+        </p>
+      )}
 
-      { status === "expired" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color, filter: colorfull ? "" : "grayscale(1)" } }>{ expiredDate && dateEnd ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat(`${ format }`) : "EXPIRED"}</p>
-      ) }
+      {status === "expired" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color, filter: colorfull ? "" : "grayscale(1)" }}
+        >
+          {expiredDate && dateEnd
+            ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat(`${format}`)
+            : "EXPIRED"}
+        </p>
+      )}
 
-      { status === "soon" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>SOON</p>
-      ) }
+      {status === "soon" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color }}
+        >
+          SOON
+        </p>
+      )}
 
-      { status === "date" && (
-        <p className="c-font-12-15 c-uppercase c-fw-500" style={ { color: color } }>{ DateTime.fromISO(`${dateStart}`).toUTC().toFormat("MMM dd, t") }</p>
-      ) }
+      {status === "date" && (
+        <p
+          className="c-font-12-15 c-uppercase c-fw-500"
+          style={{ color: color }}
+        >
+          {DateTime.fromISO(`${dateStart}`).toUTC().toFormat("MMM dd, t")}
+        </p>
+      )}
 
-      { status === "count" && (
+      {status === "count" && (
         <CountDown
-          date={ dateEnd }
-          color={ color }
-          onComplete={ () => {
-            if(onComplete) {
+          date={dateEnd}
+          color={color}
+          onComplete={() => {
+            if (onComplete) {
               onComplete();
             }
 
             setChangeStatus(!changeStatus);
-          } }
+          }}
         />
-      ) }
+      )}
     </section>
   );
 };

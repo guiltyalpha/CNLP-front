@@ -14,14 +14,14 @@ import { AnalyticsContext } from "@context";
 import st from "./first-step.module.css";
 
 interface FormFields {
-  phone: string
+  phone: string;
 }
 
 type Props = {
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-}
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+};
 
 export const TwoFactorFirstStep = ({
   setIsReqError,
@@ -33,7 +33,7 @@ export const TwoFactorFirstStep = ({
   const userData = useContextSelector(AnalyticsContext, state => state.userData);
 
   const sendPhone = async (values: FormFields) => {
-    if(values.phone === "") {
+    if (values.phone === "") {
       return;
     }
 
@@ -41,7 +41,7 @@ export const TwoFactorFirstStep = ({
 
     try {
       await accountService.post2faConnect({
-        phoneNumber: `+${ values.phone }`,
+        phoneNumber: `+${values.phone}`,
       });
 
       setCurrentStep("second");
@@ -83,15 +83,15 @@ export const TwoFactorFirstStep = ({
   });
 
   const isDisabled = useMemo(() => {
-    if(formik.errors.phone) {
+    if (formik.errors.phone) {
       return true;
     }
 
-    if(formik.values.phone === "") {
+    if (formik.values.phone === "") {
       return true;
     }
 
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -99,7 +99,7 @@ export const TwoFactorFirstStep = ({
   }, [formik, isLoaded]);
 
   const userCountry = useMemo(() => {
-    if(userData?.country) {
+    if (userData?.country) {
       return userData.country.toLowerCase();
     }
 
@@ -108,49 +108,49 @@ export const TwoFactorFirstStep = ({
 
   return (
     <>
-      <Box
-        className="c-font-14-20 c-font-color"
-        component="p"
-        mb={ 1.2 }
-      >Enter your phone number</Box>
+      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
+        Enter your phone number
+      </Box>
 
       <Box
-        className={ st.form }
+        className={st.form}
         component="form"
         autoComplete="off"
-        onSubmit={ (e: any) => {
+        onSubmit={(e: any) => {
           e.preventDefault();
           formik.handleSubmit();
-        } }
+        }}
       >
-        <Box mb={ 3 }>
+        <Box mb={3}>
           <PhoneInput
-            containerClass={ st["number-wrapper"] }
-            inputClass={ st.input }
-            buttonClass={ st["input-button"] }
-            country={ userCountry }
-            value={ formik.values.phone }
+            containerClass={st["number-wrapper"]}
+            inputClass={st.input}
+            buttonClass={st["input-button"]}
+            country={userCountry}
+            value={formik.values.phone}
             specialLabel=""
             placeholder="Enter your phone number"
-            onChange={ (phone) => {
+            onChange={phone => {
               formik.setTouched({ ...formik.touched, phone: true });
               formik.handleChange({
                 target: {
                   name: "phone",
                   value: phone,
-                }
+                },
               });
-            } }
+            }}
           />
         </Box>
 
         <Button
-          className={ st.button }
+          className={st.button}
           type="submit"
           style="task"
-          loading={ !isLoaded }
-          disabled={ isDisabled }
-        >Send</Button>
+          loading={!isLoaded}
+          disabled={isDisabled}
+        >
+          Send
+        </Button>
       </Box>
     </>
   );

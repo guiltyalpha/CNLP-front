@@ -26,20 +26,45 @@ export const Project = () => {
   const { id } = useParams();
 
   const location = useLocation();
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const { chain } = useNetwork();
   const { address, connector } = useAccount();
-  const { isLoading: switchNetworkLoading, switchNetworkAsync } = useSwitchNetwork();
+  const { isLoading: switchNetworkLoading, switchNetworkAsync } =
+    useSwitchNetwork();
 
-  const approveToken = useContextSelector(WagmiContext, state => state.approveToken);
-  const checkAllowance = useContextSelector(WagmiContext, state => state.checkAllowance);
+  const approveToken = useContextSelector(
+    WagmiContext,
+    state => state.approveToken,
+  );
+  const checkAllowance = useContextSelector(
+    WagmiContext,
+    state => state.checkAllowance,
+  );
 
-  const isWalletPopupOpen= useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const isWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.isWalletPopupOpen,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const isWalletConnectLoading = useContextSelector(
+    AppContext,
+    state => state.isWalletConnectLoading,
+  );
+  const connectWalletF = useContextSelector(
+    AppContext,
+    state => state.connectWallet,
+  );
+  const setIsWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsWalletPopupOpen,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -48,7 +73,9 @@ export const Project = () => {
   const [projectCurrencyAbi, setProjectCurrencyAbi] = useState<any>(null);
   const [isUserApplied, setIsUserApplied] = useState<boolean>(false);
   const [projectContract, setProjectContract] = useState<Contract | null>(null);
-  const [allowanceContract, setAllowanceContract] = useState<Contract | null>(null);
+  const [allowanceContract, setAllowanceContract] = useState<Contract | null>(
+    null,
+  );
 
   const [tokenInfo, setTokenInfo] = useState<IWalletTokenData>({
     status: "idle",
@@ -60,53 +87,53 @@ export const Project = () => {
   const [approveLoading, setApproveLoading] = useState<boolean>(false);
 
   const subscribeStartAtTimestamp = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return null;
     }
-    if(!projectData.project.subscribeStartAt) {
+    if (!projectData.project.subscribeStartAt) {
       return null;
     }
 
-    const subscribeStartAt = `${ projectData.project.subscribeStartAt }`;
+    const subscribeStartAt = `${projectData.project.subscribeStartAt}`;
 
     return DateTime.fromISO(subscribeStartAt).toUnixInteger();
   }, [projectData]);
 
   const subscribeEndAtTimestamp = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return null;
     }
-    if(!projectData.project.subscribeEndAt) {
+    if (!projectData.project.subscribeEndAt) {
       return null;
     }
 
-    const subscribeEndAt = `${ projectData.project.subscribeEndAt }`;
+    const subscribeEndAt = `${projectData.project.subscribeEndAt}`;
 
     return DateTime.fromISO(subscribeEndAt).toUnixInteger();
   }, [projectData]);
 
   const projectStartAtTimestamp = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return null;
     }
-    if(!projectData.project.projectStartAt) {
+    if (!projectData.project.projectStartAt) {
       return null;
     }
 
-    const projectStartAt = `${ projectData.project.projectStartAt }`;
+    const projectStartAt = `${projectData.project.projectStartAt}`;
 
     return DateTime.fromISO(projectStartAt).toUnixInteger();
   }, [projectData]);
 
   const projectEndAtTimestamp = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return null;
     }
-    if(!projectData.project.projectEndAt) {
+    if (!projectData.project.projectEndAt) {
       return null;
     }
 
-    const projectEndAt = `${ projectData.project.projectEndAt }`;
+    const projectEndAt = `${projectData.project.projectEndAt}`;
 
     return DateTime.fromISO(projectEndAt).toUnixInteger();
   }, [projectData]);
@@ -118,21 +145,21 @@ export const Project = () => {
   }, []);
 
   const isPreWhitelist = useMemo(() => {
-    return (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp < subscribeStartAtTimestamp
-    && nowTimestamp < subscribeEndAtTimestamp
-    && projectStartAtTimestamp === null
-    && projectEndAtTimestamp === null)
-    || (
-      subscribeStartAtTimestamp !== null
-      && subscribeEndAtTimestamp !== null
-      && nowTimestamp < subscribeStartAtTimestamp
-      && nowTimestamp < subscribeEndAtTimestamp
-      && projectStartAtTimestamp !== null
-      && projectEndAtTimestamp !== null
-      && nowTimestamp < projectStartAtTimestamp
-      && nowTimestamp < projectEndAtTimestamp
+    return (
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp < subscribeStartAtTimestamp &&
+        nowTimestamp < subscribeEndAtTimestamp &&
+        projectStartAtTimestamp === null &&
+        projectEndAtTimestamp === null) ||
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp < subscribeStartAtTimestamp &&
+        nowTimestamp < subscribeEndAtTimestamp &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp < projectStartAtTimestamp &&
+        nowTimestamp < projectEndAtTimestamp)
     );
   }, [
     nowTimestamp,
@@ -143,20 +170,21 @@ export const Project = () => {
   ]);
 
   const isWhitelist = useMemo(() => {
-    return (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp < subscribeEndAtTimestamp
-    && projectStartAtTimestamp === null
-    && projectEndAtTimestamp === null)
-    || (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp < subscribeEndAtTimestamp
-    && projectStartAtTimestamp !== null
-    && projectEndAtTimestamp !== null
-    && nowTimestamp < projectStartAtTimestamp
-    && nowTimestamp < projectEndAtTimestamp
+    return (
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp < subscribeEndAtTimestamp &&
+        projectStartAtTimestamp === null &&
+        projectEndAtTimestamp === null) ||
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp < subscribeEndAtTimestamp &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp < projectStartAtTimestamp &&
+        nowTimestamp < projectEndAtTimestamp)
     );
   }, [
     nowTimestamp,
@@ -167,20 +195,22 @@ export const Project = () => {
   ]);
 
   const isPostWhitelist = useMemo(() => {
-    return (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp > subscribeEndAtTimestamp
-    && projectStartAtTimestamp === null
-    && projectEndAtTimestamp === null)
-      || (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp > subscribeEndAtTimestamp
-    && projectStartAtTimestamp !== null
-    && projectEndAtTimestamp !== null
-    && nowTimestamp < projectStartAtTimestamp
-    && nowTimestamp < projectEndAtTimestamp);
+    return (
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp > subscribeEndAtTimestamp &&
+        projectStartAtTimestamp === null &&
+        projectEndAtTimestamp === null) ||
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp > subscribeEndAtTimestamp &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp < projectStartAtTimestamp &&
+        nowTimestamp < projectEndAtTimestamp)
+    );
   }, [
     nowTimestamp,
     subscribeEndAtTimestamp,
@@ -190,20 +220,22 @@ export const Project = () => {
   ]);
 
   const isSale = useMemo(() => {
-    return (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp > subscribeEndAtTimestamp
-    && projectStartAtTimestamp !== null
-    && projectEndAtTimestamp !== null
-    && nowTimestamp > projectStartAtTimestamp
-    && nowTimestamp < projectEndAtTimestamp)
-    || (subscribeStartAtTimestamp === null
-      && subscribeEndAtTimestamp === null
-      && projectStartAtTimestamp !== null
-      && projectEndAtTimestamp !== null
-      && nowTimestamp > projectStartAtTimestamp
-      && nowTimestamp < projectEndAtTimestamp);
+    return (
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp > subscribeEndAtTimestamp &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp > projectStartAtTimestamp &&
+        nowTimestamp < projectEndAtTimestamp) ||
+      (subscribeStartAtTimestamp === null &&
+        subscribeEndAtTimestamp === null &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp > projectStartAtTimestamp &&
+        nowTimestamp < projectEndAtTimestamp)
+    );
   }, [
     nowTimestamp,
     subscribeEndAtTimestamp,
@@ -213,20 +245,22 @@ export const Project = () => {
   ]);
 
   const isSaleEnded = useMemo(() => {
-    return (subscribeStartAtTimestamp !== null
-    && subscribeEndAtTimestamp !== null
-    && nowTimestamp > subscribeStartAtTimestamp
-    && nowTimestamp > subscribeEndAtTimestamp
-    && projectStartAtTimestamp !== null
-    && projectEndAtTimestamp !== null
-    && nowTimestamp > projectStartAtTimestamp
-    && nowTimestamp > projectEndAtTimestamp)
-    || (subscribeStartAtTimestamp === null
-      && subscribeEndAtTimestamp === null
-      && projectStartAtTimestamp !== null
-      && projectEndAtTimestamp !== null
-      && nowTimestamp > projectStartAtTimestamp
-      && nowTimestamp > projectEndAtTimestamp);
+    return (
+      (subscribeStartAtTimestamp !== null &&
+        subscribeEndAtTimestamp !== null &&
+        nowTimestamp > subscribeStartAtTimestamp &&
+        nowTimestamp > subscribeEndAtTimestamp &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp > projectStartAtTimestamp &&
+        nowTimestamp > projectEndAtTimestamp) ||
+      (subscribeStartAtTimestamp === null &&
+        subscribeEndAtTimestamp === null &&
+        projectStartAtTimestamp !== null &&
+        projectEndAtTimestamp !== null &&
+        nowTimestamp > projectStartAtTimestamp &&
+        nowTimestamp > projectEndAtTimestamp)
+    );
   }, [
     nowTimestamp,
     subscribeEndAtTimestamp,
@@ -236,14 +270,17 @@ export const Project = () => {
   ]);
 
   const isSubscribeAbsent = useMemo(() => {
-    return subscribeStartAtTimestamp === null || subscribeEndAtTimestamp === null;
-  }, [
-    subscribeEndAtTimestamp,
-    subscribeStartAtTimestamp,
-  ]);
+    return (
+      subscribeStartAtTimestamp === null || subscribeEndAtTimestamp === null
+    );
+  }, [subscribeEndAtTimestamp, subscribeStartAtTimestamp]);
 
   const saleData = useMemo(() => {
-    if(!projectData || !projectData.project.projectStartAt || !projectData.project.projectEndAt) {
+    if (
+      !projectData ||
+      !projectData.project.projectStartAt ||
+      !projectData.project.projectEndAt
+    ) {
       return {
         isTheSameDate: null,
         startSale: null,
@@ -251,33 +288,42 @@ export const Project = () => {
       };
     }
 
-    const projectStartAt = `${ projectData.project.projectStartAt }`;
-    const projectEndAt = `${ projectData.project.projectEndAt }`;
+    const projectStartAt = `${projectData.project.projectStartAt}`;
+    const projectEndAt = `${projectData.project.projectEndAt}`;
 
-    const daysDiff = Math.ceil(DateTime.fromISO(projectStartAt).toUTC().diff(DateTime.fromISO(projectEndAt).toUTC(), "days").days);
-    const startAtDate = DateTime.fromISO(projectStartAt).toUTC().toFormat("MMM dd, T");
-    const endAtDate = daysDiff === 0 ? DateTime.fromISO(projectEndAt).toUTC().toFormat("T") : DateTime.fromISO(projectEndAt).toUTC().toFormat("MMM dd, T");
+    const daysDiff = Math.ceil(
+      DateTime.fromISO(projectStartAt)
+        .toUTC()
+        .diff(DateTime.fromISO(projectEndAt).toUTC(), "days").days,
+    );
+    const startAtDate = DateTime.fromISO(projectStartAt)
+      .toUTC()
+      .toFormat("MMM dd, T");
+    const endAtDate =
+      daysDiff === 0
+        ? DateTime.fromISO(projectEndAt).toUTC().toFormat("T")
+        : DateTime.fromISO(projectEndAt).toUTC().toFormat("MMM dd, T");
     // console.log("daysDiff:", daysDiff);
     // console.log("startAtDate:", startAtDate);
     // console.log("endAtDate:", endAtDate);
 
     return {
       isTheSameDate: daysDiff === 0,
-      startSale: daysDiff === 0 ? startAtDate : `${ startAtDate } UTC`,
-      endSale: `${ endAtDate } UTC`,
+      startSale: daysDiff === 0 ? startAtDate : `${startAtDate} UTC`,
+      endSale: `${endAtDate} UTC`,
     };
   }, [projectData]);
 
   const isLoading = useMemo(() => {
-    if(switchNetworkLoading) {
+    if (switchNetworkLoading) {
       return true;
     }
 
-    if(isWalletPopupOpen?.status) {
+    if (isWalletPopupOpen?.status) {
       return true;
     }
 
-    if(isWalletConnectLoading) {
+    if (isWalletConnectLoading) {
       return true;
     }
 
@@ -286,7 +332,7 @@ export const Project = () => {
 
   const getAllowance = (project: IProject) => {
     const summFullfiled = project.sales.reduce((previous, current) => {
-      return previous + (current.fulfilledAllocation);
+      return previous + current.fulfilledAllocation;
     }, 0);
 
     // TODOR: check this logic. Allocation
@@ -294,7 +340,7 @@ export const Project = () => {
       const multiplier = project.isNFT ? current.pricePerToken : 1;
 
       // return previous + (current.maxAllocation * 1);
-      return previous + (current.maxAllocation * multiplier);
+      return previous + current.maxAllocation * multiplier;
     }, 0);
 
     return summMaxAll - summFullfiled;
@@ -309,10 +355,22 @@ export const Project = () => {
 
       const provider = new etherProvider.Web3Provider(proxy);
 
-      if(provider && projectData && projectData.project.projectCurrencyAddress && projectCurrencyAbi && approveToken) {
-        const transactionHash = await approveToken(provider, projectCurrencyAbi, projectData.project.projectCurrencyAddress, projectData.project.projectAddress, projectData.allowance);
+      if (
+        provider &&
+        projectData &&
+        projectData.project.projectCurrencyAddress &&
+        projectCurrencyAbi &&
+        approveToken
+      ) {
+        const transactionHash = await approveToken(
+          provider,
+          projectCurrencyAbi,
+          projectData.project.projectCurrencyAddress,
+          projectData.project.projectAddress,
+          projectData.allowance,
+        );
 
-        if(transactionHash) {
+        if (transactionHash) {
           const state = await provider.waitForTransaction(transactionHash);
 
           if (state.status === 1) {
@@ -341,7 +399,7 @@ export const Project = () => {
   };
 
   const handleCheckAllowance = async () => {
-    if(!allowanceContract || !projectData || !address || !checkAllowance) {
+    if (!allowanceContract || !projectData || !address || !checkAllowance) {
       return;
     }
 
@@ -350,10 +408,15 @@ export const Project = () => {
       status: "pending",
     });
 
-    const allowanceData = await checkAllowance(allowanceContract, projectData.project.projectAddress, projectData.allowance, address);
+    const allowanceData = await checkAllowance(
+      allowanceContract,
+      projectData.project.projectAddress,
+      projectData.allowance,
+      address,
+    );
     // console.log("allowanceData: ", allowanceData);
 
-    if(allowanceData) {
+    if (allowanceData) {
       const { balance, decimals, isTokenApproved } = allowanceData;
 
       setTokenInfo({
@@ -371,12 +434,15 @@ export const Project = () => {
   };
 
   const checkUserWhitelisted = async (projectId: number) => {
-    if(!address) {
+    if (!address) {
       return;
     }
 
     try {
-      const { data } = await whitelistingService.postWhitelistingCheckCandidate(projectId, address);
+      const { data } = await whitelistingService.postWhitelistingCheckCandidate(
+        projectId,
+        address,
+      );
       // console.log("isWalletWhitelisted: ", isWalletWhitelisted);
 
       setIsUserApplied(data.isWalletWhitelisted);
@@ -385,7 +451,11 @@ export const Project = () => {
     }
   };
 
-  const setupProjectContract = async (projectChainId: number, projectAddress: string, isNFT: boolean) => {
+  const setupProjectContract = async (
+    projectChainId: number,
+    projectAddress: string,
+    isNFT: boolean,
+  ) => {
     try {
       const proxy = await connector?.getProvider();
       // console.log("proxe: ", proxy);
@@ -393,7 +463,9 @@ export const Project = () => {
       const provider = new etherProvider.Web3Provider(proxy, projectChainId);
       // console.log("project provider:", provider);
 
-      const { data: abiData } = await projectService.getProjectAbiData(isNFT ? "erc721" : "erc20");
+      const { data: abiData } = await projectService.getProjectAbiData(
+        isNFT ? "erc721" : "erc20",
+      );
       // console.log("abiData:", abiData);
 
       const contract = new Contract(projectAddress, abiData, provider);
@@ -405,20 +477,32 @@ export const Project = () => {
     }
   };
 
-  const setupAllowanceContract = async (projectChainId: number, projectCurrencyAddress: string | null) => {
-    if(!address) {
+  const setupAllowanceContract = async (
+    projectChainId: number,
+    projectCurrencyAddress: string | null,
+  ) => {
+    if (!address) {
       return;
     }
 
     try {
-      if(projectData && projectCurrencyAddress && projectCurrencyAbi && address) {
+      if (
+        projectData &&
+        projectCurrencyAddress &&
+        projectCurrencyAbi &&
+        address
+      ) {
         const proxy = await connector?.getProvider();
 
-        const provider = new etherProvider.Web3Provider(proxy , projectChainId);
+        const provider = new etherProvider.Web3Provider(proxy, projectChainId);
 
         const signer = provider.getSigner(address);
 
-        const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
+        const contract = new Contract(
+          projectCurrencyAddress,
+          projectCurrencyAbi,
+          signer,
+        );
 
         setAllowanceContract(contract);
       }
@@ -428,12 +512,12 @@ export const Project = () => {
   };
 
   const switchNetwork = async () => {
-    if(!chain) {
+    if (!chain) {
       return;
     }
 
     try {
-      if(projectData && switchNetworkAsync) {
+      if (projectData && switchNetworkAsync) {
         await switchNetworkAsync(projectData.project.chainId);
       }
     } catch (error) {
@@ -445,7 +529,8 @@ export const Project = () => {
     try {
       const { data: projectData } = await projectService.getProjectData(id);
 
-      const { data: projectCurrencyAbi } = await projectService.getProjectCurrencyAbiData();
+      const { data: projectCurrencyAbi } =
+        await projectService.getProjectCurrencyAbiData();
       setProjectCurrencyAbi(projectCurrencyAbi);
 
       if (projectData.withWhitelist) {
@@ -469,14 +554,18 @@ export const Project = () => {
   };
 
   const setupContracts = async () => {
-    if(!projectData) {
+    if (!projectData) {
       return;
     }
 
     const { project } = projectData;
 
     try {
-      await setupProjectContract(project.chainId, project.projectAddress, project.isNFT);
+      await setupProjectContract(
+        project.chainId,
+        project.projectAddress,
+        project.isNFT,
+      );
       setupAllowanceContract(project.chainId, project.projectCurrencyAddress);
     } catch (error) {
       LoggerService.error("Failed during connectWallet", error);
@@ -484,35 +573,44 @@ export const Project = () => {
   };
 
   const connectWallet = () => {
-    if(!connectWalletF || !projectData || !projectData.project.chainId) {
+    if (!connectWalletF || !projectData || !projectData.project.chainId) {
       return;
     }
 
-    if(isMobile) {
+    if (isMobile) {
       connectWalletF(projectData.project.chainId, "WalletConnect");
 
       return;
     }
 
-    if(setIsWalletPopupOpen) {
-      setIsWalletPopupOpen({ status: true, chainId: projectData.project.chainId });
+    if (setIsWalletPopupOpen) {
+      setIsWalletPopupOpen({
+        status: true,
+        chainId: projectData.project.chainId,
+      });
     }
   };
 
   useEffect(() => {
-    if(allowanceContract && projectData && chain && address && projectData.project.chainId === chain.id) {
+    if (
+      allowanceContract &&
+      projectData &&
+      chain &&
+      address &&
+      projectData.project.chainId === chain.id
+    ) {
       handleCheckAllowance();
     }
   }, [allowanceContract]);
 
   useEffect(() => {
-    if(isWalletConnected && chain && projectData && isSale) {
+    if (isWalletConnected && chain && projectData && isSale) {
       setupContracts();
     }
   }, [isWalletConnected, chain, projectData]);
 
   useEffect(() => {
-    if(id) {
+    if (id) {
       getProject(id);
 
       return;
@@ -524,7 +622,7 @@ export const Project = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -533,69 +631,67 @@ export const Project = () => {
   return (
     <>
       <Helmet>
-        <title>Project - { projectData?.project?.projectName || "" }</title>
+        <title>Project - {projectData?.project?.projectName || ""}</title>
       </Helmet>
 
-      { !isLoaded ? (
+      {!isLoaded ? (
         <Loader />
       ) : (
         <>
-          { isError && <Navigate to="/404" /> }
+          {isError && <Navigate to="/404" />}
 
-          { projectData && (
+          {projectData && (
             <Box
-              className={ classnames({
+              className={classnames({
                 [st.container]: projectData.project.sales.length === 1,
                 [st.containerm]: projectData.project.sales.length > 1,
-                [st.containero]: projectData.project.sales.length === 0
-              }) }
-              sx={ { flexDirection: "column" } }
-              mt={ 5 }
+                [st.containero]: projectData.project.sales.length === 0,
+              })}
+              sx={{ flexDirection: "column" }}
+              mt={5}
             >
-              <div className={ st.header }>
-                <Header projectData={ projectData }/>
+              <div className={st.header}>
+                <Header projectData={projectData} />
               </div>
 
-              { projectData.project?.sales.length > 0 && projectData.project?.showStickyMenu && (
-                <div className={ st.sticky }>
-                  { projectData.project.sales.map((sale) => (
-                    <StickyMenu
-                      key={ sale.id }
-                      isUserApplied={ isUserApplied }
-                      isPreWhitelist={ isPreWhitelist }
-                      isWhitelist={ isWhitelist }
-                      isPostWhitelist={ isPostWhitelist }
-                      isSale={ isSale }
-                      isSaleEnded={ isSaleEnded }
-                      isSubscribeAbsent={ isSubscribeAbsent }
-                      saleData={ saleData }
-                      isLoading={ isLoading }
-                      projectLinkTitle={ id }
-                      project={ projectData.project }
-                      projectContract={ projectContract }
-                      sale={ sale }
-                      image={ projectData.project.sales.length > 1 }
-                      sticky={ projectData.project.sales.length === 1 }
-                      tokenInfo={ tokenInfo }
-                      approveLoading={ approveLoading }
-                      approveToken={ handleApproveToken }
-                      switchNetwork={ switchNetwork }
-                      connectWallet={ connectWallet }
-                    />
-                  )) }
-                </div>
-              ) }
+              {projectData.project?.sales.length > 0 &&
+                projectData.project?.showStickyMenu && (
+                  <div className={st.sticky}>
+                    {projectData.project.sales.map(sale => (
+                      <StickyMenu
+                        key={sale.id}
+                        isUserApplied={isUserApplied}
+                        isPreWhitelist={isPreWhitelist}
+                        isWhitelist={isWhitelist}
+                        isPostWhitelist={isPostWhitelist}
+                        isSale={isSale}
+                        isSaleEnded={isSaleEnded}
+                        isSubscribeAbsent={isSubscribeAbsent}
+                        saleData={saleData}
+                        isLoading={isLoading}
+                        projectLinkTitle={id}
+                        project={projectData.project}
+                        projectContract={projectContract}
+                        sale={sale}
+                        image={projectData.project.sales.length > 1}
+                        sticky={projectData.project.sales.length === 1}
+                        tokenInfo={tokenInfo}
+                        approveLoading={approveLoading}
+                        approveToken={handleApproveToken}
+                        switchNetwork={switchNetwork}
+                        connectWallet={connectWallet}
+                      />
+                    ))}
+                  </div>
+                )}
 
-              <Box
-                className={ st.footer }
-                mt={ { xs: 2, sm: 5 } }
-              >
-                <Footer projectData={ projectData }/>
+              <Box className={st.footer} mt={{ xs: 2, sm: 5 }}>
+                <Footer projectData={projectData} />
               </Box>
             </Box>
-          ) }
+          )}
         </>
-      ) }
+      )}
     </>
   );
 };

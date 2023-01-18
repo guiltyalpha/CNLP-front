@@ -11,28 +11,33 @@ import { AppContext } from "@context";
 import st from "./init-step.module.css";
 
 interface FormFields {
-  username: string
+  username: string;
 }
 
 type Props = {
-  isLoaded: boolean
-  setCurrentStep: React.Dispatch<React.SetStateAction<"init" | "code" | "confirm">>
-  setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>
-}
+  isLoaded: boolean;
+  setCurrentStep: React.Dispatch<
+    React.SetStateAction<"init" | "code" | "confirm">
+  >;
+  setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
 export const InitStep = ({
   isLoaded,
   setCurrentStep,
   setIsPopupOpen,
 }: Props) => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const handleSubmit = (values: FormFields) => {
-    if(accountInfo?.username !== values.username) {
+    if (accountInfo?.username !== values.username) {
       return;
     }
 
-    if(accountInfo.security?.twoFactorAuth) {
+    if (accountInfo.security?.twoFactorAuth) {
       setCurrentStep("code");
 
       return;
@@ -53,23 +58,23 @@ export const InitStep = ({
     initialValues,
     validateOnBlur: true,
     validationSchema: validationSchema,
-    onSubmit: handleSubmit
+    onSubmit: handleSubmit,
   });
 
   const isDisabled = useMemo(() => {
-    if(formik.errors.username) {
+    if (formik.errors.username) {
       return true;
     }
 
-    if(formik.values.username === "") {
+    if (formik.values.username === "") {
       return true;
     }
 
-    if(formik.values.username !== accountInfo?.username) {
+    if (formik.values.username !== accountInfo?.username) {
       return true;
     }
 
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -81,45 +86,47 @@ export const InitStep = ({
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={ .5 }
-      >Delete your account</Box>
+        mb={0.5}
+      >
+        Delete your account
+      </Box>
 
-      <Box
-        className="c-font-14-20 c-font-color"
-        component="p"
-        mb={ 3 }
-      >Enter your details to delete your account</Box>
+      <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
+        Enter your details to delete your account
+      </Box>
 
       <form
-        className={ st.form }
+        className={st.form}
         autoComplete="off"
-        onSubmit={ (e: any) => {
+        onSubmit={(e: any) => {
           e.preventDefault();
           formik.handleSubmit();
-        } }
+        }}
       >
-        <Box mb={ { xs: 2, md: formik.errors.username ? 2 : 3  } }>
+        <Box mb={{ xs: 2, md: formik.errors.username ? 2 : 3 }}>
           <Input
             className="c-full-width"
             placeholder="Username"
             name="username"
-            value={ formik.values.username }
-            error={ (formik.touched.username && Boolean(formik.errors.username)) }
-            errortext={ formik.errors.username }
-            onChange={ (e) => {
+            value={formik.values.username}
+            error={formik.touched.username && Boolean(formik.errors.username)}
+            errortext={formik.errors.username}
+            onChange={e => {
               formik.setTouched({ ...formik.touched, username: true });
               formik.handleChange(e);
-            } }
+            }}
           />
         </Box>
 
         <Button
-          className={ st.butt }
+          className={st.butt}
           type="submit"
           style="colorfull-error"
-          loading={ !isLoaded }
-          disabled={ isDisabled }
-        >Delete</Button>
+          loading={!isLoaded}
+          disabled={isDisabled}
+        >
+          Delete
+        </Button>
       </form>
     </>
   );

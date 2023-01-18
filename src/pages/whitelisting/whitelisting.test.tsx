@@ -36,7 +36,7 @@ describe("Whitelisting tests", () => {
 
     const { getComputedStyle } = window;
 
-    window.getComputedStyle = (elt) => getComputedStyle(elt);
+    window.getComputedStyle = elt => getComputedStyle(elt);
   });
   afterEach(() => server.restoreHandlers());
   afterAll(() => server.close());
@@ -46,14 +46,14 @@ describe("Whitelisting tests", () => {
       <WagmiProvider>
         <AppProvider>
           <AnalyticsProvider>
-            <ThemeProvider theme={ theme }>
+            <ThemeProvider theme={theme}>
               <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
-                <App/>
+                <App />
               </MemoryRouter>
             </ThemeProvider>
           </AnalyticsProvider>
         </AppProvider>
-      </WagmiProvider>
+      </WagmiProvider>,
     );
 
     const whitelistTitle = await screen.findByText("Whitelist 1 whitelist");
@@ -65,14 +65,14 @@ describe("Whitelisting tests", () => {
       <WagmiProvider>
         <AppProvider>
           <AnalyticsProvider>
-            <ThemeProvider theme={ theme }>
+            <ThemeProvider theme={theme}>
               <MemoryRouter initialEntries={["/whitelisting/whitelist-1"]}>
-                <App/>
+                <App />
               </MemoryRouter>
             </ThemeProvider>
           </AnalyticsProvider>
         </AppProvider>
-      </WagmiProvider>
+      </WagmiProvider>,
     );
 
     const nameField = await screen.findByPlaceholderText("Your name");

@@ -10,29 +10,27 @@ import agendaImage from "@assets/images/global-event/agendaImage.png";
 import st from "./agenda.module.css";
 
 type Props = {
-  showInfo: boolean
-}
+  showInfo: boolean;
+};
 
-export const EventAgendaSection = ({
-  showInfo
-}: Props) => {
+export const EventAgendaSection = ({ showInfo }: Props) => {
   return (
-    <section className={ st.agenda }>
+    <section className={st.agenda}>
       <img
-        className={ classnames(st["agenda-image"], "lazyload") }
-        src={ agendaImage }
+        className={classnames(st["agenda-image"], "lazyload")}
+        src={agendaImage}
         alt="agenda image"
       />
 
-      <h2 className={ st["agenda-caption"] }>Agenda</h2>
+      <h2 className={st["agenda-caption"]}>Agenda</h2>
 
-      <p className={ st["agenda-text"] }>
+      <p className={st["agenda-text"]}>
         Join our group and ask your question. Our speakers will form an agenda
         according to users questions in Discord.
       </p>
 
       <Button
-        className={ st["agenda-button"] }
+        className={st["agenda-button"]}
         style="primary"
         type="button"
         href="https://discord.com/invite/WEpqA7DPDN"
@@ -41,17 +39,17 @@ export const EventAgendaSection = ({
         Private Discord group
       </Button>
 
-      { showInfo && (
+      {showInfo && (
         <>
-          <div className={ st["agenda-date"] }>WEDNESDAY, SEPTEMBER.7</div>
+          <div className={st["agenda-date"]}>WEDNESDAY, SEPTEMBER.7</div>
 
-          <ul className={ st["agenda-list"] }>
-            { agendaData.map((item: any, index: number) => (
-              <AgendaItem key={ index } data={ { ...item } } />
-            )) }
+          <ul className={st["agenda-list"]}>
+            {agendaData.map((item: any, index: number) => (
+              <AgendaItem key={index} data={{ ...item }} />
+            ))}
           </ul>
         </>
-      ) }
+      )}
     </section>
   );
 };

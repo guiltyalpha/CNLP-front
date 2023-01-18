@@ -6,13 +6,13 @@ import { LoggerService } from "@services";
 import { accountService } from "@api";
 
 type Props = {
-  className?: string
-  text?: string
-  handleData: any
-  isSocialLoaded?: boolean
-  iconSize?: string
-  clickInitFn?: any
-}
+  className?: string;
+  text?: string;
+  handleData: any;
+  isSocialLoaded?: boolean;
+  iconSize?: string;
+  clickInitFn?: any;
+};
 
 export const TelegramLogin = ({
   className,
@@ -31,7 +31,7 @@ export const TelegramLogin = ({
 
     try {
       data = JSON.parse(event.data);
-    } catch(e) {
+    } catch (e) {
       data = {};
     }
 
@@ -42,7 +42,6 @@ export const TelegramLogin = ({
 
   const checkClose = (bot_id: string) => {
     if (!popup.current || popup.current.closed) {
-
       return getAuthData(bot_id);
     }
 
@@ -50,11 +49,11 @@ export const TelegramLogin = ({
   };
 
   const onAuthDone = function (authData: any) {
-    if(authData.error) {
+    if (authData.error) {
       handleData(authData);
     }
 
-    if(authData.user) {
+    if (authData.user) {
       handleData(authData.user);
     }
 
@@ -72,20 +71,20 @@ export const TelegramLogin = ({
       credentials: "include",
       headers: {
         "Content-type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "X-Requested-With": "XMLHttpRequest"
+        "X-Requested-With": "XMLHttpRequest",
       },
-      body: `bot_id=${ encodeURIComponent(bot_id) }`,
+      body: `bot_id=${encodeURIComponent(bot_id)}`,
     });
 
     try {
       const data = await fetch(req);
       const res = await data.json();
 
-      if(res.error) {
+      if (res.error) {
         onAuthDone({ error: res.error });
       }
 
-      if(res.user) {
+      if (res.user) {
         onAuthDone({ user: res.user });
       }
     } catch (error) {
@@ -94,18 +93,26 @@ export const TelegramLogin = ({
   };
 
   const connectTelegram = async () => {
-    if(clickInitFn) {
+    if (clickInitFn) {
       clickInitFn();
     }
 
     setIsLoaded(false);
-    popup.current = window.open("", "telegram_oauth_bot", "height=700,width=500");
+    popup.current = window.open(
+      "",
+      "telegram_oauth_bot",
+      "height=700,width=500",
+    );
 
     try {
       const { data: telegramData } = await accountService.telegramLogin();
-      const popup_url = `https://oauth.telegram.org/auth?bot_id=${ telegramData.botId }&origin=${ encodeURIComponent( location.origin )}&return_to=${ encodeURIComponent(location.href) }`;
+      const popup_url = `https://oauth.telegram.org/auth?bot_id=${
+        telegramData.botId
+      }&origin=${encodeURIComponent(
+        location.origin,
+      )}&return_to=${encodeURIComponent(location.href)}`;
 
-      if(popup.current) {
+      if (popup.current) {
         popup.current.location = popup_url;
 
         window.addEventListener("message", onMessage);
@@ -123,19 +130,21 @@ export const TelegramLogin = ({
         style="task"
         size="task"
         type="button"
-        className={ className }
-        loading={ !isLoaded || !isSocialLoaded }
-        disabled={ !isLoaded || !isSocialLoaded }
-        onClick={ connectTelegram }
+        className={className}
+        loading={!isLoaded || !isSocialLoaded}
+        disabled={!isLoaded || !isSocialLoaded}
+        onClick={connectTelegram}
       >
         <>
           <Icon
-            style={ { color: "var(--tasks-telegram-icon-color)" } }
+            style={{ color: "var(--tasks-telegram-icon-color)" }}
             name="telegram"
-            size={ iconSize }
+            size={iconSize}
           />
 
-          <Box component="span" ml={ 1 }>{ text }</Box>
+          <Box component="span" ml={1}>
+            {text}
+          </Box>
         </>
       </Button>
     </>

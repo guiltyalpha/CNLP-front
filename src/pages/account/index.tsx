@@ -19,26 +19,35 @@ export const Account = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
 
-  const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
+  const accountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.accountPageActiveTab,
+  );
 
   const showBunner = useMemo(() => {
-    if(isBunnerClosed) {
+    if (isBunnerClosed) {
       return false;
     }
 
-    if(accountInfo?.username && accountInfo.security?.twoFactorAuth) {
+    if (accountInfo?.username && accountInfo.security?.twoFactorAuth) {
       return false;
     }
 
     const isSettingBunnerClosed = localStorage.getItem("settingBunner");
 
-    if(isSettingBunnerClosed) {
+    if (isSettingBunnerClosed) {
       return false;
     }
 
@@ -49,13 +58,13 @@ export const Account = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
   }, []);
 
-  if(!accountInfo?.connected) {
+  if (!accountInfo?.connected) {
     return (
       <div className="background-other">
         <Navigate to="/login" />
@@ -69,38 +78,35 @@ export const Account = () => {
         <title>Account</title>
       </Helmet>
 
-      { showBunner && (
-        <Banner
-          setIsBunnerClosed={ setIsBunnerClosed }
-        />
-      ) }
+      {showBunner && <Banner setIsBunnerClosed={setIsBunnerClosed} />}
 
-      <Box
-        className={ classnames(st.container) }
-        mt={ 5 }
-        mb={ 5 }
-      >
-        { !isLoaded ? (
+      <Box className={classnames(st.container)} mt={5} mb={5}>
+        {!isLoaded ? (
           <Loader />
         ) : (
           <>
             <Box
-              className={ classnames(st.header, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
+              className={classnames(
+                st.header,
+                "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
+              )}
               component="h3"
-              mb={ { xs: 2, md: 3 } }
-            >{ accountPageActiveTab }</Box>
+              mb={{ xs: 2, md: 3 }}
+            >
+              {accountPageActiveTab}
+            </Box>
 
-            <Box className={ st.sticky }>
+            <Box className={st.sticky}>
               <AccountBar />
             </Box>
 
-            <Box className={ st.blocks }>
-              { accountPageActiveTab === "Main Activity" && <MainActivity /> }
+            <Box className={st.blocks}>
+              {accountPageActiveTab === "Main Activity" && <MainActivity />}
 
-              { accountPageActiveTab === "Settings" && <Settings /> }
+              {accountPageActiveTab === "Settings" && <Settings />}
             </Box>
           </>
-        ) }
+        )}
       </Box>
     </div>
   );

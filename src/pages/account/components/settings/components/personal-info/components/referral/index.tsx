@@ -12,12 +12,18 @@ import { AppContext } from "@context";
 import st from "./referral.module.css";
 
 interface FormFields {
-  referralCode: string
+  referralCode: string;
 }
 
 export const Referral = () => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const initialValues: FormFields = {
@@ -36,7 +42,7 @@ export const Referral = () => {
   });
 
   async function sendForm(values: FormFields) {
-    if(values.referralCode === "" || !setAccountInfo || !accountInfo) {
+    if (values.referralCode === "" || !setAccountInfo || !accountInfo) {
       return;
     }
 
@@ -44,7 +50,7 @@ export const Referral = () => {
 
     try {
       await accountService.putInvestor({
-        referralCode: values.referralCode
+        referralCode: values.referralCode,
       });
 
       setAccountInfo({
@@ -59,51 +65,60 @@ export const Referral = () => {
   }
 
   return (
-    <div className={ st.wrapper }>
-      <div className={ st.content }>
+    <div className={st.wrapper}>
+      <div className={st.content}>
         <Box
           className="c-font-20-24 c-fw-500 c-font-color"
           component="p"
-          mb={ .5 }
-        >Referral</Box>
+          mb={0.5}
+        >
+          Referral
+        </Box>
 
-        <Box
-          className="c-font-14-20 c-font-color"
-          component="p"
-          mb={ 3 }
-        >Add your referral code and increase your income</Box>
+        <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
+          Add your referral code and increase your income
+        </Box>
 
         <form
-          className={ st.form }
+          className={st.form}
           autoComplete="off"
-          onSubmit={ (e) => {
+          onSubmit={e => {
             e.preventDefault();
             formik.handleSubmit();
-          } }
+          }}
         >
-          <Box mb={ { xs: 2, md: 3 } }>
+          <Box mb={{ xs: 2, md: 3 }}>
             <Input
               className="c-full-width"
               placeholder="Referral code"
               name="referralCode"
-              value={ formik.values.referralCode }
-              error={ (formik.touched.referralCode && Boolean(formik.errors.referralCode)) }
-              errortext={ formik.errors.referralCode }
-              onChange={ (e) => {
+              value={formik.values.referralCode}
+              error={
+                formik.touched.referralCode &&
+                Boolean(formik.errors.referralCode)
+              }
+              errortext={formik.errors.referralCode}
+              onChange={e => {
                 formik.setTouched({ ...formik.touched, referralCode: true });
                 formik.handleChange(e);
-              } }
+              }}
             />
           </Box>
 
           <Button
-            className={ st.butt }
+            className={st.butt}
             type="submit"
             style="task"
             size="medium"
-            loading={ !isLoaded }
-            disabled={ Boolean(formik.errors.referralCode) || formik.values.referralCode === "" || !isLoaded }
-          >Add Code</Button>
+            loading={!isLoaded}
+            disabled={
+              Boolean(formik.errors.referralCode) ||
+              formik.values.referralCode === "" ||
+              !isLoaded
+            }
+          >
+            Add Code
+          </Button>
         </form>
       </div>
     </div>

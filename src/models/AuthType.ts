@@ -1,11 +1,11 @@
 export interface INonce {
-  nonce: string
+  nonce: string;
 }
 
 export interface ISignature {
-  signature: string
+  signature: string;
 }
 
 export interface IToken {
-  token: string
+  token: string;
 }

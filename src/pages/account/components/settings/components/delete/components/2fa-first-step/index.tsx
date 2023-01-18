@@ -9,10 +9,12 @@ import { LoggerService } from "@services";
 import st from "./2fa-first-step.module.css";
 
 type Props = {
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"init" | "code" | "confirm">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-}
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<
+    React.SetStateAction<"init" | "code" | "confirm">
+  >;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+};
 
 export const TwoFactorFirstStep = ({
   setIsReqError,
@@ -63,8 +65,18 @@ export const TwoFactorFirstStep = ({
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={ .5 }
-      >Delete your account</Box>
+        mb={0.5}
+      >
+        Delete your account
+      </Box>
+
+      <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
+        Enter your details to delete your account
+      </Box>
+
+      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
+        Pass Two-Factor Authentication to delete your account
+      </Box>
 
       <Box
         className="c-font-14-20 c-font-color"
@@ -83,7 +95,7 @@ export const TwoFactorFirstStep = ({
         mb={ 2 }
       >
         <Button
-          className={ st.button }
+          className={st.button}
           type="submit"
           style="task"
           loading={ !isLoaded }
@@ -92,15 +104,17 @@ export const TwoFactorFirstStep = ({
         >Send</Button>
       </Box>
 
-      <div className={ st.footer }>
+      <div className={st.footer}>
         <Button
-          className={ st.link }
+          className={st.link}
           type="button"
           style="icon"
-          loading={ !isLoaded }
-          disabled={ !isLoaded }
-          onClick={ () => setCurrentStep("init") }
-        >Cancel</Button>
+          loading={!isLoaded}
+          disabled={!isLoaded}
+          onClick={() => setCurrentStep("init")}
+        >
+          Cancel
+        </Button>
       </div>
     </>
   );

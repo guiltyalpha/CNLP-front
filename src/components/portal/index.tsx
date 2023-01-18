@@ -2,15 +2,14 @@ import { ReactNode, useState, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
 
 type Props = {
-  children: ReactNode
-  wrapperId: string
-}
+  children: ReactNode;
+  wrapperId: string;
+};
 
-export const Portal = ({
-  children,
-  wrapperId
-}: Props) => {
-  const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(null);
+export const Portal = ({ children, wrapperId }: Props) => {
+  const [wrapperElement, setWrapperElement] = useState<HTMLElement | null>(
+    null,
+  );
 
   useLayoutEffect(() => {
     let element = document.getElementById(wrapperId);

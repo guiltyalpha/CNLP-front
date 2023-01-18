@@ -3,11 +3,7 @@ import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import {
-  Scroll,
-  Button,
-  Icon,
-} from "@components";
+import { Scroll, Button, Icon } from "@components";
 import { AppContext } from "@context";
 import { TAccountTabs } from "@models";
 
@@ -19,20 +15,38 @@ export const AccountSidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isAccountMenuOpen = useContextSelector(AppContext, state => state.isAccountMenuOpen);
-  const accountPageActiveTab = useContextSelector(AppContext, state => state.accountPageActiveTab);
-  const setAccountPageActiveTab = useContextSelector(AppContext, state => state.setAccountPageActiveTab);
-  const setIsAccountMenuOpen = useContextSelector(AppContext, state => state.setIsAccountMenuOpen);
+  const isAccountMenuOpen = useContextSelector(
+    AppContext,
+    state => state.isAccountMenuOpen,
+  );
+  const accountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.accountPageActiveTab,
+  );
+  const setAccountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.setAccountPageActiveTab,
+  );
+  const setIsAccountMenuOpen = useContextSelector(
+    AppContext,
+    state => state.setIsAccountMenuOpen,
+  );
 
-  const disconnectAccount = useContextSelector(AppContext, state => state.disconnectAccount);
-  const setIsInviteReferralsPopupOpen = useContextSelector(AppContext, state => state.setIsInviteReferralsPopupOpen);
+  const disconnectAccount = useContextSelector(
+    AppContext,
+    state => state.disconnectAccount,
+  );
+  const setIsInviteReferralsPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsInviteReferralsPopupOpen,
+  );
 
-  const handleClick = (activeTab: TAccountTabs ) => {
-    if(!setAccountPageActiveTab || !setIsAccountMenuOpen) {
+  const handleClick = (activeTab: TAccountTabs) => {
+    if (!setAccountPageActiveTab || !setIsAccountMenuOpen) {
       return;
     }
 
-    if(location.pathname !== "/account") {
+    if (location.pathname !== "/account") {
       navigate("/account");
     }
 
@@ -41,72 +55,72 @@ export const AccountSidebar = () => {
   };
 
   return (
-    <section className={ classnames(st.wrapper, { [st.opend]: isAccountMenuOpen }) }>
-      <nav className={ st["nav-wrapper"] }>
+    <section
+      className={classnames(st.wrapper, { [st.opend]: isAccountMenuOpen })}
+    >
+      <nav className={st["nav-wrapper"]}>
         <Scroll>
-          <div className={ st.nav }>
+          <div className={st.nav}>
             <Button
-              className={ classnames(st.button, "c-button-main", { active: accountPageActiveTab === "Main Activity" && location.pathname === "/account" }) }
+              className={classnames(st.button, "c-button-main", {
+                active:
+                  accountPageActiveTab === "Main Activity" &&
+                  location.pathname === "/account",
+              })}
               style="icon"
               size="small"
               type="button"
-              onClick={ () => handleClick("Main Activity") }
+              onClick={() => handleClick("Main Activity")}
             >
               <>
-                <Icon
-                  name="account-main-activity"
-                  size="24"
-                />
+                <Icon name="account-main-activity" size="24" />
 
-                <Box
-                  component="p"
-                  className="c-font-12-16"
-                >Main Activity</Box>
+                <Box component="p" className="c-font-12-16">
+                  Main Activity
+                </Box>
               </>
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main", { "c-button-disabled": true }) }
+              className={classnames(st.button, "c-button-main", {
+                "c-button-disabled": true,
+              })}
               style="icon"
               size="small"
               type="button"
-              disabled={ true }
+              disabled={true}
             >
               <>
-                <Icon
-                  name="account-marketplace"
-                  size="24"
-                />
+                <Icon name="account-marketplace" size="24" />
 
-                <Box
-                  component="p"
-                  className="c-font-12-16"
-                >AlphaStore</Box>
+                <Box component="p" className="c-font-12-16">
+                  AlphaStore
+                </Box>
               </>
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main", { active: accountPageActiveTab === "Settings" && location.pathname === "/account" }) }
+              className={classnames(st.button, "c-button-main", {
+                active:
+                  accountPageActiveTab === "Settings" &&
+                  location.pathname === "/account",
+              })}
               style="icon"
               size="small"
               type="button"
-              onClick={ () => handleClick("Settings") }
+              onClick={() => handleClick("Settings")}
             >
               <>
-                <Icon
-                  name="account-settings"
-                  size="24"
-                />
+                <Icon name="account-settings" size="24" />
 
-                <Box
-                  component="p"
-                  className="c-font-12-16"
-                >Settings</Box>
+                <Box component="p" className="c-font-12-16">
+                  Settings
+                </Box>
               </>
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main") }
+              className={classnames(st.button, "c-button-main")}
               style="icon"
               size="small"
               type="button"
@@ -114,74 +128,65 @@ export const AccountSidebar = () => {
               href="mailto:support@alphaguilty.io"
             >
               <>
-                <Icon
-                  name="loyalty-email"
-                  size="24"
-                />
+                <Icon name="loyalty-email" size="24" />
 
-                <Box
-                  component="p"
-                  className="c-font-12-16"
-                >Contact Support</Box>
+                <Box component="p" className="c-font-12-16">
+                  Contact Support
+                </Box>
               </>
             </Button>
 
             <Button
-              className={ classnames(st.button, "c-button-main") }
+              className={classnames(st.button, "c-button-main")}
               style="icon"
               size="small"
               type="button"
-              onClick={ () => {
-                if(!disconnectAccount || !setIsAccountMenuOpen) {
+              onClick={() => {
+                if (!disconnectAccount || !setIsAccountMenuOpen) {
                   return;
                 }
 
                 disconnectAccount();
                 setIsAccountMenuOpen(false);
-              } }
+              }}
             >
               <>
-                <Icon
-                  name="account-logout"
-                  size="24"
-                />
+                <Icon name="account-logout" size="24" />
 
-                <Box
-                  component="p"
-                  className="c-font-12-16"
-                >Log Out</Box>
+                <Box component="p" className="c-font-12-16">
+                  Log Out
+                </Box>
               </>
             </Button>
           </div>
         </Scroll>
       </nav>
 
-      <footer className={ st.footer }>
+      <footer className={st.footer}>
         <Button
-          className={ st.btn }
+          className={st.btn}
           style="colorfull"
           type="button"
-          onClick={ () => {
-            if(setIsInviteReferralsPopupOpen) {
+          onClick={() => {
+            if (setIsInviteReferralsPopupOpen) {
               setIsInviteReferralsPopupOpen(true);
             }
-          } }
+          }}
         >
           <div>
             <Icon
-              style={ { transform: "rotate(45deg)" } }
+              style={{ transform: "rotate(45deg)" }}
               name="menu-close"
               size="20"
             />
 
-            <Box
-              component="p"
-              ml={ 1.5 }
-            >Add new referrals</Box>
+            <Box component="p" ml={1.5}>
+              Add new referrals
+            </Box>
           </div>
         </Button>
 
-        <Box mb={ 2 }>
+        <Box mb={2}>
           <Wallet />
         </Box>
       </footer>

@@ -11,11 +11,15 @@ import { AppContext, AnalyticsContext } from "@context";
 import st from "./first-step.module.css";
 
 type Props = {
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second" | "third" | "fourth">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
-}
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<
+    React.SetStateAction<"first" | "second" | "third" | "fourth">
+  >;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+  setActiveFlow: React.Dispatch<
+    React.SetStateAction<"Change number" | "Remove 2fa" | null>
+  >;
+};
 
 export const TwoFactorFirstStep = ({
   setIsReqError,
@@ -65,7 +69,7 @@ export const TwoFactorFirstStep = ({
   }, [isLoaded]);
 
   const userPhone = useMemo(() => {
-    if(accountInfo?.security?.phoneNumber) {
+    if (accountInfo?.security?.phoneNumber) {
       return accountInfo.security.phoneNumber.slice(-2);
     }
 
@@ -74,33 +78,36 @@ export const TwoFactorFirstStep = ({
 
   return (
     <>
-      <Box
-        className="c-font-14-20 c-font-color"
-        component="p"
-        mb={ 1.2 }
-      >Send code to your current phone number { userPhone !== "" && `which ends on ${ userPhone }` }</Box>
+      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
+        Send code to your current phone number{" "}
+        {userPhone !== "" && `which ends on ${userPhone}`}
+      </Box>
 
       <Box
         className={ st.form }
         mb={ 2 }
       >
         <Button
-          className={ st.button }
+          className={st.button}
           type="submit"
           style="task"
-          loading={ !isLoaded }
-          disabled={ isDisabled }
-          onClick={ sendCode }
-        >Send</Button>
+          loading={!isLoaded}
+          disabled={isDisabled}
+          onClick={sendCode}
+        >
+          Send
+        </Button>
       </Box>
 
-      <Box className={ st.footer }>
+      <Box className={st.footer}>
         <Button
-          className={ st.link }
+          className={st.link}
           type="button"
           style="icon"
-          onClick={ () => setActiveFlow(null) }
-        >Cancel</Button>
+          onClick={() => setActiveFlow(null)}
+        >
+          Cancel
+        </Button>
       </Box>
     </>
   );

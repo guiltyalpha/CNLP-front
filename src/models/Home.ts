@@ -1,24 +1,24 @@
 export interface IHomeHeroSectionData {
-  createdAt: string
-  description: string
-  linkTitle: string
-  image: string
-  projectId: number
-  projectName: string
-  priorityNumber: number
-  status: boolean
-  updatedAt: string
+  createdAt: string;
+  description: string;
+  linkTitle: string;
+  image: string;
+  projectId: number;
+  projectName: string;
+  priorityNumber: number;
+  status: boolean;
+  updatedAt: string;
 }
 
 export interface IEcosystemItem {
-  id: number
-  title: string
-  description: string
-  status: "active" | "new" | "soon"
-  type: "self" | "redirect"
-  statusText: string
-  path?: string
-  icon?: string
+  id: number;
+  title: string;
+  description: string;
+  status: "active" | "new" | "soon";
+  type: "self" | "redirect";
+  statusText: string;
+  path?: string;
+  icon?: string;
 }
 
 export const Ecosystem: IEcosystemItem[] = [
@@ -45,7 +45,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 3,
     title: "Accelerator",
-    description: "White-label services to create blockchain startup or presale from scratch",
+    description:
+      "White-label services to create blockchain startup or presale from scratch",
     status: "active",
     statusText: "",
     path: "https://go.alphaguilty.io/getintouch",
@@ -65,7 +66,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 5,
     title: "AlphaBox",
-    description: "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
+    description:
+      "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
     status: "soon",
     statusText: "SOON",
     path: "/",
@@ -75,7 +77,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 6,
     title: "AlphaReferrals",
-    description: "Increase your crypto earnings by inviting your friends to our presales. More deposits your friends make - more money you earn",
+    description:
+      "Increase your crypto earnings by inviting your friends to our presales. More deposits your friends make - more money you earn",
     status: "soon",
     statusText: "SOON",
     path: "/",
@@ -85,7 +88,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 7,
     title: "AlphaReminder",
-    description: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day",
+    description:
+      "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day",
     status: "soon",
     statusText: "SOON",
     path: "/",
@@ -95,7 +99,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 8,
     title: "NFT Marketplace",
-    description: "Keep boosting your sales with our scalable and community-driven market",
+    description:
+      "Keep boosting your sales with our scalable and community-driven market",
     status: "soon",
     statusText: "SOON",
     path: "/",

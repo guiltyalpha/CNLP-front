@@ -1,19 +1,21 @@
 import { AxiosResponse } from "axios";
 
 import { ApiService } from "@api";
-import {
-  IAnalyticsData,
-} from "@models";
+import { IAnalyticsData } from "@models";
 
 class AnalyticsService {
   private apiService: any;
 
   constructor() {
-    this.apiService = process.env.REACT_APP_ANALYTICS_HOST ? new ApiService(process.env.REACT_APP_ANALYTICS_HOST) : null;
+    this.apiService = process.env.REACT_APP_ANALYTICS_HOST
+      ? new ApiService(process.env.REACT_APP_ANALYTICS_HOST)
+      : null;
   }
 
-  postAnalyticsSendData = (data: IAnalyticsData ): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+  postAnalyticsSendData = (
+    data: IAnalyticsData,
+  ): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
       return this.apiService.post("/api/event", data);
     }
 

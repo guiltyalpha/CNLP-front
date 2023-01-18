@@ -9,11 +9,13 @@ import { LoggerService } from "@services";
 import st from "./code-step.module.css";
 
 type Props = {
-  userPhoneNumber: number | null
-  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
-  setCurrentStep: React.Dispatch<React.SetStateAction<"login" | "code" | "confirm">>
-  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
-}
+  userPhoneNumber: number | null;
+  setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
+  setCurrentStep: React.Dispatch<
+    React.SetStateAction<"login" | "code" | "confirm">
+  >;
+  setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
+};
 
 export const CodeStep = ({
   userPhoneNumber,
@@ -57,38 +59,47 @@ export const CodeStep = ({
       <Box
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
-        mb={ { xs: 1 } }
-      >Two-Factor Authentication</Box>
+        mb={{ xs: 1 }}
+      >
+        Two-Factor Authentication
+      </Box>
 
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={ { xs: 2, md: 3 } }
-      >SMS will send to number ending in { userPhoneNumber && ( <span>{ userPhoneNumber }</span> ) }</Box>
+        mb={{ xs: 2, md: 3 }}
+      >
+        SMS will send to number ending in{" "}
+        {userPhoneNumber && <span>{userPhoneNumber}</span>}
+      </Box>
 
-      <Box className={ st.buttons }>
+      <Box className={st.buttons}>
         <Button
-          className={ st.button }
+          className={st.button}
           type="submit"
           style="colorfull"
-          loading={ !isLoaded }
-          disabled={ !isLoaded }
-          onClick={ sendCode }
-        >Send Code</Button>
+          loading={!isLoaded}
+          disabled={!isLoaded}
+          onClick={sendCode}
+        >
+          Send Code
+        </Button>
 
         <Button
-          className={ st.link }
+          className={st.link}
           type="button"
           style="icon"
-          onClick={ () => {
+          onClick={() => {
             localStorage.removeItem("au-t");
             localStorage.removeItem("auD-t");
             localStorage.removeItem("entryUN");
             localStorage.removeItem("entryType");
 
             setCurrentStep("login");
-          } }
-        >Back</Button>
+          }}
+        >
+          Back
+        </Button>
       </Box>
     </>
   );

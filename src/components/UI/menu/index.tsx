@@ -24,14 +24,14 @@ const theme = createTheme({
               bottom: 0,
               left: 0,
               right: 0,
-              content: "\"\"",
+              content: '""',
               borderBottom: "1px solid var(--menu-border-color)",
             },
 
             "&:last-child:after": {
               display: "none",
-            }
-          }
+            },
+          },
         },
       },
     },
@@ -60,36 +60,31 @@ const theme = createTheme({
 });
 
 type Props = {
-  anchorEl: PopoverProps["anchorEl"]
-  open: boolean
-  items: any[]
-  handleClose: () => void
-}
+  anchorEl: PopoverProps["anchorEl"];
+  open: boolean;
+  items: any[];
+  handleClose: () => void;
+};
 
-export const Menu = ({
-  anchorEl,
-  open,
-  items,
-  handleClose,
-}: Props) => {
+export const Menu = ({ anchorEl, open, items, handleClose }: Props) => {
   return (
-    <ThemeProvider theme={ theme }>
+    <ThemeProvider theme={theme}>
       <Mn
-        anchorEl={ anchorEl }
-        open={ open }
-        onClose={ handleClose }
-        anchorOrigin={ { vertical: "bottom", horizontal: "right" } }
-        transformOrigin={ { vertical: "top", horizontal: "right" } }
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
+        transformOrigin={{ vertical: "top", horizontal: "right" }}
       >
-        { items.map(item => (
+        {items.map(item => (
           <MenuItem
-            style={ item?.style }
-            disabled={ item.disabled ? item.disabled : false }
-            key={ item.id }
+            style={item?.style}
+            disabled={item.disabled ? item.disabled : false}
+            key={item.id}
           >
-            { item.render() }
+            {item.render()}
           </MenuItem>
-        )) }
+        ))}
       </Mn>
     </ThemeProvider>
   );

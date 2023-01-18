@@ -8,28 +8,40 @@ import classnames from "classnames";
 
 export const LaunchBlockchain = () => {
   return (
-    <Box
-      className={ st.container }
-      mb={ { xs: 6, sm: 14 } }
-    >
-      <div className={ classnames(st.wrapper, "c-wrap") }>
-        <div className={ st.content }>
+    <Box className={st.container} mb={{ xs: 6, sm: 14 }}>
+      <div className={classnames(st.wrapper, "c-wrap")}>
+        <div className={st.content}>
           <Box
-            className={ classnames(st.title, "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color") }
+            className={classnames(
+              st.title,
+              "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
+            )}
             component="h3"
-            mb={ { xs: 0, md: 2 } }
-          >Launch blockchain startup or presale from scratch</Box>
+            mb={{ xs: 0, md: 2 }}
+          >
+            Launch blockchain startup or presale from scratch
+          </Box>
 
-          <div className={ st.decor }></div>
+          <div className={st.decor}></div>
 
-          <p className={ classnames(st.text, "c-font-14-20 c-sm-font-20-24 c-font-color") }>We offer a variety of tools and services from AlphaGuilty and partners to launch any blockchain startup or presale from scratch.</p>
+          <p
+            className={classnames(
+              st.text,
+              "c-font-14-20 c-sm-font-20-24 c-font-color",
+            )}
+          >
+            We offer a variety of tools and services from AlphaGuilty and
+            partners to launch any blockchain startup or presale from scratch.
+          </p>
 
           <Button
-            className={ st.button }
+            className={st.button}
             style="colorfull"
             href="https://go.alphaguilty.io/getintouch"
             target="_blank"
-          ><div>Get in Touch</div></Button>
+          >
+            <div>Get in Touch</div>
+          </Button>
         </div>
       </div>
     </Box>

@@ -3,18 +3,24 @@ import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { Image, LabelsGroup, Score, ProgressBar, TimeStatus } from "@components";
+import {
+  Image,
+  LabelsGroup,
+  Score,
+  ProgressBar,
+  TimeStatus,
+} from "@components";
 import { ILoyaltyProject } from "@models";
 import { HelperService } from "@services";
 
 import st from "./small-project-card.module.css";
 
 type Props = {
-  data: ILoyaltyProject
-  ended?: boolean
-  changeStatus?: boolean
-  setChangeStatus?: React.Dispatch<React.SetStateAction<boolean>>
-}
+  data: ILoyaltyProject;
+  ended?: boolean;
+  changeStatus?: boolean;
+  setChangeStatus?: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
 export const SmallProjectCard = ({
   data,
@@ -28,61 +34,74 @@ export const SmallProjectCard = ({
 
   return (
     <Link
-      to={ `/quest/${ data.linkTitle }` }
-      className={ classnames(st.wrapper, { [st.ended]: ended }) }
+      to={`/quest/${data.linkTitle}`}
+      className={classnames(st.wrapper, { [st.ended]: ended })}
     >
-      <div className={ st.image }>
-        <Image src={ data.previewImage } alt={ data.projectName } size="35"/>
+      <div className={st.image}>
+        <Image src={data.previewImage} alt={data.projectName} size="35" />
       </div>
 
-      <div className={ st.content }>
-        <Box className={ st.head } mb={ .5 }>
-          { data.tasks && (
-            <Box mb={ .5 }>
-              <Score label="Task" score={ data.tasks.done } goal={ data.tasks.total }/>
+      <div className={st.content}>
+        <Box className={st.head} mb={0.5}>
+          {data.tasks && (
+            <Box mb={0.5}>
+              <Score
+                label="Task"
+                score={data.tasks.done}
+                goal={data.tasks.total}
+              />
             </Box>
-          ) }
+          )}
 
           <TimeStatus
-            dateStart={ data.startAt }
-            dateEnd={ data.endAt }
-            done={ data.tasks.done === data.tasks.total && data.tasks.done > 0 }
-            onComplete={ () => {
-              if(setChangeStatus) {
+            dateStart={data.startAt}
+            dateEnd={data.endAt}
+            done={data.tasks.done === data.tasks.total && data.tasks.done > 0}
+            onComplete={() => {
+              if (setChangeStatus) {
                 setChangeStatus(!changeStatus);
               }
-            } }
+            }}
           />
         </Box>
 
-        { data.projectName && (
+        {data.projectName && (
           <Box
             component="p"
-            className={ classnames(st.title, "c-font-20-28 c-font-color c-fw-500") }
-            mb={ 1.5 }
-          >{ data.projectName }</Box>
-        ) }
-
-        { data.points && (
-          <Box mb={ 2 }>
-            <ProgressBar score={ data.points.earned } goal={ data.points.total } height={ 2 }/>
+            className={classnames(
+              st.title,
+              "c-font-20-28 c-font-color c-fw-500",
+            )}
+            mb={1.5}
+          >
+            {data.projectName}
           </Box>
-        ) }
+        )}
 
-        { data.taskTypes.length > 0 && (
-          <Box mb={ 2 }>
-            <LabelsGroup labels={ data.taskTypes } type="slice"/>
+        {data.points && (
+          <Box mb={2}>
+            <ProgressBar
+              score={data.points.earned}
+              goal={data.points.total}
+              height={2}
+            />
           </Box>
-        ) }
+        )}
 
-        <Box
-          className={ st["info-item"] }
-        >
+        {data.taskTypes.length > 0 && (
+          <Box mb={2}>
+            <LabelsGroup labels={data.taskTypes} type="slice" />
+          </Box>
+        )}
+
+        <Box className={st["info-item"]}>
           <p className="c-font-14-18 c-font-color-2">Earned Points:</p>
 
-          <div className={ st["info-decor"] } />
+          <div className={st["info-decor"]} />
 
-          <p className="c-font-20-23 c-font-color c-fw-500 c-nowrap c-text-right">{ HelperService.addNumberSeparator(earnedTokens) }</p>
+          <p className="c-font-20-23 c-font-color c-fw-500 c-nowrap c-text-right">
+            {HelperService.addNumberSeparator(earnedTokens)}
+          </p>
         </Box>
       </div>
     </Link>
@@ -90,5 +109,5 @@ export const SmallProjectCard = ({
 };
 
 SmallProjectCard.defaultProps = {
-  ended: false
+  ended: false,
 };

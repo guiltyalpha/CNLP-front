@@ -13,19 +13,24 @@ class AccountService {
   private apiService: any;
 
   constructor() {
-    this.apiService = process.env.REACT_APP_API_HOST ? new ApiService(process.env.REACT_APP_API_HOST) : null;
+    this.apiService = process.env.REACT_APP_API_HOST
+      ? new ApiService(process.env.REACT_APP_API_HOST)
+      : null;
   }
 
-  socialEntry = (type: TSocialAuthType, data: TSocialDataType): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
-      return this.apiService.post(`entry/${ type }`, data);
+  socialEntry = (
+    type: TSocialAuthType,
+    data: TSocialDataType,
+  ): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.post(`entry/${type}`, data);
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
   twitterLogin = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.get("twitter/login");
     }
 
@@ -33,7 +38,7 @@ class AccountService {
   };
 
   twitterToken = (data: any): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("twitter/token", data);
     }
 
@@ -41,7 +46,7 @@ class AccountService {
   };
 
   discordLogin = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.get("discord/login");
     }
 
@@ -49,7 +54,7 @@ class AccountService {
   };
 
   discordToken = (data: any): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("discord/token", data);
     }
 
@@ -57,15 +62,17 @@ class AccountService {
   };
 
   telegramLogin = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.get("telegram/login");
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  telegramValidateUserData = (data: TelegramUser): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+  telegramValidateUserData = (
+    data: TelegramUser,
+  ): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
       return this.apiService.post("telegram/validate", data);
     }
 
@@ -73,15 +80,15 @@ class AccountService {
   };
 
   socDisconnect = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
-      return this.apiService.post(`${ type }/disconnect`);
+    if (this.apiService) {
+      return this.apiService.post(`${type}/disconnect`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
   getAccountUserInfo = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.get("investor");
     }
 
@@ -89,7 +96,7 @@ class AccountService {
   };
 
   putInvestor = (data: IPutInvestor): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.put("investor", data);
     }
 
@@ -97,15 +104,15 @@ class AccountService {
   };
 
   getSocialEntry = (type: TSocialAuthType): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
-      return this.apiService.get(`entry/${ type }`);
+    if (this.apiService) {
+      return this.apiService.get(`entry/${type}`);
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
   deleteInvestor = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.delete("investor");
     }
 
@@ -129,7 +136,7 @@ class AccountService {
   };
 
   getInvestorStatistics = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.get("project-currency-abi");
     }
 
@@ -137,15 +144,15 @@ class AccountService {
   };
 
   post2faEntryCode = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
-      return this.apiService.post("entry/2fa/login",);
+    if (this.apiService) {
+      return this.apiService.post("entry/2fa/login");
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
   post2faEntryConfirm = (code: I2FaData): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("entry/2fa/confirm", code);
     }
 
@@ -153,7 +160,7 @@ class AccountService {
   };
 
   post2faEntryRetry = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("entry/2fa/retry");
     }
 
@@ -161,7 +168,7 @@ class AccountService {
   };
 
   post2faConnect = (data: I2FaData): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("2fa/connect", data);
     }
 
@@ -169,7 +176,7 @@ class AccountService {
   };
 
   post2faConnectConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("2fa/connect/confirm", data);
     }
 
@@ -177,7 +184,7 @@ class AccountService {
   };
 
   post2faDisconnect = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("/2fa/disconnect");
     }
 
@@ -185,7 +192,7 @@ class AccountService {
   };
 
   post2faDisconnectConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("/2fa/disconnect/confirm", data);
     }
 
@@ -193,7 +200,7 @@ class AccountService {
   };
 
   post2faRetry = (): Promise<AxiosResponse<any>> => {
-    if(this.apiService) {
+    if (this.apiService) {
       return this.apiService.post("2fa/retry");
     }
 

@@ -7,7 +7,13 @@ import { useLocation } from "react-router-dom";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 import { Helmet } from "react-helmet";
 
-import { IDropListItem, INetwork, IAllocationsData, IStatusAllocation, IProject } from "@models";
+import {
+  IDropListItem,
+  INetwork,
+  IAllocationsData,
+  IStatusAllocation,
+  IProject,
+} from "@models";
 import { LoggerService } from "@services";
 import { WagmiContext, AppContext } from "@context";
 import { InfoCard } from "@components";
@@ -36,24 +42,47 @@ export const Dashboard = () => {
   const networkSelect = useRef(null);
   const location = useLocation();
 
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const { address } = useAccount();
 
   const { chain } = useNetwork();
-  const { chains, isLoading: switchNetworkLoading, switchNetworkAsync } = useSwitchNetwork();
+  const {
+    chains,
+    isLoading: switchNetworkLoading,
+    switchNetworkAsync,
+  } = useSwitchNetwork();
 
-  const [applicationsDataLoaded, setApplicationsDataLoaded] = useState<boolean>(true);
+  const [applicationsDataLoaded, setApplicationsDataLoaded] =
+    useState<boolean>(true);
   const [applicationsList, setApplicationsList] = useState<IProject[]>([]);
 
   const [dataLoaded, setDataLoaded] = useState<boolean>(true);
   const networks = useContextSelector(WagmiContext, state => state.networks);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const isWalletConnectLoading = useContextSelector(
+    AppContext,
+    state => state.isWalletConnectLoading,
+  );
+  const isWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.isWalletPopupOpen,
+  );
 
-  const connectWalletF = useContextSelector(AppContext, state => state.connectWallet);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const connectWalletF = useContextSelector(
+    AppContext,
+    state => state.connectWallet,
+  );
+  const setIsWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsWalletPopupOpen,
+  );
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
@@ -69,18 +98,19 @@ export const Dashboard = () => {
   const [network, setNetwork] = useState<INetwork | null>(null);
   const [projectNFTAbi, setProjectNFTAbi] = useState(null);
   const [projectTokenAbi, setProjectTokenAbi] = useState(null);
-  const [activeChainFilterStatus, setActiveChainFilterStatus] = useState<number>(0);
+  const [activeChainFilterStatus, setActiveChainFilterStatus] =
+    useState<number>(0);
 
   const isLoading = useMemo(() => {
-    if(switchNetworkLoading) {
+    if (switchNetworkLoading) {
       return true;
     }
 
-    if(isWalletPopupOpen?.status) {
+    if (isWalletPopupOpen?.status) {
       return true;
     }
 
-    if(isWalletConnectLoading) {
+    if (isWalletConnectLoading) {
       return true;
     }
 
@@ -88,7 +118,7 @@ export const Dashboard = () => {
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const getLocalNetwork = (chainId: number) => {
-    if(!networks) {
+    if (!networks) {
       return;
     }
 
@@ -96,14 +126,16 @@ export const Dashboard = () => {
   };
 
   const getApplications = async () => {
-    if(!address) {
+    if (!address) {
       return;
     }
 
     try {
       setApplicationsDataLoaded(false);
 
-      const { data } = await dashboardService.getDashboardApplicationsData(address);
+      const { data } = await dashboardService.getDashboardApplicationsData(
+        address,
+      );
       setApplicationsList(data.list);
     } catch (error) {
       LoggerService.error("Error during fetching applications data", error);
@@ -113,7 +145,7 @@ export const Dashboard = () => {
   };
 
   const fetchData = async (chainId?: number) => {
-    if(!isWalletConnected || !networks || !chain) {
+    if (!isWalletConnected || !networks || !chain) {
       return;
     }
 
@@ -130,10 +162,14 @@ export const Dashboard = () => {
 
       const { name } = network;
 
-      if(address) {
-        const { data: allocations } = await dashboardService.getDashboardAllocationsData(address, name);
-        const { data: projectNFTAbi } = await projectService.getProjectAbiData("erc721");
-        const { data: projectTokenAbi } = await projectService.getProjectAbiData("erc20");
+      if (address) {
+        const { data: allocations } =
+          await dashboardService.getDashboardAllocationsData(address, name);
+        const { data: projectNFTAbi } = await projectService.getProjectAbiData(
+          "erc721",
+        );
+        const { data: projectTokenAbi } =
+          await projectService.getProjectAbiData("erc20");
 
         if (componentMounted.current) {
           setAllocationsData(allocations);
@@ -164,13 +200,11 @@ export const Dashboard = () => {
 
   const createListOfNetworks = () => {
     if (networks && networks.length) {
-      const networksData: IDropListItem[] = networks.map((item: any) => (
-        {
-          img: item.icon,
-          name: item.name,
-          value: item.chainId,
-        }
-      ));
+      const networksData: IDropListItem[] = networks.map((item: any) => ({
+        img: item.icon,
+        name: item.name,
+        value: item.chainId,
+      }));
 
       if (componentMounted.current) {
         setListOfNetworks(networksData);
@@ -183,7 +217,7 @@ export const Dashboard = () => {
   };
 
   const handleNetworkChange = async (chainId: number) => {
-    if(!isWalletConnected || !chain || !switchNetworkAsync) {
+    if (!isWalletConnected || !chain || !switchNetworkAsync) {
       return;
     }
 
@@ -202,17 +236,17 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
-    if(!networks || !networks[0].chainId || !connectWalletF) {
+    if (!networks || !networks[0].chainId || !connectWalletF) {
       return;
     }
 
-    if(isMobile) {
+    if (isMobile) {
       connectWalletF(networks[0].chainId, "WalletConnect");
 
       return;
     }
 
-    if(setIsWalletPopupOpen) {
+    if (setIsWalletPopupOpen) {
       setIsWalletPopupOpen({ status: true, chainId: networks[0].chainId });
     }
   };
@@ -223,7 +257,7 @@ export const Dashboard = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -236,9 +270,11 @@ export const Dashboard = () => {
 
     getApplications();
 
-    const isChainSupported = chains.find(chainItem => chain.id === chainItem.id);
+    const isChainSupported = chains.find(
+      chainItem => chain.id === chainItem.id,
+    );
 
-    if(isChainSupported) {
+    if (isChainSupported) {
       setChainId(chain.id);
 
       fetchData();
@@ -246,7 +282,7 @@ export const Dashboard = () => {
       return;
     }
 
-    if(networks && networks[0]) {
+    if (networks && networks[0]) {
       setChainId(networks[0].chainId);
 
       fetchData(networks[0].chainId);
@@ -259,35 +295,31 @@ export const Dashboard = () => {
         <title>Dashboard</title>
       </Helmet>
 
-      { isWalletConnected ? (
-        <Box
-          className={ classnames(st.wrapper, "c-wrap") }
-          mt={ 5 }
-          mb={ 5 }
-        >
+      {isWalletConnected ? (
+        <Box className={classnames(st.wrapper, "c-wrap")} mt={5} mb={5}>
           <Applications
-            projects={ applicationsList }
-            dataLoaded={ applicationsDataLoaded }
-            listOfNetworks={ listOfNetworks }
+            projects={applicationsList}
+            dataLoaded={applicationsDataLoaded}
+            listOfNetworks={listOfNetworks}
           />
 
-          <Box mt={ 10 }>
+          <Box mt={10}>
             <Allocations
-              chainFilterStatuses={ chainFilterStatuses }
-              activeChainFilterStatus={ activeChainFilterStatus }
-              selectedChainId={ selectedChainId }
-              listOfNetworks={ listOfNetworks }
-              networkSelect={ networkSelect }
-              dataLoaded={ dataLoaded }
-              fetchError={ fetchError }
-              allocatiosData={ allocatiosData }
-              chainId={ chainId }
-              projectNFTAbi={ projectNFTAbi }
-              projectTokenAbi={ projectTokenAbi }
-              network={ network }
-              fetchData={ fetchData }
-              handleNetworkChange={ handleNetworkChange }
-              setActiveChainFilterStatus={ setActiveChainFilterStatus }
+              chainFilterStatuses={chainFilterStatuses}
+              activeChainFilterStatus={activeChainFilterStatus}
+              selectedChainId={selectedChainId}
+              listOfNetworks={listOfNetworks}
+              networkSelect={networkSelect}
+              dataLoaded={dataLoaded}
+              fetchError={fetchError}
+              allocatiosData={allocatiosData}
+              chainId={chainId}
+              projectNFTAbi={projectNFTAbi}
+              projectTokenAbi={projectTokenAbi}
+              network={network}
+              fetchData={fetchData}
+              handleNetworkChange={handleNetworkChange}
+              setActiveChainFilterStatus={setActiveChainFilterStatus}
             />
           </Box>
         </Box>
@@ -295,11 +327,11 @@ export const Dashboard = () => {
         <InfoCard
           title="Please, connect wallet"
           subTitle="Connect your wallet and start participating in sales"
-          actionName={ "Connect Wallet" }
-          loading={ isLoading }
-          onClick={ connectWallet }
+          actionName={"Connect Wallet"}
+          loading={isLoading}
+          onClick={connectWallet}
         />
-      ) }
+      )}
     </div>
   );
 };

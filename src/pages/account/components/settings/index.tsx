@@ -11,7 +11,9 @@ import { Delete } from "./components/delete";
 import st from "./settings.module.css";
 
 export const Settings = () => {
-  const [activeTab, setActiveTab] = useState<TSettingsTabs | string>("Personal info");
+  const [activeTab, setActiveTab] = useState<TSettingsTabs | string>(
+    "Personal info",
+  );
 
   const tabs = [
     {
@@ -32,21 +34,21 @@ export const Settings = () => {
   ];
 
   return (
-    <div className={ st.settings }>
-      <Box mb={ 3 }>
+    <div className={st.settings}>
+      <Box mb={3}>
         <Tabs
           type="secondary"
-          activeTab={ activeTab }
-          tabs={ tabs }
-          changeFn={ (tab) => setActiveTab(tab) }
+          activeTab={activeTab}
+          tabs={tabs}
+          changeFn={tab => setActiveTab(tab)}
         />
       </Box>
 
-      { activeTab === "Personal info" && <PersonalInfo /> }
+      {activeTab === "Personal info" && <PersonalInfo />}
 
-      { activeTab === "Security" && <Security /> }
+      {activeTab === "Security" && <Security />}
 
-      { activeTab === "Delete" && <Delete /> }
+      {activeTab === "Delete" && <Delete />}
     </div>
   );
 };

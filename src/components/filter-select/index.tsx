@@ -8,10 +8,10 @@ import { Button, Icon } from "@components";
 import st from "./filter.module.css";
 
 type Props = {
-  filterData: IFilterData
-  isDisabled?: boolean
-  handleFiltersDataChange: any
-}
+  filterData: IFilterData;
+  isDisabled?: boolean;
+  handleFiltersDataChange: any;
+};
 
 export const FilterSelect = ({
   filterData,
@@ -21,7 +21,7 @@ export const FilterSelect = ({
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
   const showList = useMemo(() => {
-    if(isDisabled) {
+    if (isDisabled) {
       return false;
     }
 
@@ -31,10 +31,10 @@ export const FilterSelect = ({
   const handleSelectFilter = (item: IFilterItem) => {
     try {
       filterData.items.forEach((filterItem: IFilterItem) => {
-        if(filterItem.title === item.title) {
+        if (filterItem.title === item.title) {
           filterItem.status = !filterItem.status;
 
-          throw(true);
+          throw true;
         }
       });
     } catch (error) {
@@ -43,83 +43,79 @@ export const FilterSelect = ({
   };
 
   return (
-    <section className={ st.wrapper }>
+    <section className={st.wrapper}>
       <Button
-        className={ st["select-button"] }
+        className={st["select-button"]}
         style="outlined"
         size="small"
-        disabled={ isDisabled }
-        onClick={ () => setIsOpened(!isOpened) }
+        disabled={isDisabled}
+        onClick={() => setIsOpened(!isOpened)}
       >
         <Box className="c-flex-items-center">
-          <Box
-            className="c-font-16-20"
-            mr={ 2 }
-          >{ filterData.title }</Box>
+          <Box className="c-font-16-20" mr={2}>
+            {filterData.title}
+          </Box>
 
           <Box
-            sx={ { display: "flex", alignItems: "center", justifyContent: "center" } }
-            mx={ -.5 }
-            my={ -.6 }
-            style={ { transform: isOpened ? "rotate(180deg)" : undefined } }
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+            mx={-0.5}
+            my={-0.6}
+            style={{ transform: isOpened ? "rotate(180deg)" : undefined }}
           >
-            <Icon
-              name="menu-select"
-              size="24"
-            />
+            <Icon name="menu-select" size="24" />
           </Box>
         </Box>
       </Button>
 
-      { showList && (
-        <section className={ st["menu-wrapper"] }>
+      {showList && (
+        <section className={st["menu-wrapper"]}>
           <div
-            className={ st.closer }
-            onClick={ () => setIsOpened(!isOpened) }
+            className={st.closer}
+            onClick={() => setIsOpened(!isOpened)}
           ></div>
 
-          <div className={ st.content }>
-            <ul className={ st.items }>
-              { filterData.items.length > 0 && filterData.items.map(( item ) => (
-                <li
-                  className={ st.item }
-                  key={ item.id }
-                >
-                  <Button
-                    className={ st.button }
-                    style="ghost"
-                    size="small"
-                    onClick={ () => handleSelectFilter(item) }
-                  >
-                    <Box className={ classnames({ "c-font-color-3": item.status }, "c-flex-items-center") }>
+          <div className={st.content}>
+            <ul className={st.items}>
+              {filterData.items.length > 0 &&
+                filterData.items.map(item => (
+                  <li className={st.item} key={item.id}>
+                    <Button
+                      className={st.button}
+                      style="ghost"
+                      size="small"
+                      onClick={() => handleSelectFilter(item)}
+                    >
                       <Box
-                        className="c-font-16-20 c-fw-400"
-                        mr={ 2 }
-                      >{ item.title }</Box>
-
-                      { item.status && (
-                        <Box
-                          className="c-flex-items-center"
-                          ml="auto"
-                        >
-                          <Icon
-                            name="check-mark"
-                            size="16"
-                          />
+                        className={classnames(
+                          { "c-font-color-3": item.status },
+                          "c-flex-items-center",
+                        )}
+                      >
+                        <Box className="c-font-16-20 c-fw-400" mr={2}>
+                          {item.title}
                         </Box>
-                      ) }
-                    </Box>
-                  </Button>
-                </li>
-              ) )}
+
+                        {item.status && (
+                          <Box className="c-flex-items-center" ml="auto">
+                            <Icon name="check-mark" size="16" />
+                          </Box>
+                        )}
+                      </Box>
+                    </Button>
+                  </li>
+                ))}
             </ul>
           </div>
         </section>
-      ) }
+      )}
     </section>
   );
 };
 
 FilterSelect.defaultProps = {
-  isDisabled: false
+  isDisabled: false,
 } as Partial<Props>;

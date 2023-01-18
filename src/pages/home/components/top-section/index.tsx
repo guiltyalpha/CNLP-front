@@ -9,46 +9,64 @@ import st from "./top-section.module.css";
 export const TopSection = () => {
   return (
     <Box
-      className={ st.wrapper }
-      pt={ { xs: 3, sm: 8, md: 15.5 } }
-      mb={ { xs: 7, sm: 10, md: 15.5 } }
+      className={st.wrapper}
+      pt={{ xs: 3, sm: 8, md: 15.5 }}
+      mb={{ xs: 7, sm: 10, md: 15.5 }}
     >
-      <Box className={ classnames(st.cont, "c-wrap") }>
-        <Box className={ st.content }>
+      <Box className={classnames(st.cont, "c-wrap")}>
+        <Box className={st.content}>
           <Box
-            className={ classnames( st.title, "c-font-32-38 c-sm-font-48-56 c-md-font-60-60 c-fw-500 c-font-color c-text-shadow") }
+            className={classnames(
+              st.title,
+              "c-font-32-38 c-sm-font-48-56 c-md-font-60-60 c-fw-500 c-font-color c-text-shadow",
+            )}
             component="h1"
-            mb={ { md: 5 } }
+            mb={{ md: 5 }}
           >
-            <span className="c-font-color-3">Multichain ecosystem</span> for boosting crypto portfolio
+            <span className="c-font-color-3">Multichain ecosystem</span> for
+            boosting crypto portfolio
           </Box>
 
-          <div className={ st.decor }></div>
+          <div className={st.decor}></div>
 
           <Box
-            className={ classnames(st.text, "c-font-32-38 c-fw-500 c-font-color c-text-shadow") }
-            mb={ { xs: 1, sm: 2 } }
-          >Make crypto alpha way</Box>
+            className={classnames(
+              st.text,
+              "c-font-32-38 c-fw-500 c-font-color c-text-shadow",
+            )}
+            mb={{ xs: 1, sm: 2 }}
+          >
+            Make crypto alpha way
+          </Box>
 
           <Box
-            className={ classnames(st.text, "c-font-16-22 c-sm-font-20-24 c-font-color c-text-shadow") }
-            mb={ { xs: 2, sm: 3 } }
-          >No more bots. No more lotteries. Just real allocation and community</Box>
+            className={classnames(
+              st.text,
+              "c-font-16-22 c-sm-font-20-24 c-font-color c-text-shadow",
+            )}
+            mb={{ xs: 2, sm: 3 }}
+          >
+            No more bots. No more lotteries. Just real allocation and community
+          </Box>
 
-          <div className={ st.buttons }>
+          <div className={st.buttons}>
             <Button
-              className={ st.button }
+              className={st.button}
               style="colorfull"
               href="/launcher"
               target="_self"
-            ><div>Launcher</div></Button>
+            >
+              <div>Launcher</div>
+            </Button>
 
             <Button
-              className={ st.button }
+              className={st.button}
               style="colorfull"
               href="/quest"
               target="_self"
-            ><div>AlphaQuest</div></Button>
+            >
+              <div>AlphaQuest</div>
+            </Button>
           </div>
         </Box>
       </Box>

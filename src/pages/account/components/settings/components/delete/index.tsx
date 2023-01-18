@@ -17,13 +17,18 @@ export const Delete = () => {
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isReqError, setIsReqError] = useState<boolean>(false);
-  const [currentStep, setCurrentStep] = useState<"init" | "code" | "confirm">("init");
+  const [currentStep, setCurrentStep] = useState<"init" | "code" | "confirm">(
+    "init",
+  );
   const [currentDate, setCurrentDate] = useState<number | null>(null);
 
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
 
   const deleteUser = async () => {
-    if(!setAccountInfo) {
+    if (!setAccountInfo) {
       return;
     }
 
@@ -41,7 +46,7 @@ export const Delete = () => {
           discord: null,
           telegram: null,
           twitter: null,
-        }
+        },
       });
 
       navigate("/");
@@ -54,41 +59,39 @@ export const Delete = () => {
 
   return (
     <>
-      { currentStep === "init" && (
+      {currentStep === "init" && (
         <InitStep
-          setIsPopupOpen={ setIsPopupOpen }
-          setCurrentStep={ setCurrentStep }
-          isLoaded={ isLoaded }
+          setIsPopupOpen={setIsPopupOpen}
+          setCurrentStep={setCurrentStep}
+          isLoaded={isLoaded}
         />
-      ) }
+      )}
 
-      { currentStep === "code" && (
+      {currentStep === "code" && (
         <TwoFactorFirstStep
-          setIsReqError={ setIsReqError }
-          setCurrentStep={ setCurrentStep }
-          setCurrentDate={ setCurrentDate }
+          setIsReqError={setIsReqError}
+          setCurrentStep={setCurrentStep}
+          setCurrentDate={setCurrentDate}
         />
-      ) }
+      )}
 
-      { currentStep === "confirm" && (
+      {currentStep === "confirm" && (
         <TwoFactorSecondStep
-          currentDate={ currentDate }
-          setIsReqError={ setIsReqError }
-          setCurrentStep={ setCurrentStep }
-          setCurrentDate={ setCurrentDate }
-          setIsPopupOpen={ setIsPopupOpen }
+          currentDate={currentDate}
+          setIsReqError={setIsReqError}
+          setCurrentStep={setCurrentStep}
+          setCurrentDate={setCurrentDate}
+          setIsPopupOpen={setIsPopupOpen}
         />
-      ) }
+      )}
 
       <DeletePopup
-        isPopupOpen={ isPopupOpen }
-        setIsPopupOpen={ setIsPopupOpen }
-        handleDelete={ deleteUser }
+        isPopupOpen={isPopupOpen}
+        setIsPopupOpen={setIsPopupOpen}
+        handleDelete={deleteUser}
       />
 
-      { isReqError && (
-        <LimitMessage />
-      ) }
+      {isReqError && <LimitMessage />}
     </>
   );
 };

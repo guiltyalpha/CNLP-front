@@ -19,7 +19,10 @@ import st from "./scorebord.module.css";
 export const Scoreboard = () => {
   const { id } = useParams();
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const [scores, setScores] = useState<IScore[]>([]);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -28,69 +31,78 @@ export const Scoreboard = () => {
     {
       header: "Place",
       render: ({ place }: IScore) => (
-        <div className={ st.place }>
-          { place < 4 && (
+        <div className={st.place}>
+          {place < 4 && (
             <Icon
-              className={ classnames("table-content", st.decor) }
-              name={ `place-${ place }` }
+              className={classnames("table-content", st.decor)}
+              name={`place-${place}`}
               size="24"
             />
-          ) }
+          )}
 
-          <p className="table-content">{ place }</p>
+          <p className="table-content">{place}</p>
         </div>
       ),
       width: "23%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Name",
       render: ({ wallet }: IScore) => {
-        const isUser = accountInfo?.username ? accountInfo?.username === wallet : false;
+        const isUser = accountInfo?.username
+          ? accountInfo?.username === wallet
+          : false;
 
         return (
           <>
-            { isUser && <div className="decor"/> }
+            {isUser && <div className="decor" />}
 
-            <p className="table-content">{ wallet }</p>
+            <p className="table-content">{wallet}</p>
           </>
         );
       },
       width: "23%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Points on Project",
       render: ({ earnedPoints }: IScore) => {
         const number = earnedPoints.toFixed(2);
 
-        return <p className="table-content">{ HelperService.addNumberSeparator(number) }</p>;
+        return (
+          <p className="table-content">
+            {HelperService.addNumberSeparator(number)}
+          </p>
+        );
       },
       width: "31%",
-      align: "center"
+      align: "center",
     },
     {
       header: "Tasks",
       render: ({ projectTasksCount, completedProjectTasksCount }: IScore) => (
         <>
-          <p className="table-content c-font-color-8">{ completedProjectTasksCount }</p>
+          <p className="table-content c-font-color-8">
+            {completedProjectTasksCount}
+          </p>
           <p className="table-content c-font-color-5">/</p>
-          <p className="table-content c-font-color-5">{ projectTasksCount }</p>
+          <p className="table-content c-font-color-5">{projectTasksCount}</p>
         </>
       ),
       width: "23%",
-      align: "center"
+      align: "center",
     },
   ];
 
-  const getScores = async() => {
-    if(!id) {
+  const getScores = async () => {
+    if (!id) {
       return;
     }
 
     try {
       setIsLoaded(false);
-      const { data: scoreboardData } = await loyaltyService.getLoyaltyScoreboard(id);
+      const { data: scoreboardData } =
+        await loyaltyService.getLoyaltyScoreboard(id);
       setScores(scoreboardData.scoreboard);
     } catch (error) {
       LoggerService.error("Failed during getScores", error);
@@ -104,46 +116,54 @@ export const Scoreboard = () => {
   }, [accountInfo]);
 
   return (
-    <div style={ { position: "relative" } }>
-      { !isLoaded ? (
-        <Box p={ 2 }>
+    <div style={{ position: "relative" }}>
+      {!isLoaded ? (
+        <Box p={2}>
           <Loader />
         </Box>
       ) : (
         <>
-          { scores.length > 0 ? (
-            <section className={ st.table }>
+          {scores.length > 0 ? (
+            <section className={st.table}>
               <Table
-                mobile={ 0 }
-                columns={ columns }
-                items={ scores }
-                loaded={ true }
+                mobile={0}
+                columns={columns}
+                items={scores}
+                loaded={true}
                 type="secondary"
                 emptyTitle="You haven't participated in any projects"
-                maxHeight={ 509 }
+                maxHeight={509}
               />
             </section>
           ) : (
             <>
-              { !accountInfo?.connected ? (
-                <ConnectAccount title="No one has started the tasks, be the first and get the first place"/>
+              {!accountInfo?.connected ? (
+                <ConnectAccount title="No one has started the tasks, be the first and get the first place" />
               ) : (
-                <section className={ st["table-decor"] }>
-                  <div className={ st.image }>
+                <section className={st["table-decor"]}>
+                  <div className={st.image}>
                     <img
                       className="lazyload"
-                      src={ scoreboard }
+                      src={scoreboard}
                       title="scoreboard"
                     />
                   </div>
 
-                  <p className={ classnames(st.text, "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center") }>No one has started the tasks, be the first and get the first place</p>
+                  <p
+                    className={classnames(
+                      st.text,
+                      "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center",
+                    )}
+                  >
+                    No one has started the tasks, be the first and get the first
+                    place
+                  </p>
                 </section>
-              ) }
+              )}
             </>
-          ) }
+          )}
         </>
-      ) }
+      )}
     </div>
   );
 };

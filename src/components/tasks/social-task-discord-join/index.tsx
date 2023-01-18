@@ -11,10 +11,7 @@ import {
   Markdown,
   DiscordLogin,
 } from "@components";
-import {
-  HelperService,
-  LoggerService,
-} from "@services";
+import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
 import {
   TStatus,
@@ -22,23 +19,20 @@ import {
   ILoyaltyTaskPoints,
   TSocialDataType,
 } from "@models";
-import {
-  loyaltyService,
-  accountService,
-} from "@api";
+import { loyaltyService, accountService } from "@api";
 
 import st from "../tasks.module.css";
 
 type Props = {
-  data: any
-  type: "primary" | "sequence"
-  localTasksData: ILoyaltyTask[]
-  localPoints: ILoyaltyTaskPoints
-  projectSoonStatus: boolean
-  projectExpiredStatus: any
-  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
-}
+  data: any;
+  type: "primary" | "sequence";
+  localTasksData: ILoyaltyTask[];
+  localPoints: ILoyaltyTaskPoints;
+  projectSoonStatus: boolean;
+  projectExpiredStatus: any;
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+};
 
 const icons = {
   active: "loyalty-discord",
@@ -67,11 +61,26 @@ export const SocialTaskDiscordJoin = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
-  const isSocialAuthLoaded = useContextSelector(AppContext, state => state.isSocialAuthLoaded);
-  const setIsSocialAuthLoaded = useContextSelector(AppContext, state => state.setIsSocialAuthLoaded);
-  const setAccountInfo = useContextSelector(AppContext, state => state.setAccountInfo);
-  const setIsRestrictionForCreationPopupOpen = useContextSelector(AppContext, state => state.setIsRestrictionForCreationPopupOpen);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const isSocialAuthLoaded = useContextSelector(
+    AppContext,
+    state => state.isSocialAuthLoaded,
+  );
+  const setIsSocialAuthLoaded = useContextSelector(
+    AppContext,
+    state => state.setIsSocialAuthLoaded,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
+  const setIsRestrictionForCreationPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsRestrictionForCreationPopupOpen,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(false);
@@ -80,12 +89,12 @@ export const SocialTaskDiscordJoin = ({
   const [errorMessage, setErrorMessage] = useState<string>("");
   const [activeStatus, setActiveStatus] = useState<number>(1);
 
-  const tooltipStatus = useMemo (() => {
-    if(!accountInfo?.connected) {
+  const tooltipStatus = useMemo(() => {
+    if (!accountInfo?.connected) {
       return "Login to start task";
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return "The project hasn't started yet";
     }
 
@@ -93,11 +102,11 @@ export const SocialTaskDiscordJoin = ({
   }, [accountInfo, projectSoonStatus]);
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if (isDone) {
       return "done";
     }
 
-    if(isExpired) {
+    if (isExpired) {
       return "expired";
     }
 
@@ -134,27 +143,27 @@ export const SocialTaskDiscordJoin = ({
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
-    if(data.status === "done") {
+    if (data.status === "done") {
       return false;
     }
 
-    if(data.status === "expired") {
+    if (data.status === "expired") {
       return false;
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return true;
     }
 
-    if(projectExpiredStatus.status) {
+    if (projectExpiredStatus.status) {
       return true;
     }
 
-    if(data.startAt && data.endAt) {
+    if (data.startAt && data.endAt) {
       return true;
     }
 
-    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+    if (data.startAt === null && data.endAt === null && data.body.completedAt) {
       return true;
     }
 
@@ -162,11 +171,11 @@ export const SocialTaskDiscordJoin = ({
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   const isDisabled = useMemo(() => {
-    if(tooltipStatus !== "") {
+    if (tooltipStatus !== "") {
       return true;
     }
 
-    if(!isLoaded) {
+    if (!isLoaded) {
       return true;
     }
 
@@ -174,12 +183,13 @@ export const SocialTaskDiscordJoin = ({
   }, [isLoaded, tooltipStatus]);
 
   const handleConnectAccount = async (data: TSocialDataType) => {
-    if(!setAccountInfo
-      || !accountInfo
-      || !setIsSocialAuthLoaded
-      || data.error
+    if (
+      !setAccountInfo ||
+      !accountInfo ||
+      !setIsSocialAuthLoaded ||
+      data.error
     ) {
-      if(setIsSocialAuthLoaded) {
+      if (setIsSocialAuthLoaded) {
         setIsSocialAuthLoaded(true);
       }
 
@@ -194,8 +204,8 @@ export const SocialTaskDiscordJoin = ({
         connectedAccounts: {
           ...accountInfo.connectedAccounts,
           discord: res.username,
-        }
-      } );
+        },
+      });
     } catch (error: any) {
       handleError(error);
     } finally {
@@ -207,7 +217,7 @@ export const SocialTaskDiscordJoin = ({
     setIsError(false);
     setErrorMessage("");
 
-    if(buttonName === "Join") {
+    if (buttonName === "Join") {
       joinDiscord();
 
       return;
@@ -219,7 +229,7 @@ export const SocialTaskDiscordJoin = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 400) {
+    if (response.status === 400) {
       setIsError(true);
       setErrorMessage("Discord task not completed");
       setActiveStatus(2);
@@ -227,7 +237,7 @@ export const SocialTaskDiscordJoin = ({
       return;
     }
 
-    if(response.status === 409 && setIsRestrictionForCreationPopupOpen) {
+    if (response.status === 409 && setIsRestrictionForCreationPopupOpen) {
       const { username } = response.data;
 
       setIsRestrictionForCreationPopupOpen({
@@ -250,10 +260,13 @@ export const SocialTaskDiscordJoin = ({
   const confirmFlow = async () => {
     try {
       setIsLoaded(false);
-      const { data: socialData } = await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
+      const { data: socialData } =
+        await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
-      if(socialData.success.status) {
-        const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+      if (socialData.success.status) {
+        const index = localTasksData.findIndex(
+          (task: ILoyaltyTask) => task.id === data.id,
+        );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
         item.status = "done";
         item.body = {
@@ -261,18 +274,13 @@ export const SocialTaskDiscordJoin = ({
           completedAt: socialData.success.body.completedAt,
         };
 
-        setLocalTasksData([
-          ...localTasksData,
-          item
-        ]);
+        setLocalTasksData([...localTasksData, item]);
 
-        setLocalPoints(
-          {
-            total: localPoints.total,
-            available: localPoints.available,
-            earned: localPoints.earned + item.points
-          }
-        );
+        setLocalPoints({
+          total: localPoints.total,
+          available: localPoints.available,
+          earned: localPoints.earned + item.points,
+        });
 
         setActiveStatus(4);
         setIsDone(true);
@@ -289,22 +297,19 @@ export const SocialTaskDiscordJoin = ({
   };
 
   const handleTaskExpired = () => {
-    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const index = localTasksData.findIndex(
+      (task: ILoyaltyTask) => task.id === data.id,
+    );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
     item.status = "expired";
 
-    setLocalTasksData([
-      ...localTasksData,
-      item
-    ]);
+    setLocalTasksData([...localTasksData, item]);
 
-    setLocalPoints(
-      {
-        total: localPoints.total - item.points,
-        available: localPoints.available,
-        earned: localPoints.earned
-      }
-    );
+    setLocalPoints({
+      total: localPoints.total - item.points,
+      available: localPoints.available,
+      earned: localPoints.earned,
+    });
 
     setIsExpired(true);
     setActiveStatus(4);
@@ -314,7 +319,7 @@ export const SocialTaskDiscordJoin = ({
     setIsDone(data.status === "done");
     setIsExpired(data.status === "expired" || projectExpiredStatus.status);
 
-    if(data.status === "done" || data.status === "expired") {
+    if (data.status === "done" || data.status === "expired") {
       setActiveStatus(4);
     } else {
       setActiveStatus(accountInfo?.connectedAccounts.discord ? 2 : 1);
@@ -323,150 +328,174 @@ export const SocialTaskDiscordJoin = ({
 
   return (
     <>
-      <Tooltip
-        value={ tooltipStatus }
-        placement="top"
-        followCursor
-      >
-        <section className={ classnames(st.wrapper, st["wrapper-social"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
-          { isError && (
-            <div className={ st.error }>
+      <Tooltip value={tooltipStatus} placement="top" followCursor>
+        <section
+          className={classnames(st.wrapper, st["wrapper-social"], {
+            [st.blocked]: tooltipStatus !== "",
+            [st.done]: status !== "active",
+          })}
+        >
+          {isError && (
+            <div className={st.error}>
               <Icon name="allarm" size="16" />
 
-              <Box
-                component="p"
-                className="c-font-10-16 c-font-color"
-                ml={ .5 }
-              >{ errorMessage }</Box>
+              <Box component="p" className="c-font-10-16 c-font-color" ml={0.5}>
+                {errorMessage}
+              </Box>
             </div>
-          ) }
+          )}
 
-          <Box className={ classnames( st.left ) }>
+          <Box className={classnames(st.left)}>
             <div>
-              <div className={ classnames( st.score, st["score-social"] ) }>
-                <div className={ st["icon-wrapper"] }>
-                  <Icon
-                    name={ icons[status] }
-                    size="24"
-                  />
+              <div className={classnames(st.score, st["score-social"])}>
+                <div className={st["icon-wrapper"]}>
+                  <Icon name={icons[status]} size="24" />
                 </div>
 
-                { status === "active" && (
+                {status === "active" && (
                   <Box
                     component="p"
-                    className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
-                    ml={ 1 }
-                  >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
-                ) }
+                    className={classnames(
+                      st.point,
+                      "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color",
+                    )}
+                    ml={1}
+                  >
+                    {HelperService.addNumberSeparator(data.points)}
+                    <span className="c-font-14-16 c-fw-500 c-font-color">
+                      pnt
+                    </span>
+                  </Box>
+                )}
 
-                { (status === "done" || status === "expired") && (
+                {(status === "done" || status === "expired") && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
-                    ml={ 1 }
-                  >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
-                ) }
+                    ml={1}
+                  >
+                    {status === "done" ? "DONE!" : "EXPIRED"}
+                  </Box>
+                )}
               </div>
 
-              <Box mt={ { xs: 0, md: 1 } }>
-                { showTimer && (
-                  <div className={ st.timer }>
+              <Box mt={{ xs: 0, md: 1 }}>
+                {showTimer && (
+                  <div className={st.timer}>
                     <TimeStatus
-                      soonStatus={ projectSoonStatus }
-                      expiredStatus={ projectExpiredStatus }
-                      dateCompleted={ data.body.completedAt }
-                      dateStart={ data.startAt }
-                      dateEnd={ data.endAt }
-                      done={ status === "done" }
+                      soonStatus={projectSoonStatus}
+                      expiredStatus={projectExpiredStatus}
+                      dateCompleted={data.body.completedAt}
+                      dateStart={data.startAt}
+                      dateEnd={data.endAt}
+                      done={status === "done"}
                       color="var(--text-color-2)"
-                      colorfull={ true }
-                      expiredDate={ true }
+                      colorfull={true}
+                      expiredDate={true}
                       format="MMMM dd"
-                      onComplete={ () => {
+                      onComplete={() => {
                         handleTaskExpired();
-                      } }
+                      }}
                     />
                   </div>
-                ) }
+                )}
 
-                { (status === "done" || status === "expired") && (
+                {(status === "done" || status === "expired") && (
                   <Box
                     className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                    mt={ 1 }
+                    mt={1}
                     component="p"
-                  >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }pnt</Box>
-                ) }
+                  >
+                    Earned{" "}
+                    {status === "done"
+                      ? HelperService.addNumberSeparator(data.points)
+                      : 0}
+                    pnt
+                  </Box>
+                )}
               </Box>
             </div>
           </Box>
 
-          <section className={ st.content }>
-            <Box
-              component="ul"
-              className={ st.steps }
-              mb={ { xs: .5, md: 0 } }
-            >
-              { progress.map(step => (
+          <section className={st.content}>
+            <Box component="ul" className={st.steps} mb={{ xs: 0.5, md: 0 }}>
+              {progress.map(step => (
                 <li
-                  className={ classnames(st.step, { [st["step-active"]]: step.status === "active" }, "c-font-10-13") }
-                  style={ { color: step.status === "done" ? "var(--tasks-social-text-color)" : "" } }
-                  key={ step.id }
-                >{ step.title }</li>
-              )) }
+                  className={classnames(
+                    st.step,
+                    { [st["step-active"]]: step.status === "active" },
+                    "c-font-10-13",
+                  )}
+                  style={{
+                    color:
+                      step.status === "done"
+                        ? "var(--tasks-social-text-color)"
+                        : "",
+                  }}
+                  key={step.id}
+                >
+                  {step.title}
+                </li>
+              ))}
             </Box>
 
-            <div className={ st["social-content"] }>
+            <div className={st["social-content"]}>
               <Box
                 className="c-font-color"
-                mr={ { md: 2 } }
-                mb={ { xs: status === "active" ? 1.5 : 0 } }
+                mr={{ md: 2 }}
+                mb={{ xs: status === "active" ? 1.5 : 0 }}
               >
-                <p className="c-font-24-29 c-fw-500">{ data.title }</p>
+                <p className="c-font-24-29 c-fw-500">{data.title}</p>
 
-                { data.body.description && (
-                  <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
-                ) }
+                {data.body.description && (
+                  <Markdown>
+                    {HelperService.parseMd(data.body.description)}
+                  </Markdown>
+                )}
               </Box>
 
-              { accountInfo?.connectedAccounts.discord && status === "active" && (
-                <Button
-                  className={ st.button }
-                  style="task"
-                  size="task"
-                  type="button"
-                  loading={ !isLoaded }
-                  disabled={ isDisabled }
-                  onClick={ handleClick }
-                >
-                  <div className={ classnames(st["button-content"], st.discord) }>
-                    <Icon
-                      name="discord"
-                      size="16"
-                    />
+              {accountInfo?.connectedAccounts.discord &&
+                status === "active" && (
+                  <Button
+                    className={st.button}
+                    style="task"
+                    size="task"
+                    type="button"
+                    loading={!isLoaded}
+                    disabled={isDisabled}
+                    onClick={handleClick}
+                  >
+                    <div
+                      className={classnames(st["button-content"], st.discord)}
+                    >
+                      <Icon name="discord" size="16" />
 
-                    <Box component="span" ml={ 1 }>{ buttonName }</Box>
-                  </div>
-                </Button>
-              ) }
+                      <Box component="span" ml={1}>
+                        {buttonName}
+                      </Box>
+                    </div>
+                  </Button>
+                )}
 
-              { !accountInfo?.connectedAccounts.discord && status === "active" && (
-                <DiscordLogin
-                  className={ classnames(st["button-content"], st.discord) }
-                  text="Connect"
-                  handleData={ (data: TSocialDataType) => {
-                    handleConnectAccount(data);
-                  } }
-                  iconSize="16"
-                  isSocialLoaded={ isLoaded && isSocialAuthLoaded }
-                  clickInitFn={ () => {
-                    if(!setIsSocialAuthLoaded) {
-                      return;
-                    }
+              {!accountInfo?.connectedAccounts.discord &&
+                status === "active" && (
+                  <DiscordLogin
+                    className={classnames(st["button-content"], st.discord)}
+                    text="Connect"
+                    handleData={(data: TSocialDataType) => {
+                      handleConnectAccount(data);
+                    }}
+                    iconSize="16"
+                    isSocialLoaded={isLoaded && isSocialAuthLoaded}
+                    clickInitFn={() => {
+                      if (!setIsSocialAuthLoaded) {
+                        return;
+                      }
 
-                    setIsSocialAuthLoaded(false);
-                  } }
-                />
-              ) }
+                      setIsSocialAuthLoaded(false);
+                    }}
+                  />
+                )}
             </div>
           </section>
         </section>
