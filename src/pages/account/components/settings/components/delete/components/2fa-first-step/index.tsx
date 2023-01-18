@@ -41,9 +41,10 @@ export const TwoFactorFirstStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faConnect({
-        phoneNumber: `+${ values.phone }`,
-      });
+      await accountService.post2faEntryCode();
+      // await accountService.post2faEntryCode(
+      //   phoneNumber: `+${ values.phone }`,
+      // });
 
       setCurrentStep("confirm");
 
@@ -97,7 +98,7 @@ export const TwoFactorFirstStep = ({
     }
 
     return false;
-  }, [formik, isLoaded, accountInfo]);
+  }, [formik, isLoaded]);
 
   const userCountry = useMemo(() => {
     if(userData?.country) {
@@ -110,10 +111,22 @@ export const TwoFactorFirstStep = ({
   return (
     <>
       <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={ .5 }
+      >Delete your account</Box>
+
+      <Box
+        className="c-font-14-20 c-font-color"
+        component="p"
+        mb={ 3 }
+      >Enter your details to delete your account</Box>
+
+      <Box
         className="c-font-14-20 c-font-color"
         component="p"
         mb={ 1.2 }
-      >Enter your phone number</Box>
+      >Pass Two-Factor Authentication to delete your account</Box>
 
       <Box
         className={ st.form }
@@ -154,6 +167,17 @@ export const TwoFactorFirstStep = ({
           disabled={ isDisabled }
         >Send</Button>
       </Box>
+
+      <div className={ st.footer }>
+        <Button
+          className={ st.link }
+          type="button"
+          style="icon"
+          loading={ !isLoaded }
+          disabled={ !isLoaded }
+          onClick={ () => setCurrentStep("init") }
+        >Cancel</Button>
+      </div>
     </>
   );
 };

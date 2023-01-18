@@ -97,7 +97,7 @@ export const TwoFactorFirstStep = ({
     }
 
     return false;
-  }, [formik, isLoaded, accountInfo]);
+  }, [formik, isLoaded]);
 
   const userCountry = useMemo(() => {
     if(userData?.country) {

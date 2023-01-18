@@ -143,19 +143,17 @@ export const Accounts = () => {
 
   return (
     <div className={ st.content }>
-      <div className={ st.text }>
-        <Box
-          className="c-font-20-24 c-fw-500 c-font-color"
-          component="p"
-          mb={ .5 }
-        >Connect your accounts</Box>
+      <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={ .5 }
+      >Activity accounts</Box>
 
-        <Box
-          className="c-font-14-20 c-font-color"
-          component="p"
-          mb={ 3 }
-        >Add your referral code and increase your income</Box>
-      </div>
+      <Box
+        className="c-font-14-20 c-font-color"
+        component="p"
+        mb={ 3 }
+      >These accounts are used for AlphaQuest tasks and other activities</Box>
 
       <Box mb={ 3 }>
         { !accountInfo?.connectedAccounts.twitter ? (

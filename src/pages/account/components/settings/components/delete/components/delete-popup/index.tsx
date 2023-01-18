@@ -68,7 +68,7 @@ export const DeletePopup = ({
 
               <footer className={ st.footer }>
                 <Button
-                  className={ classnames(st.butt, "c-font-color") }
+                  className={ st.butt }
                   style="colorfull-error"
                   size="medium"
                   type="button"
@@ -79,13 +79,13 @@ export const DeletePopup = ({
                   } }
                 >
                   <Box
-                    className="c-font-16-20 c-fw-500 c-font-color"
+                    className="c-font-16-20 c-fw-500"
                     component="p"
                   >Delete</Box>
                 </Button>
 
                 <Button
-                  className={ classnames(st.butt, "c-font-color") }
+                  className={ st.butt }
                   style="colorfull"
                   size="medium"
                   type="button"
@@ -93,7 +93,7 @@ export const DeletePopup = ({
                     setIsPopupOpen(false);
                   } }
                 >
-                  <Box className="c-font-16-20 c-fw-500 c-font-color">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
                 </Button>
               </footer>
             </div>

@@ -82,11 +82,11 @@ export const DisconnectPopup = ({
                 className="c-font-16-22 c-font-color"
                 component="p"
                 mb={ 3 }
-              >When an account is disabled, all progress associated with it will be deleted.</Box>
+              >Are you sure? If you'll disconnect an account, all progress in the ongoing tasks will be deleted.</Box>
 
               <footer className={ st.footer }>
                 <Button
-                  className={ classnames(st.butt, "c-font-color") }
+                  className={ st.butt }
                   style="colorfull-error"
                   size="medium"
                   type="button"
@@ -100,13 +100,13 @@ export const DisconnectPopup = ({
                   } }
                 >
                   <Box
-                    className="c-font-16-20 c-fw-500 c-font-color"
+                    className="c-font-16-20 c-fw-500"
                     component="p"
                   >Disconnect</Box>
                 </Button>
 
                 <Button
-                  className={ classnames(st.butt, "c-font-color") }
+                  className={ st.butt }
                   style="colorfull"
                   size="medium"
                   type="button"
@@ -115,7 +115,7 @@ export const DisconnectPopup = ({
                     setIsPopupOpen(false);
                   } }
                 >
-                  <Box className="c-font-16-20 c-fw-500 c-font-color">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
                 </Button>
               </footer>
             </div>

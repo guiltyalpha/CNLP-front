@@ -97,7 +97,7 @@ export const TwoFactorFirstStep = ({
     }
 
     return false;
-  }, [isLoaded]);
+  }, [isLoaded, formik]);
 
   const userPhone = useMemo(() => {
     if(accountInfo?.security?.phoneNumber) {

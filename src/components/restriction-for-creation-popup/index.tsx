@@ -27,7 +27,7 @@ export const RestrictionForCreationPopup = () => {
               <Box
                 className={ classnames(st.title, "c-font-24-26 c-fw-500 c-font-color") }
                 component="p"
-              >Restriction for creation</Box>
+              >Restriction for connection</Box>
 
               <Button
                 className="c-font-color"
@@ -67,7 +67,7 @@ export const RestrictionForCreationPopup = () => {
                 className="c-font-16-22 c-font-color"
                 component="p"
                 mb={ 3 }
-              >This { isRestrictionForCreationPopupOpen.type } account is already used in other account on Platform. To use, disable it in another account.</Box>
+              >This <span className={ st.type }>{ isRestrictionForCreationPopupOpen.type }</span> account is already used in other account on Platform. To use, disable it in another account.</Box>
 
               <footer className={ st.footer }>
                 <Button
@@ -81,7 +81,7 @@ export const RestrictionForCreationPopup = () => {
                     }
                   } }
                 >
-                  <Box className="c-font-16-20 c-fw-500 c-font-color">OK</Box>
+                  <Box className="c-font-16-20 c-fw-500">OK</Box>
                 </Button>
               </footer>
             </div>

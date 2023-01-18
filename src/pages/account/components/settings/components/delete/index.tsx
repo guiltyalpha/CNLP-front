@@ -12,8 +12,6 @@ import { TwoFactorFirstStep } from "./components/2fa-first-step";
 import { TwoFactorSecondStep } from "./components/2fa-second-step";
 import { LimitMessage } from "../limit-message";
 
-import st from "./delete.module.css";
-
 export const Delete = () => {
   const navigate = useNavigate();
   const [isPopupOpen, setIsPopupOpen] = useState<boolean>(false);
@@ -55,7 +53,7 @@ export const Delete = () => {
   };
 
   return (
-    <div className={ st.wrapper }>
+    <>
       { currentStep === "init" && (
         <InitStep
           setIsPopupOpen={ setIsPopupOpen }
@@ -91,6 +89,6 @@ export const Delete = () => {
       { isReqError && (
         <LimitMessage />
       ) }
-    </div>
+    </>
   );
 };

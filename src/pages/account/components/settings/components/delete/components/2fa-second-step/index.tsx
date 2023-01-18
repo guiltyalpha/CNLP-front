@@ -46,9 +46,11 @@ export const TwoFactorSecondStep = ({
     setIsLoaded(false);
 
     try {
-      const { data } = await accountService.post2faConnectConfirm({
+      const { data } = await accountService.post2faEntryConfirm({
         code: values.code
       });
+
+      console.log(data);
 
       setIsPopupOpen(true);
     } catch (error: any) {
@@ -133,7 +135,7 @@ export const TwoFactorSecondStep = ({
     }
 
     return false;
-  }, [formik, isLoaded, accountInfo]);
+  }, [formik, isLoaded]);
 
   return (
     <>

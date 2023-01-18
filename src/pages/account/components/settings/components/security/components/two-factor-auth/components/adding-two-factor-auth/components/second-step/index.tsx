@@ -137,7 +137,7 @@ export const TwoFactorSecondStep = ({
     }
 
     return false;
-  }, [formik, isLoaded, accountInfo]);
+  }, [formik, isLoaded]);
 
   return (
     <>

@@ -63,3 +63,7 @@
 .butt {
   width: calc(50% - 8px);
 }
+
+.type {
+  text-transform: capitalize;
+}
