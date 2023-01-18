@@ -52,7 +52,7 @@ export const Referral = () => {
         newInvestor: false,
       });
     } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+      LoggerService.error("Error during update user info", err);
     } finally {
       setIsLoaded(true);
     }

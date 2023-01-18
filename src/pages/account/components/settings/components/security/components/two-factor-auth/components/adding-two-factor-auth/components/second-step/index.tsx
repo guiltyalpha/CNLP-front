@@ -81,7 +81,7 @@ export const TwoFactorSecondStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429) {
+    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
       setIsReqError(true);
 
       return;
@@ -93,7 +93,7 @@ export const TwoFactorSecondStep = ({
       return;
     }
 
-    LoggerService.error("Error during social task - 'discord join'", error);
+    LoggerService.error("Error during add 2fa - send code", error);
   };
 
   const initialValues: FormFields = {

@@ -44,7 +44,7 @@ export const Username = () => {
       return;
     }
 
-    LoggerService.error("Data fetching error", error);
+    LoggerService.error("Error during update user info", error);
   };
 
   const isDisabled = useMemo(() => {

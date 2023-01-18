@@ -46,7 +46,7 @@ export const Delete = () => {
 
       navigate("/");
     } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+      LoggerService.error("Error during delete account", err);
     } finally {
       setIsLoaded(true);
     }

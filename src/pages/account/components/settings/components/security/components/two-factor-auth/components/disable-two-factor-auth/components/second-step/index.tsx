@@ -22,6 +22,7 @@ type Props = {
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>
+  setActiveFlow: React.Dispatch<React.SetStateAction<"Change number" | "Remove 2fa" | null>>
 }
 
 export const TwoFactorSecondStep = ({
@@ -29,6 +30,7 @@ export const TwoFactorSecondStep = ({
   setIsReqError,
   setCurrentStep,
   setCurrentDate,
+  setActiveFlow,
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
@@ -44,7 +46,7 @@ export const TwoFactorSecondStep = ({
     setIsLoaded(false);
 
     try {
-      const { data } = await accountService.post2faDisconnectConfirm({
+      await accountService.post2faDisconnectConfirm({
         code: values.code
       });
 
@@ -55,6 +57,8 @@ export const TwoFactorSecondStep = ({
           phoneNumber: null,
         },
       });
+
+      setActiveFlow(null);
     } catch (error: any) {
       handleError(error);
     } finally {
@@ -81,7 +85,7 @@ export const TwoFactorSecondStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429) {
+    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
       setIsReqError(true);
 
       return;
@@ -93,7 +97,7 @@ export const TwoFactorSecondStep = ({
       return;
     }
 
-    LoggerService.error("Error during social task - 'discord join'", error);
+    LoggerService.error("Error during delete 2fa - confirm step", error);
   };
 
   const initialValues: FormFields = {

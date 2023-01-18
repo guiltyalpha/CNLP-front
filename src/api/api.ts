@@ -65,7 +65,7 @@ export class ApiService {
     return this.axiosInstance.put(uri, body);
   }
 
-  delete<T>(uri: string): Promise<AxiosResponse<T>> {
-    return this.axiosInstance.delete(uri);
+  delete<T>(uri: string, body= {}): Promise<AxiosResponse<T>> {
+    return this.axiosInstance.delete(uri, body);
   }
 }

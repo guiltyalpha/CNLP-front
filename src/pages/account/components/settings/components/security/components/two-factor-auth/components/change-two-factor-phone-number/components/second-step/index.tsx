@@ -48,6 +48,14 @@ export const TwoFactorSecondStep = ({
         code: values.code
       });
 
+      setAccountInfo({
+        ...accountInfo,
+        security: {
+          twoFactorAuth: false,
+          phoneNumber: null,
+        },
+      });
+
       setCurrentStep("third");
     } catch (error: any) {
       handleError(error);
@@ -75,7 +83,7 @@ export const TwoFactorSecondStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429) {
+    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
       setIsReqError(true);
 
       return;
@@ -87,7 +95,7 @@ export const TwoFactorSecondStep = ({
       return;
     }
 
-    LoggerService.error("Error during social task - 'discord join'", error);
+    LoggerService.error("Error during disconnect 2fa - confirm step", error);
   };
 
   const initialValues: FormFields = {

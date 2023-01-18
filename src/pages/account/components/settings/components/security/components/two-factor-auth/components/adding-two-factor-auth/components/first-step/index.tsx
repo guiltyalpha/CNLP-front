@@ -9,7 +9,7 @@ import * as yup from "yup";
 import { Button } from "@components";
 import { accountService } from "@api";
 import { LoggerService } from "@services";
-import { AppContext, AnalyticsContext } from "@context";
+import { AnalyticsContext } from "@context";
 
 import st from "./first-step.module.css";
 
@@ -30,7 +30,6 @@ export const TwoFactorFirstStep = ({
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
-  const accountInfo = useContextSelector(AppContext, state => state.accountInfo);
   const userData = useContextSelector(AnalyticsContext, state => state.userData);
 
   const sendPhone = async (values: FormFields) => {
@@ -59,7 +58,7 @@ export const TwoFactorFirstStep = ({
   const handleError = (error: any) => {
     const { response } = error;
 
-    if(response.status === 429) {
+    if(response.status === 429 || response.status === 400 && response.data.errorCode === 1003) {
       setIsReqError(true);
 
       return;
@@ -118,7 +117,6 @@ export const TwoFactorFirstStep = ({
       <Box
         className={ st.form }
         component="form"
-        mb={ 2 }
         autoComplete="off"
         onSubmit={ (e: any) => {
           e.preventDefault();

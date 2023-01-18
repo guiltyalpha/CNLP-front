@@ -39,6 +39,7 @@ export const DisableTwoFactorAuth = ({
           setIsReqError={ setIsReqError }
           setCurrentStep={ setCurrentStep }
           setCurrentDate={ setCurrentDate }
+          setActiveFlow={ setActiveFlow }
         />
       ) }
     </>
