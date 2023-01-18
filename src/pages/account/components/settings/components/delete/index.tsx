@@ -21,6 +21,7 @@ export const Delete = () => {
     "init",
   );
   const [currentDate, setCurrentDate] = useState<number | null>(null);
+  const [deleteToken, setDeleteToken] = useState<number | null>(null);
 
   const setAccountInfo = useContextSelector(
     AppContext,
@@ -35,7 +36,9 @@ export const Delete = () => {
     setIsLoaded(false);
 
     try {
-      await accountService.deleteInvestor();
+      await accountService.deleteInvestor({
+        deleteToken: deleteToken,
+      });
 
       setAccountInfo({
         connected: false,
@@ -82,6 +85,7 @@ export const Delete = () => {
           setCurrentStep={setCurrentStep}
           setCurrentDate={setCurrentDate}
           setIsPopupOpen={setIsPopupOpen}
+          setDeleteToken={setDeleteToken}
         />
       )}
 
@@ -89,6 +93,7 @@ export const Delete = () => {
         isPopupOpen={isPopupOpen}
         setIsPopupOpen={setIsPopupOpen}
         handleDelete={deleteUser}
+        handleCancelDelete={() => setCurrentStep("init")}
       />
 
       {isReqError && <LimitMessage />}

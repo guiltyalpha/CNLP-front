@@ -111,25 +111,25 @@ class AccountService {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  deleteInvestor = (): Promise<AxiosResponse<any>> => {
+  deleteInvestor = (data: any): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.delete("investor");
+      return this.apiService.delete("investor", data ? { data } : null);
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  deleteInvestor2FaCode = (): Promise<AxiosResponse<any>> => {
+  postInvestor2FaCode = (): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.delete("investor/2fa/code");
+      return this.apiService.post("investor/2fa/removing-code");
     }
 
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  deleteInvestor2FaConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
+  postInvestor2FaConfirm = (data: I2FaData): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.delete("investor/2fa/confirm", { data });
+      return this.apiService.post("investor/2fa/removing-confirm", data);
     }
 
     return Promise.reject({ message: "Invalid api address" });

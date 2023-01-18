@@ -9,12 +9,14 @@ type Props = {
   isPopupOpen: boolean;
   setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleDelete: () => void;
+  handleCancelDelete: () => void;
 };
 
 export const DeletePopup = ({
   isPopupOpen,
   setIsPopupOpen,
   handleDelete,
+  handleCancelDelete,
 }: Props) => {
   return (
     <>
@@ -85,6 +87,7 @@ export const DeletePopup = ({
                   type="button"
                   onClick={() => {
                     setIsPopupOpen(false);
+                    handleCancelDelete();
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500">Cancel</Box>

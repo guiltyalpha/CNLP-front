@@ -27,7 +27,7 @@ export const TwoFactorFirstStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.deleteInvestor2FaCode();
+      await accountService.postInvestor2FaCode();
 
       setCurrentStep("confirm");
 
@@ -71,14 +71,6 @@ export const TwoFactorFirstStep = ({
         mb={0.5}
       >
         Delete your account
-      </Box>
-
-      <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-        Enter your details to delete your account
-      </Box>
-
-      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
-        Pass Two-Factor Authentication to delete your account
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>

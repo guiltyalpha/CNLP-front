@@ -25,6 +25,7 @@ type Props = {
   >;
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
   setIsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setDeleteToken: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
 export const TwoFactorSecondStep = ({
@@ -33,6 +34,7 @@ export const TwoFactorSecondStep = ({
   setCurrentStep,
   setCurrentDate,
   setIsPopupOpen,
+  setDeleteToken,
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isResendDisabled, setIsResendDisabled] = useState<boolean>(true);
@@ -54,11 +56,15 @@ export const TwoFactorSecondStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.deleteInvestor2FaConfirm({
+      const { data } = await accountService.postInvestor2FaConfirm({
         code: values.code,
       });
 
-      setIsPopupOpen(true);
+      if (data.deleteToken) {
+        setDeleteToken(data.deleteToken);
+
+        setIsPopupOpen(true);
+      }
     } catch (error: any) {
       handleError(error);
     } finally {
