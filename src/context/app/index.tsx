@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { createContext } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect } from "wagmi";
-import Countdown from "react-countdown";
 import { DateTime } from "luxon";
 
 import {
@@ -16,7 +15,7 @@ import {
   IReferralPopupResult,
 } from "@models";
 import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { accountService, authService } from "@api";
 
 export const AppContext = createContext<Partial<IAppContext>>({});
 
@@ -55,7 +54,6 @@ export interface IAppContext {
     React.SetStateAction<IRestrictionForCreation | null>
   >;
   setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setCountDate: React.Dispatch<React.SetStateAction<string>>;
   setLocalReferralCode: React.Dispatch<React.SetStateAction<string>>;
   setIsAccountMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAccountPageActiveTab: React.Dispatch<
@@ -72,7 +70,6 @@ export const AppProvider = ({ children }: any) => {
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
-  const [countDate, setCountDate] = useState<string>("");
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
   const [accountPageActiveTab, setAccountPageActiveTab] = useState<
     "Main Activity" | "Settings"
@@ -117,14 +114,14 @@ export const AppProvider = ({ children }: any) => {
     data: TSocialDataType,
     type: TSocialAuthType,
   ) => {
-    let fn = accountService.twitterToken;
+    let fn = authService.twitterToken;
 
     if (type == "discord") {
-      fn = accountService.discordToken;
+      fn = authService.discordToken;
     }
 
     if (type === "telegram") {
-      fn = accountService.telegramValidateUserData;
+      fn = authService.telegramValidateUserData;
     }
 
     try {
@@ -155,19 +152,6 @@ export const AppProvider = ({ children }: any) => {
   };
 
   const getUserInitialInfo = async () => {
-    const token = localStorage.getItem("au-t");
-
-    if (!token) {
-      return;
-    }
-
-    const auD = localStorage.getItem("auD-t");
-
-    if (auD) {
-      const date = `${DateTime.fromSeconds(+auD)}`;
-      setCountDate(date);
-    }
-
     try {
       const { data } = await accountService.getAccountUserInfo();
 
@@ -213,14 +197,16 @@ export const AppProvider = ({ children }: any) => {
 
   const disconnectAccount = () => {
     disconnect();
+
     localStorage.removeItem("au-t");
+    localStorage.removeItem("au-rt");
     localStorage.removeItem("auD-t");
+    localStorage.removeItem("auRD-t");
     localStorage.removeItem("entryUN");
     localStorage.removeItem("entryType");
 
     setIsWalletConnected(false);
     setIsWalletConnectLoading(false);
-    setCountDate("");
     setAccountInfo({
       connected: false,
       wallet: null,
@@ -235,21 +221,15 @@ export const AppProvider = ({ children }: any) => {
   };
 
   useEffect(() => {
-    const auD = localStorage.getItem("auD-t");
     const token = localStorage.getItem("au-t");
 
-    if (auD && token) {
-      const now = DateTime.now().toUnixInteger();
-
-      if (+auD > now) {
-        getUserInitialInfo();
-      } else {
-        disconnect();
-        setIsAccountLoaded(true);
-      }
-    } else {
+    if (!token) {
       setIsAccountLoaded(true);
+
+      return;
     }
+
+    getUserInitialInfo();
   }, []);
 
   useEffect(() => {
@@ -298,26 +278,11 @@ export const AppProvider = ({ children }: any) => {
     setAccountInfo,
     setIsRestrictionForCreationPopupOpen,
     setIsInviteReferralsPopupOpen,
-    setCountDate,
     setLocalReferralCode,
     setIsAccountMenuOpen,
     setAccountPageActiveTab,
     setIsReferralPopupResultOpen,
   };
 
-  return (
-    <>
-      <AppContext.Provider value={value}>{children}</AppContext.Provider>
-
-      {countDate !== "" && (
-        <Countdown
-          date={countDate}
-          renderer={() => null}
-          onComplete={() => {
-            disconnectAccount();
-          }}
-        />
-      )}
-    </>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

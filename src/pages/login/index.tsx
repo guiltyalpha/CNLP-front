@@ -4,12 +4,11 @@ import { useLocation, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
-import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 import { TSocialDataType, TSocialAuthType } from "@models";
-import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { LoggerService, HelperService } from "@services";
+import { accountService, authService } from "@api";
 
 import { InitStep } from "./components/init-step";
 import { CodeStep } from "./components/code-step";
@@ -49,13 +48,9 @@ export const Login = () => {
     AppContext,
     state => state.setAccountInfo,
   );
-  const setCountDate = useContextSelector(
-    AppContext,
-    state => state.setCountDate,
-  );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if (!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
+    if (!setAccountInfo || !setIsSocialAuthLoaded) {
       return;
     }
 
@@ -66,11 +61,9 @@ export const Login = () => {
     }
 
     try {
-      const { data: res } = await accountService.socialEntry(type, data);
+      const { data: res } = await authService.socialEntry(type, data);
 
-      localStorage.setItem("au-t", res.accessToken);
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${auD}`);
+      HelperService.setupAuthData(res);
 
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
@@ -88,9 +81,6 @@ export const Login = () => {
         connected: true,
         ...userInfo,
       });
-
-      const date = `${DateTime.fromSeconds(auD)}`;
-      setCountDate(date);
     } catch (error: any) {
       const response = error.response;
 

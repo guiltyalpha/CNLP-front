@@ -95,14 +95,15 @@ export const QuestProject = () => {
     }
 
     try {
-      const { data: loyaltyProject } =
-        await loyaltyService.getLoyaltyProjectData(id);
+      const res = await loyaltyService.getLoyaltyProjectData(id);
 
-      setProjectData(loyaltyProject);
-      setLocalTasksData(loyaltyProject.loyaltyTasks);
-      setLocalPoints(loyaltyProject.points);
+      if (res && res.data) {
+        setProjectData(res.data);
+        setLocalTasksData(res.data.loyaltyTasks);
+        setLocalPoints(res.data.points);
+      }
     } catch (error: any) {
-      LoggerService.error("Failed during getRequestData", error);
+      LoggerService.error("Failed during get project data", error);
     } finally {
       setIsLoaded(true);
     }

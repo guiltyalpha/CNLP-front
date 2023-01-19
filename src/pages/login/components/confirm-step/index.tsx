@@ -5,11 +5,11 @@ import { Box } from "@mui/material";
 import * as yup from "yup";
 import { DateTime } from "luxon";
 import Countdown from "react-countdown";
-import { LoggerService } from "@services";
+import { HelperService, LoggerService } from "@services";
 
 import { Button, Input } from "@components";
 import { AppContext } from "@context";
-import { accountService } from "@api";
+import { accountService, authService } from "@api";
 
 import st from "./confirm-step.module.css";
 
@@ -45,32 +45,20 @@ export const ConfirmStep = ({
     AppContext,
     state => state.setAccountInfo,
   );
-  const setCountDate = useContextSelector(
-    AppContext,
-    state => state.setCountDate,
-  );
 
   const sendCode = async (values: FormFields) => {
-    if (
-      values.code === "" ||
-      !setAccountInfo ||
-      !accountInfo ||
-      !setCountDate
-    ) {
+    if (values.code === "" || !setAccountInfo || !accountInfo) {
       return;
     }
 
     setIsLoaded(false);
 
     try {
-      const { data } = await accountService.post2faEntryConfirm({
+      const { data } = await authService.post2faEntryConfirm({
         code: values.code,
       });
 
-      localStorage.setItem("au-t", data.accessToken);
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${auD}`);
+      HelperService.setupAuthData(data);
 
       const { data: userInfo } = await accountService.getAccountUserInfo();
 
@@ -78,9 +66,6 @@ export const ConfirmStep = ({
         connected: true,
         ...userInfo,
       });
-
-      const date = `${DateTime.fromSeconds(auD)}`;
-      setCountDate(date);
     } catch (error: any) {
       handleError(error);
     } finally {
@@ -92,7 +77,7 @@ export const ConfirmStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faEntryRetry();
+      await authService.post2faEntryRetry();
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);

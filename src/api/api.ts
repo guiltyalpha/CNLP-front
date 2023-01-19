@@ -1,6 +1,8 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
 import { DateTime } from "luxon";
 
+import { authService } from "@api";
+
 export class ApiService {
   private axiosInstance: AxiosInstance;
 
@@ -13,23 +15,14 @@ export class ApiService {
     });
 
     this.axiosInstance.interceptors.request.use(config => {
-      const auD = localStorage.getItem("auD-t");
-      const token = localStorage.getItem("au-t");
+      const accessToken = localStorage.getItem("au-t");
 
-      if (!auD || !token) {
+      if (!accessToken || !config.headers) {
         return config;
       }
 
-      const now = DateTime.now().toUnixInteger();
-
-      if (config && config.headers) {
-        if (+auD > now) {
-          config.headers.authorization = `Bearer ${token}`;
-        } else {
-          if (config.headers.authorization) {
-            delete (config.headers.authorization as any).authorization;
-          }
-        }
+      if (accessToken) {
+        config.headers.authorization = `Bearer ${accessToken}`;
       }
 
       return config;
@@ -39,16 +32,54 @@ export class ApiService {
       config => {
         return config;
       },
-      error => {
-        if (error?.response?.status === 401 && error.config) {
+      async error => {
+        const originalRequest = error.config;
+
+        const refreshToken = localStorage.getItem("au-rt");
+        const refreshTokenExpireTime = localStorage.getItem("auRD-t");
+
+        const now = DateTime.now().toUnixInteger();
+
+        if (
+          error?.response?.status === 401 &&
+          !originalRequest._retry &&
+          refreshTokenExpireTime &&
+          refreshToken &&
+          +refreshTokenExpireTime > now
+        ) {
+          originalRequest._retry = true;
+
+          try {
+            const { data } = await authService.postAccessToken({
+              refreshToken,
+            });
+
+            localStorage.setItem("au-t", data.accessToken);
+
+            const auD = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+            localStorage.setItem("auD-t", `${auD}`);
+
+            return this.axiosInstance(originalRequest);
+          } catch (error: any) {
+            if (error.response && error.response.data) {
+              return Promise.reject(error.response.data);
+            }
+
+            return Promise.reject(error);
+          }
+        }
+
+        if (error?.response?.status === 401) {
           const event = new StorageEvent("storage", {
             key: "401",
             newValue: null,
           });
           window.dispatchEvent(event);
+
+          return;
         }
 
-        throw error;
+        return Promise.reject(error);
       },
     );
   }

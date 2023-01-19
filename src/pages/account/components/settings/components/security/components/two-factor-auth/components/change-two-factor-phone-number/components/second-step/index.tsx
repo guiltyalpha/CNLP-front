@@ -9,7 +9,7 @@ import { LoggerService } from "@services";
 
 import { Button, Input } from "@components";
 import { AppContext } from "@context";
-import { accountService } from "@api";
+import { authService } from "@api";
 
 import st from "./second-step.module.css";
 
@@ -52,7 +52,7 @@ export const TwoFactorSecondStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faDisconnectConfirm({
+      await authService.post2faDisconnectConfirm({
         code: values.code,
       });
 
@@ -76,7 +76,7 @@ export const TwoFactorSecondStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faRetry();
+      await authService.post2faRetry();
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);

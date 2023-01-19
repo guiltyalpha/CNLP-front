@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 
 import { Button } from "@components";
-import { accountService } from "@api";
+import { authService } from "@api";
 import { LoggerService } from "@services";
 
 import st from "./code-step.module.css";
@@ -29,7 +29,7 @@ export const CodeStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faEntryCode();
+      await authService.post2faEntryCode();
 
       setCurrentStep("confirm");
 

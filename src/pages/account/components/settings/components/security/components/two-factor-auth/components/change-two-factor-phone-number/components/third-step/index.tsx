@@ -7,7 +7,7 @@ import { DateTime } from "luxon";
 import * as yup from "yup";
 
 import { Button } from "@components";
-import { accountService } from "@api";
+import { authService } from "@api";
 import { LoggerService } from "@services";
 import { AppContext, AnalyticsContext } from "@context";
 
@@ -53,7 +53,7 @@ export const TwoFactorThirdStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faConnect({
+      await authService.post2faConnect({
         phoneNumber: `+${values.phone}`,
       });
 

@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 
 import { Button } from "@components";
-import { accountService } from "@api";
+import { authService } from "@api";
 import { LoggerService } from "@services";
 
 import st from "./2fa-first-step.module.css";
@@ -27,7 +27,7 @@ export const TwoFactorFirstStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.postInvestor2FaCode();
+      await authService.postInvestor2FaCode();
 
       setCurrentStep("confirm");
 

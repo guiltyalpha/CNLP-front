@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 
-import { accountService } from "@api";
+import { authService } from "@api";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -83,9 +83,7 @@ export const GoogleLogin = ({
     popup.current = window.open("", "google_oauth", "height=700,width=500");
 
     try {
-      const { data: googleData } = await accountService.getSocialEntry(
-        "google",
-      );
+      const { data: googleData } = await authService.getSocialEntry("google");
       const popup_url = googleData.authorizationUrl;
 
       if (popup.current) {

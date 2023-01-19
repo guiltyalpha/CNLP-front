@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { authService } from "@api";
 
 type Props = {
   className?: string;
@@ -92,8 +92,8 @@ export const TwitterLogin = ({
     try {
       const { data: twitterData } =
         type === "auth"
-          ? await accountService.getSocialEntry("twitter")
-          : await accountService.twitterLogin();
+          ? await authService.getSocialEntry("twitter")
+          : await authService.twitterLogin();
       const popup_url = twitterData.authorizationUrl;
       socialData.current = {
         oauthRequestToken: twitterData.oauthRequestToken,

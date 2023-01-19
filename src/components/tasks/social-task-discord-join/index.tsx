@@ -19,7 +19,7 @@ import {
   ILoyaltyTaskPoints,
   TSocialDataType,
 } from "@models";
-import { loyaltyService, accountService } from "@api";
+import { loyaltyService, authService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -197,7 +197,7 @@ export const SocialTaskDiscordJoin = ({
     }
 
     try {
-      const { data: res } = await accountService.discordToken(data);
+      const { data: res } = await authService.discordToken(data);
 
       setAccountInfo({
         ...accountInfo,

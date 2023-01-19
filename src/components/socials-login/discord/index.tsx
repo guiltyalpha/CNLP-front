@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
 import { Box } from "@mui/material";
 
-import { accountService } from "@api";
+import { authService } from "@api";
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
 
@@ -87,8 +87,8 @@ export const DiscordLogin = ({
     try {
       const { data: discordData } =
         type === "auth"
-          ? await accountService.getSocialEntry("discord")
-          : await accountService.discordLogin();
+          ? await authService.getSocialEntry("discord")
+          : await authService.discordLogin();
       const popup_url = discordData.authorizationUrl;
 
       if (popup.current) {

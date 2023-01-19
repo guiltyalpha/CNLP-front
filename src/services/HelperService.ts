@@ -171,4 +171,20 @@ export class HelperService {
 
     return null;
   }
+
+  public static setupAuthData(res: {
+    accessToken: string;
+    refreshToken: string;
+  }) {
+    localStorage.setItem("au-t", res.accessToken);
+    localStorage.setItem("au-rt", res.refreshToken);
+
+    // const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
+    const auD = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+    // const auRD = DateTime.now().plus({ minutes: 10079 }).toUnixInteger();
+    const auRD = DateTime.now().plus({ minutes: 10 }).toUnixInteger();
+
+    localStorage.setItem("auD-t", `${auD}`);
+    localStorage.setItem("auRD-t", `${auRD}`);
+  }
 }

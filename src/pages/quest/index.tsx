@@ -32,9 +32,9 @@ export const Quest = () => {
     AppContext,
     state => state.prevLocation,
   );
-  const isWalletConnected = useContextSelector(
+  const accountInfo = useContextSelector(
     AppContext,
-    state => state.isWalletConnected,
+    state => state.accountInfo,
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -51,11 +51,10 @@ export const Quest = () => {
     setIsLoaded(false);
 
     try {
-      const { data: loyaltyProjects } =
-        await loyaltyService.getLoyaltyProjectsData();
+      const res = await loyaltyService.getLoyaltyProjectsData();
 
-      if (componentMounted.current) {
-        const filters = loyaltyProjects.taskTypes.map(
+      if (componentMounted.current && res && res.data) {
+        const filters = res.data.taskTypes.map(
           (filterType: TLoyaltyTaskTitle, fi: number) => {
             return {
               id: fi,
@@ -73,8 +72,8 @@ export const Quest = () => {
           },
         ]);
 
-        setLoyaltyAllProjects(loyaltyProjects.all);
-        setLoyaltyParticipatedProjects(loyaltyProjects.participated);
+        setLoyaltyAllProjects(res.data.all);
+        setLoyaltyParticipatedProjects(res.data.participated);
       }
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
@@ -238,7 +237,7 @@ export const Quest = () => {
 
   useEffect(() => {
     getLoyalty();
-  }, [isWalletConnected]);
+  }, [accountInfo]);
 
   useEffect(() => {
     return () => {

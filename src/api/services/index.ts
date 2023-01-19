@@ -7,3 +7,4 @@ export { accountService } from "./account";
 export { loyaltyService } from "./loyalty";
 export { wagmiService } from "./wagmi";
 export { homeService } from "./home";
+export { authService } from "./auth";

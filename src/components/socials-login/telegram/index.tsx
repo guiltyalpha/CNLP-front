@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 
 import { Button, Icon } from "@components";
 import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { authService } from "@api";
 
 type Props = {
   className?: string;
@@ -105,7 +105,7 @@ export const TelegramLogin = ({
     );
 
     try {
-      const { data: telegramData } = await accountService.telegramLogin();
+      const { data: telegramData } = await authService.telegramLogin();
       const popup_url = `https://oauth.telegram.org/auth?bot_id=${
         telegramData.botId
       }&origin=${encodeURIComponent(

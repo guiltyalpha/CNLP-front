@@ -19,7 +19,7 @@ import {
   ILoyaltyTaskPoints,
   TelegramUser,
 } from "@models";
-import { loyaltyService, accountService } from "@api";
+import { loyaltyService, authService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -193,7 +193,7 @@ export const SocialTaskTelegramJoin = ({
     }
 
     try {
-      const { data: res } = await accountService.telegramValidateUserData(data);
+      const { data: res } = await authService.telegramValidateUserData(data);
 
       setAccountInfo({
         ...accountInfo,

@@ -13,7 +13,7 @@ import {
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { authService } from "@api";
 
 import { DisconnectPopup } from "./components/disconnect-popup";
 
@@ -73,14 +73,14 @@ export const Accounts = () => {
       return;
     }
 
-    let fn = accountService.twitterToken;
+    let fn = authService.twitterToken;
 
     if (type == "discord") {
-      fn = accountService.discordToken;
+      fn = authService.discordToken;
     }
 
     if (type === "telegram") {
-      fn = accountService.telegramValidateUserData;
+      fn = authService.telegramValidateUserData;
     }
 
     try {
@@ -149,7 +149,7 @@ export const Accounts = () => {
 
     try {
       setIsLoaded(false);
-      await accountService.socDisconnect(type);
+      await authService.socDisconnect(type);
 
       setAccountInfo({
         ...accountInfo,

@@ -2,13 +2,12 @@ import { Link, useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
-import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";
 import { TSocialDataType, TSocialAuthType } from "@models";
-import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { HelperService, LoggerService } from "@services";
+import { accountService, authService } from "@api";
 
 import st from "../../sign-up.module.css";
 
@@ -36,10 +35,6 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
   const setAccountInfo = useContextSelector(
     AppContext,
     state => state.setAccountInfo,
-  );
-  const setCountDate = useContextSelector(
-    AppContext,
-    state => state.setCountDate,
   );
   const isSocialAuthLoaded = useContextSelector(
     AppContext,
@@ -70,7 +65,7 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
   };
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if (!setAccountInfo || !setCountDate || !setIsSocialAuthLoaded) {
+    if (!setAccountInfo || !setIsSocialAuthLoaded) {
       return;
     }
 
@@ -81,14 +76,12 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
     }
 
     try {
-      const { data: res } = await accountService.socialEntry(type, data);
+      const { data: res } = await authService.socialEntry(type, data);
 
-      localStorage.setItem("au-t", res.accessToken);
+      HelperService.setupAuthData(res);
+
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD-t", `${auD}`);
 
       const { data: userInfo } = await accountService.getAccountUserInfo();
 
@@ -96,9 +89,6 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
         connected: true,
         ...userInfo,
       });
-
-      const date = `${DateTime.fromSeconds(auD)}`;
-      setCountDate(date);
 
       if (!userInfo.newInvestor) {
         navigate("/account");

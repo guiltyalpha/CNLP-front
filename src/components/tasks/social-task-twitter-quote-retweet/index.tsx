@@ -19,7 +19,7 @@ import {
   ILoyaltyTaskPoints,
   TSocialDataType,
 } from "@models";
-import { loyaltyService, accountService } from "@api";
+import { loyaltyService, authService } from "@api";
 
 import st from "../tasks.module.css";
 
@@ -222,7 +222,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     }
 
     try {
-      const { data: res } = await accountService.twitterToken(data);
+      const { data: res } = await authService.twitterToken(data);
 
       setAccountInfo({
         ...accountInfo,

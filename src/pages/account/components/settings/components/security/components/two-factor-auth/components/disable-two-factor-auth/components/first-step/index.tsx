@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 
 import { Button } from "@components";
-import { accountService } from "@api";
+import { authService } from "@api";
 import { LoggerService } from "@services";
 import { AppContext } from "@context";
 
@@ -36,7 +36,7 @@ export const TwoFactorFirstStep = ({
     setIsLoaded(false);
 
     try {
-      await accountService.post2faDisconnect();
+      await authService.post2faDisconnect();
 
       setCurrentStep("second");
 
