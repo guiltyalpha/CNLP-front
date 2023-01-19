@@ -129,7 +129,9 @@ export const Filter = ({
             size="small"
             onClick={handleClear}
           >
-            <Box className="c-font-14-18"><Trans>Clear all filter</Trans></Box>
+            <Box className="c-font-14-18">
+              <Trans>Clear all filter</Trans>
+            </Box>
           </Button>
         </footer>
       )}

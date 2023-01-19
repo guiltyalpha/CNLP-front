@@ -6,6 +6,7 @@ import { Box } from "@mui/material";
 import { useLocation } from "react-router-dom";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 import { Helmet } from "react-helmet";
+import { Trans } from "@lingui/macro";
 
 import {
   IDropListItem,

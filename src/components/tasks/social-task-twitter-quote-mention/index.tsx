@@ -480,7 +480,7 @@ export const SocialTaskQuoteTwitterMention = ({
                         className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                         mb={{ xs: 0, md: 1 }}
                       >
-                        Earned{" "}
+                        <Trans>Earned</Trans>{" "}
                         {HelperService.addNumberSeparator(
                           data.body.additionalProgram.totalEarned,
                         )}
@@ -494,7 +494,8 @@ export const SocialTaskQuoteTwitterMention = ({
                           component="p"
                           className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                         >
-                          Likes: {data.body.additionalProgram.likes}
+                          <Trans>Likes:</Trans>{" "}
+                          {data.body.additionalProgram.likes}
                         </Box>
                       )}
 
@@ -503,7 +504,8 @@ export const SocialTaskQuoteTwitterMention = ({
                           component="p"
                           className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                         >
-                          Retweets: {data.body.additionalProgram.reTweets}
+                          <Trans>Retweets:</Trans>{" "}
+                          {data.body.additionalProgram.reTweets}
                         </Box>
                       )}
                     </Box>

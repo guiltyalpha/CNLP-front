@@ -298,7 +298,7 @@ export const Tasks = ({
                           )}
                           onClick={() => setActiveFilter("All tasks")}
                         >
-                          All tasks
+                          <Trans>All tasks</Trans>
                         </button>
                       </li>
 

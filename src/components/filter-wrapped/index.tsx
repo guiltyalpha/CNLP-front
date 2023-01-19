@@ -46,7 +46,7 @@ export const FilterWrapped = ({
           <Icon name="filter" size="18" />
 
           <Box className="c-font-16-20" ml={1}>
-            Filter
+            <Trans>Filter</Trans>
           </Box>
         </Box>
       </Button>

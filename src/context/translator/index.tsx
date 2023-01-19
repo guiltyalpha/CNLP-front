@@ -18,9 +18,9 @@ interface ILanguages {
 
 export const LANGUAGES: ILanguages = {
   en: { name: "ENG", value: "en", icon: "usa" },
-  uk: { name: "UKR", value: "uk", icon: "usa" },
-  es: { name: "ESP", value: "es", icon: "usa" },
-  vi: { name: "VIE", value: "vi", icon: "usa" },
+  uk: { name: "UKR", value: "uk", icon: "ua" },
+  es: { name: "SPA", value: "es", icon: "esp" },
+  vi: { name: "VIE", value: "vi", icon: "vie" },
 };
 
 export type ILanguage = keyof typeof LANGUAGES;
@@ -37,16 +37,18 @@ export const TranslatorContext = createContext<Partial<ITranslatorContext>>({});
 
 export const TranslatorProvider = ({ children }: any) => {
   const [language, setLanguage] = useState<ILanguage>(DEFAULT_LOCALE);
-  const [languages, setLanguages] = useState<IlanguageObject[]>(Object.values(LANGUAGES));
+  const [languages, setLanguages] = useState<IlanguageObject[]>(
+    Object.values(LANGUAGES),
+  );
 
   const loadLocale = useCallback(async (locale: ILanguage) => {
     const { messages } = await import(`@locales/${locale}/messages`);
     setLanguage(locale);
     i18n.load(locale, messages);
     i18n.activate(locale);
-    setLanguages((prev) => [
+    setLanguages(prev => [
       LANGUAGES[locale],
-      ...prev.filter((item) => item.value !== locale),
+      ...prev.filter(item => item.value !== locale),
     ]);
   }, []);
 

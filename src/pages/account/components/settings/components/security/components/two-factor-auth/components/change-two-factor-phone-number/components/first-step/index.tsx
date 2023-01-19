@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { accountService } from "@api";
@@ -85,7 +86,7 @@ export const TwoFactorFirstStep = ({
   return (
     <>
       <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
-        Send code to your current phone number{" "}
+        <Trans>Send code to your current phone number</Trans>{" "}
         {userPhone !== "" && `which ends on ${userPhone}`}
       </Box>
 
@@ -98,7 +99,7 @@ export const TwoFactorFirstStep = ({
           disabled={isDisabled}
           onClick={sendCode}
         >
-          Send
+          <Trans>Send</Trans>
         </Button>
       </Box>
 
@@ -109,7 +110,7 @@ export const TwoFactorFirstStep = ({
           style="icon"
           onClick={() => setActiveFlow(null)}
         >
-          Cancel
+          <Trans>Cancel</Trans>
         </Button>
       </Box>
     </>

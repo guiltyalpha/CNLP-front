@@ -5,8 +5,9 @@ import { Box } from "@mui/material";
 import * as yup from "yup";
 import { DateTime } from "luxon";
 import Countdown from "react-countdown";
-import { LoggerService } from "@services";
+import { Trans } from "@lingui/macro";
 
+import { LoggerService } from "@services";
 import { Button, Input } from "@components";
 import { AppContext } from "@context";
 import { accountService } from "@api";
@@ -159,12 +160,12 @@ export const TwoFactorFourthStep = ({
   return (
     <>
       <Box className="c-font-14-20 c-font-color" component="p">
-        Enter the code you received via SMS
+        <Trans>Enter the code you received via SMS</Trans>
       </Box>
 
       <Box className={st["pre-head"]} mb={1.2}>
         <Box component="p" className="c-font-14-20 c-font-color" mr={1}>
-          The code is active during
+          <Trans>The code is active during</Trans>
         </Box>
 
         {endTime && (
@@ -228,7 +229,7 @@ export const TwoFactorFourthStep = ({
             loading={!isLoaded}
             disabled={isDisabled}
           >
-            Confirm
+            <Trans>Confirm</Trans>
           </Button>
         </Box>
       </Box>
@@ -245,7 +246,7 @@ export const TwoFactorFourthStep = ({
             reSendCode();
           }}
         >
-          Resend SMS code
+          <Trans>Resend SMS code</Trans>
         </Button>
 
         <Button
@@ -256,7 +257,7 @@ export const TwoFactorFourthStep = ({
           disabled={!isLoaded}
           onClick={() => setCurrentStep("first")}
         >
-          Cancel
+          <Trans>Cancel</Trans>
         </Button>
       </div>
     </>

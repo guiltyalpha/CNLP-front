@@ -48,7 +48,9 @@ export const ReferralIncome = () => {
   return (
     <section className={st.content}>
       <Box component="header" className={st.header} mb={1.5}>
-        <p className="c-font-14-20 c-font-color">Referral Income by Month</p>
+        <p className="c-font-14-20 c-font-color">
+          <Trans>Referral Income by Month</Trans>
+        </p>
       </Box>
 
       <Box className={st.cont} mb={1}>
@@ -60,7 +62,7 @@ export const ReferralIncome = () => {
         >
           {avarageByMounth}AL{" "}
           <Box component="span" className="c-font-12-16" ml={0.5}>
-            average/month
+            <Trans>average/month</Trans>
           </Box>
         </p>
       </Box>

@@ -3,12 +3,11 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 
-import { Button, Icon, Image } from "@components";
+import { Button, Icon, Image, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
 import { Account } from "@components";
 
 import st from "./header.module.css";
-import LanguagesSelector from "./components/languages-selector";
 
 export const Header = () => {
   const location = useLocation();
@@ -76,7 +75,10 @@ export const Header = () => {
         <Icon name="logo" height="32" width="187" />
       </Link>
 
-      <Box sx={{ ml: "auto", mr: "12px", alignSelf: "flex-start" }}>
+      <Box
+        className={st.wallet}
+        sx={{ ml: "auto", mr: "12px", alignSelf: "flex-start" }}
+      >
         <LanguagesSelector />
       </Box>
 

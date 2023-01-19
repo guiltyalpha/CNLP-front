@@ -29,12 +29,12 @@ export const Footer = () => {
           </Link>
 
           <p className={classnames(st["copyright-text"], "c-font-12-16")}>
-            © 2022 AlphaGuilty.
+            <Trans>© 2022 AlphaGuilty.</Trans>
           </p>
 
           <div className={classnames(st.nav, "c-font-12-16")}>
             <Link to="/terms-and-condition" className={st.link}>
-              Terms of Service
+              <Trans>Terms of Service</Trans>
             </Link>
 
             <p className={st.divider}>|</p>
@@ -43,7 +43,7 @@ export const Footer = () => {
               to="/privacy-policy"
               className={classnames(st.link, "c-font-12-16")}
             >
-              Privacy Policy
+              <Trans>Privacy Policy</Trans>
             </Link>
           </div>
         </section>
@@ -62,7 +62,7 @@ export const Footer = () => {
 
         <section className={classnames(st.section, st.email)}>
           <h3 className={classnames(st.title, "c-font-16-22")}>
-            Subscribe to our newsletter
+            <Trans>Subscribe to our newsletter</Trans>
           </h3>
 
           <Subscription />

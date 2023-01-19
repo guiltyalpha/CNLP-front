@@ -70,7 +70,9 @@ export const BigProjectCard = ({
         )}
 
         <Box mt="auto" className={st["info-item"]}>
-          <p className="c-font-14-18 c-font-color-2">Earned Points:</p>
+          <p className="c-font-14-18 c-font-color-2">
+            <Trans>Earned Points:</Trans>
+          </p>
 
           <div className={st["info-decor"]} />
 

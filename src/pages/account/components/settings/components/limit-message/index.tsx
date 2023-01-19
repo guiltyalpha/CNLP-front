@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 
@@ -12,11 +13,11 @@ export const LimitMessage = () => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        Please enter your authentication code
+        <Trans>Please enter your authentication code</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p">
-        You have reached login attempt limit.
+        <Trans>You have reached login attempt limit.</Trans>
       </Box>
 
       <Box
@@ -24,7 +25,7 @@ export const LimitMessage = () => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        Please try again in 24 hours
+        <Trans>Please try again in 24 hours</Trans>
       </Box>
 
       <div className={st["icon-wrapper"]}>

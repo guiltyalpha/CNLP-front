@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
 import { useSwitchNetwork } from "wagmi";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Button } from "@components";
 import { AppContext } from "@context";
@@ -95,7 +96,7 @@ export const Wallet = () => {
               mt={0.5}
               ml={1.25}
             >
-              Disconnect Wallet
+              <Trans>Disconnect Wallet</Trans>
             </Box>
           </button>
         </>
@@ -120,7 +121,7 @@ export const Wallet = () => {
               mt={0.5}
               ml={1.25}
             >
-              Connect Wallet
+              <Trans>Connect Wallet</Trans>
             </Box>
           </>
         </Button>

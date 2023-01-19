@@ -6,6 +6,7 @@ import * as yup from "yup";
 import { DateTime } from "luxon";
 import Countdown from "react-countdown";
 import { LoggerService } from "@services";
+import { Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { AppContext } from "@context";
@@ -151,12 +152,12 @@ export const TwoFactorSecondStep = ({
   return (
     <>
       <Box className="c-font-14-20 c-font-color" component="p">
-        Enter the code you received via SMS
+        <Trans>Enter the code you received via SMS</Trans>
       </Box>
 
       <Box className={st["pre-head"]} mb={1.2}>
         <Box component="p" className="c-font-14-20 c-font-color" mr={1}>
-          The code is active during
+          <Trans>The code is active during</Trans>
         </Box>
 
         {endTime && (
@@ -220,7 +221,7 @@ export const TwoFactorSecondStep = ({
             loading={!isLoaded}
             disabled={isDisabled}
           >
-            Confirm
+            <Trans>Confirm</Trans>
           </Button>
         </Box>
       </Box>
@@ -237,7 +238,7 @@ export const TwoFactorSecondStep = ({
             reSendCode();
           }}
         >
-          Resend SMS code
+          <Trans>Resend SMS code</Trans>
         </Button>
 
         <Button
@@ -248,7 +249,7 @@ export const TwoFactorSecondStep = ({
           disabled={!isLoaded}
           onClick={() => setCurrentStep("first")}
         >
-          Cancel
+          <Trans>Cancel</Trans>
         </Button>
       </div>
     </>

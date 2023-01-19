@@ -23,19 +23,19 @@ export const ConnectAccount = ({ title }: Props) => {
       <Account />
 
       <Box component="p" className={classnames(st.text, "c-font-12-16")} mt={2}>
-        By login, you agree to the{" "}
+        <Trans>By login, you agree to the</Trans>{" "}
         <Link
           to="/terms-and-condition"
           className={classnames(st.link, "c-font-12-16")}
         >
-          Terms of Service
+          <Trans>Terms of Service</Trans>
         </Link>{" "}
         and{" "}
         <Link
           to="/privacy-policy"
           className={classnames(st.link, "c-font-12-16")}
         >
-          Privacy Policy
+          <Trans>Privacy Policy</Trans>
         </Link>
         .
       </Box>

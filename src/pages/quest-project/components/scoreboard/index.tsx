@@ -156,8 +156,10 @@ export const Scoreboard = () => {
                       "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center",
                     )}
                   >
-                    No one has started the tasks, be the first and get the first
-                    place
+                    <Trans>
+                      No one has started the tasks, be the first and get the
+                      first place
+                    </Trans>
                   </p>
                 </section>
               )}

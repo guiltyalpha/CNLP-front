@@ -23,11 +23,15 @@ export const EventAgendaSection = ({ showInfo }: Props) => {
         alt="agenda image"
       />
 
-      <h2 className={st["agenda-caption"]}>Agenda</h2>
+      <h2 className={st["agenda-caption"]}>
+        <Trans>Agenda</Trans>
+      </h2>
 
       <p className={st["agenda-text"]}>
-        Join our group and ask your question. Our speakers will form an agenda
-        according to users questions in Discord.
+        <Trans>
+          Join our group and ask your question. Our speakers will form an agenda
+          according to users questions in Discord.
+        </Trans>
       </p>
 
       <Button

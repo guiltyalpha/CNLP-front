@@ -5,6 +5,7 @@ import PhoneInput from "react-phone-input-2";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import * as yup from "yup";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { accountService } from "@api";
@@ -125,7 +126,7 @@ export const TwoFactorThirdStep = ({
   return (
     <>
       <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
-        Enter your phone number
+        <Trans>Enter your phone number</Trans>
       </Box>
 
       <Box
@@ -166,7 +167,7 @@ export const TwoFactorThirdStep = ({
           loading={!isLoaded}
           disabled={isDisabled}
         >
-          Send
+          <Trans>Send</Trans>
         </Button>
       </Box>
 
@@ -177,7 +178,7 @@ export const TwoFactorThirdStep = ({
           style="icon"
           onClick={() => setActiveFlow(null)}
         >
-          Cancel
+          <Trans>Cancel</Trans>
         </Button>
       </Box>
     </>

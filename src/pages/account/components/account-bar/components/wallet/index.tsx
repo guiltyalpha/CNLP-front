@@ -96,7 +96,7 @@ export const Wallet = () => {
               mt={0.5}
               ml={1.25}
             >
-              Disconnect Wallet
+              <Trans>Disconnect Wallet</Trans>
             </Box>
           </button>
         </>
@@ -121,7 +121,7 @@ export const Wallet = () => {
               mt={0.5}
               ml={1.25}
             >
-              Connect Wallet
+              <Trans>Connect Wallet</Trans>
             </Box>
           </>
         </Button>

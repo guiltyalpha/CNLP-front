@@ -277,7 +277,7 @@ export const Whitelisting = () => {
             component="h1"
             className="c-font-32-38 c-sm-font-48-56 c-font-color"
           >
-            {whitelistData.projectName} whitelist
+            {whitelistData.projectName} <Trans>whitelist</Trans>
           </Box>
 
           <Box
@@ -293,7 +293,7 @@ export const Whitelisting = () => {
             component="h2"
             className="c-font-20-24 c-sm-font-32-40 c-font-color"
           >
-            Basic information
+            <Trans>Basic information</Trans>
           </Box>
 
           <Box
@@ -424,8 +424,10 @@ export const Whitelisting = () => {
                   className="c-font-14-19 c-sm-font-16-22 c-font-color-2"
                   mt={1}
                 >
-                  Please complete the social tasks below. They&#39;re provide
-                  increased chances of getting whitelisted.
+                  <Trans>
+                    Please complete the social tasks below. They&#39;re provide
+                    increased chances of getting whitelisted.
+                  </Trans>
                 </Box>
 
                 <Box mt={3}>
@@ -464,14 +466,16 @@ export const Whitelisting = () => {
           </form>
 
           <Box mt={2} className="c-font-14-19 c-text-center c-font-color">
-            <div>By submitting this form, you agree to the</div>
+            <div>
+              <Trans>By submitting this form, you agree to the</Trans>
+            </div>
             <a
               className="c-font-color"
               rel="noreferrer"
               target="_blank"
               href="/terms-and-condition"
             >
-              Terms of Service
+              <Trans>Terms of Service</Trans>
             </a>
             &nbsp;and&nbsp;
             <a
@@ -480,7 +484,7 @@ export const Whitelisting = () => {
               target="_blank"
               href="/privacy-policy"
             >
-              Privacy Policy
+              <Trans>Privacy Policy</Trans>
             </a>
           </Box>
         </Box>

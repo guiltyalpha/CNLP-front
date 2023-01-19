@@ -124,7 +124,7 @@ export const Subscription = () => {
 
       {isError && (
         <p className={classnames(st.message, "c-text-error c-font-14-20")}>
-          The email address you&#39;ve entered is invalid.
+          <Trans>The email address you&#39;ve entered is invalid.</Trans>
         </p>
       )}
     </div>

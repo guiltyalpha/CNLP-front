@@ -24,8 +24,10 @@ export const TopSection = () => {
             component="h1"
             mb={{ md: 5 }}
           >
-            <span className="c-font-color-3">Multichain ecosystem</span> for
-            boosting crypto portfolio
+            <span className="c-font-color-3">
+              <Trans>Multichain ecosystem</Trans>
+            </span>{" "}
+            <Trans>for boosting crypto portfolio</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -37,7 +39,7 @@ export const TopSection = () => {
             )}
             mb={{ xs: 1, sm: 2 }}
           >
-            Make crypto alpha way
+            <Trans>Make crypto alpha way</Trans>
           </Box>
 
           <Box
@@ -47,7 +49,10 @@ export const TopSection = () => {
             )}
             mb={{ xs: 2, sm: 3 }}
           >
-            No more bots. No more lotteries. Just real allocation and community
+            <Trans>
+              No more bots. No more lotteries. Just real allocation and
+              community
+            </Trans>
           </Box>
 
           <div className={st.buttons}>
@@ -57,7 +62,9 @@ export const TopSection = () => {
               href="/launcher"
               target="_self"
             >
-              <div>Launcher</div>
+              <div>
+                <Trans>Launcher</Trans>
+              </div>
             </Button>
 
             <Button

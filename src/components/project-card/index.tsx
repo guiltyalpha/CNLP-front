@@ -41,7 +41,9 @@ export const ProjectCard = ({
       >
         <Box mt={2}>
           <div className="c-flex-between">
-            <p className="c-font-14-19 c-fw-400 c-font-color-2"><Trans>Sale Date:</Trans></p>
+            <p className="c-font-14-19 c-fw-400 c-font-color-2">
+              <Trans>Sale Date:</Trans>
+            </p>
 
             <div className={st.decor}></div>
 
@@ -51,7 +53,9 @@ export const ProjectCard = ({
           </div>
 
           <Box className="c-flex-between" mt={0.25}>
-            <p className="c-font-14-19 c-fw-400 c-font-color-2">Raise:</p>
+            <p className="c-font-14-19 c-fw-400 c-font-color-2">
+              <Trans>Raise:</Trans>
+            </p>
 
             <div className={st.decor}></div>
 

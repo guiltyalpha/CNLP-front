@@ -19,7 +19,7 @@ export const Launcher = () => {
             component="h3"
             mb={{ xs: 3, sm: 4, md: 2 }}
           >
-            Guaranteed & lottery-free allocations for real users
+            <Trans>Guaranteed & lottery-free allocations for real users</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -30,9 +30,11 @@ export const Launcher = () => {
               "c-font-14-20 c-sm-font-20-24 c-font-color",
             )}
           >
-            We developed an easy and secure way to provide allocations to all
-            our users. A sophisticated scoring system allows all investors to
-            get an allocation in our presales.
+            <Trans>
+              We developed an easy and secure way to provide allocations to all
+              our users. A sophisticated scoring system allows all investors to
+              get an allocation in our presales.
+            </Trans>
           </p>
 
           <Button
@@ -41,7 +43,9 @@ export const Launcher = () => {
             href="/launcher"
             target="_self"
           >
-            <div>View Presales</div>
+            <div>
+              <Trans>View Presales</Trans>
+            </div>
           </Button>
         </div>
       </div>

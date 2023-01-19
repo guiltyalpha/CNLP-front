@@ -311,7 +311,7 @@ export const QuestionTask = ({
                   mt={1}
                   component="p"
                 >
-                  Earned{" "}
+                  <Trans>Earned</Trans>{" "}
                   {status === "done"
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
@@ -375,7 +375,7 @@ export const QuestionTask = ({
 
           {(status === "done" || status === "expired") && (
             <p className="c-font-14-18 c-fw-700 c-font-color">
-              Answer: {data.body.answer || "-"}
+              <Trans>Answer:</Trans> {data.body.answer || "-"}
             </p>
           )}
         </section>

@@ -63,7 +63,7 @@ export const Allocations = ({
         <>
           <section className={st["items-head"]}>
             <p className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500">
-              Your
+              <Trans>Your</Trans>
             </p>
 
             <Select
@@ -73,7 +73,7 @@ export const Allocations = ({
             />
 
             <p className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500">
-              allocations in
+              <Trans>allocations in</Trans>
             </p>
 
             {selectedChainId && listOfNetworks.length > 0 && networkSelect && (
@@ -135,11 +135,11 @@ export const Allocations = ({
               <Placeholder>
                 <>
                   <Box component="p" mb={2}>
-                    Ouch! Something went wrong
+                    <Trans>Ouch! Something went wrong</Trans>
                   </Box>
 
                   <Button style="primary" onClick={() => fetchData()}>
-                    Try again
+                    <Trans>Try again</Trans>
                   </Button>
                 </>
               </Placeholder>

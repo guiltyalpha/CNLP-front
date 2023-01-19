@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { TwoFactorFirstStep } from "./components/first-step";
 import { TwoFactorSecondStep } from "./components/second-step";
@@ -19,12 +20,14 @@ export const AddingTwoFactorAuth = ({ setIsReqError }: Props) => {
         component="p"
         mb={0.5}
       >
-        Two-Factor Authentication
+        <Trans>Two-Factor Authentication</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={{ xs: 3 }}>
-        Double up on security by protecting your AlphaAccount with two-factor
-        authentication (2FA)
+        <Trans>
+          Double up on security by protecting your AlphaAccount with two-factor
+          authentication (2FA)
+        </Trans>
       </Box>
 
       {currentStep === "first" && (

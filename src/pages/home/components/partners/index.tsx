@@ -25,7 +25,7 @@ export const Partners = ({ partners }: Props) => {
         component="h3"
         mb={1.5}
       >
-        Our Partners
+        <Trans>Our Partners</Trans>
       </Box>
 
       {partners.length > 0 && (

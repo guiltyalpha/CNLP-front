@@ -1,7 +1,7 @@
 import { RefObject } from "react";
 import useEventListener from "./useEventListener";
 
-type Handler = (event: any) => void
+type Handler = (event: any) => void;
 
 function useOnClickOutside<T extends HTMLElement = HTMLElement>(
   ref: RefObject<T>,

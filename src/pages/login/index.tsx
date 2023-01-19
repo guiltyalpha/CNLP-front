@@ -5,7 +5,6 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { DateTime } from "luxon";
-import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { TSocialDataType, TSocialAuthType } from "@models";

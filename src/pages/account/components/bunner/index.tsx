@@ -1,5 +1,6 @@
 import classNames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Button } from "@components";
 import { AppContext } from "@context";
@@ -20,7 +21,7 @@ export const Banner = ({ setIsBunnerClosed }: Props) => {
     <section className={st.wrapper}>
       <div className={st.content}>
         <p className={classNames("c-font-16-22 c-fw-500")}>
-          Please complete the account setup in the
+          <Trans>Please complete the account setup in the</Trans>
         </p>
 
         <Button
@@ -33,7 +34,7 @@ export const Banner = ({ setIsBunnerClosed }: Props) => {
             }
           }}
         >
-          setting section
+          <Trans>setting section</Trans>
         </Button>
       </div>
 

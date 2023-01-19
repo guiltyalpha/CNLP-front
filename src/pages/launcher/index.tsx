@@ -272,7 +272,7 @@ export const Launcher = () => {
               className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
               mb={3}
             >
-              Launcher
+              <Trans>Launcher</Trans>
             </Box>
 
             <Filter

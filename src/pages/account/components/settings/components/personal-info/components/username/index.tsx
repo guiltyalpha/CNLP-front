@@ -107,7 +107,7 @@ export const Username = () => {
           component="p"
           mb={3}
         >
-          Username
+          <Trans>Username</Trans>
         </Box>
 
         <form
@@ -141,7 +141,7 @@ export const Username = () => {
             loading={!isLoaded}
             disabled={isDisabled}
           >
-            Save
+            <Trans>Save</Trans>
           </Button>
         </form>
       </div>

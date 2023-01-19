@@ -80,7 +80,7 @@ export const AccountBar = () => {
               <Icon name="account-main-activity" size="24" />
 
               <Box component="p" className="c-font-12-16" mt={0.75}>
-                Main Activity
+                <Trans>Main Activity</Trans>
               </Box>
             </>
           </Button>
@@ -118,7 +118,7 @@ export const AccountBar = () => {
               <Icon name="account-settings" size="24" />
 
               <Box component="p" className="c-font-12-16" mt={0.75}>
-                Settings
+                <Trans>Settings</Trans>
               </Box>
             </>
           </Button>
@@ -134,7 +134,7 @@ export const AccountBar = () => {
               <Icon name="account-logout" size="24" />
 
               <Box component="p" className="c-font-12-16" mt={0.75}>
-                Log Out
+                <Trans>Log Out</Trans>
               </Box>
             </>
           </Button>
@@ -173,7 +173,7 @@ export const AccountBar = () => {
           />
 
           <Box component="p" ml={1.5}>
-            Add new referrals
+            <Trans>Add new referrals</Trans>
           </Box>
         </div>
       </Button>

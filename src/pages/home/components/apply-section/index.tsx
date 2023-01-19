@@ -31,8 +31,10 @@ export const ApplySection = () => {
           mt={2}
           mb={{ xs: 2.5 }}
         >
-          AlphaGuilty is a community governed launchpad to help you launch your
-          projects in a way that is fair for all.
+          <Trans>
+            AlphaGuilty is a community governed launchpad to help you launch
+            your projects in a way that is fair for all.
+          </Trans>
         </Box>
 
         <Button
@@ -41,7 +43,7 @@ export const ApplySection = () => {
           href="https://go.alphaguilty.io/getintouch"
           target="_blank"
         >
-          Get in Touch
+          <Trans>Get in Touch</Trans>
         </Button>
       </div>
 

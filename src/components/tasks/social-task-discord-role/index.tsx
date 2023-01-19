@@ -392,7 +392,7 @@ export const SocialTaskDiscordRole = ({
                     mt={1}
                     component="p"
                   >
-                    Earned{" "}
+                    <Trans>Earned</Trans>{" "}
                     {status === "done"
                       ? HelperService.addNumberSeparator(data.points)
                       : 0}

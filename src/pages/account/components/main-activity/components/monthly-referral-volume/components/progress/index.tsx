@@ -1,5 +1,6 @@
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 
@@ -17,7 +18,7 @@ export const Progress = ({ users, score, progress, label }: Props) => {
     <Box className={st.progress}>
       <div className={st["progress-footer"]}>
         <p className={classnames(st.users, "c-font-12-16 c-font-color")}>
-          {label} - {users} users
+          {label} - {users} <Trans>users</Trans>
         </p>
 
         <p className="c-font-12-16 c-font-color-3">{score}AL</p>

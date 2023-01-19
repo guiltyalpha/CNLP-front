@@ -2,6 +2,7 @@ import { useContextSelector } from "use-context-selector";
 import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";
@@ -36,7 +37,7 @@ export const InitStep = ({ handleAuth }: Props) => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        Welcome to AlphaLoyalty
+        <Trans>Welcome to AlphaLoyalty</Trans>
       </Box>
 
       <Box
@@ -44,7 +45,7 @@ export const InitStep = ({ handleAuth }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        Login with
+        <Trans>Login with</Trans>
       </Box>
 
       <Box className={st.buttons} mb={{ xs: 2, md: 3 }}>
@@ -87,9 +88,9 @@ export const InitStep = ({ handleAuth }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        No account?{" "}
+        <Trans>No account?</Trans>{" "}
         <Link to="/sign-up" className={classnames(st.link, "c-font-color-3")}>
-          Create one!
+          <Trans>Create one!</Trans>
         </Link>
       </Box>
     </>

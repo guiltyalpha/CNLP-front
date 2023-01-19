@@ -37,7 +37,7 @@ export const DeletePopup = ({
                 )}
                 component="p"
               >
-                Delete account
+                <Trans>Delete account</Trans>
               </Box>
 
               <Button
@@ -60,8 +60,10 @@ export const DeletePopup = ({
               </Box>
 
               <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                Are you sure you want to delete your account? All your data and
-                achievements will be lost!
+                <Trans>
+                  Are you sure you want to delete your account? All your data
+                  and achievements will be lost!
+                </Trans>
               </Box>
 
               <footer className={st.footer}>
@@ -77,7 +79,7 @@ export const DeletePopup = ({
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500" component="p">
-                    Delete
+                    <Trans>Delete</Trans>
                   </Box>
                 </Button>
 
@@ -92,7 +94,7 @@ export const DeletePopup = ({
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500 c-font-color">
-                    Cancel
+                    <Trans>Cancel</Trans>
                   </Box>
                 </Button>
               </footer>

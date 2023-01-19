@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { TwoFactorFirstStep } from "./components/first-step";
 import { TwoFactorSecondStep } from "./components/second-step";
@@ -21,7 +22,7 @@ export const DisableTwoFactorAuth = ({
   return (
     <>
       <Box className="c-font-20-24 c-fw-500 c-font-color" component="p" mb={3}>
-        Disable two-factor authentication
+        <Trans>Disable two-factor authentication</Trans>
       </Box>
 
       {currentStep === "first" && (

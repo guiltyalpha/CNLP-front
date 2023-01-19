@@ -203,10 +203,12 @@ export const ClaimGrid = ({
                           underline="always"
                           onClick={() => onSwitchNetworkClick()}
                         >
-                          Switch the wallet network
+                          <Trans>Switch the wallet network</Trans>
                         </Link>
 
-                        <p>to check the ability to claim</p>
+                        <p>
+                          <Trans>to check the ability to claim</Trans>
+                        </p>
                       </Box>
                     )}
                   </>
@@ -216,7 +218,7 @@ export const ClaimGrid = ({
                   {isActiveTab && (
                     <div className="c-flex-between">
                       <p className="c-font-14-19 c-fw-400 c-font-color-2">
-                        Available now:
+                        <Trans>Available now:</Trans>
                       </p>
 
                       <div className={st.decor} />
@@ -232,7 +234,7 @@ export const ClaimGrid = ({
 
                   <Box className="c-flex-between" mt={0.25}>
                     <p className="c-font-14-19 c-fw-400 c-font-color-2">
-                      Claimed:
+                      <Trans>Claimed:</Trans>
                     </p>
 
                     <div className={st.decor} />
@@ -256,7 +258,7 @@ export const ClaimGrid = ({
                     new Date() < new Date(allocation.nextClaimDate) && (
                       <Box className="c-flex-between" mt={0.25}>
                         <p className="c-font-14-19 c-fw-400 c-font-color-2">
-                          Next claim:
+                          <Trans>Next claim:</Trans>
                         </p>
 
                         <div className={st.decor} />
@@ -273,7 +275,7 @@ export const ClaimGrid = ({
                   {!isActiveTab && (
                     <Box className="c-flex-between" mt={0.25}>
                       <p className="c-font-14-19 c-fw-400 c-font-color-2">
-                        Last claim:
+                        <Trans>Last claim:</Trans>
                       </p>
 
                       <div className={st.decor} />
