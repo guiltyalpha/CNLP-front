@@ -1,7 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { createContext } from "use-context-selector";
 import { useConnect, useAccount, useDisconnect } from "wagmi";
-import { DateTime } from "luxon";
 
 import {
   TThemne,
@@ -98,8 +97,9 @@ export const AppProvider = ({ children }: any) => {
     },
   });
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
-  const { connect, connectors, isError } = useConnect();
-  const { address } = useAccount();
+  const { connectAsync, connectors } = useConnect();
+
+  const { address, isConnected } = useAccount();
   const { disconnect } = useDisconnect();
 
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
@@ -151,6 +151,30 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
+  const saveWallet = async (address: string) => {
+    if (accountInfo.wallet === address.toLocaleLowerCase()) {
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(true);
+
+      return;
+    }
+
+    try {
+      await accountService.putInvestor({
+        wallet: address,
+      });
+
+      setAccountInfo({
+        ...accountInfo,
+        wallet: address,
+      });
+    } catch (error) {
+      LoggerService.error("Error during save wallet info", error);
+    } finally {
+      setIsAccountLoaded(true);
+    }
+  };
+
   const getUserInitialInfo = async () => {
     try {
       const { data } = await accountService.getAccountUserInfo();
@@ -166,32 +190,74 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  const connectWallet = (
+  const connectWallet = async (
     chainId: string | number | null,
     connector: TWallet,
   ) => {
+    if (isConnected) {
+      disconnect();
+    }
+
     setIsWalletConnectLoading(true);
 
     if (connector === "Metamask" && chainId) {
-      connect({ connector: connectors[0], chainId: +chainId });
+      try {
+        const data = await connectAsync({
+          connector: connectors[0],
+          chainId: +chainId,
+        });
+
+        saveWallet(data.account);
+      } catch (error) {
+        console.log(error);
+
+        setIsWalletConnectLoading(false);
+      }
 
       return;
     }
 
     if (connector === "Metamask" && !chainId) {
-      connect({ connector: connectors[0] });
+      try {
+        const data = await connectAsync({ connector: connectors[0] });
+
+        saveWallet(data.account);
+      } catch (error) {
+        console.log(error);
+
+        setIsWalletConnectLoading(false);
+      }
 
       return;
     }
 
     if (connector === "WalletConnect" && chainId) {
-      connect({ connector: connectors[1], chainId: +chainId });
+      try {
+        const data = await connectAsync({
+          connector: connectors[1],
+          chainId: +chainId,
+        });
+
+        saveWallet(data.account);
+      } catch (error) {
+        console.log(error);
+
+        setIsWalletConnectLoading(false);
+      }
 
       return;
     }
 
     if (connector === "WalletConnect" && !chainId) {
-      connect({ connector: connectors[1] });
+      try {
+        const data = await connectAsync({ connector: connectors[1] });
+
+        saveWallet(data.account);
+      } catch (error) {
+        console.log(error);
+
+        setIsWalletConnectLoading(false);
+      }
     }
   };
 
@@ -233,20 +299,22 @@ export const AppProvider = ({ children }: any) => {
   }, []);
 
   useEffect(() => {
-    if (address) {
-      setIsWalletConnected(true);
-    } else {
+    if (!accountInfo.connected || !address) {
       setIsWalletConnected(false);
+      setIsWalletConnectLoading(false);
+
+      return;
     }
 
-    setIsWalletConnectLoading(false);
-  }, [address]);
-
-  useEffect(() => {
-    if (isError) {
+    if (
+      accountInfo.wallet &&
+      address &&
+      accountInfo.wallet === address.toLocaleLowerCase()
+    ) {
+      setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
     }
-  }, [isError]);
+  }, [accountInfo, address]);
 
   const value = {
     theme,

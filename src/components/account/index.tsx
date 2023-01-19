@@ -22,16 +22,21 @@ export const Account = () => {
     AppContext,
     state => state.setIsMenuOpen,
   );
-
-  const { address } = useAccount();
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const shortAddress = useMemo(() => {
-    if (!address) {
-      return;
+    if (accountInfo?.wallet) {
+      return HelperService.getShortAddress(
+        accountInfo.wallet,
+        4,
+      ).toLocaleLowerCase();
     }
 
-    return HelperService.getShortAddress(address, 6);
-  }, [address]);
+    return "";
+  }, [accountInfo]);
 
   const handleClick = (e: any) => {
     if (location.pathname === "/account") {
@@ -52,7 +57,9 @@ export const Account = () => {
           }
         >
           <Box className="c-font-16-20 c-font-color" mr={1.5}>
-            {accountInfo.wallet ? shortAddress : "Connect wallet"}
+            {isWalletConnected && accountInfo?.wallet
+              ? shortAddress
+              : "Connect wallet"}
           </Box>
 
           <div className={st.decor}></div>

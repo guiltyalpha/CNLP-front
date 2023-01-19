@@ -5,6 +5,7 @@ export { ReferralPopupResult } from "./referral-popup-result";
 export { AccountSidebar } from "./account-sidebar";
 export { FilterWrapped } from "./filter-wrapped";
 export { WalletsPopup } from "./wallets-popup";
+export { WalletButton } from "./wallet-button";
 export { FilterSelect } from "./filter-select";
 export { Subscription } from "./subscription";
 export { LabelsGroup } from "./labels-group";

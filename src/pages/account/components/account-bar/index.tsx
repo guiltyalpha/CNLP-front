@@ -4,12 +4,11 @@ import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
-import { Button, Icon } from "@components";
+import { Button, Icon, WalletButton } from "@components";
 import { AppContext } from "@context";
 import { ILevel } from "@models";
 
 import { User } from "./components/user";
-import { Wallet } from "./components/wallet";
 
 import st from "./account.module.css";
 
@@ -59,7 +58,7 @@ export const AccountBar = () => {
         </Box>
 
         <Box mb={2}>
-          <Wallet />
+          <WalletButton />
         </Box>
 
         <Box className={st.buttons} mb={2}>

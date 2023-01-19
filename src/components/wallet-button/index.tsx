@@ -1,26 +1,35 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { isMobile } from "react-device-detect";
 import { useContextSelector } from "use-context-selector";
-import { useSwitchNetwork } from "wagmi";
+import { useSwitchNetwork, useDisconnect, useAccount } from "wagmi";
 import { Trans } from "@lingui/macro";
 
 import { Icon, Button } from "@components";
 import { AppContext } from "@context";
+import { HelperService } from "@services";
 
-import st from "./wallet.module.css";
+import st from "./wallet-button.module.css";
 
-export const Wallet = () => {
+export const WalletButton = () => {
+  const { disconnect } = useDisconnect();
+  const { connector } = useAccount();
+
+  const [isWalletCopied, setIsWalletCopied] = useState<boolean>(false);
+
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
   );
-
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
   );
   const isWalletConnectLoading = useContextSelector(
     AppContext,
@@ -67,27 +76,73 @@ export const Wallet = () => {
     }
   };
 
+  const handleCopy = () => {
+    if (accountInfo?.wallet) {
+      setIsWalletCopied(true);
+      navigator.clipboard.writeText(accountInfo.wallet);
+
+      setTimeout(() => {
+        setIsWalletCopied(false);
+      }, 1500);
+    }
+  };
+
+  const shortAddress = useMemo(() => {
+    if (accountInfo?.wallet) {
+      return HelperService.getShortAddress(
+        accountInfo.wallet,
+        4,
+      ).toLocaleLowerCase();
+    }
+
+    return "";
+  }, [accountInfo]);
+
+  const walletLogo = useMemo(() => {
+    if (connector?.name && connector.name === "MetaMask") {
+      return "metamask-logo";
+    }
+
+    if (connector?.name && connector.name === "WalletConnect") {
+      return "wallet-connect";
+    }
+
+    return "";
+  }, [connector]);
+
   return (
     <section
       className={classnames(st.content, { [st.connect]: !accountInfo?.wallet })}
     >
-      {accountInfo?.wallet ? (
+      {isWalletConnected && accountInfo?.wallet ? (
         <>
           <div className={st.info}>
             <Box className={st.icon}>
-              <Icon name="metamask-logo" size="32" />
+              <Icon name={walletLogo} size="32" />
             </Box>
 
             <p className={classnames(st.text, "c-font-20-24 c-font-color")}>
-              0x12...7890
+              {shortAddress}
             </p>
 
-            <button className={st["info-btn"]}>
-              <Icon name="account-copy" size="24" />
-            </button>
+            <Button
+              className={st["info-btn"]}
+              type="button"
+              style="icon"
+              disabled={shortAddress === ""}
+              onClick={handleCopy}
+            >
+              <Icon
+                style={{
+                  color: !isWalletCopied ? "#fafafa" : "#87f696",
+                }}
+                name={!isWalletCopied ? "account-copy" : "check-mark"}
+                size="24"
+              />
+            </Button>
           </div>
 
-          <button className={st.button}>
+          <button className={st.button} onClick={() => disconnect()}>
             <Icon name="account-disconnect-wallet" size="24" />
 
             <Box

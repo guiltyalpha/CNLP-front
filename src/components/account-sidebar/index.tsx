@@ -4,11 +4,9 @@ import { useContextSelector } from "use-context-selector";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Trans } from "@lingui/macro";
 
-import { Scroll, Button, Icon } from "@components";
+import { Scroll, Button, Icon, WalletButton } from "@components";
 import { AppContext } from "@context";
 import { TAccountTabs } from "@models";
-
-import { Wallet } from "./components/wallet";
 
 import st from "./account-sidebar.module.css";
 
@@ -188,7 +186,7 @@ export const AccountSidebar = () => {
         </Button>
 
         <Box mb={2}>
-          <Wallet />
+          <WalletButton />
         </Box>
       </footer>
     </section>

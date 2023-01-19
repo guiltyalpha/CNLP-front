@@ -33,7 +33,7 @@ export const Header = () => {
   return (
     <header className={st.header}>
       {accountInfo?.connected && (
-        <Box className={st["account-wrapper"]} mr="auto">
+        <Box className={st["account-wrapper"]}>
           <Button
             className={classnames(st.account, {
               [st.image]: accountInfo.image,
