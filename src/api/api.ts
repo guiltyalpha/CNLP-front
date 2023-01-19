@@ -56,7 +56,7 @@ export class ApiService {
 
             localStorage.setItem("au-t", data.accessToken);
 
-            const auD = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
+            const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
             localStorage.setItem("auD-t", `${auD}`);
 
             return this.axiosInstance(originalRequest);
