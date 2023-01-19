@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { TwoFactorFirstStep } from "./components/first-step";
 import { TwoFactorSecondStep } from "./components/second-step";
@@ -25,7 +26,7 @@ export const ChangeTwoFactorPhoneNumber = ({
   return (
     <>
       <Box className="c-font-20-24 c-fw-500 c-font-color" component="p" mb={3}>
-        Activate 2FA on new number
+        <Trans>Activate 2FA on new number</Trans>
       </Box>
 
       {currentStep === "first" && (

@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { InviteReferralButton } from "@components";
@@ -95,7 +96,9 @@ export const MonthlyReferralVolume = () => {
   return (
     <section className={st.content}>
       <Box component="header" className={st.header} mb={1.5}>
-        <p className="c-font-14-20 c-font-color">Monthly Referral Volume</p>
+        <p className="c-font-14-20 c-font-color">
+          <Trans>Monthly Referral Volume</Trans>
+        </p>
       </Box>
 
       <Box
@@ -105,12 +108,14 @@ export const MonthlyReferralVolume = () => {
           "c-font-grad c-font-32-36 c-inline-block",
         )}
       >
-        {monthlyReferralVolume} Referrals
+        {monthlyReferralVolume}
+        <Trans> Referrals</Trans>
       </Box>
 
       <Box component="p" className="c-font-14-20 c-font-color" mb={2}>
-        You get max <span className="c-font-color-3">{currentProfit}%</span> of
-        AL tokens from your monthly group volume{" "}
+        <Trans>You get max</Trans>{" "}
+        <span className="c-font-color-3">{currentProfit}%</span> of AL{" "}
+        <Trans>tokens from your monthly group volume</Trans>{" "}
         <span className="c-font-color-3">{monthlyGroupVolume}AL</span>
       </Box>
 
@@ -124,8 +129,11 @@ export const MonthlyReferralVolume = () => {
       >
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
-            <span className="c-font-color-3">{referralTotal} referrals</span> on{" "}
-            {ranksTotal} ranks, invite new and increase your income
+            <span className="c-font-color-3">
+              {referralTotal} <Trans>referrals</Trans>
+            </span>{" "}
+            <Trans>on</Trans> {ranksTotal}{" "}
+            <Trans>ranks, invite new and increase your income</Trans>
           </Box>
         </InviteReferralButton>
       </Box>
@@ -144,7 +152,7 @@ export const MonthlyReferralVolume = () => {
                 )}
                 onClick={() => setActiveFilter("Top 5 groups")}
               >
-                Top 5
+                <Trans>Top 5</Trans>
               </button>
 
               <button
@@ -155,7 +163,7 @@ export const MonthlyReferralVolume = () => {
                 )}
                 onClick={() => setActiveFilter("All groups")}
               >
-                All
+                <Trans>All</Trans>
               </button>
             </Box>
           )}

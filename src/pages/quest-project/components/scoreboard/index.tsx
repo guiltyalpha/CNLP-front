@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { useParams } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
 import { ITableColumn, IScore, IUserInfo } from "@models";
@@ -155,8 +156,10 @@ export const Scoreboard = () => {
                       "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center",
                     )}
                   >
-                    No one has started the tasks, be the first and get the first
-                    place
+                    <Trans>
+                      No one has started the tasks, be the first and get the
+                      first place
+                    </Trans>
                   </p>
                 </section>
               )}

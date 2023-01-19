@@ -1,5 +1,6 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 
@@ -20,7 +21,7 @@ export const AlphaQuest = () => {
           component="h3"
           mb={{ xs: 2 }}
         >
-          Earn crypto with AlphaQuest
+          <Trans>Earn crypto with AlphaQuest</Trans>
         </Box>
 
         <div className={st.decor}></div>
@@ -31,7 +32,7 @@ export const AlphaQuest = () => {
             "c-font-16-22 c-sm-font-20-24 c-font-color-3",
           )}
         >
-          $0 investment required.
+          <Trans>$0 investment required.</Trans>
         </p>
         <p
           className={classnames(
@@ -39,7 +40,9 @@ export const AlphaQuest = () => {
             "c-font-16-22 c-sm-font-20-24 c-font-color",
           )}
         >
-          Just sign up for our projects, complete tasks, and earn rewards!
+          <Trans>
+            Just sign up for our projects, complete tasks, and earn rewards!
+          </Trans>
         </p>
 
         <Button

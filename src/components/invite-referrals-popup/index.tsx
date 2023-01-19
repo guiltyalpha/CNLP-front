@@ -3,6 +3,7 @@ import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 import { AppContext } from "@context";
@@ -82,7 +83,7 @@ export const InviteReferralsPopup = () => {
                 )}
                 component="p"
               >
-                Invite Referrals
+                <Trans>Invite Referrals</Trans>
               </Box>
 
               <Button
@@ -101,8 +102,10 @@ export const InviteReferralsPopup = () => {
 
             <div className={st.content}>
               <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                To invite new AlphaGuilty users and increase your referral
-                income, share this information.
+                <Trans>
+                  To invite new AlphaGuilty users and increase your referral
+                  income, share this information.
+                </Trans>
               </Box>
 
               <footer className={st.footer}>

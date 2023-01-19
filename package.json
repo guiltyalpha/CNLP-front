@@ -10,11 +10,14 @@
     "lint-fix": "node ./node_modules/.bin/eslint ./ --fix",
     "lint:css": "stylelint ./src/**/*.css",
     "lint:css-fix": "stylelint ./src/**/*.css --fix",
+    "extract": "lingui extract",
+    "compile": "lingui compile",
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js}\""
   },
   "dependencies": {
     "@emotion/react": "^11.10.0",
     "@emotion/styled": "^11.10.0",
+    "@lingui/react": "^3.15.0",
     "@mui/material": "^5.10.0",
     "@sentry/react": "^7.27.0",
     "@sentry/tracing": "^7.27.0",
@@ -58,6 +61,8 @@
     "yup": "^0.32.11"
   },
   "devDependencies": {
+    "@lingui/cli": "^3.15.0",
+    "@lingui/macro": "^3.15.0",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.4.3",

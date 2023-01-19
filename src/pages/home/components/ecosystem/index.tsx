@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { Ecosystem as EcosystemData, IEcosystemItem } from "@models";
@@ -21,7 +22,7 @@ export const Ecosystem = () => {
         component="h3"
         mb={{ xs: 1.5, sm: 2.5 }}
       >
-        AlphaGuilty offers a crypto-gaining ecosystem
+        <Trans>AlphaGuilty offers a crypto-gaining ecosystem</Trans>
       </Box>
 
       <section className={st.slider}>

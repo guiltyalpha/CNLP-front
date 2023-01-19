@@ -1,5 +1,6 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 
@@ -36,7 +37,7 @@ export const DeletePopup = ({
                 )}
                 component="p"
               >
-                Delete account
+                <Trans>Delete account</Trans>
               </Box>
 
               <Button
@@ -59,8 +60,10 @@ export const DeletePopup = ({
               </Box>
 
               <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                Are you sure you want to delete your account? All your data and
-                achievements will be lost!
+                <Trans>
+                  Are you sure you want to delete your account? All your data
+                  and achievements will be lost!
+                </Trans>
               </Box>
 
               <footer className={st.footer}>
@@ -76,7 +79,7 @@ export const DeletePopup = ({
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500" component="p">
-                    Delete
+                    <Trans>Delete</Trans>
                   </Box>
                 </Button>
 
@@ -90,7 +93,9 @@ export const DeletePopup = ({
                     handleCancelDelete();
                   }}
                 >
-                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">
+                    <Trans>Cancel</Trans>
+                  </Box>
                 </Button>
               </footer>
             </div>

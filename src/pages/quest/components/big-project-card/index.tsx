@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { isMobile } from "react-device-detect";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Image, LabelsGroup, Score, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";
@@ -69,7 +70,9 @@ export const BigProjectCard = ({
         )}
 
         <Box mt="auto" className={st["info-item"]}>
-          <p className="c-font-14-18 c-font-color-2">Earned Points:</p>
+          <p className="c-font-14-18 c-font-color-2">
+            <Trans>Earned Points:</Trans>
+          </p>
 
           <div className={st["info-decor"]} />
 

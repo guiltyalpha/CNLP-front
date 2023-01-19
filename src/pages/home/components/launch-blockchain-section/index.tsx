@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 
@@ -19,7 +20,7 @@ export const LaunchBlockchain = () => {
             component="h3"
             mb={{ xs: 0, md: 2 }}
           >
-            Launch blockchain startup or presale from scratch
+            <Trans>Launch blockchain startup or presale from scratch</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -30,8 +31,10 @@ export const LaunchBlockchain = () => {
               "c-font-14-20 c-sm-font-20-24 c-font-color",
             )}
           >
-            We offer a variety of tools and services from AlphaGuilty and
-            partners to launch any blockchain startup or presale from scratch.
+            <Trans>
+              We offer a variety of tools and services from AlphaGuilty and
+              partners to launch any blockchain startup or presale from scratch.
+            </Trans>
           </p>
 
           <Button
@@ -40,7 +43,9 @@ export const LaunchBlockchain = () => {
             href="https://go.alphaguilty.io/getintouch"
             target="_blank"
           >
-            <div>Get in Touch</div>
+            <div>
+              <Trans>Get in Touch</Trans>
+            </div>
           </Button>
         </div>
       </div>

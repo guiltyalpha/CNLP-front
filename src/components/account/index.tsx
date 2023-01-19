@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { NavLink, useLocation } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { Image, Icon } from "@components";
@@ -98,7 +99,7 @@ export const Account = () => {
               }
             }}
           >
-            Login
+            <Trans>Login</Trans>
           </NavLink>
 
           <div className={st.decor}></div>
@@ -119,7 +120,7 @@ export const Account = () => {
               }
             }}
           >
-            Sign Up
+            <Trans>Sign Up</Trans>
           </NavLink>
         </div>
       )}

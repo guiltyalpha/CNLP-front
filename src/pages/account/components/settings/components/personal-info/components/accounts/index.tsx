@@ -2,6 +2,7 @@ import { useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -176,11 +177,13 @@ export const Accounts = () => {
         component="p"
         mb={0.5}
       >
-        Activity accounts
+        <Trans>Activity accounts</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-        These accounts are used for AlphaQuest tasks and other activities
+        <Trans>
+          These accounts are used for AlphaQuest tasks and other activities
+        </Trans>
       </Box>
 
       <Box mb={3}>
@@ -230,7 +233,7 @@ export const Accounts = () => {
                   component="p"
                   ml={1.25}
                 >
-                  Disconnect
+                  <Trans>Disconnect</Trans>
                 </Box>
               </>
             </Button>
@@ -284,7 +287,7 @@ export const Accounts = () => {
                   component="p"
                   ml={1.25}
                 >
-                  Disconnect
+                  <Trans>Disconnect</Trans>
                 </Box>
               </>
             </Button>
@@ -337,7 +340,7 @@ export const Accounts = () => {
                 component="p"
                 ml={1.25}
               >
-                Disconnect
+                <Trans>Disconnect</Trans>
               </Box>
             </>
           </Button>

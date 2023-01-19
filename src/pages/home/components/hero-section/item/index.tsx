@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import classNames from "classnames";
 import { useNavigate } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { Button, Image } from "@components";
 import { IHomeHeroSectionData } from "@models";
@@ -29,7 +30,7 @@ export const Item = ({ data }: Props) => {
               "c-font-12-16 c-md-font-14-19 c-fw-500 c-letter-spacing-2 c-uppercase",
             )}
           >
-            Featured Project
+            <Trans>Featured Project</Trans>
           </p>
 
           <Box

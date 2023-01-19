@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import classNames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal } from "@components";
 import { AppContext } from "@context";
@@ -117,7 +118,7 @@ export const WalletsPopup = () => {
               <p
                 className={classNames(st["sub-title"], "c-fw-500 c-font-16-22")}
               >
-                Scan with WalletConnect to connect
+                <Trans>Scan with WalletConnect to connect</Trans>
               </p>
             </Box>
           </section>

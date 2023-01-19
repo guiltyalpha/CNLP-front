@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Button } from "@components";
+import { Trans } from "@lingui/macro";
 
 import { Items } from "./components/Items";
 
@@ -23,8 +24,9 @@ export const Hero = () => {
             component="h1"
             mb={{ xs: 0, sm: 7.5 }}
           >
-            Earn crypto with <span className="c-font-color-3">AlphaQuest</span>{" "}
-            $0 investment, instant rewards!
+            <Trans>Earn crypto with</Trans>{" "}
+            <span className="c-font-color-3">AlphaQuest</span>{" "}
+            <Trans>$0 investment, instant rewards!</Trans>
           </Box>
 
           <div className={st.decor} />
@@ -37,8 +39,10 @@ export const Hero = () => {
             component="p"
             mb={{ xs: 3, md: 6.25 }}
           >
-            AlphaQuest allows anyone to start their journey in crypto from
-            scratch and continue it with Alpha confidence.
+            <Trans>
+              AlphaQuest allows anyone to start their journey in crypto from
+              scratch and continue it with Alpha confidence.
+            </Trans>
           </Box>
 
           <Box mb={{ xs: 2, sm: 5 }}>
@@ -52,7 +56,7 @@ export const Hero = () => {
               href="/quest/alphaguilty"
               target="_self"
             >
-              Complete first task and get reward
+              <Trans>Complete first task and get reward</Trans>
             </Button>
 
             <div className={st.deco} />

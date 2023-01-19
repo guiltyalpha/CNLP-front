@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { useSwitchNetwork, useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
+import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { Button, Icon, Menu } from "@components";
@@ -129,7 +130,9 @@ export const Wallet = () => {
           >
             <Icon name="exit" size="20" />
 
-            <Box ml={1}>Disconnect</Box>
+            <Box ml={1}>
+              <Trans>Disconnect</Trans>
+            </Box>
           </Box>
         </>
       ),
@@ -167,7 +170,9 @@ export const Wallet = () => {
             </Box>
           </Box>
         ) : (
-          <span>Connect Wallet</span>
+          <span>
+            <Trans>Connect Wallet</Trans>
+          </span>
         )}
       </Button>
 

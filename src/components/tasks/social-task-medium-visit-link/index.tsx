@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
@@ -253,7 +254,7 @@ export const SocialTaskMediumVisitLink = ({
                   mt={1}
                   component="p"
                 >
-                  Earned{" "}
+                  <Trans>Earned</Trans>{" "}
                   {status === "done"
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}

@@ -28,6 +28,7 @@ export { Score } from "./score";
 export { Decor } from "./decor";
 export { Like } from "./like";
 export { Card } from "./card";
+export { LanguagesSelector } from "./languages-selector";
 export * from "./socials-login";
 export * from "./events";
 export * from "./tasks";

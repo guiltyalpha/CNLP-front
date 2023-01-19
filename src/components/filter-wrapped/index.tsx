@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { IFilterData } from "@models";
 import { Scroll, Button, Icon, Portal } from "@components";
@@ -45,7 +46,7 @@ export const FilterWrapped = ({
           <Icon name="filter" size="18" />
 
           <Box className="c-font-16-20" ml={1}>
-            Filter
+            <Trans>Filter</Trans>
           </Box>
         </Box>
       </Button>
@@ -92,7 +93,7 @@ export const FilterWrapped = ({
                 size="small"
                 onClick={() => setIsOpened(false)}
               >
-                Show Results
+                <Trans>Show Results</Trans>
               </Button>
             </footer>
           </section>

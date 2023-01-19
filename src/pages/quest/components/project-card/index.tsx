@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Image, LabelsGroup, Score, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";
@@ -61,7 +62,9 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
         )}
 
         <Box className={st["info-item"]}>
-          <p className="c-font-14-18 c-font-color-2">Earned Points:</p>
+          <p className="c-font-14-18 c-font-color-2">
+            <Trans>Earned Points:</Trans>
+          </p>
 
           <div className={st["info-decor"]} />
 

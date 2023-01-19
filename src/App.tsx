@@ -8,7 +8,13 @@ import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
-import { WagmiContext, AnalyticsContext, AppContext } from "@context";
+import {
+  WagmiContext,
+  AnalyticsContext,
+  AppContext,
+  TranslatorContext,
+  LANGUAGES,
+} from "@context";
 
 import {
   TwitterSpace2Event,
@@ -102,6 +108,25 @@ export const App = () => {
     AppContext,
     state => state.disconnectAccount,
   );
+
+  const language = useContextSelector(
+    TranslatorContext,
+    state => state.language,
+  );
+
+  useEffect(() => {
+    if (language === LANGUAGES.uk.value) {
+      document.documentElement.style.setProperty(
+        "--font-family-1",
+        "var(--plex-sans)",
+      );
+    } else {
+      document.documentElement.style.setProperty(
+        "--font-family-1",
+        "var(--space-grotesk)",
+      );
+    }
+  }, []);
 
   useEffect(() => {
     window.addEventListener("storage", handleStorageChange);

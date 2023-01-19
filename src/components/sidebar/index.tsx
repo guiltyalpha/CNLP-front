@@ -3,8 +3,9 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
-import { Scroll, Decor, Account } from "@components";
+import { Scroll, Decor, Account, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
 import { PATHS, MENU, IMenuItem } from "@models";
 
@@ -73,6 +74,10 @@ export const Sidebar = () => {
         </Scroll>
       </nav>
 
+      <Box className={st.languageSelector}>
+        <LanguagesSelector />
+      </Box>
+
       <footer className={st.footer}>
         {!accountInfo?.connected && (
           <Box className={st.account} mx={2} mb={2}>
@@ -87,7 +92,7 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-20-26")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              Have a great project?
+              <Trans>Have a great project?</Trans>
             </Box>
 
             <Box
@@ -98,7 +103,7 @@ export const Sidebar = () => {
               target="_blank"
               rel="noreferrer"
             >
-              Get in Touch
+              <Trans>Get in Touch</Trans>
             </Box>
           </div>
 

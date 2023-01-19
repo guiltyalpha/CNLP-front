@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { cloneDeep } from "lodash";
+import { Trans } from "@lingui/macro";
 
 import { Tabs, Scroll } from "@components";
 import { AppContext } from "@context";
@@ -297,7 +298,7 @@ export const Tasks = ({
                           )}
                           onClick={() => setActiveFilter("All tasks")}
                         >
-                          All tasks
+                          <Trans>All tasks</Trans>
                         </button>
                       </li>
 

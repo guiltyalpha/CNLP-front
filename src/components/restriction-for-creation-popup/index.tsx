@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 import { AppContext } from "@context";
@@ -38,7 +39,7 @@ export const RestrictionForCreationPopup = () => {
                   )}
                   component="p"
                 >
-                  Restriction for connection
+                  <Trans>Restriction for connection</Trans>
                 </Box>
 
                 <Button
@@ -78,12 +79,14 @@ export const RestrictionForCreationPopup = () => {
                 </Box>
 
                 <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                  This{" "}
+                  <Trans>This</Trans>{" "}
                   <span className={st.type}>
                     {isRestrictionForCreationPopupOpen.type}
                   </span>{" "}
-                  account is already used in other account on Platform. To use,
-                  disable it in another account.
+                  <Trans>
+                    account is already used in other account on Platform. To
+                    use, disable it in another account.
+                  </Trans>
                 </Box>
 
                 <footer className={st.footer}>

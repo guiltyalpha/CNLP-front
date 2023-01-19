@@ -3,6 +3,7 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { ShowMore, Table, Gauge } from "@components";
@@ -154,7 +155,7 @@ export const AlphaguiltyIncome = () => {
             mt={1}
             mb={1}
           >
-            AlphaLoyalty Levels
+            <Trans>AlphaLoyalty Levels</Trans>
           </Box>
 
           <Table

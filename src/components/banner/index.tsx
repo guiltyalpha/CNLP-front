@@ -1,6 +1,7 @@
 import classNames from "classnames";
 import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { bunnerData } from "@models";
@@ -35,7 +36,7 @@ export const Banner = () => {
           className={classNames(st.link, "c-font-16-22 c-fw-500")}
           to={bunnerData.linkTo}
         >
-          Learn More
+          <Trans>Learn More</Trans>
         </Link>
       </div>
 

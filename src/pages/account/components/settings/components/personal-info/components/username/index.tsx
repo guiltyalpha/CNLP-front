@@ -3,6 +3,7 @@ import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
+import { Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";
@@ -106,7 +107,7 @@ export const Username = () => {
           component="p"
           mb={3}
         >
-          Username
+          <Trans>Username</Trans>
         </Box>
 
         <form
@@ -140,7 +141,7 @@ export const Username = () => {
             loading={!isLoaded}
             disabled={isDisabled}
           >
-            Save
+            <Trans>Save</Trans>
           </Button>
         </form>
       </div>

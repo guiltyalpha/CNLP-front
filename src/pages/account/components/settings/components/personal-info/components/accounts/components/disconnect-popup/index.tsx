@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button } from "@components";
 import { TSocialAuthType, IAccount } from "@models";
@@ -47,7 +48,7 @@ export const DisconnectPopup = ({
                 )}
                 component="p"
               >
-                Disconnect account
+                <Trans>Disconnect account</Trans>
               </Box>
 
               <Button
@@ -80,8 +81,10 @@ export const DisconnectPopup = ({
               </Box>
 
               <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                Are you sure? If you'll disconnect an account, all progress in
-                the ongoing tasks will be deleted.
+                <Trans>
+                  Are you sure? If you'll disconnect an account, all progress in
+                  the ongoing tasks will be deleted.
+                </Trans>
               </Box>
 
               <footer className={st.footer}>
@@ -104,7 +107,7 @@ export const DisconnectPopup = ({
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500" component="p">
-                    Disconnect
+                    <Trans>Disconnect</Trans>
                   </Box>
                 </Button>
 
@@ -118,7 +121,9 @@ export const DisconnectPopup = ({
                     setIsPopupOpen(false);
                   }}
                 >
-                  <Box className="c-font-16-20 c-fw-500">Cancel</Box>
+                  <Box className="c-font-16-20 c-fw-500 c-font-color">
+                    <Trans>Cancel</Trans>
+                  </Box>
                 </Button>
               </footer>
             </div>

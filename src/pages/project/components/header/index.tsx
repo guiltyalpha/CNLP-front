@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Button, SocialMedia, Status, Image } from "@components";
 import { WagmiContext } from "@context";
@@ -92,7 +93,7 @@ export const Header = ({ projectData }: Props) => {
             href={projectData.project.participateButton}
             target="_blank"
           >
-            Buy Now
+            <Trans>Buy Now</Trans>
           </Button>
         </Box>
       )}

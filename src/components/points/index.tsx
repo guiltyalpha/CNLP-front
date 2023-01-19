@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { IAboutPointItem } from "@models";

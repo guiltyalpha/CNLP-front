@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { NavLink } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { AppContext } from "@context";

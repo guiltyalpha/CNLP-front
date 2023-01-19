@@ -3,7 +3,7 @@ import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
-import { useNavigate } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { AppContext } from "@context";
@@ -88,11 +88,11 @@ export const InitStep = ({
         component="p"
         mb={0.5}
       >
-        Delete your account
+        <Trans>Delete your account</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-        Enter your details to delete your account
+        <Trans>Enter your details to delete your account</Trans>
       </Box>
 
       <form
@@ -125,7 +125,7 @@ export const InitStep = ({
           loading={!isLoaded}
           disabled={isDisabled}
         >
-          Delete
+          <Trans>Delete</Trans>
         </Button>
       </form>
     </>

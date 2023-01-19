@@ -1,6 +1,7 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { IPartner } from "@models";
@@ -24,7 +25,7 @@ export const Partners = ({ partners }: Props) => {
         component="h3"
         mb={1.5}
       >
-        Our Partners
+        <Trans>Our Partners</Trans>
       </Box>
 
       {partners.length > 0 && (

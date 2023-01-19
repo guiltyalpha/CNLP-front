@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { authService } from "@api";
@@ -64,7 +65,7 @@ export const CodeStep = ({
         component="h3"
         mb={{ xs: 1 }}
       >
-        Two-Factor Authentication
+        <Trans>Two-Factor Authentication</Trans>
       </Box>
 
       <Box
@@ -72,7 +73,7 @@ export const CodeStep = ({
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        SMS will send to number ending in{" "}
+        <Trans>SMS will send to number ending in</Trans>{" "}
         {userPhoneNumber && <span>{userPhoneNumber}</span>}
       </Box>
 
@@ -85,7 +86,7 @@ export const CodeStep = ({
           disabled={!isLoaded}
           onClick={sendCode}
         >
-          Send Code
+          <Trans>Send Code</Trans>
         </Button>
 
         <Button
@@ -101,7 +102,7 @@ export const CodeStep = ({
             setCurrentStep("login");
           }}
         >
-          Back
+          <Trans>Back</Trans>
         </Button>
       </Box>
     </>

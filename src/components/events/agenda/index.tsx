@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 
@@ -22,11 +23,15 @@ export const EventAgendaSection = ({ showInfo }: Props) => {
         alt="agenda image"
       />
 
-      <h2 className={st["agenda-caption"]}>Agenda</h2>
+      <h2 className={st["agenda-caption"]}>
+        <Trans>Agenda</Trans>
+      </h2>
 
       <p className={st["agenda-text"]}>
-        Join our group and ask your question. Our speakers will form an agenda
-        according to users questions in Discord.
+        <Trans>
+          Join our group and ask your question. Our speakers will form an agenda
+          according to users questions in Discord.
+        </Trans>
       </p>
 
       <Button
@@ -36,7 +41,7 @@ export const EventAgendaSection = ({ showInfo }: Props) => {
         href="https://discord.com/invite/WEpqA7DPDN"
         target="_blank"
       >
-        Private Discord group
+        <Trans>Private Discord group</Trans>
       </Button>
 
       {showInfo && (

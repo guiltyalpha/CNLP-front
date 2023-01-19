@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
+import { Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -406,7 +407,7 @@ export const SocialTaskDiscordJoin = ({
                     mt={1}
                     component="p"
                   >
-                    Earned{" "}
+                    <Trans>Earned</Trans>{" "}
                     {status === "done"
                       ? HelperService.addNumberSeparator(data.points)
                       : 0}

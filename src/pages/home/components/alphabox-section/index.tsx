@@ -1,5 +1,6 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import st from "./alphabox.module.css";
 
@@ -13,7 +14,7 @@ export const AlphaBox = () => {
             component="h3"
             mb={{ xs: 0, md: 2 }}
           >
-            Earn more in 1 presale
+            <Trans>Earn more in 1 presale</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -24,10 +25,12 @@ export const AlphaBox = () => {
               "c-font-14-20 c-sm-font-20-24 c-font-color",
             )}
           >
-            We created AlphaBox (diversified packages of presales), so our users
-            can earn at least twice more from any single AlphaBox presale. Each
-            box contains 3+ verified assets from our partners to boost users'
-            income.
+            <Trans>
+              We created AlphaBox (diversified packages of presales), so our
+              users can earn at least twice more from any single AlphaBox
+              presale. Each box contains 3+ verified assets from our partners to
+              boost users' income.
+            </Trans>
           </p>
 
           {/* <Button

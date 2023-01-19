@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { ILoyaltyProject } from "@models";
 
@@ -24,7 +25,7 @@ export const ParticipateProjects = ({
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         mb={2}
       >
-        Your AlphaQuest projects
+        <Trans>Your AlphaQuest projects</Trans>
       </Box>
 
       <section className={st.items}>

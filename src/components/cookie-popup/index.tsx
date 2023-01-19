@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Button, Link } from "@components";
 
@@ -29,11 +30,11 @@ export const CookiePopup = () => {
               mt={2}
             >
               <Box className="c-font-color" component="span" mr={1}>
-                By using this website you agree with our
+                <Trans>By using this website you agree with our</Trans>
               </Box>
 
               <Link underline="hover" to="/privacy-policy">
-                privacy policy
+                <Trans>privacy policy</Trans>
               </Link>
             </Box>
 
@@ -44,7 +45,7 @@ export const CookiePopup = () => {
                 size="small"
                 onClick={handleAgree}
               >
-                Agree
+                <Trans>Agree</Trans>
               </Button>
             </Box>
           </section>

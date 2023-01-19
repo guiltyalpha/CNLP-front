@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { AppContext } from "@context";
@@ -41,11 +42,13 @@ export const VerificationInfo = () => {
         component="p"
         mb={0.5}
       >
-        Verification accounts
+        <Trans>Verification accounts</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-        These account is use for login, they may differ from activity accounts
+        <Trans>
+          These account is use for login, they may differ from activity accounts
+        </Trans>
       </Box>
 
       <div className={st.form}>

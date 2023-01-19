@@ -3,6 +3,7 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { ITableColumn, ReferralRanksRule } from "@models";
@@ -113,7 +114,7 @@ export const CurrentReferralRank = () => {
 
       <Box className={st["pre-head"]} mb={2}>
         <Box component="p" className="c-font-14-15 c-font-color" mr={1}>
-          Will reset
+          <Trans>Will reset</Trans>
         </Box>
 
         <CountDown date={`${lastDay}`} color="#87f696" />
@@ -132,7 +133,7 @@ export const CurrentReferralRank = () => {
                 "c-font-12-16 c-font-color",
               )}
             >
-              Monthly vol. for referral rank transfer
+              <Trans>Monthly vol. for referral rank transfer</Trans>
             </p>
 
             <div className={st["info-decor"]} />
@@ -158,7 +159,8 @@ export const CurrentReferralRank = () => {
           <div className={st["progress-footer"]}>
             {currentRank && currentRank.name && (
               <p className="c-font-12-16 c-font-color-2">
-                {currentRank.tokensFrom}AL - Rank {currentRank.name}
+                {currentRank.tokensFrom}AL - <Trans>Rank</Trans>{" "}
+                {currentRank.name}
               </p>
             )}
 
@@ -168,7 +170,7 @@ export const CurrentReferralRank = () => {
                 className="c-font-12-16 c-font-color-2"
                 ml="auto"
               >
-                {nextRank.tokensFrom}AL - Rank {nextRank.name}
+                {nextRank.tokensFrom}AL - <Trans>Rank</Trans> {nextRank.name}
               </Box>
             )}
           </div>
@@ -178,7 +180,9 @@ export const CurrentReferralRank = () => {
       <Box mb={2}>
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
-            You need {nextRank?.tokensFrom}AL to get the next referral level
+            <Trans>
+              You need {nextRank?.tokensFrom}AL to get the next referral level
+            </Trans>
           </Box>
         </InviteReferralButton>
       </Box>
@@ -191,7 +195,7 @@ export const CurrentReferralRank = () => {
             mt={1}
             mb={1}
           >
-            AlphaReferrals rules
+            <Trans>AlphaReferrals rules</Trans>
           </Box>
 
           <Table

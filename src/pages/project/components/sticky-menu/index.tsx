@@ -5,6 +5,7 @@ import { useAccount, useNetwork } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import {
   IButtonType,
@@ -809,7 +810,7 @@ export const StickyMenu = ({
             <>
               <Box className={st["info-item"]} mb={0.5}>
                 <p className="c-font-14-19 c-font-color-2">
-                  Min/Max allocation:
+                  <Trans>Min/Max allocation:</Trans>
                 </p>
 
                 <div className={st["info-decor"]} />
@@ -827,7 +828,7 @@ export const StickyMenu = ({
               {showAllocation && (
                 <Box className={st["info-item"]} mb={0.5}>
                   <p className="c-font-14-19 c-font-color-2">
-                    Available allocation:
+                    <Trans>Available allocation:</Trans>
                   </p>
 
                   <div className={st["info-decor"]} />
@@ -924,7 +925,7 @@ export const StickyMenu = ({
                   className="c-font-14-20 c-text-center c-text-error"
                   mt={0.5}
                 >
-                  Goal of pre-sale has been reached
+                  <Trans>Goal of pre-sale has been reached</Trans>
                 </Box>
               )}
             </Box>

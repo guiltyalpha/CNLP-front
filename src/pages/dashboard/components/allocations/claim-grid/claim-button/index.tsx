@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { IButtonType, IAllocation, IButtonRenamingData } from "@models";
 import { Button } from "@components";
@@ -77,7 +78,7 @@ export const ClaimButton = ({
       component="p"
       mt={1.75}
     >
-      No Available Tokens
+      <Trans>No Available Tokens</Trans>
     </Box>
   );
 };

@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { useLocation, useNavigate } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { Scroll, Button, Icon } from "@components";
 import { AppContext } from "@context";
@@ -76,7 +77,7 @@ export const AccountSidebar = () => {
                 <Icon name="account-main-activity" size="24" />
 
                 <Box component="p" className="c-font-12-16">
-                  Main Activity
+                  <Trans>Main Activity</Trans>
                 </Box>
               </>
             </Button>
@@ -94,7 +95,7 @@ export const AccountSidebar = () => {
                 <Icon name="account-marketplace" size="24" />
 
                 <Box component="p" className="c-font-12-16">
-                  AlphaStore
+                  <Trans>AlphaStore</Trans>
                 </Box>
               </>
             </Button>
@@ -114,7 +115,7 @@ export const AccountSidebar = () => {
                 <Icon name="account-settings" size="24" />
 
                 <Box component="p" className="c-font-12-16">
-                  Settings
+                  <Trans>Settings</Trans>
                 </Box>
               </>
             </Button>
@@ -131,7 +132,7 @@ export const AccountSidebar = () => {
                 <Icon name="loyalty-email" size="24" />
 
                 <Box component="p" className="c-font-12-16">
-                  Contact Support
+                  <Trans>Contact Support</Trans>
                 </Box>
               </>
             </Button>
@@ -154,7 +155,7 @@ export const AccountSidebar = () => {
                 <Icon name="account-logout" size="24" />
 
                 <Box component="p" className="c-font-12-16">
-                  Log Out
+                  <Trans>Log Out</Trans>
                 </Box>
               </>
             </Button>
@@ -181,7 +182,7 @@ export const AccountSidebar = () => {
             />
 
             <Box component="p" ml={1.5}>
-              Add new referrals
+              <Trans>Add new referrals</Trans>
             </Box>
           </div>
         </Button>

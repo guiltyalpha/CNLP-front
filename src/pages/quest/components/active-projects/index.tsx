@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 import classNames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { ILoyaltyProject, IFilterItem, IFilterData } from "@models";
 
@@ -66,7 +67,7 @@ export const ActiveProjects = ({
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
         mb={2}
       >
-        Join new AlphaQuest projects
+        <Trans>Join new AlphaQuest projects</Trans>
       </Box>
 
       <Box mb={1.5}>

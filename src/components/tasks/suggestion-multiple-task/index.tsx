@@ -5,6 +5,7 @@ import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
 import { CircularProgress } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -412,7 +413,7 @@ export const SuggestionsMultipleTask = ({
                   mt={1}
                   component="p"
                 >
-                  Earned{" "}
+                  <Trans>Earned</Trans>{" "}
                   {status === "done"
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
@@ -608,7 +609,7 @@ export const SuggestionsMultipleTask = ({
                     loading={!isLoaded}
                     disabled={isDisabled}
                   >
-                    Send answer
+                    <Trans>Send answer</Trans>
                   </Button>
                 </Box>
               ) : (

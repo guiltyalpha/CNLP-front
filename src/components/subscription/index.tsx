@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AnalyticsContext, AppContext } from "@context";
 import { pageName } from "@services";
@@ -123,7 +124,7 @@ export const Subscription = () => {
 
       {isError && (
         <p className={classnames(st.message, "c-text-error c-font-14-20")}>
-          The email address you&#39;ve entered is invalid.
+          <Trans>The email address you&#39;ve entered is invalid.</Trans>
         </p>
       )}
     </div>

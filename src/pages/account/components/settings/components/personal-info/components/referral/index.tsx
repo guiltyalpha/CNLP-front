@@ -3,6 +3,7 @@ import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
+import { Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";
@@ -72,11 +73,11 @@ export const Referral = () => {
           component="p"
           mb={0.5}
         >
-          Referral
+          <Trans>Referral</Trans>
         </Box>
 
         <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-          Add your referral code and increase your income
+          <Trans>Add your referral code and increase your income</Trans>
         </Box>
 
         <form
@@ -117,7 +118,7 @@ export const Referral = () => {
               !isLoaded
             }
           >
-            Add Code
+            <Trans>Add Code</Trans>
           </Button>
         </form>
       </div>

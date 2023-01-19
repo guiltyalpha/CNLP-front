@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";
@@ -156,7 +157,7 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        Join AlphaLoyalty
+        <Trans>Join AlphaLoyalty</Trans>
       </Box>
 
       <Box
@@ -164,7 +165,7 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        To create an account, select the registration method
+        <Trans>To create an account, select the registration method</Trans>
       </Box>
 
       <Box className={st.buttons} mb={{ xs: 2, md: 3 }}>
@@ -211,9 +212,9 @@ export const SignUpStep = ({ setCurrentStep }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        Already have an account?{" "}
+        <Trans>Already have an account?</Trans>{" "}
         <Link to="/login" className={classnames(st.link, "c-font-color-3")}>
-          Login
+          <Trans>Login</Trans>
         </Link>
       </Box>
     </>

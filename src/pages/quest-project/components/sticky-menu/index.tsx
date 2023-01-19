@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { ILoyaltyProject, ILoyaltyTaskPoints } from "@models";
@@ -36,7 +37,7 @@ export const StickyMenu = ({ projectData, localPoints }: Props) => {
         <div className={st.wrapper}>
           <div className={st.content}>
             <p className="c-font-14-19 c-font-color-2 c-text-center">
-              Earned points:
+              <Trans>Earned points:</Trans>
             </p>
             <p
               className={classnames(st.goal, balanceFontSizeClass, "c-fw-500")}

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { authService } from "@api";
@@ -70,15 +71,15 @@ export const TwoFactorFirstStep = ({
         component="p"
         mb={0.5}
       >
-        Delete your account
+        <Trans>Delete your account</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
-        Enter your details to delete your account
+        <Trans>Enter your details to delete your account</Trans>
       </Box>
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
-        Pass Two-Factor Authentication to delete your account
+        <Trans>Pass Two-Factor Authentication to delete your account</Trans>
       </Box>
 
       <Box className={st.form} mb={2}>
@@ -90,7 +91,7 @@ export const TwoFactorFirstStep = ({
           disabled={isDisabled}
           onClick={sendCode}
         >
-          Send
+          <Trans>Send</Trans>
         </Button>
       </Box>
 
@@ -103,7 +104,7 @@ export const TwoFactorFirstStep = ({
           disabled={!isLoaded}
           onClick={() => setCurrentStep("init")}
         >
-          Cancel
+          <Trans>Cancel</Trans>
         </Button>
       </div>
     </>

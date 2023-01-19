@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
+import { Trans } from "@lingui/macro";
 
 import { IAccount } from "@models";
 import { Icon, Button, Input } from "@components";
@@ -78,7 +79,7 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        Referral code
+        <Trans>Referral code</Trans>
       </Box>
 
       <Box
@@ -86,7 +87,9 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        If you have a code, you can add it here or later in the settings
+        <Trans>
+          If you have a code, you can add it here or later in the settings
+        </Trans>
       </Box>
 
       <Box
@@ -94,7 +97,8 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        You signed up with <span className="c-capitalize">{entryType}</span>
+        <Trans>You signed up with</Trans>{" "}
+        <span className="c-capitalize">{entryType}</span>
       </Box>
 
       <Box
@@ -137,7 +141,9 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         </Box>
 
         <Button className={st.butt} type="submit" style="colorfull">
-          <div>Continue</div>
+          <div>
+            <Trans>Continue</Trans>
+          </div>
         </Button>
       </form>
 
@@ -147,12 +153,12 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         mt={{ xs: 2, md: 3 }}
         mb={{ xs: 2, md: 3 }}
       >
-        By creating account i agree with{" "}
+        <Trans>By creating account i agree with</Trans>{" "}
         <Link
           to="/privacy-policy"
           className={classnames(st["link-u"], "c-font-color-2")}
         >
-          Privacy policy
+          <Trans>Privacy policy</Trans>
         </Link>
       </Box>
     </>

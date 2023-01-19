@@ -3,6 +3,7 @@ import { Box } from "@mui/system";
 import classnames from "classnames";
 import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { IALoyaltyProjects } from "@models";
@@ -53,7 +54,7 @@ export const AlphaLoyaltyIncome = () => {
         <p className="c-font-14-20 c-font-color">AlphaLoyalty Income</p>
 
         <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
-          All projects
+          <Trans>All projects</Trans>
         </Link>
       </Box>
 
@@ -63,10 +64,13 @@ export const AlphaLoyaltyIncome = () => {
         </p>
 
         {totalProjects === 0 ? (
-          <p className="c-font-14-20 c-font-color">You haven't started yet</p>
+          <p className="c-font-14-20 c-font-color">
+            <Trans>You haven't started yet</Trans>
+          </p>
         ) : (
           <p className="c-font-14-20 c-font-color">
-            You did {totalTasks} Tasks in {totalProjects} Projects
+            <Trans>You did</Trans> {totalTasks} <Trans>Tasks in</Trans>{" "}
+            {totalProjects} <Trans>Projects</Trans>
           </p>
         )}
 
@@ -78,7 +82,7 @@ export const AlphaLoyaltyIncome = () => {
               mt={2}
               mb={1}
             >
-              Top 3 projects
+              <Trans>Top 3 projects</Trans>
             </Box>
 
             <Box className={st.info}>
@@ -107,7 +111,7 @@ export const AlphaLoyaltyIncome = () => {
           </>
         ) : (
           <Box component="p" className="c-font-14-20 c-font-color-3" mt={2}>
-            The best projects will be shown here
+            <Trans>The best projects will be shown here</Trans>
           </Box>
         )}
       </Box>

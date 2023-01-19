@@ -3,6 +3,7 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
 import { WagmiContext, AppContext } from "@context";
@@ -271,7 +272,7 @@ export const Launcher = () => {
               className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
               mb={3}
             >
-              Launcher
+              <Trans>Launcher</Trans>
             </Box>
 
             <Filter

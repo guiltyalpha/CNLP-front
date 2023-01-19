@@ -1,5 +1,6 @@
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { Button } from "@components";
@@ -25,7 +26,7 @@ export const ActivTwoFactorAuth = ({ setActiveFlow }: Props) => {
         component="p"
         mb={{ xs: accountInfo?.security?.phoneNumber ? 0.5 : 3 }}
       >
-        Two-Factor Authentication has been activated
+        <Trans>Two-Factor Authentication has been activated</Trans>
       </Box>
 
       {accountInfo?.security?.phoneNumber && (
@@ -44,7 +45,7 @@ export const ActivTwoFactorAuth = ({ setActiveFlow }: Props) => {
               setActiveFlow("Change number");
             }}
           >
-            Activate on new number
+            <Trans>Activate on new number</Trans>
           </Button>
         </Box>
 
@@ -56,7 +57,7 @@ export const ActivTwoFactorAuth = ({ setActiveFlow }: Props) => {
             setActiveFlow("Remove 2fa");
           }}
         >
-          Disable two-factor authentication
+          <Trans>Disable two-factor authentication</Trans>
         </Button>
       </Box>
     </>

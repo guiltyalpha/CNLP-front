@@ -1,6 +1,7 @@
 import { Box } from "@mui/material";
 import classNames from "classnames";
 import { DateTime } from "luxon";
+import { Trans } from "@lingui/macro";
 
 import { ITableColumn, IApplication, IDropListItem, IProject } from "@models";
 import { Table, Link } from "@components";
@@ -143,7 +144,7 @@ export const Applications = ({
         className="c-font-color c-font-16-22 c-sm-font-24-30 c-md-font-32-38 c-fw-500"
         mb={1.375}
       >
-        Your applications
+        <Trans>Your applications</Trans>
       </Box>
 
       <Table

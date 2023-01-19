@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { AppContext } from "@context";
@@ -38,7 +39,9 @@ export const AvailableReferralIncome = () => {
   return (
     <section className={st.content}>
       <Box component="header" className={st.header} mb={1.5}>
-        <p className="c-font-14-20 c-font-color">Available Referral Income</p>
+        <p className="c-font-14-20 c-font-color">
+          <Trans>Available Referral Income</Trans>
+        </p>
       </Box>
 
       <Box
@@ -54,7 +57,7 @@ export const AvailableReferralIncome = () => {
           : "0 AL"}{" "}
         {referralIncomesLastMounth && referralIncomesLastMounth > 0 ? (
           <Box component="span" className="c-font-12-16" ml={0.5}>
-            +{referralIncomesLastMounth} last month
+            +{referralIncomesLastMounth} <Trans>last month</Trans>
           </Box>
         ) : null}
       </Box>
@@ -66,7 +69,7 @@ export const AvailableReferralIncome = () => {
         type="button"
         disabled={availableToClaim === 0}
       >
-        Claim
+        <Trans>Claim</Trans>
       </Button>
     </section>
   );

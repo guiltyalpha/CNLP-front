@@ -1,5 +1,6 @@
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { ReferralRanksRule } from "@models";
@@ -37,7 +38,7 @@ export const Profit = ({ currentRank, nextRanks }: Props) => {
               className="c-font-10-12 c-font-grad c-inline-block"
               ml={1.2}
             >
-              Rank
+              <Trans>Rank</Trans>
             </Box>
           </Box>
 
@@ -45,9 +46,9 @@ export const Profit = ({ currentRank, nextRanks }: Props) => {
             component="p"
             className={classnames(st.text, "c-font-14-18 c-font-color")}
           >
-            Max. referral profit{" "}
+            <Trans>Max. referral profit</Trans>{" "}
             <span className="c-font-color-3">{currentRank.profit}%</span> from
-            group volume
+            <Trans>group volume</Trans>
           </Box>
         </Box>
       )}

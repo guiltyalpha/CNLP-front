@@ -1,0 +1,1632 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2023-01-15 15:12+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: es\n"
+"Project-Id-Version: test111111111111111111111111\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2023-01-19 00:27\n"
+"Last-Translator: \n"
+"Language-Team: Spanish\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Crowdin-Project: test111111111111111111111111\n"
+"X-Crowdin-Project-ID: 559385\n"
+"X-Crowdin-Language: es-ES\n"
+"X-Crowdin-File: messages.po\n"
+"X-Crowdin-File-ID: 5\n"
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:35
+msgid "$0 investment required."
+msgstr "Se requiere inversión de $0."
+
+#: src/pages/quest/components/hero/index.tsx:29
+msgid "$0 investment, instant rewards!"
+msgstr "¡Inversión de $0, recompensas instantáneas!"
+
+#: src/pages/terms-and-condition/index.tsx:63
+msgid "(the \"Service\"). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it."
+msgstr "(el servicio&quot;). Usted acepta adherirse a todos los términos establecidos en este Acuerdo cuando / si se le proporciona un botón &quot;Acepto&quot; y hace clic en él."
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:31
+#~ msgid "+33.9 last month"
+#~ msgstr "+33.9 last month"
+
+#: src/pages/terms-and-condition/index.tsx:75
+msgid "1. Grant of License"
+msgstr "1. Concesión de licencia"
+
+#: src/pages/terms-and-condition/index.tsx:589
+msgid "10. Amendment"
+msgstr "10. Enmienda"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:115
+#~ msgid "1000AL - Rank A"
+#~ msgstr "1000AL - Rank A"
+
+#: src/pages/terms-and-condition/index.tsx:613
+msgid "11. Governing Law"
+msgstr "11. Ley aplicable"
+
+#: src/pages/terms-and-condition/index.tsx:645
+msgid "12. Severability"
+msgstr "12. Divisibilidad"
+
+#: src/pages/terms-and-condition/index.tsx:667
+msgid "13. Assignment"
+msgstr "13. Asignación"
+
+#: src/pages/terms-and-condition/index.tsx:687
+msgid "14. Miscellaneous"
+msgstr "14. Varios"
+
+#: src/pages/terms-and-condition/index.tsx:744
+msgid "15. Cryptocurrency"
+msgstr "15. Criptomoneda"
+
+#: src/pages/terms-and-condition/index.tsx:171
+msgid "2. No Warranties"
+msgstr "2. Sin garantías"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:35
+#~ msgid "3,750 Referrals"
+#~ msgstr "3,750 Referrals"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
+#~ msgid "3,750 referrals"
+#~ msgstr "3,750 referrals"
+
+#: src/pages/terms-and-condition/index.tsx:202
+msgid "3. Authority / Terms of Service"
+msgstr "3. Autoridad/Términos de servicio"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
+#~ msgid "3000AL - Rank B"
+#~ msgstr "3000AL - Rank B"
+
+#: src/pages/terms-and-condition/index.tsx:235
+msgid "4. Your Representations and Warranties"
+msgstr "4. Sus Declaraciones y Garantías"
+
+#: src/pages/terms-and-condition/index.tsx:328
+msgid "5. Prohibited Uses"
+msgstr "5. Usos Prohibidos"
+
+#: src/pages/terms-and-condition/index.tsx:396
+msgid "6. Know your Customer (“KYC”) and Anti-Money Laundering (AML) Policy"
+msgstr "6. Conozca a su cliente (&quot;KYC&quot;) y política contra el lavado de dinero (AML)"
+
+#: src/pages/terms-and-condition/index.tsx:488
+msgid "7. Breach"
+msgstr "7. incumplimiento"
+
+#: src/pages/terms-and-condition/index.tsx:524
+msgid "8. Limitations and Liability"
+msgstr "8. Limitaciones y Responsabilidad"
+
+#: src/pages/terms-and-condition/index.tsx:557
+msgid "9. Disputes"
+msgstr "9. Disputas"
+
+#: src/pages/terms-and-condition/index.tsx:465
+msgid "AML & SANCTIONS COMPLIANCE."
+msgstr "LMA"
+
+#: src/pages/about-us/index.tsx:19
+msgid "About us"
+msgstr "Sobre nosotros"
+
+#: src/pages/privacy-policy/index.tsx:679
+msgid "Access to Personal Information"
+msgstr "Acceso a Información Personal"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/index.tsx:29
+msgid "Activate 2FA on new number"
+msgstr "Activar 2FA en el nuevo número"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:48
+msgid "Activate on new number"
+msgstr "Activar en nuevo número"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:180
+msgid "Activity accounts"
+msgstr "Cuentas de actividad"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:121
+msgid "Add Code"
+msgstr "Agregar código"
+
+#: src/components/account-sidebar/index.tsx:185
+#: src/pages/account/components/account-bar/index.tsx:176
+msgid "Add new referrals"
+msgstr "Agregar nuevas referencias"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:80
+msgid "Add your referral code and increase your income"
+msgstr "Añade tu código de referencia y aumenta tus ingresos"
+
+#: src/components/events/agenda/index.tsx:27
+msgid "Agenda"
+msgstr "Agenda"
+
+#: src/components/cookie-popup/index.tsx:48
+msgid "Agree"
+msgstr "De acuerdo"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:166
+msgid "All"
+msgstr "Todas"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:57
+msgid "All projects"
+msgstr "Todos los proyectos"
+
+#: src/pages/quest-project/components/tasks/index.tsx:301
+msgid "All tasks"
+msgstr "Todas las tareas"
+
+#: src/components/footer/index.tsx:56
+#~ msgid "AlphaAcademy"
+#~ msgstr "AlphaAcademy"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
+#~ msgid "AlphaGuilty Incom"
+#~ msgstr "AlphaGuilty Incom"
+
+#: src/pages/terms-and-condition/index.tsx:118
+msgid "AlphaGuilty and its licensors are the sole holders of all rights in and to the Service and code, technology, organization and structure, architecture, including copyright, trade secrets, intellectual property and other rights. You may not: (a) copy, create derivative works, distribute, publish, reverse engineer, decompile, disassemble, modify, or translate the AlphaGuilty website or the Service; or (b) use the Service that in any way is prohibited by applicable laws or regulations (each of the above herein defined as an \"Unauthorized Use\")."
+msgstr "AlphaGuilty y sus licenciantes son los únicos titulares de todos los derechos sobre el Servicio y el código, la tecnología, la organización y la estructura, la arquitectura, incluidos los derechos de autor, los secretos comerciales, la propiedad intelectual y otros derechos. Usted no puede: (a) copiar, crear trabajos derivados, distribuir, publicar, aplicar ingeniería inversa, descompilar, desensamblar, modificar o traducir el sitio web de AlphaGuilty o el Servicio; o (b) usar el Servicio que de alguna manera esté prohibido por las leyes o reglamentos aplicables (cada uno de los anteriores se define aquí como un &quot;Uso no autorizado&quot;)."
+
+#: src/pages/terms-and-condition/index.tsx:179
+msgid "AlphaGuilty disclaims any and all warranties, expressed or implied, in connection with the service which is provided to you \"as is\" and we provide you with no warranty or representation whatsoever regarding its quality, fitness for purpose, completeness or accuracy."
+msgstr "AlphaGuilty renuncia a todas y cada una de las garantías, expresas o implícitas, en relación con el servicio que se le brinda &quot;tal cual&quot; y no le brindamos ninguna garantía o representación con respecto a su calidad, idoneidad para el propósito, integridad o precisión."
+
+#: src/pages/terms-and-condition/index.tsx:469
+msgid "AlphaGuilty expressly prohibits and rejects the use of the Service for any form of illicit activity, including money laundering, terrorist financing or trade sanctions violations, consistent with various jurisdictions’ laws, regulations and norms. To that end, the Service is not offered to individuals or entities on any Politically Exposed Persons (PEP) lists, or subject to any United States, European Union, or other global sanctions or watch lists. By using the Service, end users represent and warrant that they are not on any such lists."
+msgstr "AlphaGuilty prohíbe y rechaza expresamente el uso del Servicio para cualquier forma de actividad ilícita, incluido el lavado de dinero, el financiamiento del terrorismo o violaciones de sanciones comerciales, de conformidad con las leyes, reglamentos y normas de varias jurisdicciones. Con ese fin, el Servicio no se ofrece a individuos o entidades en ninguna lista de Personas Expuestas Políticamente (PEP), o sujeto a sanciones o listas de vigilancia de los Estados Unidos, la Unión Europea u otras sanciones globales. Al usar el Servicio, los usuarios finales declaran y garantizan que no están en ninguna de esas listas."
+
+#: src/pages/terms-and-condition/index.tsx:446
+msgid "AlphaGuilty further reserves the right to share submitted KYC information and documentation to 3rd parties to verify the authenticity of submitted information, and the end user (you) agree to this by using the Service."
+msgstr "AlphaGuilty además se reserva el derecho de compartir la información y la documentación de KYC enviada a terceros para verificar la autenticidad de la información enviada, y el usuario final (usted) acepta esto al usar el Servicio."
+
+#: src/pages/terms-and-condition/index.tsx:83
+msgid "AlphaGuilty grants the User a non-exclusive, personal, non-transferable right to use the Service on your personal computer or other device that accesses the Internet in order to access and use the services available and described on the"
+msgstr "AlphaGuilty otorga al Usuario un derecho no exclusivo, personal e intransferible para usar el Servicio en su computadora personal u otro dispositivo que acceda a Internet para acceder y usar los servicios disponibles y descritos en el"
+
+#: src/pages/home/components/apply-section/index.tsx:34
+msgid "AlphaGuilty is a community governed launchpad to help you launch your projects in a way that is fair for all."
+msgstr "AlphaGuilty es una plataforma de lanzamiento gobernada por la comunidad para ayudarlo a lanzar sus proyectos de una manera justa para todos."
+
+#: src/pages/terms-and-condition/index.tsx:406
+msgid "AlphaGuilty is a permissionless and fully decentralised platform for token sales, swaps, and decentralized exchange. As a software development company, AlphaGuilty has no role in enforcing KYC by default, however we do provide such tools for fundraising entities using AlphaGuilty to enforce on their users, if the entities choose to do so. The use of KYC/AML tools on AlphaGuilty by fundraising entities using the Service is completely at the discretion of said entities."
+msgstr "AlphaGuilty es una plataforma sin permiso y totalmente descentralizada para ventas de tokens, intercambios e intercambio descentralizado. Como empresa de desarrollo de software, AlphaGuilty no tiene ningún papel en la aplicación de KYC de forma predeterminada, sin embargo, proporcionamos dichas herramientas para las entidades de recaudación de fondos que utilizan AlphaGuilty para aplicar a sus usuarios, si las entidades así lo deciden. El uso de herramientas KYC/AML en AlphaGuilty por parte de entidades de recaudación de fondos que utilizan el Servicio queda completamente a discreción de dichas entidades."
+
+#: src/pages/terms-and-condition/index.tsx:722
+msgid "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
+msgstr "AlphaGuilty puede ceder, transferir, cobrar, sublicenciar o negociar de cualquier otra manera con este Acuerdo, o subcontratar cualquiera de sus derechos y obligaciones en virtud de este Acuerdo, a cualquier otra parte."
+
+#: src/pages/home/components/ecosystem/index.tsx:25
+msgid "AlphaGuilty offers a crypto-gaining ecosystem"
+msgstr "AlphaGuilty ofrece un ecosistema de cripto-ganancia"
+
+#: src/pages/terms-and-condition/index.tsx:132
+msgid "AlphaGuilty reserves any and all rights implied or otherwise, which are not expressly granted to the User hereunder and retain all rights, title and interest in and to the Service. You agree that you will be solely liable for any damage, costs or expenses arising out of or in connection with the commission by you of any Unauthorized Use. You shall notify AlphaGuilty immediately upon becoming aware of the commission by any person of any Unauthorized Use and shall provide AlphaGuilty with reasonable assistance with any investigations it conducts in light of the information provided by you in this respect."
+msgstr "AlphaGuilty se reserva todos y cada uno de los derechos implícitos o no, que no se otorgan expresamente al Usuario en virtud del presente y retiene todos los derechos, títulos e intereses en y para el Servicio. Usted acepta que será el único responsable de cualquier daño, costo o gasto que surja o esté relacionado con la comisión por su parte de cualquier Uso no autorizado. Deberá notificar a AlphaGuilty inmediatamente después de darse cuenta de la comisión por parte de cualquier persona de cualquier Uso no autorizado y deberá proporcionar a AlphaGuilty asistencia razonable con cualquier investigación que realice a la luz de la información proporcionada por usted a este respecto."
+
+#: src/pages/terms-and-condition/index.tsx:675
+msgid "AlphaGuilty reserves the right to assign this agreement, in whole or in part, at any time without notice. The User may not assign any of his/her rights or obligations under this Agreement."
+msgstr "AlphaGuilty se reserva el derecho de ceder este acuerdo, en su totalidad o en parte, en cualquier momento sin previo aviso. El Usuario no podrá ceder ninguno de sus derechos u obligaciones bajo este Acuerdo."
+
+#: src/pages/terms-and-condition/index.tsx:455
+msgid "AlphaGuilty reserves the right to confiscate any and all funds that are found to be in violation of relevant and applicable anti-money laundering (AML) and countering terrorism financing (CFT) laws and regulations, and to cooperate with the competent authorities when and if necessary."
+msgstr "AlphaGuilty se reserva el derecho de confiscar todos y cada uno de los fondos que violen las leyes y reglamentos pertinentes y aplicables contra el lavado de dinero (AML) y el financiamiento del terrorismo (CFT), y cooperar con las autoridades competentes cuando sea necesario. ."
+
+#: src/pages/terms-and-condition/index.tsx:597
+msgid "AlphaGuilty reserves the right to update or modify this Agreement or any part thereof at any time or otherwise change the Service without notice and you will be bound by such amended Agreement upon posting. Therefore, we encourage you to check the terms and conditions contained in the version of the Agreement in force at such time. Your continued use of the Service shall be deemed to attest to your agreement to any amendments to the Agreement."
+msgstr "AlphaGuilty se reserva el derecho de actualizar o modificar este Acuerdo o cualquier parte del mismo en cualquier momento o cambiar el Servicio sin previo aviso y usted estará obligado por dicho Acuerdo modificado al momento de la publicación. Por lo tanto, le recomendamos que consulte los términos y condiciones contenidos en la versión del Acuerdo vigente en ese momento. Se considerará que su uso continuado del Servicio da fe de su aceptación de cualquier modificación del Acuerdo."
+
+#: src/pages/terms-and-condition/index.tsx:437
+msgid "AlphaGuilty reserves the right, at any time, to ask for any KYC documentation it deems necessary to determine the identity and location of a User. AlphaGuilty reserves the right to restrict service and payment until identity is sufficiently determined."
+msgstr "AlphaGuilty se reserva el derecho, en cualquier momento, de solicitar cualquier documentación KYC que considere necesaria para determinar la identidad y ubicación de un Usuario. AlphaGuilty se reserva el derecho de restringir el servicio y el pago hasta que se determine suficientemente la identidad."
+
+#: src/components/header/index.tsx:73
+#: src/pages/home/components/alpha-loyalty-section/index.tsx:33
+#: src/pages/home/components/top-section/index.tsx:52
+#: src/pages/loyalty/components/hero/index.tsx:23
+#~ msgid "AlphaLoyalty"
+#~ msgstr "AlphaLoyalty"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:24
+#~ msgid "AlphaLoyalty Income"
+#~ msgstr "AlphaLoyalty Income"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:158
+msgid "AlphaLoyalty Levels"
+msgstr "Niveles de AlphaLoyalty"
+
+#: src/pages/loyalty/components/hero/index.tsx:31
+#~ msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+#~ msgstr "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+
+#: src/pages/quest/components/hero/index.tsx:42
+msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+msgstr "AlphaQuest permite que cualquier persona comience su viaje en criptografía desde cero y continúe con la confianza de Alpha."
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
+msgid "AlphaReferrals rules"
+msgstr "Reglas de AlphaReferrals"
+
+#: src/components/account-sidebar/index.tsx:98
+msgid "AlphaStore"
+msgstr "alfatienda"
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:225
+msgid "Already have an account?"
+msgstr "¿Ya tienes una cuenta?"
+
+#: src/pages/terms-and-condition/index.tsx:419
+msgid "Although AlphaGuilty makes no warranty as to the merit, legality or juridical nature of any token (including whether or not it is considered a security or financial instrument under any applicable Securities Laws), token sale or fundraiser on top of AlphaGuilty, we nonetheless understand the need of some token projects to require KYC/AML on their token sale participants."
+msgstr "Si bien AlphaGuilty no garantiza el mérito, la legalidad o la naturaleza jurídica de ningún token (incluido si se considera o no un valor o instrumento financiero según las Leyes de valores aplicables), la venta de tokens o la recaudación de fondos además de AlphaGuilty, entendemos, no obstante, la necesidad de algunos proyectos de tokens de requerir KYC/AML en sus participantes de venta de tokens."
+
+#: src/components/tasks/question-task/index.tsx:378
+msgid "Answer:"
+msgstr "Respuesta:"
+
+#: src/pages/terms-and-condition/index.tsx:382
+msgid "Any and all monies (including cryptocurrencies) of a person located in a Prohibited Jurisdiction on the Service are VOID, and can be confiscated or may be returned to the person at AlphaGuilty's sole discretion."
+msgstr "Todos y cada uno de los fondos (incluidas las criptomonedas) de una persona ubicada en una Jurisdicción Prohibida en el Servicio son NULOS y pueden confiscarse o devolverse a la persona a discreción exclusiva de AlphaGuilty."
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:63
+msgid "Are you sure you want to delete your account? All your data and achievements will be lost!"
+msgstr "¿Está seguro de que desea eliminar su cuenta? ¡Todos tus datos y logros se perderán!"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:84
+msgid "Are you sure? If you'll disconnect an account, all progress in the ongoing tasks will be deleted."
+msgstr "¿Está seguro? Si desconecta una cuenta, se eliminará todo el progreso de las tareas en curso."
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:43
+msgid "Available Referral Income"
+msgstr "Ingresos de referencia disponibles"
+
+#: src/pages/project/components/sticky-menu/index.tsx:831
+msgid "Available allocation:"
+msgstr "Asignación disponible:"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:221
+msgid "Available now:"
+msgstr "Disponible ahora:"
+
+#: src/pages/login/components/code-step/index.tsx:105
+#: src/pages/login/components/confirm-step/index.tsx:281
+msgid "Back"
+msgstr "atrás"
+
+#: src/pages/whitelisting/index.tsx:296
+msgid "Basic information"
+msgstr "Información básica"
+
+#: src/pages/project/components/footer/index.tsx:54
+#: src/pages/project/components/header/index.tsx:96
+msgid "Buy Now"
+msgstr "Comprar ahora"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:156
+msgid "By creating account i agree with"
+msgstr "Al crear una cuenta estoy de acuerdo con"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:107
+#~ msgid "By default, the name is part of your wallet number"
+#~ msgstr "By default, the name is part of your wallet number"
+
+#: src/pages/quest-project/components/connect-account/index.tsx:26
+msgid "By login, you agree to the"
+msgstr "Al iniciar sesión, usted acepta el"
+
+#: src/pages/whitelisting/index.tsx:470
+msgid "By submitting this form, you agree to the"
+msgstr "Al enviar este formulario, usted acepta los"
+
+#: src/components/cookie-popup/index.tsx:33
+msgid "By using this website you agree with our"
+msgstr "Al usar este sitio web, usted acepta nuestros"
+
+#: src/pages/privacy-policy/index.tsx:733
+msgid "By using this website, you agree to"
+msgstr "Al utilizar este sitio web, usted acepta"
+
+#: src/pages/terms-and-condition/index.tsx:752
+msgid "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
+msgstr "LOS VALORES DE LAS CRIPTOMONEDAS PUEDEN FLUCTUAR MUCHO EN SU VALOR DEPENDIENDO DE LAS CONDICIONES DEL MERCADO."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:256
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:97
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:125
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:252
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:113
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:260
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:256
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:181
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:111
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:258
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:72
+msgid "Claim"
+msgstr "Reclamar"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:237
+msgid "Claimed:"
+msgstr "Reclamado:"
+
+#: src/pages/launcher/components/filter/index.tsx:133
+#: src/pages/quest/components/filter/index.tsx:133
+msgid "Clear all filter"
+msgstr "Borrar todo el filtro"
+
+#: src/pages/privacy-policy/index.tsx:201
+msgid "Collection Purposes"
+msgstr "Propósitos de la colección"
+
+#: src/pages/quest/components/hero/index.tsx:59
+msgid "Complete first task and get reward"
+msgstr "Completa la primera tarea y obtén una recompensa."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:228
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:224
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:232
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:228
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:230
+#: src/pages/login/components/confirm-step/index.tsx:253
+msgid "Confirm"
+msgstr "Confirmar"
+
+#: src/components/account-sidebar/components/wallet/index.tsx:124
+#: src/components/header/components/wallet/index.tsx:174
+#: src/pages/account/components/account-bar/components/wallet/index.tsx:124
+msgid "Connect Wallet"
+msgstr "Conectar billetera"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:152
+#~ msgid "Connect your accounts"
+#~ msgstr "Connect your accounts"
+
+#: src/pages/privacy-policy/index.tsx:753
+msgid "Contact Details"
+msgstr "Detalles de contacto"
+
+#: src/components/account-sidebar/index.tsx:135
+#: src/pages/account/components/account-bar/index.tsx:153
+msgid "Contact Support"
+msgstr "Soporte de contacto"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:145
+msgid "Continue"
+msgstr "Continuar"
+
+#: src/pages/login/components/init-step/index.tsx:93
+msgid "Create one!"
+msgstr "¡Crea uno!"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:56
+#~ msgid "Creature Hunters"
+#~ msgstr "Creature Hunters"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:60
+#~ msgid "Current Referral Rank"
+#~ msgstr "Current Referral Rank"
+
+#: src/pages/dashboard/index.tsx:260
+#~ msgid "Dashboard"
+#~ msgstr "Dashboard"
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:82
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:128
+msgid "Delete"
+msgstr "Borrar"
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:40
+msgid "Delete account"
+msgstr "Borrar cuenta"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:74
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:91
+msgid "Delete your account"
+msgstr "eliminar tu cuenta"
+
+#: src/pages/privacy-policy/index.tsx:413
+msgid "Direct Marketing and Opting Out"
+msgstr "Marketing directo y exclusión voluntaria"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:60
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/index.tsx:25
+msgid "Disable two-factor authentication"
+msgstr "Deshabilitar la autenticación de dos factores"
+
+#: src/components/header/components/wallet/index.tsx:134
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:110
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:236
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:290
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:343
+msgid "Disconnect"
+msgstr "Desconectar"
+
+#: src/components/account-sidebar/components/wallet/index.tsx:99
+#: src/pages/account/components/account-bar/components/wallet/index.tsx:99
+msgid "Disconnect Wallet"
+msgstr "Desconectar billetera"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:51
+msgid "Disconnect account"
+msgstr "Desconectar cuenta"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:27
+msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
+msgstr "Duplica la seguridad protegiendo tu AlphaAccount con autenticación de dos factores (2FA)"
+
+#: src/pages/terms-and-condition/index.tsx:352
+msgid "EXPLOITS & BUGS. The Service is provided as is, and any exploitation of the Service or errors in program logic and/or code (bugs) constitutes a Prohibited Use and a material breach of this Agreement. Any funds the user may misappropriate in this manner pursuant to this clause shall be considered void and the immediate property of AlphaGuilty, without limit."
+msgstr "EXPLOTACIONES"
+
+#: src/pages/quest/components/hero/index.tsx:27
+msgid "Earn crypto with"
+msgstr "Gana criptomonedas con"
+
+#: src/pages/home/components/alpha-loyalty-section/index.tsx:20
+#~ msgid "Earn crypto with AlphaLoyalty"
+#~ msgstr "Earn crypto with AlphaLoyalty"
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:24
+msgid "Earn crypto with AlphaQuest"
+msgstr "Gana criptomonedas con AlphaQuest"
+
+#: src/pages/home/components/alphabox-section/index.tsx:17
+msgid "Earn more in 1 presale"
+msgstr "Gana más en 1 preventa"
+
+#: src/components/tasks/partner-task/index.tsx:326
+#: src/components/tasks/question-task/index.tsx:314
+#: src/components/tasks/referal-task/index.tsx:230
+#: src/components/tasks/referal-task-link/index.tsx:256
+#: src/components/tasks/social-task-discord-join/index.tsx:410
+#: src/components/tasks/social-task-discord-role/index.tsx:395
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:257
+#: src/components/tasks/social-task-telegram-join/index.tsx:406
+#: src/components/tasks/social-task-twitter-follow/index.tsx:412
+#: src/components/tasks/social-task-twitter-mention/index.tsx:412
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:483
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:486
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:412
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:327
+#: src/components/tasks/suggestion-min-task/index.tsx:302
+#: src/components/tasks/suggestion-multiple-task/index.tsx:416
+#: src/components/tasks/suggestion-task/index.tsx:311
+msgid "Earned"
+msgstr "ganado"
+
+#: src/pages/quest/components/big-project-card/index.tsx:74
+#: src/pages/quest/components/project-card/index.tsx:66
+#: src/pages/quest/components/small-project-card/index.tsx:100
+msgid "Earned Points:"
+msgstr "Puntos ganados:"
+
+#: src/pages/quest-project/components/sticky-menu/index.tsx:40
+msgid "Earned points:"
+msgstr "Puntos ganados:"
+
+#: src/pages/privacy-policy/index.tsx:180
+msgid "Email address"
+msgstr "Dirección de correo electrónico"
+
+#: src/components/tasks/suggestion-min-task/index.tsx:334
+#: src/components/tasks/suggestion-multiple-task/index.tsx:552
+#: src/components/tasks/suggestion-multiple-task/index.tsx:560
+#: src/components/tasks/suggestion-task/index.tsx:361
+#~ msgid "Email:"
+#~ msgstr "Email:"
+
+#: src/pages/loyalty/components/previous-projects/index.tsx:23
+#~ msgid "Ended AlphaLoyalty projects"
+#~ msgstr "Ended AlphaLoyalty projects"
+
+#: src/pages/quest/components/previous-projects/index.tsx:22
+msgid "Ended AlphaQuest projects"
+msgstr "Proyectos AlphaQuest finalizados"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:155
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:163
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:161
+msgid "Enter the code you received via SMS"
+msgstr "Ingresa el código que recibiste por SMS"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:78
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:95
+msgid "Enter your details to delete your account"
+msgstr "Ingresa tus datos para eliminar tu cuenta"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:119
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:129
+msgid "Enter your phone number"
+msgstr "Ingrese su número telefónico"
+
+#: src/components/events/hero/index.tsx:75
+#~ msgid "Event participants"
+#~ msgstr "Event participants"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:117
+#~ msgid "FAQ"
+#~ msgstr "FAQ"
+
+#: src/pages/home/components/hero-section/item/index.tsx:33
+msgid "Featured Project"
+msgstr "Proyecto destacado"
+
+#: src/components/filter-wrapped/index.tsx:49
+msgid "Filter"
+msgstr "Filtrar"
+
+#: src/pages/privacy-policy/index.tsx:293
+msgid "For taking appropriate action if"
+msgstr "Para tomar las medidas apropiadas si"
+
+#: src/pages/home/components/faqs-section/index.tsx:43
+msgid "Frequently asked questions"
+msgstr "Preguntas frecuentes"
+
+#: src/pages/privacy-policy/index.tsx:477
+msgid "From time to time we may contact you in relation to the management and administration of your"
+msgstr "De vez en cuando podemos comunicarnos con usted en relación con la gestión y administración de su"
+
+#: src/components/events/access/index.tsx:22
+#~ msgid "Get access to the $ALPHAG token sale!"
+#~ msgstr "Get access to the $ALPHAG token sale!"
+
+#: src/components/sidebar/index.tsx:102
+#: src/pages/home/components/apply-section/index.tsx:46
+#: src/pages/home/components/launch-blockchain-section/index.tsx:47
+msgid "Get in Touch"
+msgstr "Ponerse en contacto"
+
+#: src/pages/project/components/sticky-menu/index.tsx:928
+msgid "Goal of pre-sale has been reached"
+msgstr "Se ha alcanzado el objetivo de preventa"
+
+#: src/pages/home/components/launcher-section/index.tsx:22
+msgid "Guaranteed & lottery-free allocations for real users"
+msgstr "garantizado"
+
+#: src/components/sidebar/index.tsx:91
+#: src/pages/home/components/apply-section/index.tsx:22
+msgid "Have a great project?"
+msgstr "¿Tienes un gran proyecto?"
+
+#: src/pages/privacy-policy/index.tsx:46
+msgid "Herein is provided the privacy policy of AlphaGuilty (owner and operator of"
+msgstr "En este documento se proporciona la política de privacidad de AlphaGuilty (propietario y operador de"
+
+#: src/components/UI/show-more/index.tsx:27
+msgid "Hide"
+msgstr "Esconder"
+
+#: src/pages/privacy-policy/index.tsx:177
+#~ msgid "Hotjar's support site"
+#~ msgstr "Hotjar's support site"
+
+#: src/pages/privacy-policy/index.tsx:192
+msgid "IP address"
+msgstr "dirección IP"
+
+#: src/pages/terms-and-condition/index.tsx:565
+msgid "If a User wishes to make a complaint, please contact AlphaGuilty's customer service team at"
+msgstr "Si un Usuario desea presentar una queja, comuníquese con el equipo de atención al cliente de AlphaGuilty al"
+
+#: src/pages/terms-and-condition/index.tsx:653
+msgid "If a provision of this Agreement is or becomes illegal, invalid or unenforceable in any jurisdiction, that shall not affect the validity or enforceability in that jurisdiction of any other provision hereof or the validity or enforceability in other jurisdictions of that or any other provision hereof."
+msgstr "Si una disposición de este Acuerdo es o se vuelve ilegal, inválida o inaplicable en cualquier jurisdicción, eso no afectará la validez o aplicabilidad en esa jurisdicción de cualquier otra disposición del presente o la validez o aplicabilidad en otras jurisdicciones de esa o cualquier otra disposición del presente."
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:90
+msgid "If you have a code, you can add it here or later in the settings"
+msgstr "Si tiene un código, puede agregarlo aquí o más tarde en la configuración"
+
+#: src/pages/privacy-policy/index.tsx:761
+msgid "If you have any queries, requests for access or correction or complaints relating to the handling of your personal information, please contact us by email"
+msgstr "Si tiene alguna consulta, solicitud de acceso o corrección o quejas relacionadas con el manejo de su información personal, contáctenos por correo electrónico."
+
+#: src/pages/privacy-policy/index.tsx:226
+msgid "If you wish to subscribe to"
+msgstr "Si desea suscribirse a"
+
+#: src/pages/privacy-policy/index.tsx:111
+msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
+msgstr "Al utilizar el sitio web, usted acepta estar sujeto a los términos de esta Política de privacidad."
+
+#: src/pages/privacy-policy/index.tsx:625
+msgid "Information posted on bulletin boards or communicated within a social media environment (for example, Facebook, Twitter, Chat Rooms) becomes public information."
+msgstr "La información publicada en tableros de anuncios o comunicada dentro de un entorno de redes sociales (por ejemplo, Facebook, Twitter, salas de chat) se convierte en información pública."
+
+#: src/components/invite-referrals-popup/index.tsx:129
+#~ msgid "Invite Code"
+#~ msgstr "Invite Code"
+
+#: src/components/invite-referrals-popup/index.tsx:86
+msgid "Invite Referrals"
+msgstr "Invitar referencias"
+
+#: src/pages/terms-and-condition/index.tsx:363
+msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
+msgstr "JURISDICCIONES. Las personas ubicadas o residentes en los Estados Unidos, Corea del Norte, Irán, Venezuela o cualquier otra jurisdicción en la que esté prohibido el uso del Servicio (las &quot;Jurisdicciones Prohibidas&quot;) no pueden hacer uso del Servicio. Para evitar dudas, las restricciones anteriores sobre el Servicio desde Jurisdicciones Prohibidas se aplican por igual a los residentes y ciudadanos de otras naciones mientras se encuentren en una Jurisdicción Prohibida. Cualquier intento de eludir las restricciones de uso por parte de cualquier persona ubicada en una Jurisdicción Prohibida o Jurisdicción Restringida constituye un incumplimiento de este Acuerdo. Un intento de elusión incluye, pero no se limita a, manipular la información utilizada por AlphaGuilty para identificar su ubicación y proporcionar a AlphaGuilty información falsa o engañosa con respecto a su ubicación o lugar de residencia."
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:170
+msgid "Join AlphaLoyalty"
+msgstr "Únase a AlphaLoyalty"
+
+#: src/pages/loyalty/components/active-projects/index.tsx:69
+#~ msgid "Join new AlphaLoyalty projects"
+#~ msgstr "Join new AlphaLoyalty projects"
+
+#: src/pages/quest/components/active-projects/index.tsx:70
+msgid "Join new AlphaQuest projects"
+msgstr "Únase a nuevos proyectos de AlphaQuest"
+
+#: src/components/events/agenda/index.tsx:31
+msgid "Join our group and ask your question. Our speakers will form an agenda according to users questions in Discord."
+msgstr "Únete a nuestro grupo y haz tu pregunta. Nuestros ponentes formarán una agenda de acuerdo a las preguntas de los usuarios en Discord."
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:43
+msgid "Just sign up for our projects, complete tasks, and earn rewards!"
+msgstr "¡Simplemente regístrese en nuestros proyectos, complete tareas y gane recompensas!"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:278
+msgid "Last claim:"
+msgstr "Ultimo reclamo:"
+
+#: src/pages/home/components/launch-blockchain-section/index.tsx:23
+msgid "Launch blockchain startup or presale from scratch"
+msgstr "Inicie el inicio o la preventa de blockchain desde cero"
+
+#: src/pages/home/components/top-section/index.tsx:66
+#: src/pages/launcher/index.tsx:275
+msgid "Launcher"
+msgstr "Lanzacohetes"
+
+#: src/components/banner/index.tsx:39
+msgid "Learn More"
+msgstr "Aprende más"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:497
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:500
+msgid "Likes:"
+msgstr "Gustos:"
+
+#: src/pages/privacy-policy/index.tsx:188
+msgid "Location data"
+msgstr "Datos de localización"
+
+#: src/components/account-sidebar/index.tsx:158
+#: src/pages/account/components/account-bar/index.tsx:137
+msgid "Log Out"
+msgstr "Cerrar sesión"
+
+#: src/components/account/index.tsx:102
+#: src/pages/sign-up/components/sign-up-step/index.tsx:227
+msgid "Login"
+msgstr "Acceso"
+
+#: src/pages/login/components/init-step/index.tsx:48
+msgid "Login with"
+msgstr "Inicia con"
+
+#: src/components/account-sidebar/index.tsx:80
+#: src/pages/account/components/account-bar/index.tsx:83
+msgid "Main Activity"
+msgstr "Actividad principal"
+
+#: src/pages/home/components/top-section/index.tsx:42
+msgid "Make crypto alpha way"
+msgstr "Hacer forma cripto alfa"
+
+#: src/pages/privacy-policy/index.tsx:314
+msgid "Manage job applications."
+msgstr "Gestionar solicitudes de empleo."
+
+#: src/pages/privacy-policy/index.tsx:503
+msgid "Management of your Personal Information"
+msgstr "Gestión de su información personal"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:49
+msgid "Max. referral profit"
+msgstr "máx. ganancia de referencia"
+
+#: src/pages/about-us/index.tsx:31
+msgid "Meet the multi-chain P4A launcher"
+msgstr "Conoce el lanzador multicadena P4A"
+
+#: src/pages/project/components/sticky-menu/index.tsx:813
+msgid "Min/Max allocation:"
+msgstr "Asignación mínima/máxima:"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:100
+msgid "Monthly Referral Volume"
+msgstr "Volumen de referencia mensual"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:136
+msgid "Monthly vol. for referral rank transfer"
+msgstr "Vol. mensual para transferencia de rango de referencia"
+
+#: src/pages/home/index.tsx:69
+#~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
+#~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
+
+#: src/pages/home/components/top-section/index.tsx:28
+msgid "Multichain ecosystem"
+msgstr "Ecosistema multicadena"
+
+#: src/components/sidebar/components/link/index.tsx:47
+#~ msgid "NEW"
+#~ msgstr "NEW"
+
+#: src/pages/privacy-policy/index.tsx:176
+msgid "Name"
+msgstr "Nombre"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:261
+msgid "Next claim:"
+msgstr "Próximo reclamo:"
+
+#: src/pages/dashboard/components/allocations/claim-grid/claim-button/index.tsx:81
+msgid "No Available Tokens"
+msgstr "No hay fichas disponibles"
+
+#: src/pages/login/components/init-step/index.tsx:91
+msgid "No account?"
+msgstr "¿Sin cuenta?"
+
+#: src/pages/home/components/top-section/index.tsx:52
+msgid "No more bots. No more lotteries. Just real allocation and community"
+msgstr "No más robots. No más loterías. Solo asignación real y comunidad"
+
+#: src/pages/quest-project/components/scoreboard/index.tsx:159
+msgid "No one has started the tasks, be the first and get the first place"
+msgstr "Nadie ha comenzado las tareas, sé el primero y obtén el primer lugar"
+
+#: src/pages/quest-project/components/tasks/index.tsx:300
+#~ msgid "No tasks"
+#~ msgstr "No tasks"
+
+#: src/pages/terms-and-condition/index.tsx:695
+msgid "No waiver by AlphaGuilty of any breach of any provision of this Agreement (including the failure of AlphaGuilty to require strict and literal performance of or compliance with any provision of this Agreement) shall in any way be construed as a waiver of any subsequent breach of such provision or of any breach of any other provision of this Agreement."
+msgstr "Ninguna renuncia por parte de AlphaGuilty de cualquier incumplimiento de cualquier disposición de este Acuerdo (incluido el hecho de que AlphaGuilty no exija el cumplimiento estricto y literal de ninguna disposición de este Acuerdo) se interpretará de ninguna manera como una renuncia a cualquier incumplimiento posterior de tal disposición o de cualquier incumplimiento de cualquier otra disposición de este Acuerdo."
+
+#: src/pages/not-found/index.tsx:9
+#~ msgid "Not found"
+#~ msgstr "Not found"
+
+#: src/pages/terms-and-condition/index.tsx:714
+msgid "Nothing in this Agreement shall create or be deemed to create a partnership, agency, trust arrangement, fiduciary relationship or joint venture between you and AlphaGuilty."
+msgstr "Nada en este Acuerdo creará o se considerará que crea una sociedad, agencia, acuerdo de fideicomiso, relación fiduciaria o empresa conjunta entre usted y AlphaGuilty."
+
+#: src/pages/terms-and-condition/index.tsx:706
+msgid "Nothing in this Agreement shall create or confer any rights or other benefits in favour of any third parties not party to this Agreement."
+msgstr "Nada en este Acuerdo creará o conferirá ningún derecho u otros beneficios a favor de terceros que no sean parte de este Acuerdo."
+
+#: src/pages/terms-and-condition/index.tsx:544
+msgid "Nothing in this Agreement shall exclude or limit AlphaGuilty's liability for death or personal injury resulting from its negligence."
+msgstr "Nada en este Acuerdo excluirá o limitará la responsabilidad de AlphaGuilty por muerte o lesiones personales que resulten de su negligencia."
+
+#: src/components/restriction-for-creation-popup/index.tsx:85
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#: src/pages/privacy-policy/index.tsx:421
+msgid "Occasionally we may use your Personal Information to inform you about"
+msgstr "Ocasionalmente, podemos usar su información personal para informarle sobre"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:48
+#~ msgid "OrbiterOne & AMLSafe spec"
+#~ msgstr "OrbiterOne & AMLSafe spec"
+
+#: src/pages/dashboard/components/allocations/index.tsx:138
+msgid "Ouch! Something went wrong"
+msgstr "¡Ay! Algo salió mal"
+
+#: src/pages/home/components/partners/index.tsx:28
+msgid "Our Partners"
+msgstr "Nuestros compañeros"
+
+#: src/pages/terms-and-condition/index.tsx:343
+msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
+msgstr "USO PERSONAL. El Servicio está destinado únicamente para el uso personal del Usuario. El Usuario solo puede usar el Servicio para uso personal y no puede crear varias cuentas, incluso con fines de colusión y/o abuso del servicio."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:82
+msgid "Pass Two-Factor Authentication to delete your account"
+msgstr "Pase la autenticación de dos factores para eliminar su cuenta"
+
+#: src/pages/privacy-policy/index.tsx:155
+msgid "Personal Information"
+msgstr "Informacion personal"
+
+#: src/pages/privacy-policy/index.tsx:184
+msgid "Personally submitted preferences"
+msgstr "Preferencias enviadas personalmente"
+
+#: src/pages/account/components/bunner/index.tsx:24
+msgid "Please complete the account setup in the"
+msgstr "Complete la configuración de la cuenta en el"
+
+#: src/pages/whitelisting/index.tsx:427
+msgid "Please complete the social tasks below. They're provide increased chances of getting whitelisted."
+msgstr "Complete las tareas sociales a continuación. Proporcionan mayores posibilidades de ser incluidos en la lista blanca."
+
+#: src/pages/account/components/settings/components/limit-message/index.tsx:16
+#: src/pages/login/components/limit-message/index.tsx:16
+msgid "Please enter your authentication code"
+msgstr "Por favor ingrese su código de autenticación"
+
+#: src/pages/account/components/settings/components/limit-message/index.tsx:28
+#: src/pages/login/components/limit-message/index.tsx:28
+msgid "Please try again in 24 hours"
+msgstr "Vuelva a intentarlo en 24 horas"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:268
+#: src/pages/project/components/sticky-menu/index.tsx:719
+#~ msgid "Price:"
+#~ msgstr "Price:"
+
+#: src/pages/terms-and-condition/index.tsx:336
+msgid "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
+msgstr "Antes de su uso del Servicio y de manera continua, usted declara, garantiza, acuerda y acepta que:"
+
+#: src/components/footer/index.tsx:46
+#: src/pages/privacy-policy/index.tsx:38
+#: src/pages/quest-project/components/connect-account/index.tsx:38
+#: src/pages/whitelisting/index.tsx:487
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:161
+msgid "Privacy policy"
+msgstr "Política de privacidad"
+
+#: src/components/events/agenda/index.tsx:44
+msgid "Private Discord group"
+msgstr "grupo privado de discord"
+
+#: src/components/footer/index.tsx:50
+#~ msgid "Product"
+#~ msgstr "Product"
+
+#: src/pages/project/index.tsx:537
+#~ msgid "Project"
+#~ msgstr "Project"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:73
+msgid "Projects"
+msgstr "Proyectos"
+
+#: src/components/project-card/index.tsx:57
+msgid "Raise:"
+msgstr "Elevar:"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:41
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:162
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:173
+msgid "Rank"
+msgstr "Rango"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:76
+msgid "Referral"
+msgstr "Remisión"
+
+#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:52
+msgid "Referral Income by Month"
+msgstr "Ingresos de referencia por mes"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:82
+msgid "Referral code"
+msgstr "Código de referencia"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:112
+msgid "Referrals"
+msgstr "Referencias"
+
+#: src/pages/terms-and-condition/index.tsx:189
+msgid "Regardless of AlphaGuilty's efforts, AlphaGuilty makes no warranty that the service will be uninterrupted, timely or error-free, or that defects will be corrected."
+msgstr "Independientemente de los esfuerzos de AlphaGuilty, AlphaGuilty no garantiza que el servicio sea ininterrumpido, oportuno o libre de errores, o que los defectos se corregirán."
+
+#: src/pages/privacy-policy/index.tsx:656
+msgid "Remember to always log out of your account when you have completed your time on the website. This is particularly important if you share a computer with another person. You are responsible for the security of and access to your own computer, mobile device or any other handset used to access the website."
+msgstr "Recuerde siempre cerrar sesión en su cuenta cuando haya completado su tiempo en el sitio web. Esto es particularmente importante si comparte una computadora con otra persona. Usted es responsable de la seguridad y el acceso a su propia computadora, dispositivo móvil o cualquier otro teléfono utilizado para acceder al sitio web."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:245
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:241
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:249
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:245
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:247
+#: src/pages/login/components/confirm-step/index.tsx:270
+msgid "Resend SMS code"
+msgstr "Reenviar código SMS"
+
+#: src/components/restriction-for-creation-popup/index.tsx:42
+msgid "Restriction for connection"
+msgstr "Restricción para la conexión"
+
+#: src/components/restriction-for-creation-popup/index.tsx:31
+#~ msgid "Restriction for creation"
+#~ msgstr "Restriction for creation"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:507
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:510
+msgid "Retweets:"
+msgstr "Retuits:"
+
+#: src/pages/login/components/code-step/index.tsx:76
+#: src/pages/login/components/confirm-step/index.tsx:183
+msgid "SMS will send to number ending in"
+msgstr "SMS se enviará al número que termina en"
+
+#: src/pages/project/components/sticky-menu/index.tsx:816
+#~ msgid "SOLD OUT!"
+#~ msgstr "SOLD OUT!"
+
+#: src/components/points/index.tsx:35
+#: src/components/sidebar/components/link/index.tsx:87
+#~ msgid "SOON"
+#~ msgstr "SOON"
+
+#: src/components/project-card/index.tsx:45
+msgid "Sale Date:"
+msgstr "Fecha de venta:"
+
+#: src/pages/project/components/sticky-menu/index.tsx:690
+#~ msgid "Sale date:"
+#~ msgstr "Sale date:"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:144
+msgid "Save"
+msgstr "Salvar"
+
+#: src/components/wallets-popup/index.tsx:121
+msgid "Scan with WalletConnect to connect"
+msgstr "Escanea con WalletConnect para conectarte"
+
+#: src/pages/privacy-policy/index.tsx:549
+msgid "Security of Personal Information"
+msgstr "Seguridad de la información personal"
+
+#: src/components/tasks/question-task/index.tsx:371
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:94
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:102
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:170
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:100
+msgid "Send"
+msgstr "Enviar"
+
+#: src/pages/login/components/code-step/index.tsx:89
+msgid "Send Code"
+msgstr "Enviar código"
+
+#: src/components/tasks/suggestion-min-task/index.tsx:355
+#: src/components/tasks/suggestion-multiple-task/index.tsx:612
+#: src/components/tasks/suggestion-task/index.tsx:383
+msgid "Send answer"
+msgstr "Enviar respuesta"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:89
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:87
+msgid "Send code to your current phone number"
+msgstr "Enviar código a su número de teléfono actual"
+
+#: src/components/account-sidebar/index.tsx:118
+#: src/pages/account/components/account-bar/index.tsx:121
+msgid "Settings"
+msgstr "Ajustes"
+
+#: src/pages/terms-and-condition/index.tsx:578
+msgid "Should any dispute not be resolved to your satisfaction you may pursue remedies in the governing law jurisdiction set forth below."
+msgstr "Si alguna disputa no se resuelve a su satisfacción, puede buscar recursos en la jurisdicción de la ley vigente que se establece a continuación."
+
+#: src/components/filter-wrapped/index.tsx:96
+msgid "Show Results"
+msgstr "Mostrar resultados"
+
+#: src/components/UI/show-more/index.tsx:31
+msgid "Show more"
+msgstr "Mostrar más"
+
+#: src/components/account/index.tsx:123
+msgid "Sign Up"
+msgstr "Inscribirse"
+
+#: src/pages/whitelisting/index.tsx:419
+msgid "Social media"
+msgstr "Medios de comunicación social"
+
+#: src/pages/whitelisting/index.tsx:463
+msgid "Submit Application"
+msgstr "Presentar la solicitud"
+
+#: src/components/footer/index.tsx:65
+msgid "Subscribe to our newsletter"
+msgstr "Suscríbete a nuestro boletín"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:206
+msgid "Switch the wallet network"
+msgstr "Cambiar la red de billetera"
+
+#: src/pages/project/components/sticky-menu/index.tsx:711
+#~ msgid "TBA"
+#~ msgstr "TBA"
+
+#: src/pages/terms-and-condition/index.tsx:759
+msgid "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
+msgstr "EL USUARIO GARANTIZA QUE ES CONSCIENTE DE LA NATURALEZA VOLÁTIL DE LAS CRIPTOMONEDAS Y EXONERA A AlphaGuilty DE CUALQUIER PÉRDIDA O DAÑO DERIVADO DE DICHA VOLATILIDAD"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+msgid "Tasks in"
+msgstr "Tareas en"
+
+#: src/pages/terms-and-condition/index.tsx:38
+msgid "Terms & Conditions"
+msgstr "Términos"
+
+#: src/pages/terms-and-condition/index.tsx:26
+#~ msgid "Terms and conditions"
+#~ msgstr "Terms and conditions"
+
+#: src/components/footer/index.tsx:37
+#: src/pages/quest-project/components/connect-account/index.tsx:31
+#: src/pages/whitelisting/index.tsx:478
+msgid "Terms of Service"
+msgstr "Términos de servicio"
+
+#: src/pages/terms-and-condition/index.tsx:621
+msgid "The Agreement and any matters relating hereto shall be governed by, and construed in accordance with, the laws of the British Virgin Islands. You irrevocably agree that, subject as provided below, the courts of the British Virgin Islands shall have exclusive jurisdiction in relation to any claim, dispute or difference concerning the Agreement and any matter arising therefrom and irrevocably waive any right that it may have to object to an action being brought in those courts, or to claim that the action has been brought in an inconvenient forum, or that those courts do not have jurisdiction. Nothing in this clause shall limit the right of AlphaGuilty to take proceedings against you in any other court of competent jurisdiction, nor shall the taking of proceedings in any one or more jurisdictions preclude the taking of proceedings in any other jurisdictions, whether concurrently or not, to the extent permitted by the law of such other jurisdiction."
+msgstr "El Acuerdo y cualquier asunto relacionado con el mismo se regirá e interpretará de conformidad con las leyes de las Islas Vírgenes Británicas. Usted acepta irrevocablemente que, sujeto a lo dispuesto a continuación, los tribunales de las Islas Vírgenes Británicas tendrán jurisdicción exclusiva en relación con cualquier reclamo, disputa o diferencia relacionada con el Acuerdo y cualquier asunto que surja del mismo y renuncia irrevocablemente a cualquier derecho que pueda tener para objetar una acción que se está entablando en esos tribunales, o para alegar que la acción se ha presentado en un foro inconveniente, o que esos tribunales no tienen jurisdicción. Nada de lo dispuesto en esta cláusula limitará el derecho de AlphaGuilty a emprender acciones contra usted en cualquier otro tribunal de jurisdicción competente, ni la iniciación de acciones en una o más jurisdicciones impedirá la iniciación de acciones en otras jurisdicciones, ya sea simultáneamente o no. en la medida permitida por la ley de esa otra jurisdicción."
+
+#: src/pages/terms-and-condition/index.tsx:105
+msgid "The Service is not for use by (i) minors and individuals under the age of 18 years, (ii) individuals who can be considered minors or under the age of majority adulthood in their specific jurisdiction(s) (iii) individuals accessing or using the Service from any jurisdiction in which it is illegal to do so. AlphaGuilty does not have the ability to verify the legality of the Service in every jurisdiction, therefore it is entirely up to the User to determine whether or not their use of the Service is lawful."
+msgstr "El Servicio no es para uso de (i) menores de edad y personas menores de 18 años, (ii) personas que pueden considerarse menores o mayores de edad en su(s) jurisdicción(es) específica(s) (iii) personas que acceden o usan el Servicio de cualquier jurisdicción en la que sea ilegal hacerlo. AlphaGuilty no tiene la capacidad de verificar la legalidad del Servicio en todas las jurisdicciones, por lo tanto, depende totalmente del Usuario determinar si su uso del Servicio es legal o no."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:114
+msgid "The best projects will be shown here"
+msgstr "Los mejores proyectos se mostrarán aquí."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:164
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:160
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:168
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:164
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:166
+#: src/pages/login/components/confirm-step/index.tsx:189
+msgid "The code is active during"
+msgstr "El código está activo durante"
+
+#: src/components/subscription/index.tsx:127
+msgid "The email address you've entered is invalid."
+msgstr "La dirección de correo electrónico que has introducido no es válida."
+
+#: src/pages/privacy-policy/index.tsx:163
+msgid "The kinds of Personal Information that"
+msgstr "Los tipos de información personal que"
+
+#: src/pages/terms-and-condition/index.tsx:147
+msgid "The term \"AlphaGuilty\", its domain names and any other trade marks, or service marks used by AlphaGuilty as part of the Service (the \"Trade Marks\"), are solely owned by AlphaGuilty. In addition, all content on the website, including, but not limited to, the images, pictures, graphics, photographs, animations, videos, music, audio and text (the \"Site Content\") belongs to AlphaGuilty and is protected by copyright and/or other intellectual property or other rights. You hereby acknowledge that by using the Service, you obtain no rights in the Site Content and/or the Trade Marks, or any part thereof. Under no circumstances may you use the Site Content and/or the Trade Marks without AlphaGuilty's prior written consent. Additionally, you agree not to do anything that will harm or potentially harm the rights, including the intellectual property rights of AlphaGuilty."
+msgstr "El término &quot;AlphaGuilty&quot;, sus nombres de dominio y cualquier otra marca comercial o marca de servicio utilizada por AlphaGuilty como parte del Servicio (las &quot;Marcas comerciales&quot;) son propiedad exclusiva de AlphaGuilty. Además, todo el contenido del sitio web, incluidos, entre otros, las imágenes, dibujos, gráficos, fotografías, animaciones, videos, música, audio y texto (el &quot;Contenido del sitio&quot;) pertenece a AlphaGuilty y está protegido por derechos de autor y /u otra propiedad intelectual u otros derechos. Por la presente reconoce que al utilizar el Servicio, no obtiene ningún derecho sobre el Contenido del sitio y/o las Marcas comerciales, o cualquier parte de los mismos. Bajo ninguna circunstancia puede usar el Contenido del sitio y/o las Marcas comerciales sin el consentimiento previo por escrito de AlphaGuilty. Además, acepta no hacer nada que dañe o pueda dañar los derechos, incluidos los derechos de propiedad intelectual de AlphaGuilty."
+
+#: src/pages/terms-and-condition/index.tsx:430
+msgid "Therefore, and at the sole behest of fundraising entities and/or competent regulatory authorities:"
+msgstr "Por lo tanto, y a instancia exclusiva de las entidades recaudadoras de fondos y/o de las autoridades reguladoras competentes:"
+
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:49
+msgid "These account is use for login, they may differ from activity accounts"
+msgstr "Esta cuenta se usa para iniciar sesión, pueden diferir de las cuentas de actividad"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:184
+msgid "These accounts are used for AlphaQuest tasks and other activities"
+msgstr "Estas cuentas se utilizan para tareas de AlphaQuest y otras actividades."
+
+#: src/components/restriction-for-creation-popup/index.tsx:82
+msgid "This"
+msgstr "Esto"
+
+#: src/pages/terms-and-condition/index.tsx:730
+msgid "This Agreement constitutes the entire understanding and agreement between you and AlphaGuilty regarding the Service and supersedes any prior agreement, understanding, or arrangement between you and AlphaGuilty."
+msgstr "Este Acuerdo constituye el entendimiento y acuerdo completo entre usted y AlphaGuilty con respecto al Servicio y reemplaza cualquier acuerdo, entendimiento o arreglo anterior entre usted y AlphaGuilty."
+
+#: src/pages/privacy-policy/index.tsx:58
+msgid "This Privacy Policy describes how"
+msgstr "Esta Política de privacidad describe cómo"
+
+#: src/pages/privacy-policy/index.tsx:134
+msgid "This Privacy Policy will not apply to websites which are linked to the website and over which"
+msgstr "Esta Política de privacidad no se aplicará a los sitios web que están vinculados al sitio web y sobre los cuales"
+
+#: src/pages/terms-and-condition/index.tsx:46
+msgid "This end user agreement (the \"Agreement\") should be read by you (the \"User\" or \"you\") in its entirety prior to your use of AlphaGuilty's service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as \"AlphaGuilty\", \"us\" or \"we\") which owns and operates the website on the Internet and the Service at"
+msgstr "Este acuerdo de usuario final (el &quot;Acuerdo&quot;) debe ser leído por usted (el &quot;Usuario&quot; o &quot;usted&quot;) en su totalidad antes de usar el servicio o los productos de AlphaGuilty. Tenga en cuenta que este Acuerdo constituye un acuerdo legalmente vinculante entre usted y AlphaGuilty (en adelante, &quot;AlphaGuilty&quot;, &quot;nosotros&quot; o &quot;nosotros&quot;) que posee y opera el sitio web en Internet y el Servicio en"
+
+#: src/pages/login/components/limit-message/index.tsx:43
+msgid "To Home Page"
+msgstr "A la página de inicio"
+
+#: src/pages/privacy-policy/index.tsx:287
+msgid "To comply with alphaguilty.io’s legal and statutory obligations."
+msgstr "Para cumplir con las obligaciones legales y estatutarias de alphaguilty.io."
+
+#: src/pages/privacy-policy/index.tsx:278
+msgid "To create aggregate data about Users through demographic profiling, statistical analysis of the database to provide to potential and existing AlphaGuilty holders, and to allow for more efficient operation of alphaguilty.io’s business."
+msgstr "Para crear datos agregados sobre los Usuarios a través de perfiles demográficos, análisis estadísticos de la base de datos para proporcionar a los titulares de AlphaGuilty existentes y potenciales, y para permitir una operación más eficiente del negocio de alphaguilty.io."
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:178
+msgid "To create an account, select the registration method"
+msgstr "Para crear una cuenta, seleccione el método de registro"
+
+#: src/pages/privacy-policy/index.tsx:310
+msgid "To establish, exercise or defend any legal claims."
+msgstr "Para establecer, ejercer o defender cualquier reclamo legal."
+
+#: src/pages/privacy-policy/index.tsx:250
+msgid "To identify you as a User for security purposes and to comply with our legal obligations."
+msgstr "Para identificarle como Usuario por motivos de seguridad y para cumplir con nuestras obligaciones legales."
+
+#: src/components/invite-referrals-popup/index.tsx:105
+msgid "To invite new AlphaGuilty users and increase your referral income, share this information."
+msgstr "Para invitar a nuevos usuarios de AlphaGuilty y aumentar sus ingresos por referencias, comparta esta información."
+
+#: src/pages/privacy-policy/index.tsx:257
+msgid "To maintain your User account."
+msgstr "Para mantener su cuenta de Usuario."
+
+#: src/pages/privacy-policy/index.tsx:246
+msgid "To provide services to you as a User."
+msgstr "Para prestarle servicios como Usuario."
+
+#: src/pages/privacy-policy/index.tsx:270
+msgid "To tell you about our products or services that we think may be of interest to you by communicating with you via email, SMS or telephone."
+msgstr "Para informarle sobre nuestros productos o servicios que pensamos que pueden ser de su interés comunicándonos con usted por correo electrónico, SMS o teléfono."
+
+#: src/pages/privacy-policy/index.tsx:242
+msgid "To update you on technical progress of AlphaGuilty."
+msgstr "Para actualizarlo sobre el progreso técnico de AlphaGuilty."
+
+#: src/pages/privacy-policy/index.tsx:261
+msgid "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
+msgstr "Para actualizar y mejorar su experiencia dentro del sitio web o por teléfono, o para adaptar o desarrollar información, servicios o productos para satisfacer sus necesidades, lo que puede incluir estudios de mercado y realización de promociones."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:85
+msgid "Top 3 projects"
+msgstr "Los 3 mejores proyectos"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:155
+msgid "Top 5"
+msgstr "5 mejores"
+
+#: src/pages/dashboard/components/allocations/index.tsx:142
+msgid "Try again"
+msgstr "Intentar otra vez"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:23
+#: src/pages/login/components/code-step/index.tsx:68
+#: src/pages/login/components/confirm-step/index.tsx:179
+msgid "Two-Factor Authentication"
+msgstr "Autenticación de dos factores"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:29
+msgid "Two-Factor Authentication has been activated"
+msgstr "Se ha activado la autenticación de dos factores"
+
+#: src/pages/privacy-policy/index.tsx:666
+msgid "Ultimately, you are solely responsible for maintaining the secrecy of your username, password and any account information. Please be careful whenever using the Internet and our website."
+msgstr "En última instancia, usted es el único responsable de mantener en secreto su nombre de usuario, contraseña y cualquier información de la cuenta. Tenga cuidado siempre que utilice Internet y nuestro sitio web."
+
+#: src/pages/terms-and-condition/index.tsx:532
+msgid "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty h"
+msgstr "Bajo ninguna circunstancia, incluida la negligencia, AlphaGuilty será responsable de daños especiales, incidentales, directos, indirectos o consecuentes (incluidos, entre otros, daños por pérdida de ganancias comerciales, interrupción comercial, pérdida de información comercial o cualquier otra pérdida pecuniaria). ) que surja del uso (o mal uso) del Servicio, incluso si AlphaGuilty h"
+
+#: src/pages/terms-and-condition/index.tsx:252
+#~ msgid "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty had prior knowledge of the possibility of such damages."
+#~ msgstr "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty had prior knowledge of the possibility of such damages."
+
+#: src/pages/privacy-policy/index.tsx:782
+msgid "Updates to this Privacy Policy"
+msgstr "Actualizaciones a esta Política de Privacidad"
+
+#: src/pages/privacy-policy/index.tsx:725
+msgid "Use of Website"
+msgstr "Uso del sitio web"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:110
+msgid "Username"
+msgstr "Nombre de usuario"
+
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:45
+msgid "Verification accounts"
+msgstr "Cuentas de verificación"
+
+#: src/pages/home/components/launcher-section/index.tsx:47
+msgid "View Presales"
+msgstr "Ver preventa"
+
+#: src/components/events/agenda/index.tsx:47
+#~ msgid "WEDNESDAY, SEPTEMBER.7"
+#~ msgstr "WEDNESDAY, SEPTEMBER.7"
+
+#: src/pages/home/components/alphabox-section/index.tsx:28
+msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
+msgstr "Creamos AlphaBox (paquetes diversificados de preventa), para que nuestros usuarios puedan ganar al menos el doble de cualquier preventa individual de AlphaBox. Cada caja contiene 3 activos verificados de nuestros socios para aumentar los ingresos de los usuarios."
+
+#: src/pages/about-us/index.tsx:35
+msgid "We created absolutely new P4A model, which allows users to participate in sales without giveaways, lotteries or just dumb luck."
+msgstr "Creamos un modelo P4A absolutamente nuevo, que permite a los usuarios participar en ventas sin sorteos, loterías o simplemente suerte tonta."
+
+#: src/pages/home/components/launcher-section/index.tsx:33
+msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
+msgstr "Desarrollamos una manera fácil y segura de proporcionar asignaciones a todos nuestros usuarios. Un sofisticado sistema de puntuación permite a todos los inversores obtener una asignación en nuestras preventas."
+
+#: src/pages/home/components/launch-blockchain-section/index.tsx:34
+msgid "We offer a variety of tools and services from AlphaGuilty and partners to launch any blockchain startup or presale from scratch."
+msgstr "Ofrecemos una variedad de herramientas y servicios de AlphaGuilty y socios para lanzar cualquier inicio o preventa de blockchain desde cero."
+
+#: src/pages/privacy-policy/index.tsx:645
+msgid "We take seriously the responsibility to exclude children from access to our services. We will not accept their information for the purposes of accessing or using the Service. It is however, ultimately the responsibility of parents or guardians to monitor their children’s Internet activities including where appropriate by using Internet screening software."
+msgstr "Nos tomamos muy en serio la responsabilidad de excluir a los niños del acceso a nuestros servicios. No aceptaremos su información con el fin de acceder o utilizar el Servicio. Sin embargo, en última instancia, es responsabilidad de los padres o tutores monitorear las actividades de Internet de sus hijos, incluso, cuando corresponda, mediante el uso de software de detección de Internet."
+
+#: src/pages/privacy-policy/index.tsx:376
+msgid "We use Hotjar in order to better understand our users 'needs and to optimize this service and experience. Hotjar is a technology service that helps us better understand our users' experience (eg how much time they spend on which pages, which links they choose to click, what users do and don't like, etc.) and this enables us to build and maintain our service with user feedback. Hotjar uses cookies and other technologies to collect data on our users' behavior and their devices. This includes a device's IP address (processed during your session and stored in a de-identified form), device screen size, device type (unique device identifiers), browser information, geographic location (country only), and the preferred language used to display our website. Hotjar stores this information on our behalf in a pseudonymized user profile.Hotjar is contractually forbidden to sell any of the data collected on our behalf. For further details, please see the 'about Hotjar' section of"
+msgstr "Usamos Hotjar para comprender mejor las necesidades de nuestros usuarios y optimizar este servicio y experiencia. Hotjar es un servicio tecnológico que nos ayuda a comprender mejor la experiencia de nuestros usuarios (por ejemplo, cuánto tiempo pasan en qué páginas, en qué enlaces eligen hacer clic, qué les gusta y no les gusta a los usuarios, etc.) y esto nos permite construir y mantener nuestro servicio con los comentarios de los usuarios. Hotjar utiliza cookies y otras tecnologías para recopilar datos sobre el comportamiento de nuestros usuarios y sus dispositivos. Esto incluye la dirección IP de un dispositivo (procesada durante su sesión y almacenada en un formulario no identificado), tamaño de pantalla del dispositivo, tipo de dispositivo (identificadores únicos de dispositivo), información del navegador, ubicación geográfica (solo país) y el idioma preferido utilizado para mostrar nuestra página web. Hotjar almacena esta información en nuestro nombre en un perfil de usuario con seudónimo. Hotjar tiene prohibido por contrato vender cualquiera de los datos recopilados en nuestro nombre. Para obtener más detalles, consulte la sección &#39;acerca de Hotjar&#39; de"
+
+#: src/pages/privacy-policy/index.tsx:706
+msgid "We will give you access to your Personal Information in the manner requested if that is possible and within a reasonable period. If we refuse your request or cannot give you access in the manner you have requested, we will do what we can to meet your requirements by other means. We may not be required to give you access to your Personal Information in certain circumstances which are set out in the APPs including where it may have an unreasonable impact on other individual's privacy. If we refuse access for such reasons, we will advise you in writing of the refusal and our reasons and the complaint mechanisms available to you."
+msgstr "Le daremos acceso a su información personal en la forma solicitada si es posible y dentro de un período razonable. Si rechazamos su solicitud o no podemos brindarle acceso de la manera que lo solicitó, haremos todo lo posible para cumplir con sus requisitos por otros medios. Es posible que no estemos obligados a darle acceso a su información personal en determinadas circunstancias que se establecen en las aplicaciones, incluso cuando puede tener un impacto irrazonable en la privacidad de otras personas. Si denegamos el acceso por dichos motivos, le informaremos por escrito sobre la denegación y nuestros motivos y los mecanismos de queja disponibles para usted."
+
+#: src/pages/privacy-policy/index.tsx:103
+msgid "Website Use"
+msgstr "Uso del sitio web"
+
+#: src/pages/login/components/init-step/index.tsx:40
+msgid "Welcome to AlphaLoyalty"
+msgstr "Bienvenido a AlphaLoyalty"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:86
+#~ msgid "When an account is disabled, all progress associated with it will be deleted."
+#~ msgstr "When an account is disabled, all progress associated with it will be deleted."
+
+#: src/pages/whitelisting/index.tsx:201
+#~ msgid "Whitelist"
+#~ msgstr "Whitelist"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
+msgid "Will reset"
+msgstr "se restablecerá"
+
+#: src/pages/terms-and-condition/index.tsx:496
+msgid "Without prejudice to any other rights, if a User breaches in whole or in part any provision contained herein, AlphaGuilty reserves the right to take such action as it sees fit, including terminating this Agreement or any other agreement in place with the User and/or taking legal action against such User."
+msgstr "Sin perjuicio de cualquier otro derecho, si un Usuario incumple total o parcialmente cualquier disposición contenida en este documento, AlphaGuilty se reserva el derecho de tomar las medidas que considere adecuadas, incluida la rescisión de este Acuerdo o cualquier otro acuerdo vigente con el Usuario y/o emprender acciones legales contra dicho Usuario."
+
+#: src/pages/privacy-policy/index.tsx:557
+msgid "You acknowledge that no data transmission over the Internet is totally secure. Accordingly,"
+msgstr "Usted reconoce que ninguna transmisión de datos a través de Internet es totalmente segura. Respectivamente,"
+
+#: src/pages/terms-and-condition/index.tsx:506
+msgid "You agree to fully indemnify, defend and hold harmless AlphaGuilty and its shareholders, directors, agents and employees from and against all claims, demands, liabilities, damages, losses, costs and expenses, including legal fees and any other charges whatsoever, howsoever caused, that may arise as a result of: (i) your breach of this Agreement, in whole or in part; (ii) violation by you of any law or any third party rights; and (iii) use by you of the Service."
+msgstr "Usted acepta indemnizar, defender y eximir de responsabilidad a AlphaGuilty y sus accionistas, directores, agentes y empleados de y contra todos los reclamos, demandas, responsabilidades, daños, pérdidas, costos y gastos, incluidos los honorarios legales y cualquier otro cargo, cualquiera que sea su causa, que pueda surgir como resultado de: (i) su incumplimiento de este Acuerdo, en su totalidad o en parte; (ii) violación por su parte de cualquier ley o derechos de terceros; y (iii) el uso que usted haga del Servicio."
+
+#: src/pages/terms-and-condition/index.tsx:210
+msgid "You agree to the rules of the Service provided and described on the"
+msgstr "Usted acepta las reglas del Servicio proporcionado y descrito en el"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+msgid "You did"
+msgstr "Lo hiciste"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:35
+#~ msgid "You did 96 Tasks in 40 Projects"
+#~ msgstr "You did 96 Tasks in 40 Projects"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:116
+msgid "You get max"
+msgstr "obtienes el máximo"
+
+#: src/pages/account/components/settings/components/limit-message/index.tsx:20
+#: src/pages/login/components/limit-message/index.tsx:20
+msgid "You have reached login attempt limit."
+msgstr "Ha alcanzado el límite de intentos de inicio de sesión."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:68
+msgid "You haven't started yet"
+msgstr "aún no has empezado"
+
+#: src/pages/privacy-policy/index.tsx:687
+msgid "You may access the Personal Information collected by"
+msgstr "Puede acceder a la información personal recopilada por"
+
+#: src/pages/privacy-policy/index.tsx:319
+msgid "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
+msgstr "Puede optar por tratar con nosotros de forma anónima o usar un seudónimo, a menos que no sea factible para nosotros tratar con personas que no podemos identificar o que la ley nos exija que solo tratemos con personas identificadas. Además, si no proporciona"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:126
+#~ msgid "You need 1,2634,97AL to get the next referral level"
+#~ msgstr "You need 1,2634,97AL to get the next referral level"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:183
+msgid "You need {0}AL to get the next referral level"
+msgstr "Necesitas {0}AL para obtener el siguiente nivel de recomendación"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:100
+msgid "You signed up with"
+msgstr "te registraste con"
+
+#: src/pages/terms-and-condition/index.tsx:289
+msgid "You warrant that should you discover a bug or error that may lead to an exploit of the Service or other loss of funds from AlphaGuilty, you have the responsibility to notify AlphaGuilty at"
+msgstr "Usted garantiza que si descubre una falla o un error que pueda conducir a una explotación del Servicio u otra pérdida de fondos de AlphaGuilty, tiene la responsabilidad de notificar a AlphaGuilty a"
+
+#: src/pages/dashboard/components/allocations/index.tsx:66
+msgid "Your"
+msgstr "Su"
+
+#: src/pages/loyalty/components/participate-projects/index.tsx:27
+#~ msgid "Your AlphaLoyalty projects"
+#~ msgstr "Your AlphaLoyalty projects"
+
+#: src/pages/quest/components/participate-projects/index.tsx:28
+msgid "Your AlphaQuest projects"
+msgstr "Sus proyectos AlphaQuest"
+
+#: src/components/tasks/question-task/index.tsx:237
+#~ msgid "Your answer"
+#~ msgstr "Your answer"
+
+#: src/pages/dashboard/components/applications/index.tsx:147
+msgid "Your applications"
+msgstr "Tus aplicaciones"
+
+#: src/components/restriction-for-creation-popup/index.tsx:86
+msgid "account is already used in other account on Platform. To use, disable it in another account."
+msgstr "la cuenta ya se usa en otra cuenta en la plataforma. Para usarlo, desactívelo en otra cuenta."
+
+#: src/pages/privacy-policy/index.tsx:489
+msgid "account. These communications can be via any of the modes of contact recorded when registering as a User. Such communication does not affect your opt-in or opt-out status for direct marketing communications."
+msgstr "cuenta. Estas comunicaciones podrán realizarse a través de cualquiera de las modalidades de contacto registradas al registrarse como Usuario. Dicha comunicación no afecta su estado de aceptación o exclusión para las comunicaciones de marketing directo."
+
+#: src/pages/dashboard/components/allocations/index.tsx:76
+msgid "allocations in"
+msgstr "asignaciones en"
+
+#: src/pages/quest-project/components/connect-account/index.tsx:35
+#: src/pages/whitelisting/index.tsx:437
+#~ msgid "and"
+#~ msgstr "and"
+
+#: src/pages/privacy-policy/index.tsx:88
+msgid "and any pages or websites under the 'AlphaGuilty' brand including any tablet or mobile phone applications that are owned and/or operated by us or whenever we otherwise deal with you. AlphaGuilty is committed to ensuring that the personal information we collect about you is protected and is used, stored and disclosed in accordance with the Privacy Act and this Privacy Policy."
+msgstr "y cualquier página o sitio web bajo la marca &#39;AlphaGuilty&#39;, incluidas las aplicaciones para tabletas o teléfonos móviles que son de nuestra propiedad y/u operadas por nosotros o siempre que tratemos con usted. AlphaGuilty se compromete a garantizar que la información personal que recopilamos sobre usted esté protegida y se use, almacene y divulgue de acuerdo con la Ley de privacidad y esta Política de privacidad."
+
+#: src/pages/terms-and-condition/index.tsx:319
+msgid "and no other entity."
+msgstr "y ninguna otra entidad."
+
+#: src/pages/privacy-policy/index.tsx:811
+msgid "and the changes will take effect at the time of publishing. You should review this privacy policy regularly and remain familiar with its terms."
+msgstr "y los cambios entrarán en vigor en el momento de la publicación. Debe revisar esta política de privacidad periódicamente y familiarizarse con sus términos."
+
+#: src/pages/privacy-policy/index.tsx:458
+msgid "at all or in any particular form, you may contact us at any time by email to"
+msgstr "en absoluto o de alguna forma en particular, puede comunicarse con nosotros en cualquier momento por correo electrónico a"
+
+#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:65
+msgid "average/month"
+msgstr "promedio/mes"
+
+#: src/pages/privacy-policy/index.tsx:445
+msgid "believes may be of interest or of benefit to you. We may do this via email, SMS, telephone or mail. If you no longer wish to receive marketing or promotional material from"
+msgstr "cree que puede ser de su interés o beneficio. Podemos hacerlo por correo electrónico, SMS, teléfono o correo. Si ya no desea recibir material promocional o de marketing de"
+
+#: src/pages/privacy-policy/index.tsx:696
+msgid "by contacting us at"
+msgstr "poniéndose en contacto con nosotros en"
+
+#: src/pages/privacy-policy/index.tsx:638
+msgid "cannot guarantee the security of this type of disclosed information."
+msgstr "no puede garantizar la seguridad de este tipo de información divulgada."
+
+#: src/pages/privacy-policy/index.tsx:742
+msgid "collecting and processing your Personal Information on the basis explained in this Privacy Policy."
+msgstr "recopilar y procesar su Información personal sobre la base explicada en esta Política de privacidad."
+
+#: src/pages/privacy-policy/index.tsx:369
+msgid "collecting, using and disclosing your Personal Information for the above purposes."
+msgstr "recopilar, usar y divulgar su información personal para los fines anteriores."
+
+#: src/pages/privacy-policy/index.tsx:569
+msgid "does not warrant the security of any information which you transmit to it. Any information which you transmit to"
+msgstr "no garantiza la seguridad de ninguna información que le transmita. Cualquier información que usted transmita a"
+
+#: src/pages/privacy-policy/index.tsx:617
+msgid "employees, agents and contractors are required to maintain the confidentiality of Users’ Personal Information and trading behaviour."
+msgstr "Se requiere que los empleados, agentes y contratistas mantengan la confidencialidad de la información personal y el comportamiento comercial de los usuarios."
+
+#: src/pages/home/components/top-section/index.tsx:30
+msgid "for boosting crypto portfolio"
+msgstr "para impulsar la cartera de criptomonedas"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:60
+#~ msgid "from group volume"
+#~ msgstr "from group volume"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:51
+msgid "group volume"
+msgstr "volumen de grupo"
+
+#: src/pages/privacy-policy/index.tsx:146
+msgid "has no control."
+msgstr "no tiene control"
+
+#: src/pages/privacy-policy/index.tsx:302
+msgid "has reason to suspect that unlawful activity or misconduct of a serious nature has been, is being or may be engaged in that relates to our functions and activities."
+msgstr "tiene motivos para sospechar que se ha realizado, se está realizando o se puede realizar una actividad ilícita o una conducta indebida de carácter grave que se relaciona con nuestras funciones y actividades."
+
+#: src/pages/terms-and-condition/index.tsx:302
+msgid "in a timely manner. Furthermore, any attempt by you to use such a discovered exploit or bug for illicit financial gain is illegal and strictly prohibited under this Agreement. AlphaGuilty reserves the right to prosecute to the fullest extent of the law anyone who exploits or attempts to exploit the Service in an unlawful manner. Such exploits or bugs should be disclosed in a responsible manner and in strict confidence with"
+msgstr "de una manera oportuna. Además, cualquier intento por su parte de utilizar un exploit o error descubierto para obtener ganancias financieras ilícitas es ilegal y está estrictamente prohibido en virtud de este Acuerdo. AlphaGuilty se reserva el derecho de enjuiciar con todo el peso de la ley a cualquier persona que explote o intente explotar el Servicio de manera ilegal. Dichos exploits o errores deben divulgarse de manera responsable y en estricta confidencialidad con"
+
+#: src/pages/privacy-policy/index.tsx:347
+msgid "include your name, email address, telephone numbers, your date of birth, other verification information such as your Service usage activities. By becoming a User or otherwise choosing to provide"
+msgstr "incluya su nombre, dirección de correo electrónico, números de teléfono, su fecha de nacimiento, otra información de verificación, como sus actividades de uso del Servicio. Al convertirse en un usuario o elegir proporcionar de otro modo"
+
+#: src/components/tasks/question-task/index.tsx:237
+#~ msgid "is incorrect, try again"
+#~ msgstr "is incorrect, try again"
+
+#: src/pages/privacy-policy/index.tsx:581
+msgid "is transmitted at your own risk. However, once"
+msgstr "se transmite bajo su propio riesgo. Sin embargo, una vez"
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:60
+msgid "last month"
+msgstr "el mes pasado"
+
+#: src/pages/privacy-policy/index.tsx:172
+msgid "may collect from you are:"
+msgstr "puede cobrar de usted son:"
+
+#: src/pages/privacy-policy/index.tsx:123
+msgid "may review the Privacy Policy periodically and reserves the right to change the Privacy Policy at any time at its discretion by posting such changes on the website. Changes will be effective immediately when posted on the website. The end users’ continued use of the website following posting will constitute your acceptance of those changes."
+msgstr "puede revisar la Política de privacidad periódicamente y se reserva el derecho de cambiar la Política de privacidad en cualquier momento a su discreción mediante la publicación de dichos cambios en el sitio web. Los cambios entrarán en vigencia inmediatamente cuando se publiquen en el sitio web. El uso continuo del sitio web por parte de los usuarios finales después de la publicación constituirá su aceptación de dichos cambios."
+
+#: src/pages/privacy-policy/index.tsx:798
+msgid "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
+msgstr "puede revisar, cambiar y actualizar esta Política de privacidad para reflejar nuestras prácticas y obligaciones actuales. Publicaremos nuestra Política de privacidad actual en nuestro sitio web en"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
+#~ msgid "of AL tokens from your monthly group volume"
+#~ msgstr "of AL tokens from your monthly group volume"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:135
+msgid "on"
+msgstr "en"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
+#~ msgid "on 7 ranks, invite new and increase your income"
+#~ msgstr "on 7 ranks, invite new and increase your income"
+
+#: src/components/cookie-popup/index.tsx:37
+msgid "privacy policy"
+msgstr "política de privacidad"
+
+#: src/pages/privacy-policy/index.tsx:434
+msgid "products or services or about promotional activities which"
+msgstr "productos o servicios o sobre actividades promocionales que"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:136
+msgid "ranks, invite new and increase your income"
+msgstr "clasifica, invita a nuevos y aumenta tus ingresos"
+
+#: src/pages/privacy-policy/index.tsx:590
+msgid "receives your transmission,"
+msgstr "recibe tu transmisión,"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:133
+msgid "referrals"
+msgstr "referencias"
+
+#: src/pages/account/components/bunner/index.tsx:37
+msgid "setting section"
+msgstr "sección de configuración"
+
+#: src/pages/privacy-policy/index.tsx:401
+msgid "support site"
+msgstr "sitio de soporte"
+
+#: src/pages/terms-and-condition/index.tsx:266
+msgid "the telecommunications networks, blockchain networks (such as Binance Smart Chain and Ethereum) and Internet access services required for you to access and use the Service are entirely beyond the control of AlphaGuilty and AlphaGuilty shall have no liability whatsoever for any outages, slowness, capacity constraints or other deficiencies affecting the same; and"
+msgstr "las redes de telecomunicaciones, las redes de cadena de bloques (como Binance Smart Chain y Ethereum) y los servicios de acceso a Internet necesarios para que usted acceda y use el Servicio están completamente fuera del control de AlphaGuilty y AlphaGuilty no tendrá responsabilidad alguna por las interrupciones, la lentitud o las limitaciones de capacidad. u otras deficiencias que afecten a la misma; y"
+
+#: src/pages/terms-and-condition/index.tsx:243
+msgid "there is a risk of losing cryptocurrency & other funds of value when using the Service and AlphaGuilty has no responsibility to you for any such loss;"
+msgstr "existe el riesgo de perder la criptomoneda"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:210
+msgid "to check the ability to claim"
+msgstr "para comprobar la capacidad de reclamar"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:118
+msgid "tokens from your monthly group volume"
+msgstr "tokens de su volumen de grupo mensual"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/components/progress/index.tsx:21
+msgid "users"
+msgstr "usuarios"
+
+#: src/pages/terms-and-condition/index.tsx:97
+msgid "website (the website and all its functionality together being the \"Service\"), subject to the terms and conditions contained herein."
+msgstr "sitio web (el sitio web y todas sus funcionalidades en conjunto constituyen el &quot;Servicio&quot;), sujeto a los términos y condiciones contenidos en este documento."
+
+#: src/pages/terms-and-condition/index.tsx:221
+msgid "website. AlphaGuilty retains all authority over the issuing, maintenance, and closing of the Service. The decision of AlphaGuilty's management, concerning any use of the Service, or dispute resolution, is final and shall not be open to review or appeal."
+msgstr "sitio web. AlphaGuilty conserva toda la autoridad sobre la emisión, el mantenimiento y el cierre del Servicio. La decisión de la gerencia de AlphaGuilty, con respecto a cualquier uso del Servicio o resolución de disputas, es final y no estará abierta a revisión o apelación."
+
+#: src/pages/privacy-policy/index.tsx:236
+msgid "weekly newsletter or other marketing communications."
+msgstr "boletín semanal u otras comunicaciones de marketing."
+
+#: src/pages/whitelisting/index.tsx:280
+msgid "whitelist"
+msgstr "lista blanca"
+
+#: src/pages/privacy-policy/index.tsx:217
+msgid "will collect your Personal Information only by lawful and fair means and not in an intrusive way to operate its Service, and to provide you with the following information:"
+msgstr "recopilará su Información personal solo por medios legales y justos y no de manera intrusiva para operar su Servicio, y para brindarle la siguiente información:"
+
+#: src/pages/privacy-policy/index.tsx:536
+msgid "will destroy or permanently de-identify the Personal Information we hold when it is no longer required for any purpose permitted under the APPs including our legal or operational obligations."
+msgstr "destruirá o desidentificará permanentemente la Información personal que tenemos cuando ya no sea necesaria para ningún propósito permitido en virtud de las aplicaciones, incluidas nuestras obligaciones legales u operativas."
+
+#: src/pages/privacy-policy/index.tsx:67
+msgid "will manage end user’s personal information which we collect as a result of your use of"
+msgstr "administrará la información personal del usuario final que recopilamos como resultado de su uso de"
+
+#: src/pages/privacy-policy/index.tsx:519
+msgid "will take all reasonable steps to ensure that the Personal Information which it collects, uses or discloses is correct and is stored in a secure environment which is accessed only by authorised persons."
+msgstr "tomará todas las medidas razonables para garantizar que la información personal que recopila, usa o divulga es correcta y se almacena en un entorno seguro al que solo acceden las personas autorizadas."
+
+#: src/pages/privacy-policy/index.tsx:599
+msgid "will take reasonable steps to protect your Personal Information from misuse, loss and unauthorised access, modification and disclosure including by using password protected systems and databases and Secure Socket Layer (SSL) technology."
+msgstr "tomará medidas razonables para proteger su información personal contra el uso indebido, la pérdida y el acceso, la modificación y la divulgación no autorizados, incluso mediante el uso de sistemas y bases de datos protegidos con contraseña y la tecnología Secure Socket Layer (SSL)."
+
+#: src/pages/privacy-policy/index.tsx:360
+msgid "with Personal Information you consent to"
+msgstr "con la información personal que usted acepta"
+
+#: src/pages/privacy-policy/index.tsx:333
+msgid "with the Personal Information we request, we may be unable to process your request to become a User, provide you with our services or respond to your enquiry or complaint. Examples of Personal Information that may be collected by"
+msgstr "con la Información Personal que solicitamos, es posible que no podamos procesar su solicitud para convertirse en Usuario, brindarle nuestros servicios o responder a su consulta o queja. Ejemplos de información personal que puede recopilar"
+
+#: src/pages/privacy-policy/index.tsx:470
+msgid "with your request with which we will comply as soon as is practical."
+msgstr "con su solicitud con la cual cumpliremos tan pronto como sea práctico."
+
+#: src/pages/terms-and-condition/index.tsx:277
+msgid "you are (i) aged 18 or over, (ii) you are of the age of majority in your jurisdiction, (iii) you are accessing the Service from a jurisdiction in which it is legal to do so, (iv) you are not a Politically Exposed Person (PEP) nor are you on any U.S. or EU Sanctions lists or terrorism finance watchlists, and (v) that you will inform AlphaGuilty immediately if you enter onto one of these lists or change your residence to a prohibited jurisdiction."
+msgstr "tiene (i) 18 años o más, (ii) tiene la mayoría de edad en su jurisdicción, (iii) está accediendo al Servicio desde una jurisdicción en la que es legal hacerlo, (iv) no está una Persona Políticamente Expuesta (PEP) ni está en ninguna lista de sanciones de EE. UU. o la UE o en listas de vigilancia de financiamiento del terrorismo, y (v) que informará a AlphaGuilty inmediatamente si ingresa en una de estas listas o cambia su residencia a una jurisdicción prohibida."
+
+#: src/pages/terms-and-condition/index.tsx:258
+msgid "you are solely responsible for any applicable taxes which may be payable on cryptocurrency traded or transacted by you through your using the Service;"
+msgstr "usted es el único responsable de cualquier impuesto aplicable que pueda pagarse por las criptomonedas negociadas o negociadas por usted a través de su uso del Servicio;"
+
+#: src/pages/privacy-policy/index.tsx:79
+msgid "your use of our websites located at"
+msgstr "su uso de nuestros sitios web ubicados en"
+
+#: src/pages/terms-and-condition/index.tsx:251
+msgid "your use of the Service is at your sole option, discretion and risk;"
+msgstr "su uso del Servicio es bajo su única opción, discreción y riesgo;"
+
+#: src/components/footer/index.tsx:32
+msgid "© 2022 AlphaGuilty."
+msgstr "© 2022 Alfa Culpable."
+
