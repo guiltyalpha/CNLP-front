@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { createContext } from "use-context-selector";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";

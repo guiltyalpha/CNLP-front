@@ -11,6 +11,7 @@ import st from "./code-step.module.css";
 
 type Props = {
   userPhoneNumber: number | null;
+  twoFaToken: string | null;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentStep: React.Dispatch<
     React.SetStateAction<
@@ -22,6 +23,7 @@ type Props = {
 
 export const AuthCodeStep = ({
   userPhoneNumber,
+  twoFaToken,
   setIsReqError,
   setCurrentDate,
   setCurrentStep,
@@ -29,10 +31,14 @@ export const AuthCodeStep = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const sendCode = async () => {
+    if (!twoFaToken) {
+      return;
+    }
+
     setIsLoaded(false);
 
     try {
-      await authService.post2faEntryCode();
+      await authService.post2faEntryCode({ twoFactorAuthToken: twoFaToken });
 
       setCurrentStep("confirm");
 

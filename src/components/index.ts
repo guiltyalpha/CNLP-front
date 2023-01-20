@@ -33,6 +33,7 @@ export { LanguagesSelector } from "./languages-selector";
 export { AuthCodeStep } from "./auth/code-step";
 export { AuthConfirmStep } from "./auth/confirm-step";
 export { LimitMessage } from "./auth/limit-message";
+export { ReferralCodeStep } from "./auth/referral-code-step";
 export * from "./socials-login";
 export * from "./events";
 export * from "./tasks";

@@ -21,6 +21,7 @@ interface FormFields {
 type Props = {
   currentDate: number | null;
   userPhoneNumber: number | null;
+  twoFaToken: string | null;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentStep: React.Dispatch<
     React.SetStateAction<
@@ -33,6 +34,7 @@ type Props = {
 export const AuthConfirmStep = ({
   currentDate,
   userPhoneNumber,
+  twoFaToken,
   setIsReqError,
   setCurrentStep,
   setCurrentDate,
@@ -50,7 +52,7 @@ export const AuthConfirmStep = ({
   );
 
   const sendCode = async (values: FormFields) => {
-    if (values.code === "" || !setAccountInfo || !accountInfo) {
+    if (values.code === "" || !twoFaToken || !setAccountInfo || !accountInfo) {
       return;
     }
 
@@ -59,6 +61,7 @@ export const AuthConfirmStep = ({
     try {
       const { data } = await authService.post2faEntryConfirm({
         code: values.code,
+        twoFactorAuthToken: twoFaToken,
       });
 
       HelperService.setupAuthData(data);
@@ -77,10 +80,16 @@ export const AuthConfirmStep = ({
   };
 
   const reSendCode = async () => {
+    if (!twoFaToken) {
+      return;
+    }
+
     setIsLoaded(false);
 
     try {
-      await authService.post2faEntryRetry();
+      await authService.post2faEntryRetry({
+        twoFactorAuthToken: twoFaToken,
+      });
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);

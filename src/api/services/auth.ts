@@ -120,9 +120,9 @@ class AuthService {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  post2faEntryCode = (): Promise<AxiosResponse<any>> => {
+  post2faEntryCode = (code: I2FaData): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.post("entry/2fa/login");
+      return this.apiService.post("entry/2fa/login", code);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -136,9 +136,9 @@ class AuthService {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  post2faEntryRetry = (): Promise<AxiosResponse<any>> => {
+  post2faEntryRetry = (code: I2FaData): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.post("entry/2fa/retry");
+      return this.apiService.post("entry/2fa/retry", code);
     }
 
     return Promise.reject({ message: "Invalid api address" });

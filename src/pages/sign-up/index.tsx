@@ -1,18 +1,22 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 
-import { AuthCodeStep, AuthConfirmStep, LimitMessage } from "@components";
+import {
+  AuthCodeStep,
+  AuthConfirmStep,
+  LimitMessage,
+  ReferralCodeStep,
+} from "@components";
 import { AppContext } from "@context";
 import { accountService, authService } from "@api";
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { HelperService, LoggerService } from "@services";
 
 import { SignUpStep } from "./components/sign-up-step";
-import { ReferralCodeStep } from "./components/referral-code-step";
 
 import st from "./sign-up.module.css";
 
@@ -27,6 +31,7 @@ export const SignUp = () => {
   >("sign-up");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
+  const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -71,29 +76,45 @@ export const SignUp = () => {
     try {
       const { data: res } = await authService.socialEntry(type, data);
 
-      HelperService.setupAuthData(res);
-
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
 
-      const { data: userInfo } = await accountService.getAccountUserInfo();
-
-      setAccountInfo({
-        connected: true,
-        ...userInfo,
-      });
-
-      if (!userInfo.newInvestor) {
-        navigate("/account");
+      if (res.flow === "login" && res.twoFactorAuth && res.twoFactorAuthToken) {
+        setTwoFaToken(res.twoFactorAuthToken);
+        setUserPhoneNumber(res.phoneNumber);
+        setCurrentStep("code");
 
         return;
       }
 
-      if (localReferralCode) {
-        addCode(localReferralCode);
-      } else {
+      HelperService.setupAuthData(res);
+
+      if (res.flow === "login" && !res.twoFactorAuth) {
+        const { data: userInfo } = await accountService.getAccountUserInfo();
+
+        setAccountInfo({
+          connected: true,
+          ...userInfo,
+        });
+
+        return;
+      }
+
+      if (res.flow === "create") {
         setCurrentStep("referral-code");
       }
+
+      // if (!userInfo.newInvestor) {
+      //   navigate("/account");
+
+      //   return;
+      // }
+
+      // if (localReferralCode) {
+      //   addCode(localReferralCode);
+      // } else {
+      //   setCurrentStep("referral-code");
+      // }
     } catch (error: any) {
       const response = error.response;
 
@@ -133,20 +154,20 @@ export const SignUp = () => {
     }
   };
 
-  const addCode = (code: string) => {
-    if (!setAccountPageActiveTab) {
-      return;
-    }
+  // const addCode = (code: string) => {
+  //   if (!setAccountPageActiveTab) {
+  //     return;
+  //   }
 
-    try {
-      navigate("/account");
-      setAccountPageActiveTab("Settings");
+  //   try {
+  //     navigate("/account");
+  //     setAccountPageActiveTab("Settings");
 
-      console.log("code: ", code);
-    } catch (error) {
-      LoggerService.error("Error during adding referral code", error);
-    }
-  };
+  //     console.log("code: ", code);
+  //   } catch (error) {
+  //     LoggerService.error("Error during adding referral code", error);
+  //   }
+  // };
 
   useEffect(() => {
     return () => {
@@ -158,6 +179,14 @@ export const SignUp = () => {
     };
   }, []);
 
+  if (accountInfo?.connected) {
+    return (
+      <div className="background-other">
+        <Navigate to="/account" />
+      </div>
+    );
+  }
+
   return (
     <div className="background-other">
       <Helmet>
@@ -168,11 +197,15 @@ export const SignUp = () => {
         {currentStep === "sign-up" && <SignUpStep handleAuth={handleAuth} />}
 
         {currentStep === "referral-code" && (
-          <ReferralCodeStep accountInfo={accountInfo} />
+          <ReferralCodeStep
+            accountInfo={accountInfo}
+            setAccountInfo={setAccountInfo}
+          />
         )}
 
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep
+            twoFaToken={twoFaToken}
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}
             setCurrentStep={setCurrentStep}
@@ -182,6 +215,7 @@ export const SignUp = () => {
 
         {!isReqError && currentStep === "confirm" && (
           <AuthConfirmStep
+            twoFaToken={twoFaToken}
             currentDate={currentDate}
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}

@@ -105,4 +105,5 @@ export interface IAvailableReferralIncome {
 export interface I2FaData {
   phoneNumber?: string;
   code?: string;
+  twoFactorAuthToken?: string;
 }

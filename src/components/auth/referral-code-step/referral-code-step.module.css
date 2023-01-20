@@ -1,0 +1,42 @@
+.butt {
+  width: 100%;
+}
+
+.decor {
+  width: 100%;
+  border-bottom: 1px solid rgb(217 217 217 / 10%);
+}
+
+.form {
+  width: 100%;
+}
+
+.button-twitter svg {
+  color: var(--tasks-twitter-icon-color);
+}
+
+.button-discord svg {
+  color: var(--tasks-discord-icon-color);
+}
+
+.button-google svg {
+  color: var(--tasks-google-icon-color);
+}
+
+.user-label {
+  width: 100%;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+}
+
+@media (min-width: 360px) {
+  .user-label,
+  .decor,
+  .form {
+    max-width: 328px;
+  }
+}

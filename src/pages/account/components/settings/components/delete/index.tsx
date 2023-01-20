@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useNavigate } from "react-router-dom";
-import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { accountService } from "@api";
@@ -23,14 +22,17 @@ export const Delete = () => {
   );
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [deleteToken, setDeleteToken] = useState<number | null>(null);
-
+  const disconnectAccount = useContextSelector(
+    AppContext,
+    state => state.disconnectAccount,
+  );
   const setAccountInfo = useContextSelector(
     AppContext,
     state => state.setAccountInfo,
   );
 
   const deleteUser = async () => {
-    if (!setAccountInfo) {
+    if (!setAccountInfo || !disconnectAccount) {
       return;
     }
 
@@ -41,17 +43,7 @@ export const Delete = () => {
         deleteToken: deleteToken,
       });
 
-      setAccountInfo({
-        connected: false,
-        wallet: null,
-        username: "",
-        newInvestor: false,
-        connectedAccounts: {
-          discord: null,
-          telegram: null,
-          twitter: null,
-        },
-      });
+      disconnectAccount();
 
       navigate("/");
     } catch (err: any) {

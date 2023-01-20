@@ -5,7 +5,12 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 
-import { AuthCodeStep, AuthConfirmStep, LimitMessage } from "@components";
+import {
+  AuthCodeStep,
+  AuthConfirmStep,
+  LimitMessage,
+  ReferralCodeStep,
+} from "@components";
 import { AppContext } from "@context";
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { LoggerService, HelperService } from "@services";
@@ -19,12 +24,13 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
+  const [isReqError, setIsReqError] = useState<boolean>(false);
   const [currentStep, setCurrentStep] = useState<
     "login" | "sign-up" | "referral-code" | "code" | "confirm"
   >("login");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
-  const [isReqError, setIsReqError] = useState<boolean>(false);
+  const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -61,24 +67,33 @@ export const Login = () => {
     try {
       const { data: res } = await authService.socialEntry(type, data);
 
-      HelperService.setupAuthData(res);
-
       localStorage.setItem("entryUN", res.entryUsername);
       localStorage.setItem("entryType", type);
 
-      if (res.twoFactorAuth) {
+      if (res.flow === "login" && res.twoFactorAuth && res.twoFactorAuthToken) {
+        setTwoFaToken(res.twoFactorAuthToken);
         setUserPhoneNumber(res.phoneNumber);
         setCurrentStep("code");
 
         return;
       }
 
-      const { data: userInfo } = await accountService.getAccountUserInfo();
+      HelperService.setupAuthData(res);
 
-      setAccountInfo({
-        connected: true,
-        ...userInfo,
-      });
+      if (res.flow === "login" && !res.twoFactorAuth) {
+        const { data: userInfo } = await accountService.getAccountUserInfo();
+
+        setAccountInfo({
+          connected: true,
+          ...userInfo,
+        });
+
+        return;
+      }
+
+      if (res.flow === "create") {
+        setCurrentStep("referral-code");
+      }
     } catch (error: any) {
       const response = error.response;
 
@@ -147,8 +162,16 @@ export const Login = () => {
           <InitStep handleAuth={handleAuth} />
         )}
 
+        {currentStep === "referral-code" && (
+          <ReferralCodeStep
+            accountInfo={accountInfo}
+            setAccountInfo={setAccountInfo}
+          />
+        )}
+
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep
+            twoFaToken={twoFaToken}
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}
             setCurrentStep={setCurrentStep}
@@ -158,6 +181,7 @@ export const Login = () => {
 
         {!isReqError && currentStep === "confirm" && (
           <AuthConfirmStep
+            twoFaToken={twoFaToken}
             currentDate={currentDate}
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}

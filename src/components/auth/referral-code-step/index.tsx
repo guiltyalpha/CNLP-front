@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
@@ -11,19 +10,18 @@ import { Icon, Button, Input } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
 
-import st from "../../sign-up.module.css";
+import st from "./referral-code-step.module.css";
 
 type Props = {
   accountInfo: IAccount | null | undefined;
+  setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>> | undefined;
 };
 
 interface FormFields {
   referralCode: string;
 }
 
-export const ReferralCodeStep = ({ accountInfo }: Props) => {
-  const navigate = useNavigate();
-
+export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
   const initialValues: FormFields = {
     referralCode: "",
   };
@@ -55,8 +53,17 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
   }, [accountInfo]);
 
   async function sendForm(values: FormFields) {
+    if (!setAccountInfo) {
+      return;
+    }
+
     if (values.referralCode === "") {
-      navigate("/account");
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
 
       return;
     }
@@ -66,7 +73,12 @@ export const ReferralCodeStep = ({ accountInfo }: Props) => {
         referralCode: values.referralCode,
       });
 
-      navigate("/account");
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
     } catch (err: any) {
       LoggerService.error("Data fetching error", err);
     }

@@ -171,7 +171,8 @@ export const AppProvider = ({ children }: any) => {
     } catch (error) {
       LoggerService.error("Error during save wallet info", error);
     } finally {
-      setIsAccountLoaded(true);
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(true);
     }
   };
 
