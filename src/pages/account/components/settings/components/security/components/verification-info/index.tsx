@@ -47,7 +47,7 @@ export const VerificationInfo = () => {
 
       <Box className="c-font-14-20 c-font-color" component="p" mb={3}>
         <Trans>
-          These account is use for login, they may differ from activity accounts
+          This account is used for login, it may differ from activity accounts
         </Trans>
       </Box>
 

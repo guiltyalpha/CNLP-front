@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { AxisInterval } from "recharts/src/util/types";
+import { AxisInterval } from "recharts/types/util/types";
 
 import { Loader } from "@components";
 import { ChartData } from "@models";
