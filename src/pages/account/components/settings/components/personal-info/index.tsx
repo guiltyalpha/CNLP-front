@@ -19,7 +19,7 @@ export const PersonalInfo = () => {
         <Username />
       </Box>
 
-      {accountInfo?.newInvestor && (
+      {accountInfo?.isAbilityToBeReferrer && (
         <Box mb={3}>
           <Referral />
         </Box>

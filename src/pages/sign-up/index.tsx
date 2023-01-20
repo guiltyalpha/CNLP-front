@@ -45,6 +45,10 @@ export const SignUp = () => {
     AppContext,
     state => state.localReferralCode,
   );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
+  );
   const setAccountInfo = useContextSelector(
     AppContext,
     state => state.setAccountInfo,
@@ -53,17 +57,17 @@ export const SignUp = () => {
     AppContext,
     state => state.setIsRestrictionForCreationPopupOpen,
   );
-  const setAccountPageActiveTab = useContextSelector(
-    AppContext,
-    state => state.setAccountPageActiveTab,
-  );
   const setIsSocialAuthLoaded = useContextSelector(
     AppContext,
     state => state.setIsSocialAuthLoaded,
   );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
-    if (!setAccountInfo || !setIsSocialAuthLoaded) {
+    if (
+      !setAccountInfo ||
+      !setIsSocialAuthLoaded ||
+      !setIsReferralCodeLoading
+    ) {
       return;
     }
 
@@ -100,21 +104,16 @@ export const SignUp = () => {
         return;
       }
 
-      if (res.flow === "create") {
+      if (res.flow === "create" && localReferralCode) {
+        setIsReferralCodeLoading(true);
         setCurrentStep("referral-code");
+
+        return;
       }
 
-      // if (!userInfo.newInvestor) {
-      //   navigate("/account");
-
-      //   return;
-      // }
-
-      // if (localReferralCode) {
-      //   addCode(localReferralCode);
-      // } else {
-      //   setCurrentStep("referral-code");
-      // }
+      if (res.flow === "create" && !localReferralCode) {
+        setCurrentStep("referral-code");
+      }
     } catch (error: any) {
       const response = error.response;
 
@@ -154,21 +153,6 @@ export const SignUp = () => {
     }
   };
 
-  // const addCode = (code: string) => {
-  //   if (!setAccountPageActiveTab) {
-  //     return;
-  //   }
-
-  //   try {
-  //     navigate("/account");
-  //     setAccountPageActiveTab("Settings");
-
-  //     console.log("code: ", code);
-  //   } catch (error) {
-  //     LoggerService.error("Error during adding referral code", error);
-  //   }
-  // };
-
   useEffect(() => {
     return () => {
       componentMounted.current = false;
@@ -196,12 +180,7 @@ export const SignUp = () => {
       <Box className={classnames(st.container)} mt={5} mb={5}>
         {currentStep === "sign-up" && <SignUpStep handleAuth={handleAuth} />}
 
-        {currentStep === "referral-code" && (
-          <ReferralCodeStep
-            accountInfo={accountInfo}
-            setAccountInfo={setAccountInfo}
-          />
-        )}
+        {currentStep === "referral-code" && <ReferralCodeStep />}
 
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep

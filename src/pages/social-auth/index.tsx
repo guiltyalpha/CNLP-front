@@ -12,5 +12,5 @@ export const SocialAuth = () => {
     }, 150);
   }, []);
 
-  return <div style={{ flex: 1 }}></div>;
+  return <div className="background-other"></div>;
 };

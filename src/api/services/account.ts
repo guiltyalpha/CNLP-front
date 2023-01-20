@@ -43,6 +43,14 @@ class AccountService {
 
     return Promise.reject({ message: "Invalid api address" });
   };
+
+  postAddReferral = (data: { code: string }): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.post("referral", data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
 }
 
 export const accountService = new AccountService();

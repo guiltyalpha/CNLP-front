@@ -3,7 +3,6 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 
 import { AppContext } from "@context";
-import { LoggerService } from "@services";
 
 export const Referral = () => {
   const navigate = useNavigate();
@@ -17,43 +16,70 @@ export const Referral = () => {
     AppContext,
     state => state.setLocalReferralCode,
   );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
+  );
+  const setIsReferralPopupResultOpen = useContextSelector(
+    AppContext,
+    state => state.setIsReferralPopupResultOpen,
+  );
   const setAccountPageActiveTab = useContextSelector(
     AppContext,
     state => state.setAccountPageActiveTab,
   );
 
-  const addCode = (code: string) => {
-    if (!setAccountPageActiveTab) {
+  useEffect(() => {
+    if (
+      !setLocalReferralCode ||
+      !setAccountPageActiveTab ||
+      !setIsReferralCodeLoading ||
+      !setIsReferralPopupResultOpen
+    ) {
       return;
     }
 
-    try {
-      navigate("/account");
-      setAccountPageActiveTab("Settings");
-
-      console.log("referral page code: ", code);
-    } catch (error) {
-      LoggerService.error("Error during adding referral code", error);
-    }
-  };
-
-  useEffect(() => {
     const code = searchParams.get("code");
 
-    if (accountInfo?.connected && code) {
-      if (accountInfo?.newInvestor) {
-        addCode(code);
-      }
+    if (!code && accountInfo?.connected) {
+      navigate("/account");
 
       return;
     }
 
-    if (setLocalReferralCode) {
-      setLocalReferralCode("code");
+    if (!code && !accountInfo?.connected) {
+      navigate("/sign-up");
+
+      return;
     }
 
-    navigate("/sign-up");
+    if (accountInfo?.connected && code) {
+      setAccountPageActiveTab("Settings");
+
+      if (accountInfo?.isAbilityToBeReferrer) {
+        setLocalReferralCode(code);
+        setIsReferralCodeLoading(true);
+
+        navigate("/account");
+
+        return;
+      }
+
+      setLocalReferralCode(null);
+      navigate("/account");
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "error",
+      });
+
+      return;
+    }
+
+    if (!accountInfo?.connected && code) {
+      setLocalReferralCode(code);
+      navigate("/sign-up");
+    }
   }, [accountInfo]);
 
-  return <div style={{ flex: 1 }}></div>;
+  return <div className="background-other"></div>;
 };

@@ -162,12 +162,7 @@ export const Login = () => {
           <InitStep handleAuth={handleAuth} />
         )}
 
-        {currentStep === "referral-code" && (
-          <ReferralCodeStep
-            accountInfo={accountInfo}
-            setAccountInfo={setAccountInfo}
-          />
-        )}
+        {currentStep === "referral-code" && <ReferralCodeStep />}
 
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep

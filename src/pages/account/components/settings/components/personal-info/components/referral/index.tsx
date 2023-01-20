@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
@@ -21,9 +21,29 @@ export const Referral = () => {
     AppContext,
     state => state.accountInfo,
   );
+  const isReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.isReferralCodeLoading,
+  );
+  const localReferralCode = useContextSelector(
+    AppContext,
+    state => state.localReferralCode,
+  );
   const setAccountInfo = useContextSelector(
     AppContext,
     state => state.setAccountInfo,
+  );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
+  );
+  const setLocalReferralCode = useContextSelector(
+    AppContext,
+    state => state.setLocalReferralCode,
+  );
+  const setIsReferralPopupResultOpen = useContextSelector(
+    AppContext,
+    state => state.setIsReferralPopupResultOpen,
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -43,27 +63,115 @@ export const Referral = () => {
   });
 
   async function sendForm(values: FormFields) {
-    if (values.referralCode === "" || !setAccountInfo || !accountInfo) {
+    if (
+      values.referralCode === "" ||
+      !setAccountInfo ||
+      !accountInfo ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode
+    ) {
       return;
     }
 
     setIsLoaded(false);
 
     try {
-      await accountService.putInvestor({
-        referralCode: values.referralCode,
+      await accountService.postAddReferral({
+        code: values.referralCode,
       });
 
-      setAccountInfo({
-        ...accountInfo,
-        newInvestor: false,
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
       });
-    } catch (err: any) {
-      LoggerService.error("Error during update user info", err);
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Error during update user info", error);
     } finally {
       setIsLoaded(true);
+      setLocalReferralCode(null);
     }
   }
+
+  const addReferralCode = async () => {
+    if (
+      !localReferralCode ||
+      !setIsReferralCodeLoading ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode
+    ) {
+      return;
+    }
+
+    try {
+      await accountService.postAddReferral({
+        code: localReferralCode,
+      });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Error during adding referral code", error);
+    } finally {
+      setIsReferralCodeLoading(false);
+      setLocalReferralCode(null);
+    }
+  };
+
+  const isDisabled = useMemo(() => {
+    if (isReferralCodeLoading) {
+      return true;
+    }
+
+    if (!isLoaded) {
+      return true;
+    }
+
+    if (formik.errors.referralCode) {
+      return true;
+    }
+
+    if (formik.values.referralCode === "") {
+      return true;
+    }
+
+    return false;
+  }, [isLoaded, isReferralCodeLoading, formik]);
+
+  useEffect(() => {
+    if (localReferralCode) {
+      addReferralCode();
+    }
+  }, [localReferralCode]);
 
   return (
     <div className={st.wrapper}>
@@ -111,12 +219,8 @@ export const Referral = () => {
             type="submit"
             style="task"
             size="medium"
-            loading={!isLoaded}
-            disabled={
-              Boolean(formik.errors.referralCode) ||
-              formik.values.referralCode === "" ||
-              !isLoaded
-            }
+            loading={!isLoaded || isReferralCodeLoading}
+            disabled={isDisabled}
           >
             <Trans>Add Code</Trans>
           </Button>

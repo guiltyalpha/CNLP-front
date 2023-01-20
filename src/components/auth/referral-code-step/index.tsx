@@ -1,27 +1,54 @@
-import { useMemo } from "react";
+import { useMemo, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
-import { IAccount } from "@models";
 import { Icon, Button, Input } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
+import { AppContext } from "@context";
 
 import st from "./referral-code-step.module.css";
-
-type Props = {
-  accountInfo: IAccount | null | undefined;
-  setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>> | undefined;
-};
 
 interface FormFields {
   referralCode: string;
 }
 
-export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
+export const ReferralCodeStep = () => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const isReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.isReferralCodeLoading,
+  );
+  const localReferralCode = useContextSelector(
+    AppContext,
+    state => state.localReferralCode,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
+  );
+  const setLocalReferralCode = useContextSelector(
+    AppContext,
+    state => state.setLocalReferralCode,
+  );
+  const setIsReferralPopupResultOpen = useContextSelector(
+    AppContext,
+    state => state.setIsReferralPopupResultOpen,
+  );
+
   const initialValues: FormFields = {
     referralCode: "",
   };
@@ -52,10 +79,28 @@ export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
     return "";
   }, [accountInfo]);
 
+  const isDisabled = useMemo(() => {
+    if (isReferralCodeLoading) {
+      return true;
+    }
+
+    if (!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [isLoaded, isReferralCodeLoading]);
+
   async function sendForm(values: FormFields) {
-    if (!setAccountInfo) {
+    if (
+      !setAccountInfo ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode
+    ) {
       return;
     }
+
+    setIsLoaded(false);
 
     if (values.referralCode === "") {
       const { data: userInfo } = await accountService.getAccountUserInfo();
@@ -69,8 +114,8 @@ export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
     }
 
     try {
-      await accountService.putInvestor({
-        referralCode: values.referralCode,
+      await accountService.postAddReferral({
+        code: values.referralCode,
       });
 
       const { data: userInfo } = await accountService.getAccountUserInfo();
@@ -79,10 +124,88 @@ export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
         connected: true,
         ...userInfo,
       });
-    } catch (err: any) {
-      LoggerService.error("Data fetching error", err);
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+      formik.resetForm();
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Data fetching error", error);
+    } finally {
+      setIsLoaded(true);
+      setLocalReferralCode(null);
     }
   }
+
+  const addReferralCode = async () => {
+    if (
+      !localReferralCode ||
+      !setIsReferralCodeLoading ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode ||
+      !setAccountInfo
+    ) {
+      return;
+    }
+
+    try {
+      await accountService.postAddReferral({
+        code: localReferralCode,
+      });
+
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Error during adding referral code", error);
+    } finally {
+      setIsReferralCodeLoading(false);
+      setLocalReferralCode(null);
+    }
+  };
+
+  useEffect(() => {
+    if (localReferralCode) {
+      addReferralCode();
+    }
+  }, [localReferralCode]);
 
   return (
     <>
@@ -152,7 +275,13 @@ export const ReferralCodeStep = ({ accountInfo, setAccountInfo }: Props) => {
           />
         </Box>
 
-        <Button className={st.butt} type="submit" style="colorfull">
+        <Button
+          className={st.butt}
+          type="submit"
+          style="colorfull"
+          loading={!isLoaded || isReferralCodeLoading}
+          disabled={isDisabled}
+        >
           <div>
             <Trans>Continue</Trans>
           </div>

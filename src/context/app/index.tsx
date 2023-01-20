@@ -31,10 +31,11 @@ export interface IAppContext {
   isSocialAuthLoaded: boolean;
   isRestrictionForCreationPopupOpen: IRestrictionForCreation | null;
   isInviteReferralsPopupOpen: boolean;
-  localReferralCode: string;
+  localReferralCode: string | null;
   isAccountMenuOpen: boolean;
   accountPageActiveTab: TAccountTabs;
   isReferralPopupResultOpen: IReferralPopupResult | null;
+  isReferralCodeLoading: boolean;
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
@@ -53,7 +54,7 @@ export interface IAppContext {
     React.SetStateAction<IRestrictionForCreation | null>
   >;
   setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
-  setLocalReferralCode: React.Dispatch<React.SetStateAction<string>>;
+  setLocalReferralCode: React.Dispatch<React.SetStateAction<string | null>>;
   setIsAccountMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   setAccountPageActiveTab: React.Dispatch<
     React.SetStateAction<"Main Activity" | "Settings">
@@ -61,6 +62,7 @@ export interface IAppContext {
   setIsReferralPopupResultOpen: React.Dispatch<
     React.SetStateAction<IReferralPopupResult | null>
   >;
+  setIsReferralCodeLoading: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -81,15 +83,18 @@ export const AppProvider = ({ children }: any) => {
   ] = useState<IRestrictionForCreation | null>(null);
   const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] =
     useState<boolean>(false);
+  const [isReferralCodeLoading, setIsReferralCodeLoading] =
+    useState<boolean>(false);
   const [isReferralPopupResultOpen, setIsReferralPopupResultOpen] =
     useState<IReferralPopupResult | null>(null);
-  const [localReferralCode, setLocalReferralCode] = useState<string>("");
+  const [localReferralCode, setLocalReferralCode] = useState<string | null>(
+    null,
+  );
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
     wallet: null,
     username: "",
-    newInvestor: false,
     connectedAccounts: {
       discord: null,
       telegram: null,
@@ -278,7 +283,6 @@ export const AppProvider = ({ children }: any) => {
       connected: false,
       wallet: null,
       username: "",
-      newInvestor: false,
       connectedAccounts: {
         discord: null,
         telegram: null,
@@ -334,6 +338,7 @@ export const AppProvider = ({ children }: any) => {
     isAccountMenuOpen,
     accountPageActiveTab,
     isReferralPopupResultOpen,
+    isReferralCodeLoading,
 
     setIsBunnerClosed,
     setIsWalletPopupOpen,
@@ -351,6 +356,7 @@ export const AppProvider = ({ children }: any) => {
     setIsAccountMenuOpen,
     setAccountPageActiveTab,
     setIsReferralPopupResultOpen,
+    setIsReferralCodeLoading,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

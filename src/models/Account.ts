@@ -18,7 +18,7 @@ export interface TSocialDataType {
 export interface IAccount {
   connected: boolean;
   image?: string;
-  newInvestor: boolean;
+  isAbilityToBeReferrer?: boolean;
   wallet: string | null;
   username: string;
   connectedAccounts: {
