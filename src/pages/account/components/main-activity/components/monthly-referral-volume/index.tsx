@@ -17,7 +17,9 @@ export const MonthlyReferralVolume = () => {
     AppContext,
     state => state.accountInfo,
   );
-  const [activeFilter, setActiveFilter] = useState<string>("Top 5 groups");
+  const [activeFilter, setActiveFilter] = useState<
+    "Top 5 groups" | "All groups"
+  >("All groups");
 
   const monthlyReferralVolume = useMemo(() => {
     if (
@@ -140,7 +142,7 @@ export const MonthlyReferralVolume = () => {
 
       {referralsByRanks && Object.keys(referralsByRanks).length > 0 && (
         <Box className={st.cont}>
-          {Object.keys(referralsByRanks).length > 5 && (
+          {/* {Object.keys(referralsByRanks).length > 5 && (
             <Box className={st.filter} mb={2}>
               <button
                 className={classnames(
@@ -166,7 +168,7 @@ export const MonthlyReferralVolume = () => {
                 <Trans>All</Trans>
               </button>
             </Box>
-          )}
+          )} */}
 
           {referralsByRanks.map(item => (
             <Progress

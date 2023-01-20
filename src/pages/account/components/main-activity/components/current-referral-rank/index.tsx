@@ -6,8 +6,8 @@ import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
-import { ITableColumn, ReferralRanksRule } from "@models";
-import { ShowMore, Table, CountDown, InviteReferralButton } from "@components";
+import { ReferralRanksRule } from "@models";
+import { CountDown, InviteReferralButton } from "@components";
 
 import { Profit } from "./components/profit";
 
@@ -75,32 +75,32 @@ export const CurrentReferralRank = () => {
     return 0;
   }, [referralRankReachedVolume, nextRank]);
 
-  const columns: ITableColumn<ReferralRanksRule>[] = [
-    {
-      header: "Level",
-      render: ({ name }: ReferralRanksRule) => (
-        <p className="table-content">{name}</p>
-      ),
-      width: "20%",
-      align: "center",
-    },
-    {
-      header: "Group Income",
-      render: ({ tokensFrom }: ReferralRanksRule) => (
-        <p className="table-content">{tokensFrom}AL</p>
-      ),
-      width: "60%",
-      align: "center",
-    },
-    {
-      header: "Your Max. Percent",
-      render: ({ profit }: ReferralRanksRule) => (
-        <p className="table-content">{profit}%</p>
-      ),
-      width: "20%",
-      align: "center",
-    },
-  ];
+  // const columns: ITableColumn<ReferralRanksRule>[] = [
+  //   {
+  //     header: "Level",
+  //     render: ({ name }: ReferralRanksRule) => (
+  //       <p className="table-content">{name}</p>
+  //     ),
+  //     width: "20%",
+  //     align: "center",
+  //   },
+  //   {
+  //     header: "Group Income",
+  //     render: ({ tokensFrom }: ReferralRanksRule) => (
+  //       <p className="table-content">{tokensFrom}AL</p>
+  //     ),
+  //     width: "60%",
+  //     align: "center",
+  //   },
+  //   {
+  //     header: "Your Max. Percent",
+  //     render: ({ profit }: ReferralRanksRule) => (
+  //       <p className="table-content">{profit}%</p>
+  //     ),
+  //     width: "20%",
+  //     align: "center",
+  //   },
+  // ];
 
   return (
     <section className={st.content}>
@@ -177,7 +177,7 @@ export const CurrentReferralRank = () => {
         </Box>
       </Box>
 
-      <Box mb={2}>
+      <Box>
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
             <Trans>
@@ -187,7 +187,7 @@ export const CurrentReferralRank = () => {
         </InviteReferralButton>
       </Box>
 
-      <ShowMore>
+      {/* <ShowMore>
         <Box>
           <Box
             component="p"
@@ -206,7 +206,7 @@ export const CurrentReferralRank = () => {
             type="third"
           />
         </Box>
-      </ShowMore>
+      </ShowMore> */}
     </section>
   );
 };
