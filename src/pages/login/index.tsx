@@ -5,15 +5,13 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 
+import { AuthCodeStep, AuthConfirmStep, LimitMessage } from "@components";
 import { AppContext } from "@context";
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { LoggerService, HelperService } from "@services";
 import { accountService, authService } from "@api";
 
 import { InitStep } from "./components/init-step";
-import { CodeStep } from "./components/code-step";
-import { ConfirmStep } from "./components/confirm-step";
-import { LimitMessage } from "./components/limit-message";
 
 import st from "./login.module.css";
 
@@ -21,9 +19,9 @@ export const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const [currentStep, setCurrentStep] = useState<"login" | "code" | "confirm">(
-    "login",
-  );
+  const [currentStep, setCurrentStep] = useState<
+    "login" | "sign-up" | "referral-code" | "code" | "confirm"
+  >("login");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [isReqError, setIsReqError] = useState<boolean>(false);
@@ -150,7 +148,7 @@ export const Login = () => {
         )}
 
         {!isReqError && currentStep === "code" && (
-          <CodeStep
+          <AuthCodeStep
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}
             setCurrentStep={setCurrentStep}
@@ -159,7 +157,7 @@ export const Login = () => {
         )}
 
         {!isReqError && currentStep === "confirm" && (
-          <ConfirmStep
+          <AuthConfirmStep
             currentDate={currentDate}
             userPhoneNumber={userPhoneNumber}
             setIsReqError={setIsReqError}

@@ -23,12 +23,14 @@ type Props = {
   userPhoneNumber: number | null;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentStep: React.Dispatch<
-    React.SetStateAction<"login" | "code" | "confirm">
+    React.SetStateAction<
+      "login" | "sign-up" | "referral-code" | "code" | "confirm"
+    >
   >;
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
-export const ConfirmStep = ({
+export const AuthConfirmStep = ({
   currentDate,
   userPhoneNumber,
   setIsReqError,

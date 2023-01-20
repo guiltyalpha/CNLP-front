@@ -138,8 +138,8 @@ msgstr "Cuentas de actividad"
 msgid "Add Code"
 msgstr "Agregar código"
 
-#: src/components/account-sidebar/index.tsx:185
-#: src/pages/account/components/account-bar/index.tsx:176
+#: src/components/account-sidebar/index.tsx:183
+#: src/pages/account/components/account-bar/index.tsx:175
 msgid "Add new referrals"
 msgstr "Agregar nuevas referencias"
 
@@ -156,8 +156,8 @@ msgid "Agree"
 msgstr "De acuerdo"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:166
-msgid "All"
-msgstr "Todas"
+#~ msgid "All"
+#~ msgstr "Todas"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:57
 msgid "All projects"
@@ -255,14 +255,14 @@ msgid "AlphaQuest allows anyone to start their journey in crypto from scratch an
 msgstr "AlphaQuest permite que cualquier persona comience su viaje en criptografía desde cero y continúe con la confianza de Alpha."
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
-msgid "AlphaReferrals rules"
-msgstr "Reglas de AlphaReferrals"
+#~ msgid "AlphaReferrals rules"
+#~ msgstr "Reglas de AlphaReferrals"
 
-#: src/components/account-sidebar/index.tsx:98
+#: src/components/account-sidebar/index.tsx:96
 msgid "AlphaStore"
 msgstr "alfatienda"
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:225
+#: src/pages/sign-up/components/sign-up-step/index.tsx:102
 msgid "Already have an account?"
 msgstr "¿Ya tienes una cuenta?"
 
@@ -298,8 +298,8 @@ msgstr "Asignación disponible:"
 msgid "Available now:"
 msgstr "Disponible ahora:"
 
-#: src/pages/login/components/code-step/index.tsx:105
-#: src/pages/login/components/confirm-step/index.tsx:281
+#: src/components/auth/code-step/index.tsx:107
+#: src/components/auth/confirm-step/index.tsx:268
 msgid "Back"
 msgstr "atrás"
 
@@ -375,18 +375,17 @@ msgstr "Propósitos de la colección"
 msgid "Complete first task and get reward"
 msgstr "Completa la primera tarea y obtén una recompensa."
 
+#: src/components/auth/confirm-step/index.tsx:240
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:228
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:224
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:232
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:228
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:230
-#: src/pages/login/components/confirm-step/index.tsx:253
 msgid "Confirm"
 msgstr "Confirmar"
 
-#: src/components/account-sidebar/components/wallet/index.tsx:124
 #: src/components/header/components/wallet/index.tsx:174
-#: src/pages/account/components/account-bar/components/wallet/index.tsx:124
+#: src/components/wallet-button/index.tsx:179
 msgid "Connect Wallet"
 msgstr "Conectar billetera"
 
@@ -398,8 +397,8 @@ msgstr "Conectar billetera"
 msgid "Contact Details"
 msgstr "Detalles de contacto"
 
-#: src/components/account-sidebar/index.tsx:135
-#: src/pages/account/components/account-bar/index.tsx:153
+#: src/components/account-sidebar/index.tsx:133
+#: src/pages/account/components/account-bar/index.tsx:152
 msgid "Contact Support"
 msgstr "Soporte de contacto"
 
@@ -454,8 +453,7 @@ msgstr "Deshabilitar la autenticación de dos factores"
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: src/components/account-sidebar/components/wallet/index.tsx:99
-#: src/pages/account/components/account-bar/components/wallet/index.tsx:99
+#: src/components/wallet-button/index.tsx:154
 msgid "Disconnect Wallet"
 msgstr "Desconectar billetera"
 
@@ -586,7 +584,7 @@ msgstr "De vez en cuando podemos comunicarnos con usted en relación con la gest
 #~ msgid "Get access to the $ALPHAG token sale!"
 #~ msgstr "Get access to the $ALPHAG token sale!"
 
-#: src/components/sidebar/index.tsx:102
+#: src/components/sidebar/index.tsx:106
 #: src/pages/home/components/apply-section/index.tsx:46
 #: src/pages/home/components/launch-blockchain-section/index.tsx:47
 msgid "Get in Touch"
@@ -600,7 +598,7 @@ msgstr "Se ha alcanzado el objetivo de preventa"
 msgid "Guaranteed & lottery-free allocations for real users"
 msgstr "garantizado"
 
-#: src/components/sidebar/index.tsx:91
+#: src/components/sidebar/index.tsx:95
 #: src/pages/home/components/apply-section/index.tsx:22
 msgid "Have a great project?"
 msgstr "¿Tienes un gran proyecto?"
@@ -661,7 +659,7 @@ msgstr "Invitar referencias"
 msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
 msgstr "JURISDICCIONES. Las personas ubicadas o residentes en los Estados Unidos, Corea del Norte, Irán, Venezuela o cualquier otra jurisdicción en la que esté prohibido el uso del Servicio (las &quot;Jurisdicciones Prohibidas&quot;) no pueden hacer uso del Servicio. Para evitar dudas, las restricciones anteriores sobre el Servicio desde Jurisdicciones Prohibidas se aplican por igual a los residentes y ciudadanos de otras naciones mientras se encuentren en una Jurisdicción Prohibida. Cualquier intento de eludir las restricciones de uso por parte de cualquier persona ubicada en una Jurisdicción Prohibida o Jurisdicción Restringida constituye un incumplimiento de este Acuerdo. Un intento de elusión incluye, pero no se limita a, manipular la información utilizada por AlphaGuilty para identificar su ubicación y proporcionar a AlphaGuilty información falsa o engañosa con respecto a su ubicación o lugar de residencia."
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:170
+#: src/pages/sign-up/components/sign-up-step/index.tsx:47
 msgid "Join AlphaLoyalty"
 msgstr "Únase a AlphaLoyalty"
 
@@ -707,13 +705,13 @@ msgstr "Gustos:"
 msgid "Location data"
 msgstr "Datos de localización"
 
-#: src/components/account-sidebar/index.tsx:158
-#: src/pages/account/components/account-bar/index.tsx:137
+#: src/components/account-sidebar/index.tsx:156
+#: src/pages/account/components/account-bar/index.tsx:136
 msgid "Log Out"
 msgstr "Cerrar sesión"
 
-#: src/components/account/index.tsx:102
-#: src/pages/sign-up/components/sign-up-step/index.tsx:227
+#: src/components/account/index.tsx:109
+#: src/pages/sign-up/components/sign-up-step/index.tsx:104
 msgid "Login"
 msgstr "Acceso"
 
@@ -721,8 +719,8 @@ msgstr "Acceso"
 msgid "Login with"
 msgstr "Inicia con"
 
-#: src/components/account-sidebar/index.tsx:80
-#: src/pages/account/components/account-bar/index.tsx:83
+#: src/components/account-sidebar/index.tsx:78
+#: src/pages/account/components/account-bar/index.tsx:82
 msgid "Main Activity"
 msgstr "Actividad principal"
 
@@ -750,7 +748,7 @@ msgstr "Conoce el lanzador multicadena P4A"
 msgid "Min/Max allocation:"
 msgstr "Asignación mínima/máxima:"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:100
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:102
 msgid "Monthly Referral Volume"
 msgstr "Volumen de referencia mensual"
 
@@ -862,13 +860,13 @@ msgstr "Complete la configuración de la cuenta en el"
 msgid "Please complete the social tasks below. They're provide increased chances of getting whitelisted."
 msgstr "Complete las tareas sociales a continuación. Proporcionan mayores posibilidades de ser incluidos en la lista blanca."
 
+#: src/components/auth/limit-message/index.tsx:16
 #: src/pages/account/components/settings/components/limit-message/index.tsx:16
-#: src/pages/login/components/limit-message/index.tsx:16
 msgid "Please enter your authentication code"
 msgstr "Por favor ingrese su código de autenticación"
 
+#: src/components/auth/limit-message/index.tsx:28
 #: src/pages/account/components/settings/components/limit-message/index.tsx:28
-#: src/pages/login/components/limit-message/index.tsx:28
 msgid "Please try again in 24 hours"
 msgstr "Vuelva a intentarlo en 24 horas"
 
@@ -930,7 +928,7 @@ msgstr "Ingresos de referencia por mes"
 msgid "Referral code"
 msgstr "Código de referencia"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:112
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
 msgid "Referrals"
 msgstr "Referencias"
 
@@ -942,12 +940,12 @@ msgstr "Independientemente de los esfuerzos de AlphaGuilty, AlphaGuilty no garan
 msgid "Remember to always log out of your account when you have completed your time on the website. This is particularly important if you share a computer with another person. You are responsible for the security of and access to your own computer, mobile device or any other handset used to access the website."
 msgstr "Recuerde siempre cerrar sesión en su cuenta cuando haya completado su tiempo en el sitio web. Esto es particularmente importante si comparte una computadora con otra persona. Usted es responsable de la seguridad y el acceso a su propia computadora, dispositivo móvil o cualquier otro teléfono utilizado para acceder al sitio web."
 
+#: src/components/auth/confirm-step/index.tsx:257
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:245
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:241
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:249
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:245
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:247
-#: src/pages/login/components/confirm-step/index.tsx:270
 msgid "Resend SMS code"
 msgstr "Reenviar código SMS"
 
@@ -964,8 +962,8 @@ msgstr "Restricción para la conexión"
 msgid "Retweets:"
 msgstr "Retuits:"
 
-#: src/pages/login/components/code-step/index.tsx:76
-#: src/pages/login/components/confirm-step/index.tsx:183
+#: src/components/auth/code-step/index.tsx:78
+#: src/components/auth/confirm-step/index.tsx:170
 msgid "SMS will send to number ending in"
 msgstr "SMS se enviará al número que termina en"
 
@@ -1007,7 +1005,7 @@ msgstr "Seguridad de la información personal"
 msgid "Send"
 msgstr "Enviar"
 
-#: src/pages/login/components/code-step/index.tsx:89
+#: src/components/auth/code-step/index.tsx:91
 msgid "Send Code"
 msgstr "Enviar código"
 
@@ -1022,8 +1020,8 @@ msgstr "Enviar respuesta"
 msgid "Send code to your current phone number"
 msgstr "Enviar código a su número de teléfono actual"
 
-#: src/components/account-sidebar/index.tsx:118
-#: src/pages/account/components/account-bar/index.tsx:121
+#: src/components/account-sidebar/index.tsx:116
+#: src/pages/account/components/account-bar/index.tsx:120
 msgid "Settings"
 msgstr "Ajustes"
 
@@ -1039,7 +1037,7 @@ msgstr "Mostrar resultados"
 msgid "Show more"
 msgstr "Mostrar más"
 
-#: src/components/account/index.tsx:123
+#: src/components/account/index.tsx:130
 msgid "Sign Up"
 msgstr "Inscribirse"
 
@@ -1097,12 +1095,12 @@ msgstr "El Servicio no es para uso de (i) menores de edad y personas menores de 
 msgid "The best projects will be shown here"
 msgstr "Los mejores proyectos se mostrarán aquí."
 
+#: src/components/auth/confirm-step/index.tsx:176
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:164
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:160
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:168
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:164
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:166
-#: src/pages/login/components/confirm-step/index.tsx:189
 msgid "The code is active during"
 msgstr "El código está activo durante"
 
@@ -1123,8 +1121,8 @@ msgid "Therefore, and at the sole behest of fundraising entities and/or competen
 msgstr "Por lo tanto, y a instancia exclusiva de las entidades recaudadoras de fondos y/o de las autoridades reguladoras competentes:"
 
 #: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:49
-msgid "These account is use for login, they may differ from activity accounts"
-msgstr "Esta cuenta se usa para iniciar sesión, pueden diferir de las cuentas de actividad"
+#~ msgid "These account is use for login, they may differ from activity accounts"
+#~ msgstr "Esta cuenta se usa para iniciar sesión, pueden diferir de las cuentas de actividad"
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:184
 msgid "These accounts are used for AlphaQuest tasks and other activities"
@@ -1146,11 +1144,15 @@ msgstr "Esta Política de privacidad describe cómo"
 msgid "This Privacy Policy will not apply to websites which are linked to the website and over which"
 msgstr "Esta Política de privacidad no se aplicará a los sitios web que están vinculados al sitio web y sobre los cuales"
 
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:49
+msgid "This account is used for login, it may differ from activity accounts"
+msgstr ""
+
 #: src/pages/terms-and-condition/index.tsx:46
 msgid "This end user agreement (the \"Agreement\") should be read by you (the \"User\" or \"you\") in its entirety prior to your use of AlphaGuilty's service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as \"AlphaGuilty\", \"us\" or \"we\") which owns and operates the website on the Internet and the Service at"
 msgstr "Este acuerdo de usuario final (el &quot;Acuerdo&quot;) debe ser leído por usted (el &quot;Usuario&quot; o &quot;usted&quot;) en su totalidad antes de usar el servicio o los productos de AlphaGuilty. Tenga en cuenta que este Acuerdo constituye un acuerdo legalmente vinculante entre usted y AlphaGuilty (en adelante, &quot;AlphaGuilty&quot;, &quot;nosotros&quot; o &quot;nosotros&quot;) que posee y opera el sitio web en Internet y el Servicio en"
 
-#: src/pages/login/components/limit-message/index.tsx:43
+#: src/components/auth/limit-message/index.tsx:43
 msgid "To Home Page"
 msgstr "A la página de inicio"
 
@@ -1162,7 +1164,7 @@ msgstr "Para cumplir con las obligaciones legales y estatutarias de alphaguilty.
 msgid "To create aggregate data about Users through demographic profiling, statistical analysis of the database to provide to potential and existing AlphaGuilty holders, and to allow for more efficient operation of alphaguilty.io’s business."
 msgstr "Para crear datos agregados sobre los Usuarios a través de perfiles demográficos, análisis estadísticos de la base de datos para proporcionar a los titulares de AlphaGuilty existentes y potenciales, y para permitir una operación más eficiente del negocio de alphaguilty.io."
 
-#: src/pages/sign-up/components/sign-up-step/index.tsx:178
+#: src/pages/sign-up/components/sign-up-step/index.tsx:55
 msgid "To create an account, select the registration method"
 msgstr "Para crear una cuenta, seleccione el método de registro"
 
@@ -1203,16 +1205,16 @@ msgid "Top 3 projects"
 msgstr "Los 3 mejores proyectos"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:155
-msgid "Top 5"
-msgstr "5 mejores"
+#~ msgid "Top 5"
+#~ msgstr "5 mejores"
 
 #: src/pages/dashboard/components/allocations/index.tsx:142
 msgid "Try again"
 msgstr "Intentar otra vez"
 
+#: src/components/auth/code-step/index.tsx:70
+#: src/components/auth/confirm-step/index.tsx:166
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:23
-#: src/pages/login/components/code-step/index.tsx:68
-#: src/pages/login/components/confirm-step/index.tsx:179
 msgid "Two-Factor Authentication"
 msgstr "Autenticación de dos factores"
 
@@ -1328,12 +1330,12 @@ msgstr "Lo hiciste"
 #~ msgid "You did 96 Tasks in 40 Projects"
 #~ msgstr "You did 96 Tasks in 40 Projects"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:116
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:118
 msgid "You get max"
 msgstr "obtienes el máximo"
 
+#: src/components/auth/limit-message/index.tsx:20
 #: src/pages/account/components/settings/components/limit-message/index.tsx:20
-#: src/pages/login/components/limit-message/index.tsx:20
 msgid "You have reached login attempt limit."
 msgstr "Ha alcanzado el límite de intentos de inicio de sesión."
 
@@ -1506,7 +1508,7 @@ msgstr "puede revisar, cambiar y actualizar esta Política de privacidad para re
 #~ msgid "of AL tokens from your monthly group volume"
 #~ msgstr "of AL tokens from your monthly group volume"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:135
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:137
 msgid "on"
 msgstr "en"
 
@@ -1522,7 +1524,7 @@ msgstr "política de privacidad"
 msgid "products or services or about promotional activities which"
 msgstr "productos o servicios o sobre actividades promocionales que"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:136
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:138
 msgid "ranks, invite new and increase your income"
 msgstr "clasifica, invita a nuevos y aumenta tus ingresos"
 
@@ -1530,7 +1532,7 @@ msgstr "clasifica, invita a nuevos y aumenta tus ingresos"
 msgid "receives your transmission,"
 msgstr "recibe tu transmisión,"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:133
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:135
 msgid "referrals"
 msgstr "referencias"
 
@@ -1554,7 +1556,7 @@ msgstr "existe el riesgo de perder la criptomoneda"
 msgid "to check the ability to claim"
 msgstr "para comprobar la capacidad de reclamar"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:118
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:120
 msgid "tokens from your monthly group volume"
 msgstr "tokens de su volumen de grupo mensual"
 
@@ -1629,4 +1631,3 @@ msgstr "su uso del Servicio es bajo su única opción, discreción y riesgo;"
 #: src/components/footer/index.tsx:32
 msgid "© 2022 AlphaGuilty."
 msgstr "© 2022 Alfa Culpable."
-
