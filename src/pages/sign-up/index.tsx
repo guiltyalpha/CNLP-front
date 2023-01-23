@@ -174,7 +174,7 @@ export const SignUp = () => {
   return (
     <div className="background-other">
       <Helmet>
-        <title>Login</title>
+        <title>Sign-up</title>
       </Helmet>
 
       <Box className={classnames(st.container)} mt={5} mb={5}>

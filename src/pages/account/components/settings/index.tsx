@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Box } from "@mui/material";
+import { isMobile } from "react-device-detect";
 
 import { TSettingsTabs } from "@models";
 import { Tabs } from "@components";
@@ -19,7 +20,7 @@ export const Settings = () => {
     {
       id: 1,
       tab: "Personal info",
-      title: "Personal info",
+      title: isMobile ? "Info" : "Personal info",
     },
     {
       id: 2,

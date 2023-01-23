@@ -11,19 +11,11 @@
 @media (min-width: 768px) {
   .container {
     padding: 0 24px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .container {
     display: grid;
     grid-template-areas:
-      "header header"
-      "blocks sticky";
+      "header"
+      "blocks";
     column-gap: 30px;
-    grid-template-columns: 2fr 1fr;
-    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
-    grid-template-rows: auto 1fr;
   }
 
   .header {
@@ -35,18 +27,24 @@
     display: flex;
     gap: 12px;
   }
+}
 
+@media (min-width: 1280px) {
   .sticky {
     display: block;
     grid-area: sticky;
   }
-}
 
-@media (min-width: 1280px) {
   .container {
     max-width: 1180px;
     margin-right: auto;
     margin-left: auto;
+    grid-template-areas:
+      "header header"
+      "blocks sticky";
+    grid-template-columns: 2fr 1fr;
+    /* stylelint-disable-next-line declaration-block-no-redundant-longhand-properties */
+    grid-template-rows: auto 1fr;
   }
 }
 

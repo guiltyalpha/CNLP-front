@@ -39,7 +39,7 @@ export const SignUpStep = ({ handleAuth }: Props) => {
       <Box
         className={classnames(
           st.header,
-          "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
+          "c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color",
         )}
         component="h3"
         mb={{ xs: 1 }}
@@ -50,7 +50,7 @@ export const SignUpStep = ({ handleAuth }: Props) => {
       <Box
         className={classnames(st.header, "c-font-20-24 c-fw-500 c-font-color")}
         component="p"
-        mb={{ xs: 2, md: 3 }}
+        mb={{ xs: 3 }}
       >
         <Trans>To create an account, select the registration method</Trans>
       </Box>

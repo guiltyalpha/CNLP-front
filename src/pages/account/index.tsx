@@ -88,7 +88,7 @@ export const Account = () => {
             <Box
               className={classnames(
                 st.header,
-                "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
+                "c-font-32-38 c-fw-500 c-font-color",
               )}
               component="h3"
               mb={{ xs: 2, md: 3 }}

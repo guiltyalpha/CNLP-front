@@ -12,7 +12,6 @@
 }
 
 .butt {
-  min-width: 146px !important;
   padding: 13px !important;
   display: flex;
   justify-content: center;
@@ -38,10 +37,25 @@
 
 .soc {
   flex: 1;
+  max-width: 328px;
   padding: 11px;
   display: flex;
   justify-content: center;
   align-items: center;
   border: 1px solid rgb(255 255 255 / 10%);
   border-radius: 10px;
+}
+
+.disconnect {
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .disconnect {
+    display: block;
+  }
+
+  .butt {
+    min-width: 146px !important;
+  }
 }

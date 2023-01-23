@@ -33,7 +33,7 @@ export const InitStep = ({ handleAuth }: Props) => {
   return (
     <>
       <Box
-        className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+        className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
         mb={{ xs: 1 }}
       >
@@ -43,7 +43,7 @@ export const InitStep = ({ handleAuth }: Props) => {
       <Box
         className="c-font-20-24 c-fw-500 c-font-color"
         component="p"
-        mb={{ xs: 2, md: 3 }}
+        mb={{ xs: 3 }}
       >
         <Trans>Login with</Trans>
       </Box>

@@ -9,7 +9,7 @@ export const LimitMessage = () => {
   return (
     <>
       <Box
-        className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+        className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
         mb={{ xs: 1 }}
       >

@@ -229,7 +229,10 @@ export const Accounts = () => {
                 <Icon name="menu-close" size="20" />
 
                 <Box
-                  className="c-font-16-20 c-fw-500 c-font-color"
+                  className={classnames(
+                    st.disconnect,
+                    "c-font-16-20 c-fw-500 c-font-color",
+                  )}
                   component="p"
                   ml={1.25}
                 >
@@ -283,7 +286,10 @@ export const Accounts = () => {
                 <Icon name="menu-close" size="20" />
 
                 <Box
-                  className="c-font-16-20 c-fw-500 c-font-color"
+                  className={classnames(
+                    st.disconnect,
+                    "c-font-16-20 c-fw-500 c-font-color",
+                  )}
                   component="p"
                   ml={1.25}
                 >
@@ -336,7 +342,10 @@ export const Accounts = () => {
               <Icon name="menu-close" size="20" />
 
               <Box
-                className="c-font-16-20 c-fw-500 c-font-color"
+                className={classnames(
+                  st.disconnect,
+                  "c-font-16-20 c-fw-500 c-font-color",
+                )}
                 component="p"
                 ml={1.25}
               >

@@ -168,7 +168,7 @@ export const AuthConfirmStep = ({
   return (
     <>
       <Box
-        className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+        className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
         component="h3"
         mb={{ xs: 1 }}
       >
@@ -185,27 +185,27 @@ export const AuthConfirmStep = ({
       <Box className={st["pre-head"]} mb={3}>
         <Box component="p" className="c-font-20-24 c-font-color" mr={1}>
           <Trans>The code is active during</Trans>
-        </Box>
 
-        {endTime && (
-          <p className="c-font-20-24 c-fw-500 c-font-color">
-            <Countdown
-              date={endTime}
-              renderer={({ formatted }: any) => {
-                return (
-                  <span>
-                    {formatted.minutes}m : {formatted.seconds}s
-                  </span>
-                );
-              }}
-              zeroPadTime={2}
-              zeroPadDays={2}
-              onComplete={() => {
-                setIsResendDisabled(false);
-              }}
-            />
-          </p>
-        )}
+          {endTime && (
+            <Box component="span" ml={1}>
+              <Countdown
+                date={endTime}
+                renderer={({ formatted }: any) => {
+                  return (
+                    <span>
+                      {formatted.minutes}m : {formatted.seconds}s
+                    </span>
+                  );
+                }}
+                zeroPadTime={2}
+                zeroPadDays={2}
+                onComplete={() => {
+                  setIsResendDisabled(false);
+                }}
+              />
+            </Box>
+          )}
+        </Box>
       </Box>
 
       <Box
