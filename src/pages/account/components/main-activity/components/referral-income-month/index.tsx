@@ -60,7 +60,7 @@ export const ReferralIncome = () => {
             "c-font-grad c-font-32-36 c-inline-block",
           )}
         >
-          {avarageByMounth}AL{" "}
+          {avarageByMounth}AQ{" "}
           <Box component="span" className="c-font-12-16" ml={0.5}>
             <Trans>average/month</Trans>
           </Box>
@@ -77,7 +77,7 @@ export const ReferralIncome = () => {
           xDataKey="name"
           yDataKey="value"
           height={136}
-          label="AL"
+          label="AQ"
           xTickLine={false}
           yTickLine={false}
           mirrorY={false}

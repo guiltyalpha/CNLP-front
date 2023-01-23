@@ -87,7 +87,7 @@ export const CurrentReferralRank = () => {
   //   {
   //     header: "Group Income",
   //     render: ({ tokensFrom }: ReferralRanksRule) => (
-  //       <p className="table-content">{tokensFrom}AL</p>
+  //       <p className="table-content">{tokensFrom}AQ</p>
   //     ),
   //     width: "60%",
   //     align: "center",
@@ -139,7 +139,7 @@ export const CurrentReferralRank = () => {
             <div className={st["info-decor"]} />
 
             <p className="c-font-12-16 c-font-color c-nowrap c-text-right">
-              {referralRankReachedVolume}AL
+              {referralRankReachedVolume}AQ
             </p>
           </Box>
         </Box>
@@ -159,7 +159,7 @@ export const CurrentReferralRank = () => {
           <div className={st["progress-footer"]}>
             {currentRank && currentRank.name && (
               <p className="c-font-12-16 c-font-color-2">
-                {currentRank.tokensFrom}AL - <Trans>Rank</Trans>{" "}
+                {currentRank.tokensFrom}AQ - <Trans>Rank</Trans>{" "}
                 {currentRank.name}
               </p>
             )}
@@ -170,7 +170,7 @@ export const CurrentReferralRank = () => {
                 className="c-font-12-16 c-font-color-2"
                 ml="auto"
               >
-                {nextRank.tokensFrom}AL - <Trans>Rank</Trans> {nextRank.name}
+                {nextRank.tokensFrom}AQ - <Trans>Rank</Trans> {nextRank.name}
               </Box>
             )}
           </div>
@@ -181,7 +181,7 @@ export const CurrentReferralRank = () => {
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
             <Trans>
-              You need {nextRank?.tokensFrom}AL to get the next referral level
+              You need {nextRank?.tokensFrom}AQ to get the next referral level
             </Trans>
           </Box>
         </InviteReferralButton>

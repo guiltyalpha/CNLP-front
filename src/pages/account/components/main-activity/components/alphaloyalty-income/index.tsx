@@ -60,7 +60,7 @@ export const AlphaLoyaltyIncome = () => {
 
       <Box className={st.cont}>
         <p className="c-font-grad c-font-32-36 c-inline-block">
-          {alphaLoyalty}AL
+          {alphaLoyalty}AQ
         </p>
 
         {totalProjects === 0 ? (
@@ -103,7 +103,7 @@ export const AlphaLoyaltyIncome = () => {
                   <div className={st["info-decor"]} />
 
                   <p className="c-font-12-16 c-font-color c-nowrap c-text-right">
-                    {project.amount}AL
+                    {project.amount}AQ
                   </p>
                 </Box>
               ))}

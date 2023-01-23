@@ -143,7 +143,7 @@ export const Gauge = ({
           {currentLevel?.name}, {currentLevel?.number} level
         </p>
         <p className="c-font-grad c-font-32-36 c-inline-block">
-          {totalTokens}AL
+          {totalTokens}AQ
         </p>
       </div>
 
@@ -212,7 +212,7 @@ export const Gauge = ({
         {currentLevel && (
           <div className={st.item}>
             <p className="c-font-12-16 c-font-color">
-              {currentLevel.tokensFrom}AL
+              {currentLevel.tokensFrom}AQ
             </p>
             <p className="c-font-12-16 c-font-color-2">{currentLevel.name}</p>
           </div>
@@ -221,7 +221,7 @@ export const Gauge = ({
         {nextLevel && (
           <div className={st.item}>
             <p className="c-font-12-16 c-font-color">
-              {nextLevel.tokensFrom}AL
+              {nextLevel.tokensFrom}AQ
             </p>
             <p className="c-font-12-16 c-font-color-2">{nextLevel.name}</p>
           </div>

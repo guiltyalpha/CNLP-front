@@ -1356,8 +1356,8 @@ msgstr "Bạn có thể chọn giao dịch với chúng tôi trên cơ sở ẩn
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:183
-msgid "You need {0}AL to get the next referral level"
-msgstr "Bạn cần {0}AL để đạt cấp độ giới thiệu tiếp theo"
+msgid "You need {0}AQ to get the next referral level"
+msgstr "Bạn cần {0}AQ để đạt cấp độ giới thiệu tiếp theo"
 
 #: src/pages/sign-up/components/referral-code-step/index.tsx:100
 msgid "You signed up with"
@@ -1505,8 +1505,8 @@ msgid "may review, change and update this Privacy Policy to reflect our current 
 msgstr "có thể xem xét, thay đổi và cập nhật Chính sách quyền riêng tư này để phản ánh các thông lệ và nghĩa vụ hiện tại của chúng tôi. Chúng tôi sẽ công bố Chính sách quyền riêng tư hiện tại trên trang web của chúng tôi tại"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
-#~ msgid "of AL tokens from your monthly group volume"
-#~ msgstr "of AL tokens from your monthly group volume"
+#~ msgid "of AQ tokens from your monthly group volume"
+#~ msgstr "of AQ tokens from your monthly group volume"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:137
 msgid "on"

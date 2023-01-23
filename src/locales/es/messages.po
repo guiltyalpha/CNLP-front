@@ -1356,8 +1356,8 @@ msgstr "Puede optar por tratar con nosotros de forma anónima o usar un seudóni
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:183
-msgid "You need {0}AL to get the next referral level"
-msgstr "Necesitas {0}AL para obtener el siguiente nivel de recomendación"
+msgid "You need {0}AQ to get the next referral level"
+msgstr "Necesitas {0}AQ para obtener el siguiente nivel de recomendación"
 
 #: src/pages/sign-up/components/referral-code-step/index.tsx:100
 msgid "You signed up with"
@@ -1505,8 +1505,8 @@ msgid "may review, change and update this Privacy Policy to reflect our current 
 msgstr "puede revisar, cambiar y actualizar esta Política de privacidad para reflejar nuestras prácticas y obligaciones actuales. Publicaremos nuestra Política de privacidad actual en nuestro sitio web en"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
-#~ msgid "of AL tokens from your monthly group volume"
-#~ msgstr "of AL tokens from your monthly group volume"
+#~ msgid "of AQ tokens from your monthly group volume"
+#~ msgstr "of AQ tokens from your monthly group volume"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:137
 msgid "on"

@@ -116,9 +116,9 @@ export const MonthlyReferralVolume = () => {
 
       <Box component="p" className="c-font-14-20 c-font-color" mb={2}>
         <Trans>You get max</Trans>{" "}
-        <span className="c-font-color-3">{currentProfit}%</span> of AL{" "}
+        <span className="c-font-color-3">{currentProfit}%</span> of AQ{" "}
         <Trans>tokens from your monthly group volume</Trans>{" "}
-        <span className="c-font-color-3">{monthlyGroupVolume}AL</span>
+        <span className="c-font-color-3">{monthlyGroupVolume}AQ</span>
       </Box>
 
       <Box

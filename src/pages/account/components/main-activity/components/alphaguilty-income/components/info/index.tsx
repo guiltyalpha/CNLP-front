@@ -13,7 +13,7 @@ export const Info = ({ title, subtitle, points }: Props) => {
     <section className={st.content}>
       <p className="c-font-12-16 c-font-color">{title}</p>
       <p className="c-font-12-16 c-font-color-3">
-        {subtitle} {HelperService.addNumberSeparator(points)}AL
+        {subtitle} {HelperService.addNumberSeparator(points)}AQ
       </p>
     </section>
   );
