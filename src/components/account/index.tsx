@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { useAccount } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { NavLink, useLocation } from "react-router-dom";
 import { Trans } from "@lingui/macro";
+import { isMobile } from "react-device-detect";
 
 import { HelperService } from "@services";
-import { Image, Icon } from "@components";
+import { Image, Icon, Button } from "@components";
 import { AppContext } from "@context";
 
 import st from "./account.module.css";
@@ -18,14 +18,38 @@ export const Account = () => {
     AppContext,
     state => state.accountInfo,
   );
-  const setIsMenuOpen = useContextSelector(
-    AppContext,
-    state => state.setIsMenuOpen,
-  );
   const isWalletConnected = useContextSelector(
     AppContext,
     state => state.isWalletConnected,
   );
+  const connectWallet = useContextSelector(
+    AppContext,
+    state => state.connectWallet,
+  );
+  const setIsMenuOpen = useContextSelector(
+    AppContext,
+    state => state.setIsMenuOpen,
+  );
+  const setIsWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsWalletPopupOpen,
+  );
+
+  const handleConnect = () => {
+    if (!connectWallet || isWalletConnected) {
+      return;
+    }
+
+    if (isMobile) {
+      connectWallet(null, "WalletConnect");
+
+      return;
+    }
+
+    if (setIsWalletPopupOpen) {
+      setIsWalletPopupOpen({ status: true, chainId: null });
+    }
+  };
 
   const shortAddress = useMemo(() => {
     if (accountInfo?.wallet) {
@@ -47,41 +71,57 @@ export const Account = () => {
   return (
     <>
       {accountInfo?.connected ? (
-        <NavLink
-          onClick={handleClick}
-          to="/account"
-          className={linkData =>
-            classnames(st.button, st["button-connected"], {
-              [st.active]: linkData.isActive,
-            })
-          }
-        >
-          <Box className="c-font-16-20 c-font-color" mr={1.5}>
-            {isWalletConnected && accountInfo?.wallet
-              ? shortAddress
-              : "Connect wallet"}
-          </Box>
+        <div className={classnames(st.buttons)}>
+          <Button
+            className={classnames(
+              st.button,
+              st["button-left"],
+              "c-font-16-20 c-font-color",
+            )}
+            style="ghost"
+            size="small"
+            type="button"
+            onClick={handleConnect}
+          >
+            {isWalletConnected && accountInfo?.wallet ? (
+              shortAddress
+            ) : (
+              <Trans>Connect wallet</Trans>
+            )}
+          </Button>
 
           <div className={st.decor}></div>
 
-          <Box
-            className={classnames({
-              [st.image]: accountInfo.image,
-              [st.svg]: !accountInfo.image,
-            })}
-            ml={1.5}
+          <NavLink
+            onClick={handleClick}
+            to="/account"
+            className={linkData =>
+              classnames(
+                st.button,
+                st["button-right"],
+                st["button-connected"],
+                "c-font-16-20 c-font-color",
+              )
+            }
           >
-            {accountInfo.image ? (
-              <Image
-                src={accountInfo.image}
-                alt={accountInfo.username}
-                size="10"
-              />
-            ) : (
-              <Icon name="account-user" size="24" />
-            )}
-          </Box>
-        </NavLink>
+            <Box
+              className={classnames({
+                [st.image]: accountInfo.image,
+                [st.svg]: !accountInfo.image,
+              })}
+            >
+              {accountInfo.image ? (
+                <Image
+                  src={accountInfo.image}
+                  alt={accountInfo.username}
+                  size="10"
+                />
+              ) : (
+                <Icon name="account-user" size="24" />
+              )}
+            </Box>
+          </NavLink>
+        </div>
       ) : (
         <div
           className={classnames(st.buttons, {

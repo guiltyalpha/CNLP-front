@@ -15,61 +15,50 @@
   height: 20px;
   background-color: rgb(217 217 217 / 10%);
   opacity: 1;
-  transition: opacity .3s;
+  transition: opacity 0.3s;
 }
 
 .button {
   flex: 1;
-  padding: 10px 12px;
-  background-color: transparent;
-  border: none;
+  height: 40px !important;
+  padding: 8px 12px !important;
+  display: flex;
+  align-items: center;
+  background-color: transparent !important;
+  border: none !important;
   text-align: center;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color .3s;
+  transition: background-color 0.3s;
 }
 
 .button-left {
-  border-radius: 10px 0 0 10px;
+  border-radius: 10px 0 0 10px !important;
 }
 
 .button-right {
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 10px 10px 0 !important;
 }
 
 .button-left:focus-visible,
 .button-right:focus-visible {
-  outline: 2px solid var(--button-primary-hover-background-color);
+  outline: 2px solid var(--button-primary-hover-background-color) !important;
   outline-offset: 2px;
 }
 
-.button:hover {
-  background-color: rgb(217 217 217 / 5%);
-  cursor: pointer;
-}
-
 .button.active {
-  background-color: rgb(255 255 255 / 5%);
+  background-color: rgb(255 255 255 / 5%) !important;
   cursor: not-allowed;
 }
 
-.button-connected {
-  padding: 7px 12px;
-  display: flex;
-  align-items: center;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 10px;
-  text-decoration: none;
+.button:hover {
+  background-color: rgb(217 217 217 / 5%) !important;
+  cursor: pointer;
 }
 
 .button-connected:hover {
-  background-color: rgb(217 217 217 / 5%);
+  background-color: rgb(217 217 217 / 5%) !important;
   cursor: pointer;
-}
-
-.button-connected.active {
-  background-color: rgb(255 255 255 / 5%);
-  cursor: not-allowed;
 }
 
 .button-connected:focus-visible {
