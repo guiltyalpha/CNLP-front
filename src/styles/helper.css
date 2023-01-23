@@ -123,7 +123,7 @@
   border-radius: 10px;
   font-family: var(--font-family-1);
   text-decoration: none;
-  transition: background-color .3s, color .3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .c-button-main:not(:disabled) {
@@ -170,7 +170,7 @@
 
 .c-input {
   margin: 0;
-  padding: 12px 16px;
+  padding: 12px 32px 12px 16px;
   color: var(--input-primary-text-color);
   background-color: transparent;
   border: 1px solid var(--input-primary-border-color);
@@ -197,11 +197,11 @@
 .c-text-link {
   color: var(--text-link-color);
   text-decoration: none;
-  transition: opacity .3s;
+  transition: opacity 0.3s;
 }
 
 .c-text-link:hover {
-  opacity: .7;
+  opacity: 0.7;
 }
 
 .c-inline-block {
@@ -213,16 +213,14 @@
   display: flex;
   flex-direction: column;
   background-image: url("@assets/images/backgrounds/other-bg-m.png");
-  background-image:
-    -webkit-image-set(
-      url("@assets/images/backgrounds/other-bg-m.png") 1x,
-      url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
-    );
-  background-image:
-    image-set(
-      url("@assets/images/backgrounds/other-bg-m.png") 1x,
-      url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
-    );
+  background-image: -webkit-image-set(
+    url("@assets/images/backgrounds/other-bg-m.png") 1x,
+    url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
+  );
+  background-image: image-set(
+    url("@assets/images/backgrounds/other-bg-m.png") 1x,
+    url("@assets/images/backgrounds/other-bg-m-2x.png") 2x
+  );
   background-repeat: repeat-y;
   background-position: center;
   background-size: cover;
@@ -289,16 +287,14 @@
   .background-other {
     background-position: center;
     background-image: url("@assets/images/backgrounds/other-bg-m.png");
-    background-image:
-      -webkit-image-set(
-        url("@assets/images/backgrounds/other-bg-d.png") 1x,
-        url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
-      );
-    background-image:
-      image-set(
-        url("@assets/images/backgrounds/other-bg-d.png") 1x,
-        url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
-      );
+    background-image: -webkit-image-set(
+      url("@assets/images/backgrounds/other-bg-d.png") 1x,
+      url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
+    );
+    background-image: image-set(
+      url("@assets/images/backgrounds/other-bg-d.png") 1x,
+      url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
+    );
     background-size: auto;
   }
 }

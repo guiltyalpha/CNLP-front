@@ -8,7 +8,8 @@ import { Trans } from "@lingui/macro";
 
 import { Icon, Button } from "@components";
 import { AppContext } from "@context";
-import { HelperService } from "@services";
+import { HelperService, LoggerService } from "@services";
+import { accountService } from "@api";
 
 import st from "./wallet-button.module.css";
 
@@ -34,6 +35,10 @@ export const WalletButton = () => {
   const isWalletConnectLoading = useContextSelector(
     AppContext,
     state => state.isWalletConnectLoading,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
   );
   const connectWallet = useContextSelector(
     AppContext,
@@ -84,6 +89,27 @@ export const WalletButton = () => {
       setTimeout(() => {
         setIsWalletCopied(false);
       }, 1500);
+    }
+  };
+
+  const handleDisconnect = async () => {
+    if (!disconnect || !setAccountInfo || !accountInfo) {
+      return;
+    }
+
+    try {
+      await accountService.putInvestor({
+        wallet: "",
+      });
+
+      setAccountInfo({
+        ...accountInfo,
+        wallet: "",
+      });
+
+      disconnect();
+    } catch (error: any) {
+      LoggerService.error("Error during delete wallet", error);
     }
   };
 
@@ -142,7 +168,7 @@ export const WalletButton = () => {
             </Button>
           </div>
 
-          <button className={st.button} onClick={() => disconnect()}>
+          <button className={st.button} onClick={handleDisconnect}>
             <Icon name="account-disconnect-wallet" size="24" />
 
             <Box

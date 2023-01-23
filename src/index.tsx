@@ -27,7 +27,7 @@ import {
   DEFAULT_LOCALE,
 } from "@context";
 
-import { LoggerService } from "./services";
+import { LoggerService } from "@services";
 import { App } from "./App";
 
 const theme = createTheme({
