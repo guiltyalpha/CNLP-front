@@ -81,7 +81,9 @@ export const AuthCodeStep = ({
         component="p"
         mb={{ xs: 2, md: 3 }}
       >
-        <Trans>SMS will send to number ending in</Trans>{" "}
+        <Trans>
+          SMS with the code will be sent to a phone number ending with
+        </Trans>{" "}
         {userPhoneNumber && <span>{userPhoneNumber}</span>}
       </Box>
 
