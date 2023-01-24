@@ -36,7 +36,7 @@ export const InviteReferralsPopup = () => {
   }, [accountInfo]);
 
   const referralLink = useMemo(() => {
-    return `${window.location.origin}/referral?code=${referralCode}`;
+    return `${window.location.origin}/referral-invite?code=${referralCode}`;
   }, [referralCode]);
 
   const handleCopy = (type: "link" | "code") => {

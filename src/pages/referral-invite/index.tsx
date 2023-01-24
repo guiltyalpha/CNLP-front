@@ -4,7 +4,7 @@ import { useContextSelector } from "use-context-selector";
 
 import { AppContext } from "@context";
 
-export const Referral = () => {
+export const ReferralInvite = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 

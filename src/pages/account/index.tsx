@@ -6,7 +6,6 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 
 import { AppContext } from "@context";
-import { Loader } from "@components";
 
 import { AccountBar } from "./components/account-bar";
 import { MainActivity } from "./components/main-activity";
@@ -28,7 +27,6 @@ export const Account = () => {
     state => state.prevLocation,
   );
 
-  const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
 
   const accountPageActiveTab = useContextSelector(
@@ -81,32 +79,26 @@ export const Account = () => {
       {showBunner && <Banner setIsBunnerClosed={setIsBunnerClosed} />}
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
-        {!isLoaded ? (
-          <Loader />
-        ) : (
-          <>
-            <Box
-              className={classnames(
-                st.header,
-                "c-font-32-38 c-fw-500 c-font-color",
-              )}
-              component="h3"
-              mb={{ xs: 2, md: 3 }}
-            >
-              {accountPageActiveTab}
-            </Box>
+        <Box
+          className={classnames(
+            st.header,
+            "c-font-32-38 c-fw-500 c-font-color",
+          )}
+          component="h3"
+          mb={{ xs: 2, md: 3 }}
+        >
+          {accountPageActiveTab}
+        </Box>
 
-            <Box className={st.sticky}>
-              <AccountBar />
-            </Box>
+        <Box className={st.sticky}>
+          <AccountBar />
+        </Box>
 
-            <Box className={st.blocks}>
-              {accountPageActiveTab === "Main Activity" && <MainActivity />}
+        <Box className={st.blocks}>
+          {accountPageActiveTab === "Main Activity" && <MainActivity />}
 
-              {accountPageActiveTab === "Settings" && <Settings />}
-            </Box>
-          </>
-        )}
+          {accountPageActiveTab === "Settings" && <Settings />}
+        </Box>
       </Box>
     </div>
   );

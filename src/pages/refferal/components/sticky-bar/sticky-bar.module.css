@@ -1,0 +1,62 @@
+.wrapper {
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.image {
+  display: none;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+.decor {
+  width: 100%;
+  height: 227px;
+  margin-top: -70px;
+  background-image: url("@assets/images/home-page/launch-m.png");
+  background-image: -webkit-image-set(
+    url("@assets/images/home-page/launch-m.png") 1x,
+    url("@assets/images/home-page/launch-m-2x.png") 2x
+  );
+  background-image: image-set(
+    url("@assets/images/home-page/launch-m.png") 1x,
+    url("@assets/images/home-page/launch-m-2x.png") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: bottom -20px right -140px;
+  background-size: contain;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+@media screen and (min-width: 1024px) {
+  .image {
+    height: 153px;
+    margin: 0 -16px -16px;
+    padding: 0;
+    display: block;
+    opacity: 0.6;
+  }
+
+  .title {
+    max-width: 245px;
+  }
+}

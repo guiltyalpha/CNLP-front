@@ -1110,6 +1110,60 @@ export const Icons = () => {
             />
           </symbol>
 
+          <symbol id="menu-refferal" viewBox="0 0 24 25" fill="none">
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M4 7C5.10455 7 6 6.10455 6 5C6 3.89543 5.10455 3 4 3C2.89543 3 2 3.89543 2 5C2 6.10455 2.89543 7 4 7Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M5 22C6.65685 22 8 20.6568 8 19C8 17.3432 6.65685 16 5 16C3.34315 16 2 17.3432 2 19C2 20.6568 3.34315 22 5 22Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M19 22.9663C20.6568 22.9663 22 21.6232 22 19.9663C22 18.3095 20.6568 16.9663 19 16.9663C17.3432 16.9663 16 18.3095 16 19.9663C16 21.6232 17.3432 22.9663 19 22.9663Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M11 15C13.2092 15 15 13.2092 15 11C15 8.79085 13.2092 7 11 7C8.79085 7 7 8.79085 7 11C7 13.2092 8.79085 15 11 15Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M16.7002 7.26636C17.8047 7.26636 18.7002 6.37091 18.7002 5.26636C18.7002 4.16179 17.8047 3.26636 16.7002 3.26636C15.5956 3.26636 14.7002 4.16179 14.7002 5.26636C14.7002 6.37091 15.5956 7.26636 16.7002 7.26636Z"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M5.5 6.5L7.5 8.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path d="M15 7L14 8" stroke="currentColor" strokeWidth="1.5" />
+            <path
+              d="M17 17.7163L14 13.9663"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M7 16.4663L9 14.4663"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          </symbol>
+
           <symbol id="link-arrow-left" viewBox="0 0 24 24" fill="none">
             <path
               d="M20 12H3"

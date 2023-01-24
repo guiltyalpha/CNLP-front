@@ -20,8 +20,9 @@ import {
   TwitterSpace2Event,
   TermsAndCondition,
   LoyaltyProject,
-  QuestProject,
+  ReferralInvite,
   PrivacyPolicy,
+  QuestProject,
   Whitelisting,
   OnlineEvent,
   SocialAuth,
@@ -29,7 +30,7 @@ import {
   Dashboard,
   NotFound,
   Launcher,
-  Referral,
+  Refferal,
   Account,
   Project,
   SignUp,
@@ -361,7 +362,8 @@ export const App = () => {
                     path="/events/twitterspace2"
                     element={<TwitterSpace2Event />}
                   />
-                  <Route path="/referral" element={<Referral />} />
+                  <Route path="/referral-invite" element={<ReferralInvite />} />
+                  <Route path="/refferal" element={<Refferal />} />
                   <Route path="/404" element={<NotFound />} />
                   <Route path="/:param" element={<Shortener />} />
                   <Route path="*" element={<NotFound />} />

@@ -5,8 +5,10 @@
 }
 
 .header {
+  position: relative;
   display: flex;
   justify-content: space-between;
+  z-index: 1;
 }
 
 .link {
