@@ -128,20 +128,20 @@ export const Referral = () => {
     } catch (error: any) {
       const { response } = error;
 
-      if (
-        (response.status === 400 && response.data.errorCode === 1010) ||
-        response.data.errorCode === 1011
-      ) {
-        setIsReferralPopupResultOpen({
-          open: true,
-          type: "error",
-        });
+      if (response.status === 400 && response.data.errorCode === 1010) {
+        formik.setErrors({ referralCode: error.message });
+
+        return;
+      }
+
+      if (response.status === 400 && response.data.errorCode === 1011) {
+        formik.setErrors({ referralCode: error.message });
 
         return;
       }
 
       if (response.status === 400 && response.data.errorCode === 1012) {
-        formik.setErrors({ referralCode: "Expired referral period" });
+        formik.setErrors({ referralCode: error.message });
 
         return;
       }
