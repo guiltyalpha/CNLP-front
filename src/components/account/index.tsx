@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Trans } from "@lingui/macro";
 import { isMobile } from "react-device-detect";
 
@@ -14,6 +14,8 @@ import st from "./account.module.css";
 
 export const Account = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
@@ -36,7 +38,17 @@ export const Account = () => {
   );
 
   const handleConnect = () => {
-    if (!connectWallet || isWalletConnected) {
+    if (!connectWallet) {
+      return;
+    }
+
+    if (isWalletConnected && location.pathname !== "/account") {
+      navigate("/account");
+
+      return;
+    }
+
+    if (isWalletConnected && location.pathname === "/account") {
       return;
     }
 
