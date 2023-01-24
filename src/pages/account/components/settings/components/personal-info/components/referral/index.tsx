@@ -140,6 +140,12 @@ export const Referral = () => {
         return;
       }
 
+      if (response.status === 400 && response.data.errorCode === 1012) {
+        formik.setErrors({ referralCode: "Expired referral period" });
+
+        return;
+      }
+
       LoggerService.error("Error during adding referral code", error);
     } finally {
       setIsReferralCodeLoading(false);
