@@ -21,7 +21,7 @@ export enum EPATH_IDS {
   INFO = 9,
   MORE = 10,
   EVENTS = 11,
-  REFFERAL = 12,
+  REFERRAL = 12,
 }
 
 export const MENU: IMenuItem[] = [
@@ -44,9 +44,9 @@ export const MENU: IMenuItem[] = [
     closeMenu: true,
   },
   {
-    id: EPATH_IDS.REFFERAL,
-    path: "/refferal",
-    icon: "menu-refferal",
+    id: EPATH_IDS.REFERRAL,
+    path: "/referral",
+    icon: "menu-referral",
     title: "Referral",
     type: "self",
     status: "new",

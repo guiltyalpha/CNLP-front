@@ -1,18 +1,26 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
+import { accountService } from "@api";
 import { Button } from "@components";
 import { AppContext } from "@context";
+import { LoggerService } from "@services";
 
 import st from "./available-referral-income.module.css";
 
 export const AvailableReferralIncome = () => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
   );
 
   const availableToClaim: number = useMemo(() => {
@@ -35,6 +43,31 @@ export const AvailableReferralIncome = () => {
 
     return 0;
   }, [accountInfo]);
+
+  const claim = async () => {
+    if (!setAccountInfo || !accountInfo || !accountInfo.referralInfo) {
+      return;
+    }
+
+    try {
+      setIsLoaded(false);
+
+      const { data } = await accountService.putClaimReferralTokens();
+
+      setAccountInfo({
+        ...accountInfo,
+        referralInfo: {
+          ...accountInfo.referralInfo,
+          alphaGultyIncome: data.alphaGultyIncome,
+          availableReferralIncome: data.availableReferralIncome,
+        },
+      });
+    } catch (error: any) {
+      LoggerService.error("Failed during claim", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
 
   return (
     <section className={st.content}>
@@ -67,7 +100,9 @@ export const AvailableReferralIncome = () => {
         style="task"
         size="task"
         type="button"
-        disabled={availableToClaim === 0}
+        loading={!isLoaded}
+        disabled={availableToClaim === 0 || !isLoaded}
+        onClick={claim}
       >
         <Trans>Claim</Trans>
       </Button>

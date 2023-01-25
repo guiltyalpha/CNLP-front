@@ -51,6 +51,14 @@ class AccountService {
 
     return Promise.reject({ message: "Invalid api address" });
   };
+
+  putClaimReferralTokens = (): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.put("claim-referral-tokens");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
 }
 
 export const accountService = new AccountService();

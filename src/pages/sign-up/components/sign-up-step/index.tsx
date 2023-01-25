@@ -44,7 +44,7 @@ export const SignUpStep = ({ handleAuth }: Props) => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        <Trans>Join AlphaLoyalty</Trans>
+        <Trans>Join AlphaQuest</Trans>
       </Box>
 
       <Box

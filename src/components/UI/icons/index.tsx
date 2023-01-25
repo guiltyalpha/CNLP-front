@@ -1110,7 +1110,7 @@ export const Icons = () => {
             />
           </symbol>
 
-          <symbol id="menu-refferal" viewBox="0 0 24 25" fill="none">
+          <symbol id="menu-referral" viewBox="0 0 24 25" fill="none">
             <path
               fillRule="evenodd"
               clipRule="evenodd"

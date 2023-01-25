@@ -37,7 +37,7 @@ export const InitStep = ({ handleAuth }: Props) => {
         component="h3"
         mb={{ xs: 1 }}
       >
-        <Trans>Welcome to AlphaLoyalty</Trans>
+        <Trans>Welcome to AlphaQuest</Trans>
       </Box>
 
       <Box

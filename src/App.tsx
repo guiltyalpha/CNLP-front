@@ -30,7 +30,7 @@ import {
   Dashboard,
   NotFound,
   Launcher,
-  Refferal,
+  Referral,
   Account,
   Project,
   SignUp,
@@ -363,7 +363,7 @@ export const App = () => {
                     element={<TwitterSpace2Event />}
                   />
                   <Route path="/referral-invite" element={<ReferralInvite />} />
-                  <Route path="/refferal" element={<Refferal />} />
+                  <Route path="/referral" element={<Referral />} />
                   <Route path="/404" element={<NotFound />} />
                   <Route path="/:param" element={<Shortener />} />
                   <Route path="*" element={<NotFound />} />

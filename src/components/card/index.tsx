@@ -85,4 +85,4 @@ export const Card = ({
 
 Card.defaultProps = {
   loaded: true,
-};
+} as Partial<Props>;

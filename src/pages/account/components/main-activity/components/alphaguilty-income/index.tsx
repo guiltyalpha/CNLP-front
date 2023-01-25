@@ -111,9 +111,9 @@ export const AlphaguiltyIncome = () => {
       <Box component="header" className={st.header}>
         <p className="c-font-14-20 c-font-color">AlphaGuilty Income</p>
 
-        <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+        {/* <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
           FAQ
-        </Link>
+        </Link> */}
       </Box>
 
       <Box mb={2}>
@@ -132,7 +132,7 @@ export const AlphaguiltyIncome = () => {
           points={referralIncome}
         />
 
-        <Info title="AlphaLoyalty" subtitle="" points={alphaLoyalty} />
+        <Info title="AlphaQuest" subtitle="" points={alphaLoyalty} />
       </Box>
 
       <Box className={st.footer} mb={1.5}>
@@ -155,7 +155,7 @@ export const AlphaguiltyIncome = () => {
             mt={1}
             mb={1}
           >
-            <Trans>AlphaLoyalty Levels</Trans>
+            <Trans>AlphaQuest Levels</Trans>
           </Box>
 
           <Table
