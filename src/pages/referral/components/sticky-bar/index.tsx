@@ -4,7 +4,7 @@ import classnames from "classnames";
 // import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 
-import { Icon, Button, InviteRefForm } from "@components";
+import { Icon, Button, InviteRefForm, ShareViaSocials } from "@components";
 import { AppContext } from "@context";
 
 import st from "./sticky-bar.module.css";
@@ -97,6 +97,11 @@ export const StickyBar = () => {
         {accountInfo?.connected && (
           <Box>
             <InviteRefForm className={st.form} />
+          </Box>
+        )}
+        {accountInfo?.connected && (
+          <Box>
+            <ShareViaSocials />
           </Box>
         )}
       </div>
