@@ -6,7 +6,17 @@
   overflow: hidden;
 }
 
-.content {
+.wrapper .content {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "title"
+    "text";
+  gap: 20px;
+  z-index: 1;
+}
+
+.wrapper.active .content {
   position: relative;
   display: grid;
   grid-template-areas:
@@ -91,7 +101,7 @@
     text-align: left;
   }
 
-  .content {
+  .wrapper.active .content {
     position: relative;
     display: grid;
     grid-template-areas:

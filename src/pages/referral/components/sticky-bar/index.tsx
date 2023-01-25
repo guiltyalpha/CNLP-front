@@ -20,7 +20,11 @@ export const StickyBar = () => {
   );
 
   return (
-    <div className={st.wrapper}>
+    <div
+      className={classnames(st.wrapper, {
+        [st.active]: accountInfo?.connected,
+      })}
+    >
       <div className={st.content}>
         <Box
           component="p"
