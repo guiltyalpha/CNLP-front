@@ -74,6 +74,14 @@ export const Account = () => {
     return "";
   }, [accountInfo]);
 
+  const avatar: string = useMemo(() => {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel?.avatar) {
+      return accountInfo.referralInfo.alphaGultyIncome.currentLevel.avatar;
+    }
+
+    return "";
+  }, [accountInfo]);
+
   const handleClick = (e: any) => {
     if (location.pathname === "/account") {
       e.preventDefault();
@@ -107,27 +115,21 @@ export const Account = () => {
           <NavLink
             onClick={handleClick}
             to="/account"
-            className={linkData =>
-              classnames(
-                st.button,
-                st["button-right"],
-                st["button-connected"],
-                "c-font-16-20 c-font-color",
-              )
-            }
+            className={classnames(
+              st.button,
+              st["button-right"],
+              st["button-connected"],
+              "c-font-16-20 c-font-color",
+            )}
           >
             <Box
               className={classnames({
-                [st.image]: accountInfo.image,
-                [st.svg]: !accountInfo.image,
+                [st.image]: avatar !== "",
+                [st.svg]: avatar === "",
               })}
             >
-              {accountInfo.image ? (
-                <Image
-                  src={accountInfo.image}
-                  alt={accountInfo.username}
-                  size="10"
-                />
+              {avatar !== "" ? (
+                <Image src={avatar} alt={accountInfo.username} size="10" />
               ) : (
                 <Icon name="account-user" size="24" />
               )}

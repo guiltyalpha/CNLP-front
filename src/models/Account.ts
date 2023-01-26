@@ -71,6 +71,7 @@ export interface IAccount {
 export interface ILevel {
   number: number;
   place: string;
+  avatar: string;
   tokensFrom: number;
   name: string;
 }

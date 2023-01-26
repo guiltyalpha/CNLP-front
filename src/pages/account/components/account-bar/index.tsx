@@ -42,6 +42,14 @@ export const AccountBar = () => {
     return null;
   }, [accountInfo]);
 
+  const avatar: string = useMemo(() => {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel?.avatar) {
+      return accountInfo.referralInfo.alphaGultyIncome.currentLevel.avatar;
+    }
+
+    return "";
+  }, [accountInfo]);
+
   return (
     <>
       <Box className={st.wrapper} mb={1.5}>
@@ -53,7 +61,7 @@ export const AccountBar = () => {
                 ? `${currentLevel.name}, ${currentLevel.number} level`
                 : ""
             }
-            image={accountInfo?.image}
+            image={avatar}
           />
         </Box>
 

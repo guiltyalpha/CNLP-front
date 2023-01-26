@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
@@ -30,14 +31,22 @@ export const Header = () => {
     state => state.setIsAccountMenuOpen,
   );
 
+  const avatar: string = useMemo(() => {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel?.avatar) {
+      return accountInfo.referralInfo.alphaGultyIncome.currentLevel.avatar;
+    }
+
+    return "";
+  }, [accountInfo]);
+
   return (
     <header className={st.header}>
       {accountInfo?.connected && (
         <Box className={st["account-wrapper"]}>
           <Button
             className={classnames(st.account, {
-              [st.image]: accountInfo.image,
-              [st.svg]: !accountInfo.image,
+              [st.image]: avatar !== "",
+              [st.svg]: avatar === "",
             })}
             style="icon"
             size="small"
@@ -50,12 +59,8 @@ export const Header = () => {
               setIsAccountMenuOpen(!isAccountMenuOpen);
             }}
           >
-            {accountInfo.image ? (
-              <Image
-                src={accountInfo.image}
-                alt={accountInfo.username}
-                size="10"
-              />
+            {avatar !== "" ? (
+              <Image src={avatar} alt={accountInfo.username} size="10" />
             ) : (
               <Icon name="account-user" size="24" />
             )}

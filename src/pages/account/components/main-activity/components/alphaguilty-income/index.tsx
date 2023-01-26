@@ -140,7 +140,7 @@ export const AlphaguiltyIncome = () => {
           namedLevels.map((level: ILevel) => (
             <Lvl
               key={level.name}
-              image=""
+              image={level.avatar}
               points={level.tokensFrom}
               name={level.name}
             />
