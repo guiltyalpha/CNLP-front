@@ -257,7 +257,7 @@ export const Launcher = () => {
   return (
     <div className="background-other">
       <Helmet>
-        <title>Launcher</title>
+        <title>AlphaLauncher</title>
       </Helmet>
       {isLoaded ? (
         <Box
@@ -272,7 +272,7 @@ export const Launcher = () => {
               className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
               mb={3}
             >
-              <Trans>Launcher</Trans>
+              <Trans>AlphaLauncher</Trans>
             </Box>
 
             <Filter

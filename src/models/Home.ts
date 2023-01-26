@@ -24,11 +24,11 @@ export interface IEcosystemItem {
 export const Ecosystem: IEcosystemItem[] = [
   {
     id: 1,
-    title: "Multichain launcher",
+    title: "AlphaLauncher",
     description: "Guaranteed & lottery-free allocations for real users",
     status: "active",
     statusText: "",
-    path: "/launcher",
+    path: "/alpha-launcher",
     type: "self",
     icon: "ecosystem-launcher",
   },
@@ -44,7 +44,7 @@ export const Ecosystem: IEcosystemItem[] = [
   },
   {
     id: 3,
-    title: "Accelerator",
+    title: "AlphaLabs",
     description:
       "White-label services to create blockchain startup or presale from scratch",
     status: "active",
@@ -53,18 +53,18 @@ export const Ecosystem: IEcosystemItem[] = [
     type: "redirect",
     icon: "ecosystem-accelerator",
   },
+  // {
+  //   id: 4,
+  //   title: "Staking",
+  //   description: "Get more allocation, by staking your points",
+  //   status: "soon",
+  //   statusText: "SOON",
+  //   path: "/",
+  //   type: "self",
+  //   icon: "ecosystem-staking",
+  // },
   {
     id: 4,
-    title: "Staking",
-    description: "Get more allocation, by staking your points",
-    status: "soon",
-    statusText: "SOON",
-    path: "/",
-    type: "self",
-    icon: "ecosystem-staking",
-  },
-  {
-    id: 5,
     title: "AlphaBox",
     description:
       "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
@@ -75,7 +75,7 @@ export const Ecosystem: IEcosystemItem[] = [
     icon: "ecosystem-alphabox",
   },
   {
-    id: 6,
+    id: 5,
     title: "AlphaReferrals",
     description:
       "Increase your crypto earnings by inviting your friends to our presales. More deposits your friends make - more money you earn",
@@ -86,7 +86,7 @@ export const Ecosystem: IEcosystemItem[] = [
     icon: "ecosystem-referrals",
   },
   {
-    id: 7,
+    id: 6,
     title: "AlphaReminder",
     description:
       "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day",
@@ -96,15 +96,15 @@ export const Ecosystem: IEcosystemItem[] = [
     type: "self",
     icon: "ecosystem-alphareminder",
   },
-  {
-    id: 8,
-    title: "NFT Marketplace",
-    description:
-      "Keep boosting your sales with our scalable and community-driven market",
-    status: "soon",
-    statusText: "SOON",
-    path: "/",
-    type: "self",
-    icon: "ecosystem-marketplace",
-  },
+  // {
+  //   id: 8,
+  //   title: "NFT Marketplace",
+  //   description:
+  //     "Keep boosting your sales with our scalable and community-driven market",
+  //   status: "soon",
+  //   statusText: "SOON",
+  //   path: "/",
+  //   type: "self",
+  //   icon: "ecosystem-marketplace",
+  // },
 ];

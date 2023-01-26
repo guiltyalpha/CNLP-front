@@ -59,11 +59,11 @@ export const TopSection = () => {
             <Button
               className={st.button}
               style="colorfull"
-              href="/launcher"
+              href="/alpha-launcher"
               target="_self"
             >
               <div>
-                <Trans>Launcher</Trans>
+                <Trans>AlphaLauncher</Trans>
               </div>
             </Button>
 

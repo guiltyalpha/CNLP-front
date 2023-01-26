@@ -11,8 +11,8 @@ export interface IMenuLink {
 export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 1,
-    path: "/launcher",
-    title: "Launcher",
+    path: "/alpha-launcher",
+    title: "AlphaLauncher",
     disabled: false,
     type: "self",
   },

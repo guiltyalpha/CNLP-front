@@ -8,7 +8,7 @@ export const pageName = (pathName: string | null) => {
     "/dashboard": "Dashboard",
     "/terms-and-condition": "Terms and condition",
     "/privacy-policy": "Privacy policy",
-    "/launcher": "Launcher",
+    "/alpha-launcher": "AlphaLauncher",
     "/quest": "Quest",
     "/events/online-meetup": "Online meetup",
     "/events/twitterspace2": "Twitterspace2",

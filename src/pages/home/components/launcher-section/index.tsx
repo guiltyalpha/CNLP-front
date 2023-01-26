@@ -40,7 +40,7 @@ export const Launcher = () => {
           <Button
             className={st.button}
             style="colorfull"
-            href="/launcher"
+            href="/alpha-launcher"
             target="_self"
           >
             <div>

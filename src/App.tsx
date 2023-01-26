@@ -347,7 +347,7 @@ export const App = () => {
                     element={<TermsAndCondition />}
                   />
                   <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                  <Route path="/launcher" element={<Launcher />} />
+                  <Route path="/alpha-launcher" element={<Launcher />} />
                   <Route path="/account" element={<Account />} />
                   <Route
                     path="/loyalty"
