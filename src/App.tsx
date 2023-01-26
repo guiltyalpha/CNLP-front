@@ -50,9 +50,10 @@ import {
   CookiePopup,
   WalletsPopup,
   AccountSidebar,
-  RestrictionForCreationPopup,
-  InviteReferralsPopup,
   ReferralPopupResult,
+  InviteReferralsPopup,
+  RestrictionForWalletPopup,
+  RestrictionForCreationPopup,
 } from "@components";
 
 import { bunnerDayEnd } from "@models";
@@ -314,10 +315,11 @@ export const App = () => {
       ) : (
         <div className={st.wrapper}>
           {!isBunnerClosed && isShowBunner && <Banner />}
-          <WalletsPopup />
           <RestrictionForCreationPopup />
-          <ReferralPopupResult />
+          <RestrictionForWalletPopup />
           <InviteReferralsPopup />
+          <ReferralPopupResult />
+          <WalletsPopup />
 
           <Header />
 

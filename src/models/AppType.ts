@@ -19,6 +19,12 @@ export interface IRestrictionForCreation {
   username: string;
 }
 
+export interface IRestrictionForWallet {
+  open: boolean;
+  type: string;
+  address: string;
+}
+
 export interface IReferralPopupResult {
   open: boolean;
   type: "success" | "error";

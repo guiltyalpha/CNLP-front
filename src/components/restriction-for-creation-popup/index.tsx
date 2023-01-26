@@ -84,7 +84,7 @@ export const RestrictionForCreationPopup = () => {
                     {isRestrictionForCreationPopupOpen.type}
                   </span>{" "}
                   <Trans>
-                    account is already used in other account on Platform. To
+                    account is already used in another account on Platform. To
                     use, disable it in another account.
                   </Trans>
                 </Box>

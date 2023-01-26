@@ -5,13 +5,14 @@ import { useConnect, useAccount, useDisconnect } from "wagmi";
 import {
   TThemne,
   TWallet,
+  IAccount,
   TAccountTabs,
   IWaleltPopup,
-  IAccount,
   TSocialAuthType,
   TSocialDataType,
-  IRestrictionForCreation,
   IReferralPopupResult,
+  IRestrictionForWallet,
+  IRestrictionForCreation,
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService, authService } from "@api";
@@ -36,6 +37,7 @@ export interface IAppContext {
   accountPageActiveTab: TAccountTabs;
   isReferralPopupResultOpen: IReferralPopupResult | null;
   isReferralCodeLoading: boolean;
+  isRestrictionForWalletPopupOpen: IRestrictionForWallet | null;
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
@@ -63,6 +65,9 @@ export interface IAppContext {
     React.SetStateAction<IReferralPopupResult | null>
   >;
   setIsReferralCodeLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsRestrictionForWalletPopupOpen: React.Dispatch<
+    React.SetStateAction<IRestrictionForWallet | null>
+  >;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -81,6 +86,8 @@ export const AppProvider = ({ children }: any) => {
     isRestrictionForCreationPopupOpen,
     setIsRestrictionForCreationPopupOpen,
   ] = useState<IRestrictionForCreation | null>(null);
+  const [isRestrictionForWalletPopupOpen, setIsRestrictionForWalletPopupOpen] =
+    useState<IRestrictionForWallet | null>(null);
   const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] =
     useState<boolean>(false);
   const [isReferralCodeLoading, setIsReferralCodeLoading] =
@@ -156,7 +163,10 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  const saveWallet = async (address: string) => {
+  const saveWallet = async (
+    address: string,
+    type: "MetaMask" | "WalletConnect",
+  ) => {
     if (accountInfo.wallet === address.toLocaleLowerCase()) {
       setIsWalletConnected(true);
       setIsWalletConnectLoading(true);
@@ -173,7 +183,21 @@ export const AppProvider = ({ children }: any) => {
         ...accountInfo,
         wallet: address,
       });
-    } catch (error) {
+    } catch (error: any) {
+      const { response } = error;
+
+      if (response.status === 400 && response.data.errorCode === 1014) {
+        setIsRestrictionForWalletPopupOpen({
+          open: true,
+          type,
+          address,
+        });
+
+        disconnect();
+
+        return;
+      }
+
       LoggerService.error("Error during save wallet info", error);
     } finally {
       setIsWalletConnected(true);
@@ -200,7 +224,7 @@ export const AppProvider = ({ children }: any) => {
     chainId: string | number | null,
     connector: TWallet,
   ) => {
-    if (isConnected) {
+    if (isConnected || address) {
       disconnect();
     }
 
@@ -213,7 +237,7 @@ export const AppProvider = ({ children }: any) => {
           chainId: +chainId,
         });
 
-        saveWallet(data.account);
+        saveWallet(data.account, "MetaMask");
       } catch (error) {
         console.log(error);
 
@@ -227,7 +251,7 @@ export const AppProvider = ({ children }: any) => {
       try {
         const data = await connectAsync({ connector: connectors[0] });
 
-        saveWallet(data.account);
+        saveWallet(data.account, "MetaMask");
       } catch (error) {
         console.log(error);
 
@@ -244,7 +268,7 @@ export const AppProvider = ({ children }: any) => {
           chainId: +chainId,
         });
 
-        saveWallet(data.account);
+        saveWallet(data.account, "WalletConnect");
       } catch (error) {
         console.log(error);
 
@@ -258,7 +282,7 @@ export const AppProvider = ({ children }: any) => {
       try {
         const data = await connectAsync({ connector: connectors[1] });
 
-        saveWallet(data.account);
+        saveWallet(data.account, "WalletConnect");
       } catch (error) {
         console.log(error);
 
@@ -320,41 +344,43 @@ export const AppProvider = ({ children }: any) => {
   }, [accountInfo, address]);
 
   const value = {
-    theme,
-    isBunnerClosed,
-    isMenuOpen,
+    isRestrictionForCreationPopupOpen,
+    isRestrictionForWalletPopupOpen,
+    isInviteReferralsPopupOpen,
+    isReferralPopupResultOpen,
+    isWalletConnectLoading,
+    isReferralCodeLoading,
+    accountPageActiveTab,
+    isSocialAuthLoaded,
     isWalletPopupOpen,
     isWalletConnected,
-    isWalletConnectLoading,
-    prevLocation,
-    accountInfo,
-    isAccountLoaded,
-    isSocialAuthLoaded,
-    isRestrictionForCreationPopupOpen,
-    isInviteReferralsPopupOpen,
     localReferralCode,
     isAccountMenuOpen,
-    accountPageActiveTab,
-    isReferralPopupResultOpen,
-    isReferralCodeLoading,
+    isAccountLoaded,
+    isBunnerClosed,
+    prevLocation,
+    accountInfo,
+    isMenuOpen,
+    theme,
 
-    setIsBunnerClosed,
-    setIsWalletPopupOpen,
     setIsMenuOpen,
-    setIsWalletConnected,
-    setIsWalletConnectLoading,
     connectWallet,
-    disconnectAccount,
     socialConnect,
-    setIsSocialAuthLoaded,
     setAccountInfo,
-    setIsRestrictionForCreationPopupOpen,
-    setIsInviteReferralsPopupOpen,
-    setLocalReferralCode,
+    setIsBunnerClosed,
+    disconnectAccount,
+    setIsWalletPopupOpen,
+    setIsWalletConnected,
     setIsAccountMenuOpen,
+    setLocalReferralCode,
+    setIsSocialAuthLoaded,
     setAccountPageActiveTab,
-    setIsReferralPopupResultOpen,
     setIsReferralCodeLoading,
+    setIsWalletConnectLoading,
+    setIsReferralPopupResultOpen,
+    setIsInviteReferralsPopupOpen,
+    setIsRestrictionForWalletPopupOpen,
+    setIsRestrictionForCreationPopupOpen,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
