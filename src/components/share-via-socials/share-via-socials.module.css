@@ -1,49 +1,59 @@
 .header {
+  margin-bottom: 12px;
+  color: rgb(255 255 255 / 30%);
   font-weight: 400;
   font-size: 12px;
   line-height: 16px;
-  color: rgba(255, 255, 255, 0.3);
-  margin-bottom: 12px;
 }
 
 .list {
+  margin: 0;
+  padding: 0;
   display: flex;
+  gap: 16px;
   justify-content: center;
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
-.item:not(:last-child) {
-  margin-right: 16px;
+.list li {
+  flex: 1;
 }
 
 .link {
+  width: 100%;
+  padding: 12px !important;
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  background-color: rgb(255 255 255 / 10%) !important;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.1) !important;
-  width: 90px;
-  height: 64px;
   text-decoration: none;
+  transition: background-color 0.3s;
+}
+
+.link:hover {
+  background-color: rgb(255 255 255 / 20%) !important;
 }
 
 .icon {
   color: #1d9bf0;
-  margin-bottom: 4px;
 }
 
 .label {
+  display: none;
+  color: #fafafa;
   font-weight: 400;
   font-size: 12px;
   line-height: 16px;
-  color: #fafafa;
 }
 
 @media screen and (min-width: 1024px) {
-  .list {
-    justify-content: space-between;
+  .icon {
+    margin-bottom: 4px;
+  }
+
+  .label {
+    display: block;
   }
 }

@@ -95,12 +95,12 @@ export const StickyBar = () => {
         )}
 
         {accountInfo?.connected && (
-          <Box>
+          <Box className={st["form-group"]}>
             <InviteRefForm className={st.form} />
           </Box>
         )}
         {accountInfo?.connected && (
-          <Box>
+          <Box className={st.share}>
             <ShareViaSocials />
           </Box>
         )}

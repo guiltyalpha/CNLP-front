@@ -23,9 +23,15 @@
     "title"
     "text"
     "form"
-    "button";
+    "button"
+    "share";
   gap: 20px;
   z-index: 1;
+}
+
+.share {
+  grid-area: share;
+  text-align: left;
 }
 
 .title {
@@ -36,9 +42,12 @@
   grid-area: text;
 }
 
+.form-group {
+  grid-area: form;
+}
+
 .form {
   max-width: 100% !important;
-  grid-area: form;
 }
 
 .button {
@@ -87,6 +96,20 @@
 }
 
 @media screen and (min-width: 768px) {
+  .wrapper.active .content {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      "title title"
+      "text text"
+      "form form"
+      "share button";
+    grid-template-columns: 1fr 1fr;
+    align-items: flex-end;
+    gap: 20px;
+    z-index: 1;
+  }
+
   .form {
     flex-direction: row !important;
   }
@@ -108,7 +131,9 @@
       "title"
       "button"
       "form"
-      "text";
+      "text"
+      "share";
+    grid-template-columns: 1fr;
     gap: 20px;
     z-index: 1;
   }
