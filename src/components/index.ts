@@ -1,4 +1,5 @@
 export { RestrictionForCreationPopup } from "./restriction-for-creation-popup";
+export { ShareViaSocials } from "./share-via-socials";
 export { InviteReferralsPopup } from "./invite-referrals-popup";
 export { InviteReferralButton } from "./invite-referral-button";
 export { ReferralPopupResult } from "./referral-popup-result";
