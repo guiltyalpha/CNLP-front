@@ -76,7 +76,7 @@ export const Account = () => {
 
   const avatar: string = useMemo(() => {
     if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel?.avatar) {
-      return accountInfo.referralInfo.alphaGultyIncome.currentLevel.avatar;
+      return `${process.env.REACT_APP_S3_BUCKET}/${accountInfo.referralInfo.alphaGultyIncome.currentLevel.avatar}`;
     }
 
     return "";
