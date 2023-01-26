@@ -1,18 +1,18 @@
 import { isMobile } from "react-device-detect";
 
 export interface IMenuLink {
-  id: number
-  path: string
-  title: string
-  disabled: boolean
-  type: "self" | "redirect" | "reopen"
+  id: number;
+  path: string;
+  title: string;
+  disabled: boolean;
+  type: "self" | "redirect" | "reopen";
 }
 
 export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 1,
-    path: "/launcher",
-    title: "Launcher",
+    path: "/alpha-launcher",
+    title: "AlphaLauncher",
     disabled: false,
     type: "self",
   },

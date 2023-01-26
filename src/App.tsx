@@ -40,9 +40,7 @@ import {
   WalletsPopup,
 } from "@components";
 
-import {
-  bunnerDayEnd,
-} from "@models";
+import { bunnerDayEnd } from "@models";
 
 import st from "./app.module.css";
 
@@ -53,20 +51,53 @@ export const App = () => {
   const { address, connector, isConnected } = useAccount();
   const { isError } = useConnect();
 
-  const isWagmiLoaded = useContextSelector(WagmiContext, state => state.isWagmiLoaded);
+  const isWagmiLoaded = useContextSelector(
+    WagmiContext,
+    (state) => state.isWagmiLoaded
+  );
 
-  const isAnalyticsDataLoaded = useContextSelector(AnalyticsContext, state => state.isAnalyticsDataLoaded);
-  const userData = useContextSelector(AnalyticsContext, state => state.userData);
-  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const isAnalyticsDataLoaded = useContextSelector(
+    AnalyticsContext,
+    (state) => state.isAnalyticsDataLoaded
+  );
+  const userData = useContextSelector(
+    AnalyticsContext,
+    (state) => state.userData
+  );
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    (state) => state.sendAnalyticsData
+  );
 
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const isWalletVerifyClicked = useContextSelector(AppContext, state => state.isWalletVerifyClicked);
-  const isWalletVerifyError = useContextSelector(AppContext, state => state.isWalletVerifyError);
-  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const theme = useContextSelector(AppContext, state => state.theme);
-  const isBunnerClosed = useContextSelector(AppContext, state => state.isBunnerClosed);
-  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    (state) => state.isWalletConnected
+  );
+  const isWalletVerifyClicked = useContextSelector(
+    AppContext,
+    (state) => state.isWalletVerifyClicked
+  );
+  const isWalletVerifyError = useContextSelector(
+    AppContext,
+    (state) => state.isWalletVerifyError
+  );
+  const isWalletPopupOpen = useContextSelector(
+    AppContext,
+    (state) => state.isWalletPopupOpen
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    (state) => state.prevLocation
+  );
+  const theme = useContextSelector(AppContext, (state) => state.theme);
+  const isBunnerClosed = useContextSelector(
+    AppContext,
+    (state) => state.isBunnerClosed
+  );
+  const disconnectWallet = useContextSelector(
+    AppContext,
+    (state) => state.disconnectWallet
+  );
 
   useEffect(() => {
     window.addEventListener("storage", handleStorageChange);
@@ -89,16 +120,16 @@ export const App = () => {
   }, [theme]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
     (async () => {
-      if(process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
+      if (process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
         OneSignal.on("subscriptionChange", async (isSubscribed) => {
-          if(isSubscribed && sendAnalyticsData) {
+          if (isSubscribed && sendAnalyticsData) {
             const userId = await OneSignal.getUserId();
 
             sendAnalyticsData({
@@ -113,19 +144,20 @@ export const App = () => {
   }, [userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded) {
+    if (scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded) {
       (scrollTo as any).current(0);
     }
 
-    if(sendAnalyticsData
-      && location.pathname !== "/:param"
-      && location.pathname !== "/twitter/callback"
-      && location.pathname !== "/discord/callback"
-      && location.pathname !== "/404"
+    if (
+      sendAnalyticsData &&
+      location.pathname !== "/:param" &&
+      location.pathname !== "/twitter/callback" &&
+      location.pathname !== "/discord/callback" &&
+      location.pathname !== "/404"
     ) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
@@ -143,11 +175,11 @@ export const App = () => {
   }, [location, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isWalletPopupOpen?.status && sendAnalyticsData) {
+    if (isWalletPopupOpen?.status && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -164,11 +196,11 @@ export const App = () => {
   }, [isWalletPopupOpen, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isConnected && connector && sendAnalyticsData) {
+    if (isConnected && connector && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -185,11 +217,11 @@ export const App = () => {
   }, [isConnected, connector, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isError && sendAnalyticsData) {
+    if (isError && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -206,11 +238,11 @@ export const App = () => {
   }, [isError, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isWalletVerifyClicked && sendAnalyticsData) {
+    if (isWalletVerifyClicked && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -227,11 +259,11 @@ export const App = () => {
   }, [isWalletVerifyClicked, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isWalletVerifyError && sendAnalyticsData) {
+    if (isWalletVerifyError && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -248,11 +280,11 @@ export const App = () => {
   }, [isWalletVerifyError, userData]);
 
   useEffect(() => {
-    if(!userData) {
+    if (!userData) {
       return;
     }
 
-    if(isWalletConnected && sendAnalyticsData) {
+    if (isWalletConnected && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -269,11 +301,11 @@ export const App = () => {
   }, [isWalletConnected, userData]);
 
   const handleStorageChange = (e: any) => {
-    if(e.key !== "401") {
+    if (e.key !== "401") {
       return;
     }
 
-    if(disconnectWallet) {
+    if (disconnectWallet) {
       disconnectWallet();
     }
   };
@@ -283,47 +315,62 @@ export const App = () => {
       <Icons />
       <CookiePopup />
 
-      { !isWagmiLoaded || !isAnalyticsDataLoaded ? (
+      {!isWagmiLoaded || !isAnalyticsDataLoaded ? (
         <Loader />
       ) : (
-        <div className={ st.wrapper }>
-          { !isBunnerClosed && isShowBunner && <Banner /> }
+        <div className={st.wrapper}>
+          {!isBunnerClosed && isShowBunner && <Banner />}
           <WalletsPopup />
 
           <Header />
 
-          <div className={ st["content-wrapper"] }>
-            { !location.pathname.includes("whitelisting") && <Sidebar /> }
+          <div className={st["content-wrapper"]}>
+            {!location.pathname.includes("whitelisting") && <Sidebar />}
 
-            <div className={ st.content }>
-              <Scroll scrollTo={ scrollTo }>
+            <div className={st.content}>
+              <Scroll scrollTo={scrollTo}>
                 <Routes>
-                  <Route path="/" element={ <Home /> }/>
-                  <Route path="/twitter/callback" element={ <SocialAuth />} />
-                  <Route path="/discord/callback" element={ <SocialAuth />} />
-                  <Route path="/project/:id" element={ <Project /> } />
-                  <Route path="/dashboard" element={ <Dashboard /> } />
-                  <Route path="/whitelisting/:projectLinkTitle" element={ <Whitelisting /> } />
-                  <Route path="/terms-and-condition" element={ <TermsAndCondition /> } />
-                  <Route path="/privacy-policy" element={ <PrivacyPolicy /> } />
-                  <Route path="/launcher" element={ <Launcher /> } />
-                  <Route path="/loyalty" element={ <Navigate to="/quest" replace /> } />
-                  <Route path="/loyalty/:id" element={ <LoyaltyProject /> } />
-                  <Route path="/quest" element={ <Quest /> } />
-                  <Route path="/quest/:id" element={ <QuestProject /> } />
-                  <Route path="/events/online-meetup" element={ <OnlineEvent /> } />
-                  <Route path="/events/twitterspace2" element={ <TwitterSpace2Event /> } />
-                  <Route path="/404" element={ <NotFound />} />
-                  <Route path="/:param" element={ <Shortener /> } />
-                  <Route path="*" element={ <NotFound /> } />
+                  <Route path="/" element={<Home />} />
+                  <Route path="/twitter/callback" element={<SocialAuth />} />
+                  <Route path="/discord/callback" element={<SocialAuth />} />
+                  <Route path="/project/:id" element={<Project />} />
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route
+                    path="/whitelisting/:projectLinkTitle"
+                    element={<Whitelisting />}
+                  />
+                  <Route
+                    path="/terms-and-condition"
+                    element={<TermsAndCondition />}
+                  />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/alpha-launcher" element={<Launcher />} />
+                  <Route
+                    path="/loyalty"
+                    element={<Navigate to="/quest" replace />}
+                  />
+                  <Route path="/loyalty/:id" element={<LoyaltyProject />} />
+                  <Route path="/quest" element={<Quest />} />
+                  <Route path="/quest/:id" element={<QuestProject />} />
+                  <Route
+                    path="/events/online-meetup"
+                    element={<OnlineEvent />}
+                  />
+                  <Route
+                    path="/events/twitterspace2"
+                    element={<TwitterSpace2Event />}
+                  />
+                  <Route path="/404" element={<NotFound />} />
+                  <Route path="/:param" element={<Shortener />} />
+                  <Route path="*" element={<NotFound />} />
                 </Routes>
 
-                { !location.pathname.includes("whitelisting") && <Footer /> }
+                {!location.pathname.includes("whitelisting") && <Footer />}
               </Scroll>
             </div>
           </div>
         </div>
-      ) }
+      )}
     </>
   );
 };
