@@ -1,12 +1,12 @@
 export interface IMenuItem {
-  id: number
-  path?: string
-  title: string
-  icon?: string
-  sublist?: IMenuItem[]
-  type?: "self" | "redirect" | "reopen"
-  status: "active" | "new" | "soon"
-  closeMenu?: boolean
+  id: number;
+  path?: string;
+  title: string;
+  icon?: string;
+  sublist?: IMenuItem[];
+  type?: "self" | "redirect" | "reopen";
+  status: "active" | "new" | "soon";
+  closeMenu?: boolean;
 }
 
 export enum EPATH_IDS {
@@ -100,9 +100,9 @@ export const MENU: IMenuItem[] = [
   },
   // {
   //   id: EPATH_IDS.LAUNCHPAD,
-  //   path: "/launcher",
+  //   path: "/alpha-launcher",
   //   icon: "menu-launchpad",
-  //   title: "Launcher",
+  //   title: "AlphaLauncher",
   //   status: "active",
   //   type: "self",
   //   closeMenu: true,

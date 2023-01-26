@@ -75,7 +75,7 @@
   display: inline-block;
   background-color: var(--hero-section-slider-pagination-color);
   border: none;
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .list :global(.splide__pagination__page.is-active) {
@@ -138,11 +138,11 @@
   }
 
   .item-3 {
-    background: linear-gradient(.87deg, #43a783 .75%, #407ca0 98.23%);
+    background: linear-gradient(0.87deg, #43a783 0.75%, #407ca0 98.23%);
   }
 
   .item-4 {
-    background: linear-gradient(359.8deg, #43a783 .18%, #407ca0 98.79%);
+    background: linear-gradient(359.8deg, #43a783 0.18%, #407ca0 98.79%);
   }
 
   .item-5 {
@@ -154,11 +154,11 @@
   }
 
   .item-7 {
-    background: linear-gradient(.32deg, #f9b361 .28%, #8aa746 99.72%);
+    background: linear-gradient(0.32deg, #f9b361 0.28%, #8aa746 99.72%);
   }
 
   .item-8 {
-    background: linear-gradient(.31deg, #f9b361 .27%, #8aa746 99.73%);
+    background: linear-gradient(0.31deg, #f9b361 0.27%, #8aa746 99.73%);
   }
 }
 
@@ -176,15 +176,18 @@
   }
 
   .item-4 {
-    background: linear-gradient(275.42deg, #f9b361 3.74%, #8aa746 95.08%);
-  }
-
-  .item-5 {
+    /* background: linear-gradient(275.42deg, #f9b361 3.74%, #8aa746 95.08%); */
     background: linear-gradient(259.12deg, #3e7c9f 8.06%, #6b65b7 91.94%);
   }
 
-  .item-6 {
+  .item-5 {
+    /* background: linear-gradient(259.12deg, #3e7c9f 8.06%, #6b65b7 91.94%); */
     background: linear-gradient(262.99deg, #43a783 6.1%, #407ca0 94.21%);
+  }
+
+  .item-6 {
+    /* background: linear-gradient(262.99deg, #43a783 6.1%, #407ca0 94.21%); */
+    background: linear-gradient(260.64deg, #8da743 4.76%, #43a783 90.61%);
   }
 
   .item-7 {

@@ -1,5 +1,5 @@
 export const pageName = (pathName: string | null) => {
-  if(!pathName) {
+  if (!pathName) {
     return undefined;
   }
 
@@ -8,31 +8,31 @@ export const pageName = (pathName: string | null) => {
     "/dashboard": "Dashboard",
     "/terms-and-condition": "Terms and condition",
     "/privacy-policy": "Privacy policy",
-    "/launcher": "Launcher",
+    "/alpha-launcher": "AlphaLauncher",
     "/quest": "Quest",
     "/online-meetup": "Online meetup",
   };
 
-  if(pages[pathName]) {
+  if (pages[pathName]) {
     return pages[pathName];
   }
 
   const pathArr = pathName.split("/");
 
-  if(pathArr[1] === "project") {
-    return `Project: ${ pathArr[2] }`;
+  if (pathArr[1] === "project") {
+    return `Project: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "whitelisting") {
-    return `Whitelisting: ${ pathArr[2] }`;
+  if (pathArr[1] === "whitelisting") {
+    return `Whitelisting: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "event") {
-    return `Event: ${ pathArr[2] }`;
+  if (pathArr[1] === "event") {
+    return `Event: ${pathArr[2]}`;
   }
 
-  if(pathArr[1] === "quest") {
-    return `Quest: ${ pathArr[2] }`;
+  if (pathArr[1] === "quest") {
+    return `Quest: ${pathArr[2]}`;
   }
 
   return undefined;

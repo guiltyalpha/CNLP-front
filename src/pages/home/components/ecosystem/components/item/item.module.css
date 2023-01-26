@@ -27,7 +27,7 @@
   background: rgb(16 19 19 / 14%);
   border: none;
   border-radius: 50%;
-  transition: background-color .3s;
+  transition: background-color 0.3s;
 }
 
 .ecosystem-item:hover .button {
@@ -83,7 +83,7 @@
 
 @media (min-width: 1024px) {
   .ecosystem-item {
-    width: calc(25% - 9px);
+    width: calc(33.33% - 9px);
     height: auto;
     min-height: 284px;
   }
