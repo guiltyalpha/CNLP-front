@@ -43,7 +43,7 @@ export const OnlineEvent = () => {
         <title>Online event</title>
       </Helmet>
 
-      <div className={st.wrapp}>
+      <div className="background-other">
         <div className={classnames(st.home, "c-wrap")}>
           <EventHeroSection
             maxCount={623}
