@@ -4,6 +4,7 @@ import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Trans } from "@lingui/macro";
+import { useDisconnect, useAccount } from "wagmi";
 import { isMobile } from "react-device-detect";
 
 import { HelperService } from "@services";
@@ -15,6 +16,9 @@ import st from "./account.module.css";
 export const Account = () => {
   const location = useLocation();
   const navigate = useNavigate();
+
+  const { address } = useAccount();
+  const { disconnectAsync } = useDisconnect();
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -37,7 +41,7 @@ export const Account = () => {
     state => state.setIsWalletPopupOpen,
   );
 
-  const handleConnect = () => {
+  const handleConnect = async () => {
     if (!connectWallet) {
       return;
     }
@@ -50,6 +54,10 @@ export const Account = () => {
 
     if (isWalletConnected && location.pathname === "/account") {
       return;
+    }
+
+    if (address) {
+      await disconnectAsync();
     }
 
     if (isMobile) {

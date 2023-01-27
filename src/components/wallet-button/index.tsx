@@ -14,8 +14,8 @@ import { accountService } from "@api";
 import st from "./wallet-button.module.css";
 
 export const WalletButton = () => {
-  const { disconnect } = useDisconnect();
-  const { connector } = useAccount();
+  const { disconnectAsync } = useDisconnect();
+  const { address, connector } = useAccount();
 
   const [isWalletCopied, setIsWalletCopied] = useState<boolean>(false);
 
@@ -65,9 +65,13 @@ export const WalletButton = () => {
     return false;
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
-  const handleConnect = () => {
+  const handleConnect = async () => {
     if (!connectWallet) {
       return;
+    }
+
+    if (address) {
+      await disconnectAsync();
     }
 
     if (isMobile) {
@@ -93,7 +97,7 @@ export const WalletButton = () => {
   };
 
   const handleDisconnect = async () => {
-    if (!disconnect || !setAccountInfo || !accountInfo) {
+    if (!disconnectAsync || !setAccountInfo || !accountInfo) {
       return;
     }
 
@@ -107,7 +111,7 @@ export const WalletButton = () => {
         wallet: "",
       });
 
-      disconnect();
+      await disconnectAsync();
     } catch (error: any) {
       LoggerService.error("Error during delete wallet", error);
     }

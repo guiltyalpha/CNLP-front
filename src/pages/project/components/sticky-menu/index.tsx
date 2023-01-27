@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { TransactionRequest } from "@ethersproject/abstract-provider/src.ts";
 import { providers as etherProvider, utils, Contract } from "ethers";
-import { useAccount, useNetwork } from "wagmi";
+import { useAccount, useNetwork, useDisconnect } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
@@ -98,6 +98,8 @@ export const StickyMenu = ({
   const componentMounted = useRef(true);
 
   const { address, connector } = useAccount();
+  const { disconnectAsync } = useDisconnect();
+
   const { chain } = useNetwork();
 
   const isWalletConnected = useContextSelector(
@@ -435,6 +437,10 @@ export const StickyMenu = ({
 
   const handleButtonClick = async () => {
     if (buttonName === SUBMIT_BUTTON_NAMES.CONNECT_WALLET) {
+      if (address) {
+        await disconnectAsync();
+      }
+
       connectWallet();
 
       return;

@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { useSwitchNetwork, useAccount } from "wagmi";
+import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 import { Trans } from "@lingui/macro";
@@ -14,6 +14,7 @@ import st from "./wallet.module.css";
 
 export const Wallet = () => {
   const { address } = useAccount();
+  const { disconnectAsync } = useDisconnect();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
   const isWalletPopupOpen = useContextSelector(
@@ -76,9 +77,13 @@ export const Wallet = () => {
     setAnchorEl(null);
   };
 
-  const handleConnect = () => {
+  const handleConnect = async () => {
     if (!connectWallet) {
       return;
+    }
+
+    if (address) {
+      await disconnectAsync();
     }
 
     if (isMobile) {

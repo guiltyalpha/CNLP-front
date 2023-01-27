@@ -3,6 +3,7 @@ import classNames from "classnames";
 import { Box } from "@mui/material";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
+import { useDisconnect, useAccount } from "wagmi";
 
 import { Icon, Modal } from "@components";
 import { AppContext } from "@context";
@@ -11,6 +12,8 @@ import st from "./wallets-popup.module.css";
 
 export const WalletsPopup = () => {
   const [isInstallClicked, setIsInstallClicked] = useState<boolean>(false);
+  const { address } = useAccount();
+  const { disconnectAsync } = useDisconnect();
 
   const connectWallet = useContextSelector(
     AppContext,
@@ -43,7 +46,7 @@ export const WalletsPopup = () => {
           <section className={st.wrapper}>
             <Box
               className={st.button}
-              onClick={() => {
+              onClick={async () => {
                 if (!isMetamaskInstalled) {
                   if (!isInstallClicked) {
                     window
@@ -59,6 +62,10 @@ export const WalletsPopup = () => {
 
                 if (!connectWallet) {
                   return;
+                }
+
+                if (address) {
+                  await disconnectAsync();
                 }
 
                 if (isWalletPopupOpen.chainId) {
@@ -90,9 +97,13 @@ export const WalletsPopup = () => {
 
             <Box
               className={st.button}
-              onClick={() => {
+              onClick={async () => {
                 if (!connectWallet) {
                   return;
+                }
+
+                if (address) {
+                  await disconnectAsync();
                 }
 
                 if (isWalletPopupOpen.chainId) {

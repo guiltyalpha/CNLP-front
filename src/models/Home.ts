@@ -25,7 +25,8 @@ export const Ecosystem: IEcosystemItem[] = [
   {
     id: 1,
     title: "AlphaLauncher",
-    description: "Guaranteed & lottery-free allocations for real users",
+    description:
+      "Multichain NFT / token sales with guaranteed allocations for real users",
     status: "active",
     statusText: "",
     path: "/alpha-launcher",
@@ -78,7 +79,7 @@ export const Ecosystem: IEcosystemItem[] = [
     id: 5,
     title: "AlphaReferrals",
     description:
-      "Increase your crypto earnings by inviting your friends to our presales. More deposits your friends make - more money you earn",
+      "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
     status: "soon",
     statusText: "SOON",
     path: "/",

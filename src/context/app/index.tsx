@@ -111,8 +111,8 @@ export const AppProvider = ({ children }: any) => {
   const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
   const { connectAsync, connectors } = useConnect();
 
-  const { address, isConnected } = useAccount();
-  const { disconnect } = useDisconnect();
+  const { address } = useAccount();
+  const { disconnectAsync } = useDisconnect();
 
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
     status: false,
@@ -169,7 +169,7 @@ export const AppProvider = ({ children }: any) => {
   ) => {
     if (accountInfo.wallet === address.toLocaleLowerCase()) {
       setIsWalletConnected(true);
-      setIsWalletConnectLoading(true);
+      setIsWalletConnectLoading(false);
 
       return;
     }
@@ -183,8 +183,14 @@ export const AppProvider = ({ children }: any) => {
         ...accountInfo,
         wallet: address,
       });
+
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(false);
     } catch (error: any) {
       const { response } = error;
+
+      setIsWalletConnected(false);
+      setIsWalletConnectLoading(false);
 
       if (response.status === 400 && response.data.errorCode === 1014) {
         setIsRestrictionForWalletPopupOpen({
@@ -193,15 +199,10 @@ export const AppProvider = ({ children }: any) => {
           address,
         });
 
-        disconnect();
-
         return;
       }
 
       LoggerService.error("Error during save wallet info", error);
-    } finally {
-      setIsWalletConnected(true);
-      setIsWalletConnectLoading(true);
     }
   };
 
@@ -224,10 +225,6 @@ export const AppProvider = ({ children }: any) => {
     chainId: string | number | null,
     connector: TWallet,
   ) => {
-    if (isConnected || address) {
-      disconnect();
-    }
-
     setIsWalletConnectLoading(true);
 
     if (connector === "Metamask" && chainId) {
@@ -239,8 +236,6 @@ export const AppProvider = ({ children }: any) => {
 
         saveWallet(data.account, "MetaMask");
       } catch (error) {
-        console.log(error);
-
         setIsWalletConnectLoading(false);
       }
 
@@ -253,8 +248,6 @@ export const AppProvider = ({ children }: any) => {
 
         saveWallet(data.account, "MetaMask");
       } catch (error) {
-        console.log(error);
-
         setIsWalletConnectLoading(false);
       }
 
@@ -270,8 +263,6 @@ export const AppProvider = ({ children }: any) => {
 
         saveWallet(data.account, "WalletConnect");
       } catch (error) {
-        console.log(error);
-
         setIsWalletConnectLoading(false);
       }
 
@@ -284,8 +275,6 @@ export const AppProvider = ({ children }: any) => {
 
         saveWallet(data.account, "WalletConnect");
       } catch (error) {
-        console.log(error);
-
         setIsWalletConnectLoading(false);
       }
     }

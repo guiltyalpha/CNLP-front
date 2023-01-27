@@ -194,6 +194,7 @@ export const App = () => {
       location.pathname !== "/twitter/callback" &&
       location.pathname !== "/discord/callback" &&
       location.pathname !== "/google/callback" &&
+      location.pathname !== "/referral-invite" &&
       location.pathname !== "/404"
     ) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;

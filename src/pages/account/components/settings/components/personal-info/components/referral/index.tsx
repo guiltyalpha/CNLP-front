@@ -146,6 +146,12 @@ export const Referral = () => {
         return;
       }
 
+      if (response.status === 400 && response.data.errorCode === 1015) {
+        formik.setErrors({ referralCode: error.message });
+
+        return;
+      }
+
       LoggerService.error("Error during adding referral code", error);
     } finally {
       setIsReferralCodeLoading(false);
