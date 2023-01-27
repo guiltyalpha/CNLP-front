@@ -43,14 +43,7 @@ export const TwitterSpace2Event = () => {
         <title>Online event</title>
       </Helmet>
 
-      <div className={st.wrapp}>
-        <Icon
-          className={st["ellipse-1"]}
-          name="speakers-ellipse"
-          width={1972}
-          height={1708}
-        />
-
+      <div className="background-other">
         <div className={classnames(st.home, "c-wrap")}>
           <EventHeroSection
             maxCount={350}
@@ -92,13 +85,6 @@ export const TwitterSpace2Event = () => {
 
           <ApplySection />
         </div>
-
-        <Icon
-          className={st["ellipse-2"]}
-          name="agenda-ellipse"
-          width={2170}
-          height={1973}
-        />
       </div>
     </>
   );

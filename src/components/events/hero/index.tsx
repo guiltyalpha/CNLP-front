@@ -96,13 +96,6 @@ export const EventHeroSection = ({
           {buttonName}
         </Button>
       </div>
-
-      <Icon
-        name={isMobile ? "hero-ellipses" : "hero-ellipses-desktop"}
-        width={isMobile ? 1892 : 2510}
-        height={isMobile ? 1643 : 1638}
-        className={st["hero-ellipses"]}
-      />
     </div>
   );
 };

@@ -1,9 +1,3 @@
-.wrapp {
-  position: relative;
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
 .home {
   flex: 1;
 }

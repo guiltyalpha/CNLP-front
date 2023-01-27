@@ -23,13 +23,6 @@ export const EventAccessSection = ({ text, buttonName, buttonLink }: Props) => {
           src={accessImage}
           alt="access image"
         />
-
-        <Icon
-          className={st.ellipse}
-          name="access-ellipse"
-          width={1408}
-          height={1291}
-        />
       </div>
 
       <p className={st.text}>{text}</p>
