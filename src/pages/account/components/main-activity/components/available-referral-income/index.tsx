@@ -58,8 +58,14 @@ export const AvailableReferralIncome = () => {
         ...accountInfo,
         referralInfo: {
           ...accountInfo.referralInfo,
-          alphaGultyIncome: data.alphaGultyIncome,
-          availableReferralIncome: data.availableReferralIncome,
+          alphaGultyIncome: {
+            ...accountInfo.referralInfo.alphaGultyIncome,
+            ...data.alphaGultyIncome,
+          },
+          availableReferralIncome: {
+            ...accountInfo.referralInfo.availableReferralIncome,
+            ...data.availableReferralIncome,
+          },
         },
       });
     } catch (error: any) {
