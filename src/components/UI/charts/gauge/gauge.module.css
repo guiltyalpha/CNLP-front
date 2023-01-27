@@ -1,6 +1,5 @@
 .wrapper {
   position: relative;
-  margin-top: -10px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,7 +20,7 @@
 }
 
 .footer {
-  width: 301px;
+  width: 280px;
   display: flex;
   justify-content: space-between;
 }

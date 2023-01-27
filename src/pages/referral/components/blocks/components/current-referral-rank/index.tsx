@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
@@ -75,33 +75,6 @@ export const CurrentReferralRank = () => {
     return 0;
   }, [referralRankReachedVolume, nextRank]);
 
-  // const columns: ITableColumn<ReferralRanksRule>[] = [
-  //   {
-  //     header: "Level",
-  //     render: ({ name }: ReferralRanksRule) => (
-  //       <p className="table-content">{name}</p>
-  //     ),
-  //     width: "20%",
-  //     align: "center",
-  //   },
-  //   {
-  //     header: "Group Income",
-  //     render: ({ tokensFrom }: ReferralRanksRule) => (
-  //       <p className="table-content">{tokensFrom}AQ</p>
-  //     ),
-  //     width: "60%",
-  //     align: "center",
-  //   },
-  //   {
-  //     header: "Your Max. Percent",
-  //     render: ({ profit }: ReferralRanksRule) => (
-  //       <p className="table-content">{profit}%</p>
-  //     ),
-  //     width: "20%",
-  //     align: "center",
-  //   },
-  // ];
-
   return (
     <section className={st.content}>
       <Box component="header" className={st.header}>
@@ -157,14 +130,14 @@ export const CurrentReferralRank = () => {
           </div>
 
           <div className={st["progress-footer"]}>
-            {currentRank && currentRank.name && (
+            {currentRank && currentRank.name && currentRank.tokensFrom && (
               <p className="c-font-12-16 c-font-color-2">
                 {currentRank.tokensFrom}AQ - <Trans>Rank</Trans>{" "}
                 {currentRank.name}
               </p>
             )}
 
-            {nextRank && nextRank.name && (
+            {nextRank && nextRank.name && nextRank.tokensFrom && (
               <Box
                 component="p"
                 className="c-font-12-16 c-font-color-2"
@@ -186,27 +159,6 @@ export const CurrentReferralRank = () => {
           </Box>
         </InviteReferralButton>
       </Box>
-
-      {/* <ShowMore>
-        <Box>
-          <Box
-            component="p"
-            className="c-font-14-20 c-font-color"
-            mt={1}
-            mb={1}
-          >
-            <Trans>AlphaReferrals rules</Trans>
-          </Box>
-
-          <Table
-            mobile={0}
-            columns={columns}
-            items={nextRanks}
-            loaded={true}
-            type="third"
-          />
-        </Box>
-      </ShowMore> */}
     </section>
   );
 };

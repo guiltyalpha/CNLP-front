@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
-import classnames from "classnames";
-import { Link } from "react-router-dom";
+// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
@@ -53,6 +52,14 @@ export const AlphaguiltyIncome = () => {
     return [];
   }, [accountInfo]);
 
+  const levels: ILevel[] = useMemo(() => {
+    if (accountInfo?.referralInfo?.alphaGultyIncome.levels) {
+      return accountInfo.referralInfo.alphaGultyIncome.levels;
+    }
+
+    return [];
+  }, [accountInfo]);
+
   const currentLevel: ILevel | null = useMemo(() => {
     if (accountInfo?.referralInfo?.alphaGultyIncome.currentLevel) {
       return accountInfo.referralInfo.alphaGultyIncome.currentLevel;
@@ -70,25 +77,35 @@ export const AlphaguiltyIncome = () => {
       return namedLevels[levelIndex + 1];
     }
 
-    return null;
-  }, [namedLevels]);
+    if (levelIndex !== -1 && !namedLevels[levelIndex + 1]) {
+      const filteredLevels = levels.filter(
+        (level: ILevel) => level.name === currentLevel?.name,
+      );
 
-  const levels: ILevel[] = useMemo(() => {
-    if (accountInfo?.referralInfo?.alphaGultyIncome.levels) {
-      return accountInfo.referralInfo.alphaGultyIncome.levels;
+      const levelIndex = filteredLevels.findIndex(
+        (level: ILevel) => level.tokensFrom > totalTokens,
+      );
+
+      if (levelIndex !== -1) {
+        return filteredLevels[levelIndex];
+      }
     }
 
-    return [];
-  }, [accountInfo]);
+    return null;
+  }, [namedLevels, totalTokens]);
 
   const columns: ITableColumn<ILevel>[] = [
     {
       header: "Place",
-      render: ({ tokensFrom }: ILevel) => (
-        <p className="table-content">
-          {HelperService.addNumberSeparator(tokensFrom)}Al
-        </p>
-      ),
+      render: ({ tokensFrom }: ILevel) => {
+        const tokens = tokensFrom || 0;
+
+        return (
+          <p className="table-content">
+            {HelperService.addNumberSeparator(tokens)}Al
+          </p>
+        );
+      },
       width: "33%",
       align: "center",
     },
@@ -116,16 +133,22 @@ export const AlphaguiltyIncome = () => {
         </Link> */}
       </Box>
 
-      <Box mb={2}>
-        <Gauge
-          totalTokens={totalTokens}
-          currentLevel={currentLevel}
-          levels={levels}
-          nextLevel={nextLevel}
-        />
-      </Box>
+      {currentLevel !== null && totalTokens >= 0 && levels.length > 0 && (
+        <Box mb={2}>
+          <Gauge
+            totalTokens={totalTokens}
+            currentLevel={currentLevel}
+            levels={levels}
+            nextLevel={nextLevel}
+          />
+        </Box>
+      )}
 
-      <Box className={st.info} mb={2}>
+      <Box
+        className={st.info}
+        mb={2}
+        mt={{ xs: currentLevel && nextLevel && totalTokens && levels ? 0 : 2 }}
+      >
         <Info
           title="Referral Income"
           subtitle="Claimed"

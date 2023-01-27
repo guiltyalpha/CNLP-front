@@ -30,7 +30,7 @@ export const Gauge = ({
 
   const max = useMemo(() => {
     if (!nextLevel) {
-      return currentLevelParts[currentLevelParts.length - 1].tokensFrom;
+      return 0;
     }
 
     return nextLevel?.tokensFrom;
@@ -56,7 +56,7 @@ export const Gauge = ({
 
       const angle = angleScale(percent);
 
-      const markerLocation = getCoordsOnArc(angle, 150 - (150 - 145) / 1.9);
+      const markerLocation = getCoordsOnArc(angle, 140 - (140 - 135) / 1.9);
 
       return [...markerLocation, level.number];
     });
@@ -77,7 +77,7 @@ export const Gauge = ({
 
       const angle = angleScale(percent);
 
-      const markerLocation = getCoordsOnArc(angle, 143 - (143 - 138) / 1.9);
+      const markerLocation = getCoordsOnArc(angle, 133 - (133 - 128) / 1.9);
 
       return markerLocation;
     });
@@ -97,17 +97,17 @@ export const Gauge = ({
 
     const angle = angleScale(percent);
 
-    const markerLocation = getCoordsOnArc(angle, 136 - (136 - 131) / 1.9);
+    const markerLocation = getCoordsOnArc(angle, 126 - (126 - 121) / 1.9);
 
     return markerLocation;
   }, [max, totalTokens]);
 
   const arcPath = useMemo(() => {
     const backgroundArc = arc()
-      .innerRadius(136)
-      .outerRadius(131)
-      .startAngle(-Math.PI / 1.9)
-      .endAngle(Math.PI / 1.9)
+      .innerRadius(126)
+      .outerRadius(121)
+      .startAngle(-Math.PI / 1.86)
+      .endAngle(Math.PI / 1.86)
       .padAngle(0)
       .cornerRadius(0);
 
@@ -126,15 +126,15 @@ export const Gauge = ({
     const angle = angleScale(percent);
 
     const filledArc = arc()
-      .innerRadius(136)
-      .outerRadius(131)
-      .startAngle(-Math.PI / 1.9)
+      .innerRadius(126)
+      .outerRadius(121)
+      .startAngle(-Math.PI / 1.86)
       .endAngle(angle)
       .cornerRadius(1);
 
     //@ts-ignore
     return filledArc();
-  }, [max, totalTokens]);
+  }, [totalTokens]);
 
   return (
     <div className={st.wrapper}>
@@ -147,7 +147,7 @@ export const Gauge = ({
         </p>
       </div>
 
-      <svg width="301px" height="209px">
+      <svg width="301px" height="190px">
         <defs>
           <linearGradient id="colorGauge" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#D0E356" stopOpacity={1} />
@@ -184,7 +184,10 @@ export const Gauge = ({
               fill="rgba(255, 255, 255, 0.3)"
               textAnchor="middle"
               rotate={Math.round(part[0] / 2)}
-              style={{ transform: "translate(50.5%, 85.5%)", fontSize: "10px" }}
+              style={{
+                transform: "translate(50.5%, 85.5%)",
+                fontSize: "10px",
+              }}
             >
               {part[2]}
             </text>
@@ -200,7 +203,10 @@ export const Gauge = ({
               fill="rgba(255, 255, 255, 0.3)"
               textAnchor="start"
               rotate={Math.round(part[0] / 2)}
-              style={{ transform: "translate(50%, 86%)", fontSize: "5px" }}
+              style={{
+                transform: "translate(50%, 86%)",
+                fontSize: "5px",
+              }}
             >
               |
             </text>
