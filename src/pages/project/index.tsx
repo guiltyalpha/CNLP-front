@@ -8,11 +8,10 @@ import { useParams, Navigate, useLocation } from "react-router-dom";
 import { providers as etherProvider, Contract } from "ethers";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
 import { Helmet } from "react-helmet";
-import { Trans } from "@lingui/macro";
 
-import { LoggerService } from "@services";
+import { LoggerService, pageName } from "@services";
 import { IWalletTokenData, IProjectData, IProject } from "@models";
-import { WagmiContext, AppContext } from "@context";
+import { WagmiContext, AppContext, AnalyticsContext } from "@context";
 import { Loader } from "@components";
 import { whitelistingService, projectService } from "@api";
 
@@ -27,25 +26,16 @@ export const Project = () => {
   const { id } = useParams();
 
   const location = useLocation();
-  const prevLocation = useContextSelector(
-    AppContext,
-    state => state.prevLocation,
-  );
 
   const { chain } = useNetwork();
   const { address, connector } = useAccount();
   const { isLoading: switchNetworkLoading, switchNetworkAsync } =
     useSwitchNetwork();
 
-  const approveToken = useContextSelector(
-    WagmiContext,
-    state => state.approveToken,
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
   );
-  const checkAllowance = useContextSelector(
-    WagmiContext,
-    state => state.checkAllowance,
-  );
-
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
@@ -58,6 +48,19 @@ export const Project = () => {
     AppContext,
     state => state.isWalletConnectLoading,
   );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const approveToken = useContextSelector(
+    WagmiContext,
+    state => state.approveToken,
+  );
+  const checkAllowance = useContextSelector(
+    WagmiContext,
+    state => state.checkAllowance,
+  );
   const connectWalletF = useContextSelector(
     AppContext,
     state => state.connectWallet,
@@ -66,9 +69,9 @@ export const Project = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
-  const setIsWalletMobileConnectInit = useContextSelector(
-    AppContext,
-    state => state.setIsWalletMobileConnectInit,
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
@@ -582,13 +585,25 @@ export const Project = () => {
       !connectWalletF ||
       !projectData ||
       !projectData.project.chainId ||
-      !setIsWalletMobileConnectInit
+      !sendAnalyticsData
     ) {
       return;
     }
 
     if (isMobile) {
-      setIsWalletMobileConnectInit(true);
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+
       connectWalletF(projectData.project.chainId, "WalletConnect");
 
       return;

@@ -15,8 +15,8 @@ import {
   IStatusAllocation,
   IProject,
 } from "@models";
-import { LoggerService } from "@services";
-import { WagmiContext, AppContext } from "@context";
+import { LoggerService, pageName } from "@services";
+import { WagmiContext, AppContext, AnalyticsContext } from "@context";
 import { InfoCard } from "@components";
 import { dashboardService, projectService } from "@api";
 
@@ -43,12 +43,7 @@ export const Dashboard = () => {
   const networkSelect = useRef(null);
   const location = useLocation();
 
-  const prevLocation = useContextSelector(
-    AppContext,
-    state => state.prevLocation,
-  );
-
-  const { address } = useAccount();
+  const { address, connector } = useAccount();
 
   const { chain } = useNetwork();
   const {
@@ -63,6 +58,11 @@ export const Dashboard = () => {
 
   const [dataLoaded, setDataLoaded] = useState<boolean>(true);
   const networks = useContextSelector(WagmiContext, state => state.networks);
+
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
   const isWalletConnected = useContextSelector(
     AppContext,
     state => state.isWalletConnected,
@@ -75,6 +75,10 @@ export const Dashboard = () => {
     AppContext,
     state => state.isWalletPopupOpen,
   );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const connectWalletF = useContextSelector(
     AppContext,
@@ -84,9 +88,9 @@ export const Dashboard = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
-  const setIsWalletMobileConnectInit = useContextSelector(
-    AppContext,
-    state => state.setIsWalletMobileConnectInit,
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
   );
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
@@ -245,13 +249,25 @@ export const Dashboard = () => {
       !networks ||
       !networks[0].chainId ||
       !connectWalletF ||
-      !setIsWalletMobileConnectInit
+      !sendAnalyticsData
     ) {
       return;
     }
 
     if (isMobile) {
-      setIsWalletMobileConnectInit(true);
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+
       connectWalletF(networks[0].chainId, "WalletConnect");
 
       return;

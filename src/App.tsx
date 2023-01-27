@@ -97,10 +97,6 @@ export const App = () => {
     AppContext,
     state => state.isWalletPopupOpen,
   );
-  const isWalletMobileConnectInit = useContextSelector(
-    AppContext,
-    state => state.isWalletMobileConnectInit,
-  );
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
@@ -221,10 +217,7 @@ export const App = () => {
       return;
     }
 
-    if (
-      (isWalletPopupOpen?.status && sendAnalyticsData) ||
-      (isWalletMobileConnectInit && sendAnalyticsData)
-    ) {
+    if (isWalletPopupOpen?.status && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
       sendAnalyticsData({
@@ -238,7 +231,7 @@ export const App = () => {
         previousPage: pageName(prevLocationValue),
       });
     }
-  }, [isWalletPopupOpen, isWalletMobileConnectInit, userData]);
+  }, [isWalletPopupOpen, userData]);
 
   useEffect(() => {
     if (!userData) {

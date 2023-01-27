@@ -7,8 +7,8 @@ import { useSwitchNetwork, useDisconnect, useAccount } from "wagmi";
 import { Trans } from "@lingui/macro";
 
 import { Icon, Button } from "@components";
-import { AppContext } from "@context";
-import { HelperService, LoggerService } from "@services";
+import { AppContext, AnalyticsContext } from "@context";
+import { HelperService, LoggerService, pageName } from "@services";
 import { accountService } from "@api";
 
 import st from "./wallet-button.module.css";
@@ -24,6 +24,10 @@ export const WalletButton = () => {
     AppContext,
     state => state.accountInfo,
   );
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
@@ -35,6 +39,10 @@ export const WalletButton = () => {
   const isWalletConnectLoading = useContextSelector(
     AppContext,
     state => state.isWalletConnectLoading,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
   );
   const setAccountInfo = useContextSelector(
     AppContext,
@@ -51,6 +59,10 @@ export const WalletButton = () => {
   const setIsWalletMobileConnectInit = useContextSelector(
     AppContext,
     state => state.setIsWalletMobileConnectInit,
+  );
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
   );
 
   const isLoading = useMemo(() => {
@@ -70,7 +82,7 @@ export const WalletButton = () => {
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const handleConnect = async () => {
-    if (!connectWallet || !setIsWalletMobileConnectInit) {
+    if (!connectWallet || !setIsWalletMobileConnectInit || !sendAnalyticsData) {
       return;
     }
 
@@ -79,7 +91,19 @@ export const WalletButton = () => {
     }
 
     if (isMobile) {
-      setIsWalletMobileConnectInit(true);
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+
       connectWallet(null, "WalletConnect");
 
       return;

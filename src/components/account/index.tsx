@@ -7,9 +7,9 @@ import { Trans } from "@lingui/macro";
 import { useDisconnect, useAccount } from "wagmi";
 import { isMobile } from "react-device-detect";
 
-import { HelperService } from "@services";
+import { HelperService, pageName } from "@services";
 import { Image, Icon, Button } from "@components";
-import { AppContext } from "@context";
+import { AppContext, AnalyticsContext } from "@context";
 
 import st from "./account.module.css";
 
@@ -17,16 +17,24 @@ export const Account = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const { address } = useAccount();
+  const { address, connector } = useAccount();
   const { disconnectAsync } = useDisconnect();
 
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
   );
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
   const isWalletConnected = useContextSelector(
     AppContext,
     state => state.isWalletConnected,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
   );
   const connectWallet = useContextSelector(
     AppContext,
@@ -40,13 +48,13 @@ export const Account = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
-  const setIsWalletMobileConnectInit = useContextSelector(
-    AppContext,
-    state => state.setIsWalletMobileConnectInit,
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
   );
 
   const handleConnect = async () => {
-    if (!connectWallet || !setIsWalletMobileConnectInit) {
+    if (!connectWallet || !sendAnalyticsData) {
       return;
     }
 
@@ -65,7 +73,18 @@ export const Account = () => {
     }
 
     if (isMobile) {
-      setIsWalletMobileConnectInit(true);
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
 
       connectWallet(null, "WalletConnect");
 

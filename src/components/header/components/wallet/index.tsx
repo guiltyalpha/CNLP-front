@@ -6,17 +6,21 @@ import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
 import { Trans } from "@lingui/macro";
 
-import { HelperService } from "@services";
+import { HelperService, pageName } from "@services";
 import { Button, Icon, Menu } from "@components";
-import { AppContext } from "@context";
+import { AppContext, AnalyticsContext } from "@context";
 
 import st from "./wallet.module.css";
 
 export const Wallet = () => {
-  const { address } = useAccount();
+  const { address, connector } = useAccount();
   const { disconnectAsync } = useDisconnect();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
@@ -28,6 +32,10 @@ export const Wallet = () => {
   const isWalletConnectLoading = useContextSelector(
     AppContext,
     state => state.isWalletConnectLoading,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
   );
 
   const connectWallet = useContextSelector(
@@ -42,9 +50,9 @@ export const Wallet = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
-  const setIsWalletMobileConnectInit = useContextSelector(
-    AppContext,
-    state => state.setIsWalletMobileConnectInit,
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
   );
 
   const shortAddress = useMemo(() => {
@@ -82,7 +90,7 @@ export const Wallet = () => {
   };
 
   const handleConnect = async () => {
-    if (!connectWallet || !setIsWalletMobileConnectInit) {
+    if (!connectWallet || !sendAnalyticsData) {
       return;
     }
 
@@ -91,7 +99,19 @@ export const Wallet = () => {
     }
 
     if (isMobile) {
-      setIsWalletMobileConnectInit(true);
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+
       connectWallet(null, "WalletConnect");
 
       return;
