@@ -66,6 +66,10 @@ export const Project = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
+  const setIsWalletMobileConnectInit = useContextSelector(
+    AppContext,
+    state => state.setIsWalletMobileConnectInit,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -574,11 +578,17 @@ export const Project = () => {
   };
 
   const connectWallet = () => {
-    if (!connectWalletF || !projectData || !projectData.project.chainId) {
+    if (
+      !connectWalletF ||
+      !projectData ||
+      !projectData.project.chainId ||
+      !setIsWalletMobileConnectInit
+    ) {
       return;
     }
 
     if (isMobile) {
+      setIsWalletMobileConnectInit(true);
       connectWalletF(projectData.project.chainId, "WalletConnect");
 
       return;

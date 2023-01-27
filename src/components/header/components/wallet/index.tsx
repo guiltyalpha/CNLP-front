@@ -42,6 +42,10 @@ export const Wallet = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
+  const setIsWalletMobileConnectInit = useContextSelector(
+    AppContext,
+    state => state.setIsWalletMobileConnectInit,
+  );
 
   const shortAddress = useMemo(() => {
     if (!address) {
@@ -78,7 +82,7 @@ export const Wallet = () => {
   };
 
   const handleConnect = async () => {
-    if (!connectWallet) {
+    if (!connectWallet || !setIsWalletMobileConnectInit) {
       return;
     }
 
@@ -87,6 +91,7 @@ export const Wallet = () => {
     }
 
     if (isMobile) {
+      setIsWalletMobileConnectInit(true);
       connectWallet(null, "WalletConnect");
 
       return;

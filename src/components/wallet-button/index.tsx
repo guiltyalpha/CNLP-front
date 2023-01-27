@@ -48,6 +48,10 @@ export const WalletButton = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
+  const setIsWalletMobileConnectInit = useContextSelector(
+    AppContext,
+    state => state.setIsWalletMobileConnectInit,
+  );
 
   const isLoading = useMemo(() => {
     if (switchNetworkLoading) {
@@ -66,7 +70,7 @@ export const WalletButton = () => {
   }, [switchNetworkLoading, isWalletPopupOpen, isWalletConnectLoading]);
 
   const handleConnect = async () => {
-    if (!connectWallet) {
+    if (!connectWallet || !setIsWalletMobileConnectInit) {
       return;
     }
 
@@ -75,6 +79,7 @@ export const WalletButton = () => {
     }
 
     if (isMobile) {
+      setIsWalletMobileConnectInit(true);
       connectWallet(null, "WalletConnect");
 
       return;

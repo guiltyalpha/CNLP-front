@@ -40,9 +40,13 @@ export const Account = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
+  const setIsWalletMobileConnectInit = useContextSelector(
+    AppContext,
+    state => state.setIsWalletMobileConnectInit,
+  );
 
   const handleConnect = async () => {
-    if (!connectWallet) {
+    if (!connectWallet || !setIsWalletMobileConnectInit) {
       return;
     }
 
@@ -61,6 +65,8 @@ export const Account = () => {
     }
 
     if (isMobile) {
+      setIsWalletMobileConnectInit(true);
+
       connectWallet(null, "WalletConnect");
 
       return;

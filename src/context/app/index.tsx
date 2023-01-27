@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { createContext } from "use-context-selector";
-import { useConnect, useAccount, useDisconnect } from "wagmi";
+import { useConnect, useAccount } from "wagmi";
 
 import {
   TThemne,
@@ -38,6 +38,7 @@ export interface IAppContext {
   isReferralPopupResultOpen: IReferralPopupResult | null;
   isReferralCodeLoading: boolean;
   isRestrictionForWalletPopupOpen: IRestrictionForWallet | null;
+  isWalletMobileConnectInit: boolean;
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
@@ -68,6 +69,7 @@ export interface IAppContext {
   setIsRestrictionForWalletPopupOpen: React.Dispatch<
     React.SetStateAction<IRestrictionForWallet | null>
   >;
+  setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -97,6 +99,8 @@ export const AppProvider = ({ children }: any) => {
   const [localReferralCode, setLocalReferralCode] = useState<string | null>(
     null,
   );
+  const [isWalletMobileConnectInit, setIsWalletMobileConnectInit] =
+    useState<boolean>(false);
 
   const [accountInfo, setAccountInfo] = useState<IAccount>({
     connected: false,
@@ -112,7 +116,6 @@ export const AppProvider = ({ children }: any) => {
   const { connectAsync, connectors } = useConnect();
 
   const { address } = useAccount();
-  const { disconnectAsync } = useDisconnect();
 
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
     status: false,
@@ -225,6 +228,7 @@ export const AppProvider = ({ children }: any) => {
     chainId: string | number | null,
     connector: TWallet,
   ) => {
+    setIsWalletMobileConnectInit(false);
     setIsWalletConnectLoading(true);
 
     if (connector === "Metamask" && chainId) {
@@ -336,6 +340,7 @@ export const AppProvider = ({ children }: any) => {
     isRestrictionForCreationPopupOpen,
     isRestrictionForWalletPopupOpen,
     isInviteReferralsPopupOpen,
+    isWalletMobileConnectInit,
     isReferralPopupResultOpen,
     isWalletConnectLoading,
     isReferralCodeLoading,
@@ -367,6 +372,7 @@ export const AppProvider = ({ children }: any) => {
     setIsReferralCodeLoading,
     setIsWalletConnectLoading,
     setIsReferralPopupResultOpen,
+    setIsWalletMobileConnectInit,
     setIsInviteReferralsPopupOpen,
     setIsRestrictionForWalletPopupOpen,
     setIsRestrictionForCreationPopupOpen,

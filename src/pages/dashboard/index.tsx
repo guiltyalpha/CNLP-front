@@ -84,6 +84,10 @@ export const Dashboard = () => {
     AppContext,
     state => state.setIsWalletPopupOpen,
   );
+  const setIsWalletMobileConnectInit = useContextSelector(
+    AppContext,
+    state => state.setIsWalletMobileConnectInit,
+  );
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
@@ -237,11 +241,17 @@ export const Dashboard = () => {
   };
 
   const connectWallet = () => {
-    if (!networks || !networks[0].chainId || !connectWalletF) {
+    if (
+      !networks ||
+      !networks[0].chainId ||
+      !connectWalletF ||
+      !setIsWalletMobileConnectInit
+    ) {
       return;
     }
 
     if (isMobile) {
+      setIsWalletMobileConnectInit(true);
       connectWalletF(networks[0].chainId, "WalletConnect");
 
       return;

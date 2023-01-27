@@ -1,10 +1,9 @@
 import { useMemo } from "react";
-import { isMobile } from "react-device-detect";
 import classnames from "classnames";
 import { DateTime } from "luxon";
 import { Trans } from "@lingui/macro";
 
-import { Button, Icon } from "@components";
+import { Button } from "@components";
 
 import st from "./hero.module.css";
 
@@ -74,7 +73,9 @@ export const EventHeroSection = ({
       />
 
       <div className={st.event}>
-        <h2 className={st["event-caption"]}>Event participants</h2>
+        <h2 className={st["event-caption"]}>
+          <Trans>Event participants</Trans>
+        </h2>
 
         <p className={st["event-count"]}>+{eventCount}</p>
 
