@@ -6,6 +6,7 @@ import { styled } from "@mui/system";
 import { Icon } from "@components";
 
 import { IInputType, InputTypes } from "@models";
+import classNames from "classnames";
 
 // @ts-ignore
 const StyledInputElement = styled("input")(({ ownerState }) => {
@@ -70,7 +71,14 @@ const CustomInput = React.forwardRef(
         </div>
 
         {props.error && props.errortext && (
-          <Box className="c-font-14-19 c-font-color-4" component="p" mt={0.5}>
+          <Box
+            className={classNames(
+              "c-font-14-19 c-font-color-4 error",
+              props.classnames?.error || "",
+            )}
+            component="p"
+            mt={0.5}
+          >
             {props.errortext}
           </Box>
         )}
@@ -85,6 +93,9 @@ interface Props extends InputUnstyledProps {
   name?: string;
   styles?: IInputType;
   type?: "text" | "number" | "password";
+  classnames?: {
+    error: string;
+  };
 }
 
 export const Input = ({
@@ -98,6 +109,8 @@ export const Input = ({
   errortext,
   type,
   onChange,
+  onBlur,
+  classnames,
 }: Props) => {
   return (
     <CustomInput
@@ -111,6 +124,8 @@ export const Input = ({
       type={type}
       errortext={errortext}
       onChange={onChange}
+      onBlur={onBlur}
+      classnames={classnames}
     />
   );
 };

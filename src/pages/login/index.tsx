@@ -8,6 +8,7 @@ import { Helmet } from "react-helmet";
 import {
   AuthCodeStep,
   AuthConfirmStep,
+  ForgotPasswordSent,
   LimitMessage,
   ReferralCodeStep,
 } from "@components";
@@ -19,6 +20,7 @@ import { accountService, authService } from "@api";
 import { InitStep } from "./components/init-step";
 
 import st from "./login.module.css";
+import { ForgotPassword } from "../../components/auth/forgot-password/index";
 
 export const Login = () => {
   const componentMounted = useRef(true);
@@ -28,6 +30,9 @@ export const Login = () => {
   const [currentStep, setCurrentStep] = useState<
     "login" | "sign-up" | "referral-code" | "code" | "confirm"
   >("login");
+  const [forgotPasswordStep, setForgotPasswordStep] = useState<
+    null | "forgot-password" | "forgot-password-sent"
+  >(null);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
@@ -158,13 +163,18 @@ export const Login = () => {
       </Helmet>
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
-        {!isReqError && currentStep === "login" && (
-          <InitStep handleAuth={handleAuth} />
+        {!isReqError && currentStep === "login" && !forgotPasswordStep && (
+          <InitStep
+            handleAuth={handleAuth}
+            handleForgotPass={() => setForgotPasswordStep("forgot-password")}
+          />
         )}
 
-        {currentStep === "referral-code" && <ReferralCodeStep />}
+        {currentStep === "referral-code" && !forgotPasswordStep && (
+          <ReferralCodeStep />
+        )}
 
-        {!isReqError && currentStep === "code" && (
+        {!isReqError && currentStep === "code" && !forgotPasswordStep && (
           <AuthCodeStep
             twoFaToken={twoFaToken}
             userPhoneNumber={userPhoneNumber}
@@ -174,7 +184,7 @@ export const Login = () => {
           />
         )}
 
-        {!isReqError && currentStep === "confirm" && (
+        {!isReqError && currentStep === "confirm" && !forgotPasswordStep && (
           <AuthConfirmStep
             twoFaToken={twoFaToken}
             currentDate={currentDate}
@@ -185,7 +195,17 @@ export const Login = () => {
           />
         )}
 
-        {isReqError && <LimitMessage />}
+        {forgotPasswordStep === "forgot-password" && (
+          <ForgotPassword
+            handleNextStep={() => setForgotPasswordStep("forgot-password-sent")}
+            handleBack={() => setForgotPasswordStep(null)}
+          />
+        )}
+        {forgotPasswordStep === "forgot-password-sent" && (
+          <ForgotPasswordSent handleBack={() => setForgotPasswordStep(null)} />
+        )}
+
+        {isReqError && !forgotPasswordStep && <LimitMessage />}
       </Box>
     </div>
   );

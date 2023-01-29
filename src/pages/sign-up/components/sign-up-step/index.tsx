@@ -5,16 +5,22 @@ import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
-import { DiscordLogin, TwitterLogin, GoogleLogin } from "@components";
+import {
+  DiscordLogin,
+  TwitterLogin,
+  GoogleLogin,
+  EmailLogin,
+} from "@components";
 import { TSocialDataType, TSocialAuthType } from "@models";
 
 import st from "../../sign-up.module.css";
 
 type Props = {
   handleAuth: (data: TSocialDataType, type: TSocialAuthType) => Promise<void>;
+  handleEmailAuth: () => void;
 };
 
-export const SignUpStep = ({ handleAuth }: Props) => {
+export const SignUpStep = ({ handleAuth, handleEmailAuth }: Props) => {
   const setIsSocialAuthLoaded = useContextSelector(
     AppContext,
     state => state.setIsSocialAuthLoaded,
@@ -89,6 +95,14 @@ export const SignUpStep = ({ handleAuth }: Props) => {
               isSocialLoaded={isSocialAuthLoaded}
               iconSize="24"
               clickInitFn={clickInitFn}
+            />
+
+            <EmailLogin
+              className={classnames(st.button, st["button-email"])}
+              text="Sign Up via Email"
+              isSocialLoaded={isSocialAuthLoaded}
+              iconSize="24"
+              clickInitFn={handleEmailAuth}
             />
           </>
         )}

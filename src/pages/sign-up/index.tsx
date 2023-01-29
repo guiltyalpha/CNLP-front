@@ -10,6 +10,7 @@ import {
   AuthConfirmStep,
   LimitMessage,
   ReferralCodeStep,
+  EmailAuth,
 } from "@components";
 import { AppContext } from "@context";
 import { accountService, authService } from "@api";
@@ -29,6 +30,7 @@ export const SignUp = () => {
   const [currentStep, setCurrentStep] = useState<
     "login" | "sign-up" | "referral-code" | "code" | "confirm"
   >("sign-up");
+  const [authByEmail, setAuthByEmail] = useState<boolean>(false);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
@@ -153,6 +155,8 @@ export const SignUp = () => {
     }
   };
 
+  const handleEmailAuth = () => setAuthByEmail(true);
+
   useEffect(() => {
     return () => {
       componentMounted.current = false;
@@ -178,11 +182,20 @@ export const SignUp = () => {
       </Helmet>
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
-        {currentStep === "sign-up" && <SignUpStep handleAuth={handleAuth} />}
+        {currentStep === "sign-up" && !authByEmail && (
+          <SignUpStep
+            handleAuth={handleAuth}
+            handleEmailAuth={handleEmailAuth}
+          />
+        )}
 
-        {currentStep === "referral-code" && <ReferralCodeStep />}
+        {currentStep === "referral-code" && !authByEmail && (
+          <ReferralCodeStep />
+        )}
 
-        {!isReqError && currentStep === "code" && (
+        {authByEmail && <EmailAuth />}
+
+        {!isReqError && currentStep === "code" && !authByEmail && (
           <AuthCodeStep
             twoFaToken={twoFaToken}
             userPhoneNumber={userPhoneNumber}
@@ -192,7 +205,7 @@ export const SignUp = () => {
           />
         )}
 
-        {!isReqError && currentStep === "confirm" && (
+        {!isReqError && currentStep === "confirm" && !authByEmail && (
           <AuthConfirmStep
             twoFaToken={twoFaToken}
             currentDate={currentDate}
@@ -203,7 +216,7 @@ export const SignUp = () => {
           />
         )}
 
-        {isReqError && <LimitMessage />}
+        {isReqError && !authByEmail && <LimitMessage />}
       </Box>
     </div>
   );

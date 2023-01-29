@@ -60,6 +60,11 @@
   text-decoration: none !important;
 }
 
+.button span {
+  width: 148px;
+  text-align: left;
+}
+
 .button-twitter svg {
   color: var(--tasks-twitter-icon-color);
 }
@@ -70,6 +75,10 @@
 
 .button-google svg {
   color: var(--tasks-google-icon-color);
+}
+
+.button-email svg {
+  color: #d5f222;
 }
 
 .butt {

@@ -1,0 +1,42 @@
+.butt {
+  width: 100%;
+}
+
+.decor {
+  width: 100%;
+  border-bottom: 1px solid rgb(217 217 217 / 10%);
+}
+
+.form {
+  width: 100%;
+}
+
+.input {
+  position: relative;
+}
+
+.error {
+  text-align: left;
+  position: absolute;
+  bottom: 0;
+  transform: translateY(calc(100% + 4px));
+}
+
+.helper {
+  font-family: var(--font-family-1);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #ffffff;
+}
+
+.policy {
+  opacity: 0.3;
+}
+
+@media (min-width: 360px) {
+  .decor,
+  .form {
+    max-width: 328px;
+  }
+}
