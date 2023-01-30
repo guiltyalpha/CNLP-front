@@ -23,10 +23,10 @@
   height: 40px !important;
   padding: 8px 12px !important;
   display: flex;
+  justify-content: center;
   align-items: center;
   background-color: transparent !important;
   border: none !important;
-  text-align: center;
   white-space: nowrap;
   text-decoration: none;
   transition: background-color 0.3s;
