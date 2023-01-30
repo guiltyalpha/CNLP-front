@@ -111,7 +111,7 @@ export const MonthlyReferralVolume = () => {
         )}
       >
         {monthlyReferralVolume}
-        <Trans> Referrals</Trans>
+        <Trans>AQ</Trans>
       </Box>
 
       <Box component="p" className="c-font-14-20 c-font-color" mb={2}>
