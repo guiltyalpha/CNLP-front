@@ -1,3 +1,4 @@
+import { Box } from "@mui/material";
 import { useRef, useState } from "react";
 import { Trans } from "@lingui/macro";
 
@@ -15,6 +16,17 @@ export const ShowMore = ({ children }: Props) => {
 
   return (
     <section>
+      <Box
+        mb={{ xs: isOpened ? 1.2 : 0 }}
+        className={st.content}
+        ref={wrapper}
+        style={{
+          height: isOpened ? `${wrapper.current?.scrollHeight}px` : "0px",
+        }}
+      >
+        {children}
+      </Box>
+
       <header className={st.header}>
         <Button
           className={st.button}
@@ -40,16 +52,6 @@ export const ShowMore = ({ children }: Props) => {
           </>
         </Button>
       </header>
-
-      <div
-        className={st.content}
-        ref={wrapper}
-        style={{
-          height: isOpened ? `${wrapper.current?.scrollHeight}px` : "0px",
-        }}
-      >
-        {children}
-      </div>
     </section>
   );
 };

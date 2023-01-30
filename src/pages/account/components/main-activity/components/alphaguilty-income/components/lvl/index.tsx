@@ -1,3 +1,5 @@
+import classnames from "classnames";
+
 import { Image } from "@components";
 import { HelperService } from "@services";
 
@@ -7,11 +9,12 @@ type Props = {
   image: string;
   points: number;
   name: string;
+  highlited: boolean;
 };
 
-export const Lvl = ({ image, points, name }: Props) => {
+export const Lvl = ({ image, points, name, highlited }: Props) => {
   return (
-    <section className={st.content}>
+    <section className={classnames(st.content, { [st.active]: highlited })}>
       <div className={st.image}>
         <Image src={image} alt={name} size="10" />
       </div>

@@ -96,7 +96,7 @@ export const AlphaguiltyIncome = () => {
 
   const columns: ITableColumn<ILevel>[] = [
     {
-      header: "Place",
+      header: "User points",
       render: ({ tokensFrom }: ILevel) => {
         const tokens = tokensFrom || 0;
 
@@ -110,13 +110,13 @@ export const AlphaguiltyIncome = () => {
       align: "center",
     },
     {
-      header: "Profit",
+      header: "Names",
       render: ({ name }: ILevel) => <p className="table-content">{name}</p>,
       width: "33%",
       align: "center",
     },
     {
-      header: "Places",
+      header: "Levels",
       render: ({ place }: ILevel) => <p className="table-content">{place}</p>,
       width: "33%",
       align: "center",
@@ -166,6 +166,7 @@ export const AlphaguiltyIncome = () => {
               image={`${process.env.REACT_APP_S3_BUCKET}/${level.avatar}`}
               points={level.tokensFrom}
               name={level.name}
+              highlited={currentLevel?.name === level.name}
             />
           ))}
       </Box>
@@ -178,7 +179,7 @@ export const AlphaguiltyIncome = () => {
             mt={1}
             mb={1}
           >
-            <Trans>AlphaQuest Levels</Trans>
+            <Trans>AlphaGuilty Levels</Trans>
           </Box>
 
           <Table

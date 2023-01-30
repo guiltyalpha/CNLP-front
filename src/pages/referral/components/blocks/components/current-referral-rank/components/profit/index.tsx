@@ -47,8 +47,10 @@ export const Profit = ({ currentRank, nextRanks }: Props) => {
             className={classnames(st.text, "c-font-14-18 c-font-color")}
           >
             <Trans>Max. referral profit</Trans>{" "}
-            <span className="c-font-color-3">{currentRank.profit}%</span> from
-            <Trans>group volume</Trans>
+            <Box mr={1} component="span" className="c-font-color-3">
+              {currentRank.profit}%
+            </Box>
+            <Trans>from group volume</Trans>
           </Box>
         </Box>
       )}

@@ -5,7 +5,7 @@
 
 .content {
   overflow: hidden;
-  transition: height .3s;
+  transition: height 0.3s;
 }
 
 .button {

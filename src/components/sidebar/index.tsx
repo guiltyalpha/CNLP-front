@@ -74,9 +74,9 @@ export const Sidebar = () => {
         </Scroll>
       </nav>
 
-      <Box className={st.languageSelector}>
+      {/* <Box className={st.languageSelector}>
         <LanguagesSelector />
-      </Box>
+      </Box> */}
 
       <footer className={st.footer}>
         {!accountInfo?.connected && (

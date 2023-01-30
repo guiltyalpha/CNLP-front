@@ -70,7 +70,7 @@ export const LoginInfo = () => {
                 }
               }}
             >
-              <Trans>Invite Now</Trans>
+              <Trans>Invite New Referrals</Trans>
             </Button>
           )}
         </div>

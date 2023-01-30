@@ -154,7 +154,8 @@ export const CurrentReferralRank = () => {
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
             <Trans>
-              You need {nextRank?.tokensFrom}AQ to get the next referral level
+              You need {nextRank?.tokensFrom ? nextRank?.tokensFrom : ""}AQ to
+              get the next referral level
             </Trans>
           </Box>
         </InviteReferralButton>
