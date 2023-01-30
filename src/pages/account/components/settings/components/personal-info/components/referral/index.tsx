@@ -62,13 +62,22 @@ export const Referral = () => {
     onSubmit: sendForm,
   });
 
-  async function sendForm(values: FormFields) {
+  function sendForm(values: FormFields) {
+    if (values.referralCode === "") {
+      return;
+    }
+
+    addReferralCode(values.referralCode);
+  }
+
+  const addReferralCode = async (code: string) => {
     if (
-      values.referralCode === "" ||
-      !setAccountInfo ||
+      !code ||
       !accountInfo ||
+      !setIsReferralCodeLoading ||
       !setIsReferralPopupResultOpen ||
-      !setLocalReferralCode
+      !setLocalReferralCode ||
+      !setAccountInfo
     ) {
       return;
     }
@@ -77,48 +86,12 @@ export const Referral = () => {
 
     try {
       await accountService.postAddReferral({
-        code: values.referralCode,
+        code,
       });
 
-      setIsReferralPopupResultOpen({
-        open: true,
-        type: "success",
-      });
-    } catch (error: any) {
-      const { response } = error;
-
-      if (
-        (response.status === 400 && response.data.errorCode === 1010) ||
-        response.data.errorCode === 1011
-      ) {
-        setIsReferralPopupResultOpen({
-          open: true,
-          type: "error",
-        });
-
-        return;
-      }
-
-      LoggerService.error("Error during update user info", error);
-    } finally {
-      setIsLoaded(true);
-      setLocalReferralCode(null);
-    }
-  }
-
-  const addReferralCode = async () => {
-    if (
-      !localReferralCode ||
-      !setIsReferralCodeLoading ||
-      !setIsReferralPopupResultOpen ||
-      !setLocalReferralCode
-    ) {
-      return;
-    }
-
-    try {
-      await accountService.postAddReferral({
-        code: localReferralCode,
+      setAccountInfo({
+        ...accountInfo,
+        isAbilityToBeReferrer: false,
       });
 
       setIsReferralPopupResultOpen({
@@ -129,31 +102,32 @@ export const Referral = () => {
       const { response } = error;
 
       if (response.status === 400 && response.data.errorCode === 1010) {
-        formik.setErrors({ referralCode: error.message });
+        formik.setErrors({ referralCode: response.data.message });
 
         return;
       }
 
       if (response.status === 400 && response.data.errorCode === 1011) {
-        formik.setErrors({ referralCode: error.message });
+        formik.setErrors({ referralCode: response.data.message });
 
         return;
       }
 
       if (response.status === 400 && response.data.errorCode === 1012) {
-        formik.setErrors({ referralCode: error.message });
+        formik.setErrors({ referralCode: response.data.message });
 
         return;
       }
 
       if (response.status === 400 && response.data.errorCode === 1015) {
-        formik.setErrors({ referralCode: error.message });
+        formik.setErrors({ referralCode: response.data.message });
 
         return;
       }
 
       LoggerService.error("Error during adding referral code", error);
     } finally {
+      setIsLoaded(true);
       setIsReferralCodeLoading(false);
       setLocalReferralCode(null);
     }
@@ -181,7 +155,7 @@ export const Referral = () => {
 
   useEffect(() => {
     if (localReferralCode) {
-      addReferralCode();
+      addReferralCode(localReferralCode);
     }
   }, [localReferralCode]);
 
