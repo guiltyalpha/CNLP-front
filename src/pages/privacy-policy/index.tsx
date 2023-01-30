@@ -8,7 +8,7 @@ import { Trans } from "@lingui/macro";
 import { Link } from "@components";
 import { AppContext } from "@context";
 
-export const PrivacyPolicy = () => {
+const PrivacyPolicy = () => {
   const location = useLocation();
   const prevLocation = useContextSelector(
     AppContext,
@@ -818,3 +818,5 @@ export const PrivacyPolicy = () => {
     </div>
   );
 };
+
+export default PrivacyPolicy;

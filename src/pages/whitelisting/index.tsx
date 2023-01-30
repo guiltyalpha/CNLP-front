@@ -28,7 +28,7 @@ interface FormFields {
   telegram: string;
 }
 
-export const Whitelisting = () => {
+const Whitelisting = () => {
   const navigate = useNavigate();
   const componentMounted = useRef(true);
   const recaptchaRef = useRef<ReCAPTCHA>();
@@ -492,3 +492,5 @@ export const Whitelisting = () => {
     </>
   );
 };
+
+export default Whitelisting;

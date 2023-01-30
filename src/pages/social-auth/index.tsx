@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-export const SocialAuth = () => {
+const SocialAuth = () => {
   useEffect(() => {
     window.opener.parent.postMessage(
       { target: "auth_result", location: window.location.href },
@@ -14,3 +14,5 @@ export const SocialAuth = () => {
 
   return <div className="background-other"></div>;
 };
+
+export default SocialAuth;

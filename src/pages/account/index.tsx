@@ -14,7 +14,7 @@ import { Banner } from "./components/bunner";
 
 import st from "./account.module.css";
 
-export const Account = () => {
+const Account = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -103,3 +103,5 @@ export const Account = () => {
     </div>
   );
 };
+
+export default Account;

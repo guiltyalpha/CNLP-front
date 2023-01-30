@@ -16,7 +16,7 @@ import { Filter } from "./components/filter";
 
 import st from "./launcher.module.css";
 
-export const Launcher = () => {
+const Launcher = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -313,3 +313,5 @@ export const Launcher = () => {
     </div>
   );
 };
+
+export default Launcher;

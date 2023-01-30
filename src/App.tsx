@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, lazy, Suspense } from "react";
 import OneSignal from "react-onesignal";
 import { useEffect, useRef } from "react";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
@@ -16,28 +16,26 @@ import {
   LANGUAGES,
 } from "@context";
 
-import {
-  TwitterSpace2Event,
-  TermsAndCondition,
-  LoyaltyProject,
-  ReferralInvite,
-  PrivacyPolicy,
-  QuestProject,
-  Whitelisting,
-  OnlineEvent,
-  SocialAuth,
-  Shortener,
-  Dashboard,
-  NotFound,
-  Launcher,
-  Referral,
-  Account,
-  Project,
-  SignUp,
-  Login,
-  Quest,
-  Home,
-} from "@pages";
+const Home = lazy(() => import("@pages/home"));
+const Quest = lazy(() => import("@pages/quest"));
+const Login = lazy(() => import("@pages/login"));
+const SignUp = lazy(() => import("@pages/sign-up"));
+const SocialAuth = lazy(() => import("@pages/social-auth"));
+const Project = lazy(() => import("@pages/project"));
+const Dashboard = lazy(() => import("@pages/dashboard"));
+const Whitelisting = lazy(() => import("@pages/whitelisting"));
+const PrivacyPolicy = lazy(() => import("@pages/privacy-policy"));
+const TermsAndCondition = lazy(() => import("@pages/terms-and-condition"));
+const TwitterSpace2Event = lazy(() => import("@pages/events/twitterspace2"));
+const OnlineEvent = lazy(() => import("@pages/events/online-event"));
+const LoyaltyProject = lazy(() => import("@pages/loyalty-project"));
+const ReferralInvite = lazy(() => import("@pages/referral-invite"));
+const QuestProject = lazy(() => import("@pages/quest-project"));
+const Shortener = lazy(() => import("@pages/shortener"));
+const NotFound = lazy(() => import("@pages/not-found"));
+const Launcher = lazy(() => import("@pages/launcher"));
+const Referral = lazy(() => import("@pages/referral"));
+const Account = lazy(() => import("@pages/account"));
 
 import {
   Icons,
@@ -328,53 +326,71 @@ export const App = () => {
             {!location.pathname.includes("whitelisting") && <Sidebar />}
             {<AccountSidebar />}
 
-            <div className={st.content}>
-              <Scroll scrollTo={scrollTo}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/twitter/callback" element={<SocialAuth />} />
-                  <Route path="/discord/callback" element={<SocialAuth />} />
-                  <Route path="/google/callback" element={<SocialAuth />} />
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/sign-up" element={<SignUp />} />
-                  <Route path="/project/:id" element={<Project />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route
-                    path="/whitelisting/:projectLinkTitle"
-                    element={<Whitelisting />}
-                  />
-                  <Route
-                    path="/terms-and-condition"
-                    element={<TermsAndCondition />}
-                  />
-                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                  <Route path="/alpha-launcher" element={<Launcher />} />
-                  <Route path="/account" element={<Account />} />
-                  <Route
-                    path="/loyalty"
-                    element={<Navigate to="/quest" replace />}
-                  />
-                  <Route path="/loyalty/:id" element={<LoyaltyProject />} />
-                  <Route path="/quest" element={<Quest />} />
-                  <Route path="/quest/:id" element={<QuestProject />} />
-                  <Route
-                    path="/events/online-meetup"
-                    element={<OnlineEvent />}
-                  />
-                  <Route
-                    path="/events/twitterspace2"
-                    element={<TwitterSpace2Event />}
-                  />
-                  <Route path="/referral-invite" element={<ReferralInvite />} />
-                  <Route path="/referral" element={<Referral />} />
-                  <Route path="/404" element={<NotFound />} />
-                  <Route path="/:param" element={<Shortener />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+            <Suspense
+              fallback={
+                <>
+                  <div className={st.content}>
+                    <div
+                      className="background-other"
+                      style={{ position: "relative" }}
+                    >
+                      <Loader />
+                    </div>
+                  </div>
+                </>
+              }
+            >
+              <div className={st.content}>
+                <Scroll scrollTo={scrollTo}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/twitter/callback" element={<SocialAuth />} />
+                    <Route path="/discord/callback" element={<SocialAuth />} />
+                    <Route path="/google/callback" element={<SocialAuth />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/sign-up" element={<SignUp />} />
+                    <Route path="/project/:id" element={<Project />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route
+                      path="/whitelisting/:projectLinkTitle"
+                      element={<Whitelisting />}
+                    />
+                    <Route
+                      path="/terms-and-condition"
+                      element={<TermsAndCondition />}
+                    />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/alpha-launcher" element={<Launcher />} />
+                    <Route path="/account" element={<Account />} />
+                    <Route
+                      path="/loyalty"
+                      element={<Navigate to="/quest" replace />}
+                    />
+                    <Route path="/loyalty/:id" element={<LoyaltyProject />} />
+                    <Route path="/quest" element={<Quest />} />
+                    <Route path="/quest/:id" element={<QuestProject />} />
+                    <Route
+                      path="/events/online-meetup"
+                      element={<OnlineEvent />}
+                    />
+                    <Route
+                      path="/events/twitterspace2"
+                      element={<TwitterSpace2Event />}
+                    />
+                    <Route
+                      path="/referral-invite"
+                      element={<ReferralInvite />}
+                    />
+                    <Route path="/referral" element={<Referral />} />
+                    <Route path="/404" element={<NotFound />} />
+                    <Route path="/:param" element={<Shortener />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
 
-                {!location.pathname.includes("whitelisting") && <Footer />}
-              </Scroll>
-            </div>
+                  {!location.pathname.includes("whitelisting") && <Footer />}
+                </Scroll>
+              </div>
+            </Suspense>
           </div>
         </div>
       )}

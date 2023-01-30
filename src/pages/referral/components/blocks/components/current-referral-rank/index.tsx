@@ -130,7 +130,7 @@ export const CurrentReferralRank = () => {
           </div>
 
           <div className={st["progress-footer"]}>
-            {currentRank && currentRank.name && currentRank.tokensFrom && (
+            {currentRank && currentRank.name && currentRank.tokensFrom >= 0 && (
               <p className="c-font-12-16 c-font-color-2">
                 {currentRank.tokensFrom}AQ - <Trans>Rank</Trans>{" "}
                 {currentRank.name}

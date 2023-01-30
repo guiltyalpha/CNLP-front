@@ -20,7 +20,7 @@ import { SignUpStep } from "./components/sign-up-step";
 
 import st from "./sign-up.module.css";
 
-export const SignUp = () => {
+const SignUp = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
   const navigate = useNavigate();
@@ -208,3 +208,5 @@ export const SignUp = () => {
     </div>
   );
 };
+
+export default SignUp;

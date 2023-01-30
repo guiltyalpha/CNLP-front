@@ -8,7 +8,7 @@ import { StickyBar } from "./components/sticky-bar";
 
 import st from "./referral.module.css";
 
-export const Referral = () => {
+const Referral = () => {
   return (
     <div className="background-other">
       <Helmet>
@@ -42,3 +42,5 @@ export const Referral = () => {
     </div>
   );
 };
+
+export default Referral;

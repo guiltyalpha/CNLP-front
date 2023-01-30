@@ -38,7 +38,7 @@ const chainFilterStatuses: IStatusAllocation[] = [
   },
 ];
 
-export const Dashboard = () => {
+const Dashboard = () => {
   const componentMounted = useRef(true);
   const networkSelect = useRef(null);
   const location = useLocation();
@@ -362,3 +362,5 @@ export const Dashboard = () => {
     </div>
   );
 };
+
+export default Dashboard;

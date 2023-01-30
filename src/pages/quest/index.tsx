@@ -24,7 +24,7 @@ import { PreviousProjects } from "./components/previous-projects";
 
 import st from "./loyalty-event.module.css";
 
-export const Quest = () => {
+const Quest = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -301,3 +301,5 @@ export const Quest = () => {
     </div>
   );
 };
+
+export default Quest;

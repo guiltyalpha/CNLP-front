@@ -22,7 +22,7 @@ import { ApplySection } from "@pages/home/components/apply-section";
 
 import st from "../online-event.module.css";
 
-export const TwitterSpace2Event = () => {
+const TwitterSpace2Event = () => {
   const location = useLocation();
   const prevLocation = useContextSelector(
     AppContext,
@@ -89,3 +89,5 @@ export const TwitterSpace2Event = () => {
     </>
   );
 };
+
+export default TwitterSpace2Event;

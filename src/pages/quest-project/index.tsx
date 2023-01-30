@@ -18,7 +18,7 @@ import { StickyMenu } from "./components/sticky-menu";
 
 import st from "./loyalty.module.css";
 
-export const QuestProject = () => {
+const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
@@ -171,3 +171,5 @@ export const QuestProject = () => {
     </div>
   );
 };
+
+export default QuestProject;

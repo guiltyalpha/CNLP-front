@@ -22,7 +22,7 @@ import { ApplySection } from "@pages/home/components/apply-section";
 
 import st from "../online-event.module.css";
 
-export const OnlineEvent = () => {
+const OnlineEvent = () => {
   const location = useLocation();
   const prevLocation = useContextSelector(
     AppContext,
@@ -89,3 +89,5 @@ export const OnlineEvent = () => {
     </>
   );
 };
+
+export default OnlineEvent;

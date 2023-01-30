@@ -20,7 +20,7 @@ import { InitStep } from "./components/init-step";
 
 import st from "./login.module.css";
 
-export const Login = () => {
+const Login = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -190,3 +190,5 @@ export const Login = () => {
     </div>
   );
 };
+
+export default Login;

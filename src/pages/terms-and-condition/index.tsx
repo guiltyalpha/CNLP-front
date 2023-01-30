@@ -8,7 +8,7 @@ import { Trans } from "@lingui/macro";
 import { Link } from "@components";
 import { AppContext } from "@context";
 
-export const TermsAndCondition = () => {
+const TermsAndCondition = () => {
   const location = useLocation();
   const prevLocation = useContextSelector(
     AppContext,
@@ -767,3 +767,5 @@ export const TermsAndCondition = () => {
     </div>
   );
 };
+
+export default TermsAndCondition;

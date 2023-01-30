@@ -4,7 +4,7 @@ import { useContextSelector } from "use-context-selector";
 
 import { AppContext } from "@context";
 
-export const ReferralInvite = () => {
+const ReferralInvite = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
 
@@ -83,3 +83,5 @@ export const ReferralInvite = () => {
 
   return <div className="background-other"></div>;
 };
+
+export default ReferralInvite;

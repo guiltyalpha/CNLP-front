@@ -4,7 +4,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { Loader } from "@components";
 import { shortenerService } from "@api";
 
-export const Shortener = () => {
+const Shortener = () => {
   const componentMounted = useRef(true);
 
   const { param } = useParams();
@@ -52,3 +52,5 @@ export const Shortener = () => {
     </>
   );
 };
+
+export default Shortener;

@@ -19,7 +19,7 @@ import { AlphaBox } from "./components/alphabox-section";
 import { Partners } from "./components/partners";
 import { ApplySection } from "./components/apply-section";
 
-export const Home = () => {
+const Home = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
@@ -95,3 +95,5 @@ export const Home = () => {
     </div>
   );
 };
+
+export default Home;

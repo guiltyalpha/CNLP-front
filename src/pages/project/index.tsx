@@ -21,7 +21,7 @@ import { Footer } from "./components/footer";
 
 import st from "./projects.module.css";
 
-export const Project = () => {
+const Project = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
 
@@ -721,3 +721,5 @@ export const Project = () => {
     </>
   );
 };
+
+export default Project;
