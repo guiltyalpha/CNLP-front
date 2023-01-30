@@ -123,10 +123,7 @@ export const MonthlyReferralVolume = () => {
 
       <Box
         mb={{
-          xs:
-            referralsByRanks && Object.keys(referralsByRanks).length > 0
-              ? 2
-              : 0,
+          xs: referralsByRanks && referralsByRanks.length > 0 ? 2 : 0,
         }}
       >
         <InviteReferralButton>
@@ -140,7 +137,7 @@ export const MonthlyReferralVolume = () => {
         </InviteReferralButton>
       </Box>
 
-      {referralsByRanks && Object.keys(referralsByRanks).length > 0 && (
+      {referralsByRanks && referralsByRanks.length > 0 && (
         <Box className={st.cont}>
           {/* {Object.keys(referralsByRanks).length > 5 && (
             <Box className={st.filter} mb={2}>
