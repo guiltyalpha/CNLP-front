@@ -18,7 +18,7 @@ export const Lvl = ({ image, points, name }: Props) => {
 
       <p className="c-font-10-14 c-font-color">{name.split(" ")[0]}</p>
       <p className="c-font-10-14 c-font-color">
-        {points ? HelperService.addNumberSeparator(points) : 0}Al
+        {points ? HelperService.addNumberSeparator(points) : 0}AQ
       </p>
     </section>
   );
