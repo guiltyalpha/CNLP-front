@@ -76,18 +76,12 @@ export const CurrentReferralRank = () => {
   }, [referralRankReachedVolume, nextRank]);
 
   const neededPoints = useMemo(() => {
-    if (
-      nextRank?.tokensFrom &&
-      accountInfo?.referralInfo?.alphaGultyIncome.totalTokens
-    ) {
-      return (
-        nextRank.tokensFrom -
-        accountInfo.referralInfo.alphaGultyIncome.totalTokens
-      );
+    if (accountInfo?.referralInfo?.currentReferralRank.volumeForNextRank) {
+      return accountInfo.referralInfo.currentReferralRank.volumeForNextRank;
     }
 
     return null;
-  }, [nextRank, accountInfo]);
+  }, [accountInfo]);
 
   return (
     <section className={st.content}>
