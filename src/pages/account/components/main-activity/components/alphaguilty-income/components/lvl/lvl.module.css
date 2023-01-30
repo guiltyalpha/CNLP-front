@@ -7,8 +7,9 @@
 }
 
 .image {
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  min-width: 30px;
+  height: 30px;
   margin-bottom: 11px;
   border-radius: 50%;
   overflow: hidden;
@@ -19,4 +20,12 @@
   height: 100%;
   object-fit: cover;
   object-position: center;
+}
+
+@media (min-width: 360px) {
+  .image {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+  }
 }
