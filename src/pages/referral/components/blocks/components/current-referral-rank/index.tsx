@@ -137,7 +137,7 @@ export const CurrentReferralRank = () => {
               </p>
             )}
 
-            {nextRank && nextRank.name && nextRank.tokensFrom && (
+            {nextRank && nextRank.name && nextRank.tokensFrom >= 0 && (
               <Box
                 component="p"
                 className="c-font-12-16 c-font-color-2"
