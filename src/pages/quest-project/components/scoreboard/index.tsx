@@ -5,11 +5,10 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { HelperService, LoggerService } from "@services";
-import { ITableColumn, IScore, IUserInfo } from "@models";
+import { HelperService } from "@services";
+import { ITableColumn, IScore } from "@models";
 import { Table, Icon, Loader } from "@components";
 import { AppContext } from "@context";
-import { loyaltyService } from "@api";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
@@ -17,16 +16,16 @@ import { ConnectAccount } from "../connect-account";
 
 import st from "./scorebord.module.css";
 
-export const Scoreboard = () => {
-  const { id } = useParams();
+type Props = {
+  scores: IScore[];
+  isScoresLoaded: boolean;
+};
 
+export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
   );
-
-  const [scores, setScores] = useState<IScore[]>([]);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
   const columns: ITableColumn<IScore>[] = [
     {
@@ -81,30 +80,9 @@ export const Scoreboard = () => {
     },
   ];
 
-  const getScores = async () => {
-    if (!id) {
-      return;
-    }
-
-    try {
-      setIsLoaded(false);
-      const { data: scoreboardData } =
-        await loyaltyService.getLoyaltyScoreboard(id);
-      setScores(scoreboardData.scoreboard);
-    } catch (error) {
-      LoggerService.error("Failed during getScores", error);
-    } finally {
-      setIsLoaded(true);
-    }
-  };
-
-  useEffect(() => {
-    getScores();
-  }, [accountInfo]);
-
   return (
     <div style={{ position: "relative" }}>
-      {!isLoaded ? (
+      {!isScoresLoaded ? (
         <Box p={2}>
           <Loader />
         </Box>

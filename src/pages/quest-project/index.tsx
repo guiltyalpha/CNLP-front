@@ -6,7 +6,12 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  ILoyaltyProject,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  IScore,
+} from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
@@ -34,7 +39,9 @@ const QuestProject = () => {
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isScoresLoaded, setIsScoresLoaded] = useState<boolean>(false);
 
+  const [scores, setScores] = useState<IScore[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
   const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
@@ -110,9 +117,32 @@ const QuestProject = () => {
     }
   };
 
+  const getScores = async () => {
+    if (!id) {
+      return;
+    }
+
+    try {
+      setIsScoresLoaded(false);
+      const { data: scoreboardData } =
+        await loyaltyService.getLoyaltyScoreboard(id);
+      setScores(scoreboardData.scoreboard);
+    } catch (error) {
+      LoggerService.error("Failed during getScores", error);
+    } finally {
+      setIsScoresLoaded(true);
+    }
+  };
+
   useEffect(() => {
     getProjectData();
   }, [accountInfo]);
+
+  useEffect(() => {
+    if (localTasksData.length > 0) {
+      getScores();
+    }
+  }, [localTasksData]);
 
   useEffect(() => {
     return () => {
@@ -152,7 +182,7 @@ const QuestProject = () => {
                     localPoints={localPoints}
                   />
 
-                  <Scoreboard />
+                  <Scoreboard scores={scores} isScoresLoaded={isScoresLoaded} />
                 </Box>
 
                 <Box className={st.tasks}>
