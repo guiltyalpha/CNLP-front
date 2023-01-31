@@ -15,6 +15,7 @@ import { loyaltyService } from "@api";
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
+import { Scoreboard } from "./components/scoreboard";
 
 import st from "./loyalty.module.css";
 
@@ -145,14 +146,16 @@ const QuestProject = () => {
                   <Header projectData={projectData} />
                 </div>
 
-                <Box className={classnames(st.sticky)}>
+                <Box className={st.sticky}>
                   <StickyMenu
                     projectData={projectData}
                     localPoints={localPoints}
                   />
+
+                  <Scoreboard />
                 </Box>
 
-                <Box className={st.tasks} mt={{ xs: 3.75, md: 1.75 }}>
+                <Box className={st.tasks}>
                   <Tasks
                     projectData={projectData}
                     localTasksData={localTasksData}

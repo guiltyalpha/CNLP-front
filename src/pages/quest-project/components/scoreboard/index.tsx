@@ -44,11 +44,11 @@ export const Scoreboard = () => {
           <p className="table-content">{place}</p>
         </div>
       ),
-      width: "23%",
+      width: "33%",
       align: "center",
     },
     {
-      header: "Name",
+      header: "User",
       render: ({ wallet }: IScore) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
@@ -62,11 +62,11 @@ export const Scoreboard = () => {
           </>
         );
       },
-      width: "23%",
+      width: "33%",
       align: "center",
     },
     {
-      header: "Points on Project",
+      header: "Points",
       render: ({ earnedPoints }: IScore) => {
         const number = earnedPoints.toFixed(2);
 
@@ -76,21 +76,7 @@ export const Scoreboard = () => {
           </p>
         );
       },
-      width: "31%",
-      align: "center",
-    },
-    {
-      header: "Tasks",
-      render: ({ projectTasksCount, completedProjectTasksCount }: IScore) => (
-        <>
-          <p className="table-content c-font-color-8">
-            {completedProjectTasksCount}
-          </p>
-          <p className="table-content c-font-color-5">/</p>
-          <p className="table-content c-font-color-5">{projectTasksCount}</p>
-        </>
-      ),
-      width: "23%",
+      width: "33%",
       align: "center",
     },
   ];

@@ -6,10 +6,9 @@ import { DateTime } from "luxon";
 import { cloneDeep } from "lodash";
 import { Trans } from "@lingui/macro";
 
-import { Tabs, Scroll } from "@components";
+import { Scroll } from "@components";
 import { AppContext } from "@context";
 import {
-  TLoyaltyTabs,
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
@@ -18,7 +17,6 @@ import {
 } from "@models";
 
 import { ConnectAccount } from "../connect-account";
-import { Scoreboard } from "../scoreboard";
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
@@ -42,7 +40,6 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [activeTab, setActiveTab] = useState<TLoyaltyTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
   const accountInfo = useContextSelector(
     AppContext,
@@ -242,111 +239,81 @@ export const Tasks = ({
     return [...active, ...nullable, ...done, ...expired];
   }, [tasks]);
 
-  const tabs = useMemo(() => {
-    return [
-      {
-        id: 1,
-        tab: "Tasks",
-        title: `Tasks (${tasksList && tasksList.length})`,
-      },
-      {
-        id: 2,
-        tab: "Scoreboard",
-        title: "Scoreboard",
-      },
-    ];
-  }, [tasksList]);
-
   return (
     <Box component="section">
-      <Box component="section" mb={3}>
-        <Tabs
-          activeTab={activeTab}
-          tabs={tabs}
-          changeFn={tab => setActiveTab(tab)}
-        />
-      </Box>
+      <section>
+        {!accountInfo?.connected && (
+          <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+        )}
 
-      {activeTab === "Tasks" && (
-        <>
-          <section>
-            {!accountInfo?.connected && (
-              <ConnectAccount title="Tasks are disabled, to make them available, please login" />
-            )}
-
-            {projectData && projectData.taskTypes.length > 1 && (
-              <Box
-                className={classnames(st["filter-wrapper"])}
-                component="section"
-                mb={1.5}
+        {projectData && projectData.taskTypes.length > 1 && (
+          <Box
+            className={classnames(st["filter-wrapper"])}
+            component="section"
+            mb={1.5}
+          >
+            <div className={st["filter-content"]}>
+              <Scroll
+                overflowBehavior={{ x: "scroll", y: "hidden" }}
+                type="table"
               >
-                <div className={st["filter-content"]}>
-                  <Scroll
-                    overflowBehavior={{ x: "scroll", y: "hidden" }}
-                    type="table"
-                  >
-                    <ul className={st.filter}>
-                      <li>
+                <ul className={st.filter}>
+                  <li>
+                    <button
+                      className={classnames(
+                        st["filter-item"],
+                        {
+                          [st["filter-item-active"]]:
+                            activeFilter === "All tasks",
+                        },
+                        "c-font-16-20",
+                      )}
+                      onClick={() => setActiveFilter("All tasks")}
+                    >
+                      <Trans>All tasks</Trans>
+                    </button>
+                  </li>
+
+                  {projectData.taskTypes
+                    .filter(
+                      (value, index, self) => self.indexOf(value) === index,
+                    )
+                    .map((type, it) => (
+                      <li key={it}>
                         <button
                           className={classnames(
                             st["filter-item"],
                             {
-                              [st["filter-item-active"]]:
-                                activeFilter === "All tasks",
+                              [st["filter-item-active"]]: activeFilter === type,
                             },
                             "c-font-16-20",
                           )}
-                          onClick={() => setActiveFilter("All tasks")}
+                          onClick={() => setActiveFilter(type)}
                         >
-                          <Trans>All tasks</Trans>
+                          {type}
                         </button>
                       </li>
+                    ))}
+                </ul>
+              </Scroll>
+            </div>
+          </Box>
+        )}
 
-                      {projectData.taskTypes
-                        .filter(
-                          (value, index, self) => self.indexOf(value) === index,
-                        )
-                        .map((type, it) => (
-                          <li key={it}>
-                            <button
-                              className={classnames(
-                                st["filter-item"],
-                                {
-                                  [st["filter-item-active"]]:
-                                    activeFilter === type,
-                                },
-                                "c-font-16-20",
-                              )}
-                              onClick={() => setActiveFilter(type)}
-                            >
-                              {type}
-                            </button>
-                          </li>
-                        ))}
-                    </ul>
-                  </Scroll>
-                </div>
-              </Box>
-            )}
+        <Items
+          tasks={tasksList}
+          projectSoonStatus={projectSoonStatus}
+          projectExpiredStatus={projectExpiredStatus}
+          localTasksData={localTasksData}
+          localPoints={localPoints}
+          setLocalTasksData={setLocalTasksData}
+          setLocalPoints={setLocalPoints}
+        />
+      </section>
 
-            <Items
-              tasks={tasksList}
-              projectSoonStatus={projectSoonStatus}
-              projectExpiredStatus={projectExpiredStatus}
-              localTasksData={localTasksData}
-              localPoints={localPoints}
-              setLocalTasksData={setLocalTasksData}
-              setLocalPoints={setLocalPoints}
-            />
-          </section>
-
-          {tasksList && tasksList.length === 0 && (
-            <p className="c-font-16-20 c-font-color">No tasks</p>
-          )}
-        </>
+      {tasksList && tasksList.length === 0 && (
+        <p className="c-font-16-20 c-font-color">No tasks</p>
       )}
-
-      {activeTab === "Scoreboard" && <Scoreboard />}
     </Box>
   );
 };

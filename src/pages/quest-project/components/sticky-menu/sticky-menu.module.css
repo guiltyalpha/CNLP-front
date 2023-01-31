@@ -24,10 +24,3 @@
   color: var(--sticky-menu-goal-color);
   text-align: center;
 }
-
-@media (min-width: 1024px) {
-  .wrapper {
-    position: sticky;
-    top: 40px;
-  }
-}
