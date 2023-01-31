@@ -3,19 +3,10 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
-import { PRODUCTS_LINKS, KNOWLEDGE_BASE_LINKS } from "@models";
+import { PRODUCTS_LINKS, KNOWLEDGE_BASE_LINKS, ELinks } from "@models";
 import { Icon, SocialMedia, Subscription } from "@components";
 
 import { Menu } from "./components/menu";
-
-const SOCIAL_MEDIA_LINKS = {
-  telegram: "https://go.alphaguilty.io/telegram",
-  discord: "https://go.alphaguilty.io/discord",
-  twitter: "https://go.alphaguilty.io/twitter",
-  medium: "https://go.alphaguilty.io/medium",
-  tiktok: "https://go.alphaguilty.io/tiktok",
-  youtube: "https://go.alphaguilty.io/youtube",
-};
 
 import st from "./footer.module.css";
 
@@ -70,12 +61,12 @@ export const Footer = () => {
           <Box mt={1.5}>
             <SocialMedia
               size="20"
-              twitter={SOCIAL_MEDIA_LINKS.twitter}
-              telegram={SOCIAL_MEDIA_LINKS.telegram}
-              discord={SOCIAL_MEDIA_LINKS.discord}
-              medium={SOCIAL_MEDIA_LINKS.medium}
-              tiktok={SOCIAL_MEDIA_LINKS.tiktok}
-              youtube={SOCIAL_MEDIA_LINKS.youtube}
+              twitter={ELinks.twitter}
+              telegram={ELinks.telegram}
+              discord={ELinks.discord}
+              medium={ELinks.medium}
+              tiktok={ELinks.tiktok}
+              youtube={ELinks.youtube}
             />
           </Box>
         </section>

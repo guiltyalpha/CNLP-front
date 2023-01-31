@@ -5,9 +5,9 @@ import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
-import { Scroll, Decor, Account, LanguagesSelector } from "@components";
+import { Scroll, Decor, Account } from "@components";
 import { AppContext } from "@context";
-import { PATHS, MENU, IMenuItem } from "@models";
+import { PATHS, MENU, IMenuItem, ELinks } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
@@ -89,17 +89,17 @@ export const Sidebar = () => {
           <div className={st["footer-content"]}>
             <Box
               component="p"
-              className={classnames(st["footer-title"], "c-font-20-26")}
+              className={classnames(st["footer-title"], "c-font-16-20")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              <Trans>Have a great project?</Trans>
+              <Trans>Want to Boost community of your Project?</Trans>
             </Box>
 
             <Box
               component="a"
               className="c-font-16-22 c-text-link"
               sx={{ fontWeight: 500 }}
-              href="https://go.alphaguilty.io/getintouch"
+              href={ELinks.getInTouch}
               target="_blank"
               rel="noreferrer"
             >

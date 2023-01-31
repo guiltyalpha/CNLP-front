@@ -1,3 +1,5 @@
+import { ELinks } from "./Links";
+
 export interface IMenuLink {
   id: number;
   path: string;
@@ -40,14 +42,14 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   },
   {
     id: 5,
-    path: "https://go.alphaguilty.io/youtube",
+    path: ELinks.youtube,
     title: "Videos",
     disabled: false,
     type: "redirect",
   },
   {
     id: 1,
-    path: "https://go.alphaguilty.io/getintouch",
+    path: ELinks.alphaLabs,
     title: "AlphaLabs",
     disabled: false,
     type: "redirect",

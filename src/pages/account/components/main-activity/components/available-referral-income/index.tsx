@@ -93,7 +93,7 @@ export const AvailableReferralIncome = () => {
       >
         {availableToClaim && availableToClaim > 0
           ? `${availableToClaim}AQ`
-          : "0 AQ"}{" "}
+          : "0AQ"}{" "}
         {referralIncomesLastMounth && referralIncomesLastMounth > 0 ? (
           <Box component="span" className="c-font-12-16" ml={0.5}>
             +{referralIncomesLastMounth} <Trans>last month</Trans>

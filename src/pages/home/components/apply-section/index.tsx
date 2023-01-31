@@ -5,6 +5,7 @@ import { Trans } from "@lingui/macro";
 
 import { Button, Decor } from "@components";
 import { AppContext } from "@context";
+import { ELinks } from "@models";
 
 import st from "./apply-section.module.css";
 
@@ -19,7 +20,7 @@ export const ApplySection = () => {
           component="h1"
           sx={{ fontWeight: 500 }}
         >
-          <Trans>Have a great project?</Trans>
+          <Trans>Want to Boost community of your Project?</Trans>
         </Box>
 
         <Box
@@ -32,15 +33,16 @@ export const ApplySection = () => {
           mb={{ xs: 2.5 }}
         >
           <Trans>
-            AlphaGuilty is a community governed launchpad to help you launch
-            your projects in a way that is fair for all.
+            AlphaQuest is a task platform with a unique algorithm for rewarding
+            real users that will increase your product LTV and retention & boost
+            your followers count and engagement in Social Media.
           </Trans>
         </Box>
 
         <Button
           className="c-button"
           style="secondary"
-          href="https://go.alphaguilty.io/getintouch"
+          href={ELinks.getInTouch}
           target="_blank"
         >
           <Trans>Get in Touch</Trans>

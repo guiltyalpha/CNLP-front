@@ -1,3 +1,5 @@
+import { ELinks } from "./Links";
+
 export interface IHomeHeroSectionData {
   createdAt: string;
   description: string;
@@ -50,7 +52,7 @@ export const Ecosystem: IEcosystemItem[] = [
       "White-label services to create blockchain startup or presale from scratch",
     status: "active",
     statusText: "",
-    path: "https://go.alphaguilty.io/getintouch",
+    path: ELinks.getInTouch,
     type: "redirect",
     icon: "ecosystem-accelerator",
   },

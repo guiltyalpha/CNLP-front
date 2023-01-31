@@ -2,6 +2,7 @@ import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
+import { ELinks } from "@models";
 
 import st from "./launch-blockchain.module.css";
 
@@ -40,7 +41,7 @@ export const LaunchBlockchain = () => {
           <Button
             className={st.button}
             style="colorfull"
-            href="https://go.alphaguilty.io/getintouch"
+            href={ELinks.getInTouch}
             target="_blank"
           >
             <div>
