@@ -161,10 +161,11 @@ export const CurrentReferralRank = () => {
       <Box>
         <InviteReferralButton>
           <Box className="c-font-12-16 c-font-color" component="p">
-            <Trans>
-              You need {neededPoints ? neededPoints : "... "}AQ to get the next
-              referral level
-            </Trans>
+            <Trans>You need</Trans>{" "}
+            <Box component="span" mr={0.5}>
+              {neededPoints ? neededPoints : "... "}AQ
+            </Box>
+            <Trans>to get the next referral level</Trans>
           </Box>
         </InviteReferralButton>
       </Box>
