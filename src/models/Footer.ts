@@ -1,5 +1,3 @@
-import { isMobile } from "react-device-detect";
-
 export interface IMenuLink {
   id: number;
   path: string;
@@ -19,15 +17,15 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
   {
     id: 4,
     path: "/dashboard",
-    title: "Dashboard",
-    disabled: isMobile,
+    title: "Launcher Dashboard",
+    disabled: false,
     type: "self",
   },
   {
     id: 3,
-    path: "/marketplace",
-    title: "NFT marketplace",
-    disabled: true,
+    path: "/quest",
+    title: "AlphaQuest",
+    disabled: false,
     type: "self",
   },
 ];
@@ -49,9 +47,9 @@ export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
   },
   {
     id: 1,
-    path: "/calendar",
-    title: "AlphaReminder",
-    disabled: true,
-    type: "self",
+    path: "https://go.alphaguilty.io/getintouch",
+    title: "AlphaLabs",
+    disabled: false,
+    type: "redirect",
   },
 ];

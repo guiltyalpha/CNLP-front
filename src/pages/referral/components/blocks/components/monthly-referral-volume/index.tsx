@@ -1,4 +1,4 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
@@ -17,9 +17,6 @@ export const MonthlyReferralVolume = () => {
     AppContext,
     state => state.accountInfo,
   );
-  const [activeFilter, setActiveFilter] = useState<
-    "Top 5 groups" | "All groups"
-  >("All groups");
 
   const monthlyReferralVolume = useMemo(() => {
     if (
@@ -66,22 +63,11 @@ export const MonthlyReferralVolume = () => {
 
   const referralsByRanks: IReferralByRanksRule[] = useMemo(() => {
     if (accountInfo?.referralInfo?.monthlyReferralVolume.referralsByRanks) {
-      if (
-        activeFilter === "Top 5 groups" &&
-        accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks.length >
-          5
-      ) {
-        return accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks.slice(
-          0,
-          5,
-        );
-      }
-
       return accountInfo.referralInfo.monthlyReferralVolume.referralsByRanks;
     }
 
     return [];
-  }, [accountInfo, activeFilter]);
+  }, [accountInfo]);
 
   const highestVal: number | null = useMemo(() => {
     if (referralsByRanks === null) {
@@ -139,39 +125,11 @@ export const MonthlyReferralVolume = () => {
 
       {referralsByRanks && referralsByRanks.length > 0 && (
         <Box className={st.cont}>
-          {/* {Object.keys(referralsByRanks).length > 5 && (
-            <Box className={st.filter} mb={2}>
-              <button
-                className={classnames(
-                  st["filter-item"],
-                  {
-                    [st["filter-item-active"]]: activeFilter === "Top 5 groups",
-                  },
-                  "c-font-12-18",
-                )}
-                onClick={() => setActiveFilter("Top 5 groups")}
-              >
-                <Trans>Top 5</Trans>
-              </button>
-
-              <button
-                className={classnames(
-                  st["filter-item"],
-                  { [st["filter-item-active"]]: activeFilter === "All groups" },
-                  "c-font-12-18",
-                )}
-                onClick={() => setActiveFilter("All groups")}
-              >
-                <Trans>All</Trans>
-              </button>
-            </Box>
-          )} */}
-
           {referralsByRanks.map(item => (
             <Progress
               key={item.name}
-              users={item.gropVolume}
-              score={item.total}
+              users={item.total}
+              score={item.gropVolume}
               progress={(item.total * 100) / highestVal}
               label={item.name}
             />
