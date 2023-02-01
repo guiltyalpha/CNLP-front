@@ -56,16 +56,6 @@ export const Ecosystem: IEcosystemItem[] = [
     type: "redirect",
     icon: "ecosystem-accelerator",
   },
-  // {
-  //   id: 4,
-  //   title: "Staking",
-  //   description: "Get more allocation, by staking your points",
-  //   status: "soon",
-  //   statusText: "SOON",
-  //   path: "/",
-  //   type: "self",
-  //   icon: "ecosystem-staking",
-  // },
   {
     id: 4,
     title: "AlphaBox",
@@ -99,15 +89,4 @@ export const Ecosystem: IEcosystemItem[] = [
     type: "self",
     icon: "ecosystem-alphareminder",
   },
-  // {
-  //   id: 8,
-  //   title: "NFT Marketplace",
-  //   description:
-  //     "Keep boosting your sales with our scalable and community-driven market",
-  //   status: "soon",
-  //   statusText: "SOON",
-  //   path: "/",
-  //   type: "self",
-  //   icon: "ecosystem-marketplace",
-  // },
 ];
