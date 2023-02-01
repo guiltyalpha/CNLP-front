@@ -1,4 +1,4 @@
-import { useMemo, useEffect, useRef, lazy, Suspense } from "react";
+import { useMemo, lazy, Suspense, useEffect, useRef } from "react";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
