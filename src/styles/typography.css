@@ -36,6 +36,10 @@
   letter-spacing: 3px;
 }
 
+.c-letter-spacing-15em {
+  letter-spacing: 0.15em;
+}
+
 /* #fafafa */
 .c-font-color {
   color: var(--text-color-2);

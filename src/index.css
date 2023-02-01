@@ -2,6 +2,7 @@
 @import "./styles/variables.css";
 @import "./styles/typography.css";
 @import "./styles/helper.css";
+@import "./styles/colors.css";
 
 html,
 body,
