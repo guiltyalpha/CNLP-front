@@ -1,6 +1,5 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
-// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
@@ -127,10 +126,6 @@ export const AlphaguiltyIncome = () => {
     <section className={st.content}>
       <Box component="header" className={st.header}>
         <p className="c-font-14-20 c-font-color">AlphaGuilty Income</p>
-
-        {/* <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
-          FAQ
-        </Link> */}
       </Box>
 
       {currentLevel !== null && totalTokens >= 0 && levels.length > 0 && (

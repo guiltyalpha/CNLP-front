@@ -5,8 +5,8 @@ import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
-import { InviteReferralButton } from "@components";
-import { IReferralByRanksRule } from "@models";
+import { InviteReferralButton, Button } from "@components";
+import { IReferralByRanksRule, ELinks } from "@models";
 
 import { Progress } from "./components/progress";
 
@@ -87,6 +87,16 @@ export const MonthlyReferralVolume = () => {
         <p className="c-font-14-20 c-font-color">
           <Trans>Monthly Referral Volume</Trans>
         </p>
+
+        <Button
+          className={st.link}
+          href={ELinks.faq}
+          type="button"
+          style="link"
+          target="_blank"
+        >
+          FAQ
+        </Button>
       </Box>
 
       <Box

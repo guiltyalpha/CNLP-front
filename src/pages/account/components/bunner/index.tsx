@@ -1,30 +1,47 @@
 import classNames from "classnames";
-import { useContextSelector } from "use-context-selector";
+// import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
+import { DateTime } from "luxon";
 
-import { Icon, Button } from "@components";
-import { AppContext } from "@context";
+import { Icon } from "@components";
+// import { AppContext } from "@context";
 
 import st from "./banner.module.css";
+import { useEffect } from "react";
 
 type Props = {
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export const Banner = ({ setIsBunnerClosed }: Props) => {
-  const setAccountPageActiveTab = useContextSelector(
-    AppContext,
-    state => state.setAccountPageActiveTab,
-  );
+  // const setAccountPageActiveTab = useContextSelector(
+  //   AppContext,
+  //   state => state.setAccountPageActiveTab,
+  // );
+
+  useEffect(() => {
+    const isSettingBunnerClosed = localStorage.getItem("availableBunner");
+
+    if (!isSettingBunnerClosed) {
+      const time = DateTime.now().plus({ days: 6 }).toUnixInteger();
+
+      localStorage.setItem("availableBunner", `${time}`);
+    }
+  }, []);
 
   return (
     <section className={st.wrapper}>
       <div className={st.content}>
         <p className={classNames("c-font-16-22 c-fw-500")}>
-          <Trans>Please complete the account setup in the</Trans>
+          {/* <Trans>Please complete the account setup in the</Trans> */}
+          <Trans>
+            If you want to transfer your current AlphaQuest progress, please
+            connect the same wallet used for AlphaQuest. Otherwise the progress
+            will be lost.
+          </Trans>
         </p>
 
-        <Button
+        {/* <Button
           className={st.link}
           style="link"
           type="button"
@@ -35,7 +52,7 @@ export const Banner = ({ setIsBunnerClosed }: Props) => {
           }}
         >
           <Trans>setting section</Trans>
-        </Button>
+        </Button> */}
       </div>
 
       <button
@@ -43,7 +60,7 @@ export const Banner = ({ setIsBunnerClosed }: Props) => {
         type="button"
         onClick={() => {
           if (setIsBunnerClosed) {
-            localStorage.setItem("settingBunner", "true");
+            // localStorage.setItem("settingBunner", "true");
             setIsBunnerClosed(true);
           }
         }}
