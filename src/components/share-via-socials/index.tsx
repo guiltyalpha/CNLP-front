@@ -36,7 +36,7 @@ export const ShareViaSocials = () => {
           <TwitterShareButton
             className={st.link}
             url={referralLink}
-            title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together! \n\n ${referralLink}`}
+            title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!\n\n`}
           >
             <Icon size="24" name="twitter" className={st.icon} />
             <p className={st.label}>Twitter</p>
@@ -46,7 +46,7 @@ export const ShareViaSocials = () => {
           <FacebookShareButton
             className={st.link}
             url={referralLink}
-            title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together! \n\n ${referralLink}`}
+            title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!`}
           >
             <Icon size="24" name="facebook" className={st.icon} />
             <p className={st.label}>Facebook</p>
