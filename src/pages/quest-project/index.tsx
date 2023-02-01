@@ -172,11 +172,11 @@ const QuestProject = () => {
           <>
             {projectData && (
               <>
-                <div className={st.header}>
+                <Box className={st.header}>
                   <Header projectData={projectData} />
-                </div>
+                </Box>
 
-                <Box className={st.sticky}>
+                <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
                   <StickyMenu
                     projectData={projectData}
                     localPoints={localPoints}

@@ -1,17 +1,16 @@
 import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { DateTime } from "luxon";
 import { cloneDeep } from "lodash";
-import { Trans } from "@lingui/macro";
+import { DateTime } from "luxon";
 
 import { Scroll } from "@components";
 import { AppContext } from "@context";
 import {
   ILoyaltyProject,
   ILoyaltyTask,
-  ELoyaltyTaskTitle,
   ILoyaltyTaskPoints,
   ILoyaltyMultipleSuggestion,
 } from "@models";
@@ -31,6 +30,17 @@ type Props = {
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
 };
 
+enum ETaskType {
+  ALL_TASK = "All tasks",
+  ACTIVE = "Active",
+  DONE = "Done",
+}
+
+interface ITask {
+  id: number;
+  title: ETaskType;
+}
+
 export const Tasks = ({
   projectData,
   localTasksData,
@@ -40,41 +50,34 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [activeFilter, setActiveFilter] = useState<string>("All tasks");
+  const filterTypes: ITask[] = [
+    {
+      id: 1,
+      title: ETaskType.ALL_TASK,
+    },
+    {
+      id: 2,
+      title: ETaskType.ACTIVE,
+    },
+    {
+      id: 3,
+      title: ETaskType.DONE,
+    },
+  ];
+
+  const [activeFilter, setActiveFilter] = useState<ETaskType>(
+    ETaskType.ALL_TASK,
+  );
+
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
   );
 
   const tasks = useMemo(() => {
-    if (activeFilter === "All tasks") {
-      return localTasksData;
-    }
+    const localTasks: ILoyaltyTask[] = [];
 
-    return localTasksData.filter(
-      task => (ELoyaltyTaskTitle as any)[task.type] === activeFilter,
-    );
-  }, [localTasksData, activeFilter]);
-
-  const tasksList = useMemo(() => {
-    if (!tasks) {
-      return [];
-    }
-
-    const expired: ILoyaltyTask[] = [];
-    const active: ILoyaltyTask[] = [];
-    const done: ILoyaltyTask[] = [];
-    const nullable: ILoyaltyTask[] = [];
-
-    tasks.forEach((task: ILoyaltyTask) => {
-      if (task.status === "active" || task.status === "additionalProgram") {
-        if (task.startAt === null || task.endAt === null) {
-          nullable.push(task);
-        } else {
-          active.push(task);
-        }
-      }
-
+    localTasksData.forEach((task: ILoyaltyTask) => {
       if (task.status === "multipleDone") {
         let isExpired = false;
 
@@ -96,10 +99,8 @@ export const Tasks = ({
           const taskItem = cloneDeep(task);
           taskItem["multipleStatus"] = "active";
 
-          if (task.startAt === null || task.endAt === null) {
-            nullable.push(taskItem);
-          } else {
-            active.push(taskItem);
+          if (task.startAt !== null || task.endAt !== null) {
+            localTasks.push({ ...taskItem, status: "active" });
           }
         }
 
@@ -117,7 +118,7 @@ export const Tasks = ({
             const taskItem = cloneDeep(task);
             taskItem["multipleStatus"] = "done";
 
-            done.push(taskItem);
+            localTasks.push({ ...taskItem, status: "done" });
           }
 
           const isOnReview = task.body.suggestions?.find(
@@ -131,113 +132,32 @@ export const Tasks = ({
             const taskItem = cloneDeep(task);
             taskItem["multipleStatus"] = "active";
 
-            if (task.startAt === null || task.endAt === null) {
-              nullable.push(taskItem);
-            } else {
-              active.push(taskItem);
+            if (task.startAt !== null || task.endAt !== null) {
+              localTasks.push({ ...taskItem, status: "active" });
             }
           }
         }
+
+        return;
       }
 
-      if (task.status === "done") {
-        done.push(task);
-      }
-
-      if (task.status === "expired") {
-        expired.push(task);
-      }
+      localTasks.push(task);
     });
 
-    nullable.sort((a, b) => {
-      if (a.points > b.points) {
-        return -1;
-      }
+    if (activeFilter === ETaskType.ALL_TASK) {
+      return localTasks;
+    }
 
-      if (a.points < b.points) {
-        return 1;
-      }
+    if (activeFilter === ETaskType.ACTIVE) {
+      return localTasks.filter(task => task.status === "active");
+    }
 
-      return 0;
-    });
+    if (activeFilter === ETaskType.DONE) {
+      return localTasks.filter(task => task.status === "done");
+    }
 
-    active.sort((a, b) => {
-      let ta: any = null;
-      let tb: any = null;
-
-      if (a.body?.additionalProgram?.additionalProgramEndAt) {
-        ta = DateTime.fromISO(
-          a.body.additionalProgram.additionalProgramEndAt,
-        ).toUnixInteger();
-      }
-
-      if (!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
-        ta = DateTime.fromISO(a.endAt).toUnixInteger();
-      }
-
-      if (b.body?.additionalProgram?.additionalProgramEndAt) {
-        tb = DateTime.fromISO(
-          b.body.additionalProgram.additionalProgramEndAt,
-        ).toUnixInteger();
-      }
-
-      if (!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
-        tb = DateTime.fromISO(b.endAt).toUnixInteger();
-      }
-
-      if (ta < tb) {
-        return -1;
-      }
-
-      if (ta > tb) {
-        return 1;
-      }
-
-      if (a.points > b.points) {
-        return -1;
-      }
-
-      if (a.points < b.points) {
-        return 1;
-      }
-
-      return 0;
-    });
-
-    done.sort((a, b) => {
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return 1;
-      }
-
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return -1;
-      }
-
-      return 0;
-    });
-
-    expired.sort((a, b) => {
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return 1;
-      }
-
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return -1;
-      }
-
-      return 0;
-    });
-
-    return [...active, ...nullable, ...done, ...expired];
-  }, [tasks]);
+    return [];
+  }, [localTasksData, activeFilter]);
 
   return (
     <Box component="section">
@@ -258,42 +178,23 @@ export const Tasks = ({
                 type="table"
               >
                 <ul className={st.filter}>
-                  <li>
-                    <button
-                      className={classnames(
-                        st["filter-item"],
-                        {
-                          [st["filter-item-active"]]:
-                            activeFilter === "All tasks",
-                        },
-                        "c-font-16-20",
-                      )}
-                      onClick={() => setActiveFilter("All tasks")}
-                    >
-                      <Trans>All tasks</Trans>
-                    </button>
-                  </li>
-
-                  {projectData.taskTypes
-                    .filter(
-                      (value, index, self) => self.indexOf(value) === index,
-                    )
-                    .map((type, it) => (
-                      <li key={it}>
-                        <button
-                          className={classnames(
-                            st["filter-item"],
-                            {
-                              [st["filter-item-active"]]: activeFilter === type,
-                            },
-                            "c-font-16-20",
-                          )}
-                          onClick={() => setActiveFilter(type)}
-                        >
-                          {type}
-                        </button>
-                      </li>
-                    ))}
+                  {filterTypes.map(type => (
+                    <li key={type.id}>
+                      <button
+                        className={classnames(
+                          st["filter-item"],
+                          {
+                            [st["filter-item-active"]]:
+                              activeFilter === type.title,
+                          },
+                          "c-font-16-20",
+                        )}
+                        onClick={() => setActiveFilter(type.title)}
+                      >
+                        {type.title}
+                      </button>
+                    </li>
+                  ))}
                 </ul>
               </Scroll>
             </div>
@@ -301,7 +202,7 @@ export const Tasks = ({
         )}
 
         <Items
-          tasks={tasksList}
+          tasks={tasks}
           projectSoonStatus={projectSoonStatus}
           projectExpiredStatus={projectExpiredStatus}
           localTasksData={localTasksData}
@@ -311,8 +212,10 @@ export const Tasks = ({
         />
       </section>
 
-      {tasksList && tasksList.length === 0 && (
-        <p className="c-font-16-20 c-font-color">No tasks</p>
+      {tasks && tasks.length === 0 && (
+        <p className="c-font-16-20 c-font-color">
+          <Trans>No tasks</Trans>
+        </p>
       )}
     </Box>
   );
