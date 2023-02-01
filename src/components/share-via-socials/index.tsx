@@ -45,7 +45,10 @@ export const ShareViaSocials = () => {
         <li className={st.item}>
           <FacebookShareButton
             className={st.link}
-            url={referralLink}
+            url={referralLink.replace(
+              "http://localhost:3000",
+              "https://cnlp-stage.mocstage.com",
+            )}
             title={`Register and take part in AlphaQuest program and we'll both get rewards. My referral code is ${referralCode}.`}
           >
             <Icon size="24" name="facebook" className={st.icon} />

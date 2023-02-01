@@ -1,0 +1,22 @@
+.circle-image {
+    background: white;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    position: relative;
+}
+
+.circle-image > img {
+    border-radius: 50%;
+}
+
+.circle-image-approved::after {
+    content: "";
+    background: url("@assets/images/quest/quest-card-check-mark.svg");
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    z-index: 2;
+}

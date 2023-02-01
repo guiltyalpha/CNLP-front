@@ -1,0 +1,15 @@
+.quest-label-item {
+    padding: 14px 0px;
+    max-width: 99px;
+    height: 68px;
+    width: 100%;
+
+    background: rgba(13, 24, 15, 0.5);
+    border-radius: 4px;
+
+    color: var(--color-gr2);
+}
+
+.quest-label-item__sub-label {
+    color: var(--color-gr2);
+}
