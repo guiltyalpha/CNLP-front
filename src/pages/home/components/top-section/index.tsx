@@ -24,9 +24,9 @@ export const TopSection = () => {
             component="h1"
             mb={{ md: 5 }}
           >
-            <span className="c-font-color-3">
+            <Box component="span" className="c-font-color-3">
               <Trans>Multichain ecosystem</Trans>
-            </span>{" "}
+            </Box>
             <Trans>for boosting crypto portfolio</Trans>
           </Box>
 

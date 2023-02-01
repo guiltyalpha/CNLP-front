@@ -1,9 +1,8 @@
-import { useMemo, lazy, Suspense } from "react";
-import OneSignal from "react-onesignal";
-import { useEffect, useRef } from "react";
+import { useMemo, lazy, Suspense, useEffect, useRef } from "react";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
+import OneSignal from "react-onesignal";
 import { DateTime } from "luxon";
 
 import { pageName } from "@services";
