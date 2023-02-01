@@ -7,7 +7,10 @@ import { INetwork, IGroupedProjects, IProjects } from "@models";
 export class HelperService {
   public static WALLET_CONNECTION_KEY = "isConnected";
 
-  public static addNumberSeparator(data: number | string | null, maximumFractionDigits = 6): string | null {
+  public static addNumberSeparator(
+    data: number | string | null,
+    maximumFractionDigits = 6,
+  ): string | null {
     if (data == null) {
       return null;
     }
@@ -17,7 +20,10 @@ export class HelperService {
     return n.toLocaleString("en-US", { maximumFractionDigits });
   }
 
-  public static roundDown(data: number | string | null, maximumFractionDigits = 2): number | null {
+  public static roundDown(
+    data: number | string | null,
+    maximumFractionDigits = 2,
+  ): number | null {
     if (data == null) {
       return null;
     }
@@ -39,16 +45,27 @@ export class HelperService {
   public static sortProjects(projects: IGroupedProjects): IGroupedProjects {
     const { liveProjects, previousProjects, upcomingProjects } = projects;
 
-    liveProjects.sort((a, b) => DateTime.fromISO(b.projectStartAt).toUnixInteger() - DateTime.fromISO(a.projectStartAt).toUnixInteger());
+    liveProjects.sort(
+      (a, b) =>
+        DateTime.fromISO(b.projectStartAt).toUnixInteger() -
+        DateTime.fromISO(a.projectStartAt).toUnixInteger(),
+    );
     upcomingProjects.sort((a, b) => {
       if (a.projectStartAt && b.projectStartAt) {
-        return DateTime.fromISO(a.projectStartAt).toUnixInteger() - DateTime.fromISO(b.projectStartAt).toUnixInteger();
+        return (
+          DateTime.fromISO(a.projectStartAt).toUnixInteger() -
+          DateTime.fromISO(b.projectStartAt).toUnixInteger()
+        );
       }
 
       return 1;
     });
 
-    previousProjects.sort((a, b) => DateTime.fromISO(b.projectStartAt).toUnixInteger() - DateTime.fromISO(a.projectStartAt).toUnixInteger());
+    previousProjects.sort(
+      (a, b) =>
+        DateTime.fromISO(b.projectStartAt).toUnixInteger() -
+        DateTime.fromISO(a.projectStartAt).toUnixInteger(),
+    );
 
     return {
       liveProjects,
@@ -57,12 +74,15 @@ export class HelperService {
     };
   }
 
-  public static groupProjects(allProjects: IProjects[], networks: INetwork[]): IGroupedProjects {
+  public static groupProjects(
+    allProjects: IProjects[],
+    networks: INetwork[],
+  ): IGroupedProjects {
     const liveProjects: IProjects[] = [];
     const previousProjects: IProjects[] = [];
     const upcomingProjects: IProjects[] = [];
 
-    allProjects.forEach((p) => {
+    allProjects.forEach(p => {
       const network = networks.find(n => n.name === p.network);
 
       p.network = {
@@ -103,7 +123,7 @@ export class HelperService {
   }
 
   public static hex_to_ascii(str: string): string {
-    const hex  = str.toString();
+    const hex = str.toString();
     let text = "";
 
     for (let n = 0; n < hex.length; n += 2) {
@@ -114,7 +134,9 @@ export class HelperService {
   }
 
   public static getShortAddress(address: string, cutPart: number): string {
-    return `${ address.substring(0, cutPart) }...${ address.substring(address.length - 4) }`;
+    return `${address.substring(0, cutPart)}...${address.substring(
+      address.length - 4,
+    )}`;
   }
 
   public static toNumber(bigNumber: BigNumberish): number {
@@ -126,8 +148,8 @@ export class HelperService {
       array.forEach(item => {
         const include = string.includes(item);
 
-        if(include) {
-          throw(true);
+        if (include) {
+          throw true;
         }
       });
 
@@ -141,12 +163,26 @@ export class HelperService {
     const canvas = document.createElement("canvas");
     const context = canvas.getContext("2d");
 
-    if(context) {
+    if (context) {
       context.font = "normal 14px serif";
 
       return context.measureText(text).width;
     }
 
     return null;
+  }
+
+  public static setupAuthData(res: {
+    accessToken: string;
+    refreshToken: string;
+  }) {
+    localStorage.setItem("au-t", res.accessToken);
+    localStorage.setItem("au-rt", res.refreshToken);
+
+    const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
+    const auRD = DateTime.now().plus({ minutes: 10079 }).toUnixInteger();
+
+    localStorage.setItem("auD-t", `${auD}`);
+    localStorage.setItem("auRD-t", `${auRD}`);
   }
 }

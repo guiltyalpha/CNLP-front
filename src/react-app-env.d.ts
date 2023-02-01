@@ -7,4 +7,3 @@ declare module "*.module.css" {
 
 declare module "ga-gtag";
 declare module "react-countdown";
-

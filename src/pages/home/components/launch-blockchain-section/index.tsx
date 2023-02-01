@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 import { ELinks } from "@models";
@@ -15,12 +16,12 @@ export const LaunchBlockchain = () => {
           <Box
             className={classnames(
               st.title,
-              "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+              "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
             )}
             component="h3"
             mb={{ xs: 0, md: 2 }}
           >
-            Launch blockchain startup or presale from scratch
+            <Trans>Launch blockchain startup or presale from scratch</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -28,11 +29,13 @@ export const LaunchBlockchain = () => {
           <p
             className={classnames(
               st.text,
-              "c-font-14-20 c-sm-font-20-24 c-font-color"
+              "c-font-14-20 c-sm-font-20-24 c-font-color",
             )}
           >
-            We offer a variety of tools and services from AlphaGuilty and
-            partners to launch any blockchain startup or presale from scratch.
+            <Trans>
+              We offer a variety of tools and services from AlphaGuilty and
+              partners to launch any blockchain startup or presale from scratch.
+            </Trans>
           </p>
 
           <Button
@@ -41,7 +44,9 @@ export const LaunchBlockchain = () => {
             href={ELinks.getInTouch}
             target="_blank"
           >
-            Get in Touch
+            <div>
+              <Trans>Get in Touch</Trans>
+            </div>
           </Button>
         </div>
       </div>

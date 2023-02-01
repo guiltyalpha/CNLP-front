@@ -7,14 +7,11 @@ import { Icon } from "@components";
 import st from "./like.module.css";
 
 type Props = {
-  id: string
-  likes: number
-}
+  id: string;
+  likes: number;
+};
 
-export const Like = ({
-  id,
-  likes
-}: Props) => {
+export const Like = ({ id, likes }: Props) => {
   const [isLiked, setIsLiked] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
@@ -22,7 +19,7 @@ export const Like = ({
     setIsLoaded(false);
     const likedIds = localStorage.getItem("likedIds");
 
-    if(!likedIds) {
+    if (!likedIds) {
       localStorage.setItem("likedIds", `,${id},`);
       setIsLiked(true);
       setIsLoaded(true);
@@ -32,7 +29,7 @@ export const Like = ({
 
     const isLiked = likedIds.includes(`,${id},`);
 
-    if(isLiked) {
+    if (isLiked) {
       const updatesString = likedIds.replace(`,${id},`, "");
       localStorage.setItem("likedIds", updatesString);
       setIsLiked(false);
@@ -50,7 +47,7 @@ export const Like = ({
   useEffect(() => {
     const likedIds = localStorage.getItem("likedIds");
 
-    if(!likedIds) {
+    if (!likedIds) {
       setIsLiked(false);
       setIsLoaded(true);
 
@@ -59,7 +56,7 @@ export const Like = ({
 
     const isLiked = likedIds.includes(`,${id},`);
 
-    if(isLiked) {
+    if (isLiked) {
       setIsLiked(true);
       setIsLoaded(true);
 
@@ -71,27 +68,21 @@ export const Like = ({
   }, []);
 
   return (
-    <div className={ classnames(st.wrapper, "c-font-color") }>
-      { !isLoaded && (
-        <CircularProgress color="inherit" size={ 16 } />
-      ) }
+    <div className={classnames(st.wrapper, "c-font-color")}>
+      {!isLoaded && <CircularProgress color="inherit" size={16} />}
 
-      { isLoaded && (
+      {isLoaded && (
         <Icon
-          className={ classnames({ [st.active]: isLiked }, st.icon) }
+          className={classnames({ [st.active]: isLiked }, st.icon)}
           name="like"
           height="16"
           width="16"
-          onClick={ handleClick }
+          onClick={handleClick}
         />
-      ) }
+      )}
 
-      <Box
-        component="p"
-        ml={ .5 }
-        className="c-font-14-20"
-      >
-        { likes }
+      <Box component="p" ml={0.5} className="c-font-14-20">
+        {likes}
       </Box>
     </div>
   );

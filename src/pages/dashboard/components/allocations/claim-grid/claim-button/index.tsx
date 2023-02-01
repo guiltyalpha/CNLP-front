@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { IButtonType, IAllocation, IButtonRenamingData } from "@models";
 import { Button } from "@components";
 
 type Props = {
-  allocation: IAllocation
-  className?: string
-  buttonRenamingData: IButtonRenamingData
-  saleInProgress: string | null | undefined
-  onClick: (data: IAllocation) => void
+  allocation: IAllocation;
+  className?: string;
+  buttonRenamingData: IButtonRenamingData;
+  saleInProgress: string | null | undefined;
+  onClick: (data: IAllocation) => void;
 };
 
 const SUBMIT_BUTTON_NAMES = {
@@ -20,7 +21,7 @@ const SUBMIT_BUTTON_NAMES = {
   WAITING_FOR_DISTRIBUTION: "Waiting for Distribution",
 };
 
-const buttonStyle: {[key: string]: IButtonType} = {
+const buttonStyle: { [key: string]: IButtonType } = {
   [SUBMIT_BUTTON_NAMES.SUCCESS]: "checked",
   [SUBMIT_BUTTON_NAMES.REJECTED]: "error",
   [SUBMIT_BUTTON_NAMES.FAILED]: "error",
@@ -35,7 +36,9 @@ export const ClaimButton = ({
   saleInProgress,
   onClick,
 }: Props) => {
-  const [buttonName, setButtonName] = useState<"Claim" | "Success" | "Rejected" | "Failed" | "Waiting for Distribution">("Claim");
+  const [buttonName, setButtonName] = useState<
+    "Claim" | "Success" | "Rejected" | "Failed" | "Waiting for Distribution"
+  >("Claim");
   const [isDisabled, setIsDisabled] = useState<boolean>(false);
 
   useEffect(() => {
@@ -51,28 +54,31 @@ export const ClaimButton = ({
   }, []);
 
   useEffect(() => {
-    if (!buttonRenamingData.saleId || buttonRenamingData.saleId === allocation.saleId) {
+    if (
+      !buttonRenamingData.saleId ||
+      buttonRenamingData.saleId === allocation.saleId
+    ) {
       setButtonName(buttonRenamingData.name);
     }
   }, [buttonRenamingData]);
 
   return allocation.availableClaim > 0 ? (
     <Button
-      style={ buttonStyle[buttonName] }
-      className={ className }
-      loading={ allocation.saleId === saleInProgress }
-      disabled={ isDisabled }
-      onClick={ () => onClick(allocation) }
+      style={buttonStyle[buttonName]}
+      className={className}
+      loading={allocation.saleId === saleInProgress}
+      disabled={isDisabled}
+      onClick={() => onClick(allocation)}
     >
-      { `${ buttonName } ${ allocation?.availableClaim } ${ allocation?.tokenSymbol }` }
+      {`${buttonName} ${allocation?.availableClaim} ${allocation?.tokenSymbol}`}
     </Button>
   ) : (
     <Box
       className="c-text-center c-full-width c-font-16-22 c-font-color-2 c-fw-500"
       component="p"
-      mt={ 1.75 }
+      mt={1.75}
     >
-      No Available Tokens
+      <Trans>No Available Tokens</Trans>
     </Box>
   );
 };

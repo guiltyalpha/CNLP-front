@@ -1,6 +1,9 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
+import { DateTime } from "luxon";
 
 import { PRODUCTS_LINKS, KNOWLEDGE_BASE_LINKS, ELinks } from "@models";
 import { Icon, SocialMedia, Subscription } from "@components";
@@ -10,6 +13,10 @@ import { Menu } from "./components/menu";
 import st from "./footer.module.css";
 
 export const Footer = () => {
+  const currentYear = useMemo(() => {
+    return DateTime.now().year;
+  }, []);
+
   return (
     <footer className={st["footer-wrapper"]}>
       <div className={classnames(st.footer, "c-wrap")}>
@@ -19,12 +26,12 @@ export const Footer = () => {
           </Link>
 
           <p className={classnames(st["copyright-text"], "c-font-12-16")}>
-            © 2022 AlphaGuilty.
+            © {currentYear} AlphaGuilty.
           </p>
 
           <div className={classnames(st.nav, "c-font-12-16")}>
             <Link to="/terms-and-condition" className={st.link}>
-              Terms of Service
+              <Trans>Terms of Service</Trans>
             </Link>
 
             <p className={st.divider}>|</p>
@@ -33,7 +40,7 @@ export const Footer = () => {
               to="/privacy-policy"
               className={classnames(st.link, "c-font-12-16")}
             >
-              Privacy Policy
+              <Trans>Privacy Policy</Trans>
             </Link>
           </div>
         </section>
@@ -52,7 +59,7 @@ export const Footer = () => {
 
         <section className={classnames(st.section, st.email)}>
           <h3 className={classnames(st.title, "c-font-16-22")}>
-            Subscribe to our newsletter
+            <Trans>Subscribe to our newsletter</Trans>
           </h3>
 
           <Subscription />

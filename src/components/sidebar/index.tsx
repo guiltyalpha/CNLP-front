@@ -3,15 +3,14 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
-import { Scroll, Decor } from "@components";
+import { Scroll, Decor, Account } from "@components";
 import { AppContext } from "@context";
 import { PATHS, MENU, IMenuItem, ELinks } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
-
-import { Wallet } from "./components/wallet";
 
 import st from "./sidebar.module.css";
 
@@ -20,10 +19,11 @@ export const Sidebar = () => {
   const [openedMenu, setOpenedMenu] = useState<number | null>(null);
   const [menu] = useState<IMenuItem[]>(MENU);
 
-  const isMenuOpen = useContextSelector(
+  const accountInfo = useContextSelector(
     AppContext,
-    (state) => state.isMenuOpen
+    state => state.accountInfo,
   );
+  const isMenuOpen = useContextSelector(AppContext, state => state.isMenuOpen);
 
   const defineOpenedMenu = (path: string) => {
     if ((PATHS as any)[path]) {
@@ -50,7 +50,7 @@ export const Sidebar = () => {
       <nav className={st["nav-wrapper"]}>
         <Scroll>
           <ul className={st.nav}>
-            {menu.map((link) => {
+            {menu.map(link => {
               return (
                 (link.path || link.sublist) && (
                   <li key={link.id}>
@@ -74,8 +74,16 @@ export const Sidebar = () => {
         </Scroll>
       </nav>
 
+      {/* <Box className={st.languageSelector}>
+        <LanguagesSelector />
+      </Box> */}
+
       <footer className={st.footer}>
-        <Wallet />
+        {!accountInfo?.connected && (
+          <Box className={st.account} mx={2} mb={2}>
+            <Account />
+          </Box>
+        )}
 
         <div className={st["footer-bord"]}>
           <div className={st["footer-content"]}>
@@ -84,7 +92,7 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-16-20")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              Want to Boost community of your Project?
+              <Trans>Want to Boost community of your Project?</Trans>
             </Box>
 
             <Box
@@ -95,7 +103,7 @@ export const Sidebar = () => {
               target="_blank"
               rel="noreferrer"
             >
-              Get in Touch
+              <Trans>Get in Touch</Trans>
             </Box>
           </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createContext, useContextSelector } from "use-context-selector";
+import { createContext } from "use-context-selector";
 import { utils, Contract } from "ethers";
 
 import { WagmiConfig, createClient, configureChains } from "wagmi";
@@ -11,16 +11,27 @@ import { WalletConnectConnector } from "wagmi/connectors/walletConnect";
 
 import { INetwork, IWalletTokenData } from "@models";
 import { LoggerService, HelperService } from "@services";
-import { ApiContext } from "@context";
+import { wagmiService } from "@api";
 
 export const WagmiContext = createContext<Partial<IWagmiContext>>({});
 
 export interface IWagmiContext {
-  isWagmiLoaded: boolean
-  networks: INetwork[]
+  isWagmiLoaded: boolean;
+  networks: INetwork[];
 
-  approveToken: (provider: any, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number) => Promise<string | null>
-  checkAllowance: (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string) => Promise<IWalletTokenData | null>
+  approveToken: (
+    provider: any,
+    projectCurrencyAbi: any,
+    projectCurrencyAddress: string,
+    projectAddress: string,
+    amount: number,
+  ) => Promise<string | null>;
+  checkAllowance: (
+    allowanceContract: Contract,
+    projectAddress: string,
+    amount: number,
+    userAddress: string,
+  ) => Promise<IWalletTokenData | null>;
 }
 
 export const WagmiProvider = ({ children }: any) => {
@@ -28,16 +39,10 @@ export const WagmiProvider = ({ children }: any) => {
   const [networks, setNetworks] = useState<INetwork[]>([]);
   const [client, setClient] = useState<any>();
 
-  const getNetworksData = useContextSelector(ApiContext, state => state.getNetworksData);
-
-  const getNetworks = async() => {
-    if(!getNetworksData) {
-      return;
-    }
-
+  const getNetworks = async () => {
     try {
-      const { data: networks } = await getNetworksData();
-      const chainsList: any[] = networks.map(chain => {
+      const { data: networks } = await wagmiService.getNetworksData();
+      const chainsList: any[] = networks.map((chain: any) => {
         return {
           id: chain.chainId,
           name: chain.name,
@@ -51,7 +56,10 @@ export const WagmiProvider = ({ children }: any) => {
             default: chain.rpcUrl,
           },
           blockExplorers: {
-            default: { name: chain.blockExplorerName, url: chain.blockExplorerUrl },
+            default: {
+              name: chain.blockExplorerName,
+              url: chain.blockExplorerUrl,
+            },
           },
           testnet: chain.isTestNet,
         };
@@ -60,19 +68,22 @@ export const WagmiProvider = ({ children }: any) => {
       const { chains, provider, webSocketProvider } = configureChains(
         [...chainsList],
         [
-          infuraProvider({ priority: 0, apiKey: process.env.REACT_APP_INFURA_ID || "" }),
+          infuraProvider({
+            priority: 0,
+            apiKey: process.env.REACT_APP_INFURA_ID || "",
+          }),
           jsonRpcProvider({
             priority: 1,
-            rpc: (chain) => {
+            rpc: chain => {
               const chainI = chainsList.find(chaini => chaini.id === chain.id);
-              if(chainI) {
+              if (chainI) {
                 return { http: chainI.rpcUrls.default };
               }
 
               return null;
             },
           }),
-        ]
+        ],
       );
 
       const client = createClient({
@@ -99,10 +110,20 @@ export const WagmiProvider = ({ children }: any) => {
     }
   };
 
-  const approveToken = async (provider: any, projectCurrencyAbi: any, projectCurrencyAddress: string, projectAddress: string, amount: number): Promise<string | null> => {
+  const approveToken = async (
+    provider: any,
+    projectCurrencyAbi: any,
+    projectCurrencyAddress: string,
+    projectAddress: string,
+    amount: number,
+  ): Promise<string | null> => {
     const signer = provider.getSigner();
 
-    const contract = new Contract(projectCurrencyAddress, projectCurrencyAbi, signer);
+    const contract = new Contract(
+      projectCurrencyAddress,
+      projectCurrencyAbi,
+      signer,
+    );
     const decimals = await contract.decimals();
 
     const bigNum = utils.parseUnits(amount.toString(), decimals);
@@ -121,13 +142,21 @@ export const WagmiProvider = ({ children }: any) => {
     return transaction.hash;
   };
 
-  const checkAllowance = async (allowanceContract: Contract, projectAddress: string, amount: number, userAddress: string): Promise<IWalletTokenData | null> => {
+  const checkAllowance = async (
+    allowanceContract: Contract,
+    projectAddress: string,
+    amount: number,
+    userAddress: string,
+  ): Promise<IWalletTokenData | null> => {
     try {
       const balance = await allowanceContract.balanceOf(userAddress);
       const decimals = await allowanceContract.decimals();
       const value = utils.formatUnits(balance, decimals);
 
-      const allowance = await allowanceContract.allowance(userAddress, projectAddress);
+      const allowance = await allowanceContract.allowance(
+        userAddress,
+        projectAddress,
+      );
       const allowanceValue = utils.formatUnits(allowance, decimals);
       const allowanceNumber = HelperService.toNumber(allowanceValue);
       const isTokenApproved = !!(allowanceNumber && allowanceNumber >= amount);
@@ -158,13 +187,13 @@ export const WagmiProvider = ({ children }: any) => {
 
   return (
     <>
-      { client && (
-        <WagmiConfig client={ client }>
-          <WagmiContext.Provider value={ value }>
-            { children }
+      {client && (
+        <WagmiConfig client={client}>
+          <WagmiContext.Provider value={value}>
+            {children}
           </WagmiContext.Provider>
         </WagmiConfig>
-      ) }
+      )}
     </>
   );
 };

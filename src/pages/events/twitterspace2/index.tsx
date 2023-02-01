@@ -22,13 +22,16 @@ import { ApplySection } from "@pages/home/components/apply-section";
 
 import st from "../online-event.module.css";
 
-export const TwitterSpace2Event = () => {
+const TwitterSpace2Event = () => {
   const location = useLocation();
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   useEffect(() => {
     return () => {
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -40,20 +43,13 @@ export const TwitterSpace2Event = () => {
         <title>Online event</title>
       </Helmet>
 
-      <div className={ st.wrapp }>
-        <Icon
-          className={ st["ellipse-1"] }
-          name="speakers-ellipse"
-          width={ 1972 }
-          height={ 1708 }
-        />
-
-        <div className={ classnames(st.home, "c-wrap") }>
+      <div className="background-other">
+        <div className={classnames(st.home, "c-wrap")}>
           <EventHeroSection
-            maxCount={ 350 }
+            maxCount={350}
             startCountDate="2022-12-11"
             endCountDate="2023-01-06"
-            heroImage={ heroImage }
+            heroImage={heroImage}
             title="Crypto trends"
             subTitle="to follow in 2023"
             text="AlphaGuilty twitter space with KOL's"
@@ -61,8 +57,8 @@ export const TwitterSpace2Event = () => {
             buttonLink="https://go.alphaguilty.io/dec-conf-form"
           />
 
-          <div className={ st.wrapper }>
-            <Box mb={ { md: 10 } }>
+          <div className={st.wrapper}>
+            <Box mb={{ md: 10 }}>
               <EventAccessSection
                 text="All twitter space participants can earn AlphaQuest tokens for social activity. All details in the link below."
                 buttonName="AlphaQuest"
@@ -70,7 +66,7 @@ export const TwitterSpace2Event = () => {
               />
             </Box>
 
-            <Box mb={ { md: 10 } }>
+            <Box mb={{ md: 10 }}>
               <EventLinkSection
                 title="Twitter space online meetup"
                 buttonName="Listen now"
@@ -80,30 +76,18 @@ export const TwitterSpace2Event = () => {
               />
             </Box>
 
-            <Box
-              mx={ { md: 7.12 } }
-              mb={ { xs: 8.5, md: 13.5 } }
-            >
-              <EventSpeakersSection
-                speakersData={ twitter2EventSpeakersData }
-              />
+            <Box mx={{ md: 7.12 }} mb={{ xs: 8.5, md: 13.5 }}>
+              <EventSpeakersSection speakersData={twitter2EventSpeakersData} />
             </Box>
 
-            <EventAgendaSection
-              showInfo={ false }
-            />
+            <EventAgendaSection showInfo={false} />
           </div>
 
           <ApplySection />
         </div>
-
-        <Icon
-          className={ st["ellipse-2"] }
-          name="agenda-ellipse"
-          width={ 2170 }
-          height={ 1973 }
-        />
       </div>
     </>
   );
 };
+
+export default TwitterSpace2Event;

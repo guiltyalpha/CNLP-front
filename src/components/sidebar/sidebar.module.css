@@ -11,7 +11,7 @@
   font-family: var(--font-family-1);
   overflow: hidden;
   z-index: 11;
-  transition: left .3s;
+  transition: left 0.3s;
 }
 
 .wrapper.opend {
@@ -48,7 +48,7 @@
   margin-right: 0 !important;
   margin-left: auto;
   color: var(--sidebar-select-color);
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .icon.opened {
@@ -66,12 +66,26 @@
 .submenu a {
   color: var(--sidebar-submenu-text-color);
   text-decoration: none;
-  transition: color .3s;
+  transition: color 0.3s;
 }
 
 .submenu a:hover,
 .submenu a.active {
   color: var(--sidebar-submenu-hover-text-color);
+}
+
+.submenu a:focus-visible {
+  outline: 1px solid var(--button-primary-hover-background-color);
+  border-radius: 4px;
+  outline-offset: 1px;
+}
+
+.languageSelector {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
 }
 
 .footer {
@@ -105,5 +119,13 @@
 
   .footer-bord {
     display: block;
+  }
+
+  .account {
+    display: none;
+  }
+
+  .languageSelector {
+    display: none;
   }
 }

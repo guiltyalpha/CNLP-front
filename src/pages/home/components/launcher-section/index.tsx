@@ -1,5 +1,6 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { Button } from "@components";
 
@@ -13,12 +14,12 @@ export const Launcher = () => {
           <Box
             className={classnames(
               st.title,
-              "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+              "c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color",
             )}
             component="h3"
             mb={{ xs: 3, sm: 4, md: 2 }}
           >
-            Guaranteed & lottery-free allocations for real users
+            <Trans>Guaranteed & lottery-free allocations for real users</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -26,12 +27,14 @@ export const Launcher = () => {
           <p
             className={classnames(
               st.text,
-              "c-font-14-20 c-sm-font-20-24 c-font-color"
+              "c-font-14-20 c-sm-font-20-24 c-font-color",
             )}
           >
-            We developed an easy and secure way to provide allocations to all
-            our users. A sophisticated scoring system allows all investors to
-            get an allocation in our presales.
+            <Trans>
+              We developed an easy and secure way to provide allocations to all
+              our users. A sophisticated scoring system allows all investors to
+              get an allocation in our presales.
+            </Trans>
           </p>
 
           <Button
@@ -40,7 +43,9 @@ export const Launcher = () => {
             href="/alpha-launcher"
             target="_self"
           >
-            View Presales
+            <div>
+              <Trans>View Presales</Trans>
+            </div>
           </Button>
         </div>
       </div>

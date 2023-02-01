@@ -6,72 +6,86 @@ import { CircularProgress } from "@mui/material";
 import { IButtonType, BtnTypes, BtnSizes } from "@models";
 
 type Props = {
-  id?: string
-  className?: string
-  children: ReactElement | string
-  loading?: boolean
-  size?: "small" | "medium" | "task"
-  type?: "button" | "submit"
-  style: IButtonType
-  disabled?: boolean
-  href?: string
-  target?: "_blank" | "_self"
-  onClick?: (any?: any) => void
-}
+  id?: string;
+  className?: string;
+  children: ReactElement | string;
+  loading?: boolean;
+  size?: "small" | "medium" | "task";
+  type?: "button" | "submit";
+  style: IButtonType;
+  disabled?: boolean;
+  href?: string;
+  target?: "_blank" | "_self";
+  onClick?: (any?: any) => void;
+};
 
-export const Button = styled(({
-  id,
-  className,
-  children,
-  loading,
-  size,
-  type,
-  style,
-  href,
-  disabled,
-  target,
-  onClick
-}: Props) => {
-  const navigate = useNavigate();
+export const Button = styled(
+  ({
+    id,
+    className,
+    children,
+    loading,
+    size,
+    type,
+    style,
+    href,
+    disabled,
+    target,
+    onClick,
+  }: Props) => {
+    const navigate = useNavigate();
 
-  return href ? (
-    <button
-      id={ id }
-      className={ className }
-      //@ts-ignore
-      target={ target }
-      disabled={ disabled }
-      type={ type }
-      onClick={ () => {
-        if(target === "_self") {
-          navigate(href);
-        }
+    return href ? (
+      <button
+        id={id}
+        className={className}
+        //@ts-ignore
+        target={target}
+        disabled={disabled}
+        type={type}
+        onClick={() => {
+          if (target === "_self") {
+            navigate(href);
+          }
 
-        if(target === "_blank") {
-          window.open(`${ href }`);
-        }
+          if (target === "_blank") {
+            window.open(`${href}`);
+          }
 
-        if(onClick) {
-          onClick();
-        }
-      } }
-    >
-      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
-    </button>
-  ) : (
-    <button
-      id={ id }
-      className={ className }
-      //@ts-ignore
-      target={ target }
-      disabled={ disabled }
-      type={ type }
-      onClick={ onClick }
-    >
-      { loading ? <p className="loadtrt"><CircularProgress size={ 16 } color="inherit" /></p> : children }
-    </button>
-  );
-})(({ size, style }) => {
+          if (onClick) {
+            onClick();
+          }
+        }}
+      >
+        {loading ? (
+          <p className="loadtrt">
+            <CircularProgress size={16} color="inherit" />
+          </p>
+        ) : (
+          children
+        )}
+      </button>
+    ) : (
+      <button
+        id={id}
+        className={className}
+        //@ts-ignore
+        target={target}
+        disabled={disabled}
+        type={type}
+        onClick={onClick}
+      >
+        {loading ? (
+          <p className="loadtrt">
+            <CircularProgress size={16} color="inherit" />
+          </p>
+        ) : (
+          children
+        )}
+      </button>
+    );
+  },
+)(({ size, style }) => {
   return {
     //@ts-ignore
     ...BtnSizes[size],

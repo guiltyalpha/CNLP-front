@@ -1,9 +1,13 @@
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
+import { i18n } from "@lingui/core";
+import { en, uk, vi, es } from "make-plural/plurals";
+
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";
+import "react-phone-input-2/lib/style.css";
 import "./index.css";
 
 import reportWebVitals from "./reportWebVitals";
@@ -15,9 +19,15 @@ import { install } from "ga-gtag";
 import * as Sentry from "@sentry/react";
 import { BrowserTracing } from "@sentry/tracing";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
+import {
+  WagmiProvider,
+  AnalyticsProvider,
+  AppProvider,
+  TranslatorProvider,
+  DEFAULT_LOCALE,
+} from "@context";
 
-import { LoggerService } from "./services";
+import { LoggerService } from "@services";
 import { App } from "./App";
 
 const theme = createTheme({
@@ -35,8 +45,11 @@ const theme = createTheme({
   },
 });
 
-if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRONMENT === "stage") {
-  if(process && process.env && process.env.REACT_APP_GTM) {
+if (
+  process.env.REACT_APP_ENVIRONMENT === "prod" ||
+  process.env.REACT_APP_ENVIRONMENT === "stage"
+) {
+  if (process && process.env && process.env.REACT_APP_GTM) {
     const gtmId = process.env.REACT_APP_GTM || "";
 
     TagManager.initialize({ gtmId });
@@ -44,47 +57,57 @@ if (process.env.REACT_APP_ENVIRONMENT === "prod" || process.env.REACT_APP_ENVIRO
 }
 
 if (process.env.REACT_APP_ENVIRONMENT === "prod") {
-  if(process && process.env && process.env.REACT_APP_GTAG) {
+  if (process && process.env && process.env.REACT_APP_GTAG) {
     install(process.env.REACT_APP_GTAG);
   }
 
-  if(process && process.env && process.env.REACT_APP_HJID) {
+  if (process && process.env && process.env.REACT_APP_HJID) {
     const hjid = +process.env.REACT_APP_HJID;
 
     hotjar.initialize(hjid, hjid);
     LoggerService.log("GTM and Hotjar are initialised");
   }
 
-  if(process && process.env && process.env.REACT_APP_SENTRY_DNS) {
+  if (process && process.env && process.env.REACT_APP_SENTRY_DNS) {
     Sentry.init({
       dsn: process.env.REACT_APP_SENTRY_DNS,
       integrations: [new BrowserTracing()],
       environment: process.env.REACT_APP_ENVIRONMENT,
       tracesSampleRate: 1.0,
-      ignoreErrors: ["ResizeObserver loop limit exceeded"],
       release: "0.1.0",
+      ignoreErrors: ["ResizeObserver loop limit exceeded"],
     });
   }
 }
+
+// We have to load and activate the default locale before dynamic loading
+i18n.loadLocaleData({
+  en: { plurals: en },
+  uk: { plurals: uk },
+  vi: { plurals: vi },
+  es: { plurals: es },
+});
+i18n.load(DEFAULT_LOCALE, {});
+i18n.activate(DEFAULT_LOCALE);
 
 const rootElement = document.getElementById("root") as HTMLElement;
 // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
 const root = createRoot(rootElement!);
 
 root.render(
-  <ApiProvider>
+  <TranslatorProvider>
     <WagmiProvider>
       <AppProvider>
         <AnalyticsProvider>
-          <ThemeProvider theme={ theme }>
+          <ThemeProvider theme={theme}>
             <BrowserRouter>
-              <App/>
+              <App />
             </BrowserRouter>
           </ThemeProvider>
         </AnalyticsProvider>
       </AppProvider>
     </WagmiProvider>
-  </ApiProvider>
+  </TranslatorProvider>,
 );
 
 // If you want to start measuring performance in your app, pass a function

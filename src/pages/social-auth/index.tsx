@@ -1,34 +1,18 @@
 import { useEffect } from "react";
-import { useSearchParams, useLocation } from "react-router-dom";
 
-export const SocialAuth = () => {
-  const [searchParams] = useSearchParams();
-  const location = useLocation();
-
+const SocialAuth = () => {
   useEffect(() => {
-    const code = searchParams.get("oauth_verifier") || searchParams.get("code");
-    const error = searchParams.get("error");
+    window.opener.parent.postMessage(
+      { target: "auth_result", location: window.location.href },
+      "*",
+    );
 
-    if(code) {
-      if(location.pathname === "/discord/callback") {
-        localStorage.setItem("discordCode", code);
-      }
-
-      if(location.pathname === "/twitter/callback") {
-        localStorage.setItem("twitterCode", code);
-      }
-
+    setTimeout(() => {
       window.close();
-    }
-
-    if(error) {
-      window.close();
-    }
+    }, 150);
   }, []);
 
-  return (
-    <>
-      <p>Done!</p>
-    </>
-  );
+  return <div className="background-other"></div>;
 };
+
+export default SocialAuth;

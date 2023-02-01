@@ -23,6 +23,7 @@ export enum EPATH_IDS {
   INFO = 9,
   MORE = 10,
   EVENTS = 11,
+  REFERRAL = 12,
 }
 
 export const MENU: IMenuItem[] = [
@@ -40,6 +41,15 @@ export const MENU: IMenuItem[] = [
     path: "/quest",
     icon: "menu-loyalty",
     title: "AlphaQuest",
+    type: "self",
+    status: "new",
+    closeMenu: true,
+  },
+  {
+    id: EPATH_IDS.REFERRAL,
+    path: "/referral",
+    icon: "menu-referral",
+    title: "Referral",
     type: "self",
     status: "new",
     closeMenu: true,
@@ -116,7 +126,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://go.alphaguilty.io/youtube",
+        path: ELinks.youtube,
         title: "Videos",
         type: "redirect",
         status: "active",
@@ -181,7 +191,8 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
-  "/online-meetup": EPATH_IDS.EVENTS,
+  "/events/twitterspace2": EPATH_IDS.EVENTS,
+  "/events/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,

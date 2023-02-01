@@ -6,20 +6,20 @@ import { Icon } from "../UI/icon";
 import st from "./social-media.module.css";
 
 type Props = {
-  size?: string | null
-  instagram?: string | null
-  telegram?: string | null
-  discord?: string | null
-  twitter?: string | null
-  web?: string | null
-  facebook?: string | null
-  reddit?: string | null
-  youtube?: string | null
-  medium?: string | null
-  github?: string | null
-  linkedin?: string | null
-  tiktok?: string | null
-}
+  size?: string | null;
+  instagram?: string | null;
+  telegram?: string | null;
+  discord?: string | null;
+  twitter?: string | null;
+  web?: string | null;
+  facebook?: string | null;
+  reddit?: string | null;
+  youtube?: string | null;
+  medium?: string | null;
+  github?: string | null;
+  linkedin?: string | null;
+  tiktok?: string | null;
+};
 
 export const SocialMedia = ({
   size,
@@ -39,201 +39,112 @@ export const SocialMedia = ({
   const classes = classnames(st["social-network"], "c-flex");
 
   return (
-    <ul className={ classes } >
-      { web && (
+    <ul className={classes}>
+      {web && (
         <li>
-          <a
-            href={ web }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="web"
-            />
+          <a href={web} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="web" />
           </a>
         </li>
-      ) }
+      )}
 
-      { instagram && (
+      {instagram && (
         <li>
-          <a
-            href={ instagram }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="instagram"
-            />
+          <a href={instagram} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="instagram" />
           </a>
         </li>
-      ) }
+      )}
 
-      { telegram && (
+      {telegram && (
         <li>
-          <a
-            href={ telegram }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="telegram"
-            />
+          <a href={telegram} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="telegram" />
           </a>
         </li>
-      ) }
+      )}
 
-      { discord && (
+      {discord && (
         <li>
-          <a
-            href={ discord }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="discord"
-            />
+          <a href={discord} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="discord" />
           </a>
         </li>
-      ) }
+      )}
 
-      { twitter && (
+      {twitter && (
         <li>
-          <a
-            href={ twitter }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="twitter"
-            />
+          <a href={twitter} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="twitter" />
           </a>
         </li>
-      ) }
+      )}
 
-      { facebook && (
+      {facebook && (
         <li>
-          <a
-            href={ facebook }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="facebook"
-            />
+          <a href={facebook} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="facebook" />
           </a>
         </li>
-      ) }
+      )}
 
-      { reddit && (
+      {reddit && (
         <li>
-          <a
-            href={ reddit }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="reddit"
-            />
+          <a href={reddit} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="reddit" />
           </a>
         </li>
-      ) }
+      )}
 
-      { github && (
+      {github && (
         <li>
-          <a
-            href={ github }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="github"
-            />
+          <a href={github} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="github" />
           </a>
         </li>
-      ) }
+      )}
 
-      { linkedin && (
+      {linkedin && (
         <li>
-          <a
-            href={ linkedin }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="linkedin"
-            />
+          <a href={linkedin} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="linkedin" />
           </a>
         </li>
-      ) }
+      )}
 
-      { youtube && (
+      {youtube && (
         <li>
-          <a
-            href={ youtube }
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Icon
-              className="c-vertical-middle"
-              size={ size }
-              name="youtube"
-            />
+          <a href={youtube} target="_blank" rel="noreferrer">
+            <Icon className="c-vertical-middle" size={size} name="youtube" />
           </a>
         </li>
-      ) }
+      )}
 
-      { medium && (
+      {medium && (
         <li>
-          <a
-            href={ medium }
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href={medium} target="_blank" rel="noreferrer">
             <Icon
               className="c-vertical-middle"
-              height={ size }
-              width={ +size + 8 }
+              height={size}
+              width={+size + 8}
               name="medium"
             />
           </a>
         </li>
-      ) }
+      )}
 
-      { tiktok && (
+      {tiktok && (
         <li>
-          <a
-            href={ tiktok }
-            target="_blank"
-            rel="noreferrer"
-          >
+          <a href={tiktok} target="_blank" rel="noreferrer">
             <Icon
               className="c-vertical-middle"
-              height={ size }
-              width={ +size + 8 }
+              height={size}
+              width={+size + 8}
               name="tiktok"
             />
           </a>
         </li>
-      ) }
+      )}
     </ul>
   );
 };
-

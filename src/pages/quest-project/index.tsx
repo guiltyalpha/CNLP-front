@@ -7,9 +7,10 @@ import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
 import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
-import { ApiContext, AppContext } from "@context";
+import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
+import { loyaltyService } from "@api";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
@@ -17,15 +18,19 @@ import { StickyMenu } from "./components/sticky-menu";
 
 import st from "./loyalty.module.css";
 
-export const QuestProject = () => {
+const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
 
-  const getLoyaltyProjectData = useContextSelector(ApiContext, state => state.getLoyaltyProjectData);
-
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
 
@@ -38,18 +43,20 @@ export const QuestProject = () => {
   });
 
   const projectSoonStatus = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return false;
     }
 
     const now = DateTime.now().toMillis();
-    const start = projectData.startAt ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis() : null;
+    const start = projectData.startAt
+      ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis()
+      : null;
 
-    if(!start) {
+    if (!start) {
       return true;
     }
 
-    if(now < start) {
+    if (now < start) {
       return true;
     }
 
@@ -57,42 +64,46 @@ export const QuestProject = () => {
   }, [projectData]);
 
   const projectExpiredStatus = useMemo(() => {
-    if(!projectData) {
+    if (!projectData) {
       return {
         status: false,
-        date: ""
+        date: "",
       };
     }
 
     const now = DateTime.now().toMillis();
-    const end = projectData.endAt ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis() : null;
+    const end = projectData.endAt
+      ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis()
+      : null;
 
-    if(end && now > end) {
+    if (end && now > end) {
       return {
         status: true,
-        date: projectData.endAt
+        date: projectData.endAt,
       };
     }
 
     return {
       status: false,
-      date: ""
+      date: "",
     };
   }, [projectData]);
 
   const getProjectData = async () => {
-    if(!id || !getLoyaltyProjectData) {
+    if (!id) {
       return;
     }
 
     try {
-      const { data: loyaltyProject } = await getLoyaltyProjectData(id);
+      const res = await loyaltyService.getLoyaltyProjectData(id);
 
-      setProjectData(loyaltyProject);
-      setLocalTasksData(loyaltyProject.loyaltyTasks);
-      setLocalPoints(loyaltyProject.points);
+      if (res && res.data) {
+        setProjectData(res.data);
+        setLocalTasksData(res.data.loyaltyTasks);
+        setLocalPoints(res.data.points);
+      }
     } catch (error: any) {
-      LoggerService.error("Failed during getRequestData", error);
+      LoggerService.error("Failed during get project data", error);
     } finally {
       setIsLoaded(true);
     }
@@ -100,13 +111,13 @@ export const QuestProject = () => {
 
   useEffect(() => {
     getProjectData();
-  }, [isWalletConnected]);
+  }, [accountInfo]);
 
   useEffect(() => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -119,44 +130,46 @@ export const QuestProject = () => {
       </Helmet>
 
       <Box
-        className={ classnames(st.container) }
-        sx={ { flexDirection: "column" } }
-        mt={ 5 }
-        mb={ 5 }
+        className={classnames(st.container)}
+        sx={{ flexDirection: "column" }}
+        mt={5}
+        mb={5}
       >
-        { !isLoaded ? (
+        {!isLoaded ? (
           <Loader />
         ) : (
           <>
-            { projectData && (
+            {projectData && (
               <>
-                <div className={ st.header }>
-                  <Header projectData={ projectData }/>
+                <div className={st.header}>
+                  <Header projectData={projectData} />
                 </div>
 
-                <Box className={ classnames( st.sticky ) }>
+                <Box className={classnames(st.sticky)}>
                   <StickyMenu
-                    projectData={ projectData }
-                    localPoints={ localPoints }
+                    projectData={projectData}
+                    localPoints={localPoints}
                   />
                 </Box>
 
-                <Box className={ st.tasks } mt={ { xs: 3.75, md: 1.75 } }>
+                <Box className={st.tasks} mt={{ xs: 3.75, md: 1.75 }}>
                   <Tasks
-                    projectData={ projectData }
-                    localTasksData={ localTasksData }
-                    localPoints={ localPoints }
-                    projectSoonStatus={ projectSoonStatus }
-                    projectExpiredStatus={ projectExpiredStatus }
-                    setLocalTasksData={ setLocalTasksData }
-                    setLocalPoints={ setLocalPoints }
+                    projectData={projectData}
+                    localTasksData={localTasksData}
+                    localPoints={localPoints}
+                    projectSoonStatus={projectSoonStatus}
+                    projectExpiredStatus={projectExpiredStatus}
+                    setLocalTasksData={setLocalTasksData}
+                    setLocalPoints={setLocalPoints}
                   />
                 </Box>
               </>
-            ) }
+            )}
           </>
-        ) }
+        )}
       </Box>
     </div>
   );
 };
+
+export default QuestProject;

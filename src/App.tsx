@@ -1,32 +1,40 @@
-import { useMemo } from "react";
-import OneSignal from "react-onesignal";
-import { useEffect, useRef } from "react";
+import { useMemo, useEffect, useRef, lazy, Suspense } from "react";
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
+import OneSignal from "react-onesignal";
 import { DateTime } from "luxon";
 
 import { pageName } from "@services";
 
-import { WagmiContext, AnalyticsContext, AppContext } from "@context";
-
 import {
-  TwitterSpace2Event,
-  TermsAndCondition,
-  LoyaltyProject,
-  QuestProject,
-  PrivacyPolicy,
-  Whitelisting,
-  OnlineEvent,
-  SocialAuth,
-  Shortener,
-  Dashboard,
-  NotFound,
-  Launcher,
-  Project,
-  Quest,
-  Home,
-} from "@pages";
+  WagmiContext,
+  AnalyticsContext,
+  AppContext,
+  TranslatorContext,
+  LANGUAGES,
+} from "@context";
+
+const Home = lazy(() => import("@pages/home"));
+const Quest = lazy(() => import("@pages/quest"));
+const Login = lazy(() => import("@pages/login"));
+const SignUp = lazy(() => import("@pages/sign-up"));
+const SocialAuth = lazy(() => import("@pages/social-auth"));
+const Project = lazy(() => import("@pages/project"));
+const Dashboard = lazy(() => import("@pages/dashboard"));
+const Whitelisting = lazy(() => import("@pages/whitelisting"));
+const PrivacyPolicy = lazy(() => import("@pages/privacy-policy"));
+const TermsAndCondition = lazy(() => import("@pages/terms-and-condition"));
+const TwitterSpace2Event = lazy(() => import("@pages/events/twitterspace2"));
+const OnlineEvent = lazy(() => import("@pages/events/online-event"));
+const LoyaltyProject = lazy(() => import("@pages/loyalty-project"));
+const ReferralInvite = lazy(() => import("@pages/referral-invite"));
+const QuestProject = lazy(() => import("@pages/quest-project"));
+const Shortener = lazy(() => import("@pages/shortener"));
+const NotFound = lazy(() => import("@pages/not-found"));
+const Launcher = lazy(() => import("@pages/launcher"));
+const Referral = lazy(() => import("@pages/referral"));
+const Account = lazy(() => import("@pages/account"));
 
 import {
   Icons,
@@ -38,6 +46,11 @@ import {
   Banner,
   CookiePopup,
   WalletsPopup,
+  AccountSidebar,
+  ReferralPopupResult,
+  InviteReferralsPopup,
+  RestrictionForWalletPopup,
+  RestrictionForCreationPopup,
 } from "@components";
 
 import { bunnerDayEnd } from "@models";
@@ -53,51 +66,66 @@ export const App = () => {
 
   const isWagmiLoaded = useContextSelector(
     WagmiContext,
-    (state) => state.isWagmiLoaded
+    state => state.isWagmiLoaded,
   );
-
   const isAnalyticsDataLoaded = useContextSelector(
     AnalyticsContext,
-    (state) => state.isAnalyticsDataLoaded
+    state => state.isAnalyticsDataLoaded,
   );
+  const isAccountLoaded = useContextSelector(
+    AppContext,
+    state => state.isAccountLoaded,
+  );
+
   const userData = useContextSelector(
     AnalyticsContext,
-    (state) => state.userData
+    state => state.userData,
   );
   const sendAnalyticsData = useContextSelector(
     AnalyticsContext,
-    (state) => state.sendAnalyticsData
+    state => state.sendAnalyticsData,
   );
 
   const isWalletConnected = useContextSelector(
     AppContext,
-    (state) => state.isWalletConnected
-  );
-  const isWalletVerifyClicked = useContextSelector(
-    AppContext,
-    (state) => state.isWalletVerifyClicked
-  );
-  const isWalletVerifyError = useContextSelector(
-    AppContext,
-    (state) => state.isWalletVerifyError
+    state => state.isWalletConnected,
   );
   const isWalletPopupOpen = useContextSelector(
     AppContext,
-    (state) => state.isWalletPopupOpen
+    state => state.isWalletPopupOpen,
   );
   const prevLocation = useContextSelector(
     AppContext,
-    (state) => state.prevLocation
+    state => state.prevLocation,
   );
-  const theme = useContextSelector(AppContext, (state) => state.theme);
+  const theme = useContextSelector(AppContext, state => state.theme);
   const isBunnerClosed = useContextSelector(
     AppContext,
-    (state) => state.isBunnerClosed
+    state => state.isBunnerClosed,
   );
-  const disconnectWallet = useContextSelector(
+  const disconnectAccount = useContextSelector(
     AppContext,
-    (state) => state.disconnectWallet
+    state => state.disconnectAccount,
   );
+
+  const language = useContextSelector(
+    TranslatorContext,
+    state => state.language,
+  );
+
+  useEffect(() => {
+    if (language === LANGUAGES.uk.value) {
+      document.documentElement.style.setProperty(
+        "--font-family-1",
+        "var(--plex-sans)",
+      );
+    } else {
+      document.documentElement.style.setProperty(
+        "--font-family-1",
+        "var(--space-grotesk)",
+      );
+    }
+  }, []);
 
   useEffect(() => {
     window.addEventListener("storage", handleStorageChange);
@@ -128,7 +156,7 @@ export const App = () => {
       if (process && process.env && process.env.REACT_APP_ONE_SIGNAL) {
         await OneSignal.init({ appId: process.env.REACT_APP_ONE_SIGNAL });
 
-        OneSignal.on("subscriptionChange", async (isSubscribed) => {
+        OneSignal.on("subscriptionChange", async isSubscribed => {
           if (isSubscribed && sendAnalyticsData) {
             const userId = await OneSignal.getUserId();
 
@@ -148,7 +176,12 @@ export const App = () => {
       return;
     }
 
-    if (scrollTo.current && isWagmiLoaded && isAnalyticsDataLoaded) {
+    if (
+      scrollTo.current &&
+      isWagmiLoaded &&
+      isAnalyticsDataLoaded &&
+      isAccountLoaded
+    ) {
       (scrollTo as any).current(0);
     }
 
@@ -157,6 +190,8 @@ export const App = () => {
       location.pathname !== "/:param" &&
       location.pathname !== "/twitter/callback" &&
       location.pathname !== "/discord/callback" &&
+      location.pathname !== "/google/callback" &&
+      location.pathname !== "/referral-invite" &&
       location.pathname !== "/404"
     ) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
@@ -242,48 +277,6 @@ export const App = () => {
       return;
     }
 
-    if (isWalletVerifyClicked && sendAnalyticsData) {
-      const prevLocationValue = prevLocation ? prevLocation.current : null;
-
-      sendAnalyticsData({
-        ...userData,
-        type: "Wallet Verify click - Init",
-        walletConnected: Boolean(address),
-        walletAddress: address,
-        walletType: connector?.name,
-        walletVerifyed: Boolean(isWalletConnected),
-        currentPageName: pageName(location.pathname),
-        previousPage: pageName(prevLocationValue),
-      });
-    }
-  }, [isWalletVerifyClicked, userData]);
-
-  useEffect(() => {
-    if (!userData) {
-      return;
-    }
-
-    if (isWalletVerifyError && sendAnalyticsData) {
-      const prevLocationValue = prevLocation ? prevLocation.current : null;
-
-      sendAnalyticsData({
-        ...userData,
-        type: "Wallet Verify - done",
-        walletConnected: Boolean(address),
-        walletAddress: address,
-        walletType: connector?.name,
-        walletVerifyed: Boolean(isWalletConnected),
-        currentPageName: pageName(location.pathname),
-        previousPage: pageName(prevLocationValue),
-      });
-    }
-  }, [isWalletVerifyError, userData]);
-
-  useEffect(() => {
-    if (!userData) {
-      return;
-    }
-
     if (isWalletConnected && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
@@ -305,8 +298,8 @@ export const App = () => {
       return;
     }
 
-    if (disconnectWallet) {
-      disconnectWallet();
+    if (disconnectAccount) {
+      disconnectAccount();
     }
   };
 
@@ -315,59 +308,88 @@ export const App = () => {
       <Icons />
       <CookiePopup />
 
-      {!isWagmiLoaded || !isAnalyticsDataLoaded ? (
+      {!isWagmiLoaded || !isAnalyticsDataLoaded || !isAccountLoaded ? (
         <Loader />
       ) : (
         <div className={st.wrapper}>
           {!isBunnerClosed && isShowBunner && <Banner />}
+          <RestrictionForCreationPopup />
+          <RestrictionForWalletPopup />
+          <InviteReferralsPopup />
+          <ReferralPopupResult />
           <WalletsPopup />
 
           <Header />
 
           <div className={st["content-wrapper"]}>
             {!location.pathname.includes("whitelisting") && <Sidebar />}
+            {<AccountSidebar />}
 
-            <div className={st.content}>
-              <Scroll scrollTo={scrollTo}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/twitter/callback" element={<SocialAuth />} />
-                  <Route path="/discord/callback" element={<SocialAuth />} />
-                  <Route path="/project/:id" element={<Project />} />
-                  <Route path="/dashboard" element={<Dashboard />} />
-                  <Route
-                    path="/whitelisting/:projectLinkTitle"
-                    element={<Whitelisting />}
-                  />
-                  <Route
-                    path="/terms-and-condition"
-                    element={<TermsAndCondition />}
-                  />
-                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                  <Route path="/alpha-launcher" element={<Launcher />} />
-                  <Route
-                    path="/loyalty"
-                    element={<Navigate to="/quest" replace />}
-                  />
-                  <Route path="/loyalty/:id" element={<LoyaltyProject />} />
-                  <Route path="/quest" element={<Quest />} />
-                  <Route path="/quest/:id" element={<QuestProject />} />
-                  <Route
-                    path="/events/online-meetup"
-                    element={<OnlineEvent />}
-                  />
-                  <Route
-                    path="/events/twitterspace2"
-                    element={<TwitterSpace2Event />}
-                  />
-                  <Route path="/404" element={<NotFound />} />
-                  <Route path="/:param" element={<Shortener />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
+            <Suspense
+              fallback={
+                <>
+                  <div className={st.content}>
+                    <div
+                      className="background-other"
+                      style={{ position: "relative" }}
+                    >
+                      <Loader />
+                    </div>
+                  </div>
+                </>
+              }
+            >
+              <div className={st.content}>
+                <Scroll scrollTo={scrollTo}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/twitter/callback" element={<SocialAuth />} />
+                    <Route path="/discord/callback" element={<SocialAuth />} />
+                    <Route path="/google/callback" element={<SocialAuth />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/sign-up" element={<SignUp />} />
+                    <Route path="/project/:id" element={<Project />} />
+                    <Route path="/dashboard" element={<Dashboard />} />
+                    <Route
+                      path="/whitelisting/:projectLinkTitle"
+                      element={<Whitelisting />}
+                    />
+                    <Route
+                      path="/terms-and-condition"
+                      element={<TermsAndCondition />}
+                    />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/alpha-launcher" element={<Launcher />} />
+                    <Route path="/account" element={<Account />} />
+                    <Route
+                      path="/loyalty"
+                      element={<Navigate to="/quest" replace />}
+                    />
+                    <Route path="/loyalty/:id" element={<LoyaltyProject />} />
+                    <Route path="/quest" element={<Quest />} />
+                    <Route path="/quest/:id" element={<QuestProject />} />
+                    <Route
+                      path="/events/online-meetup"
+                      element={<OnlineEvent />}
+                    />
+                    <Route
+                      path="/events/twitterspace2"
+                      element={<TwitterSpace2Event />}
+                    />
+                    <Route
+                      path="/referral-invite"
+                      element={<ReferralInvite />}
+                    />
+                    <Route path="/referral" element={<Referral />} />
+                    <Route path="/404" element={<NotFound />} />
+                    <Route path="/:param" element={<Shortener />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
 
-                {!location.pathname.includes("whitelisting") && <Footer />}
-              </Scroll>
-            </div>
+                  {!location.pathname.includes("whitelisting") && <Footer />}
+                </Scroll>
+              </div>
+            </Suspense>
           </div>
         </div>
       )}

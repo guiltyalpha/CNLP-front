@@ -1,0 +1,1633 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2023-01-15 15:12+0200\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: vi\n"
+"Project-Id-Version: test111111111111111111111111\n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: 2023-01-19 00:27\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Crowdin-Project: test111111111111111111111111\n"
+"X-Crowdin-Project-ID: 559385\n"
+"X-Crowdin-Language: vi\n"
+"X-Crowdin-File: messages.po\n"
+"X-Crowdin-File-ID: 5\n"
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:35
+msgid "$0 investment required."
+msgstr "Yêu cầu đầu tư $0."
+
+#: src/pages/quest/components/hero/index.tsx:29
+msgid "$0 investment, instant rewards!"
+msgstr "Đầu tư $0, phần thưởng ngay lập tức!"
+
+#: src/pages/terms-and-condition/index.tsx:63
+msgid "(the \"Service\"). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it."
+msgstr "(dịch vụ&quot;). Bạn đồng ý tuân thủ tất cả các điều khoản được quy định trong Thỏa thuận này khi/nếu bạn được cung cấp nút “Tôi đồng ý” và nhấp vào nút đó."
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:31
+#~ msgid "+33.9 last month"
+#~ msgstr "+33.9 last month"
+
+#: src/pages/terms-and-condition/index.tsx:75
+msgid "1. Grant of License"
+msgstr "1. Cấp phép"
+
+#: src/pages/terms-and-condition/index.tsx:589
+msgid "10. Amendment"
+msgstr "10. Sửa đổi"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:115
+#~ msgid "1000AL - Rank A"
+#~ msgstr "1000AL - Rank A"
+
+#: src/pages/terms-and-condition/index.tsx:613
+msgid "11. Governing Law"
+msgstr "11. Luật điều chỉnh"
+
+#: src/pages/terms-and-condition/index.tsx:645
+msgid "12. Severability"
+msgstr "12. Tính nghiêm trọng"
+
+#: src/pages/terms-and-condition/index.tsx:667
+msgid "13. Assignment"
+msgstr "13. Nhiệm vụ"
+
+#: src/pages/terms-and-condition/index.tsx:687
+msgid "14. Miscellaneous"
+msgstr "14. Linh tinh"
+
+#: src/pages/terms-and-condition/index.tsx:744
+msgid "15. Cryptocurrency"
+msgstr "15. Tiền điện tử"
+
+#: src/pages/terms-and-condition/index.tsx:171
+msgid "2. No Warranties"
+msgstr "2. Không Bảo hành"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:35
+#~ msgid "3,750 Referrals"
+#~ msgstr "3,750 Referrals"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
+#~ msgid "3,750 referrals"
+#~ msgstr "3,750 referrals"
+
+#: src/pages/terms-and-condition/index.tsx:202
+msgid "3. Authority / Terms of Service"
+msgstr "3. Quyền hạn / Điều khoản dịch vụ"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
+#~ msgid "3000AL - Rank B"
+#~ msgstr "3000AL - Rank B"
+
+#: src/pages/terms-and-condition/index.tsx:235
+msgid "4. Your Representations and Warranties"
+msgstr "4. Tuyên bố và Bảo đảm của Bạn"
+
+#: src/pages/terms-and-condition/index.tsx:328
+msgid "5. Prohibited Uses"
+msgstr "5. Sử dụng bị cấm"
+
+#: src/pages/terms-and-condition/index.tsx:396
+msgid "6. Know your Customer (“KYC”) and Anti-Money Laundering (AML) Policy"
+msgstr "6. Hiểu biết về khách hàng của bạn (“KYC”) và Chính sách chống rửa tiền (AML)"
+
+#: src/pages/terms-and-condition/index.tsx:488
+msgid "7. Breach"
+msgstr "7. Vi phạm"
+
+#: src/pages/terms-and-condition/index.tsx:524
+msgid "8. Limitations and Liability"
+msgstr "8. Hạn chế và trách nhiệm pháp lý"
+
+#: src/pages/terms-and-condition/index.tsx:557
+msgid "9. Disputes"
+msgstr "9. Tranh chấp"
+
+#: src/pages/terms-and-condition/index.tsx:465
+msgid "AML & SANCTIONS COMPLIANCE."
+msgstr "AML"
+
+#: src/pages/about-us/index.tsx:19
+msgid "About us"
+msgstr "Về chúng tôi"
+
+#: src/pages/privacy-policy/index.tsx:679
+msgid "Access to Personal Information"
+msgstr "Truy cập thông tin cá nhân"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/index.tsx:29
+msgid "Activate 2FA on new number"
+msgstr "Kích hoạt 2FA trên số mới"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:48
+msgid "Activate on new number"
+msgstr "Kích hoạt trên số mới"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:180
+msgid "Activity accounts"
+msgstr "tài khoản hoạt động"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:121
+msgid "Add Code"
+msgstr "Thêm mã"
+
+#: src/components/account-sidebar/index.tsx:183
+#: src/pages/account/components/account-bar/index.tsx:175
+msgid "Add new referrals"
+msgstr "Thêm giới thiệu mới"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:80
+msgid "Add your referral code and increase your income"
+msgstr "Thêm mã giới thiệu của bạn và tăng thu nhập của bạn"
+
+#: src/components/events/agenda/index.tsx:27
+msgid "Agenda"
+msgstr "Chương trình nghị sự"
+
+#: src/components/cookie-popup/index.tsx:48
+msgid "Agree"
+msgstr "Đồng ý không"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:166
+#~ msgid "All"
+#~ msgstr "Tất cả các"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:57
+msgid "All projects"
+msgstr "Tất cả các dự án"
+
+#: src/pages/quest-project/components/tasks/index.tsx:301
+msgid "All tasks"
+msgstr "Tất cả các nhiệm vụ"
+
+#: src/components/footer/index.tsx:56
+#~ msgid "AlphaAcademy"
+#~ msgstr "AlphaAcademy"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
+#~ msgid "AlphaGuilty Incom"
+#~ msgstr "AlphaGuilty Incom"
+
+#: src/pages/terms-and-condition/index.tsx:118
+msgid "AlphaGuilty and its licensors are the sole holders of all rights in and to the Service and code, technology, organization and structure, architecture, including copyright, trade secrets, intellectual property and other rights. You may not: (a) copy, create derivative works, distribute, publish, reverse engineer, decompile, disassemble, modify, or translate the AlphaGuilty website or the Service; or (b) use the Service that in any way is prohibited by applicable laws or regulations (each of the above herein defined as an \"Unauthorized Use\")."
+msgstr "AlphaGuilty và những người cấp phép của nó là chủ sở hữu duy nhất của tất cả các quyền trong và đối với Dịch vụ và mã, công nghệ, tổ chức và cấu trúc, kiến trúc, bao gồm bản quyền, bí mật thương mại, tài sản trí tuệ và các quyền khác. Bạn không được: (a) sao chép, tạo tác phẩm phái sinh, phân phối, xuất bản, đảo ngược kỹ thuật, dịch ngược, tháo rời, sửa đổi hoặc dịch trang web AlphaGuilty hoặc Dịch vụ; hoặc (b) sử dụng Dịch vụ bị cấm theo bất kỳ cách nào theo luật hoặc quy định hiện hành (mỗi điều trên đây được định nghĩa là &quot;Sử dụng Trái phép&quot;)."
+
+#: src/pages/terms-and-condition/index.tsx:179
+msgid "AlphaGuilty disclaims any and all warranties, expressed or implied, in connection with the service which is provided to you \"as is\" and we provide you with no warranty or representation whatsoever regarding its quality, fitness for purpose, completeness or accuracy."
+msgstr "AlphaGuilty từ chối bất kỳ và tất cả các bảo đảm, rõ ràng hay ngụ ý, liên quan đến dịch vụ được cung cấp cho bạn &quot;nguyên trạng&quot; và chúng tôi không cung cấp cho bạn bất kỳ bảo hành hay tuyên bố nào về chất lượng, sự phù hợp với mục đích, tính đầy đủ hoặc độ chính xác của nó."
+
+#: src/pages/terms-and-condition/index.tsx:469
+msgid "AlphaGuilty expressly prohibits and rejects the use of the Service for any form of illicit activity, including money laundering, terrorist financing or trade sanctions violations, consistent with various jurisdictions’ laws, regulations and norms. To that end, the Service is not offered to individuals or entities on any Politically Exposed Persons (PEP) lists, or subject to any United States, European Union, or other global sanctions or watch lists. By using the Service, end users represent and warrant that they are not on any such lists."
+msgstr "AlphaGuilty nghiêm cấm và từ chối việc sử dụng Dịch vụ cho bất kỳ hình thức hoạt động bất hợp pháp nào, bao gồm rửa tiền, tài trợ khủng bố hoặc vi phạm lệnh trừng phạt thương mại, phù hợp với luật pháp, quy định và tiêu chuẩn của các khu vực tài phán khác nhau. Vì mục đích đó, Dịch vụ không được cung cấp cho các cá nhân hoặc tổ chức trong bất kỳ danh sách Người tiếp xúc với Chính trị (PEP) nào hoặc tuân theo bất kỳ danh sách theo dõi hoặc trừng phạt toàn cầu nào của Hoa Kỳ, Liên minh Châu Âu hoặc các lệnh trừng phạt toàn cầu khác. Bằng cách sử dụng Dịch vụ, người dùng cuối tuyên bố và đảm bảo rằng họ không có tên trong bất kỳ danh sách nào như vậy."
+
+#: src/pages/terms-and-condition/index.tsx:446
+msgid "AlphaGuilty further reserves the right to share submitted KYC information and documentation to 3rd parties to verify the authenticity of submitted information, and the end user (you) agree to this by using the Service."
+msgstr "AlphaGuilty tiếp tục bảo lưu quyền chia sẻ thông tin và tài liệu KYC đã gửi cho các bên thứ 3 để xác minh tính xác thực của thông tin đã gửi và người dùng cuối (bạn) đồng ý với điều này bằng cách sử dụng Dịch vụ."
+
+#: src/pages/terms-and-condition/index.tsx:83
+msgid "AlphaGuilty grants the User a non-exclusive, personal, non-transferable right to use the Service on your personal computer or other device that accesses the Internet in order to access and use the services available and described on the"
+msgstr "AlphaGuilty cấp cho Người dùng quyền không độc quyền, cá nhân, không thể chuyển nhượng để sử dụng Dịch vụ trên máy tính cá nhân của bạn hoặc thiết bị khác truy cập Internet để truy cập và sử dụng các dịch vụ có sẵn và được mô tả trên"
+
+#: src/pages/home/components/apply-section/index.tsx:34
+msgid "AlphaGuilty is a community governed launchpad to help you launch your projects in a way that is fair for all."
+msgstr "AlphaGuilty là một bệ phóng do cộng đồng quản lý để giúp bạn khởi chạy các dự án của mình theo cách công bằng cho tất cả mọi người."
+
+#: src/pages/terms-and-condition/index.tsx:406
+msgid "AlphaGuilty is a permissionless and fully decentralised platform for token sales, swaps, and decentralized exchange. As a software development company, AlphaGuilty has no role in enforcing KYC by default, however we do provide such tools for fundraising entities using AlphaGuilty to enforce on their users, if the entities choose to do so. The use of KYC/AML tools on AlphaGuilty by fundraising entities using the Service is completely at the discretion of said entities."
+msgstr "AlphaGuilty là một nền tảng phi tập trung hoàn toàn và không được phép để bán mã thông báo, hoán đổi và trao đổi phi tập trung. Là một công ty phát triển phần mềm, AlphaGuilty không có vai trò trong việc thực thi KYC theo mặc định, tuy nhiên, chúng tôi cung cấp các công cụ như vậy cho các tổ chức gây quỹ sử dụng AlphaGuilty để thực thi đối với người dùng của họ, nếu các tổ chức đó chọn làm như vậy. Việc các tổ chức gây quỹ sử dụng Dịch vụ sử dụng các công cụ KYC/AML trên AlphaGuilty hoàn toàn theo quyết định của các tổ chức nói trên."
+
+#: src/pages/terms-and-condition/index.tsx:722
+msgid "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
+msgstr "AlphaGuilty có thể chuyển nhượng, chuyển nhượng, tính phí, cấp phép phụ hoặc xử lý theo bất kỳ cách nào khác với Thỏa thuận này hoặc ký hợp đồng phụ bất kỳ quyền và nghĩa vụ nào của mình theo Thỏa thuận này cho bất kỳ bên nào khác."
+
+#: src/pages/home/components/ecosystem/index.tsx:25
+msgid "AlphaGuilty offers a crypto-gaining ecosystem"
+msgstr "AlphaGuilty cung cấp một hệ sinh thái kiếm tiền bằng tiền điện tử"
+
+#: src/pages/terms-and-condition/index.tsx:132
+msgid "AlphaGuilty reserves any and all rights implied or otherwise, which are not expressly granted to the User hereunder and retain all rights, title and interest in and to the Service. You agree that you will be solely liable for any damage, costs or expenses arising out of or in connection with the commission by you of any Unauthorized Use. You shall notify AlphaGuilty immediately upon becoming aware of the commission by any person of any Unauthorized Use and shall provide AlphaGuilty with reasonable assistance with any investigations it conducts in light of the information provided by you in this respect."
+msgstr "AlphaGuilty bảo lưu bất kỳ và tất cả các quyền được ngụ ý hay nói cách khác, không được cấp rõ ràng cho Người dùng dưới đây và giữ lại tất cả các quyền, tư cách và lợi ích trong và đối với Dịch vụ. Bạn đồng ý rằng bạn sẽ tự chịu trách nhiệm pháp lý đối với bất kỳ thiệt hại, chi phí hoặc phí tổn nào phát sinh từ hoặc liên quan đến hoa hồng của bạn đối với bất kỳ hoạt động Sử dụng Trái phép nào. Bạn phải thông báo cho AlphaGuilty ngay lập tức khi biết về việc ủy quyền của bất kỳ người nào về bất kỳ hoạt động Sử dụng trái phép nào và sẽ cung cấp cho AlphaGuilty sự hỗ trợ hợp lý với bất kỳ cuộc điều tra nào mà họ tiến hành dựa trên thông tin do bạn cung cấp về mặt này."
+
+#: src/pages/terms-and-condition/index.tsx:675
+msgid "AlphaGuilty reserves the right to assign this agreement, in whole or in part, at any time without notice. The User may not assign any of his/her rights or obligations under this Agreement."
+msgstr "AlphaGuilty có quyền chuyển nhượng toàn bộ hoặc một phần thỏa thuận này vào bất kỳ lúc nào mà không cần thông báo. Người dùng không được chuyển nhượng bất kỳ quyền hoặc nghĩa vụ nào của mình theo Thỏa thuận này."
+
+#: src/pages/terms-and-condition/index.tsx:455
+msgid "AlphaGuilty reserves the right to confiscate any and all funds that are found to be in violation of relevant and applicable anti-money laundering (AML) and countering terrorism financing (CFT) laws and regulations, and to cooperate with the competent authorities when and if necessary."
+msgstr "AlphaGuilty có quyền tịch thu bất kỳ và tất cả các khoản tiền bị phát hiện là vi phạm các luật và quy định về chống rửa tiền (AML) và chống tài trợ khủng bố (CFT) có liên quan và hiện hành, đồng thời hợp tác với các cơ quan có thẩm quyền khi và nếu cần thiết ."
+
+#: src/pages/terms-and-condition/index.tsx:597
+msgid "AlphaGuilty reserves the right to update or modify this Agreement or any part thereof at any time or otherwise change the Service without notice and you will be bound by such amended Agreement upon posting. Therefore, we encourage you to check the terms and conditions contained in the version of the Agreement in force at such time. Your continued use of the Service shall be deemed to attest to your agreement to any amendments to the Agreement."
+msgstr "AlphaGuilty bảo lưu quyền cập nhật hoặc sửa đổi Thỏa thuận này hoặc bất kỳ phần nào trong đó vào bất kỳ lúc nào hoặc thay đổi Dịch vụ mà không cần thông báo và bạn sẽ bị ràng buộc bởi Thỏa thuận sửa đổi đó khi đăng. Do đó, chúng tôi khuyến khích bạn kiểm tra các điều khoản và điều kiện có trong phiên bản Thỏa thuận có hiệu lực tại thời điểm đó. Việc bạn tiếp tục sử dụng Dịch vụ sẽ được coi là chứng thực cho sự đồng ý của bạn đối với bất kỳ sửa đổi nào đối với Thỏa thuận."
+
+#: src/pages/terms-and-condition/index.tsx:437
+msgid "AlphaGuilty reserves the right, at any time, to ask for any KYC documentation it deems necessary to determine the identity and location of a User. AlphaGuilty reserves the right to restrict service and payment until identity is sufficiently determined."
+msgstr "AlphaGuilty có quyền, bất cứ lúc nào, yêu cầu bất kỳ tài liệu KYC nào mà họ cho là cần thiết để xác định danh tính và vị trí của Người dùng. AlphaGuilty bảo lưu quyền hạn chế dịch vụ và thanh toán cho đến khi danh tính được xác định đầy đủ."
+
+#: src/components/header/index.tsx:73
+#: src/pages/home/components/alpha-loyalty-section/index.tsx:33
+#: src/pages/home/components/top-section/index.tsx:52
+#: src/pages/loyalty/components/hero/index.tsx:23
+#~ msgid "AlphaLoyalty"
+#~ msgstr "AlphaLoyalty"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:24
+#~ msgid "AlphaLoyalty Income"
+#~ msgstr "AlphaLoyalty Income"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:158
+msgid "AlphaLoyalty Levels"
+msgstr "Mức độ trung thành của Alpha"
+
+#: src/pages/loyalty/components/hero/index.tsx:31
+#~ msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+#~ msgstr "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+
+#: src/pages/quest/components/hero/index.tsx:42
+msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
+msgstr "AlphaQuest cho phép mọi người bắt đầu hành trình của họ bằng tiền điện tử từ đầu và tiếp tục hành trình đó với sự tự tin của Alpha."
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
+#~ msgid "AlphaReferrals rules"
+#~ msgstr "Quy tắc AlphaReferrals"
+
+#: src/components/account-sidebar/index.tsx:96
+msgid "AlphaStore"
+msgstr "cửa hàng alpha"
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:102
+msgid "Already have an account?"
+msgstr "Bạn co săn san để tạo một tai khoản?"
+
+#: src/pages/terms-and-condition/index.tsx:419
+msgid "Although AlphaGuilty makes no warranty as to the merit, legality or juridical nature of any token (including whether or not it is considered a security or financial instrument under any applicable Securities Laws), token sale or fundraiser on top of AlphaGuilty, we nonetheless understand the need of some token projects to require KYC/AML on their token sale participants."
+msgstr "Mặc dù AlphaGuilty không bảo đảm về giá trị, tính hợp pháp hoặc tính chất pháp lý của bất kỳ mã thông báo nào (bao gồm cả việc nó có được coi là chứng khoán hoặc công cụ tài chính theo bất kỳ Luật Chứng khoán hiện hành nào hay không), việc bán mã thông báo hoặc gây quỹ trên AlphaGuilty, tuy nhiên chúng tôi hiểu rằng cần một số dự án mã thông báo yêu cầu KYC/AML đối với những người tham gia bán mã thông báo của họ."
+
+#: src/components/tasks/question-task/index.tsx:378
+msgid "Answer:"
+msgstr "Câu trả lời:"
+
+#: src/pages/terms-and-condition/index.tsx:382
+msgid "Any and all monies (including cryptocurrencies) of a person located in a Prohibited Jurisdiction on the Service are VOID, and can be confiscated or may be returned to the person at AlphaGuilty's sole discretion."
+msgstr "Bất kỳ và tất cả các khoản tiền (bao gồm cả tiền điện tử) của một người ở trong Khu vực tài phán bị cấm trên Dịch vụ đều là VÔ HIỆU và có thể bị tịch thu hoặc có thể được trả lại cho người đó theo quyết định riêng của AlphaGuilty."
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:63
+msgid "Are you sure you want to delete your account? All your data and achievements will be lost!"
+msgstr "Bạn có chắc rằng bạn muốn xóa tài khoản của bạn? Tất cả dữ liệu và thành tích của bạn sẽ bị mất!"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:84
+msgid "Are you sure? If you'll disconnect an account, all progress in the ongoing tasks will be deleted."
+msgstr "Bạn có chắc không? Nếu bạn ngắt kết nối tài khoản, tất cả tiến trình trong các tác vụ đang diễn ra sẽ bị xóa."
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:43
+msgid "Available Referral Income"
+msgstr "Thu nhập giới thiệu có sẵn"
+
+#: src/pages/project/components/sticky-menu/index.tsx:831
+msgid "Available allocation:"
+msgstr "Phân bổ có sẵn:"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:221
+msgid "Available now:"
+msgstr "Sẵn ngay bây giờ:"
+
+#: src/components/auth/code-step/index.tsx:107
+#: src/components/auth/confirm-step/index.tsx:268
+msgid "Back"
+msgstr "Trở lại"
+
+#: src/pages/whitelisting/index.tsx:296
+msgid "Basic information"
+msgstr "Thông tin cơ bản"
+
+#: src/pages/project/components/footer/index.tsx:54
+#: src/pages/project/components/header/index.tsx:96
+msgid "Buy Now"
+msgstr "Mua ngay"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:156
+msgid "By creating account i agree with"
+msgstr "Bằng cách tạo tài khoản tôi đồng ý với"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:107
+#~ msgid "By default, the name is part of your wallet number"
+#~ msgstr "By default, the name is part of your wallet number"
+
+#: src/pages/quest-project/components/connect-account/index.tsx:26
+msgid "By login, you agree to the"
+msgstr "Bằng cách đăng nhập, bạn đồng ý với"
+
+#: src/pages/whitelisting/index.tsx:470
+msgid "By submitting this form, you agree to the"
+msgstr "Bằng cách gửi biểu mẫu này, bạn đồng ý với"
+
+#: src/components/cookie-popup/index.tsx:33
+msgid "By using this website you agree with our"
+msgstr "Bằng cách sử dụng trang web này, bạn đồng ý với chúng tôi"
+
+#: src/pages/privacy-policy/index.tsx:733
+msgid "By using this website, you agree to"
+msgstr "Bằng cách sử dụng trang web này, bạn đồng ý với"
+
+#: src/pages/terms-and-condition/index.tsx:752
+msgid "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
+msgstr "GIÁ TRỊ TIỀN ĐIỆN TỬ CÓ THỂ BIẾN ĐỘNG LỚN VỀ GIÁ TRỊ PHỤ THUỘC VÀO ĐIỀU KIỆN THỊ TRƯỜNG."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:256
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:97
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:125
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:252
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:113
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:260
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:256
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:181
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:111
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:258
+msgid "Cancel"
+msgstr "Hủy bỏ"
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:72
+msgid "Claim"
+msgstr "Yêu cầu"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:237
+msgid "Claimed:"
+msgstr "Yêu cầu:"
+
+#: src/pages/launcher/components/filter/index.tsx:133
+#: src/pages/quest/components/filter/index.tsx:133
+msgid "Clear all filter"
+msgstr "Xóa tất cả bộ lọc"
+
+#: src/pages/privacy-policy/index.tsx:201
+msgid "Collection Purposes"
+msgstr "Mục đích thu thập"
+
+#: src/pages/quest/components/hero/index.tsx:59
+msgid "Complete first task and get reward"
+msgstr "Hoàn thành nhiệm vụ đầu tiên và nhận phần thưởng"
+
+#: src/components/auth/confirm-step/index.tsx:240
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:228
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:224
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:232
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:228
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:230
+msgid "Confirm"
+msgstr "Xác nhận"
+
+#: src/components/header/components/wallet/index.tsx:174
+#: src/components/wallet-button/index.tsx:179
+msgid "Connect Wallet"
+msgstr "Kết nối ví"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:152
+#~ msgid "Connect your accounts"
+#~ msgstr "Connect your accounts"
+
+#: src/pages/privacy-policy/index.tsx:753
+msgid "Contact Details"
+msgstr "Chi tiết liên hệ"
+
+#: src/components/account-sidebar/index.tsx:133
+#: src/pages/account/components/account-bar/index.tsx:152
+msgid "Contact Support"
+msgstr "Liên hệ hỗ trợ"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:145
+msgid "Continue"
+msgstr "Tiếp tục"
+
+#: src/pages/login/components/init-step/index.tsx:93
+msgid "Create one!"
+msgstr "Tạo một cái!"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:56
+#~ msgid "Creature Hunters"
+#~ msgstr "Creature Hunters"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:60
+#~ msgid "Current Referral Rank"
+#~ msgstr "Current Referral Rank"
+
+#: src/pages/dashboard/index.tsx:260
+#~ msgid "Dashboard"
+#~ msgstr "Dashboard"
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:82
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:128
+msgid "Delete"
+msgstr "Xóa bỏ"
+
+#: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:40
+msgid "Delete account"
+msgstr "Xóa tài khoản"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:74
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:91
+msgid "Delete your account"
+msgstr "Xóa tài khoản của bạn"
+
+#: src/pages/privacy-policy/index.tsx:413
+msgid "Direct Marketing and Opting Out"
+msgstr "Tiếp thị trực tiếp và từ chối"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:60
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/index.tsx:25
+msgid "Disable two-factor authentication"
+msgstr "Tắt xác thực hai yếu tố"
+
+#: src/components/header/components/wallet/index.tsx:134
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:110
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:236
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:290
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:343
+msgid "Disconnect"
+msgstr "Ngắt kết nối"
+
+#: src/components/wallet-button/index.tsx:154
+msgid "Disconnect Wallet"
+msgstr "Ngắt kết nối ví"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:51
+msgid "Disconnect account"
+msgstr "Ngắt kết nối tài khoản"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:27
+msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
+msgstr "Tăng gấp đôi khả năng bảo mật bằng cách bảo vệ Tài khoản Alpha của bạn bằng xác thực hai yếu tố (2FA)"
+
+#: src/pages/terms-and-condition/index.tsx:352
+msgid "EXPLOITS & BUGS. The Service is provided as is, and any exploitation of the Service or errors in program logic and/or code (bugs) constitutes a Prohibited Use and a material breach of this Agreement. Any funds the user may misappropriate in this manner pursuant to this clause shall be considered void and the immediate property of AlphaGuilty, without limit."
+msgstr "KHAI THÁC"
+
+#: src/pages/quest/components/hero/index.tsx:27
+msgid "Earn crypto with"
+msgstr "Kiếm tiền điện tử với"
+
+#: src/pages/home/components/alpha-loyalty-section/index.tsx:20
+#~ msgid "Earn crypto with AlphaLoyalty"
+#~ msgstr "Earn crypto with AlphaLoyalty"
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:24
+msgid "Earn crypto with AlphaQuest"
+msgstr "Kiếm tiền điện tử với AlphaQuest"
+
+#: src/pages/home/components/alphabox-section/index.tsx:17
+msgid "Earn more in 1 presale"
+msgstr "Kiếm nhiều tiền hơn trong 1 lần bán trước"
+
+#: src/components/tasks/partner-task/index.tsx:326
+#: src/components/tasks/question-task/index.tsx:314
+#: src/components/tasks/referal-task/index.tsx:230
+#: src/components/tasks/referal-task-link/index.tsx:256
+#: src/components/tasks/social-task-discord-join/index.tsx:410
+#: src/components/tasks/social-task-discord-role/index.tsx:395
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:257
+#: src/components/tasks/social-task-telegram-join/index.tsx:406
+#: src/components/tasks/social-task-twitter-follow/index.tsx:412
+#: src/components/tasks/social-task-twitter-mention/index.tsx:412
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:483
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:486
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:412
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:327
+#: src/components/tasks/suggestion-min-task/index.tsx:302
+#: src/components/tasks/suggestion-multiple-task/index.tsx:416
+#: src/components/tasks/suggestion-task/index.tsx:311
+msgid "Earned"
+msgstr "kiếm được"
+
+#: src/pages/quest/components/big-project-card/index.tsx:74
+#: src/pages/quest/components/project-card/index.tsx:66
+#: src/pages/quest/components/small-project-card/index.tsx:100
+msgid "Earned Points:"
+msgstr "Điểm kiếm được:"
+
+#: src/pages/quest-project/components/sticky-menu/index.tsx:40
+msgid "Earned points:"
+msgstr "Điểm kiếm được:"
+
+#: src/pages/privacy-policy/index.tsx:180
+msgid "Email address"
+msgstr "Địa chỉ email"
+
+#: src/components/tasks/suggestion-min-task/index.tsx:334
+#: src/components/tasks/suggestion-multiple-task/index.tsx:552
+#: src/components/tasks/suggestion-multiple-task/index.tsx:560
+#: src/components/tasks/suggestion-task/index.tsx:361
+#~ msgid "Email:"
+#~ msgstr "Email:"
+
+#: src/pages/loyalty/components/previous-projects/index.tsx:23
+#~ msgid "Ended AlphaLoyalty projects"
+#~ msgstr "Ended AlphaLoyalty projects"
+
+#: src/pages/quest/components/previous-projects/index.tsx:22
+msgid "Ended AlphaQuest projects"
+msgstr "Các dự án AlphaQuest đã kết thúc"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:155
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:163
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:161
+msgid "Enter the code you received via SMS"
+msgstr "Nhập mã bạn nhận được qua SMS"
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:78
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:95
+msgid "Enter your details to delete your account"
+msgstr "Nhập thông tin chi tiết của bạn để xóa tài khoản của bạn"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:119
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:129
+msgid "Enter your phone number"
+msgstr "Nhập số điện thoại của bạn"
+
+#: src/components/events/hero/index.tsx:75
+#~ msgid "Event participants"
+#~ msgstr "Event participants"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:117
+#~ msgid "FAQ"
+#~ msgstr "FAQ"
+
+#: src/pages/home/components/hero-section/item/index.tsx:33
+msgid "Featured Project"
+msgstr "Dự án đặc trưng"
+
+#: src/components/filter-wrapped/index.tsx:49
+msgid "Filter"
+msgstr "Lọc"
+
+#: src/pages/privacy-policy/index.tsx:293
+msgid "For taking appropriate action if"
+msgstr "Để thực hiện hành động thích hợp nếu"
+
+#: src/pages/home/components/faqs-section/index.tsx:43
+msgid "Frequently asked questions"
+msgstr "Các câu hỏi thường gặp"
+
+#: src/pages/privacy-policy/index.tsx:477
+msgid "From time to time we may contact you in relation to the management and administration of your"
+msgstr "Đôi khi, chúng tôi có thể liên hệ với bạn liên quan đến việc quản lý và điều hành"
+
+#: src/components/events/access/index.tsx:22
+#~ msgid "Get access to the $ALPHAG token sale!"
+#~ msgstr "Get access to the $ALPHAG token sale!"
+
+#: src/components/sidebar/index.tsx:106
+#: src/pages/home/components/apply-section/index.tsx:46
+#: src/pages/home/components/launch-blockchain-section/index.tsx:47
+msgid "Get in Touch"
+msgstr "Liên lạc"
+
+#: src/pages/project/components/sticky-menu/index.tsx:928
+msgid "Goal of pre-sale has been reached"
+msgstr "Đã đạt được mục tiêu bán trước"
+
+#: src/pages/home/components/launcher-section/index.tsx:22
+msgid "Guaranteed & lottery-free allocations for real users"
+msgstr "đảm bảo"
+
+#: src/components/sidebar/index.tsx:95
+#: src/pages/home/components/apply-section/index.tsx:22
+msgid "Have a great project?"
+msgstr "Có một dự án tuyệt vời?"
+
+#: src/pages/privacy-policy/index.tsx:46
+msgid "Herein is provided the privacy policy of AlphaGuilty (owner and operator of"
+msgstr "Ở đây được cung cấp chính sách bảo mật của AlphaGuilty (chủ sở hữu và nhà điều hành của"
+
+#: src/components/UI/show-more/index.tsx:27
+msgid "Hide"
+msgstr "Ẩn giấu"
+
+#: src/pages/privacy-policy/index.tsx:177
+#~ msgid "Hotjar's support site"
+#~ msgstr "Hotjar's support site"
+
+#: src/pages/privacy-policy/index.tsx:192
+msgid "IP address"
+msgstr "địa chỉ IP"
+
+#: src/pages/terms-and-condition/index.tsx:565
+msgid "If a User wishes to make a complaint, please contact AlphaGuilty's customer service team at"
+msgstr "Nếu Người dùng muốn khiếu nại, vui lòng liên hệ với nhóm dịch vụ khách hàng của AlphaGuilty tại"
+
+#: src/pages/terms-and-condition/index.tsx:653
+msgid "If a provision of this Agreement is or becomes illegal, invalid or unenforceable in any jurisdiction, that shall not affect the validity or enforceability in that jurisdiction of any other provision hereof or the validity or enforceability in other jurisdictions of that or any other provision hereof."
+msgstr "Nếu một điều khoản của Thỏa thuận này là hoặc trở thành bất hợp pháp, không hợp lệ hoặc không thể thực thi ở bất kỳ khu vực tài phán nào, thì điều đó sẽ không ảnh hưởng đến hiệu lực hoặc khả năng thực thi ở khu vực tài phán đó của bất kỳ điều khoản nào khác trong tài liệu này hoặc hiệu lực hoặc khả năng thực thi ở các khu vực tài phán khác của điều khoản đó hoặc bất kỳ điều khoản nào khác ở đây."
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:90
+msgid "If you have a code, you can add it here or later in the settings"
+msgstr "Nếu bạn có mã, bạn có thể thêm mã ở đây hoặc sau này trong phần cài đặt"
+
+#: src/pages/privacy-policy/index.tsx:761
+msgid "If you have any queries, requests for access or correction or complaints relating to the handling of your personal information, please contact us by email"
+msgstr "Nếu bạn có bất kỳ thắc mắc, yêu cầu truy cập hoặc chỉnh sửa hoặc khiếu nại nào liên quan đến việc xử lý thông tin cá nhân của bạn, vui lòng liên hệ với chúng tôi qua email"
+
+#: src/pages/privacy-policy/index.tsx:226
+msgid "If you wish to subscribe to"
+msgstr "Nếu bạn muốn đăng ký"
+
+#: src/pages/privacy-policy/index.tsx:111
+msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
+msgstr "Khi sử dụng trang web, bạn đồng ý bị ràng buộc bởi các điều khoản của Chính sách quyền riêng tư này."
+
+#: src/pages/privacy-policy/index.tsx:625
+msgid "Information posted on bulletin boards or communicated within a social media environment (for example, Facebook, Twitter, Chat Rooms) becomes public information."
+msgstr "Thông tin được đăng trên bảng thông báo hoặc được truyền đạt trong môi trường truyền thông xã hội (ví dụ: Facebook, Twitter, Phòng trò chuyện) trở thành thông tin công khai."
+
+#: src/components/invite-referrals-popup/index.tsx:129
+#~ msgid "Invite Code"
+#~ msgstr "Invite Code"
+
+#: src/components/invite-referrals-popup/index.tsx:86
+msgid "Invite Referrals"
+msgstr "Mời giới thiệu"
+
+#: src/pages/terms-and-condition/index.tsx:363
+msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
+msgstr "KHU VỰC THẨM QUYỀN. Những người ở hoặc cư dân của Hoa Kỳ, Bắc Triều Tiên, Iran, Venezuela hoặc bất kỳ khu vực tài phán nào khác bị cấm sử dụng Dịch vụ (&quot;Khu vực tài phán bị cấm&quot;) không được phép sử dụng Dịch vụ. Để tránh nghi ngờ, các hạn chế nêu trên đối với Dịch vụ từ các Khu vực tài phán bị cấm áp dụng như nhau cho cư dân và công dân của các quốc gia khác khi nằm trong Khu vực tài phán bị cấm. Bất kỳ nỗ lực nào nhằm phá vỡ các hạn chế về việc sử dụng của bất kỳ người nào ở trong Khu vực tài phán bị cấm hoặc Khu vực tài phán hạn chế đều là vi phạm Thỏa thuận này. Nỗ lực lách luật bao gồm, nhưng không giới hạn, thao túng thông tin được AlphaGuilty sử dụng để xác định vị trí của bạn và cung cấp cho AlphaGuilty thông tin sai lệch hoặc gây hiểu lầm về vị trí hoặc nơi cư trú của bạn."
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:47
+msgid "Join AlphaLoyalty"
+msgstr "Tham gia Alpha Loyalty"
+
+#: src/pages/loyalty/components/active-projects/index.tsx:69
+#~ msgid "Join new AlphaLoyalty projects"
+#~ msgstr "Join new AlphaLoyalty projects"
+
+#: src/pages/quest/components/active-projects/index.tsx:70
+msgid "Join new AlphaQuest projects"
+msgstr "Tham gia các dự án AlphaQuest mới"
+
+#: src/components/events/agenda/index.tsx:31
+msgid "Join our group and ask your question. Our speakers will form an agenda according to users questions in Discord."
+msgstr "Tham gia nhóm của chúng tôi và đặt câu hỏi của bạn. Diễn giả của chúng tôi sẽ hình thành một chương trình nghị sự theo câu hỏi của người dùng trong Discord."
+
+#: src/pages/home/components/alpha-quest-section/index.tsx:43
+msgid "Just sign up for our projects, complete tasks, and earn rewards!"
+msgstr "Chỉ cần đăng ký dự án của chúng tôi, hoàn thành nhiệm vụ và kiếm phần thưởng!"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:278
+msgid "Last claim:"
+msgstr "Yêu cầu cuối cùng:"
+
+#: src/pages/home/components/launch-blockchain-section/index.tsx:23
+msgid "Launch blockchain startup or presale from scratch"
+msgstr "Khởi chạy chuỗi khối khởi động hoặc bán trước từ đầu"
+
+#: src/pages/home/components/top-section/index.tsx:66
+#: src/pages/launcher/index.tsx:275
+msgid "Launcher"
+msgstr "trình khởi chạy"
+
+#: src/components/banner/index.tsx:39
+msgid "Learn More"
+msgstr "Tìm hiểu thêm"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:497
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:500
+msgid "Likes:"
+msgstr "Thích:"
+
+#: src/pages/privacy-policy/index.tsx:188
+msgid "Location data"
+msgstr "Dữ liệu vị trí"
+
+#: src/components/account-sidebar/index.tsx:156
+#: src/pages/account/components/account-bar/index.tsx:136
+msgid "Log Out"
+msgstr "Đăng xuất"
+
+#: src/components/account/index.tsx:109
+#: src/pages/sign-up/components/sign-up-step/index.tsx:104
+msgid "Login"
+msgstr "Đăng nhập"
+
+#: src/pages/login/components/init-step/index.tsx:48
+msgid "Login with"
+msgstr "Đăng nhập với"
+
+#: src/components/account-sidebar/index.tsx:78
+#: src/pages/account/components/account-bar/index.tsx:82
+msgid "Main Activity"
+msgstr "Hoạt động chính"
+
+#: src/pages/home/components/top-section/index.tsx:42
+msgid "Make crypto alpha way"
+msgstr "Tạo tiền điện tử theo cách alpha"
+
+#: src/pages/privacy-policy/index.tsx:314
+msgid "Manage job applications."
+msgstr "Quản lý đơn xin việc."
+
+#: src/pages/privacy-policy/index.tsx:503
+msgid "Management of your Personal Information"
+msgstr "Quản lý thông tin cá nhân của bạn"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:49
+msgid "Max. referral profit"
+msgstr "tối đa. lợi nhuận giới thiệu"
+
+#: src/pages/about-us/index.tsx:31
+msgid "Meet the multi-chain P4A launcher"
+msgstr "Gặp gỡ trình khởi chạy P4A đa chuỗi"
+
+#: src/pages/project/components/sticky-menu/index.tsx:813
+msgid "Min/Max allocation:"
+msgstr "Phân bổ tối thiểu/tối đa:"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:102
+msgid "Monthly Referral Volume"
+msgstr "Khối lượng giới thiệu hàng tháng"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:136
+msgid "Monthly vol. for referral rank transfer"
+msgstr "Tập hàng tháng để chuyển xếp hạng giới thiệu"
+
+#: src/pages/home/index.tsx:69
+#~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
+#~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
+
+#: src/pages/home/components/top-section/index.tsx:28
+msgid "Multichain ecosystem"
+msgstr "Hệ sinh thái đa chuỗi"
+
+#: src/components/sidebar/components/link/index.tsx:47
+#~ msgid "NEW"
+#~ msgstr "NEW"
+
+#: src/pages/privacy-policy/index.tsx:176
+msgid "Name"
+msgstr "Tên"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:261
+msgid "Next claim:"
+msgstr "Yêu cầu tiếp theo:"
+
+#: src/pages/dashboard/components/allocations/claim-grid/claim-button/index.tsx:81
+msgid "No Available Tokens"
+msgstr "Không có mã thông báo khả dụng"
+
+#: src/pages/login/components/init-step/index.tsx:91
+msgid "No account?"
+msgstr "Không tài khoản?"
+
+#: src/pages/home/components/top-section/index.tsx:52
+msgid "No more bots. No more lotteries. Just real allocation and community"
+msgstr "Không còn bot nữa. Không xổ số nữa. Chỉ cần phân bổ thực sự và cộng đồng"
+
+#: src/pages/quest-project/components/scoreboard/index.tsx:159
+msgid "No one has started the tasks, be the first and get the first place"
+msgstr "Chưa ai bắt đầu nhiệm vụ, hãy là người đầu tiên và giành vị trí đầu tiên"
+
+#: src/pages/quest-project/components/tasks/index.tsx:300
+#~ msgid "No tasks"
+#~ msgstr "No tasks"
+
+#: src/pages/terms-and-condition/index.tsx:695
+msgid "No waiver by AlphaGuilty of any breach of any provision of this Agreement (including the failure of AlphaGuilty to require strict and literal performance of or compliance with any provision of this Agreement) shall in any way be construed as a waiver of any subsequent breach of such provision or of any breach of any other provision of this Agreement."
+msgstr "Việc AlphaGuilty từ bỏ bất kỳ vi phạm nào đối với bất kỳ điều khoản nào của Thỏa thuận này (bao gồm cả việc AlphaGuilty không yêu cầu thực hiện hoặc tuân thủ nghiêm ngặt và theo nghĩa đen đối với bất kỳ điều khoản nào của Thỏa thuận này) theo bất kỳ cách nào sẽ được hiểu là từ bỏ bất kỳ hành vi vi phạm nào sau đó đối với các điều khoản đó. quy định hoặc bất kỳ hành vi vi phạm bất kỳ quy định nào khác của Thỏa thuận này."
+
+#: src/pages/not-found/index.tsx:9
+#~ msgid "Not found"
+#~ msgstr "Not found"
+
+#: src/pages/terms-and-condition/index.tsx:714
+msgid "Nothing in this Agreement shall create or be deemed to create a partnership, agency, trust arrangement, fiduciary relationship or joint venture between you and AlphaGuilty."
+msgstr "Không có nội dung nào trong Thỏa thuận này sẽ tạo ra hoặc được coi là tạo ra quan hệ đối tác, đại lý, thỏa thuận ủy thác, mối quan hệ ủy thác hoặc liên doanh giữa bạn và AlphaGuilty."
+
+#: src/pages/terms-and-condition/index.tsx:706
+msgid "Nothing in this Agreement shall create or confer any rights or other benefits in favour of any third parties not party to this Agreement."
+msgstr "Không có nội dung nào trong Thỏa thuận này sẽ tạo ra hoặc trao bất kỳ quyền hoặc lợi ích nào khác có lợi cho bất kỳ bên thứ ba nào không phải là thành viên của Thỏa thuận này."
+
+#: src/pages/terms-and-condition/index.tsx:544
+msgid "Nothing in this Agreement shall exclude or limit AlphaGuilty's liability for death or personal injury resulting from its negligence."
+msgstr "Không có nội dung nào trong Thỏa thuận này sẽ loại trừ hoặc giới hạn trách nhiệm pháp lý của AlphaGuilty đối với trường hợp tử vong hoặc thương tích cá nhân do sơ suất của AlphaGuilty."
+
+#: src/components/restriction-for-creation-popup/index.tsx:85
+#~ msgid "OK"
+#~ msgstr "OK"
+
+#: src/pages/privacy-policy/index.tsx:421
+msgid "Occasionally we may use your Personal Information to inform you about"
+msgstr "Đôi khi, chúng tôi có thể sử dụng Thông tin cá nhân của bạn để thông báo cho bạn về"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:48
+#~ msgid "OrbiterOne & AMLSafe spec"
+#~ msgstr "OrbiterOne & AMLSafe spec"
+
+#: src/pages/dashboard/components/allocations/index.tsx:138
+msgid "Ouch! Something went wrong"
+msgstr "Ôi! Đã xảy ra sự cố"
+
+#: src/pages/home/components/partners/index.tsx:28
+msgid "Our Partners"
+msgstr "Những cộng sự của chúng ta"
+
+#: src/pages/terms-and-condition/index.tsx:343
+msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
+msgstr "SỬ DỤNG CÁ NHÂN. Dịch vụ chỉ dành cho mục đích sử dụng cá nhân của Người dùng. Người dùng chỉ được phép sử dụng Dịch vụ cho mục đích cá nhân và không được tạo nhiều tài khoản, bao gồm cả mục đích thông đồng và/hoặc lạm dụng dịch vụ."
+
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:82
+msgid "Pass Two-Factor Authentication to delete your account"
+msgstr "Vượt qua xác thực hai yếu tố để xóa tài khoản của bạn"
+
+#: src/pages/privacy-policy/index.tsx:155
+msgid "Personal Information"
+msgstr "Thông tin cá nhân"
+
+#: src/pages/privacy-policy/index.tsx:184
+msgid "Personally submitted preferences"
+msgstr "Tùy chọn gửi cá nhân"
+
+#: src/pages/account/components/bunner/index.tsx:24
+msgid "Please complete the account setup in the"
+msgstr "Vui lòng hoàn tất thiết lập tài khoản trong"
+
+#: src/pages/whitelisting/index.tsx:427
+msgid "Please complete the social tasks below. They're provide increased chances of getting whitelisted."
+msgstr "Vui lòng hoàn thành các nhiệm vụ xã hội dưới đây. Chúng mang lại cơ hội gia tăng để được đưa vào danh sách trắng."
+
+#: src/components/auth/limit-message/index.tsx:16
+#: src/pages/account/components/settings/components/limit-message/index.tsx:16
+msgid "Please enter your authentication code"
+msgstr "Vui lòng nhập mã xác thực của bạn"
+
+#: src/components/auth/limit-message/index.tsx:28
+#: src/pages/account/components/settings/components/limit-message/index.tsx:28
+msgid "Please try again in 24 hours"
+msgstr "Vui lòng thử lại sau 24 giờ"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:268
+#: src/pages/project/components/sticky-menu/index.tsx:719
+#~ msgid "Price:"
+#~ msgstr "Price:"
+
+#: src/pages/terms-and-condition/index.tsx:336
+msgid "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
+msgstr "Trước khi bạn sử dụng Dịch vụ và trên cơ sở liên tục, bạn đại diện, đảm bảo, giao ước và đồng ý rằng:"
+
+#: src/components/footer/index.tsx:46
+#: src/pages/privacy-policy/index.tsx:38
+#: src/pages/quest-project/components/connect-account/index.tsx:38
+#: src/pages/whitelisting/index.tsx:487
+msgid "Privacy Policy"
+msgstr "Chính sách bảo mật"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:161
+msgid "Privacy policy"
+msgstr "Chính sách bảo mật"
+
+#: src/components/events/agenda/index.tsx:44
+msgid "Private Discord group"
+msgstr "Nhóm bất hòa riêng tư"
+
+#: src/components/footer/index.tsx:50
+#~ msgid "Product"
+#~ msgstr "Product"
+
+#: src/pages/project/index.tsx:537
+#~ msgid "Project"
+#~ msgstr "Project"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:73
+msgid "Projects"
+msgstr "dự án"
+
+#: src/components/project-card/index.tsx:57
+msgid "Raise:"
+msgstr "Nâng lên:"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:41
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:162
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:173
+msgid "Rank"
+msgstr "Cấp"
+
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:76
+msgid "Referral"
+msgstr "Giới thiệu"
+
+#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:52
+msgid "Referral Income by Month"
+msgstr "Thu nhập giới thiệu theo tháng"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:82
+msgid "Referral code"
+msgstr "mã giới thiệu"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
+msgid "Referrals"
+msgstr "giới thiệu"
+
+#: src/pages/terms-and-condition/index.tsx:189
+msgid "Regardless of AlphaGuilty's efforts, AlphaGuilty makes no warranty that the service will be uninterrupted, timely or error-free, or that defects will be corrected."
+msgstr "Bất kể những nỗ lực của AlphaGuilty, AlphaGuilty không đảm bảo rằng dịch vụ sẽ không bị gián đoạn, kịp thời hoặc không có lỗi hoặc các lỗi đó sẽ được sửa chữa."
+
+#: src/pages/privacy-policy/index.tsx:656
+msgid "Remember to always log out of your account when you have completed your time on the website. This is particularly important if you share a computer with another person. You are responsible for the security of and access to your own computer, mobile device or any other handset used to access the website."
+msgstr "Hãy nhớ luôn đăng xuất khỏi tài khoản của bạn khi bạn đã hoàn thành thời gian trên trang web. Điều này đặc biệt quan trọng nếu bạn dùng chung máy tính với người khác. Bạn chịu trách nhiệm bảo mật và truy cập vào máy tính, thiết bị di động hoặc bất kỳ thiết bị cầm tay nào khác được sử dụng để truy cập trang web của mình."
+
+#: src/components/auth/confirm-step/index.tsx:257
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:245
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:241
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:249
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:245
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:247
+msgid "Resend SMS code"
+msgstr "Gửi lại mã SMS"
+
+#: src/components/restriction-for-creation-popup/index.tsx:42
+msgid "Restriction for connection"
+msgstr "Hạn chế kết nối"
+
+#: src/components/restriction-for-creation-popup/index.tsx:31
+#~ msgid "Restriction for creation"
+#~ msgstr "Restriction for creation"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:507
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:510
+msgid "Retweets:"
+msgstr "Tin nhắn lại:"
+
+#: src/components/auth/code-step/index.tsx:78
+#: src/components/auth/confirm-step/index.tsx:170
+msgid "SMS will send to number ending in"
+msgstr "SMS sẽ gửi đến số kết thúc bằng"
+
+#: src/pages/project/components/sticky-menu/index.tsx:816
+#~ msgid "SOLD OUT!"
+#~ msgstr "SOLD OUT!"
+
+#: src/components/points/index.tsx:35
+#: src/components/sidebar/components/link/index.tsx:87
+#~ msgid "SOON"
+#~ msgstr "SOON"
+
+#: src/components/project-card/index.tsx:45
+msgid "Sale Date:"
+msgstr "Ngày bán:"
+
+#: src/pages/project/components/sticky-menu/index.tsx:690
+#~ msgid "Sale date:"
+#~ msgstr "Sale date:"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:144
+msgid "Save"
+msgstr "Tiết kiệm"
+
+#: src/components/wallets-popup/index.tsx:121
+msgid "Scan with WalletConnect to connect"
+msgstr "Quét bằng WalletConnect để kết nối"
+
+#: src/pages/privacy-policy/index.tsx:549
+msgid "Security of Personal Information"
+msgstr "Bảo mật thông tin cá nhân"
+
+#: src/components/tasks/question-task/index.tsx:371
+#: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:94
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:102
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:170
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:100
+msgid "Send"
+msgstr "Gửi"
+
+#: src/components/auth/code-step/index.tsx:91
+msgid "Send Code"
+msgstr "Gửi mã"
+
+#: src/components/tasks/suggestion-min-task/index.tsx:355
+#: src/components/tasks/suggestion-multiple-task/index.tsx:612
+#: src/components/tasks/suggestion-task/index.tsx:383
+msgid "Send answer"
+msgstr "gửi câu trả lời"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:89
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:87
+msgid "Send code to your current phone number"
+msgstr "Gửi mã đến số điện thoại hiện tại của bạn"
+
+#: src/components/account-sidebar/index.tsx:116
+#: src/pages/account/components/account-bar/index.tsx:120
+msgid "Settings"
+msgstr "Cài đặt"
+
+#: src/pages/terms-and-condition/index.tsx:578
+msgid "Should any dispute not be resolved to your satisfaction you may pursue remedies in the governing law jurisdiction set forth below."
+msgstr "Nếu bất kỳ tranh chấp nào không được giải quyết thỏa đáng, bạn có thể theo đuổi các biện pháp khắc phục trong khu vực tài phán của luật điều chỉnh được quy định dưới đây."
+
+#: src/components/filter-wrapped/index.tsx:96
+msgid "Show Results"
+msgstr "Hiển thị kết quả"
+
+#: src/components/UI/show-more/index.tsx:31
+msgid "Show more"
+msgstr "Cho xem nhiều hơn"
+
+#: src/components/account/index.tsx:130
+msgid "Sign Up"
+msgstr "Đăng ký"
+
+#: src/pages/whitelisting/index.tsx:419
+msgid "Social media"
+msgstr "Truyền thông xã hội"
+
+#: src/pages/whitelisting/index.tsx:463
+msgid "Submit Application"
+msgstr "Gửi đơn đăng ký"
+
+#: src/components/footer/index.tsx:65
+msgid "Subscribe to our newsletter"
+msgstr "Theo dõi bản tin của chúng tôi"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:206
+msgid "Switch the wallet network"
+msgstr "Chuyển mạng ví"
+
+#: src/pages/project/components/sticky-menu/index.tsx:711
+#~ msgid "TBA"
+#~ msgstr "TBA"
+
+#: src/pages/terms-and-condition/index.tsx:759
+msgid "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
+msgstr "NGƯỜI DÙNG BẢO ĐẢM RẰNG NÓ BIẾT VỀ BẢN CHẤT BIẾN ĐỘNG CỦA TIỀN ĐIỆN TỬ VÀ GIỮ AlphaGuilty KHÔNG VÔ HẠI CHO BẤT KỲ TỔN THẤT HOẶC THIỆT HẠI NÀO PHÁT SINH TỪ SỰ BIẾN ĐỘNG ĐÓ"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+msgid "Tasks in"
+msgstr "nhiệm vụ trong"
+
+#: src/pages/terms-and-condition/index.tsx:38
+msgid "Terms & Conditions"
+msgstr "Điều kiện"
+
+#: src/pages/terms-and-condition/index.tsx:26
+#~ msgid "Terms and conditions"
+#~ msgstr "Terms and conditions"
+
+#: src/components/footer/index.tsx:37
+#: src/pages/quest-project/components/connect-account/index.tsx:31
+#: src/pages/whitelisting/index.tsx:478
+msgid "Terms of Service"
+msgstr "Điều khoản dịch vụ"
+
+#: src/pages/terms-and-condition/index.tsx:621
+msgid "The Agreement and any matters relating hereto shall be governed by, and construed in accordance with, the laws of the British Virgin Islands. You irrevocably agree that, subject as provided below, the courts of the British Virgin Islands shall have exclusive jurisdiction in relation to any claim, dispute or difference concerning the Agreement and any matter arising therefrom and irrevocably waive any right that it may have to object to an action being brought in those courts, or to claim that the action has been brought in an inconvenient forum, or that those courts do not have jurisdiction. Nothing in this clause shall limit the right of AlphaGuilty to take proceedings against you in any other court of competent jurisdiction, nor shall the taking of proceedings in any one or more jurisdictions preclude the taking of proceedings in any other jurisdictions, whether concurrently or not, to the extent permitted by the law of such other jurisdiction."
+msgstr "Thỏa thuận và mọi vấn đề liên quan theo đây sẽ được điều chỉnh và hiểu theo luật của Quần đảo Virgin thuộc Anh. Bạn đồng ý không hủy ngang rằng, theo quy định dưới đây, các tòa án của Quần đảo Virgin thuộc Anh sẽ có quyền tài phán duy nhất liên quan đến mọi khiếu nại, tranh chấp hoặc khác biệt liên quan đến Thỏa thuận và mọi vấn đề phát sinh từ đó và từ bỏ bất kỳ quyền nào có thể phải phản đối. một vụ kiện đang được đưa ra tại các tòa án đó, hoặc để tuyên bố rằng vụ kiện đã được đưa ra trong một diễn đàn không thuận tiện, hoặc các tòa án đó không có thẩm quyền xét xử. Không có nội dung nào trong điều khoản này hạn chế quyền của AlphaGuilty tiến hành tố tụng chống lại bạn tại bất kỳ tòa án có thẩm quyền nào khác, cũng như việc tiến hành tố tụng tại bất kỳ một hoặc nhiều khu vực pháp lý nào sẽ ngăn cản việc tiến hành tố tụng tại bất kỳ khu vực pháp lý nào khác, cho dù đồng thời hay không, trong phạm vi được pháp luật của khu vực tài phán khác cho phép."
+
+#: src/pages/terms-and-condition/index.tsx:105
+msgid "The Service is not for use by (i) minors and individuals under the age of 18 years, (ii) individuals who can be considered minors or under the age of majority adulthood in their specific jurisdiction(s) (iii) individuals accessing or using the Service from any jurisdiction in which it is illegal to do so. AlphaGuilty does not have the ability to verify the legality of the Service in every jurisdiction, therefore it is entirely up to the User to determine whether or not their use of the Service is lawful."
+msgstr "Dịch vụ không dành cho (i) trẻ vị thành niên và cá nhân dưới 18 tuổi, (ii) cá nhân có thể được coi là trẻ vị thành niên hoặc dưới độ tuổi trưởng thành trưởng thành trong (các) khu vực tài phán cụ thể của họ (iii) cá nhân truy cập hoặc sử dụng Dịch vụ từ bất kỳ khu vực tài phán nào mà việc làm như vậy là bất hợp pháp. AlphaGuilty không có khả năng xác minh tính hợp pháp của Dịch vụ ở mọi khu vực tài phán, do đó, Người dùng hoàn toàn có quyền quyết định xem việc sử dụng Dịch vụ của họ có hợp pháp hay không."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:114
+msgid "The best projects will be shown here"
+msgstr "Các dự án tốt nhất sẽ được hiển thị ở đây"
+
+#: src/components/auth/confirm-step/index.tsx:176
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:164
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:160
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:168
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:164
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:166
+msgid "The code is active during"
+msgstr "Mã đang hoạt động trong thời gian"
+
+#: src/components/subscription/index.tsx:127
+msgid "The email address you've entered is invalid."
+msgstr "Địa chỉ email bạn đã nhập không hợp lệ."
+
+#: src/pages/privacy-policy/index.tsx:163
+msgid "The kinds of Personal Information that"
+msgstr "Các loại Thông tin Cá nhân mà"
+
+#: src/pages/terms-and-condition/index.tsx:147
+msgid "The term \"AlphaGuilty\", its domain names and any other trade marks, or service marks used by AlphaGuilty as part of the Service (the \"Trade Marks\"), are solely owned by AlphaGuilty. In addition, all content on the website, including, but not limited to, the images, pictures, graphics, photographs, animations, videos, music, audio and text (the \"Site Content\") belongs to AlphaGuilty and is protected by copyright and/or other intellectual property or other rights. You hereby acknowledge that by using the Service, you obtain no rights in the Site Content and/or the Trade Marks, or any part thereof. Under no circumstances may you use the Site Content and/or the Trade Marks without AlphaGuilty's prior written consent. Additionally, you agree not to do anything that will harm or potentially harm the rights, including the intellectual property rights of AlphaGuilty."
+msgstr "Thuật ngữ &quot;AlphaGuilty&quot;, tên miền của nó và bất kỳ nhãn hiệu thương mại hoặc nhãn hiệu dịch vụ nào khác được AlphaGuilty sử dụng như một phần của Dịch vụ (&quot;Nhãn hiệu Thương mại&quot;), chỉ thuộc sở hữu của AlphaGuilty. Ngoài ra, tất cả nội dung trên trang web, bao gồm nhưng không giới hạn ở hình ảnh, đồ họa, ảnh chụp, hoạt ảnh, video, nhạc, âm thanh và văn bản (&quot;Nội dung trang web&quot;) thuộc về AlphaGuilty và được bảo vệ bởi bản quyền và /hoặc tài sản trí tuệ khác hoặc các quyền khác. Theo đây, bạn thừa nhận rằng bằng cách sử dụng Dịch vụ, bạn không có quyền đối với Nội dung Trang web và/hoặc Nhãn hiệu Thương mại hoặc bất kỳ phần nào trong đó. Trong mọi trường hợp, bạn không thể sử dụng Nội dung Trang web và/hoặc Nhãn hiệu mà không có sự đồng ý trước bằng văn bản của AlphaGuilty. Ngoài ra, bạn đồng ý không làm bất kỳ điều gì gây tổn hại hoặc có khả năng gây tổn hại đến các quyền, bao gồm cả quyền sở hữu trí tuệ của AlphaGuilty."
+
+#: src/pages/terms-and-condition/index.tsx:430
+msgid "Therefore, and at the sole behest of fundraising entities and/or competent regulatory authorities:"
+msgstr "Do đó, và theo lệnh duy nhất của các tổ chức gây quỹ và/hoặc cơ quan quản lý có thẩm quyền:"
+
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:49
+#~ msgid "These account is use for login, they may differ from activity accounts"
+#~ msgstr "Những tài khoản này được sử dụng để đăng nhập, chúng có thể khác với tài khoản hoạt động"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:184
+msgid "These accounts are used for AlphaQuest tasks and other activities"
+msgstr "Các tài khoản này được sử dụng cho các nhiệm vụ AlphaQuest và các hoạt động khác"
+
+#: src/components/restriction-for-creation-popup/index.tsx:82
+msgid "This"
+msgstr "Cái này"
+
+#: src/pages/terms-and-condition/index.tsx:730
+msgid "This Agreement constitutes the entire understanding and agreement between you and AlphaGuilty regarding the Service and supersedes any prior agreement, understanding, or arrangement between you and AlphaGuilty."
+msgstr "Thỏa thuận này cấu thành toàn bộ sự hiểu biết và thỏa thuận giữa bạn và AlphaGuilty về Dịch vụ và thay thế mọi thỏa thuận, hiểu biết hoặc thỏa thuận trước đó giữa bạn và AlphaGuilty."
+
+#: src/pages/privacy-policy/index.tsx:58
+msgid "This Privacy Policy describes how"
+msgstr "Chính sách quyền riêng tư này mô tả cách thức"
+
+#: src/pages/privacy-policy/index.tsx:134
+msgid "This Privacy Policy will not apply to websites which are linked to the website and over which"
+msgstr "Chính sách quyền riêng tư này sẽ không áp dụng cho các trang web được liên kết với trang web và trên đó"
+
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:49
+msgid "This account is used for login, it may differ from activity accounts"
+msgstr ""
+
+#: src/pages/terms-and-condition/index.tsx:46
+msgid "This end user agreement (the \"Agreement\") should be read by you (the \"User\" or \"you\") in its entirety prior to your use of AlphaGuilty's service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as \"AlphaGuilty\", \"us\" or \"we\") which owns and operates the website on the Internet and the Service at"
+msgstr "Bạn (&quot;Người dùng&quot; hoặc &quot;bạn&quot;) phải đọc toàn bộ thỏa thuận người dùng cuối này (&quot;Thỏa thuận&quot;) trước khi bạn sử dụng dịch vụ hoặc sản phẩm của AlphaGuilty. Xin lưu ý rằng Thỏa thuận này cấu thành một thỏa thuận ràng buộc về mặt pháp lý giữa bạn và AlphaGuilty (ở đây được gọi là &quot;AlphaGuilty&quot;, &quot;chúng tôi&quot; hoặc &quot;chúng tôi&quot;) sở hữu và điều hành trang web trên Internet và Dịch vụ tại"
+
+#: src/components/auth/limit-message/index.tsx:43
+msgid "To Home Page"
+msgstr "Về Trang Chủ"
+
+#: src/pages/privacy-policy/index.tsx:287
+msgid "To comply with alphaguilty.io’s legal and statutory obligations."
+msgstr "Để tuân thủ các nghĩa vụ pháp lý và luật định của alphaguilty.io."
+
+#: src/pages/privacy-policy/index.tsx:278
+msgid "To create aggregate data about Users through demographic profiling, statistical analysis of the database to provide to potential and existing AlphaGuilty holders, and to allow for more efficient operation of alphaguilty.io’s business."
+msgstr "Để tạo dữ liệu tổng hợp về Người dùng thông qua lập hồ sơ nhân khẩu học, phân tích thống kê cơ sở dữ liệu để cung cấp cho những người nắm giữ AlphaGuilty tiềm năng và hiện tại, đồng thời cho phép hoạt động kinh doanh của alphaguilty.io hiệu quả hơn."
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:55
+msgid "To create an account, select the registration method"
+msgstr "Để tạo một tài khoản, hãy chọn phương thức đăng ký"
+
+#: src/pages/privacy-policy/index.tsx:310
+msgid "To establish, exercise or defend any legal claims."
+msgstr "Để thiết lập, thực hiện hoặc bảo vệ bất kỳ khiếu nại pháp lý nào."
+
+#: src/pages/privacy-policy/index.tsx:250
+msgid "To identify you as a User for security purposes and to comply with our legal obligations."
+msgstr "Để xác định bạn là Người dùng vì mục đích bảo mật và tuân thủ các nghĩa vụ pháp lý của chúng tôi."
+
+#: src/components/invite-referrals-popup/index.tsx:105
+msgid "To invite new AlphaGuilty users and increase your referral income, share this information."
+msgstr "Để mời người dùng AlphaGuilty mới và tăng thu nhập giới thiệu của bạn, hãy chia sẻ thông tin này."
+
+#: src/pages/privacy-policy/index.tsx:257
+msgid "To maintain your User account."
+msgstr "Để duy trì tài khoản Người dùng của bạn."
+
+#: src/pages/privacy-policy/index.tsx:246
+msgid "To provide services to you as a User."
+msgstr "Để cung cấp dịch vụ cho bạn với tư cách là Người dùng."
+
+#: src/pages/privacy-policy/index.tsx:270
+msgid "To tell you about our products or services that we think may be of interest to you by communicating with you via email, SMS or telephone."
+msgstr "Để cho bạn biết về các sản phẩm hoặc dịch vụ của chúng tôi mà chúng tôi cho rằng bạn có thể quan tâm bằng cách liên lạc với bạn qua email, SMS hoặc điện thoại."
+
+#: src/pages/privacy-policy/index.tsx:242
+msgid "To update you on technical progress of AlphaGuilty."
+msgstr "Để cập nhật cho bạn về tiến bộ kỹ thuật của AlphaGuilty."
+
+#: src/pages/privacy-policy/index.tsx:261
+msgid "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
+msgstr "Để nâng cấp và nâng cao trải nghiệm của bạn trong trang web hoặc qua điện thoại, hoặc để điều chỉnh hoặc phát triển thông tin, dịch vụ hoặc sản phẩm phù hợp với nhu cầu của bạn, có thể bao gồm nghiên cứu thị trường và tiến hành khuyến mãi."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:85
+msgid "Top 3 projects"
+msgstr "3 dự án hàng đầu"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:155
+#~ msgid "Top 5"
+#~ msgstr "Top 5"
+
+#: src/pages/dashboard/components/allocations/index.tsx:142
+msgid "Try again"
+msgstr "Thử lại"
+
+#: src/components/auth/code-step/index.tsx:70
+#: src/components/auth/confirm-step/index.tsx:166
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:23
+msgid "Two-Factor Authentication"
+msgstr "Xác thực hai yếu tố"
+
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/activ-two-factor-auth/index.tsx:29
+msgid "Two-Factor Authentication has been activated"
+msgstr "Xác thực hai yếu tố đã được kích hoạt"
+
+#: src/pages/privacy-policy/index.tsx:666
+msgid "Ultimately, you are solely responsible for maintaining the secrecy of your username, password and any account information. Please be careful whenever using the Internet and our website."
+msgstr "Cuối cùng, bạn hoàn toàn chịu trách nhiệm duy trì bí mật tên người dùng, mật khẩu và bất kỳ thông tin tài khoản nào của mình. Hãy cẩn thận bất cứ khi nào sử dụng Internet và trang web của chúng tôi."
+
+#: src/pages/terms-and-condition/index.tsx:532
+msgid "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty h"
+msgstr "Trong mọi trường hợp, kể cả sơ suất, AlphaGuilty sẽ không chịu trách nhiệm pháp lý cho bất kỳ thiệt hại đặc biệt, ngẫu nhiên, trực tiếp, gián tiếp hoặc do hậu quả nào (bao gồm nhưng không giới hạn, thiệt hại do mất lợi nhuận kinh doanh, gián đoạn kinh doanh, mất thông tin kinh doanh hoặc bất kỳ tổn thất tiền bạc nào khác ) phát sinh từ việc sử dụng (hoặc lạm dụng) Dịch vụ ngay cả khi AlphaGuilty h"
+
+#: src/pages/terms-and-condition/index.tsx:252
+#~ msgid "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty had prior knowledge of the possibility of such damages."
+#~ msgstr "Under no circumstances, including negligence, shall AlphaGuilty be liable for any special, incidental, direct, indirect or consequential damages whatsoever (including, without limitation, damages for loss of business profits, business interruption, loss of business information, or any other pecuniary loss) arising out of the use (or misuse) of the Service even if AlphaGuilty had prior knowledge of the possibility of such damages."
+
+#: src/pages/privacy-policy/index.tsx:782
+msgid "Updates to this Privacy Policy"
+msgstr "Cập nhật cho Chính sách bảo mật này"
+
+#: src/pages/privacy-policy/index.tsx:725
+msgid "Use of Website"
+msgstr "Sử dụng trang web"
+
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:110
+msgid "Username"
+msgstr "tên tài khoản"
+
+#: src/pages/account/components/settings/components/security/components/verification-info/index.tsx:45
+msgid "Verification accounts"
+msgstr "tài khoản xác minh"
+
+#: src/pages/home/components/launcher-section/index.tsx:47
+msgid "View Presales"
+msgstr "Xem bán trước"
+
+#: src/components/events/agenda/index.tsx:47
+#~ msgid "WEDNESDAY, SEPTEMBER.7"
+#~ msgstr "WEDNESDAY, SEPTEMBER.7"
+
+#: src/pages/home/components/alphabox-section/index.tsx:28
+msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
+msgstr "Chúng tôi đã tạo AlphaBox (các gói bán trước đa dạng), để người dùng của chúng tôi có thể kiếm được ít nhất gấp đôi từ bất kỳ đợt bán trước AlphaBox nào. Mỗi hộp chứa 3 tài sản đã được xác minh từ các đối tác của chúng tôi để tăng thu nhập của người dùng."
+
+#: src/pages/about-us/index.tsx:35
+msgid "We created absolutely new P4A model, which allows users to participate in sales without giveaways, lotteries or just dumb luck."
+msgstr "Chúng tôi đã tạo ra mô hình P4A hoàn toàn mới, cho phép người dùng tham gia bán hàng mà không cần quà tặng, xổ số hay chỉ là may rủi."
+
+#: src/pages/home/components/launcher-section/index.tsx:33
+msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
+msgstr "Chúng tôi đã phát triển một cách dễ dàng và an toàn để cung cấp phân bổ cho tất cả người dùng của mình. Một hệ thống tính điểm tinh vi cho phép tất cả các nhà đầu tư nhận được phân bổ trong đợt bán trước của chúng tôi."
+
+#: src/pages/home/components/launch-blockchain-section/index.tsx:34
+msgid "We offer a variety of tools and services from AlphaGuilty and partners to launch any blockchain startup or presale from scratch."
+msgstr "Chúng tôi cung cấp nhiều công cụ và dịch vụ từ AlphaGuilty và các đối tác để khởi chạy bất kỳ công ty khởi nghiệp hoặc bán trước blockchain nào từ đầu."
+
+#: src/pages/privacy-policy/index.tsx:645
+msgid "We take seriously the responsibility to exclude children from access to our services. We will not accept their information for the purposes of accessing or using the Service. It is however, ultimately the responsibility of parents or guardians to monitor their children’s Internet activities including where appropriate by using Internet screening software."
+msgstr "Chúng tôi thực hiện nghiêm túc trách nhiệm loại trừ trẻ em truy cập vào các dịch vụ của chúng tôi. Chúng tôi sẽ không chấp nhận thông tin của họ cho mục đích truy cập hoặc sử dụng Dịch vụ. Tuy nhiên, trách nhiệm cuối cùng của cha mẹ hoặc người giám hộ là giám sát các hoạt động trên Internet của con cái họ, kể cả khi thích hợp bằng cách sử dụng phần mềm sàng lọc Internet."
+
+#: src/pages/privacy-policy/index.tsx:376
+msgid "We use Hotjar in order to better understand our users 'needs and to optimize this service and experience. Hotjar is a technology service that helps us better understand our users' experience (eg how much time they spend on which pages, which links they choose to click, what users do and don't like, etc.) and this enables us to build and maintain our service with user feedback. Hotjar uses cookies and other technologies to collect data on our users' behavior and their devices. This includes a device's IP address (processed during your session and stored in a de-identified form), device screen size, device type (unique device identifiers), browser information, geographic location (country only), and the preferred language used to display our website. Hotjar stores this information on our behalf in a pseudonymized user profile.Hotjar is contractually forbidden to sell any of the data collected on our behalf. For further details, please see the 'about Hotjar' section of"
+msgstr "Chúng tôi sử dụng Hotjar để hiểu rõ hơn nhu cầu của người dùng và để tối ưu hóa dịch vụ cũng như trải nghiệm này. Hotjar là một dịch vụ công nghệ giúp chúng tôi hiểu rõ hơn về trải nghiệm của người dùng (ví dụ: họ dành bao nhiêu thời gian cho trang nào, họ chọn nhấp vào liên kết nào, người dùng làm gì và không thích gì, v.v.) và điều này cho phép chúng tôi xây dựng và duy trì dịch vụ của chúng tôi với phản hồi của người dùng. Hotjar sử dụng cookie và các công nghệ khác để thu thập dữ liệu về hành vi của người dùng và thiết bị của họ. Điều này bao gồm địa chỉ IP của thiết bị (được xử lý trong phiên của bạn và được lưu trữ ở dạng không xác định), kích thước màn hình thiết bị, loại thiết bị (số nhận dạng thiết bị duy nhất), thông tin trình duyệt, vị trí địa lý (chỉ quốc gia) và ngôn ngữ ưu tiên được sử dụng để hiển thị website của chúng tôi. Hotjar thay mặt chúng tôi lưu trữ thông tin này trong hồ sơ người dùng có bút danh. Theo hợp đồng, Hotjar bị cấm bán bất kỳ dữ liệu nào được thu thập thay mặt chúng tôi. Để biết thêm chi tiết, vui lòng xem phần &#39;về Hotjar&#39; của"
+
+#: src/pages/privacy-policy/index.tsx:706
+msgid "We will give you access to your Personal Information in the manner requested if that is possible and within a reasonable period. If we refuse your request or cannot give you access in the manner you have requested, we will do what we can to meet your requirements by other means. We may not be required to give you access to your Personal Information in certain circumstances which are set out in the APPs including where it may have an unreasonable impact on other individual's privacy. If we refuse access for such reasons, we will advise you in writing of the refusal and our reasons and the complaint mechanisms available to you."
+msgstr "Chúng tôi sẽ cấp cho bạn quyền truy cập vào Thông tin cá nhân của bạn theo cách được yêu cầu nếu có thể và trong một khoảng thời gian hợp lý. Nếu chúng tôi từ chối yêu cầu của bạn hoặc không thể cấp cho bạn quyền truy cập theo cách bạn đã yêu cầu, chúng tôi sẽ làm những gì có thể để đáp ứng yêu cầu của bạn bằng các biện pháp khác. Chúng tôi có thể không bắt buộc phải cấp cho bạn quyền truy cập vào Thông tin cá nhân của bạn trong một số trường hợp nhất định được quy định trong APP, bao gồm cả trường hợp nó có thể có tác động bất hợp lý đến quyền riêng tư của cá nhân khác. Nếu chúng tôi từ chối truy cập vì những lý do như vậy, chúng tôi sẽ thông báo cho bạn bằng văn bản về việc từ chối và lý do của chúng tôi cũng như cơ chế khiếu nại dành cho bạn."
+
+#: src/pages/privacy-policy/index.tsx:103
+msgid "Website Use"
+msgstr "Sử dụng trang web"
+
+#: src/pages/login/components/init-step/index.tsx:40
+msgid "Welcome to AlphaLoyalty"
+msgstr "Chào mừng đến với AlphaLoyalty"
+
+#: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:86
+#~ msgid "When an account is disabled, all progress associated with it will be deleted."
+#~ msgstr "When an account is disabled, all progress associated with it will be deleted."
+
+#: src/pages/whitelisting/index.tsx:201
+#~ msgid "Whitelist"
+#~ msgstr "Whitelist"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
+msgid "Will reset"
+msgstr "Sẽ thiết lập lại"
+
+#: src/pages/terms-and-condition/index.tsx:496
+msgid "Without prejudice to any other rights, if a User breaches in whole or in part any provision contained herein, AlphaGuilty reserves the right to take such action as it sees fit, including terminating this Agreement or any other agreement in place with the User and/or taking legal action against such User."
+msgstr "Không ảnh hưởng đến bất kỳ quyền nào khác, nếu Người dùng vi phạm toàn bộ hoặc một phần bất kỳ điều khoản nào có trong tài liệu này, AlphaGuilty bảo lưu quyền thực hiện hành động đó nếu thấy phù hợp, bao gồm cả việc chấm dứt Thỏa thuận này hoặc bất kỳ thỏa thuận nào khác hiện có với Người dùng và/hoặc thực hiện hành động pháp lý chống lại Người dùng đó."
+
+#: src/pages/privacy-policy/index.tsx:557
+msgid "You acknowledge that no data transmission over the Internet is totally secure. Accordingly,"
+msgstr "Bạn thừa nhận rằng không có dữ liệu truyền qua Internet nào là hoàn toàn an toàn. Theo đó,"
+
+#: src/pages/terms-and-condition/index.tsx:506
+msgid "You agree to fully indemnify, defend and hold harmless AlphaGuilty and its shareholders, directors, agents and employees from and against all claims, demands, liabilities, damages, losses, costs and expenses, including legal fees and any other charges whatsoever, howsoever caused, that may arise as a result of: (i) your breach of this Agreement, in whole or in part; (ii) violation by you of any law or any third party rights; and (iii) use by you of the Service."
+msgstr "Bạn đồng ý bồi thường đầy đủ, bảo vệ và giữ cho AlphaGuilty và các cổ đông, giám đốc, đại lý và nhân viên của AlphaGuilty không bị tổn hại và chống lại tất cả các khiếu nại, yêu cầu, trách nhiệm pháp lý, thiệt hại, tổn thất, chi phí và phí tổn, bao gồm phí pháp lý và bất kỳ khoản phí nào khác, bất kể nguyên nhân là gì, có thể phát sinh do: (i) bạn vi phạm toàn bộ hoặc một phần Thỏa thuận này; (ii) bạn vi phạm bất kỳ luật nào hoặc bất kỳ quyền nào của bên thứ ba; và (iii) việc bạn sử dụng Dịch vụ."
+
+#: src/pages/terms-and-condition/index.tsx:210
+msgid "You agree to the rules of the Service provided and described on the"
+msgstr "Bạn đồng ý với các quy tắc của Dịch vụ được cung cấp và mô tả trên"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+msgid "You did"
+msgstr "Bạn đã làm"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:35
+#~ msgid "You did 96 Tasks in 40 Projects"
+#~ msgstr "You did 96 Tasks in 40 Projects"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:118
+msgid "You get max"
+msgstr "Bạn nhận được tối đa"
+
+#: src/components/auth/limit-message/index.tsx:20
+#: src/pages/account/components/settings/components/limit-message/index.tsx:20
+msgid "You have reached login attempt limit."
+msgstr "Bạn đã đạt đến giới hạn số lần đăng nhập."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:68
+msgid "You haven't started yet"
+msgstr "Bạn chưa bắt đầu"
+
+#: src/pages/privacy-policy/index.tsx:687
+msgid "You may access the Personal Information collected by"
+msgstr "Bạn có thể truy cập Thông tin cá nhân được thu thập bởi"
+
+#: src/pages/privacy-policy/index.tsx:319
+msgid "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
+msgstr "Bạn có thể chọn giao dịch với chúng tôi trên cơ sở ẩn danh hoặc sử dụng bút danh trừ khi chúng tôi không thể giao dịch với những cá nhân mà chúng tôi không thể xác định danh tính hoặc theo yêu cầu của pháp luật, chúng tôi chỉ giao dịch với những cá nhân đã được xác định. Ngoài ra, nếu bạn không cung cấp"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:126
+#~ msgid "You need 1,2634,97AL to get the next referral level"
+#~ msgstr "You need 1,2634,97AL to get the next referral level"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:183
+msgid "You need {0}AQ to get the next referral level"
+msgstr "Bạn cần {0}AQ để đạt cấp độ giới thiệu tiếp theo"
+
+#: src/pages/sign-up/components/referral-code-step/index.tsx:100
+msgid "You signed up with"
+msgstr "Bạn đã đăng ký với"
+
+#: src/pages/terms-and-condition/index.tsx:289
+msgid "You warrant that should you discover a bug or error that may lead to an exploit of the Service or other loss of funds from AlphaGuilty, you have the responsibility to notify AlphaGuilty at"
+msgstr "Bạn đảm bảo rằng nếu bạn phát hiện ra lỗi hoặc sai sót có thể dẫn đến việc Dịch vụ bị khai thác hoặc mất tiền từ AlphaGuilty, bạn có trách nhiệm thông báo cho AlphaGuilty tại"
+
+#: src/pages/dashboard/components/allocations/index.tsx:66
+msgid "Your"
+msgstr "Của bạn"
+
+#: src/pages/loyalty/components/participate-projects/index.tsx:27
+#~ msgid "Your AlphaLoyalty projects"
+#~ msgstr "Your AlphaLoyalty projects"
+
+#: src/pages/quest/components/participate-projects/index.tsx:28
+msgid "Your AlphaQuest projects"
+msgstr "Các dự án AlphaQuest của bạn"
+
+#: src/components/tasks/question-task/index.tsx:237
+#~ msgid "Your answer"
+#~ msgstr "Your answer"
+
+#: src/pages/dashboard/components/applications/index.tsx:147
+msgid "Your applications"
+msgstr "ứng dụng của bạn"
+
+#: src/components/restriction-for-creation-popup/index.tsx:86
+msgid "account is already used in other account on Platform. To use, disable it in another account."
+msgstr "tài khoản đã được sử dụng trong tài khoản khác trên Nền tảng. Để sử dụng, hãy tắt nó trong một tài khoản khác."
+
+#: src/pages/privacy-policy/index.tsx:489
+msgid "account. These communications can be via any of the modes of contact recorded when registering as a User. Such communication does not affect your opt-in or opt-out status for direct marketing communications."
+msgstr "tài khoản. Các thông tin liên lạc này có thể thông qua bất kỳ phương thức liên hệ nào được ghi lại khi đăng ký làm Người dùng. Thông tin liên lạc như vậy không ảnh hưởng đến trạng thái chọn tham gia hoặc từ chối của bạn đối với thông tin tiếp thị trực tiếp."
+
+#: src/pages/dashboard/components/allocations/index.tsx:76
+msgid "allocations in"
+msgstr "phân bổ trong"
+
+#: src/pages/quest-project/components/connect-account/index.tsx:35
+#: src/pages/whitelisting/index.tsx:437
+#~ msgid "and"
+#~ msgstr "and"
+
+#: src/pages/privacy-policy/index.tsx:88
+msgid "and any pages or websites under the 'AlphaGuilty' brand including any tablet or mobile phone applications that are owned and/or operated by us or whenever we otherwise deal with you. AlphaGuilty is committed to ensuring that the personal information we collect about you is protected and is used, stored and disclosed in accordance with the Privacy Act and this Privacy Policy."
+msgstr "và bất kỳ trang hoặc trang web nào mang nhãn hiệu &#39;AlphaGuilty&#39;, bao gồm mọi ứng dụng dành cho máy tính bảng hoặc điện thoại di động do chúng tôi sở hữu và/hoặc vận hành hoặc bất cứ khi nào chúng tôi giao dịch với bạn. AlphaGuilty cam kết đảm bảo rằng thông tin cá nhân mà chúng tôi thu thập về bạn được bảo vệ và được sử dụng, lưu trữ và tiết lộ theo Đạo luật về quyền riêng tư và Chính sách quyền riêng tư này."
+
+#: src/pages/terms-and-condition/index.tsx:319
+msgid "and no other entity."
+msgstr "và không có thực thể nào khác."
+
+#: src/pages/privacy-policy/index.tsx:811
+msgid "and the changes will take effect at the time of publishing. You should review this privacy policy regularly and remain familiar with its terms."
+msgstr "và những thay đổi sẽ có hiệu lực tại thời điểm xuất bản. Bạn nên xem lại chính sách bảo mật này thường xuyên và làm quen với các điều khoản của nó."
+
+#: src/pages/privacy-policy/index.tsx:458
+msgid "at all or in any particular form, you may contact us at any time by email to"
+msgstr "ở tất cả hoặc dưới bất kỳ hình thức cụ thể nào, bạn có thể liên hệ với chúng tôi bất cứ lúc nào qua email tới"
+
+#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:65
+msgid "average/month"
+msgstr "trung bình/tháng"
+
+#: src/pages/privacy-policy/index.tsx:445
+msgid "believes may be of interest or of benefit to you. We may do this via email, SMS, telephone or mail. If you no longer wish to receive marketing or promotional material from"
+msgstr "tin rằng có thể được quan tâm hoặc có lợi cho bạn. Chúng tôi có thể thực hiện việc này qua email, SMS, điện thoại hoặc thư. Nếu bạn không còn muốn nhận tài liệu tiếp thị hoặc quảng cáo từ"
+
+#: src/pages/privacy-policy/index.tsx:696
+msgid "by contacting us at"
+msgstr "bằng cách liên hệ với chúng tôi tại"
+
+#: src/pages/privacy-policy/index.tsx:638
+msgid "cannot guarantee the security of this type of disclosed information."
+msgstr "không thể đảm bảo tính bảo mật của loại thông tin được tiết lộ này."
+
+#: src/pages/privacy-policy/index.tsx:742
+msgid "collecting and processing your Personal Information on the basis explained in this Privacy Policy."
+msgstr "thu thập và xử lý Thông tin cá nhân của bạn trên cơ sở được giải thích trong Chính sách quyền riêng tư này."
+
+#: src/pages/privacy-policy/index.tsx:369
+msgid "collecting, using and disclosing your Personal Information for the above purposes."
+msgstr "thu thập, sử dụng và tiết lộ Thông tin cá nhân của bạn cho các mục đích trên."
+
+#: src/pages/privacy-policy/index.tsx:569
+msgid "does not warrant the security of any information which you transmit to it. Any information which you transmit to"
+msgstr "không đảm bảo tính bảo mật của bất kỳ thông tin nào bạn truyền đến nó. Bất kỳ thông tin nào bạn truyền đến"
+
+#: src/pages/privacy-policy/index.tsx:617
+msgid "employees, agents and contractors are required to maintain the confidentiality of Users’ Personal Information and trading behaviour."
+msgstr "nhân viên, đại lý và nhà thầu được yêu cầu duy trì tính bảo mật của Thông tin cá nhân và hành vi giao dịch của Người dùng."
+
+#: src/pages/home/components/top-section/index.tsx:30
+msgid "for boosting crypto portfolio"
+msgstr "để thúc đẩy danh mục đầu tư tiền điện tử"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:60
+#~ msgid "from group volume"
+#~ msgstr "from group volume"
+
+#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:51
+msgid "group volume"
+msgstr "khối lượng nhóm"
+
+#: src/pages/privacy-policy/index.tsx:146
+msgid "has no control."
+msgstr "không có kiểm soát."
+
+#: src/pages/privacy-policy/index.tsx:302
+msgid "has reason to suspect that unlawful activity or misconduct of a serious nature has been, is being or may be engaged in that relates to our functions and activities."
+msgstr "có lý do để nghi ngờ rằng hoạt động bất hợp pháp hoặc hành vi sai trái có tính chất nghiêm trọng đã, đang hoặc có thể tham gia vào hoạt động có liên quan đến các chức năng và hoạt động của chúng tôi."
+
+#: src/pages/terms-and-condition/index.tsx:302
+msgid "in a timely manner. Furthermore, any attempt by you to use such a discovered exploit or bug for illicit financial gain is illegal and strictly prohibited under this Agreement. AlphaGuilty reserves the right to prosecute to the fullest extent of the law anyone who exploits or attempts to exploit the Service in an unlawful manner. Such exploits or bugs should be disclosed in a responsible manner and in strict confidence with"
+msgstr "kịp thời. Ngoài ra, bất kỳ nỗ lực nào của bạn nhằm sử dụng khai thác hoặc lỗi được phát hiện như vậy để thu lợi tài chính bất hợp pháp đều là bất hợp pháp và bị nghiêm cấm theo Thỏa thuận này. AlphaGuilty bảo lưu quyền truy tố trong phạm vi tối đa của luật pháp đối với bất kỳ ai khai thác hoặc cố gắng khai thác Dịch vụ một cách bất hợp pháp. Những khai thác hoặc lỗi như vậy phải được tiết lộ một cách có trách nhiệm và bảo mật nghiêm ngặt với"
+
+#: src/pages/privacy-policy/index.tsx:347
+msgid "include your name, email address, telephone numbers, your date of birth, other verification information such as your Service usage activities. By becoming a User or otherwise choosing to provide"
+msgstr "bao gồm tên, địa chỉ email, số điện thoại, ngày sinh của bạn, thông tin xác minh khác như các hoạt động sử dụng Dịch vụ của bạn. Bằng cách trở thành Người dùng hoặc chọn cung cấp"
+
+#: src/components/tasks/question-task/index.tsx:237
+#~ msgid "is incorrect, try again"
+#~ msgstr "is incorrect, try again"
+
+#: src/pages/privacy-policy/index.tsx:581
+msgid "is transmitted at your own risk. However, once"
+msgstr "được truyền có nguy cơ của riêng bạn. Tuy nhiên, một khi"
+
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:60
+msgid "last month"
+msgstr "tháng trước"
+
+#: src/pages/privacy-policy/index.tsx:172
+msgid "may collect from you are:"
+msgstr "có thể thu thập từ bạn là:"
+
+#: src/pages/privacy-policy/index.tsx:123
+msgid "may review the Privacy Policy periodically and reserves the right to change the Privacy Policy at any time at its discretion by posting such changes on the website. Changes will be effective immediately when posted on the website. The end users’ continued use of the website following posting will constitute your acceptance of those changes."
+msgstr "có thể xem xét Chính sách quyền riêng tư định kỳ và có quyền thay đổi Chính sách quyền riêng tư bất cứ lúc nào theo quyết định của mình bằng cách đăng những thay đổi đó trên trang web. Các thay đổi sẽ có hiệu lực ngay lập tức khi được đăng trên trang web. Việc người dùng cuối tiếp tục sử dụng trang web sau khi đăng bài sẽ cấu thành sự chấp nhận của bạn đối với những thay đổi đó."
+
+#: src/pages/privacy-policy/index.tsx:798
+msgid "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
+msgstr "có thể xem xét, thay đổi và cập nhật Chính sách quyền riêng tư này để phản ánh các thông lệ và nghĩa vụ hiện tại của chúng tôi. Chúng tôi sẽ công bố Chính sách quyền riêng tư hiện tại trên trang web của chúng tôi tại"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:41
+#~ msgid "of AQ tokens from your monthly group volume"
+#~ msgstr "of AQ tokens from your monthly group volume"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:137
+msgid "on"
+msgstr "trên"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
+#~ msgid "on 7 ranks, invite new and increase your income"
+#~ msgstr "on 7 ranks, invite new and increase your income"
+
+#: src/components/cookie-popup/index.tsx:37
+msgid "privacy policy"
+msgstr "Chính sách bảo mật"
+
+#: src/pages/privacy-policy/index.tsx:434
+msgid "products or services or about promotional activities which"
+msgstr "sản phẩm hoặc dịch vụ hoặc về các hoạt động quảng cáo mà"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:138
+msgid "ranks, invite new and increase your income"
+msgstr "xếp hạng, mời mới và tăng thu nhập của bạn"
+
+#: src/pages/privacy-policy/index.tsx:590
+msgid "receives your transmission,"
+msgstr "nhận đường truyền của bạn,"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:135
+msgid "referrals"
+msgstr "giới thiệu"
+
+#: src/pages/account/components/bunner/index.tsx:37
+msgid "setting section"
+msgstr "phần cài đặt"
+
+#: src/pages/privacy-policy/index.tsx:401
+msgid "support site"
+msgstr "trang web hỗ trợ"
+
+#: src/pages/terms-and-condition/index.tsx:266
+msgid "the telecommunications networks, blockchain networks (such as Binance Smart Chain and Ethereum) and Internet access services required for you to access and use the Service are entirely beyond the control of AlphaGuilty and AlphaGuilty shall have no liability whatsoever for any outages, slowness, capacity constraints or other deficiencies affecting the same; and"
+msgstr "các mạng viễn thông, mạng chuỗi khối (chẳng hạn như Binance Smart Chain và Ethereum) và các dịch vụ truy cập Internet cần thiết để bạn truy cập và sử dụng Dịch vụ hoàn toàn nằm ngoài tầm kiểm soát của AlphaGuilty và AlphaGuilty sẽ không chịu bất kỳ trách nhiệm pháp lý nào đối với bất kỳ sự cố ngừng hoạt động, chậm trễ, hạn chế về dung lượng nào hoặc những thiếu sót khác ảnh hưởng đến cùng; và"
+
+#: src/pages/terms-and-condition/index.tsx:243
+msgid "there is a risk of losing cryptocurrency & other funds of value when using the Service and AlphaGuilty has no responsibility to you for any such loss;"
+msgstr "có nguy cơ mất tiền điện tử"
+
+#: src/pages/dashboard/components/allocations/claim-grid/index.tsx:210
+msgid "to check the ability to claim"
+msgstr "để kiểm tra khả năng yêu cầu bồi thường"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:120
+msgid "tokens from your monthly group volume"
+msgstr "mã thông báo từ khối lượng nhóm hàng tháng của bạn"
+
+#: src/pages/account/components/main-activity/components/monthly-referral-volume/components/progress/index.tsx:21
+msgid "users"
+msgstr "người dùng"
+
+#: src/pages/terms-and-condition/index.tsx:97
+msgid "website (the website and all its functionality together being the \"Service\"), subject to the terms and conditions contained herein."
+msgstr "trang web (trang web và tất cả các chức năng của nó cùng là &quot;Dịch vụ&quot;), tuân theo các điều khoản và điều kiện có trong tài liệu này."
+
+#: src/pages/terms-and-condition/index.tsx:221
+msgid "website. AlphaGuilty retains all authority over the issuing, maintenance, and closing of the Service. The decision of AlphaGuilty's management, concerning any use of the Service, or dispute resolution, is final and shall not be open to review or appeal."
+msgstr "trang mạng. AlphaGuilty có toàn quyền đối với việc phát hành, bảo trì và đóng Dịch vụ. Quyết định của ban quản lý AlphaGuilty, liên quan đến bất kỳ việc sử dụng Dịch vụ nào, hoặc giải quyết tranh chấp, là quyết định cuối cùng và sẽ không được mở để xem xét hoặc kháng cáo."
+
+#: src/pages/privacy-policy/index.tsx:236
+msgid "weekly newsletter or other marketing communications."
+msgstr "bản tin hàng tuần hoặc các thông tin tiếp thị khác."
+
+#: src/pages/whitelisting/index.tsx:280
+msgid "whitelist"
+msgstr "danh sách trắng"
+
+#: src/pages/privacy-policy/index.tsx:217
+msgid "will collect your Personal Information only by lawful and fair means and not in an intrusive way to operate its Service, and to provide you with the following information:"
+msgstr "sẽ chỉ thu thập Thông tin Cá nhân của bạn bằng các phương tiện hợp pháp và công bằng chứ không phải theo cách xâm phạm để vận hành Dịch vụ của mình và để cung cấp cho bạn thông tin sau:"
+
+#: src/pages/privacy-policy/index.tsx:536
+msgid "will destroy or permanently de-identify the Personal Information we hold when it is no longer required for any purpose permitted under the APPs including our legal or operational obligations."
+msgstr "sẽ hủy hoặc hủy nhận dạng vĩnh viễn Thông tin cá nhân mà chúng tôi nắm giữ khi không còn cần thiết cho bất kỳ mục đích nào được cho phép theo APP bao gồm các nghĩa vụ pháp lý hoặc hoạt động của chúng tôi."
+
+#: src/pages/privacy-policy/index.tsx:67
+msgid "will manage end user’s personal information which we collect as a result of your use of"
+msgstr "sẽ quản lý thông tin cá nhân của người dùng cuối mà chúng tôi thu thập do bạn sử dụng"
+
+#: src/pages/privacy-policy/index.tsx:519
+msgid "will take all reasonable steps to ensure that the Personal Information which it collects, uses or discloses is correct and is stored in a secure environment which is accessed only by authorised persons."
+msgstr "sẽ thực hiện tất cả các bước hợp lý để đảm bảo rằng Thông tin cá nhân mà nó thu thập, sử dụng hoặc tiết lộ là chính xác và được lưu trữ trong một môi trường an toàn chỉ được truy cập bởi những người được ủy quyền."
+
+#: src/pages/privacy-policy/index.tsx:599
+msgid "will take reasonable steps to protect your Personal Information from misuse, loss and unauthorised access, modification and disclosure including by using password protected systems and databases and Secure Socket Layer (SSL) technology."
+msgstr "sẽ thực hiện các bước hợp lý để bảo vệ Thông tin cá nhân của bạn khỏi bị lạm dụng, mất mát và truy cập trái phép, sửa đổi và tiết lộ, bao gồm cả việc sử dụng các hệ thống và cơ sở dữ liệu được bảo vệ bằng mật khẩu và công nghệ Lớp cổng bảo mật (SSL)."
+
+#: src/pages/privacy-policy/index.tsx:360
+msgid "with Personal Information you consent to"
+msgstr "với Thông tin cá nhân mà bạn đồng ý"
+
+#: src/pages/privacy-policy/index.tsx:333
+msgid "with the Personal Information we request, we may be unable to process your request to become a User, provide you with our services or respond to your enquiry or complaint. Examples of Personal Information that may be collected by"
+msgstr "với Thông tin cá nhân mà chúng tôi yêu cầu, chúng tôi có thể không xử lý được yêu cầu trở thành Người dùng của bạn, cung cấp cho bạn các dịch vụ của chúng tôi hoặc trả lời yêu cầu hoặc khiếu nại của bạn. Ví dụ về Thông tin Cá nhân có thể được thu thập bởi"
+
+#: src/pages/privacy-policy/index.tsx:470
+msgid "with your request with which we will comply as soon as is practical."
+msgstr "với yêu cầu của bạn mà chúng tôi sẽ tuân thủ ngay khi có thể."
+
+#: src/pages/terms-and-condition/index.tsx:277
+msgid "you are (i) aged 18 or over, (ii) you are of the age of majority in your jurisdiction, (iii) you are accessing the Service from a jurisdiction in which it is legal to do so, (iv) you are not a Politically Exposed Person (PEP) nor are you on any U.S. or EU Sanctions lists or terrorism finance watchlists, and (v) that you will inform AlphaGuilty immediately if you enter onto one of these lists or change your residence to a prohibited jurisdiction."
+msgstr "bạn (i) từ 18 tuổi trở lên, (ii) bạn đủ tuổi trưởng thành trong khu vực tài phán của mình, (iii) bạn đang truy cập Dịch vụ từ một khu vực tài phán hợp pháp để làm như vậy, (iv) bạn không một Người tiếp xúc với Chính trị (PEP) và bạn cũng không nằm trong bất kỳ danh sách trừng phạt nào của Hoa Kỳ hoặc Liên minh Châu Âu hoặc danh sách theo dõi tài trợ khủng bố và (v) rằng bạn sẽ thông báo cho AlphaGuilty ngay lập tức nếu bạn tham gia vào một trong những danh sách này hoặc thay đổi nơi cư trú của bạn sang một khu vực tài phán bị cấm."
+
+#: src/pages/terms-and-condition/index.tsx:258
+msgid "you are solely responsible for any applicable taxes which may be payable on cryptocurrency traded or transacted by you through your using the Service;"
+msgstr "bạn hoàn toàn chịu trách nhiệm về mọi khoản thuế hiện hành có thể phải trả đối với tiền điện tử mà bạn giao dịch hoặc giao dịch thông qua việc bạn sử dụng Dịch vụ;"
+
+#: src/pages/privacy-policy/index.tsx:79
+msgid "your use of our websites located at"
+msgstr "việc bạn sử dụng các trang web của chúng tôi tại"
+
+#: src/pages/terms-and-condition/index.tsx:251
+msgid "your use of the Service is at your sole option, discretion and risk;"
+msgstr "việc bạn sử dụng Dịch vụ là tùy chọn, quyết định và rủi ro của riêng bạn;"
+
+#: src/components/footer/index.tsx:32
+msgid "© 2022 AlphaGuilty."
+msgstr "© 2022 AlphaGuilty."

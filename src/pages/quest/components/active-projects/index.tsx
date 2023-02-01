@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/material";
 import classNames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { ILoyaltyProject, IFilterItem, IFilterData } from "@models";
 
@@ -12,15 +13,15 @@ import { ProjectCard } from "../project-card";
 import st from "./active-projects.module.css";
 
 type Props = {
-  projects: ILoyaltyProject[]
-  changeStatus: boolean
-  activeFilters: IFilterItem[]
-  filtersData: IFilterData[]
-  filteredProjects: ILoyaltyProject[]
-  participatedProjects: ILoyaltyProject[]
-  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>
-  setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>
-}
+  projects: ILoyaltyProject[];
+  changeStatus: boolean;
+  activeFilters: IFilterItem[];
+  filtersData: IFilterData[];
+  filteredProjects: ILoyaltyProject[];
+  participatedProjects: ILoyaltyProject[];
+  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
+  setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
 export const ActiveProjects = ({
   projects,
@@ -33,7 +34,7 @@ export const ActiveProjects = ({
   setChangeStatus,
 }: Props) => {
   const mainProject = useMemo(() => {
-    if(filteredProjects.length > 0) {
+    if (filteredProjects.length > 0) {
       return filteredProjects[0];
     }
 
@@ -41,7 +42,7 @@ export const ActiveProjects = ({
   }, [filteredProjects]);
 
   const otherProjects: ILoyaltyProject[] = useMemo(() => {
-    if(filteredProjects.length > 1) {
+    if (filteredProjects.length > 1) {
       const arr = [...filteredProjects];
       arr.shift();
 
@@ -52,7 +53,7 @@ export const ActiveProjects = ({
   }, [filteredProjects]);
 
   const message: string = useMemo(() => {
-    if(projects.length === 0 && participatedProjects.length > 0) {
+    if (projects.length === 0 && participatedProjects.length > 0) {
       return "Congratulations! It seems like you have already participated in all our active projects! Stay tuned, new projects will appear here soon!";
     }
 
@@ -64,42 +65,49 @@ export const ActiveProjects = ({
       <Box
         component="h3"
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
-        mb={ 2 }
-      >Join new AlphaQuest projects</Box>
-
-      <Box
-        mb={ 1.5 }
+        mb={2}
       >
+        <Trans>Join new AlphaQuest projects</Trans>
+      </Box>
+
+      <Box mb={1.5}>
         <Filter
-          activeFilters={ activeFilters }
-          filtersData={ filtersData }
-          isDisabled={ projects.length === 0 }
-          setFiltersData={ setFiltersData }
+          activeFilters={activeFilters}
+          filtersData={filtersData}
+          isDisabled={projects.length === 0}
+          setFiltersData={setFiltersData}
         />
       </Box>
 
-      { mainProject ? (
-        <section className={ st.items }>
-          { mainProject && (
+      {mainProject ? (
+        <section className={st.items}>
+          {mainProject && (
             <BigProjectCard
-              data={ mainProject }
-              changeStatus={ changeStatus }
-              setChangeStatus={ setChangeStatus }
+              data={mainProject}
+              changeStatus={changeStatus}
+              setChangeStatus={setChangeStatus}
             />
-          ) }
+          )}
 
-          { otherProjects.map((item: ILoyaltyProject) => (
+          {otherProjects.map((item: ILoyaltyProject) => (
             <ProjectCard
-              key={ item.id }
-              data={ item }
-              changeStatus={ changeStatus }
-              setChangeStatus={ setChangeStatus }
+              key={item.id}
+              data={item}
+              changeStatus={changeStatus}
+              setChangeStatus={setChangeStatus}
             />
           ))}
         </section>
       ) : (
-        <p className={ classNames( st.message, "c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color-9") }>{ message }</p>
-      ) }
+        <p
+          className={classNames(
+            st.message,
+            "c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color-9",
+          )}
+        >
+          {message}
+        </p>
+      )}
     </section>
   );
 };

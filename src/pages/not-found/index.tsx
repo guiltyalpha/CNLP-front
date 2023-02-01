@@ -1,7 +1,7 @@
 import { InfoCard } from "@components";
 import { Helmet } from "react-helmet";
 
-export const NotFound = () => {
+const NotFound = () => {
   return (
     <>
       <Helmet>
@@ -18,3 +18,5 @@ export const NotFound = () => {
     </>
   );
 };
+
+export default NotFound;

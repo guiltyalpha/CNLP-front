@@ -1,0 +1,69 @@
+import { AxiosResponse } from "axios";
+
+import { ApiService } from "@api";
+import { IEvent, ILoyaltyProjects, ILoyaltyProject } from "@models";
+
+class LoyaltyService {
+  private apiService: any;
+
+  constructor() {
+    this.apiService = process.env.REACT_APP_API_HOST
+      ? new ApiService(process.env.REACT_APP_API_HOST)
+      : null;
+  }
+
+  getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects>> => {
+    if (this.apiService) {
+      return this.apiService.get("loyalty-projects");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  getLoyaltyProjectData = (
+    linkTitle: string,
+  ): Promise<AxiosResponse<ILoyaltyProject>> => {
+    if (this.apiService) {
+      return this.apiService.get(`loyalty-project/${linkTitle}`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  getLoyaltyData = (): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.get("loyalty");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  getLoyaltyEventData = (): Promise<AxiosResponse<IEvent>> => {
+    if (this.apiService) {
+      return this.apiService.get("loyalty-event");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  postLoyaltyTaskCompleted = (
+    id: number,
+    data: any,
+  ): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.post(`loyalty-tasks/${id}/completed`, data);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.get(`loyalty-project/${id}/scoreboard`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+}
+
+export const loyaltyService = new LoyaltyService();

@@ -1,0 +1,9 @@
+/* stylelint-disable selector-pseudo-class-no-unknown */
+.form {
+  max-width: 328px;
+}
+
+.button {
+  width: 100%;
+  height: 48px;
+}

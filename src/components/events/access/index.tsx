@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
 import accessImage from "@assets/images/global-event/access.png";
@@ -6,45 +7,34 @@ import accessImage from "@assets/images/global-event/access.png";
 import st from "./access.module.css";
 
 type Props = {
-  text: string
-  buttonName: string
-  buttonLink: string
-}
+  text: string;
+  buttonName: string;
+  buttonLink: string;
+};
 
-export const EventAccessSection = ({
-  text,
-  buttonName,
-  buttonLink,
-}: Props) => {
+export const EventAccessSection = ({ text, buttonName, buttonLink }: Props) => {
   return (
-    <section className={ st.access }>
-      <h2 className={ st.caption }>Get access to the $ALPHAG token sale!</h2>
+    <section className={st.access}>
+      <h2 className={st.caption}>Get access to the $ALPHAG token sale!</h2>
 
-      <div className={ st["image-wrapper"] }>
+      <div className={st["image-wrapper"]}>
         <img
-          className={ classnames(st["access-image"], "lazyload") }
-          src={ accessImage }
+          className={classnames(st["access-image"], "lazyload")}
+          src={accessImage}
           alt="access image"
-        />
-
-        <Icon
-          className={ st.ellipse }
-          name="access-ellipse"
-          width={ 1408 }
-          height={ 1291 }
         />
       </div>
 
-      <p className={ st.text }>{ text }</p>
+      <p className={st.text}>{text}</p>
 
       <Button
         style="primary"
-        className={ st["access-button"] }
+        className={st["access-button"]}
         type="button"
-        href={ buttonLink }
+        href={buttonLink}
         target="_blank"
       >
-        { buttonName}
+        {buttonName}
       </Button>
     </section>
   );

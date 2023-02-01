@@ -1,0 +1,107 @@
+import { useEffect, useState, useRef, useMemo } from "react";
+import { useContextSelector } from "use-context-selector";
+import { useLocation, Navigate } from "react-router-dom";
+import classnames from "classnames";
+import { Box } from "@mui/material";
+import { Helmet } from "react-helmet";
+
+import { AppContext } from "@context";
+
+import { AccountBar } from "./components/account-bar";
+import { MainActivity } from "./components/main-activity";
+import { Settings } from "./components/settings";
+import { Banner } from "./components/bunner";
+
+import st from "./account.module.css";
+
+const Account = () => {
+  const componentMounted = useRef(true);
+  const location = useLocation();
+
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+
+  const accountPageActiveTab = useContextSelector(
+    AppContext,
+    state => state.accountPageActiveTab,
+  );
+
+  const showBunner = useMemo(() => {
+    if (isBunnerClosed) {
+      return false;
+    }
+
+    if (accountInfo?.username && accountInfo.security?.twoFactorAuth) {
+      return false;
+    }
+
+    const isSettingBunnerClosed = localStorage.getItem("settingBunner");
+
+    if (isSettingBunnerClosed) {
+      return false;
+    }
+
+    return true;
+  }, [isBunnerClosed, accountInfo]);
+
+  useEffect(() => {
+    return () => {
+      componentMounted.current = false;
+
+      if (prevLocation) {
+        prevLocation.current = location.pathname;
+      }
+    };
+  }, []);
+
+  if (!accountInfo?.connected) {
+    return (
+      <div className="background-other">
+        <Navigate to="/login" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="background-other">
+      <Helmet>
+        <title>Account</title>
+      </Helmet>
+
+      {showBunner && <Banner setIsBunnerClosed={setIsBunnerClosed} />}
+
+      <Box className={classnames(st.container)} mt={5} mb={5}>
+        <Box
+          className={classnames(
+            st.header,
+            "c-font-32-38 c-fw-500 c-font-color",
+          )}
+          component="h3"
+          mb={{ xs: 2, md: 3 }}
+        >
+          {accountPageActiveTab}
+        </Box>
+
+        <Box className={st.sticky}>
+          <AccountBar />
+        </Box>
+
+        <Box className={st.blocks}>
+          {accountPageActiveTab === "Main Activity" && <MainActivity />}
+
+          {accountPageActiveTab === "Settings" && <Settings />}
+        </Box>
+      </Box>
+    </div>
+  );
+};
+
+export default Account;

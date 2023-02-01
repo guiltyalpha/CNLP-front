@@ -1,11 +1,11 @@
 export interface ILauncherFilterItem {
-  id: number
-  title: string
-  status: boolean
+  id: number;
+  title: string;
+  status: boolean;
 }
 
 export interface ILauncherFilterTypes {
-  category: ILauncherFilterItem[]
-  status: ILauncherFilterItem[]
-  network: ILauncherFilterItem[]
+  category: ILauncherFilterItem[];
+  status: ILauncherFilterItem[];
+  network: ILauncherFilterItem[];
 }

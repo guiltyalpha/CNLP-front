@@ -1,0 +1,307 @@
+import { useMemo, useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import classnames from "classnames";
+import { Box } from "@mui/material";
+import { FormikProps, useFormik } from "formik";
+import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
+
+import { Icon, Button, Input } from "@components";
+import { LoggerService } from "@services";
+import { accountService } from "@api";
+import { AppContext } from "@context";
+
+import st from "./referral-code-step.module.css";
+
+interface FormFields {
+  referralCode: string;
+}
+
+export const ReferralCodeStep = () => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const isReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.isReferralCodeLoading,
+  );
+  const localReferralCode = useContextSelector(
+    AppContext,
+    state => state.localReferralCode,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
+  );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
+  );
+  const setLocalReferralCode = useContextSelector(
+    AppContext,
+    state => state.setLocalReferralCode,
+  );
+  const setIsReferralPopupResultOpen = useContextSelector(
+    AppContext,
+    state => state.setIsReferralPopupResultOpen,
+  );
+
+  const initialValues: FormFields = {
+    referralCode: "",
+  };
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    onSubmit: sendForm,
+  });
+
+  const entryType = useMemo(() => {
+    const authType = localStorage.getItem("entryType");
+
+    if (authType) {
+      return authType;
+    }
+
+    return "";
+  }, [accountInfo]);
+
+  const entryUserName = useMemo(() => {
+    const userName = localStorage.getItem("entryUN");
+
+    if (userName) {
+      return userName;
+    }
+
+    return "";
+  }, [accountInfo]);
+
+  const isDisabled = useMemo(() => {
+    if (isReferralCodeLoading) {
+      return true;
+    }
+
+    if (!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [isLoaded, isReferralCodeLoading]);
+
+  async function sendForm(values: FormFields) {
+    if (
+      !setAccountInfo ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode
+    ) {
+      return;
+    }
+
+    setIsLoaded(false);
+
+    if (values.referralCode === "") {
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
+
+      return;
+    }
+
+    try {
+      await accountService.postAddReferral({
+        code: values.referralCode,
+      });
+
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+      formik.resetForm();
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Data fetching error", error);
+    } finally {
+      setIsLoaded(true);
+      setLocalReferralCode(null);
+    }
+  }
+
+  const addReferralCode = async () => {
+    if (
+      !localReferralCode ||
+      !setIsReferralCodeLoading ||
+      !setIsReferralPopupResultOpen ||
+      !setLocalReferralCode ||
+      !setAccountInfo
+    ) {
+      return;
+    }
+
+    try {
+      await accountService.postAddReferral({
+        code: localReferralCode,
+      });
+
+      const { data: userInfo } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...userInfo,
+      });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+    } catch (error: any) {
+      const { response } = error;
+
+      if (
+        (response.status === 400 && response.data.errorCode === 1010) ||
+        response.data.errorCode === 1011
+      ) {
+        setIsReferralPopupResultOpen({
+          open: true,
+          type: "error",
+        });
+
+        return;
+      }
+
+      LoggerService.error("Error during adding referral code", error);
+    } finally {
+      setIsReferralCodeLoading(false);
+      setLocalReferralCode(null);
+    }
+  };
+
+  useEffect(() => {
+    if (localReferralCode) {
+      addReferralCode();
+    }
+  }, [localReferralCode]);
+
+  return (
+    <>
+      <Box
+        className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
+        component="h3"
+        mb={{ xs: 1 }}
+      >
+        <Trans>Referral code</Trans>
+      </Box>
+
+      <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        <Trans>
+          If you have a code, you can add it here or later in the settings
+        </Trans>
+      </Box>
+
+      <Box
+        className="c-font-20-24 c-fw-500 c-font-color"
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        <Trans>You signed up with</Trans>{" "}
+        <span className="c-capitalize">{entryType}</span>
+      </Box>
+
+      <Box
+        className={classnames(st["user-label"], st[`button-${entryType}`])}
+        component="p"
+        mb={{ xs: 2, md: 3 }}
+      >
+        <Icon name={entryType} size="24" />
+
+        <Box
+          component="span"
+          className="c-font-16-22 c-fw-500 c-font-color"
+          ml={2}
+        >
+          {entryUserName}
+        </Box>
+      </Box>
+
+      <Box mb={{ xs: 2, md: 3 }} className={st.decor} />
+
+      <form
+        className={st.form}
+        autoComplete="off"
+        onSubmit={e => {
+          e.preventDefault();
+          formik.handleSubmit();
+        }}
+      >
+        <Box mb={{ xs: 2, md: 3 }}>
+          <Input
+            className="c-full-width"
+            placeholder="Add Referral Code"
+            name="referralCode"
+            value={formik.values.referralCode}
+            onChange={e => {
+              formik.setTouched({ ...formik.touched, referralCode: true });
+              formik.handleChange(e);
+            }}
+          />
+        </Box>
+
+        <Button
+          className={st.butt}
+          type="submit"
+          style="colorfull"
+          loading={!isLoaded || isReferralCodeLoading}
+          disabled={isDisabled}
+        >
+          <div>
+            <Trans>Continue</Trans>
+          </div>
+        </Button>
+      </form>
+
+      <Box
+        className="c-font-14-20 c-font-color-2"
+        component="p"
+        mt={{ xs: 2, md: 3 }}
+        mb={{ xs: 2, md: 3 }}
+      >
+        <Trans>By creating account i agree with</Trans>{" "}
+        <Link
+          to="/privacy-policy"
+          className={classnames(st["link-u"], "c-font-color-2")}
+        >
+          <Trans>Privacy policy</Trans>
+        </Link>
+      </Box>
+    </>
+  );
+};
