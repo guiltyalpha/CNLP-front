@@ -7,4 +7,5 @@ export enum ELinks {
   discord = "https://go.alphaguilty.io/discord",
   telegram = "https://go.alphaguilty.io/telegram",
   twitter = "https://go.alphaguilty.io/twitter",
+  faq = "https://alphaguilty.gitbook.io/referral/referral-branches",
 }

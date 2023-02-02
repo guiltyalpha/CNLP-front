@@ -4,6 +4,7 @@ import { useLocation, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { DateTime } from "luxon";
 
 import { AppContext } from "@context";
 
@@ -43,11 +44,36 @@ const Account = () => {
       return false;
     }
 
-    const isSettingBunnerClosed = localStorage.getItem("settingBunner");
+    const disabledWalletBunner = localStorage.getItem("disabledWalletBunner");
 
-    if (isSettingBunnerClosed) {
+    if (disabledWalletBunner) {
       return false;
     }
+
+    const availableBunner = localStorage.getItem("availableBunner");
+
+    if (availableBunner) {
+      const today = DateTime.now();
+      const endDate = DateTime.fromSeconds(+availableBunner);
+
+      const dayDifference = Math.ceil(endDate.diff(today, "days").days);
+
+      if (dayDifference <= 0) {
+        return false;
+      }
+    }
+
+    if (accountInfo?.wallet) {
+      localStorage.setItem("disabledWalletBunner", "true");
+
+      return false;
+    }
+
+    // const isSettingBunnerClosed = localStorage.getItem("settingBunner");
+
+    // if (isSettingBunnerClosed) {
+    //   return false;
+    // }
 
     return true;
   }, [isBunnerClosed, accountInfo]);
