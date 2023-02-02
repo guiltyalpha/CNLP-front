@@ -8,6 +8,10 @@ import { authService } from "@api";
 import { LoggerService } from "@services";
 
 import st from "./code-step.module.css";
+import { amplitude } from "@analytics";
+import { useContextSelector } from "use-context-selector";
+import { AppContext } from "@context";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   userPhoneNumber: number | null;
@@ -30,6 +34,13 @@ export const AuthCodeStep = ({
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const location = useLocation();
+
   const sendCode = async () => {
     if (!twoFaToken) {
       return;
@@ -41,6 +52,14 @@ export const AuthCodeStep = ({
       await authService.post2faEntryCode({ twoFactorAuthToken: twoFaToken });
 
       setCurrentStep("confirm");
+
+      amplitude.captureEvent({
+        eventType: "login_complete",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);

@@ -10,6 +10,8 @@ import { AppContext } from "@context";
 import { LoggerService } from "@services";
 
 import st from "./available-referral-income.module.css";
+import { amplitude } from "@analytics";
+import { useLocation } from "react-router-dom";
 
 export const AvailableReferralIncome = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -22,6 +24,12 @@ export const AvailableReferralIncome = () => {
     AppContext,
     state => state.setAccountInfo,
   );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const location = useLocation();
 
   const availableToClaim: number = useMemo(() => {
     if (accountInfo?.referralInfo?.availableReferralIncome.availableToClaim) {
@@ -66,6 +74,14 @@ export const AvailableReferralIncome = () => {
             ...accountInfo.referralInfo.availableReferralIncome,
             ...data.availableReferralIncome,
           },
+        },
+      });
+
+      amplitude.captureEvent({
+        eventType: "account_claim_tap",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
         },
       });
     } catch (error: any) {

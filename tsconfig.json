@@ -4,11 +4,7 @@
     "inlineSources": true,
     "sourceRoot": "/",
     "target": "es5",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -42,12 +38,11 @@
       "@context/*": ["src/context/*"],
       "@hooks": ["src/hooks"],
       "@hooks/*": ["src/hooks/*"],
-      "@locales/*": ["src/locales/*"]
+      "@locales/*": ["src/locales/*"],
+      "@analytics": ["src/analytics"]
     },
     "jsx": "react-jsx"
   },
-  "include": [
-    "src"
-  ],
+  "include": ["src"],
   "exclude": ["node_modules"]
 }

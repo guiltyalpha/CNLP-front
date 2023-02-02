@@ -19,11 +19,11 @@ import { HelperService, LoggerService } from "@services";
 import { SignUpStep } from "./components/sign-up-step";
 
 import st from "./sign-up.module.css";
+import { amplitude } from "@analytics";
 
 const SignUp = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
-  const navigate = useNavigate();
 
   const [isReqError, setIsReqError] = useState<boolean>(false);
   const [currentStep, setCurrentStep] = useState<
@@ -32,6 +32,7 @@ const SignUp = () => {
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
+  const [authType, setAuthType] = useState<TSocialAuthType>("twitter");
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -63,6 +64,16 @@ const SignUp = () => {
   );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
+    setAuthType(type);
+    amplitude.captureEvent({
+      eventType: "signup_screen_tap",
+      eventOptions: {
+        signup_source: type,
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
     if (
       !setAccountInfo ||
       !setIsSocialAuthLoaded ||
@@ -154,6 +165,14 @@ const SignUp = () => {
   };
 
   useEffect(() => {
+    amplitude.captureEvent({
+      eventType: "signup_screen_view",
+      eventOptions: {
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
     return () => {
       componentMounted.current = false;
 
@@ -180,7 +199,9 @@ const SignUp = () => {
       <Box className={classnames(st.container)} mt={5} mb={5}>
         {currentStep === "sign-up" && <SignUpStep handleAuth={handleAuth} />}
 
-        {currentStep === "referral-code" && <ReferralCodeStep />}
+        {currentStep === "referral-code" && (
+          <ReferralCodeStep authType={authType} />
+        )}
 
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep

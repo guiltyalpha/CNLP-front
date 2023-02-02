@@ -54,6 +54,7 @@ import {
 } from "@components";
 
 import { bunnerDayEnd } from "@models";
+import { amplitude } from "@analytics";
 
 import st from "./app.module.css";
 
@@ -160,6 +161,15 @@ export const App = () => {
           if (isSubscribed && sendAnalyticsData) {
             const userId = await OneSignal.getUserId();
 
+            amplitude.captureEvent({
+              eventType: "Push Notification Subs",
+              eventOptions: {
+                push_notification_id: userId || "",
+                previous_page: prevLocation?.current || null,
+                current_page: location.pathname,
+              },
+            });
+
             sendAnalyticsData({
               ...userData,
               type: "Push Notification Subs",
@@ -217,6 +227,14 @@ export const App = () => {
     if (isWalletPopupOpen?.status && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
+
       sendAnalyticsData({
         ...userData,
         type: "Wallet Connect click - Init",
@@ -237,6 +255,14 @@ export const App = () => {
 
     if (isConnected && connector && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       sendAnalyticsData({
         ...userData,
@@ -259,6 +285,14 @@ export const App = () => {
     if (isError && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
+      amplitude.captureEvent({
+        eventType: "Wallet Connect - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
+
       sendAnalyticsData({
         ...userData,
         type: "Wallet Connect - done",
@@ -279,6 +313,14 @@ export const App = () => {
 
     if (isWalletConnected && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Verify - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       sendAnalyticsData({
         ...userData,

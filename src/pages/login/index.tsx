@@ -19,6 +19,7 @@ import { accountService, authService } from "@api";
 import { InitStep } from "./components/init-step";
 
 import st from "./login.module.css";
+import { amplitude } from "@analytics";
 
 const Login = () => {
   const componentMounted = useRef(true);
@@ -31,6 +32,7 @@ const Login = () => {
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
+  const [authType, setAuthType] = useState<TSocialAuthType>("twitter");
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -54,6 +56,16 @@ const Login = () => {
   );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
+    setAuthType(type);
+    amplitude.captureEvent({
+      eventType: "login_screen_tap",
+      eventOptions: {
+        login_source: type,
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
     if (!setAccountInfo || !setIsSocialAuthLoaded) {
       return;
     }
@@ -86,6 +98,14 @@ const Login = () => {
         setAccountInfo({
           connected: true,
           ...userInfo,
+        });
+
+        amplitude.captureEvent({
+          eventType: "login_complete",
+          eventOptions: {
+            previous_page: prevLocation?.current || null,
+            current_page: location.pathname,
+          },
         });
 
         return;
@@ -134,6 +154,14 @@ const Login = () => {
   };
 
   useEffect(() => {
+    amplitude.captureEvent({
+      eventType: "login_screen_view",
+      eventOptions: {
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
     return () => {
       componentMounted.current = false;
 
@@ -162,7 +190,9 @@ const Login = () => {
           <InitStep handleAuth={handleAuth} />
         )}
 
-        {currentStep === "referral-code" && <ReferralCodeStep />}
+        {currentStep === "referral-code" && (
+          <ReferralCodeStep authType={authType} />
+        )}
 
         {!isReqError && currentStep === "code" && (
           <AuthCodeStep

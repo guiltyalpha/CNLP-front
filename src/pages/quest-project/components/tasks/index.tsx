@@ -22,6 +22,8 @@ import { Scoreboard } from "../scoreboard";
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
+import { amplitude } from "@analytics";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   projectData: ILoyaltyProject | null;
@@ -48,6 +50,13 @@ export const Tasks = ({
     AppContext,
     state => state.accountInfo,
   );
+
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const location = useLocation();
 
   const tasks = useMemo(() => {
     if (activeFilter === "All tasks") {
@@ -257,13 +266,46 @@ export const Tasks = ({
     ];
   }, [tasksList]);
 
+  const setFilterType = (type: string) => {
+    () => {
+      setActiveFilter(type);
+      amplitude.captureEvent({
+        eventType: "quest_tasks_filter_tap",
+        eventOptions: {
+          filter_type: type,
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
+    };
+  };
+
   return (
     <Box component="section">
       <Box component="section" mb={3}>
         <Tabs
           activeTab={activeTab}
           tabs={tabs}
-          changeFn={tab => setActiveTab(tab)}
+          changeFn={tab => {
+            setActiveTab(tab);
+            if (tab === "Tasks") {
+              amplitude.captureEvent({
+                eventType: "quest_tasks_bar_tap",
+                eventOptions: {
+                  previous_page: prevLocation?.current || null,
+                  current_page: location.pathname,
+                },
+              });
+            } else if (tab === "Scoreboard") {
+              amplitude.captureEvent({
+                eventType: "quest_scoreboard_tap",
+                eventOptions: {
+                  previous_page: prevLocation?.current || null,
+                  current_page: location.pathname,
+                },
+              });
+            }
+          }}
         />
       </Box>
 
@@ -296,7 +338,7 @@ export const Tasks = ({
                             },
                             "c-font-16-20",
                           )}
-                          onClick={() => setActiveFilter("All tasks")}
+                          onClick={() => setFilterType("All tasks")}
                         >
                           <Trans>All tasks</Trans>
                         </button>
@@ -317,7 +359,7 @@ export const Tasks = ({
                                 },
                                 "c-font-16-20",
                               )}
-                              onClick={() => setActiveFilter(type)}
+                              onClick={() => setFilterType(type)}
                             >
                               {type}
                             </button>

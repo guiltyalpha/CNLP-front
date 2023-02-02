@@ -24,6 +24,7 @@ import { Applications } from "./components/applications";
 import { Allocations } from "./components/allocations";
 
 import st from "./dashboard.module.css";
+import { amplitude } from "@analytics";
 
 const chainFilterStatuses: IStatusAllocation[] = [
   {
@@ -256,6 +257,14 @@ const Dashboard = () => {
 
     if (isMobile) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       sendAnalyticsData({
         ...userData,

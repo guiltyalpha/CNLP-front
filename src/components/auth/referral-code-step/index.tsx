@@ -1,5 +1,5 @@
 import { useMemo, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
@@ -12,12 +12,18 @@ import { accountService } from "@api";
 import { AppContext } from "@context";
 
 import st from "./referral-code-step.module.css";
+import { TSocialAuthType } from "@models";
+import { amplitude } from "@analytics";
 
 interface FormFields {
   referralCode: string;
 }
 
-export const ReferralCodeStep = () => {
+interface Props {
+  authType: TSocialAuthType;
+}
+
+export const ReferralCodeStep = ({ authType }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
   const accountInfo = useContextSelector(
@@ -48,6 +54,12 @@ export const ReferralCodeStep = () => {
     AppContext,
     state => state.setIsReferralPopupResultOpen,
   );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const location = useLocation();
 
   const initialValues: FormFields = {
     referralCode: "",
@@ -105,6 +117,16 @@ export const ReferralCodeStep = () => {
     if (values.referralCode === "") {
       const { data: userInfo } = await accountService.getAccountUserInfo();
 
+      amplitude.captureEvent({
+        eventType: "signup_complete",
+        eventOptions: {
+          signup_source: authType,
+          signup_with_referral: false,
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
+
       setAccountInfo({
         connected: true,
         ...userInfo,
@@ -128,6 +150,15 @@ export const ReferralCodeStep = () => {
       setIsReferralPopupResultOpen({
         open: true,
         type: "success",
+      });
+      amplitude.captureEvent({
+        eventType: "signup_complete",
+        eventOptions: {
+          signup_source: authType,
+          signup_with_referral: true,
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
       });
       formik.resetForm();
     } catch (error: any) {
@@ -178,6 +209,15 @@ export const ReferralCodeStep = () => {
       setIsReferralPopupResultOpen({
         open: true,
         type: "success",
+      });
+      amplitude.captureEvent({
+        eventType: "signup_complete",
+        eventOptions: {
+          signup_source: authType,
+          signup_with_referral: true,
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
       });
     } catch (error: any) {
       const { response } = error;

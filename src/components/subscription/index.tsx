@@ -10,6 +10,7 @@ import { Icon } from "@components";
 import { ApiService } from "@api";
 
 import st from "./subscription.module.css";
+import { amplitude } from "@analytics";
 
 export const Subscription = () => {
   const [email, setEmail] = useState("");
@@ -56,6 +57,14 @@ export const Subscription = () => {
 
         if (sendAnalyticsData && userData) {
           const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+          amplitude.captureEvent({
+            eventType: "Email Subscription",
+            eventOptions: {
+              previous_page: prevLocation?.current || null,
+              current_page: location.pathname,
+            },
+          });
 
           sendAnalyticsData({
             ...userData,

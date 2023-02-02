@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import classnames from "classnames";
@@ -7,8 +8,29 @@ import { Blocks } from "./components/blocks";
 import { StickyBar } from "./components/sticky-bar";
 
 import st from "./referral.module.css";
+import { amplitude } from "@analytics";
+import { useContextSelector } from "use-context-selector";
+import { AppContext } from "@context";
+import { useLocation } from "react-router-dom";
 
 const Referral = () => {
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+
+  const location = useLocation();
+
+  useEffect(() => {
+    amplitude.captureEvent({
+      eventType: "referral_screen_view",
+      eventOptions: {
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+  }, []);
+
   return (
     <div className="background-other">
       <Helmet>

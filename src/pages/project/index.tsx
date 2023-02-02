@@ -20,6 +20,7 @@ import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 
 import st from "./projects.module.css";
+import { amplitude } from "@analytics";
 
 const Project = () => {
   const componentMounted = useRef(true);
@@ -592,6 +593,14 @@ const Project = () => {
 
     if (isMobile) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       sendAnalyticsData({
         ...userData,

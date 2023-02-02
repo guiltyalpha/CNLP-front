@@ -12,6 +12,7 @@ import { HelperService, LoggerService, pageName } from "@services";
 import { accountService } from "@api";
 
 import st from "./wallet-button.module.css";
+import { amplitude } from "@analytics";
 
 export const WalletButton = () => {
   const { disconnectAsync } = useDisconnect();
@@ -92,6 +93,14 @@ export const WalletButton = () => {
 
     if (isMobile) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || null,
+          current_page: location.pathname,
+        },
+      });
 
       sendAnalyticsData({
         ...userData,

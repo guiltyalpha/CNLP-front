@@ -1,6 +1,8 @@
+import { amplitude } from "@analytics";
 import { Icon } from "@components/UI";
 import { AppContext } from "@context";
 import { useMemo } from "react";
+import { useLocation } from "react-router-dom";
 import {
   FacebookShareButton,
   TelegramShareButton,
@@ -15,6 +17,12 @@ export const ShareViaSocials = () => {
     state => state.accountInfo,
   );
 
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const location = useLocation();
+
   const referralCode: string | null = useMemo(() => {
     if (accountInfo?.referralInfo?.code) {
       return accountInfo?.referralInfo?.code;
@@ -27,6 +35,16 @@ export const ShareViaSocials = () => {
     return `${window.location.origin}/referral-invite?code=${referralCode}`;
   }, [referralCode]);
 
+  const trackShareEvent = (source: string) =>
+    amplitude.captureEvent({
+      eventType: "referral_share_tap",
+      eventOptions: {
+        referral_share_source: source,
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
   return (
     <>
       <h3 className={st.header}>Share via social</h3>
@@ -36,6 +54,7 @@ export const ShareViaSocials = () => {
           <TwitterShareButton
             className={st.link}
             url={referralLink}
+            onClick={() => trackShareEvent("twitter")}
             title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!\n\n`}
           >
             <Icon size="24" name="twitter" className={st.icon} />
@@ -46,6 +65,7 @@ export const ShareViaSocials = () => {
           <FacebookShareButton
             className={st.link}
             url={referralLink}
+            onClick={() => trackShareEvent("facebook")}
             title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!`}
           >
             <Icon size="24" name="facebook" className={st.icon} />
@@ -56,6 +76,7 @@ export const ShareViaSocials = () => {
           <TelegramShareButton
             className={st.link}
             url={referralLink}
+            onClick={() => trackShareEvent("telegram")}
             title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!`}
           >
             <Icon size="24" name="telegram" className={st.icon} />

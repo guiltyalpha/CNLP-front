@@ -7,7 +7,12 @@ import { Trans } from "@lingui/macro";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  ITaskTrackingData,
+} from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -21,6 +26,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 const icons = {
@@ -47,6 +53,7 @@ export const SocialTaskTwitterVisitLink = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -202,6 +209,12 @@ export const SocialTaskTwitterVisitLink = ({
 
         setActiveStatus(3);
         setIsDone(true);
+
+        trackIsDone({
+          taskName: data.title,
+          taskPoints: data.points,
+          questPointsSum: localPoints.earned,
+        });
 
         return;
       }

@@ -14,6 +14,7 @@ import { Settings } from "./components/settings";
 import { Banner } from "./components/bunner";
 
 import st from "./account.module.css";
+import { amplitude } from "@analytics";
 
 const Account = () => {
   const componentMounted = useRef(true);
@@ -79,6 +80,14 @@ const Account = () => {
   }, [isBunnerClosed, accountInfo]);
 
   useEffect(() => {
+    amplitude.captureEvent({
+      eventType: "account_screen_view",
+      eventOptions: {
+        previous_page: prevLocation?.current || null,
+        current_page: location.pathname,
+      },
+    });
+
     return () => {
       componentMounted.current = false;
 
