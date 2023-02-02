@@ -101,7 +101,7 @@ export const AlphaguiltyIncome = () => {
 
         return (
           <p className="table-content">
-            {HelperService.addNumberSeparator(tokens)}AQ
+            {HelperService.addNumberSeparator(tokens)} AQ
           </p>
         );
       },
