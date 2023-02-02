@@ -2789,6 +2789,24 @@ export const Icons = () => {
               </linearGradient>
             </defs>
           </symbol>
+
+          <symbol id="quest-check-mark" viewBox="0 0 20 20" fill="none">
+            <circle
+              cx="9.9999"
+              cy="9.9999"
+              r="8.9999"
+              fill="#87F696"
+              stroke="#151B1B"
+              strokeWidth="2"
+            />
+            <path
+              d="M6.66699 10.6676L8.99899 12.6637L13.3323 7.99707"
+              stroke="#1D3720"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </symbol>
         </defs>
       </svg>
     </div>

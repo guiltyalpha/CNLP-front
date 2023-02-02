@@ -1,0 +1,13 @@
+.item {
+  width: 100%;
+  height: 68px;
+  padding: 14px 0;
+  max-width: 99px;
+  color: var(--color-gr2);
+  background: rgb(13 24 15 / 50%);
+  border-radius: 4px;
+}
+
+.label {
+  color: var(--color-gr2);
+}
