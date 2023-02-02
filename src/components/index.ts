@@ -8,6 +8,7 @@ export { LanguagesSelector } from "./languages-selector";
 export { AuthConfirmStep } from "./auth/confirm-step";
 export { ShareViaSocials } from "./share-via-socials";
 export { LimitMessage } from "./auth/limit-message";
+export { QuestLabelItem } from "./quest-label-item";
 export { AccountSidebar } from "./account-sidebar";
 export { InviteRefForm } from "./invite-ref-form";
 export { FilterWrapped } from "./filter-wrapped";

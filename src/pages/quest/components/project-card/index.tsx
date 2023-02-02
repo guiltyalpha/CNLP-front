@@ -8,7 +8,7 @@ import { Score, TimeStatus } from "@components";
 import { ILoyaltyProject } from "@models";
 
 import st from "./project-card.module.css";
-import { QuestLabelItem } from "@components/quest-label-item";
+import { QuestLabelItem } from "@components";
 import { CircleImage } from "@components/UI/circle-image";
 
 type Props = {

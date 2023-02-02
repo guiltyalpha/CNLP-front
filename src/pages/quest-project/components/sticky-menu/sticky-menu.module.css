@@ -1,7 +1,7 @@
 .wrapper {
   position: relative;
   width: 100%;
-  margin-top: 86px;
+  margin-top: 38px;
   display: flex;
   flex-direction: column;
   background-color: #101313;
@@ -37,4 +37,9 @@
 .button {
   width: 100%;
   padding: 12px;
+}
+
+.info {
+  display: flex;
+  gap: 8px;
 }

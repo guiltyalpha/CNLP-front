@@ -4,7 +4,7 @@ import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
 import { ILoyaltyProject, ILoyaltyTaskPoints, IPrize } from "@models";
-import { Tooltip, Button } from "@components";
+import { Tooltip, Button, QuestLabelItem } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
 
@@ -86,6 +86,13 @@ export const StickyMenu: FC<Props> = ({ projectData, localPoints }: Props) => {
                   ?
                 </Box>
               </Tooltip>
+            </Box>
+
+            <Box className={st.info} mb={3}>
+              <QuestLabelItem label={"112"} subLabel={"USDT"} />
+              <QuestLabelItem label={"78"} subLabel={"NFT"} />
+              <QuestLabelItem label={"40"} subLabel={"AQ"} />
+              <QuestLabelItem label={"WL"} />
             </Box>
 
             <Box mb={3}>

@@ -90,6 +90,11 @@
   color: var(--color-r2);
 }
 
+/* #101313 */
+.c-font-color-11 {
+  color: var(--color-b0);
+}
+
 /* #565959 */
 .c-font-grad {
   background: -webkit-linear-gradient(
