@@ -4,7 +4,8 @@ import { Trans } from "@lingui/macro";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 
-// import { Button } from "@components";
+import { Button } from "@components";
+import { ELinks } from "@models";
 import { AppContext } from "@context";
 
 import st from "./how-get-profit.module.css";
@@ -39,23 +40,22 @@ export const HowGetProfit = () => {
       )}
 
       <Box className={st.content}>
-        {/* <Box className="c-font-12-16 c-font-color" mb={2}> */}
-        <Box className="c-font-12-16 c-font-color">
+        <Box className="c-font-12-16 c-font-color" mb={2}>
           <Trans>
             Get up 25% of friends profits by building referral empire
           </Trans>
         </Box>
 
-        {/* <Button
+        <Button
           className={st.button}
           style="task"
           size="task"
           type="button"
-          href="/login"
-          target="_self"
+          href={ELinks.faq}
+          target="_blank"
         >
           <Trans>Learn How</Trans>
-        </Button> */}
+        </Button>
       </Box>
     </div>
   );
