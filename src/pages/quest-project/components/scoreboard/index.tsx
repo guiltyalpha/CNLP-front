@@ -1,6 +1,4 @@
-import { useState, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
@@ -30,19 +28,32 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
   const columns: ITableColumn<IScore>[] = [
     {
       header: "Place",
-      render: ({ place }: IScore) => (
-        <div className={st.place}>
-          {place < 4 && (
-            <Icon
-              className={classnames("table-content", st.decor)}
-              name={`place-${place}`}
-              size="24"
-            />
-          )}
+      render: ({ place, wallet }: IScore) => {
+        const isUser = accountInfo?.username
+          ? accountInfo?.username === wallet
+          : false;
 
-          <p className="table-content">{place}</p>
-        </div>
-      ),
+        return (
+          <div className={st.place}>
+            {place < 4 && (
+              <Icon
+                className={classnames("table-content", st.decor)}
+                name={`place-${place}`}
+                size="20"
+              />
+            )}
+
+            <p
+              className={classnames("table-content", {
+                "c-font-color-3": isUser,
+                "c-font-color-10": place < 4,
+              })}
+            >
+              {place}
+            </p>
+          </div>
+        );
+      },
       width: "33%",
       align: "center",
     },
@@ -57,7 +68,13 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
           <>
             {isUser && <div className="decor" />}
 
-            <p className="table-content">{wallet}</p>
+            <p
+              className={classnames("table-content", {
+                "c-font-color-3": isUser,
+              })}
+            >
+              {wallet}
+            </p>
           </>
         );
       },
@@ -66,11 +83,18 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
     },
     {
       header: "Points",
-      render: ({ earnedPoints }: IScore) => {
+      render: ({ earnedPoints, wallet }: IScore) => {
         const number = earnedPoints.toFixed(2);
+        const isUser = accountInfo?.username
+          ? accountInfo?.username === wallet
+          : false;
 
         return (
-          <p className="table-content">
+          <p
+            className={classnames("table-content", {
+              "c-font-color-3": isUser,
+            })}
+          >
             {HelperService.addNumberSeparator(number)}
           </p>
         );
@@ -97,7 +121,8 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
                 loaded={true}
                 type="secondary"
                 emptyTitle="You haven't participated in any projects"
-                maxHeight={509}
+                maxHeight={400}
+                stickyFirstPlace={true}
               />
             </section>
           ) : (
