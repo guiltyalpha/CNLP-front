@@ -1,13 +1,12 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
-import { ReferralRanksRule } from "@models";
-import { CountDown, InviteReferralButton } from "@components";
+import { ReferralRanksRule, ELinks } from "@models";
+import { CountDown, InviteReferralButton, Button } from "@components";
 
 import { Profit } from "./components/profit";
 
@@ -88,9 +87,15 @@ export const CurrentReferralRank = () => {
       <Box component="header" className={st.header}>
         <p className="c-font-14-20 c-font-color">Current Referral Rank</p>
 
-        {/* <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+        <Button
+          className={st.link}
+          href={ELinks.faq}
+          type="button"
+          style="link"
+          target="_blank"
+        >
           FAQ
-        </Link> */}
+        </Button>
       </Box>
 
       <Box className={st["pre-head"]} mb={2}>

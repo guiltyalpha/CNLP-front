@@ -1,10 +1,10 @@
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 import classnames from "classnames";
-// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 
 import { Icon, Button, InviteRefForm, ShareViaSocials } from "@components";
+import { ELinks } from "@models";
 import { AppContext } from "@context";
 
 import st from "./sticky-bar.module.css";
@@ -51,20 +51,26 @@ export const StickyBar = () => {
             </Trans>
           </Box>
 
-          {/* <Link
-            to="/sign-up"
-            className={classnames(st.link, "c-font-14-20 c-font-color-3")}
+          <Button
+            className={st.link}
+            style="link"
+            size="task"
+            type="button"
+            href={ELinks.faq}
+            target="_blank"
           >
-            <Box component="span" mr={0.5}>
-              <Trans>Learn How</Trans>
-            </Box>
+            <>
+              <Box component="span" mr={0.5}>
+                <Trans>Learn How</Trans>
+              </Box>
 
-            <Icon
-              style={{ transform: "rotate(90deg)" }}
-              size="14"
-              name="arrow-straight"
-            />
-          </Link> */}
+              <Icon
+                style={{ transform: "rotate(90deg)" }}
+                size="14"
+                name="arrow-straight"
+              />
+            </>
+          </Button>
         </Box>
 
         {accountInfo?.connected && (
