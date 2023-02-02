@@ -19,7 +19,7 @@ export const Progress = ({ users, score, progress, label }: Props) => {
           {label} - {users} <Trans>users</Trans>
         </p>
 
-        <p className="c-font-12-16 c-font-color-3">{score}AQ</p>
+        <p className="c-font-12-16 c-font-color-3">{score} AQ</p>
       </div>
 
       <div className={st.cont}>
