@@ -23,15 +23,8 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
     return data.points.earned;
   }, [data]);
 
-    console.log(changeStatus)
-    console.log(data)
-
   return (
     <Link to={`/quest/${data.linkTitle}`} className={st.wrapper}>
-          {/*<div className={st.image}>*/}
-          {/*    <Image src={data.previewImage} alt={data.projectName} size="55" />*/}
-          {/*</div>*/}
-
           <div className={st.content}>
               <div>
                   <Box className={st.head} mb={0.5}>
@@ -52,7 +45,6 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
                       {
                           data.previewImage && <CircleImage src={data.previewImage} alt={data.projectName}/>
                       }
-                      {/*shortDescription*/}
                       <Box ml={1.5}>
                           {data.linkTitle && (
                               <Box
@@ -83,7 +75,7 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
 
 
               <div>
-                  <p className={'c-font-14-20 color-w1'}>
+                  <p className={'c-font-14-20 c-font-color-8'}>
                       Total campaign prize-pool
                   </p>
 
@@ -93,27 +85,6 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
                       <QuestLabelItem label={'978'} subLabel={'BTC'}/>
                   </Box>
               </div>
-
-
-              {/*{data.taskTypes.length > 0 && (*/}
-              {/*    <Box mb={2}>*/}
-              {/*        /!*<LabelsGroup labels={data.taskTypes} type="slice" />*!/*/}
-              {/*    </Box>*/}
-              {/*)}*/}
-
-
-              {/*<Box className={st["info-item"]}>*/}
-              {/*    <p className="c-font-14-18 c-font-color-2">*/}
-              {/*        <Trans>Earned Points:</Trans>*/}
-              {/*    </p>*/}
-
-              {/*    <div className={st["info-decor"]} />*/}
-
-              {/*    <p className="c-font-28-34 c-font-color c-fw-500 c-nowrap c-text-right">*/}
-              {/*        {HelperService.addNumberSeparator(earnedTokens)}*/}
-              {/*    </p>*/}
-              {/*</Box>*/}
-
           </div>
     </Link>
   );
