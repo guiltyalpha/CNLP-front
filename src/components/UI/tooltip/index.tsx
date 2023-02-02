@@ -1,9 +1,13 @@
 import React from "react";
 import { styled } from "@mui/material/styles";
-import { default as CTooltip, TooltipProps, tooltipClasses } from "@mui/material/Tooltip";
+import {
+  default as CTooltip,
+  TooltipProps,
+  tooltipClasses,
+} from "@mui/material/Tooltip";
 
 const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
-  <CTooltip { ...props } arrow={ props.arrow } classes={ { popper: className } } />
+  <CTooltip {...props} arrow={props.arrow} classes={{ popper: className }} />
 ))(() => ({
   [`& .${tooltipClasses.arrow}`]: {
     position: "relative",
@@ -14,7 +18,7 @@ const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
       top: "0px",
       left: "1px",
       margin: "auto",
-      content: "\"\"",
+      content: '""',
       border: "6px solid transparent",
       borderTop: "6px solid var(--tooltip-background-color)",
     },
@@ -30,7 +34,7 @@ const StyledTooltip = styled(({ className, ...props }: TooltipProps) => (
 }));
 
 type Props = {
-  value: string
+  value: string;
   placement?:
     | "bottom-end"
     | "bottom-start"
@@ -44,11 +48,11 @@ type Props = {
     | "top-end"
     | "top-start"
     | "top";
-  arrow?: boolean
-  className?: string
-  children: React.ReactElement<any, any>
-  followCursor?: boolean
-}
+  arrow?: boolean;
+  className?: string;
+  children: React.ReactElement<any, any>;
+  followCursor?: boolean;
+};
 
 export const Tooltip = ({
   value,
@@ -56,17 +60,17 @@ export const Tooltip = ({
   arrow,
   className,
   children,
-  followCursor
+  followCursor,
 }: Props) => {
   return (
     <StyledTooltip
-      className={ className }
-      title={ value }
-      arrow={ arrow }
-      placement={ placement }
-      followCursor={ followCursor }
+      className={className}
+      title={value}
+      arrow={arrow}
+      placement={placement}
+      followCursor={followCursor}
     >
-      { children }
+      {children}
     </StyledTooltip>
   );
 };

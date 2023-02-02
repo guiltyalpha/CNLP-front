@@ -1,14 +1,19 @@
 import { ReactNode } from "react";
 
 export interface ITableColumn<T> {
-  hash?: string
-  header: string
-  render: React.ComponentType<T> | ((props: T & {
-    children?: ReactNode;
-  }, context?: any) => string | number)
-  hideHeader?: boolean
-  align?: "flex-start" | "center" | "flex-end"
-  width: string
+  hash?: string;
+  header: string;
+  render:
+    | React.ComponentType<T>
+    | ((
+        props: T & {
+          children?: ReactNode;
+        },
+        context?: any,
+      ) => string | number);
+  hideHeader?: boolean;
+  align?: "flex-start" | "center" | "flex-end";
+  width: string;
 }
 
 export const TableTypesHead: any = (type: string, mobile: number) => {
@@ -29,7 +34,7 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
         display: "flex",
         alignItems: "flex-start",
         listStyle: "none",
-        gap: "26px"
+        gap: "26px",
       },
 
       ".table-header-item": {
@@ -37,9 +42,9 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
         display: "flex",
       },
 
-      [`@media (min-width: ${ mobile }px)`]: {
+      [`@media (min-width: ${mobile}px)`]: {
         display: "block",
-      }
+      },
     },
     secondary: {
       color: "rgba(255, 255, 255, 0.41)",
@@ -67,7 +72,7 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
         textAlign: "center",
       },
 
-      [`@media (min-width: ${ mobile }px)`]: {
+      [`@media (min-width: ${mobile}px)`]: {
         display: "block",
       },
 
@@ -77,8 +82,36 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
         borderLeft: "1px solid rgba(39, 42, 42, 1)",
         borderTopRightRadius: "12px",
         borderTopLeftRadius: "12px",
-      }
-    }
+      },
+    },
+    third: {
+      color: "rgba(255, 255, 255, 0.3)",
+      fontFamily: "var(--font-family-1)",
+      fontSize: "10px",
+      lineHeight: "12px",
+      fontWeight: 400,
+      display: "none",
+      borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+
+      ".table-header-list": {
+        margin: 0,
+        padding: 0,
+        display: "flex",
+        alignItems: "flex-start",
+        listStyle: "none",
+      },
+
+      ".table-header-item": {
+        padding: "10px 5px",
+        display: "flex",
+        justifyContent: "center",
+        textAlign: "center",
+      },
+
+      [`@media (min-width: ${mobile}px)`]: {
+        display: "block",
+      },
+    },
   };
 
   return (types as any)[type];
@@ -110,7 +143,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
           bottom: 0,
           left: "20px",
           right: "20px",
-          content: "\"\"",
+          content: '""',
           borderBottom: "1px solid var(--table-border-color)",
         },
 
@@ -120,12 +153,12 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
             top: 0,
             left: "20px",
             right: "20px",
-            content: "\"\"",
+            content: '""',
             borderBottom: "1px solid var(--table-border-color)",
           },
         },
 
-        "&:not([disabled=\"true\"])": {
+        '&:not([disabled="true"])': {
           cursor: "pointer",
         },
 
@@ -145,7 +178,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
           bottom: 0,
           left: "20px",
           right: "20px",
-          content: "\"\"",
+          content: '""',
           borderBottom: "1px solid var(--table-border-color)",
         },
 
@@ -155,7 +188,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
             top: 0,
             left: "20px",
             right: "20px",
-            content: "\"\"",
+            content: '""',
             borderBottom: "1px solid var(--table-border-color)",
           },
         },
@@ -173,7 +206,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       ".table-body-item-content-list-item": {
         padding: "0",
         display: "flex",
-        justifyContent: "space-between"
+        justifyContent: "space-between",
       },
 
       ".table-empty": {
@@ -182,14 +215,14 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         textAlign: "center",
       },
 
-      [`@media (max-width: ${ mobile - 1 }px)`]: {
+      [`@media (max-width: ${mobile - 1}px)`]: {
         ".table-body-item-content-list-item": {
           width: "auto !important",
           justifyContent: "space-between !important",
         },
       },
 
-      [`@media (min-width: ${ mobile }px)`]: {
+      [`@media (min-width: ${mobile}px)`]: {
         ".table-body-item-content-list": {
           flexDirection: "row",
           gap: "26px",
@@ -198,9 +231,9 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         ".table-body-item-content-list-item": {
           ".table-body-item-content-list-item-head": {
             display: "none",
-          }
+          },
         },
-      }
+      },
     },
     secondary: {
       color: "var(--table-body-text-color)",
@@ -257,7 +290,8 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         right: 0,
         bottom: 0,
         left: 0,
-        background: "radial-gradient(98.68% 23568.18% at 98.68% 100%, #101313 0%, #183733 42.46%, #211F30 80.57%, #101313 100%)",
+        background:
+          "radial-gradient(98.68% 23568.18% at 98.68% 100%, #101313 0%, #183733 42.46%, #211F30 80.57%, #101313 100%)",
         zIndex: 1,
       },
 
@@ -267,14 +301,14 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         textAlign: "center",
       },
 
-      [`@media (max-width: ${ mobile - 1 }px)`]: {
+      [`@media (max-width: ${mobile - 1}px)`]: {
         ".table-body-item-content-list-item": {
           width: "auto !important",
           justifyContent: "space-between !important",
         },
       },
 
-      [`@media (min-width: ${ mobile }px)`]: {
+      [`@media (min-width: ${mobile}px)`]: {
         ".table-body-item-content-list": {
           flexDirection: "row",
         },
@@ -282,7 +316,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         ".table-body-item-content-list-item": {
           ".table-body-item-content-list-item-head": {
             display: "none",
-          }
+          },
         },
       },
 
@@ -296,11 +330,81 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
 
         ".table-body-item": {
           "&:last-of-type": {
-            borderBottom: "none"
+            borderBottom: "none",
           },
         },
-      }
-    }
+      },
+    },
+    third: {
+      color: "var(--table-body-text-color)",
+      fontFamily: "var(--font-family-1)",
+      fontSize: "10px",
+      lineHeight: "12px",
+      fontWeight: 400,
+
+      ".table-body-list": {
+        margin: 0,
+        padding: 0,
+        listStyle: "none",
+      },
+
+      ".table-body-item": {
+        position: "relative",
+        borderBottom: "1px solid rgba(255, 255, 255, 0.1)",
+        transition: "background-color .3s",
+      },
+
+      ".table-body-empty": {
+        position: "relative",
+        transition: "background-color .3s",
+      },
+
+      ".table-body-item-content-list": {
+        position: "relative",
+        margin: 0,
+        padding: 0,
+        display: "flex",
+        flexDirection: "column",
+        listStyle: "none",
+      },
+
+      ".table-body-item-content-list-item": {
+        padding: "10px 5px",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+      },
+
+      ".table-body-item-content-list-item .table-content": {
+        position: "relative",
+        zIndex: 2,
+      },
+
+      ".table-empty": {
+        padding: "10px 5px",
+        color: "var(--table-empty-list-text-color)",
+        textAlign: "center",
+      },
+
+      [`@media (max-width: ${mobile - 1}px)`]: {
+        ".table-body-item-content-list-item": {
+          width: "auto !important",
+          justifyContent: "space-between !important",
+        },
+      },
+
+      [`@media (min-width: ${mobile}px)`]: {
+        ".table-body-item-content-list": {
+          flexDirection: "row",
+        },
+
+        ".table-body-item-content-list-item": {
+          ".table-body-item-content-list-item-head": {
+            display: "none",
+          },
+        },
+      },
+    },
   };
 
   return (types as any)[type];

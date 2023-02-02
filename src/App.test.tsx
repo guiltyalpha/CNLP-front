@@ -1,10 +1,9 @@
-import React from "react";
 import { render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { createTheme } from "@mui/material/styles";
 
-import { WagmiProvider, AnalyticsProvider, AppProvider, ApiProvider } from "@context";
+import { WagmiProvider, AnalyticsProvider, AppProvider } from "@context";
 
 import { App } from "./App";
 
@@ -27,24 +26,22 @@ describe("App tests", () => {
   beforeAll(() => {
     const { getComputedStyle } = window;
 
-    window.getComputedStyle = (elt) => getComputedStyle(elt);
+    window.getComputedStyle = elt => getComputedStyle(elt);
   });
 
   test("Is app rendered", async () => {
     render(
-      <ApiProvider>
-        <WagmiProvider>
-          <AppProvider>
-            <AnalyticsProvider>
-              <ThemeProvider theme={ theme }>
-                <BrowserRouter>
-                  <App />
-                </BrowserRouter>
-              </ThemeProvider>
-            </AnalyticsProvider>
-          </AppProvider>
-        </WagmiProvider>
-      </ApiProvider>
+      <WagmiProvider>
+        <AppProvider>
+          <AnalyticsProvider>
+            <ThemeProvider theme={theme}>
+              <BrowserRouter>
+                <App />
+              </BrowserRouter>
+            </ThemeProvider>
+          </AnalyticsProvider>
+        </AppProvider>
+      </WagmiProvider>,
     );
 
     const svgsPresent = await screen.findByTestId("svgs");

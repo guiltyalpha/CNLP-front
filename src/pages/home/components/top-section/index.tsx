@@ -1,4 +1,5 @@
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Box } from "@mui/material";
 
@@ -18,13 +19,15 @@ export const TopSection = () => {
           <Box
             className={classnames(
               st.title,
-              "c-font-32-38 c-sm-font-48-56 c-md-font-60-60 c-fw-500 c-font-color c-text-shadow"
+              "c-font-32-38 c-sm-font-48-56 c-md-font-60-60 c-fw-500 c-font-color c-text-shadow",
             )}
             component="h1"
             mb={{ md: 5 }}
           >
-            <span className="c-font-color-3">Multichain ecosystem</span> for
-            boosting crypto portfolio
+            <Box component="span" className="c-font-color-3">
+              <Trans>Multichain ecosystem</Trans>
+            </Box>
+            <Trans>for boosting crypto portfolio</Trans>
           </Box>
 
           <div className={st.decor}></div>
@@ -32,21 +35,24 @@ export const TopSection = () => {
           <Box
             className={classnames(
               st.text,
-              "c-font-32-38 c-fw-500 c-font-color c-text-shadow"
+              "c-font-32-38 c-fw-500 c-font-color c-text-shadow",
             )}
             mb={{ xs: 1, sm: 2 }}
           >
-            Make crypto alpha way
+            <Trans>Make crypto alpha way</Trans>
           </Box>
 
           <Box
             className={classnames(
               st.text,
-              "c-font-16-22 c-sm-font-20-24 c-font-color c-text-shadow"
+              "c-font-16-22 c-sm-font-20-24 c-font-color c-text-shadow",
             )}
             mb={{ xs: 2, sm: 3 }}
           >
-            No more bots. No more lotteries. Just real allocation and community
+            <Trans>
+              No more bots. No more lotteries. Just real allocation and
+              community
+            </Trans>
           </Box>
 
           <div className={st.buttons}>
@@ -56,7 +62,9 @@ export const TopSection = () => {
               href="/alpha-launcher"
               target="_self"
             >
-              AlphaLauncher
+              <div>
+                <Trans>AlphaLauncher</Trans>
+              </div>
             </Button>
 
             <Button
@@ -65,7 +73,7 @@ export const TopSection = () => {
               href="/quest"
               target="_self"
             >
-              AlphaQuest
+              <div>AlphaQuest</div>
             </Button>
           </div>
         </Box>

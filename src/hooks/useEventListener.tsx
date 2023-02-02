@@ -7,7 +7,7 @@ function useEventListener<K extends keyof WindowEventMap>(
   handler: (event: WindowEventMap[K]) => void,
   element?: undefined,
   options?: boolean | AddEventListenerOptions,
-): void
+): void;
 
 function useEventListener<
   K extends keyof HTMLElementEventMap,
@@ -17,14 +17,14 @@ function useEventListener<
   handler: (event: HTMLElementEventMap[K]) => void,
   element: RefObject<T>,
   options?: boolean | AddEventListenerOptions,
-): void
+): void;
 
 function useEventListener<K extends keyof DocumentEventMap>(
   eventName: K,
   handler: (event: DocumentEventMap[K]) => void,
   element: RefObject<Document>,
   options?: boolean | AddEventListenerOptions,
-): void
+): void;
 
 function useEventListener<
   KW extends keyof WindowEventMap,

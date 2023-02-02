@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { Trans } from "@lingui/macro";
 
 import { IAccordionItem } from "@models";
 import { Accordions } from "@components";
@@ -33,17 +34,16 @@ export const FAQsSection = () => {
   ];
 
   return (
-    <Box
-      className="c-wrap"
-      component="section"
-    >
+    <Box className="c-wrap" component="section">
       <Box
         component="h3"
         className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
-        mb={ 2 }
-      >Frequently asked questions</Box>
+        mb={2}
+      >
+        <Trans>Frequently asked questions</Trans>
+      </Box>
 
-      <Accordions items={ faqs } />
+      <Accordions items={faqs} />
     </Box>
   );
 };

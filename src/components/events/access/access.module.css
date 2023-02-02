@@ -1,7 +1,11 @@
 .access {
   position: relative;
   padding: 30px 20px 0;
-  backdrop-filter: blur(44px);
+  background: radial-gradient(
+    circle,
+    rgb(0 148 255 / 41%) 5%,
+    rgb(255 255 255 / 0%) 50%
+  );
   overflow: hidden;
 }
 
@@ -11,7 +15,7 @@
   font-weight: 500;
   font-size: 32px;
   line-height: 36px;
-  letter-spacing: -.02em;
+  letter-spacing: -0.02em;
   text-align: center;
 }
 
@@ -38,7 +42,7 @@
   font-weight: 500;
   font-size: 20px;
   line-height: 30px;
-  letter-spacing: -.01em;
+  letter-spacing: -0.01em;
   text-align: center;
   z-index: 2;
 }
@@ -59,8 +63,6 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    backdrop-filter: none;
-    background: none;
     overflow: visible;
   }
 

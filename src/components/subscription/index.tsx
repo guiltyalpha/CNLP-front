@@ -2,10 +2,12 @@ import { useState, useRef } from "react";
 import classnames from "classnames";
 import ReCAPTCHA from "react-google-recaptcha";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { AnalyticsContext, AppContext } from "@context";
-import { ApiService, pageName } from "@services";
+import { pageName } from "@services";
 import { Icon } from "@components";
+import { ApiService } from "@api";
 
 import st from "./subscription.module.css";
 
@@ -15,14 +17,23 @@ export const Subscription = () => {
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
 
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
-  const userData = useContextSelector(AnalyticsContext, state => state.userData);
-  const sendAnalyticsData = useContextSelector(AnalyticsContext, state => state.sendAnalyticsData);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
+  );
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
   const handleClick = () => {
-    if(isSuccess) {
+    if (isSuccess) {
       setEmail("");
       setIsSuccess(false);
 
@@ -38,19 +49,20 @@ export const Subscription = () => {
       const token = await (recaptchaRef as any).current.executeAsync();
       (recaptchaRef as any).current.reset();
 
-      if(process.env.REACT_APP_API_HOST) {
+      if (process.env.REACT_APP_API_HOST) {
         const api = new ApiService(process.env.REACT_APP_API_HOST);
 
         await api.post("/email", { email: email, reCaptchaToken: token });
 
-        if(sendAnalyticsData && userData) {
+        if (sendAnalyticsData && userData) {
           const prevLocationValue = prevLocation ? prevLocation.current : null;
 
           sendAnalyticsData({
             ...userData,
             type: "Email Subscription",
             currentPageName: pageName(location.pathname),
-            email: email, previousPage: pageName(prevLocationValue),
+            email: email,
+            previousPage: pageName(prevLocationValue),
           });
         }
 
@@ -70,62 +82,51 @@ export const Subscription = () => {
   };
 
   return (
-    <div className={ st.wrapper }>
-      <div className={ st["input-wrapper"] }>
-        { process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
+    <div className={st.wrapper}>
+      <div className={st["input-wrapper"]}>
+        {process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
           <ReCAPTCHA
             // @ts-ignore
-            ref={ recaptchaRef }
+            ref={recaptchaRef}
             size="invisible"
-            sitekey={ process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC }
+            sitekey={process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC}
           />
         )}
 
         <input
-          className={ classnames({ "c-input-error": isError }, "c-input") }
-          value={ email }
+          className={classnames({ "c-input-error": isError }, "c-input")}
+          value={email}
           placeholder="Email address"
           type="text"
-          onChange={ change }
-          onKeyPress={ (e) => {
+          onChange={change}
+          onKeyPress={e => {
             e.key === "Enter" && submit();
-          } }
+          }}
         />
 
         <button
-          className={ classnames({ [st.loading]: !isLoaded, [st.success]: isSuccess }, st.button) }
-          onClick={ handleClick }
-          disabled={ !isLoaded }
+          className={classnames(
+            { [st.loading]: !isLoaded, [st.success]: isSuccess },
+            st.button,
+          )}
+          onClick={handleClick}
+          disabled={!isLoaded}
         >
-          { isLoaded && !isSuccess && (
-            <Icon
-              name="link-arrow-left"
-              size="20"
-            />
-          ) }
+          {isLoaded && !isSuccess && <Icon name="link-arrow-left" size="20" />}
 
-          { isLoaded && isSuccess && (
-            <Icon
-              name="check-mark"
-              size="20"
-            />
-          ) }
+          {isLoaded && isSuccess && <Icon name="check-mark" size="20" />}
 
-          { !isLoaded && (
-            <Icon
-              className={ classnames("rotating") }
-              name="loading"
-              size="20"
-            />
-          ) }
+          {!isLoaded && (
+            <Icon className={classnames("rotating")} name="loading" size="20" />
+          )}
         </button>
       </div>
 
-      { isError && (
-        <p className={ classnames(st.message, "c-text-error c-font-14-20") }>
-          The email address you&#39;ve entered is invalid.
+      {isError && (
+        <p className={classnames(st.message, "c-text-error c-font-14-20")}>
+          <Trans>The email address you&#39;ve entered is invalid.</Trans>
         </p>
-      ) }
+      )}
     </div>
   );
 };

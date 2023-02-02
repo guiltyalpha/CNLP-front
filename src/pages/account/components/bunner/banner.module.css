@@ -1,0 +1,67 @@
+.wrapper {
+  padding: 12px 38px;
+  background: linear-gradient(93.6deg, #2cb4ef .92%, #18e5f8 18.89%, #29fbe0 40.08%, #59f9ba 63.47%, #36f0ca 84.18%, #1cbbae 99.3%);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.link {
+  padding: 0 4px !important;
+  color: #101313 !important;
+  text-decoration: underline !important;
+}
+
+.link:focus-visible {
+  outline: 2px solid #101313 !important;
+}
+
+.image {
+  height: 60px;
+  margin: -20px 22px -20px 0;
+  max-width: 131px;
+  display: none;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+}
+
+@media (min-width: 1025px) {
+  .wrapper {
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(270.12deg, #0294c1 -.8%, #17cae8 4.51%, #0ef7f7 14.29%, #39fbd3 25.26%, #61f8b3 38.5%, #36fbd5 56.85%, #0af5fc 70.72%, #3fa2f8 86.12%, #537ef1 96%, #4845a0 102.63%);
+  }
+
+  .image {
+    display: block;
+  }
+
+  .content {
+    flex: 1;
+    flex-direction: row;
+  }
+}

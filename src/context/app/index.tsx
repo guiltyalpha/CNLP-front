@@ -1,252 +1,382 @@
 import { useEffect, useState, useRef } from "react";
-import { createContext, useContextSelector } from "use-context-selector";
-import { useConnect, useAccount, useDisconnect, useSignMessage } from "wagmi";
-import Countdown from "react-countdown";
-import { DateTime } from "luxon";
+import { createContext } from "use-context-selector";
+import { useConnect, useAccount } from "wagmi";
 
-import { TThemne, TWallet, IWaleltPopup } from "@models";
+import {
+  TThemne,
+  TWallet,
+  IAccount,
+  TAccountTabs,
+  IWaleltPopup,
+  TSocialAuthType,
+  TSocialDataType,
+  IReferralPopupResult,
+  IRestrictionForWallet,
+  IRestrictionForCreation,
+} from "@models";
 import { LoggerService } from "@services";
-import { ApiContext } from "@context";
+import { accountService, authService } from "@api";
 
 export const AppContext = createContext<Partial<IAppContext>>({});
 
 export interface IAppContext {
-  theme: TThemne
-  isBunnerClosed: boolean
-  isMenuOpen: boolean
-  isWalletPopupOpen: IWaleltPopup
-  isWalletConnected: boolean
-  isWalletConnectLoading: boolean
-  isWalletHasSignMessage: boolean
-  isWalletVerifyClicked: boolean
-  isWalletVerifyError: boolean
-  prevLocation: React.MutableRefObject<string | null>
+  theme: TThemne;
+  isBunnerClosed: boolean;
+  isMenuOpen: boolean;
+  isWalletPopupOpen: IWaleltPopup;
+  isWalletConnected: boolean;
+  isWalletConnectLoading: boolean;
+  prevLocation: React.MutableRefObject<string | null>;
+  accountInfo: IAccount;
+  isAccountLoaded: boolean;
+  isSocialAuthLoaded: boolean;
+  isRestrictionForCreationPopupOpen: IRestrictionForCreation | null;
+  isInviteReferralsPopupOpen: boolean;
+  localReferralCode: string | null;
+  isAccountMenuOpen: boolean;
+  accountPageActiveTab: TAccountTabs;
+  isReferralPopupResultOpen: IReferralPopupResult | null;
+  isReferralCodeLoading: boolean;
+  isRestrictionForWalletPopupOpen: IRestrictionForWallet | null;
+  isWalletMobileConnectInit: boolean;
 
-  setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>
-  setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>
-  setIsMenuOpen: React.Dispatch<React.SetStateAction<boolean>>
-  setIsWalletConnected: React.Dispatch<React.SetStateAction<boolean>>
-  setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>
-  connectWallet: (chianId: string | number | null, connector: TWallet) => void
-  disconnectWallet: () => void
-  auth: () => Promise<void>
+  setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
+  setIsMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsWalletConnected: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsWalletConnectLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  connectWallet: (chianId: string | number | null, connector: TWallet) => void;
+  disconnectAccount: () => void;
+  socialConnect: (
+    data: TSocialDataType,
+    type: TSocialAuthType,
+  ) => Promise<void>;
+  setIsSocialAuthLoaded: React.Dispatch<React.SetStateAction<boolean>>;
+  setAccountInfo: React.Dispatch<React.SetStateAction<IAccount>>;
+  setIsRestrictionForCreationPopupOpen: React.Dispatch<
+    React.SetStateAction<IRestrictionForCreation | null>
+  >;
+  setIsInviteReferralsPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setLocalReferralCode: React.Dispatch<React.SetStateAction<string | null>>;
+  setIsAccountMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setAccountPageActiveTab: React.Dispatch<
+    React.SetStateAction<"Main Activity" | "Settings">
+  >;
+  setIsReferralPopupResultOpen: React.Dispatch<
+    React.SetStateAction<IReferralPopupResult | null>
+  >;
+  setIsReferralCodeLoading: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsRestrictionForWalletPopupOpen: React.Dispatch<
+    React.SetStateAction<IRestrictionForWallet | null>
+  >;
+  setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const AppProvider = ({ children }: any) => {
   const prevLocation = useRef<string | null>(null);
-  const { connect, connectors, isError } = useConnect();
-  const { address, isConnected } = useAccount();
-  const { disconnect } = useDisconnect();
-  const { signMessageAsync } = useSignMessage();
-
-  const getAuthNonceData = useContextSelector(ApiContext, state => state.getAuthNonceData);
-  const postAuthSignatureData = useContextSelector(ApiContext, state => state.postAuthSignatureData);
-  const updateBearer = useContextSelector(ApiContext, state => state.updateBearer);
 
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState<boolean>(false);
+  const [accountPageActiveTab, setAccountPageActiveTab] = useState<
+    "Main Activity" | "Settings"
+  >("Main Activity");
+
+  const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
+  const [
+    isRestrictionForCreationPopupOpen,
+    setIsRestrictionForCreationPopupOpen,
+  ] = useState<IRestrictionForCreation | null>(null);
+  const [isRestrictionForWalletPopupOpen, setIsRestrictionForWalletPopupOpen] =
+    useState<IRestrictionForWallet | null>(null);
+  const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] =
+    useState<boolean>(false);
+  const [isReferralCodeLoading, setIsReferralCodeLoading] =
+    useState<boolean>(false);
+  const [isReferralPopupResultOpen, setIsReferralPopupResultOpen] =
+    useState<IReferralPopupResult | null>(null);
+  const [localReferralCode, setLocalReferralCode] = useState<string | null>(
+    null,
+  );
+  const [isWalletMobileConnectInit, setIsWalletMobileConnectInit] =
+    useState<boolean>(false);
+
+  const [accountInfo, setAccountInfo] = useState<IAccount>({
+    connected: false,
+    wallet: null,
+    username: "",
+    connectedAccounts: {
+      discord: null,
+      telegram: null,
+      twitter: null,
+    },
+  });
+  const [isAccountLoaded, setIsAccountLoaded] = useState<boolean>(false);
+  const { connectAsync, connectors } = useConnect();
+
+  const { address } = useAccount();
+
   const [isWalletPopupOpen, setIsWalletPopupOpen] = useState<IWaleltPopup>({
     status: false,
-    chainId: null
+    chainId: null,
   });
   const [isWalletConnected, setIsWalletConnected] = useState<boolean>(false);
-  const [isWalletConnectLoading, setIsWalletConnectLoading] = useState<boolean>(false);
-  const [isWalletHasSignMessage, setIsWalletHasSignMessage] = useState<boolean>(false);
-  const [isWalletVerifyClicked, setIsWalletVerifyClicked] = useState<boolean>(false);
-  const [isWalletVerifyError, setIsWalletVerifyError] = useState<boolean>(false);
-  const [countDate, setCountDate] = useState<string>("");
+  const [isWalletConnectLoading, setIsWalletConnectLoading] =
+    useState<boolean>(false);
 
-  const auth = async () => {
-    if(!address || !getAuthNonceData || !postAuthSignatureData || !updateBearer) {
-      return;
+  const socialConnect = async (
+    data: TSocialDataType,
+    type: TSocialAuthType,
+  ) => {
+    let fn = authService.twitterToken;
+
+    if (type == "discord") {
+      fn = authService.discordToken;
     }
 
-    setIsWalletVerifyClicked(true);
+    if (type === "telegram") {
+      fn = authService.telegramValidateUserData;
+    }
 
     try {
-      const { data: nonceData } = await getAuthNonceData(address.toLocaleLowerCase());
-      const message = `Welcome to AlphaGuilty! \n\nClick to sign in and accept the AlphaGuilty Terms of Service: \nhttps://alphaguilty.io/terms-and-condition \n\nThis request will not trigger a blockchain transaction or cost any gas fees. \n\nYour authentication status will reset after 24 hours. \n\nWallet address: \n${address.toLocaleLowerCase()} \n\nNonce: \n${nonceData.nonce}`;
+      const { data: res } = await fn(data);
 
-      const signature = await signMessageAsync({ message: message });
-
-      const { data: authData } = await postAuthSignatureData(address.toLocaleLowerCase(), { signature });
-
-      updateBearer(authData.token);
-
-      localStorage.setItem("aw", address);
-      localStorage.setItem("au", authData.token);
-
-      const auD = DateTime.now().plus({ minutes: 1440 }).toUnixInteger();
-      localStorage.setItem("auD", `${ auD }`);
-      const date = `${ DateTime.fromSeconds(auD) }`;
-      setCountDate(date);
-
-      setIsWalletHasSignMessage(false);
-      setIsWalletConnected(true);
+      setAccountInfo({
+        ...accountInfo,
+        connectedAccounts: {
+          discord:
+            type === "discord"
+              ? res.username
+              : accountInfo.connectedAccounts.discord,
+          telegram:
+            type === "telegram"
+              ? res.username
+              : accountInfo.connectedAccounts.telegram,
+          twitter:
+            type === "twitter"
+              ? res.username
+              : accountInfo.connectedAccounts.twitter,
+        },
+      });
     } catch (error) {
-      setIsWalletVerifyError(true);
-      disconnectWallet();
-      LoggerService.error("Error during authorization", error);
+      LoggerService.error(`Error during ${type} auth`, error);
     } finally {
+      setIsSocialAuthLoaded(true);
+    }
+  };
+
+  const saveWallet = async (
+    address: string,
+    type: "MetaMask" | "WalletConnect",
+  ) => {
+    if (accountInfo.wallet === address.toLocaleLowerCase()) {
+      setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
-      setIsWalletVerifyClicked(false);
-    }
-  };
-
-  const connectWallet = (chainId: string | number | null, connector: TWallet) => {
-    setIsWalletConnectLoading(true);
-
-    if(connector === "Metamask" && chainId) {
-      connect({ connector: connectors[0], chainId: +chainId });
 
       return;
     }
 
-    if(connector === "Metamask" && !chainId) {
-      connect({ connector: connectors[0] });
+    try {
+      await accountService.putInvestor({
+        wallet: address,
+      });
 
-      return;
-    }
+      setAccountInfo({
+        ...accountInfo,
+        wallet: address,
+      });
 
-    if(connector === "WalletConnect" && chainId) {
-      connect({ connector: connectors[1], chainId: +chainId });
-
-      return;
-    }
-
-    if(connector === "WalletConnect" && !chainId) {
-      connect({ connector: connectors[1] });
-    }
-  };
-
-  const disconnectWallet = () => {
-    if(!updateBearer) {
-      return;
-    }
-
-    disconnect();
-    localStorage.removeItem("aw");
-    localStorage.removeItem("au");
-    localStorage.removeItem("auD");
-    clearSocialData();
-    setIsWalletConnected(false);
-    setIsWalletConnectLoading(false);
-    setIsWalletHasSignMessage(false);
-    updateBearer("");
-    setCountDate("");
-  };
-
-  const clearSocialData = () => {
-    localStorage.removeItem("twitterCode");
-    localStorage.removeItem("discordCode");
-    localStorage.removeItem("telegramCode");
-
-    const twitterEvent = new StorageEvent("storage", {
-      key: "twitterCode",
-      newValue: null
-    });
-    window.dispatchEvent( twitterEvent );
-
-    const discordEvent = new StorageEvent("storage", {
-      key: "discordCode",
-      newValue: null
-    });
-    window.dispatchEvent( discordEvent );
-
-    const telegramEvent = new StorageEvent("telegramCode", {
-      key: "telegramCode",
-      newValue: null
-    });
-    window.dispatchEvent( telegramEvent );
-  };
-
-  useEffect(() => {
-    const auD = localStorage.getItem("auD");
-
-    if(auD) {
-      const now = DateTime.now().toUnixInteger();
-
-      if(+auD <= now) {
-        disconnectWallet();
-      } else {
-        const date = `${ DateTime.fromSeconds(+auD) }`;
-        setCountDate(date);
-      }
-    }
-  }, []);
-
-  useEffect(() => {
-    if(!isConnected) {
-      disconnectWallet();
-
-      return;
-    }
-
-    const wallet = localStorage.getItem("aw");
-    const token = localStorage.getItem("au");
-
-    if(((wallet !== null) && wallet !== address)
-      || ((wallet === null) && address)) {
-      clearSocialData();
+      setIsWalletConnected(true);
+      setIsWalletConnectLoading(false);
+    } catch (error: any) {
+      const { response } = error;
 
       setIsWalletConnected(false);
       setIsWalletConnectLoading(false);
-      setIsWalletHasSignMessage(true);
+
+      if (response.status === 400 && response.data.errorCode === 1014) {
+        setIsRestrictionForWalletPopupOpen({
+          open: true,
+          type,
+          address,
+        });
+
+        return;
+      }
+
+      LoggerService.error("Error during save wallet info", error);
+    }
+  };
+
+  const getUserInitialInfo = async () => {
+    try {
+      const { data } = await accountService.getAccountUserInfo();
+
+      setAccountInfo({
+        connected: true,
+        ...data,
+      });
+    } catch (error) {
+      LoggerService.error("Error during get user info", error);
+    } finally {
+      setIsAccountLoaded(true);
+    }
+  };
+
+  const connectWallet = async (
+    chainId: string | number | null,
+    connector: TWallet,
+  ) => {
+    setIsWalletMobileConnectInit(false);
+    setIsWalletConnectLoading(true);
+
+    if (connector === "Metamask" && chainId) {
+      try {
+        const data = await connectAsync({
+          connector: connectors[0],
+          chainId: +chainId,
+        });
+
+        saveWallet(data.account, "MetaMask");
+      } catch (error) {
+        setIsWalletConnectLoading(false);
+      }
 
       return;
     }
 
-    if(updateBearer && token && address) {
-      updateBearer(token);
+    if (connector === "Metamask" && !chainId) {
+      try {
+        const data = await connectAsync({ connector: connectors[0] });
+
+        saveWallet(data.account, "MetaMask");
+      } catch (error) {
+        setIsWalletConnectLoading(false);
+      }
+
+      return;
+    }
+
+    if (connector === "WalletConnect" && chainId) {
+      try {
+        const data = await connectAsync({
+          connector: connectors[1],
+          chainId: +chainId,
+        });
+
+        saveWallet(data.account, "WalletConnect");
+      } catch (error) {
+        setIsWalletConnectLoading(false);
+      }
+
+      return;
+    }
+
+    if (connector === "WalletConnect" && !chainId) {
+      try {
+        const data = await connectAsync({ connector: connectors[1] });
+
+        saveWallet(data.account, "WalletConnect");
+      } catch (error) {
+        setIsWalletConnectLoading(false);
+      }
+    }
+  };
+
+  const disconnectAccount = () => {
+    localStorage.removeItem("au-t");
+    localStorage.removeItem("au-rt");
+    localStorage.removeItem("auD-t");
+    localStorage.removeItem("auRD-t");
+    localStorage.removeItem("entryUN");
+    localStorage.removeItem("entryType");
+
+    setIsWalletConnected(false);
+    setIsWalletConnectLoading(false);
+    setAccountInfo({
+      connected: false,
+      wallet: null,
+      username: "",
+      connectedAccounts: {
+        discord: null,
+        telegram: null,
+        twitter: null,
+      },
+    });
+  };
+
+  useEffect(() => {
+    const token = localStorage.getItem("au-t");
+
+    if (!token) {
+      setIsAccountLoaded(true);
+
+      return;
+    }
+
+    getUserInitialInfo();
+  }, []);
+
+  useEffect(() => {
+    if (!accountInfo.connected || !address) {
+      setIsWalletConnected(false);
+      setIsWalletConnectLoading(false);
+
+      return;
+    }
+
+    if (
+      accountInfo.wallet &&
+      address &&
+      accountInfo.wallet === address.toLocaleLowerCase()
+    ) {
       setIsWalletConnected(true);
       setIsWalletConnectLoading(false);
     }
-  }, [isConnected, address]);
-
-  useEffect(() => {
-    if(isError) {
-      setIsWalletConnectLoading(false);
-    }
-  }, [isError]);
+  }, [accountInfo, address]);
 
   const value = {
-    theme,
-    isBunnerClosed,
-    isMenuOpen,
+    isRestrictionForCreationPopupOpen,
+    isRestrictionForWalletPopupOpen,
+    isInviteReferralsPopupOpen,
+    isWalletMobileConnectInit,
+    isReferralPopupResultOpen,
+    isWalletConnectLoading,
+    isReferralCodeLoading,
+    accountPageActiveTab,
+    isSocialAuthLoaded,
     isWalletPopupOpen,
     isWalletConnected,
-    isWalletConnectLoading,
-    isWalletHasSignMessage,
-    isWalletVerifyClicked,
-    isWalletVerifyError,
+    localReferralCode,
+    isAccountMenuOpen,
+    isAccountLoaded,
+    isBunnerClosed,
     prevLocation,
+    accountInfo,
+    isMenuOpen,
+    theme,
 
-    setIsBunnerClosed,
-    setIsWalletPopupOpen,
     setIsMenuOpen,
-    setIsWalletConnected,
-    setIsWalletConnectLoading,
     connectWallet,
-    disconnectWallet,
-    auth,
+    socialConnect,
+    setAccountInfo,
+    setIsBunnerClosed,
+    disconnectAccount,
+    setIsWalletPopupOpen,
+    setIsWalletConnected,
+    setIsAccountMenuOpen,
+    setLocalReferralCode,
+    setIsSocialAuthLoaded,
+    setAccountPageActiveTab,
+    setIsReferralCodeLoading,
+    setIsWalletConnectLoading,
+    setIsReferralPopupResultOpen,
+    setIsWalletMobileConnectInit,
+    setIsInviteReferralsPopupOpen,
+    setIsRestrictionForWalletPopupOpen,
+    setIsRestrictionForCreationPopupOpen,
   };
 
-  return (
-    <>
-      <AppContext.Provider value={ value }>
-        { children }
-      </AppContext.Provider>
-
-      { countDate !== "" && (
-        <Countdown
-          date={ countDate }
-          renderer={ () => null }
-          onComplete={ () => {
-            disconnectWallet();
-          } }
-        />
-      ) }
-    </>
-  );
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

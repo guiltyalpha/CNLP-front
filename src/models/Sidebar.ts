@@ -1,3 +1,5 @@
+import { ELinks } from "./Links";
+
 export interface IMenuItem {
   id: number;
   path?: string;
@@ -21,6 +23,7 @@ export enum EPATH_IDS {
   INFO = 9,
   MORE = 10,
   EVENTS = 11,
+  REFERRAL = 12,
 }
 
 export const MENU: IMenuItem[] = [
@@ -43,6 +46,15 @@ export const MENU: IMenuItem[] = [
     closeMenu: true,
   },
   {
+    id: EPATH_IDS.REFERRAL,
+    path: "/referral",
+    icon: "menu-referral",
+    title: "Referral",
+    type: "self",
+    status: "new",
+    closeMenu: true,
+  },
+  {
     id: EPATH_IDS.COMMUNITY,
     icon: "menu-community",
     title: "Community",
@@ -50,7 +62,7 @@ export const MENU: IMenuItem[] = [
     sublist: [
       {
         id: 1,
-        path: "https://go.alphaguilty.io/twitter",
+        path: ELinks.twitter,
         title: "Twitter",
         type: "redirect",
         status: "active",
@@ -58,7 +70,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 2,
-        path: "https://go.alphaguilty.io/telegram",
+        path: ELinks.telegram,
         title: "Telegram",
         type: "redirect",
         status: "active",
@@ -66,7 +78,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://go.alphaguilty.io/discord",
+        path: ELinks.discord,
         title: "Discord",
         type: "redirect",
         status: "active",
@@ -74,7 +86,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 4,
-        path: "https://go.alphaguilty.io/medium",
+        path: ELinks.medium,
         title: "Medium",
         type: "redirect",
         status: "active",
@@ -82,7 +94,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 5,
-        path: "https://go.alphaguilty.io/tiktok",
+        path: ELinks.tiktok,
         title: "TikTok",
         type: "redirect",
         status: "active",
@@ -90,7 +102,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 6,
-        path: "https://go.alphaguilty.io/youtube",
+        path: ELinks.youtube,
         title: "Youtube",
         type: "redirect",
         status: "active",
@@ -98,24 +110,6 @@ export const MENU: IMenuItem[] = [
       },
     ],
   },
-  // {
-  //   id: EPATH_IDS.LAUNCHPAD,
-  //   path: "/alpha-launcher",
-  //   icon: "menu-launchpad",
-  //   title: "AlphaLauncher",
-  //   status: "active",
-  //   type: "self",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.DASHBOARD,
-  //   path: "/dashboard",
-  //   icon: "menu-dashboard",
-  //   type: "self",
-  //   status: "active",
-  //   title: "Dashboard",
-  //   closeMenu: true,
-  // },
   {
     id: EPATH_IDS.KNOWLEDGE,
     icon: "menu-knowledge",
@@ -132,7 +126,7 @@ export const MENU: IMenuItem[] = [
       },
       {
         id: 3,
-        path: "https://go.alphaguilty.io/youtube",
+        path: ELinks.youtube,
         title: "Videos",
         type: "redirect",
         status: "active",
@@ -164,33 +158,6 @@ export const MENU: IMenuItem[] = [
       },
     ],
   },
-  // {
-  //   id: EPATH_IDS.INFO,
-  //   path: "/about-us",
-  //   icon: "menu-info",
-  //   title: "About us",
-  //   type: "self",
-  //   status: "active",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.MARKETPLACE,
-  //   path: "/marketplace",
-  //   icon: "menu-marketplace",
-  //   title: "NFT marketplace",
-  //   type: "self",
-  //   status: "soon",
-  //   closeMenu: true,
-  // },
-  // {
-  //   id: EPATH_IDS.CALENDAR,
-  //   path: "/calendar",
-  //   icon: "menu-calendar",
-  //   title: "AlphaReminder",
-  //   type: "self",
-  //   status: "soon",
-  //   closeMenu: true,
-  // },
   {
     id: EPATH_IDS.MORE,
     icon: "menu-more",
@@ -224,7 +191,8 @@ export const PATHS = {
   "/medium": EPATH_IDS.COMMUNITY,
   "/nft-launchpad": EPATH_IDS.LAUNCHPAD,
   "/token-launchpad": EPATH_IDS.LAUNCHPAD,
-  "/online-meetup": EPATH_IDS.EVENTS,
+  "/events/twitterspace2": EPATH_IDS.EVENTS,
+  "/events/online-meetup": EPATH_IDS.EVENTS,
   "/analytics": EPATH_IDS.KNOWLEDGE,
   "/rankings": EPATH_IDS.KNOWLEDGE,
   "/products": EPATH_IDS.KNOWLEDGE,

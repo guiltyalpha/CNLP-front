@@ -2,26 +2,31 @@ import { useEffect, useRef, useMemo, useState } from "react";
 import { providers, Contract } from "ethers";
 import { Box, CircularProgress, Grid } from "@mui/material";
 import { useAccount, useNetwork, useSwitchNetwork } from "wagmi";
-import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 
 import { DateService, HelperService, LoggerService } from "@services";
-import { INetwork, IAllocation, IButtonRenamingData, IStatusAllocation } from "@models";
+import {
+  INetwork,
+  IAllocation,
+  IButtonRenamingData,
+  IStatusAllocation,
+} from "@models";
 import { Card, Link } from "@components";
-import { ApiContext } from "@context";
+import { dashboardService } from "@api";
 
 import { ClaimButton } from "./claim-button";
 
 import st from "./claim-grid.module.css";
 
 type Props = {
-  type: IStatusAllocation["type"]
-  list: IAllocation[]
-  chainId: number | null
-  projectNFTAbi: any
-  projectTokenAbi: any
-  network: INetwork | null
-  onSuccess: () => void
-}
+  type: IStatusAllocation["type"];
+  list: IAllocation[];
+  chainId: number | null;
+  projectNFTAbi: any;
+  projectTokenAbi: any;
+  network: INetwork | null;
+  onSuccess: () => void;
+};
 
 const defaultButtonName = "Claim";
 const revertedTransactionCode = 0;
@@ -38,8 +43,6 @@ export const ClaimGrid = ({
 }: Props) => {
   const componentMounted = useRef(true);
 
-  const putDashboardUpdateClaimedAllocationData = useContextSelector(ApiContext, state => state.putDashboardUpdateClaimedAllocationData);
-
   const { address, connector } = useAccount();
   const { chain } = useNetwork();
   const { switchNetworkAsync } = useSwitchNetwork();
@@ -47,12 +50,13 @@ export const ClaimGrid = ({
   const [isSameNetwork, setIsSameNetwork] = useState<boolean>();
   const [loading, setLoading] = useState<boolean>(false);
   const [saleInProgress, setSaleInProgress] = useState<string | null>();
-  const [ButtonRenamingData, setButtonRenamingData] = useState<IButtonRenamingData>({ name: defaultButtonName, saleId: null });
+  const [ButtonRenamingData, setButtonRenamingData] =
+    useState<IButtonRenamingData>({ name: defaultButtonName, saleId: null });
 
-  const isActiveTab = useMemo(() => (type === "active"), [type]);
+  const isActiveTab = useMemo(() => type === "active", [type]);
 
   const onSwitchNetworkClick = async () => {
-    if(!chainId || !switchNetworkAsync) {
+    if (!chainId || !switchNetworkAsync) {
       return;
     }
 
@@ -70,7 +74,7 @@ export const ClaimGrid = ({
   };
 
   const onClaimed = async (allocation: IAllocation) => {
-    if(!address || !putDashboardUpdateClaimedAllocationData) {
+    if (!address) {
       return;
     }
 
@@ -84,7 +88,7 @@ export const ClaimGrid = ({
       const abi = allocation.isNFT ? projectNFTAbi : projectTokenAbi;
       const contract = new Contract(allocation.projectAddress, abi, signer);
 
-      if(componentMounted.current) {
+      if (componentMounted.current) {
         setSaleInProgress(allocation.saleId);
       }
 
@@ -97,14 +101,17 @@ export const ClaimGrid = ({
         return;
       }
 
-      if(componentMounted.current) {
+      if (componentMounted.current) {
         setSaleInProgress(null);
         setButtonRenamingData({ name: "Success", saleId: allocation.saleId });
       }
 
       resetButtonName(allocation.saleId);
 
-      await putDashboardUpdateClaimedAllocationData({ saleId: +allocation.saleId, wallet: address });
+      await dashboardService.putDashboardUpdateClaimedAllocationData({
+        saleId: +allocation.saleId,
+        wallet: address,
+      });
 
       onSuccess();
     } catch (err: any) {
@@ -115,14 +122,14 @@ export const ClaimGrid = ({
 
   const resetButtonName = (saleId: string) => {
     setTimeout(() => {
-      if(componentMounted.current) {
+      if (componentMounted.current) {
         setButtonRenamingData({ name: defaultButtonName, saleId });
       }
     }, 5000);
   };
 
   const requestFailed = (saleId: string, error?: any) => {
-    if(componentMounted.current) {
+    if (componentMounted.current) {
       setSaleInProgress(null);
     }
 
@@ -140,7 +147,7 @@ export const ClaimGrid = ({
       return;
     }
 
-    if(componentMounted.current) {
+    if (componentMounted.current) {
       setIsSameNetwork(chain.id === chainId);
     }
   }, [chain]);
@@ -153,132 +160,153 @@ export const ClaimGrid = ({
 
   return (
     <>
-      { !!list?.length &&
-        <Grid container
+      {!!list?.length && (
+        <Grid
+          container
           className="c-sm-container"
-          columnSpacing={ { xs: 1, md: 3 } }
+          columnSpacing={{ xs: 1, md: 3 }}
           alignItems="stretch"
         >
-          { list.map((allocation: IAllocation) => (
-            <Grid
-              item
-              mt={ 3 }
-              xs={ 12 }
-              sm={ 6 }
-              md={ 4 }
-              key={ allocation.saleId }
-            >
+          {list.map((allocation: IAllocation) => (
+            <Grid item mt={3} xs={12} sm={6} md={4} key={allocation.saleId}>
               <Card
-                network={ network }
-                imgUrl={ allocation.previewImage }
+                network={network}
+                imgUrl={allocation.previewImage}
                 imgAlt="project image"
-                title={ allocation.projectName }
+                title={allocation.projectName}
                 info={
                   <>
-                    { isSameNetwork ? (
+                    {isSameNetwork ? (
                       isActiveTab && (
-                        <Box
-                          mt={ 2 }
-                        >
+                        <Box mt={2}>
                           <ClaimButton
-                            allocation={ allocation }
+                            allocation={allocation}
                             className="c-full-width"
-                            buttonRenamingData={ ButtonRenamingData }
-                            saleInProgress={ saleInProgress }
-                            onClick={ onClaimed }
+                            buttonRenamingData={ButtonRenamingData}
+                            saleInProgress={saleInProgress}
+                            onClick={onClaimed}
                           />
                         </Box>
                       )
+                    ) : loading ? (
+                      <div className="c-flex-center c-full-width">
+                        <CircularProgress color="inherit" />
+                      </div>
                     ) : (
-                      loading ? (
-                        <div className="c-flex-center c-full-width">
-                          <CircularProgress color="inherit" />
-                        </div>
-                      ) : (
-                        <Box
-                          className="c-text-center c-full-width c-font-16-22 c-font-color-2 c-fw-500"
-                          mt={ 2.25 }
+                      <Box
+                        className="c-text-center c-full-width c-font-16-22 c-font-color-2 c-fw-500"
+                        mt={2.25}
+                      >
+                        <Link
+                          className="c-pointer"
+                          style={{ color: "var(--text-color-2)" }}
+                          underline="always"
+                          onClick={() => onSwitchNetworkClick()}
                         >
-                          <Link
-                            className="c-pointer"
-                            style={ { color: "var(--text-color-2)" } }
-                            underline="always"
-                            onClick={ () => onSwitchNetworkClick() }
-                          >Switch the wallet network</Link>
+                          <Trans>Switch the wallet network</Trans>
+                        </Link>
 
-                          <p>to check the ability to claim</p>
-                        </Box>
-                      )
-                    ) }
+                        <p>
+                          <Trans>to check the ability to claim</Trans>
+                        </p>
+                      </Box>
+                    )}
                   </>
                 }
               >
-                <Box
-                  mt={ 2 }
-                >
-                  { isActiveTab &&
+                <Box mt={2}>
+                  {isActiveTab && (
                     <div className="c-flex-between">
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">Available now:</p>
+                      <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                        <Trans>Available now:</Trans>
+                      </p>
 
-                      <div className={ st.decor } />
+                      <div className={st.decor} />
 
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">{ HelperService.addNumberSeparator(HelperService.roundDown(allocation.availableClaim, 2)) } { allocation.isNFT ? "NFT" : allocation.tokenSymbol }</p>
+                      <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                        {HelperService.addNumberSeparator(
+                          HelperService.roundDown(allocation.availableClaim, 2),
+                        )}{" "}
+                        {allocation.isNFT ? "NFT" : allocation.tokenSymbol}
+                      </p>
                     </div>
-                  }
+                  )}
 
-                  <Box
-                    className="c-flex-between"
-                    mt={ .25 }
-                  >
-                    <p className="c-font-14-19 c-fw-400 c-font-color-2">Claimed:</p>
+                  <Box className="c-flex-between" mt={0.25}>
+                    <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                      <Trans>Claimed:</Trans>
+                    </p>
 
-                    <div className={ st.decor } />
+                    <div className={st.decor} />
 
-                    <p className="c-font-14-19 c-fw-400 c-font-color-2">{ HelperService.addNumberSeparator(HelperService.roundDown(allocation.claimedAllocation, 2)) } / { HelperService.addNumberSeparator(HelperService.roundDown(allocation.boughtAllocation, 2)) } { allocation.isNFT ? "NFT" : allocation.tokenSymbol }</p>
+                    <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                      {HelperService.addNumberSeparator(
+                        HelperService.roundDown(
+                          allocation.claimedAllocation,
+                          2,
+                        ),
+                      )}{" "}
+                      /{" "}
+                      {HelperService.addNumberSeparator(
+                        HelperService.roundDown(allocation.boughtAllocation, 2),
+                      )}{" "}
+                      {allocation.isNFT ? "NFT" : allocation.tokenSymbol}
+                    </p>
                   </Box>
 
-                  { isActiveTab && new Date() < new Date(allocation.nextClaimDate) &&
-                    <Box
-                      className="c-flex-between"
-                      mt={ .25 }
-                    >
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">Next claim:</p>
+                  {isActiveTab &&
+                    new Date() < new Date(allocation.nextClaimDate) && (
+                      <Box className="c-flex-between" mt={0.25}>
+                        <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                          <Trans>Next claim:</Trans>
+                        </p>
 
-                      <div className={ st.decor } />
+                        <div className={st.decor} />
 
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">{ DateService.formatDateAndTime(allocation.nextClaimDate) } UTC</p>
+                        <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                          {DateService.formatDateAndTime(
+                            allocation.nextClaimDate,
+                          )}{" "}
+                          UTC
+                        </p>
+                      </Box>
+                    )}
+
+                  {!isActiveTab && (
+                    <Box className="c-flex-between" mt={0.25}>
+                      <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                        <Trans>Last claim:</Trans>
+                      </p>
+
+                      <div className={st.decor} />
+
+                      <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                        {DateService.formatDateAndTime(
+                          allocation.nextClaimDate,
+                        )}{" "}
+                        UTC
+                      </p>
                     </Box>
-                  }
+                  )}
 
-                  { !isActiveTab &&
-                    <Box
-                      className="c-flex-between"
-                      mt={ .25 }
-                    >
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">Last claim:</p>
+                  <Box className="c-flex-between" mt={0.25}>
+                    <div className="c-font-14-19 c-fw-400 c-font-color-2">
+                      Price:
+                    </div>
 
-                      <div className={ st.decor } />
+                    <div className={st.decor} />
 
-                      <p className="c-font-14-19 c-fw-400 c-font-color-2">{ DateService.formatDateAndTime(allocation.nextClaimDate) } UTC</p>
-                    </Box>
-                  }
-
-                  <Box
-                    className="c-flex-between"
-                    mt={ .25 }
-                  >
-                    <div className="c-font-14-19 c-fw-400 c-font-color-2">Price:</div>
-
-                    <div className={ st.decor } />
-
-                    <p className="c-font-14-19 c-fw-400 c-font-color-2">1 { allocation.isNFT ? "NFT" : allocation.tokenSymbol } = { allocation.pricePerToken } { allocation.projectCurrency }</p>
+                    <p className="c-font-14-19 c-fw-400 c-font-color-2">
+                      1 {allocation.isNFT ? "NFT" : allocation.tokenSymbol} ={" "}
+                      {allocation.pricePerToken} {allocation.projectCurrency}
+                    </p>
                   </Box>
                 </Box>
               </Card>
             </Grid>
           ))}
         </Grid>
-      }
+      )}
     </>
   );
 };

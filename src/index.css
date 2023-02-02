@@ -170,3 +170,7 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-
   height: 35px !important;
   transform: none !important;
 }
+
+button {
+  font-family: var(--font-family-1);
+}

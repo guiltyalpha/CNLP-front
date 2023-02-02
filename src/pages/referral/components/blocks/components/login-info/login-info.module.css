@@ -1,0 +1,60 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  text-align: center;
+  order: 1;
+}
+
+.image {
+  flex: 1;
+  min-height: 125px;
+  padding: 16px 16px 0;
+}
+
+.decor {
+  width: 100%;
+  height: 100%;
+  background-image: url("@assets/images/referral/invite-friends.png");
+  background-image: -webkit-image-set(
+    url("@assets/images/referral/invite-friends.png") 1x,
+    url("@assets/images/referral/invite-friends-2x.png") 2x
+  );
+  background-image: image-set(
+    url("@assets/images/referral/invite-friends.png") 1x,
+    url("@assets/images/referral/invite-friends-2x.png") 2x
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.content {
+  padding: 0 16px 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.button {
+  width: 100%;
+}
+
+.max {
+  max-width: 185px;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    width: 66.6%;
+    order: 0;
+  }
+
+  .decor {
+    background-image: url("@assets/images/referral/invite-friends-2x.png");
+  }
+}

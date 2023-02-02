@@ -5,8 +5,9 @@ import { Helmet } from "react-helmet";
 
 import { LoggerService } from "@services";
 import { IPartner } from "@models";
-import { WagmiContext, ApiContext, AppContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { Loader } from "@components";
+import { homeService } from "@api";
 
 import { TopSection } from "./components/top-section";
 
@@ -18,12 +19,14 @@ import { AlphaBox } from "./components/alphabox-section";
 import { Partners } from "./components/partners";
 import { ApplySection } from "./components/apply-section";
 
-export const Home = () => {
+const Home = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const getHomePartnersData = useContextSelector(ApiContext, state => state.getHomePartnersData);
-  const prevLocation = useContextSelector(AppContext, state => state.prevLocation);
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
   const networks = useContextSelector(WagmiContext, state => state.networks);
 
@@ -31,12 +34,12 @@ export const Home = () => {
   const [partners, setPartners] = useState<IPartner[]>([]);
 
   const getProjects = async () => {
-    if(!networks || !getHomePartnersData) {
+    if (!networks) {
       return;
     }
 
     try {
-      const { data: partnersData } = await getHomePartnersData();
+      const { data: partnersData } = await homeService.getHomePartnersData();
 
       if (componentMounted.current) {
         setPartners(partnersData);
@@ -56,7 +59,7 @@ export const Home = () => {
     return () => {
       componentMounted.current = false;
 
-      if(prevLocation) {
+      if (prevLocation) {
         prevLocation.current = location.pathname;
       }
     };
@@ -68,11 +71,11 @@ export const Home = () => {
         <title>Multichain Ecosystem for Boosting Crypto Portfolio</title>
       </Helmet>
 
-      { !isLoaded ? (
+      {!isLoaded ? (
         <Loader />
       ) : (
         <>
-          <TopSection/>
+          <TopSection />
 
           <Ecosystem />
 
@@ -84,11 +87,13 @@ export const Home = () => {
 
           <AlphaBox />
 
-          { partners && partners.length > 0 && <Partners partners={ partners } /> }
+          {partners && partners.length > 0 && <Partners partners={partners} />}
 
           <ApplySection />
         </>
-      ) }
+      )}
     </div>
   );
 };
+
+export default Home;

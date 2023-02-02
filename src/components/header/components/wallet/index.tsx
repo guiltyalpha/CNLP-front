@@ -1,32 +1,62 @@
 import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { useSwitchNetwork, useAccount } from "wagmi";
+import { useSwitchNetwork, useAccount, useDisconnect } from "wagmi";
 import { useContextSelector } from "use-context-selector";
 import { isMobile } from "react-device-detect";
+import { Trans } from "@lingui/macro";
 
-import { HelperService } from "@services";
+import { HelperService, pageName } from "@services";
 import { Button, Icon, Menu } from "@components";
-import { AppContext } from "@context";
+import { AppContext, AnalyticsContext } from "@context";
 
 import st from "./wallet.module.css";
 
 export const Wallet = () => {
-  const { address } = useAccount();
+  const { address, connector } = useAccount();
+  const { disconnectAsync } = useDisconnect();
   const { isLoading: switchNetworkLoading } = useSwitchNetwork();
 
-  const isWalletPopupOpen = useContextSelector(AppContext, state => state.isWalletPopupOpen);
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
-  const isWalletConnectLoading = useContextSelector(AppContext, state => state.isWalletConnectLoading);
-  const isWalletHasSignMessage = useContextSelector(AppContext, state => state.isWalletHasSignMessage);
+  const userData = useContextSelector(
+    AnalyticsContext,
+    state => state.userData,
+  );
+  const isWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.isWalletPopupOpen,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const isWalletConnectLoading = useContextSelector(
+    AppContext,
+    state => state.isWalletConnectLoading,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
 
-  const connectWallet = useContextSelector(AppContext, state => state.connectWallet);
-  const auth = useContextSelector(AppContext, state => state.auth);
-  const disconnectWallet = useContextSelector(AppContext, state => state.disconnectWallet);
-  const setIsWalletPopupOpen = useContextSelector(AppContext, state => state.setIsWalletPopupOpen);
+  const connectWallet = useContextSelector(
+    AppContext,
+    state => state.connectWallet,
+  );
+  const disconnectAccount = useContextSelector(
+    AppContext,
+    state => state.disconnectAccount,
+  );
+  const setIsWalletPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsWalletPopupOpen,
+  );
+  const sendAnalyticsData = useContextSelector(
+    AnalyticsContext,
+    state => state.sendAnalyticsData,
+  );
 
   const shortAddress = useMemo(() => {
-    if(!address) {
+    if (!address) {
       return;
     }
 
@@ -34,15 +64,15 @@ export const Wallet = () => {
   }, [address]);
 
   const isLoading = useMemo(() => {
-    if(switchNetworkLoading) {
+    if (switchNetworkLoading) {
       return true;
     }
 
-    if(isWalletPopupOpen?.status) {
+    if (isWalletPopupOpen?.status) {
       return true;
     }
 
-    if(isWalletConnectLoading) {
+    if (isWalletConnectLoading) {
       return true;
     }
 
@@ -59,31 +89,42 @@ export const Wallet = () => {
     setAnchorEl(null);
   };
 
-  const handleConnect = () => {
-    if(!connectWallet || !auth) {
+  const handleConnect = async () => {
+    if (!connectWallet || !sendAnalyticsData) {
       return;
     }
 
-    if(isWalletHasSignMessage) {
-      auth();
-
-      return;
+    if (address) {
+      await disconnectAsync();
     }
 
-    if(isMobile) {
+    if (isMobile) {
+      const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      sendAnalyticsData({
+        ...userData,
+        type: "Wallet Connect click - Init",
+        walletConnected: Boolean(address),
+        walletAddress: address,
+        walletType: connector?.name,
+        walletVerifyed: Boolean(isWalletConnected),
+        currentPageName: pageName(location.pathname),
+        previousPage: pageName(prevLocationValue),
+      });
+
       connectWallet(null, "WalletConnect");
 
       return;
     }
 
-    if(setIsWalletPopupOpen) {
+    if (setIsWalletPopupOpen) {
       setIsWalletPopupOpen({ status: true, chainId: null });
     }
   };
 
   const handleDisconnect = () => {
-    if(disconnectWallet) {
-      disconnectWallet();
+    if (disconnectAccount) {
+      disconnectAccount();
     }
 
     handleClose();
@@ -96,19 +137,13 @@ export const Wallet = () => {
       style: { opacity: 1 },
       render: () => (
         <>
-          <Box
-            className="c-flex-items-center c-font-16-22"
-            mr={ 5 }
-          >
-            <Icon
-              name="wallet"
-              size="20"
-            />
+          <Box className="c-flex-items-center c-font-16-22" mr={5}>
+            <Icon name="wallet" size="20" />
 
-            <Box ml={ 1 }>My Wallet</Box>
+            <Box ml={1}>My Wallet</Box>
           </Box>
 
-          { shortAddress && <Box>{ shortAddress }</Box> }
+          {shortAddress && <Box>{shortAddress}</Box>}
         </>
       ),
     },
@@ -117,66 +152,68 @@ export const Wallet = () => {
       render: () => (
         <>
           <Box
-            className={ classnames(st.disconnect, "c-flex-items-center c-font-16-22") }
-            onClick={ handleDisconnect }
+            className={classnames(
+              st.disconnect,
+              "c-flex-items-center c-font-16-22",
+            )}
+            onClick={handleDisconnect}
           >
-            <Icon
-              name="exit"
-              size="20"
-            />
+            <Icon name="exit" size="20" />
 
-            <Box ml={ 1 }>Disconnect</Box>
+            <Box ml={1}>
+              <Trans>Disconnect</Trans>
+            </Box>
           </Box>
         </>
-      )
+      ),
     },
   ];
 
   return (
     <>
       <Button
-        style={ isWalletConnected ? "outlined" : "primary" }
+        style={isWalletConnected ? "outlined" : "primary"}
         size="small"
-        loading={ isLoading }
-        disabled={ isLoading }
-        onClick={ isWalletConnected ? handleClick : handleConnect }
+        loading={isLoading}
+        disabled={isLoading}
+        onClick={isWalletConnected ? handleClick : handleConnect}
       >
-        { isWalletConnected ? (
+        {isWalletConnected ? (
           <Box className="c-flex-items-center">
-            { shortAddress && (
-              <Box
-                className="c-font-16-20"
-                mr={ 2 }
-              >{ shortAddress }</Box>
-            ) }
+            {shortAddress && (
+              <Box className="c-font-16-20" mr={2}>
+                {shortAddress}
+              </Box>
+            )}
 
             <Box
-              sx={ { display: "flex", alignItems: "center", justifyContent: "center" } }
-              mx={ -.5 }
-              my={ -.6 }
-              style={ { transform: anchorEl ? "rotate(180deg)" : undefined } }
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+              mx={-0.5}
+              my={-0.6}
+              style={{ transform: anchorEl ? "rotate(180deg)" : undefined }}
             >
-              <Icon
-                name="menu-select"
-                size="24"
-              />
+              <Icon name="menu-select" size="24" />
             </Box>
           </Box>
         ) : (
-          <>
-            { isWalletHasSignMessage ? "Verify Wallet" : "Connect Wallet" }
-          </>
-        ) }
+          <span>
+            <Trans>Connect Wallet</Trans>
+          </span>
+        )}
       </Button>
 
-      { isWalletConnected && (
+      {isWalletConnected && (
         <Menu
-          anchorEl={ anchorEl }
-          items={ menuItems }
-          open={ !!anchorEl }
-          handleClose={ handleClose }
+          anchorEl={anchorEl}
+          items={menuItems}
+          open={!!anchorEl}
+          handleClose={handleClose}
         />
-      ) }
+      )}
     </>
   );
 };

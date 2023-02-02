@@ -10,20 +10,18 @@ import { Item } from "./item";
 import st from "./slider.module.css";
 
 type Props = {
-  data: IAboutDataItem[]
-}
+  data: IAboutDataItem[];
+};
 
-export const Slider = ({
-  data
-}: Props) => {
+export const Slider = ({ data }: Props) => {
   const slider = useRef(null);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
 
   return (
-    <section className={ st.wrap }>
+    <section className={st.wrap}>
       <Splide
-        ref={ slider }
-        options={ {
+        ref={slider}
+        options={{
           perPage: 1,
           perMove: 1,
           rewind: true,
@@ -37,54 +35,56 @@ export const Slider = ({
             touch: 4,
           },
           flickPower: 300,
-        } }
+        }}
         tag="section"
-        hasTrack={ false }
-        onMoved={ (slide, index) => {
+        hasTrack={false}
+        onMoved={(slide, index) => {
           setCurrentIndex(index);
-        } }
+        }}
       >
-        <div className={ st.list }>
+        <div className={st.list}>
           <SplideTrack>
-            { data.map((item: IAboutDataItem) => (
-              <SplideSlide key={ item.id }>
+            {data.map((item: IAboutDataItem) => (
+              <SplideSlide key={item.id}>
                 <Item
-                  title={ item.title }
-                  description={ item.description }
-                  image={ item.image }
+                  title={item.title}
+                  description={item.description}
+                  image={item.image}
                 />
               </SplideSlide>
             ))}
           </SplideTrack>
 
-          <div className={ classnames(st.nav, "splide__arrows") }>
+          <div className={classnames(st.nav, "splide__arrows")}>
             <button
-              className={ classnames(st.btn, "splide__arrow splide__arrow--prev") }
-              style={ { transform: "rotate(90deg)" } }
+              className={classnames(
+                st.btn,
+                "splide__arrow splide__arrow--prev",
+              )}
+              style={{ transform: "rotate(90deg)" }}
             >
-              <Icon
-                size="16"
-                name="menu-select"
-              />
+              <Icon size="16" name="menu-select" />
             </button>
 
             <button
-              className={ classnames(st.btn, "splide__arrow splide__arrow--next") }
-              style={ { transform: "rotate(-90deg)" } }
+              className={classnames(
+                st.btn,
+                "splide__arrow splide__arrow--next",
+              )}
+              style={{ transform: "rotate(-90deg)" }}
             >
-              <Icon
-                size="24"
-                name="menu-select"
-              />
+              <Icon size="24" name="menu-select" />
             </button>
           </div>
 
-          <ul className={ classnames(st.pagination, "splide__pagination") }>
-            { data.map((item, id) => (
+          <ul className={classnames(st.pagination, "splide__pagination")}>
+            {data.map((item, id) => (
               <li
-                className={ classnames(st["pagination-item"], { [st.active]: id === currentIndex }) }
-                key={ id }
-                style={ { width: `${ 100 / data.length - 4}%` } }
+                className={classnames(st["pagination-item"], {
+                  [st.active]: id === currentIndex,
+                })}
+                key={id}
+                style={{ width: `${100 / data.length - 4}%` }}
                 onClick={() => (slider as any).current.go(id)}
               />
             ))}

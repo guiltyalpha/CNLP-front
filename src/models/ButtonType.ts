@@ -1,21 +1,35 @@
-export type IButtonType = "primary" | "colorfull" | "secondary" | "outlined" | "ghost" | "link" | "w-primary" | "checked" | "checked-disabled" | "error" | "task" | "store";
+export type IButtonType =
+  | "primary"
+  | "colorfull"
+  | "colorfull-error"
+  | "secondary"
+  | "outlined"
+  | "ghost"
+  | "link"
+  | "w-primary"
+  | "checked"
+  | "checked-disabled"
+  | "error"
+  | "task"
+  | "store"
+  | "icon";
 
 export const BtnSizes: any = {
   small: {
     padding: "9px 20px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
   medium: {
     padding: "13px 24px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
+    whiteSpace: "nowrap",
   },
   task: {
     padding: "8px 12px",
     minWidth: "auto",
-    whiteSpace: "nowrap"
-  }
+    whiteSpace: "nowrap",
+  },
 };
 
 export const BtnTypes: any = {
@@ -44,29 +58,117 @@ export const BtnTypes: any = {
     },
   },
   colorfull: {
+    overflow: "hidden",
+    position: "relative",
+    zIndex: "2",
     color: "#87f696",
-    background: "rgb(0 0 0 / 20%)",
-    borderColor: "#87f696",
-    fontSize: "16px",
-    lineHeight: "22px",
-    ":hover": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    border: "none",
+    borderRadius: "10px",
+    background:
+      "linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px top / calc(100% - 20px) 1px no-repeat, linear-gradient(to right, #547EBE 0%, #51DC5E 100%) left 10px bottom / calc(100% - 20px) 1px no-repeat",
+    "&::before, &::after": {
+      content: "''",
+      position: "absolute",
+      height: "calc(100% - 2px)",
+      width: "10px",
+      top: "0",
     },
-    ":active": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "&::before": {
+      left: "0",
+      borderRadius: "10px 0 0px 10px",
+      border: "1px solid #547EBE",
+      borderRight: "none",
     },
-    ":visited": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "&::after": {
+      right: "0",
+      borderRadius: "0 10px 10px 0",
+      border: "1px solid #51DC5E",
+      borderLeft: "none",
     },
-    ":focus": {
-      background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    "& div": {
+      overflow: "hidden",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      top: "0",
+      right: "0",
+      bottom: "0",
+      left: "0",
+      zIndex: "2",
     },
+    "& div::before": {
+      content: "''",
+      position: "absolute",
+      width: "100%",
+      height: "100%",
+      top: "0",
+      left: "0",
+      background:
+        "linear-gradient(55.95deg, #547EBE 0%, #51DC5E 100%) 0 0 / auto 100% no-repeat",
+      opacity: "0",
+      transition: "opacity 0.3s ease 0s",
+      zIndex: "-1",
+    },
+    "&:hover div::before": {
+      opacity: ".5",
+    },
+    // ":hover": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":active": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":visited": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
+    // ":focus": {
+    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
+    // },
     ":focus-visible": {
+      borderRadius: "10px",
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
     "&:disabled": {
-      background: "var(--button-primary-disabled-background-color)",
+      background: "#3F4646",
+      color: "#101313",
+      cursor: "not-allowed",
+
+      "&::before": {
+        border: "none",
+      },
+      "&::after": {
+        border: "none",
+      },
+    },
+  },
+  "colorfull-error": {
+    color: "#fc5b3f",
+    background: "rgb(0 0 0 / 20%)",
+    borderColor: "#fc5b3f",
+    fontSize: "16px",
+    lineHeight: "22px",
+    ":hover": {
+      background: "rgba(252, 91, 63, 0.05)",
+    },
+    ":active": {
+      background: "rgba(252, 91, 63, 0.1)",
+    },
+    ":visited": {
+      background: "rgba(252, 91, 63, 0.1)",
+    },
+    ":focus": {
+      background: "rgba(252, 91, 63, 0.05)",
+    },
+    ":focus-visible": {
+      outline: "2px solid #fc5b3f",
+      background: "rgba(252, 91, 63, 0.05)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": {
+      color: "rgba(255, 255, 255, 0.1)",
+      background: "rgba(0, 0, 0, 0.25)",
+      borderColor: "rgba(255, 255, 255, 0.1)",
       cursor: "not-allowed",
     },
   },
@@ -246,7 +348,6 @@ export const BtnTypes: any = {
     },
   },
   task: {
-    padding: "8px 12px",
     color: "var(--button-task-text-color)",
     background: "var(--button-task-background-color)",
     ":hover": {
@@ -279,6 +380,22 @@ export const BtnTypes: any = {
     ":focus-visible": {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
+    },
+  },
+  icon: {
+    padding: "0",
+    background: "transparent",
+    lineHeight: "1",
+    border: "none",
+    display: "flex",
+    alignItems: "center",
+    ":focus-visible": {
+      outline: "2px solid var(--button-primary-hover-background-color)",
+      outlineOffset: "2px",
+    },
+    "&:disabled": {
+      color: "var(--button-task-disabled-text-color)",
+      cursor: "not-allowed",
     },
   },
 };

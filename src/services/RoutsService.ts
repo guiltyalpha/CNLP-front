@@ -10,7 +10,11 @@ export const pageName = (pathName: string | null) => {
     "/privacy-policy": "Privacy policy",
     "/alpha-launcher": "AlphaLauncher",
     "/quest": "Quest",
-    "/online-meetup": "Online meetup",
+    "/events/online-meetup": "Online meetup",
+    "/events/twitterspace2": "Twitterspace2",
+    "/account": "Account",
+    "/login": "Login",
+    "/sign-up": "Sign Up",
   };
 
   if (pages[pathName]) {

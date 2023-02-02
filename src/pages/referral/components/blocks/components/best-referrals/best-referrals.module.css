@@ -1,0 +1,36 @@
+.wrapper {
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.table :global(.table-body-list > li:last-child) {
+  padding-bottom: 0;
+  border: none;
+}
+
+.table :global(.table-body-list > li:last-child) {
+  border: none;
+}
+
+.table :global(.table-body-list > li:last-child li) {
+  padding-bottom: 0;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+}
+
+.image {
+  width: 20px;
+  min-width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 768px) {
+  .wrapper {
+    width: calc(33.3% - 6px);
+  }
+}

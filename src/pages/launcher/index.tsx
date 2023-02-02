@@ -3,31 +3,29 @@ import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
-import { WagmiContext, ApiContext, AppContext } from "@context";
+import { WagmiContext, AppContext } from "@context";
 import { IProjects, IFilterItem, IFilterData } from "@models";
 import { Loader } from "@components";
+import { homeService } from "@api";
 
 import { ProjectGrid } from "./components/project-grid";
 import { Filter } from "./components/filter";
 
 import st from "./launcher.module.css";
 
-export const Launcher = () => {
+const Launcher = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
 
-  const getHomeProjectsData = useContextSelector(
-    ApiContext,
-    (state) => state.getHomeProjectsData
-  );
   const prevLocation = useContextSelector(
     AppContext,
-    (state) => state.prevLocation
+    state => state.prevLocation,
   );
 
-  const networks = useContextSelector(WagmiContext, (state) => state.networks);
+  const networks = useContextSelector(WagmiContext, state => state.networks);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [liveProjects, setLiveProjects] = useState<IProjects[]>([]);
@@ -36,7 +34,7 @@ export const Launcher = () => {
   const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
 
   const getProjects = async () => {
-    if (!networks || !getHomeProjectsData) {
+    if (!networks) {
       return;
     }
 
@@ -101,10 +99,10 @@ export const Launcher = () => {
     setFiltersData(filterTypes);
 
     try {
-      const { data: allProjects } = await getHomeProjectsData();
+      const { data: allProjects } = await homeService.getHomeProjectsData();
       const groupedProjects = HelperService.groupProjects(
         allProjects,
-        networks
+        networks,
       );
       const sortedProjects = HelperService.sortProjects(groupedProjects);
 
@@ -117,7 +115,7 @@ export const Launcher = () => {
     } catch (err: any) {
       LoggerService.error(
         "Error during getting projects on launcher page",
-        err
+        err,
       );
     } finally {
       setIsLoaded(true);
@@ -127,7 +125,7 @@ export const Launcher = () => {
   const activeFilters = useMemo(() => {
     const activeFilterItem: IFilterItem[] = [];
 
-    filtersData.forEach((filter) => {
+    filtersData.forEach(filter => {
       filter.items.forEach((item: IFilterItem) => {
         if (item.status) {
           activeFilterItem.push({ ...item, category: filter.title });
@@ -149,7 +147,7 @@ export const Launcher = () => {
       network: [],
     };
 
-    activeFilters.forEach((filterItem) => {
+    activeFilters.forEach(filterItem => {
       if (filterItem.category === "Category") {
         selectedFilters.category.push(filterItem.title);
       }
@@ -169,7 +167,7 @@ export const Launcher = () => {
   const checkItems = (projects: IProjects[]) => {
     const items: IProjects[] = [];
 
-    projects.forEach((project) => {
+    projects.forEach(project => {
       const projectCategory = project.isNFT ? "NFT sale" : "Token sale";
 
       let includeCategory = true;
@@ -179,7 +177,7 @@ export const Launcher = () => {
       if (filters.category.length > 0) {
         includeCategory = HelperService.ifInclude(
           filters.category,
-          projectCategory
+          projectCategory,
         );
       }
 
@@ -190,7 +188,7 @@ export const Launcher = () => {
       if (filters.network.length > 0) {
         includeNetwork = HelperService.ifInclude(
           filters.network,
-          project.network.networkName
+          project.network.networkName,
         );
       }
 
@@ -274,7 +272,7 @@ export const Launcher = () => {
               className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
               mb={3}
             >
-              AlphaLauncher
+              <Trans>AlphaLauncher</Trans>
             </Box>
 
             <Filter
@@ -315,3 +313,5 @@ export const Launcher = () => {
     </div>
   );
 };
+
+export default Launcher;

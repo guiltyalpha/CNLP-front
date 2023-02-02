@@ -10,12 +10,24 @@
 }
 
 .logo {
-  width: 146px;
+  flex: 1;
+  max-width: 146px;
   height: 25px;
-  margin-right: 20px;
+  margin-right: auto;
   display: inline-flex;
   align-items: center;
   color: var(--header-logo-color);
+  outline: none;
+}
+
+.logo.acc {
+  margin-left: auto;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  border-radius: 4px;
+  outline-offset: 4px;
 }
 
 .menu {
@@ -25,18 +37,63 @@
   cursor: pointer;
 }
 
+.menu:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  border-radius: 4px;
+  outline-offset: 2px;
+}
+
+.account {
+  width: 30px;
+  height: 30px;
+  padding: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(135 246 150 / 30%) !important;
+  border-radius: 50% !important;
+}
+
+.account.image {
+  color: #000;
+  border: 1px solid transparent;
+  overflow: hidden;
+}
+
+.account.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.account.svg {
+  color: #fafafa;
+}
+
 .wallet {
   display: none;
 }
 
 @media (min-width: 1280px) {
   .logo {
+    flex: auto;
     width: 187px;
     height: 32px;
+    margin-right: 20px;
+    margin-left: 0;
+  }
+
+  .logo.acc {
+    margin-left: 0;
+  }
+
+  .account-wrapper {
+    display: none;
   }
 
   .menu {
-    display: none;
+    display: none !important;
   }
 
   .wallet {

@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService } from "@services";
@@ -11,15 +12,15 @@ import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
 import st from "../tasks.module.css";
 
 type Props = {
-  data: any
-  type: "primary" | "sequence"
-  localTasksData: ILoyaltyTask[]
-  localPoints: ILoyaltyTaskPoints
-  projectSoonStatus: boolean
-  projectExpiredStatus: any
-  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
-}
+  data: any;
+  type: "primary" | "sequence";
+  localTasksData: ILoyaltyTask[];
+  localPoints: ILoyaltyTaskPoints;
+  projectSoonStatus: boolean;
+  projectExpiredStatus: any;
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+};
 
 const icons = {
   active: "loyalty-referal",
@@ -47,46 +48,49 @@ export const ReferalTask = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const [isExpired, setIsExpired] = useState<boolean>(false);
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isPreDone, setIsPreDone] = useState<boolean>(false);
 
-  const tooltipStatus = useMemo (() => {
-    if(!isWalletConnected) {
+  const tooltipStatus = useMemo(() => {
+    if (!accountInfo?.connected) {
       return "Login via Wallet to start task";
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return "The project hasn't started yet";
     }
 
     return "";
-  }, [isWalletConnected, projectSoonStatus]);
+  }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
-    if(data.status === "done") {
+    if (data.status === "done") {
       return false;
     }
 
-    if(data.status === "expired") {
+    if (data.status === "expired") {
       return false;
     }
 
-    if(projectSoonStatus) {
+    if (projectSoonStatus) {
       return true;
     }
 
-    if(projectExpiredStatus.status) {
+    if (projectExpiredStatus.status) {
       return true;
     }
 
-    if(data.startAt && data.endAt) {
+    if (data.startAt && data.endAt) {
       return true;
     }
 
-    if(data.startAt === null && data.endAt === null && data.body.completedAt) {
+    if (data.startAt === null && data.endAt === null && data.body.completedAt) {
       return true;
     }
 
@@ -99,11 +103,11 @@ export const ReferalTask = ({
   }, [data]);
 
   const status: TStatus = useMemo(() => {
-    if(isDone) {
+    if (isDone) {
       return "done";
     }
 
-    if(isExpired) {
+    if (isExpired) {
       return "expired";
     }
 
@@ -111,7 +115,7 @@ export const ReferalTask = ({
   }, [isDone, isExpired]);
 
   const buttonName = useMemo(() => {
-    if(isPreDone) {
+    if (isPreDone) {
       return "Copied";
     }
 
@@ -119,7 +123,7 @@ export const ReferalTask = ({
   }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
-    if(tooltipStatus !== "") {
+    if (tooltipStatus !== "") {
       return true;
     }
 
@@ -137,126 +141,141 @@ export const ReferalTask = ({
   };
 
   const handleTaskExpired = () => {
-    const index = localTasksData.findIndex((task: ILoyaltyTask) => task.id === data.id);
+    const index = localTasksData.findIndex(
+      (task: ILoyaltyTask) => task.id === data.id,
+    );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
     item.status = "expired";
 
-    setLocalTasksData([
-      ...localTasksData,
-      item
-    ]);
+    setLocalTasksData([...localTasksData, item]);
 
-    setLocalPoints(
-      {
-        total: localPoints.total - item.points,
-        available: localPoints.available,
-        earned: localPoints.earned
-      }
-    );
+    setLocalPoints({
+      total: localPoints.total - item.points,
+      available: localPoints.available,
+      earned: localPoints.earned,
+    });
 
     setIsExpired(true);
   };
 
   return (
-    <Tooltip
-      value={ tooltipStatus }
-      placement="top"
-      followCursor
-    >
-      <section className={ classnames(st.wrapper, st["wrapper-referal"], { [st.blocked]: tooltipStatus !== "", [st.done]: status !== "active" }) }>
-        <Box className={ classnames( st.left ) }>
+    <Tooltip value={tooltipStatus} placement="top" followCursor>
+      <section
+        className={classnames(st.wrapper, st["wrapper-referal"], {
+          [st.blocked]: tooltipStatus !== "",
+          [st.done]: status !== "active",
+        })}
+      >
+        <Box className={classnames(st.left)}>
           <div>
-            <div className={ classnames( st.score, st["score-referal"] ) }>
-              <div className={ st["icon-wrapper"] }>
-                <Icon
-                  name={ icons[status] }
-                  size="24"
-                />
+            <div className={classnames(st.score, st["score-referal"])}>
+              <div className={st["icon-wrapper"]}>
+                <Icon name={icons[status]} size="24" />
               </div>
 
-              { status === "active" && (
+              {status === "active" && (
                 <Box
                   component="p"
-                  className={ classnames( st.point, "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color") }
-                  ml={ 1 }
-                >{ HelperService.addNumberSeparator(data.points) }<span className="c-font-14-16 c-fw-500 c-font-color">pnt</span></Box>
-              ) }
+                  className={classnames(
+                    st.point,
+                    "c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color",
+                  )}
+                  ml={1}
+                >
+                  {HelperService.addNumberSeparator(data.points)}
+                  <span className="c-font-14-16 c-fw-500 c-font-color">
+                    pnt
+                  </span>
+                </Box>
+              )}
 
-              { (status === "done" || status === "expired") && (
+              {(status === "done" || status === "expired") && (
                 <Box
                   className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                   component="p"
-                  ml={ 1 }
-                >{ status === "done" ? "DONE!" : "EXPIRED" }</Box>
-              ) }
+                  ml={1}
+                >
+                  {status === "done" ? "DONE!" : "EXPIRED"}
+                </Box>
+              )}
             </div>
 
-            <Box mt={ { xs: 0, md: 1 } }>
-              { showTimer && (
-                <div className={ st.timer }>
+            <Box mt={{ xs: 0, md: 1 }}>
+              {showTimer && (
+                <div className={st.timer}>
                   <TimeStatus
-                    soonStatus={ projectSoonStatus }
-                    expiredStatus={ projectExpiredStatus }
-                    dateCompleted={ data.body.completedAt }
-                    dateStart={ data.startAt }
-                    dateEnd={ data.endAt }
-                    done={ status === "done" }
+                    soonStatus={projectSoonStatus}
+                    expiredStatus={projectExpiredStatus}
+                    dateCompleted={data.body.completedAt}
+                    dateStart={data.startAt}
+                    dateEnd={data.endAt}
+                    done={status === "done"}
                     color="var(--text-color-2)"
-                    colorfull={ true }
-                    expiredDate={ true }
+                    colorfull={true}
+                    expiredDate={true}
                     format="MMMM dd"
-                    onComplete={ () => {
+                    onComplete={() => {
                       handleTaskExpired();
-                    } }
+                    }}
                   />
                 </div>
-              ) }
+              )}
 
-              { (status === "done" || status === "expired") && (
+              {(status === "done" || status === "expired") && (
                 <Box
                   className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                  mt={ 1 }
+                  mt={1}
                   component="p"
-                >Earned { status === "done" ? HelperService.addNumberSeparator(data.points) : 0 }pnt</Box>
-              ) }
+                >
+                  <Trans>Earned</Trans>{" "}
+                  {status === "done"
+                    ? HelperService.addNumberSeparator(data.points)
+                    : 0}
+                  pnt
+                </Box>
+              )}
             </Box>
           </div>
         </Box>
 
-        <section className={ st.content }>
-          <div className={ st["social-content"] }>
+        <section className={st.content}>
+          <div className={st["social-content"]}>
             <Box
               className="c-font-color"
-              mr={ { md: 2 } }
-              mb={ { xs: status === "active" ? 1.5 : 0 } }
+              mr={{ md: 2 }}
+              mb={{ xs: status === "active" ? 1.5 : 0 }}
             >
-              <p className="c-font-24-29 c-fw-500">{ data.title }</p>
+              <p className="c-font-24-29 c-fw-500">{data.title}</p>
 
-              { data.body.description && (
-                <Markdown>{ HelperService.parseMd(data.body.description) }</Markdown>
-              ) }
+              {data.body.description && (
+                <Markdown>
+                  {HelperService.parseMd(data.body.description)}
+                </Markdown>
+              )}
             </Box>
 
-            { status === "active" && (
+            {status === "active" && (
               <Button
-                className={ st.button }
+                className={st.button}
                 style="task"
                 size="task"
                 type="button"
-                loading={ false }
-                disabled={ isDisabled }
-                onClick={ handleClick }
+                loading={false}
+                disabled={isDisabled}
+                onClick={handleClick}
               >
-                <div className={ classnames(st["button-content"]) }>
+                <div className={classnames(st["button-content"])}>
                   <Icon
-                    name={ !isPreDone ? "link" : "check-mark" }
-                    size={ !isPreDone ? "16" : "12" }
+                    name={!isPreDone ? "link" : "check-mark"}
+                    size={!isPreDone ? "16" : "12"}
                   />
 
-                  <span>{ buttonName }</span>
+                  <Box component="span" ml={1}>
+                    {buttonName}
+                  </Box>
                 </div>
               </Button>
-            ) }
+            )}
           </div>
         </section>
       </section>

@@ -42,10 +42,11 @@ ENV REACT_APP_ONE_SIGNAL $REACT_APP_ONE_SIGNAL
 ENV REACT_APP_ANALYTICS_HOST $REACT_APP_ANALYTICS_HOST
 ENV REACT_APP_BLOG_HOST $REACT_APP_BLOG_HOST
 
+RUN npm run compile
 RUN npm run build
 
 # nginx state for serving content
-FROM public.ecr.aws/f2g8j8i0/nginx:1.21.6-alpine-cured
+FROM public.ecr.aws/f2g8j8i0/nginx:1.22.1-debian-extras
 COPY nginx.conf /etc/nginx/
 COPY --from=build /app/build /usr/share/nginx/html
 EXPOSE 80

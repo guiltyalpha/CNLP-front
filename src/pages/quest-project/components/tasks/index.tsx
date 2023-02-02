@@ -4,14 +4,12 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { cloneDeep } from "lodash";
+import { Trans } from "@lingui/macro";
 
-import {
-  Tabs,
-  Scroll,
-} from "@components";
+import { Tabs, Scroll } from "@components";
 import { AppContext } from "@context";
 import {
-  TTabs,
+  TLoyaltyTabs,
   ILoyaltyProject,
   ILoyaltyTask,
   ELoyaltyTaskTitle,
@@ -19,21 +17,21 @@ import {
   ILoyaltyMultipleSuggestion,
 } from "@models";
 
-import { ConnectWallet } from "../connect-wallet";
+import { ConnectAccount } from "../connect-account";
 import { Scoreboard } from "../scoreboard";
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
 
 type Props = {
-  projectData: ILoyaltyProject | null
-  localTasksData: ILoyaltyTask[]
-  localPoints: ILoyaltyTaskPoints
-  projectSoonStatus: boolean
-  projectExpiredStatus: any
-  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>
-}
+  projectData: ILoyaltyProject | null;
+  localTasksData: ILoyaltyTask[];
+  localPoints: ILoyaltyTaskPoints;
+  projectSoonStatus: boolean;
+  projectExpiredStatus: any;
+  setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+};
 
 export const Tasks = ({
   projectData,
@@ -44,20 +42,25 @@ export const Tasks = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
-  const [activeTab, setActiveTab] = useState<TTabs | string>("Tasks");
+  const [activeTab, setActiveTab] = useState<TLoyaltyTabs | string>("Tasks");
   const [activeFilter, setActiveFilter] = useState<string>("All tasks");
-  const isWalletConnected = useContextSelector(AppContext, state => state.isWalletConnected);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const tasks = useMemo(() => {
-    if(activeFilter === "All tasks") {
+    if (activeFilter === "All tasks") {
       return localTasksData;
     }
 
-    return localTasksData.filter(task => (ELoyaltyTaskTitle as any)[task.type] === activeFilter);
+    return localTasksData.filter(
+      task => (ELoyaltyTaskTitle as any)[task.type] === activeFilter,
+    );
   }, [localTasksData, activeFilter]);
 
   const tasksList = useMemo(() => {
-    if(!tasks) {
+    if (!tasks) {
       return [];
     }
 
@@ -67,57 +70,71 @@ export const Tasks = ({
     const nullable: ILoyaltyTask[] = [];
 
     tasks.forEach((task: ILoyaltyTask) => {
-      if(task.status === "active" || task.status === "additionalProgram" ) {
-        if(task.startAt === null || task.endAt === null) {
+      if (task.status === "active" || task.status === "additionalProgram") {
+        if (task.startAt === null || task.endAt === null) {
           nullable.push(task);
         } else {
           active.push(task);
         }
       }
 
-      if(task.status === "multipleDone") {
+      if (task.status === "multipleDone") {
         let isExpired = false;
 
-        if(task.endAt) {
+        if (task.endAt) {
           const currentDate = DateTime.now().toUnixInteger();
 
-          isExpired = currentDate > DateTime.fromISO(task.endAt).toUnixInteger();
+          isExpired =
+            currentDate > DateTime.fromISO(task.endAt).toUnixInteger();
         }
 
-        if(!task.endAt && projectData?.endAt) {
+        if (!task.endAt && projectData?.endAt) {
           const currentDate = DateTime.now().toUnixInteger();
 
-          isExpired = currentDate > DateTime.fromISO(projectData?.endAt).toUnixInteger();
+          isExpired =
+            currentDate > DateTime.fromISO(projectData?.endAt).toUnixInteger();
         }
 
-        if(!task.body.suggestions && !isExpired) {
+        if (!task.body.suggestions && !isExpired) {
           const taskItem = cloneDeep(task);
           taskItem["multipleStatus"] = "active";
 
-          if(task.startAt === null || task.endAt === null) {
+          if (task.startAt === null || task.endAt === null) {
             nullable.push(taskItem);
           } else {
             active.push(taskItem);
           }
         }
 
-        if(task.body.suggestions && task.body.suggestions.length > 0 && task.body.attempts) {
-          const isDone = task.body.suggestions?.find((task: ILoyaltyMultipleSuggestion) => task.status === "confirmed" || task.status === "rejected");
+        if (
+          task.body.suggestions &&
+          task.body.suggestions.length > 0 &&
+          task.body.attempts
+        ) {
+          const isDone = task.body.suggestions?.find(
+            (task: ILoyaltyMultipleSuggestion) =>
+              task.status === "confirmed" || task.status === "rejected",
+          );
 
-          if(isDone) {
+          if (isDone) {
             const taskItem = cloneDeep(task);
             taskItem["multipleStatus"] = "done";
 
             done.push(taskItem);
           }
 
-          const isOnReview = task.body.suggestions?.find((task: ILoyaltyMultipleSuggestion) => task.status === "onReview");
+          const isOnReview = task.body.suggestions?.find(
+            (task: ILoyaltyMultipleSuggestion) => task.status === "onReview",
+          );
 
-          if((isOnReview || task.body.suggestions.length < task.body.attempts) && !isExpired) {
+          if (
+            (isOnReview || task.body.suggestions.length < task.body.attempts) &&
+            !isExpired
+          ) {
             const taskItem = cloneDeep(task);
             taskItem["multipleStatus"] = "active";
 
-            if(task.startAt === null || task.endAt === null) {
+            if (task.startAt === null || task.endAt === null) {
               nullable.push(taskItem);
             } else {
               active.push(taskItem);
@@ -126,21 +143,21 @@ export const Tasks = ({
         }
       }
 
-      if(task.status === "done") {
+      if (task.status === "done") {
         done.push(task);
       }
 
-      if(task.status === "expired") {
+      if (task.status === "expired") {
         expired.push(task);
       }
     });
 
     nullable.sort((a, b) => {
-      if(a.points > b.points) {
+      if (a.points > b.points) {
         return -1;
       }
 
-      if(a.points < b.points) {
+      if (a.points < b.points) {
         return 1;
       }
 
@@ -151,48 +168,55 @@ export const Tasks = ({
       let ta: any = null;
       let tb: any = null;
 
-      if(a.body?.additionalProgram?.additionalProgramEndAt) {
-        ta = DateTime.fromISO(a.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      if (a.body?.additionalProgram?.additionalProgramEndAt) {
+        ta = DateTime.fromISO(
+          a.body.additionalProgram.additionalProgramEndAt,
+        ).toUnixInteger();
       }
 
-      if(!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
+      if (!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
         ta = DateTime.fromISO(a.endAt).toUnixInteger();
       }
 
-      if(b.body?.additionalProgram?.additionalProgramEndAt) {
-        tb = DateTime.fromISO(b.body.additionalProgram.additionalProgramEndAt).toUnixInteger();
+      if (b.body?.additionalProgram?.additionalProgramEndAt) {
+        tb = DateTime.fromISO(
+          b.body.additionalProgram.additionalProgramEndAt,
+        ).toUnixInteger();
       }
 
-      if(!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
+      if (!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
         tb = DateTime.fromISO(b.endAt).toUnixInteger();
       }
 
-      if(ta < tb) {
+      if (ta < tb) {
         return -1;
       }
 
-      if(ta > tb) {
+      if (ta > tb) {
         return 1;
       }
 
-      if(a.points > b.points) {
+      if (a.points > b.points) {
         return -1;
       }
 
-      if(a.points < b.points) {
+      if (a.points < b.points) {
         return 1;
       }
 
       return 0;
     });
 
-
     done.sort((a, b) => {
-      if ((ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]) {
+      if (
+        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
+      ) {
         return 1;
       }
 
-      if ((ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]) {
+      if (
+        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
+      ) {
         return -1;
       }
 
@@ -200,11 +224,15 @@ export const Tasks = ({
     });
 
     expired.sort((a, b) => {
-      if ((ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]) {
+      if (
+        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
+      ) {
         return 1;
       }
 
-      if ((ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]) {
+      if (
+        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
+      ) {
         return -1;
       }
 
@@ -219,90 +247,106 @@ export const Tasks = ({
       {
         id: 1,
         tab: "Tasks",
-        title: `Tasks (${ tasksList && tasksList.length })`
+        title: `Tasks (${tasksList && tasksList.length})`,
       },
       {
         id: 2,
         tab: "Scoreboard",
-        title: "Scoreboard"
-      }
+        title: "Scoreboard",
+      },
     ];
   }, [tasksList]);
 
   return (
     <Box component="section">
-      <Box
-        component="section"
-        mb={ 3 }
-      >
+      <Box component="section" mb={3}>
         <Tabs
-          activeTab={ activeTab }
-          tabs={ tabs }
-          changeFn={ (tab) => setActiveTab(tab) }
+          activeTab={activeTab}
+          tabs={tabs}
+          changeFn={tab => setActiveTab(tab)}
         />
       </Box>
 
-      { activeTab === "Tasks" && (
+      {activeTab === "Tasks" && (
         <>
           <section>
-            { !isWalletConnected && (
-              <ConnectWallet title="Tasks are disabled, to make them available, please login"/>
-            ) }
+            {!accountInfo?.connected && (
+              <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+            )}
 
-            { projectData && projectData.taskTypes.length > 1 && (
+            {projectData && projectData.taskTypes.length > 1 && (
               <Box
-                className={ classnames(st["filter-wrapper"]) }
+                className={classnames(st["filter-wrapper"])}
                 component="section"
-                mb={ 1.5 }
+                mb={1.5}
               >
-                <div className={ st["filter-content"] }>
-                  <Scroll overflowBehavior={ { x: "scroll", y: "hidden" } } type="table">
-                    <ul className={ st.filter }>
+                <div className={st["filter-content"]}>
+                  <Scroll
+                    overflowBehavior={{ x: "scroll", y: "hidden" }}
+                    type="table"
+                  >
+                    <ul className={st.filter}>
                       <li>
                         <button
-                          className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === "All tasks" }, "c-font-16-20") }
-                          onClick={ () => setActiveFilter("All tasks") }
-                        >All tasks</button>
+                          className={classnames(
+                            st["filter-item"],
+                            {
+                              [st["filter-item-active"]]:
+                                activeFilter === "All tasks",
+                            },
+                            "c-font-16-20",
+                          )}
+                          onClick={() => setActiveFilter("All tasks")}
+                        >
+                          <Trans>All tasks</Trans>
+                        </button>
                       </li>
 
-                      { projectData.taskTypes
-                        .filter((value, index, self) => self.indexOf(value) === index)
+                      {projectData.taskTypes
+                        .filter(
+                          (value, index, self) => self.indexOf(value) === index,
+                        )
                         .map((type, it) => (
-                          <li key={ it }>
+                          <li key={it}>
                             <button
-                              className={ classnames(st["filter-item"], { [st["filter-item-active"]]: activeFilter === type }, "c-font-16-20") }
-                              onClick={ () => setActiveFilter(type) }
+                              className={classnames(
+                                st["filter-item"],
+                                {
+                                  [st["filter-item-active"]]:
+                                    activeFilter === type,
+                                },
+                                "c-font-16-20",
+                              )}
+                              onClick={() => setActiveFilter(type)}
                             >
-                              { type }
+                              {type}
                             </button>
                           </li>
-                        ) )
-                      }
+                        ))}
                     </ul>
                   </Scroll>
                 </div>
               </Box>
-            ) }
+            )}
 
             <Items
-              tasks={ tasksList }
-              projectSoonStatus={ projectSoonStatus }
-              projectExpiredStatus={ projectExpiredStatus }
-              localTasksData={ localTasksData }
-              localPoints={ localPoints }
-              setLocalTasksData={ setLocalTasksData }
-              setLocalPoints={ setLocalPoints }
+              tasks={tasksList}
+              projectSoonStatus={projectSoonStatus}
+              projectExpiredStatus={projectExpiredStatus}
+              localTasksData={localTasksData}
+              localPoints={localPoints}
+              setLocalTasksData={setLocalTasksData}
+              setLocalPoints={setLocalPoints}
             />
           </section>
-          { tasksList && tasksList.length === 0 && (
+
+          {tasksList && tasksList.length === 0 && (
             <p className="c-font-16-20 c-font-color">No tasks</p>
           )}
         </>
-      ) }
+      )}
 
-      { activeTab === "Scoreboard" && (
-        <Scoreboard />
-      ) }
+      {activeTab === "Scoreboard" && <Scoreboard />}
     </Box>
   );
 };

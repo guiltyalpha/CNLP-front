@@ -1,0 +1,61 @@
+.content {
+  max-width: 490px;
+}
+
+.button {
+  width: 100%;
+  max-width: 328px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.butt {
+  padding: 13px !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.button-twitter svg {
+  color: var(--tasks-twitter-icon-color);
+}
+
+.button-discord svg {
+  color: var(--tasks-discord-icon-color);
+}
+
+.button-telegram svg {
+  color: var(--tasks-telegram-icon-color);
+}
+
+.soc-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.soc {
+  flex: 1;
+  max-width: 328px;
+  padding: 11px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 10px;
+}
+
+.disconnect {
+  display: none;
+}
+
+@media screen and (min-width: 768px) {
+  .disconnect {
+    display: block;
+  }
+
+  .butt {
+    min-width: 146px !important;
+  }
+}
