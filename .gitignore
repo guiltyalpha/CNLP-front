@@ -24,3 +24,5 @@ yarn-debug.log*
 yarn-error.log*
 
 tasks.txt
+
+.idea
