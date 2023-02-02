@@ -125,7 +125,7 @@ export const CurrentReferralRank = () => {
             <div className={st["info-decor"]} />
 
             <p className="c-font-12-16 c-font-color c-nowrap c-text-right">
-              {referralRankReachedVolume}AQ
+              {referralRankReachedVolume} AQ
             </p>
           </Box>
         </Box>
@@ -145,7 +145,7 @@ export const CurrentReferralRank = () => {
           <div className={st["progress-footer"]}>
             {currentRank && currentRank.name && currentRank.tokensFrom >= 0 && (
               <p className="c-font-12-16 c-font-color-2">
-                {currentRank.tokensFrom}AQ - <Trans>Rank</Trans>{" "}
+                {currentRank.tokensFrom} AQ - <Trans>Rank</Trans>{" "}
                 {currentRank.name}
               </p>
             )}
@@ -156,7 +156,7 @@ export const CurrentReferralRank = () => {
                 className="c-font-12-16 c-font-color-2"
                 ml="auto"
               >
-                {nextRank.tokensFrom}AQ - <Trans>Rank</Trans> {nextRank.name}
+                {nextRank.tokensFrom} AQ - <Trans>Rank</Trans> {nextRank.name}
               </Box>
             )}
           </div>
@@ -168,7 +168,7 @@ export const CurrentReferralRank = () => {
           <Box className="c-font-12-16 c-font-color" component="p">
             <Trans>You need</Trans>{" "}
             <Box component="span" mr={0.5}>
-              {neededPoints ? neededPoints : "... "}AQ
+              {neededPoints ? neededPoints : "... "} AQ
             </Box>
             <Trans>to get the next referral level</Trans>
           </Box>
