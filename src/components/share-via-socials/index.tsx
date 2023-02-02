@@ -16,6 +16,10 @@ export const ShareViaSocials = () => {
     AppContext,
     state => state.accountInfo,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -42,6 +46,8 @@ export const ShareViaSocials = () => {
         referral_share_source: source,
         previous_page: prevLocation?.current || null,
         current_page: location.pathname,
+        is_wallet_connected: isWalletConnected,
+        is_logined: Boolean(accountInfo?.connected),
       },
     });
 

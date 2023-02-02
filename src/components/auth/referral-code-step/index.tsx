@@ -58,6 +58,10 @@ export const ReferralCodeStep = ({ authType }: Props) => {
     AppContext,
     state => state.prevLocation,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const location = useLocation();
 
@@ -124,6 +128,8 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           signup_with_referral: false,
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 
@@ -158,6 +164,8 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           signup_with_referral: true,
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
       formik.resetForm();
@@ -217,6 +225,8 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           signup_with_referral: true,
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
     } catch (error: any) {

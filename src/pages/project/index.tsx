@@ -74,6 +74,10 @@ const Project = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -599,6 +603,8 @@ const Project = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 

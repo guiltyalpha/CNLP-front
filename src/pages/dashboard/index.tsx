@@ -80,6 +80,10 @@ const Dashboard = () => {
     AppContext,
     state => state.prevLocation,
   );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const connectWalletF = useContextSelector(
     AppContext,
@@ -263,6 +267,8 @@ const Dashboard = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 

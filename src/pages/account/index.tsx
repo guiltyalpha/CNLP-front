@@ -28,6 +28,10 @@ const Account = () => {
     AppContext,
     state => state.prevLocation,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
 
@@ -85,6 +89,8 @@ const Account = () => {
       eventOptions: {
         previous_page: prevLocation?.current || null,
         current_page: location.pathname,
+        is_wallet_connected: isWalletConnected,
+        is_logined: Boolean(accountInfo?.connected),
       },
     });
 

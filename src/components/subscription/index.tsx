@@ -30,6 +30,14 @@ export const Subscription = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
@@ -63,6 +71,8 @@ export const Subscription = () => {
             eventOptions: {
               previous_page: prevLocation?.current || null,
               current_page: location.pathname,
+              is_wallet_connected: isWalletConnected,
+              is_logined: Boolean(accountInfo?.connected),
             },
           });
 

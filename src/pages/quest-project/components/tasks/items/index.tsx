@@ -51,6 +51,14 @@ export const Items = ({
     AppContext,
     state => state.prevLocation,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const location = useLocation();
 
@@ -67,6 +75,8 @@ export const Items = ({
         quest_points_sum: questPointsSum,
         previous_page: prevLocation?.current || null,
         current_page: location.pathname,
+        is_wallet_connected: isWalletConnected,
+        is_logined: Boolean(accountInfo?.connected),
       },
     });
   };

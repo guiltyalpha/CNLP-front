@@ -87,10 +87,6 @@ export const App = () => {
     state => state.sendAnalyticsData,
   );
 
-  const isWalletConnected = useContextSelector(
-    AppContext,
-    state => state.isWalletConnected,
-  );
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
@@ -107,6 +103,14 @@ export const App = () => {
   const disconnectAccount = useContextSelector(
     AppContext,
     state => state.disconnectAccount,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
   );
 
   const language = useContextSelector(
@@ -167,6 +171,8 @@ export const App = () => {
                 push_notification_id: userId || "",
                 previous_page: prevLocation?.current || null,
                 current_page: location.pathname,
+                is_wallet_connected: isWalletConnected,
+                is_logined: Boolean(accountInfo?.connected),
               },
             });
 
@@ -232,6 +238,8 @@ export const App = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 
@@ -261,6 +269,8 @@ export const App = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 
@@ -290,6 +300,8 @@ export const App = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 
@@ -319,6 +331,8 @@ export const App = () => {
         eventOptions: {
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
 

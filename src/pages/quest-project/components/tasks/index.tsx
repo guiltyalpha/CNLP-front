@@ -50,7 +50,10 @@ export const Tasks = ({
     AppContext,
     state => state.accountInfo,
   );
-
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
@@ -275,6 +278,8 @@ export const Tasks = ({
           filter_type: type,
           previous_page: prevLocation?.current || null,
           current_page: location.pathname,
+          is_wallet_connected: isWalletConnected,
+          is_logined: Boolean(accountInfo?.connected),
         },
       });
     };
@@ -294,6 +299,8 @@ export const Tasks = ({
                 eventOptions: {
                   previous_page: prevLocation?.current || null,
                   current_page: location.pathname,
+                  is_wallet_connected: isWalletConnected,
+                  is_logined: Boolean(accountInfo?.connected),
                 },
               });
             } else if (tab === "Scoreboard") {
@@ -302,6 +309,8 @@ export const Tasks = ({
                 eventOptions: {
                   previous_page: prevLocation?.current || null,
                   current_page: location.pathname,
+                  is_wallet_connected: isWalletConnected,
+                  is_logined: Boolean(accountInfo?.connected),
                 },
               });
             }

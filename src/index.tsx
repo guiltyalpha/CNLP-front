@@ -60,8 +60,6 @@ if (
   }
 }
 
-amplitude.initialize();
-
 if (process.env.REACT_APP_ENVIRONMENT === "prod") {
   if (process && process.env && process.env.REACT_APP_GTAG) {
     install(process.env.REACT_APP_GTAG);

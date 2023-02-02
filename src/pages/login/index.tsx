@@ -54,6 +54,10 @@ const Login = () => {
     AppContext,
     state => state.setAccountInfo,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
 
   const handleAuth = async (data: TSocialDataType, type: TSocialAuthType) => {
     setAuthType(type);
@@ -63,6 +67,8 @@ const Login = () => {
         login_source: type,
         previous_page: prevLocation?.current || null,
         current_page: location.pathname,
+        is_wallet_connected: isWalletConnected,
+        is_logined: Boolean(accountInfo?.connected),
       },
     });
 
@@ -105,6 +111,8 @@ const Login = () => {
           eventOptions: {
             previous_page: prevLocation?.current || null,
             current_page: location.pathname,
+            is_wallet_connected: isWalletConnected,
+            is_logined: Boolean(accountInfo?.connected),
           },
         });
 
@@ -159,6 +167,8 @@ const Login = () => {
       eventOptions: {
         previous_page: prevLocation?.current || null,
         current_page: location.pathname,
+        is_wallet_connected: isWalletConnected,
+        is_logined: Boolean(accountInfo?.connected),
       },
     });
 
