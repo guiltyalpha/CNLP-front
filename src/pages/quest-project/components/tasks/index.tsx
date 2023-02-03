@@ -28,6 +28,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 enum ETaskType {
@@ -49,6 +50,7 @@ export const Tasks = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const filterTypes: ITask[] = [
     {
@@ -209,6 +211,7 @@ export const Tasks = ({
           localPoints={localPoints}
           setLocalTasksData={setLocalTasksData}
           setLocalPoints={setLocalPoints}
+          getScores={getScores}
         />
       </section>
 

@@ -22,7 +22,6 @@ import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
 import { Scoreboard } from "./components/scoreboard";
-import { ClaimPopup } from "./components/claim-popup";
 
 import st from "./loyalty.module.css";
 
@@ -30,8 +29,6 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
-
-  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(true);
 
   const userPrizePool: IPrize[] = [
     {
@@ -212,12 +209,6 @@ const QuestProject = () => {
           <>
             {projectData && (
               <>
-                <ClaimPopup
-                  isPopupOpened={isPopupOpened}
-                  setIsPopupOpened={setIsPopupOpened}
-                  userPrizePool={userPrizePool}
-                />
-
                 <Box className={st.header}>
                   <Header projectData={projectData} />
                 </Box>
@@ -242,6 +233,7 @@ const QuestProject = () => {
                     projectExpiredStatus={projectExpiredStatus}
                     setLocalTasksData={setLocalTasksData}
                     setLocalPoints={setLocalPoints}
+                    getScores={getScores}
                   />
                 </Box>
               </>

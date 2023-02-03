@@ -10,6 +10,7 @@ import { accountService } from "@api";
 
 import { Trop } from "./components/trop";
 import { PrizePool } from "./components/prize-pool";
+import { ClaimPopup } from "./components/claim-popup";
 
 import st from "./sticky-menu.module.css";
 
@@ -27,6 +28,7 @@ export const StickyMenu: FC<Props> = ({
   userPrizePool,
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
 
   const claim = async () => {
     try {
@@ -44,6 +46,13 @@ export const StickyMenu: FC<Props> = ({
     <>
       {projectData && (
         <div className={st.wrapper}>
+          <ClaimPopup
+            isPopupOpened={isPopupOpened}
+            setIsPopupOpened={setIsPopupOpened}
+            userPrizePool={userPrizePool}
+            claim={claim}
+          />
+
           <div className={st.content}>
             <Trop place="40" localPoints={localPoints} />
 
@@ -92,7 +101,7 @@ export const StickyMenu: FC<Props> = ({
                 type="button"
                 loading={!isLoaded}
                 disabled={true}
-                onClick={claim}
+                onClick={() => setIsPopupOpened(true)}
               >
                 <Trans>Claim</Trans>
               </Button>

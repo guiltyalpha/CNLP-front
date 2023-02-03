@@ -21,6 +21,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 const icons = {
@@ -47,6 +48,7 @@ export const SocialTaskTwitterVisitLink = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -202,6 +204,7 @@ export const SocialTaskTwitterVisitLink = ({
 
         setActiveStatus(3);
         setIsDone(true);
+        getScores();
 
         return;
       }

@@ -34,6 +34,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 const icons = {
@@ -62,6 +63,7 @@ export const QuestionTask = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -162,6 +164,7 @@ export const QuestionTask = ({
 
         formik.resetForm();
         setIsDone(true);
+        getScores();
 
         return;
       }

@@ -32,6 +32,7 @@ type Props = {
   localPoints: ILoyaltyTaskPoints;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 export const Items = ({
@@ -42,6 +43,7 @@ export const Items = ({
   localPoints,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   return (
     <section className={st.tasks}>
@@ -58,6 +60,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -73,6 +76,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -88,6 +92,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -118,6 +123,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -133,6 +139,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -149,6 +156,7 @@ export const Items = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  getScores={getScores}
                 />
               );
             }
@@ -163,6 +171,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -178,6 +187,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -193,6 +203,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -209,6 +220,7 @@ export const Items = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  getScores={getScores}
                 />
               );
             }
@@ -223,6 +235,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -238,6 +251,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -253,6 +267,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -268,6 +283,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -283,6 +299,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -298,6 +315,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -313,6 +331,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }
@@ -328,6 +347,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                getScores={getScores}
               />
             );
           }

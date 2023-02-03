@@ -35,6 +35,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 const icons = {
@@ -62,6 +63,7 @@ export const SuggestionsTask = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -145,6 +147,7 @@ export const SuggestionsTask = ({
 
         formik.resetForm();
         setIsDone(true);
+        getScores();
       }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);

@@ -12,14 +12,16 @@ import st from "./claim-popup.module.css";
 
 type Props = {
   isPopupOpened: boolean;
-  setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
   userPrizePool: IPrize[];
+  setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
+  claim: () => Promise<void>;
 };
 
 export const ClaimPopup: FC<Props> = ({
   isPopupOpened,
-  setIsPopupOpened,
   userPrizePool,
+  setIsPopupOpened,
+  claim,
 }) => {
   return (
     <>
@@ -86,6 +88,7 @@ export const ClaimPopup: FC<Props> = ({
                   size="medium"
                   type="button"
                   onClick={() => {
+                    claim();
                     setIsPopupOpened(false);
                   }}
                 >
