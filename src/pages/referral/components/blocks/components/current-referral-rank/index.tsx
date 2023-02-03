@@ -1,13 +1,12 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-// import { Link } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
-import { ReferralRanksRule } from "@models";
-import { CountDown, InviteReferralButton } from "@components";
+import { ReferralRanksRule, ELinks } from "@models";
+import { CountDown, InviteReferralButton, Button } from "@components";
 
 import { Profit } from "./components/profit";
 
@@ -88,9 +87,15 @@ export const CurrentReferralRank = () => {
       <Box component="header" className={st.header}>
         <p className="c-font-14-20 c-font-color">Current Referral Rank</p>
 
-        {/* <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+        <Button
+          className={st.link}
+          href={ELinks.faq}
+          type="button"
+          style="link"
+          target="_blank"
+        >
           FAQ
-        </Link> */}
+        </Button>
       </Box>
 
       <Box className={st["pre-head"]} mb={2}>
@@ -120,7 +125,7 @@ export const CurrentReferralRank = () => {
             <div className={st["info-decor"]} />
 
             <p className="c-font-12-16 c-font-color c-nowrap c-text-right">
-              {referralRankReachedVolume}AQ
+              {referralRankReachedVolume} AQ
             </p>
           </Box>
         </Box>
@@ -140,7 +145,7 @@ export const CurrentReferralRank = () => {
           <div className={st["progress-footer"]}>
             {currentRank && currentRank.name && currentRank.tokensFrom >= 0 && (
               <p className="c-font-12-16 c-font-color-2">
-                {currentRank.tokensFrom}AQ - <Trans>Rank</Trans>{" "}
+                {currentRank.tokensFrom} AQ - <Trans>Rank</Trans>{" "}
                 {currentRank.name}
               </p>
             )}
@@ -151,7 +156,7 @@ export const CurrentReferralRank = () => {
                 className="c-font-12-16 c-font-color-2"
                 ml="auto"
               >
-                {nextRank.tokensFrom}AQ - <Trans>Rank</Trans> {nextRank.name}
+                {nextRank.tokensFrom} AQ - <Trans>Rank</Trans> {nextRank.name}
               </Box>
             )}
           </div>
@@ -163,7 +168,7 @@ export const CurrentReferralRank = () => {
           <Box className="c-font-12-16 c-font-color" component="p">
             <Trans>You need</Trans>{" "}
             <Box component="span" mr={0.5}>
-              {neededPoints ? neededPoints : "... "}AQ
+              {neededPoints ? neededPoints : "... "} AQ
             </Box>
             <Trans>to get the next referral level</Trans>
           </Box>

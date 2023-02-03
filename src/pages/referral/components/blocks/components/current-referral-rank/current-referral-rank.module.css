@@ -11,8 +11,11 @@
 
 .link {
   color: var(--footer-nav-color);
+  font-weight: 400 !important;
+  font-size: 14px !important;
+  line-height: 20px !important;
   text-decoration: underline;
-  transition: color .3s;
+  transition: color 0.3s;
 }
 
 .link:hover {
@@ -54,7 +57,11 @@
   height: 12px;
   min-width: 10px;
   margin: 0 5px 5px;
-  background-image: linear-gradient(to right, var(--sticky-menu-info-title-color) 33%, rgb(255 255 255 / 0%) 0%);
+  background-image: linear-gradient(
+    to right,
+    var(--sticky-menu-info-title-color) 33%,
+    rgb(255 255 255 / 0%) 0%
+  );
   background-position: bottom;
   background-size: 5px 1px;
   background-repeat: repeat-x;

@@ -69,7 +69,7 @@ export const BestReferrals = () => {
       header: "Earn",
       render: ({ earn }: Item) => (
         <p className="table-content">
-          {HelperService.addNumberSeparator(earn)}AQ
+          {HelperService.addNumberSeparator(earn)} AQ
           <Box className="c-font-color-2" component="span" ml={0.5}>
             (${HelperService.addNumberSeparator(earn)})
           </Box>
