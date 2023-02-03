@@ -16,33 +16,17 @@ import st from "./sticky-menu.module.css";
 type Props = {
   projectData: ILoyaltyProject;
   localPoints: ILoyaltyTaskPoints;
+  projectPrizePool: IPrize[];
+  userPrizePool: IPrize[];
 };
 
-export const StickyMenu: FC<Props> = ({ projectData, localPoints }: Props) => {
+export const StickyMenu: FC<Props> = ({
+  projectData,
+  localPoints,
+  projectPrizePool,
+  userPrizePool,
+}: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
-
-  const prizePool: IPrize[] = [
-    {
-      place: "1",
-      value: "$60 + 800SKG",
-    },
-    {
-      place: "2",
-      value: "$40 + 400SKG",
-    },
-    {
-      place: "3",
-      value: "$30 + 200SKG",
-    },
-    {
-      place: "4-10",
-      value: "$10 + 100SKG",
-    },
-    {
-      place: "11-20",
-      value: "100SKG",
-    },
-  ];
 
   const claim = async () => {
     try {
@@ -89,10 +73,15 @@ export const StickyMenu: FC<Props> = ({ projectData, localPoints }: Props) => {
             </Box>
 
             <Box className={st.info} mb={3}>
-              <QuestLabelItem label={"112"} subLabel={"USDT"} />
-              <QuestLabelItem label={"78"} subLabel={"NFT"} />
-              <QuestLabelItem label={"40"} subLabel={"AQ"} />
-              <QuestLabelItem label={"WL"} />
+              {userPrizePool &&
+                userPrizePool.length > 0 &&
+                userPrizePool.map((item: IPrize, ii) => (
+                  <QuestLabelItem
+                    title={item.title}
+                    subTitle={item.subTitle}
+                    key={ii}
+                  />
+                ))}
             </Box>
 
             <Box mb={3}>
@@ -109,7 +98,7 @@ export const StickyMenu: FC<Props> = ({ projectData, localPoints }: Props) => {
               </Button>
             </Box>
 
-            <PrizePool data={prizePool} />
+            <PrizePool data={projectPrizePool} />
           </div>
         </div>
       )}

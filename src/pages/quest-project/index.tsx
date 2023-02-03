@@ -16,11 +16,13 @@ import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { loyaltyService } from "@api";
+import { IPrize } from "@models";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
 import { Scoreboard } from "./components/scoreboard";
+import { ClaimPopup } from "./components/claim-popup";
 
 import st from "./loyalty.module.css";
 
@@ -28,6 +30,49 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
+
+  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(true);
+
+  const userPrizePool: IPrize[] = [
+    {
+      title: "112",
+      subTitle: "USDT",
+    },
+    {
+      title: "78",
+      subTitle: "NFT",
+    },
+    {
+      title: "40",
+      subTitle: "AQ",
+    },
+    {
+      title: "W",
+    },
+  ];
+
+  const projectPrizePool: IPrize[] = [
+    {
+      place: "1",
+      title: "$60 + 800SKG",
+    },
+    {
+      place: "2",
+      title: "$40 + 400SKG",
+    },
+    {
+      place: "3",
+      title: "$30 + 200SKG",
+    },
+    {
+      place: "4-10",
+      title: "$10 + 100SKG",
+    },
+    {
+      place: "11-20",
+      title: "100SKG",
+    },
+  ];
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -167,6 +212,12 @@ const QuestProject = () => {
           <>
             {projectData && (
               <>
+                <ClaimPopup
+                  isPopupOpened={isPopupOpened}
+                  setIsPopupOpened={setIsPopupOpened}
+                  userPrizePool={userPrizePool}
+                />
+
                 <Box className={st.header}>
                   <Header projectData={projectData} />
                 </Box>
@@ -175,6 +226,8 @@ const QuestProject = () => {
                   <StickyMenu
                     projectData={projectData}
                     localPoints={localPoints}
+                    projectPrizePool={projectPrizePool}
+                    userPrizePool={userPrizePool}
                   />
 
                   <Scoreboard scores={scores} isScoresLoaded={isScoresLoaded} />

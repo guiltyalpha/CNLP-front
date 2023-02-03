@@ -55,7 +55,7 @@
   height: 150px;
   background: linear-gradient(180deg, #f00 0%, #ff00f5 100%);
   z-index: 1;
-  opacity: .5;
+  opacity: 0.5;
   transform: rotate(-119.38deg);
   filter: blur(70px);
 }

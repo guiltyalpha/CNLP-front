@@ -85,9 +85,9 @@ export const ProjectCard = ({ data, changeStatus, setChangeStatus }: Props) => {
             gridTemplateColumns={"repeat(3, auto)"}
             gap={1}
           >
-            <QuestLabelItem label={"978"} subLabel={"BTC"} />
-            <QuestLabelItem label={"978"} subLabel={"BTC"} />
-            <QuestLabelItem label={"978"} subLabel={"BTC"} />
+            <QuestLabelItem title={"978"} subTitle={"BTC"} />
+            <QuestLabelItem title={"978"} subTitle={"BTC"} />
+            <QuestLabelItem title={"978"} subTitle={"BTC"} />
           </Box>
         </div>
       </div>

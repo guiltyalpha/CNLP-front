@@ -3,28 +3,28 @@ import st from "./quest-label-item.module.css";
 import { Box } from "@mui/material";
 
 interface IProps {
-  label: string;
+  title: string;
   image?: string;
-  subLabel?: string;
+  subTitle?: string;
 }
 
-export const QuestLabelItem: FC<IProps> = ({ label, image, subLabel }) => {
+export const QuestLabelItem: FC<IProps> = ({ title, image, subTitle }) => {
   return (
     <Box className={st.wrapper}>
       <Box className="c-font-20-24 c-fw-500" component="p">
-        {label}
+        {title}
       </Box>
 
       <div>
         {image && (
           <Box className={st.image} mr={0.5}>
-            <img src={image} alt={subLabel ? subLabel : ""} />
+            <img src={image} alt={subTitle ? subTitle : ""} />
           </Box>
         )}
 
-        {subLabel && (
+        {subTitle && (
           <p className="c-font-12-16 c-font-color-11 c-text-center">
-            {subLabel}
+            {subTitle}
           </p>
         )}
       </div>

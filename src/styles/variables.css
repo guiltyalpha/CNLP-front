@@ -100,7 +100,7 @@
 }
 
 [data-theme="dark"] {
-  --app-background-color: var(--color-b4);
+  --app-background-color: var(--color-b0);
 
   /* text */
   --text-color-1: var(--color-b0);
@@ -110,13 +110,13 @@
   --text-link-color: var(--color-gr2);
 
   /* header */
-  --header-background-color: var(--color-b4);
+  --header-background-color: var(--color-b0);
   --header-border-color: var(--color-b5);
   --header-logo-color: var(--color-gr2);
   --header-box-shadow-color: var(--color-b20);
 
   /* footer */
-  --footer-background-color: var(--color-b4);
+  --footer-background-color: var(--color-b0);
   --footer-logo-color: var(--color-w1);
   --footer-title-color: var(--color-w1);
   --footer-nav-color: var(--color-g6);
@@ -273,7 +273,7 @@
   --markdown-blockquote-background-color: var(--color-b12);
 
   /* sidebar */
-  --sidebar-background-color: var(--color-b4);
+  --sidebar-background-color: var(--color-b0);
   --sidebar-border-color: var(--color-b5);
   --sidebar-select-color: var(--color-g8);
   --sidebar-disabled-color: var(--color-g8);
@@ -328,7 +328,7 @@
   );
 
   /* applications */
-  --aplications-background-color: var(--color-b4);
+  --aplications-background-color: var(--color-b0);
   --aplications-border-color: var(--color-b11);
 
   /* table */
@@ -397,7 +397,7 @@
   --about-us-background-color: var(--color-b12);
 
   /* wallets popup */
-  --wallets-popup-background-color: var(--color-b4);
+  --wallets-popup-background-color: var(--color-b0);
   --wallets-popup-box-shadow: var(--color-b20);
   --wallets-popup-button-hover-background-color: var(--color-gr4);
   --wallets-popup-text-color: var(--color-g8);

@@ -30,7 +30,7 @@ export const PrizePool: FC<Props> = ({ data }: Props) => {
             <div className={st["info-decor"]} />
 
             <p className="c-font-16-20 c-font-color-3 c-nowrap c-text-right">
-              {item.value}
+              {item.title}
             </p>
           </Box>
         ))}
