@@ -18,6 +18,7 @@ export const ChangeTwoFactorPhoneNumber = ({
   setIsReqError,
   setActiveFlow,
 }: Props) => {
+  const [phoneValue, setPhoneValue] = useState<string>("");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [currentStep, setCurrentStep] = useState<
     "first" | "second" | "third" | "fourth"
@@ -49,6 +50,8 @@ export const ChangeTwoFactorPhoneNumber = ({
 
       {currentStep === "third" && (
         <TwoFactorThirdStep
+          phoneValue={phoneValue}
+          setPhoneValue={setPhoneValue}
           setIsReqError={setIsReqError}
           setCurrentStep={setCurrentStep}
           setActiveFlow={setActiveFlow}
@@ -58,6 +61,7 @@ export const ChangeTwoFactorPhoneNumber = ({
 
       {currentStep === "fourth" && (
         <TwoFactorFourthStep
+          phoneValue={phoneValue}
           currentDate={currentDate}
           setIsReqError={setIsReqError}
           setActiveFlow={setActiveFlow}

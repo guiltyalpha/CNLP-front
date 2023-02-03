@@ -1,5 +1,6 @@
 export { NumberFormatInput } from "./number-forrmat-input";
 export { SkeletonLoader } from "./skeleton-loader";
+export { PhoneInput } from "./phone-input";
 export { Accordions } from "./accordion";
 export { DropList } from "./drop-list";
 export { ShowMore } from "./show-more";

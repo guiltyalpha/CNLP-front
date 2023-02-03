@@ -7,7 +7,7 @@ import { en, uk, vi, es } from "make-plural/plurals";
 import "lazysizes";
 import "overlayscrollbars/css/OverlayScrollbars.css";
 import "@splidejs/react-splide/css/core";
-import "react-phone-input-2/lib/style.css";
+import "react-phone-number-input/style.css";
 import "./index.css";
 
 import reportWebVitals from "./reportWebVitals";
