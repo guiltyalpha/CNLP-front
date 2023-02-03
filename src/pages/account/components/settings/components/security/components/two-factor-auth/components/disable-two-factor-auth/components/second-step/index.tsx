@@ -155,8 +155,21 @@ export const TwoFactorSecondStep = ({
     return false;
   }, [formik, isLoaded]);
 
+  const userPhone = useMemo(() => {
+    if (accountInfo?.security?.phoneNumber) {
+      return accountInfo.security.phoneNumber;
+    }
+
+    return "";
+  }, [accountInfo]);
+
   return (
     <>
+      <Box className="c-font-14-20 c-font-color" component="p">
+        <Trans>A message with a verification code has been sent to</Trans>{" "}
+        {userPhone}
+      </Box>
+
       <Box className="c-font-14-20 c-font-color" component="p">
         <Trans>Enter the code you received via SMS</Trans>
       </Box>

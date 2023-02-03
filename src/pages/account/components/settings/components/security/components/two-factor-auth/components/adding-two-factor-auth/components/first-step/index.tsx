@@ -1,43 +1,35 @@
 import { useMemo, useState } from "react";
-import { FormikProps, useFormik } from "formik";
-import { useContextSelector } from "use-context-selector";
-import PhoneInput from "react-phone-input-2";
+
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
-import * as yup from "yup";
 import { Trans } from "@lingui/macro";
 
-import { Button } from "@components";
+import { Button, PhoneInput } from "@components";
 import { authService } from "@api";
 import { LoggerService } from "@services";
-import { AnalyticsContext } from "@context";
 
 import st from "./first-step.module.css";
 
-interface FormFields {
-  phone: string;
-}
-
 type Props = {
+  phoneValue: string;
+  setPhoneValue: React.Dispatch<React.SetStateAction<string>>;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentStep: React.Dispatch<React.SetStateAction<"first" | "second">>;
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
 export const TwoFactorFirstStep = ({
+  phoneValue,
+  setPhoneValue,
   setIsReqError,
   setCurrentStep,
   setCurrentDate,
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isPhoneInvalid, setIsPhoneInvalid] = useState<boolean>(true);
 
-  const userData = useContextSelector(
-    AnalyticsContext,
-    state => state.userData,
-  );
-
-  const sendPhone = async (values: FormFields) => {
-    if (values.phone === "") {
+  const sendPhone = async () => {
+    if (phoneValue === "") {
       return;
     }
 
@@ -45,7 +37,7 @@ export const TwoFactorFirstStep = ({
 
     try {
       await authService.post2faConnect({
-        phoneNumber: `+${values.phone}`,
+        phoneNumber: phoneValue,
       });
 
       setCurrentStep("second");
@@ -74,27 +66,8 @@ export const TwoFactorFirstStep = ({
     LoggerService.error("Error during adding phone for 2fa", error);
   };
 
-  const initialValues: FormFields = {
-    phone: "",
-  };
-
-  const validationSchema = yup.object({
-    phone: yup.string().trim().required("This field is required"),
-  });
-
-  const formik: FormikProps<FormFields> = useFormik({
-    initialValues,
-    validateOnBlur: true,
-    validationSchema: validationSchema,
-    onSubmit: sendPhone,
-  });
-
   const isDisabled = useMemo(() => {
-    if (formik.errors.phone) {
-      return true;
-    }
-
-    if (formik.values.phone === "") {
+    if (phoneValue === "" || isPhoneInvalid) {
       return true;
     }
 
@@ -103,58 +76,28 @@ export const TwoFactorFirstStep = ({
     }
 
     return false;
-  }, [formik, isLoaded]);
-
-  const userCountry = useMemo(() => {
-    if (userData?.country) {
-      return userData.country.toLowerCase();
-    }
-
-    return "";
-  }, [userData]);
+  }, [phoneValue, isLoaded, isPhoneInvalid]);
 
   return (
     <>
-      <Box className="c-font-14-20 c-font-color" component="p" mb={1.2}>
-        <Trans>Enter your phone number</Trans>
-      </Box>
-
-      <Box
-        className={st.form}
-        component="form"
-        autoComplete="off"
-        onSubmit={(e: any) => {
-          e.preventDefault();
-          formik.handleSubmit();
-        }}
-      >
+      <Box className={st.form}>
         <Box mb={3}>
           <PhoneInput
-            containerClass={st["number-wrapper"]}
-            inputClass={st.input}
-            buttonClass={st["input-button"]}
-            country={userCountry}
-            value={formik.values.phone}
-            specialLabel=""
+            value={phoneValue}
             placeholder="Enter your phone number"
-            onChange={phone => {
-              formik.setTouched({ ...formik.touched, phone: true });
-              formik.handleChange({
-                target: {
-                  name: "phone",
-                  value: phone,
-                },
-              });
-            }}
+            setValue={setPhoneValue}
+            isPhoneInvalid={isPhoneInvalid}
+            setIsPhoneInvalid={setIsPhoneInvalid}
           />
         </Box>
 
         <Button
           className={st.button}
-          type="submit"
+          type="button"
           style="task"
           loading={!isLoaded}
           disabled={isDisabled}
+          onClick={sendPhone}
         >
           <Trans>Send</Trans>
         </Button>
