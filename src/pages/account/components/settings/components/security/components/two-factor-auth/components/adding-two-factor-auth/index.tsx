@@ -10,6 +10,7 @@ type Props = {
 };
 
 export const AddingTwoFactorAuth = ({ setIsReqError }: Props) => {
+  const [phoneValue, setPhoneValue] = useState<string>("");
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [currentStep, setCurrentStep] = useState<"first" | "second">("first");
 
@@ -32,6 +33,8 @@ export const AddingTwoFactorAuth = ({ setIsReqError }: Props) => {
 
       {currentStep === "first" && (
         <TwoFactorFirstStep
+          phoneValue={phoneValue}
+          setPhoneValue={setPhoneValue}
           setIsReqError={setIsReqError}
           setCurrentStep={setCurrentStep}
           setCurrentDate={setCurrentDate}
@@ -40,8 +43,9 @@ export const AddingTwoFactorAuth = ({ setIsReqError }: Props) => {
 
       {currentStep === "second" && (
         <TwoFactorSecondStep
-          setIsReqError={setIsReqError}
+          phoneValue={phoneValue}
           currentDate={currentDate}
+          setIsReqError={setIsReqError}
           setCurrentStep={setCurrentStep}
           setCurrentDate={setCurrentDate}
         />
