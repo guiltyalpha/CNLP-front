@@ -135,14 +135,9 @@ const QuestProject = () => {
   };
 
   useEffect(() => {
+    getScores();
     getProjectData();
   }, [accountInfo]);
-
-  useEffect(() => {
-    if (localTasksData.length > 0) {
-      getScores();
-    }
-  }, [localTasksData]);
 
   useEffect(() => {
     return () => {

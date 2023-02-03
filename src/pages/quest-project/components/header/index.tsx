@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
@@ -23,24 +23,50 @@ type Props = {
 export const Header = ({ projectData }: Props) => {
   const [isShowMore, setIsShowMore] = useState<boolean>(false);
 
+  const claimStart = useMemo(() => {
+    return "Jan 24";
+  }, []);
+
+  const claimEnd = useMemo(() => {
+    return "Feb 2";
+  }, []);
+
   return (
     <>
       {projectData && (
         <header className="c-font-color">
-          <Box sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-            <TimeStatus
-              style="secondary"
-              dateStart={projectData.startAt}
-              dateEnd={projectData.endAt}
-              color="var(--color-gr2)"
-            />
+          <Box>
+            <Box>
+              <Box
+                sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
+              >
+                <TimeStatus
+                  style="secondary"
+                  dateStart={projectData.startAt}
+                  dateEnd={projectData.endAt}
+                  color="var(--color-gr2)"
+                />
+              </Box>
+            </Box>
           </Box>
 
           {projectData.projectName && (
-            <Box mt={{ sm: 0.75 }}>
-              <h1 className="c-font-32-38 c-sm-font-48-56">
-                {projectData.projectName}
-              </h1>
+            <Box
+              component="h1"
+              mt={{ sm: 0.75 }}
+              className="c-font-32-38 c-sm-font-48-56"
+            >
+              {projectData.projectName}
+            </Box>
+          )}
+
+          {projectData.projectName && (
+            <Box
+              component="p"
+              mt={{ sm: 0.75 }}
+              className="c-font-16-22 c-font-color-3"
+            >
+              <Trans>Claimable period:</Trans> {claimStart} - {claimEnd}
             </Box>
           )}
 

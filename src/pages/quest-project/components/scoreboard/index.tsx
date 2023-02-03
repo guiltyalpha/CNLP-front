@@ -142,7 +142,7 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
                   <p
                     className={classnames(
                       st.text,
-                      "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center",
+                      "c-font-16-22 c-font-color c-text-center",
                     )}
                   >
                     <Trans>
