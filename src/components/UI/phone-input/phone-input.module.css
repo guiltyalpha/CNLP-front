@@ -17,6 +17,26 @@
   outline: none;
 }
 
+.wrapper:hover {
+  border: 1px solid var(--input-primary-focus-border-color);
+}
+
+.wrapper.touched.invalid {
+  border: 1px solid var(--input-primary-error-color);
+}
+
+.wrapper.focus {
+  border: 1px solid var(--input-primary-focus-border-color);
+  outline: 2px solid var(--input-primary-focus-outline-border-color);
+  outline-offset: 2px;
+}
+
+.wrapper.focus.invalid {
+  border: 1px solid var(--input-primary-error-color);
+  outline: 2px solid var(--input-primary-error-color);
+  outline-offset: 2px;
+}
+
 /* stylelint-disable-next-line selector-class-pattern */
 .wrapper :global(.PhoneInputCountry) {
   padding-left: 12px;

@@ -5,7 +5,7 @@ import PhoneInputComp, {
   Country,
 } from "react-phone-number-input";
 import { Box } from "@mui/material";
-import { Trans } from "@lingui/macro";
+import classnames from "classnames";
 
 import { AnalyticsContext } from "@context";
 
@@ -27,6 +27,8 @@ export const PhoneInput: FC<Props> = ({
   setIsPhoneInvalid,
 }) => {
   const [phoneErrorMessage, setPhoneErrorMessage] = useState<string>("");
+  const [isTouched, setIsTouched] = useState<boolean>(false);
+  const [isFocus, setIsFocus] = useState<boolean>(false);
 
   const userData = useContextSelector(
     AnalyticsContext,
@@ -47,7 +49,13 @@ export const PhoneInput: FC<Props> = ({
         {placeholder}
       </Box>
 
-      <Box className={st.wrapper}>
+      <Box
+        className={classnames(st.wrapper, {
+          [st.touched]: isTouched,
+          [st.focus]: isFocus,
+          [st.invalid]: isPhoneInvalid,
+        })}
+      >
         <PhoneInputComp
           international
           defaultCountry={userCountry}
@@ -71,6 +79,14 @@ export const PhoneInput: FC<Props> = ({
 
             setValue(value);
           }}
+          onFocus={() => {
+            if (!isTouched) {
+              setIsTouched(true);
+              setPhoneErrorMessage("Invalid phone number");
+            }
+            setIsFocus(true);
+          }}
+          onBlur={() => setIsFocus(false)}
         />
       </Box>
 
