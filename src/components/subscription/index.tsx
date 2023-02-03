@@ -107,7 +107,7 @@ export const Subscription = () => {
         <button
           className={classnames(
             { [st.loading]: !isLoaded, [st.success]: isSuccess },
-            st.button,
+            'c-button-icon',
           )}
           onClick={handleClick}
           disabled={!isLoaded}

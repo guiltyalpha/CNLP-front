@@ -37,7 +37,7 @@
 }
 
 .c-letter-spacing-15em {
-  letter-spacing: 0.15em;
+  letter-spacing: .15em;
 }
 
 /* #fafafa */
@@ -83,6 +83,11 @@
 /* #565959 */
 .c-font-color-9 {
   color: var(--color-b17);
+}
+
+/* 250 250 250 / 30% */
+.c-font-color-10 {
+  color: var(--color-wr-03);
 }
 
 /* #565959 */

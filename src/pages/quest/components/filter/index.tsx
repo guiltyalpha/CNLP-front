@@ -6,6 +6,7 @@ import { IFilterData, IFilterItem } from "@models";
 import { Button, Icon, FilterSelect, FilterWrapped } from "@components";
 
 import st from "./filter.module.css";
+import {SearchInput} from "@components/search-input";
 
 type Props = {
   activeFilters: IFilterItem[];
@@ -20,6 +21,7 @@ export const Filter = ({
   isDisabled,
   setFiltersData,
 }: Props) => {
+  console.log(filtersData)
   const handleFiltersDataChange = (filterItem: IFilterData) => {
     const itemIndex = filtersData.findIndex(
       filter => filter.id === filterItem.id,

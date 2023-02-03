@@ -11,6 +11,8 @@ import { BigProjectCard } from "../big-project-card";
 import { ProjectCard } from "../project-card";
 
 import st from "./active-projects.module.css";
+import {Button} from "@components";
+import {SearchInput} from "@components/search-input";
 
 type Props = {
   projects: ILoyaltyProject[];
@@ -77,26 +79,27 @@ export const ActiveProjects = ({
           isDisabled={projects.length === 0}
           setFiltersData={setFiltersData}
         />
+        <SearchInput
+            onSearch={() => {console.log('Search')}}
+        />
       </Box>
-
       {mainProject ? (
-        <section className={st.items}>
-          {mainProject && (
-            <BigProjectCard
-              data={mainProject}
-              changeStatus={changeStatus}
-              setChangeStatus={setChangeStatus}
-            />
-          )}
-
-          {otherProjects.map((item: ILoyaltyProject) => (
-            <ProjectCard
-              key={item.id}
-              data={item}
-              changeStatus={changeStatus}
-              setChangeStatus={setChangeStatus}
-            />
-          ))}
+        <section>
+         <div className={st.items}>
+           {otherProjects.map((item: ILoyaltyProject) => (
+               <ProjectCard
+                   key={item.id}
+                   data={item}
+                   changeStatus={changeStatus}
+                   setChangeStatus={setChangeStatus}
+               />
+           ))}
+         </div>
+          <Box mt={3} className={'c-flex-center'}>
+            <Button style={'secondary'}>
+              Show More
+            </Button>
+          </Box>
         </section>
       ) : (
         <p

@@ -291,10 +291,9 @@ const Quest = () => {
                 setChangeStatus={setChangeStatus}
               />
             </Box>
-
-            {previousProjects.length > 0 && (
-              <PreviousProjects projects={previousProjects} />
-            )}
+            <p className={'c-fs-16-22 c-fw-400 c-font-color-10'}>
+              Seo text uniswap flow XRP celo maker amp fantom XRP revain. Dash stellar helium litecoin uniswap hedera dash digibyte stellar. Uniswap arweave amp celsius litecoin TRON IOTA. PancakeSwap tezos monero celo ox neo enjin filecoin. Decred bin helium avalanche tezos.
+            </p>
           </Box>
         </>
       )}
