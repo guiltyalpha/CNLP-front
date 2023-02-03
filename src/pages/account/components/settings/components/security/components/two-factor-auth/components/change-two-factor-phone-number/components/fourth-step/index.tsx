@@ -20,6 +20,7 @@ interface FormFields {
 
 type Props = {
   currentDate: number | null;
+  phoneValue: string;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
   setCurrentStep: React.Dispatch<
     React.SetStateAction<"first" | "second" | "third" | "fourth">
@@ -32,6 +33,7 @@ type Props = {
 
 export const TwoFactorFourthStep = ({
   currentDate,
+  phoneValue,
   setIsReqError,
   setCurrentStep,
   setCurrentDate,
@@ -159,6 +161,11 @@ export const TwoFactorFourthStep = ({
 
   return (
     <>
+      <Box component="p" className="c-font-14-20 c-font-color">
+        <Trans>A message with a verification code has been sent to</Trans>{" "}
+        {phoneValue}
+      </Box>
+
       <Box className="c-font-14-20 c-font-color" component="p">
         <Trans>Enter the code you received via SMS</Trans>
       </Box>

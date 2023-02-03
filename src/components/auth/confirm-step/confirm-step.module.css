@@ -1,6 +1,7 @@
 .form {
   width: 100%;
   max-width: 328px;
+  text-align: left;
 }
 
 .input {
