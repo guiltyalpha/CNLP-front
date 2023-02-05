@@ -72,7 +72,7 @@ export const ActiveProjects = ({
         <Trans>Join new AlphaQuest projects</Trans>
       </Box>
 
-      <Box mb={1.5}>
+      <Box className={'c-flex-items'} gap={1} mb={1.5}>
         <Filter
           activeFilters={activeFilters}
           filtersData={filtersData}
@@ -80,7 +80,8 @@ export const ActiveProjects = ({
           setFiltersData={setFiltersData}
         />
         <SearchInput
-            onSearch={() => {console.log('Search')}}
+            items={[]}
+            onSearch={console.log}
         />
       </Box>
       {mainProject ? (

@@ -1,10 +1,69 @@
-.search-input {
+.container {
     position: relative;
+    width: 100%;
     display: inline-block;
-    min-width: 328px;
+    max-width: 328px;
 }
 
-.search-input > input {
+.input-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+.input-wrapper input {
     width: 100%;
     padding-right: 44px;
+}
+
+.dropdown {
+    position: absolute;
+    width: 100%;
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 13px;
+    background-color: var(--menu-background-color);
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.dropdown .item {
+    padding: 13px 0;
+}
+
+.backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+}
+
+.item:first-of-type {
+    padding-top: 0;
+}
+
+.item:last-of-type {
+    padding-bottom: 0;
+}
+
+.dropdown-enter {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.dropdown-enter-active {
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 200ms ease-in;
+}
+
+.dropdown-exit {
+    opacity: 1;
+}
+
+.dropdown-exit-active {
+    opacity: 0;
+    pointer-events: all;
+    transition: all 200ms ease-in;
 }
