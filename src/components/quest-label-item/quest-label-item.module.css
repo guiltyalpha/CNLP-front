@@ -1,15 +1,13 @@
 .quest-label-item {
-    padding: 14px 0px;
-    max-width: 99px;
-    height: 68px;
     width: 100%;
-
-    background: rgba(13, 24, 15, 0.5);
+    height: 68px;
+    max-width: 99px;
+    padding: 14px 0;
+    color: var(--color-b0);
     border-radius: 4px;
-
-    color: var(--color-gr2);
+    background: linear-gradient(243.7deg, rgb(176 243 34 / 80%) 3.04%, rgb(20 176 129 / 80%) 100%);
 }
 
 .quest-label-item__sub-label {
-    color: var(--color-gr2);
+    color: var(--color-b0);
 }
