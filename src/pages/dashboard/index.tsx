@@ -97,6 +97,7 @@ const Dashboard = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
@@ -265,10 +266,15 @@ const Dashboard = () => {
       amplitude.captureEvent({
         eventType: "Wallet Connect click - Init",
         eventOptions: {
-          previous_page: prevLocation?.current || null,
+          previous_page: prevLocation?.current || "unknown",
           current_page: location.pathname,
-          is_wallet_connected: isWalletConnected,
+          is_wallet_connected: Boolean(isWalletConnected),
           is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
         },
       });
 

@@ -32,6 +32,7 @@ const Account = () => {
     AppContext,
     state => state.isWalletConnected,
   );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
 
@@ -87,10 +88,15 @@ const Account = () => {
     amplitude.captureEvent({
       eventType: "account_screen_view",
       eventOptions: {
-        previous_page: prevLocation?.current || null,
+        previous_page: prevLocation?.current || "unknown",
         current_page: location.pathname,
-        is_wallet_connected: isWalletConnected,
+        is_wallet_connected: Boolean(isWalletConnected),
         is_logined: Boolean(accountInfo?.connected),
+        campaign_source: sourceInfo?.campaign_source || "unknown",
+        campaign_name: sourceInfo?.campaign_name || "unknown",
+        campaign_creative: sourceInfo?.campaign_creative || "unknown",
+        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+        active_quests: accountInfo?.activeQuests || "unknown",
       },
     });
 
