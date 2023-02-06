@@ -10,6 +10,7 @@ import {
   Button,
   Icon,
   SocialMedia,
+  ProjectInfo,
 } from "@components";
 import { HelperService } from "@services";
 import { ILoyaltyProject } from "@models";
@@ -35,8 +36,10 @@ export const Header = ({ projectData }: Props) => {
     <>
       {projectData && (
         <header className="c-font-color">
-          <Box>
-            <Box>
+          <Box className={st.header}>
+            <ProjectInfo title="AGTEAM PROJECT" approved={true} />
+
+            <Box ml="auto">
               <Box
                 sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
               >

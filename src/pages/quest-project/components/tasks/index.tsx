@@ -146,6 +146,49 @@ export const Tasks = ({
       localTasks.push(task);
     });
 
+    localTasks.sort((a, b) => {
+      let ta: any = null;
+      let tb: any = null;
+
+      if (a.body?.additionalProgram?.additionalProgramEndAt) {
+        ta = DateTime.fromISO(
+          a.body.additionalProgram.additionalProgramEndAt,
+        ).toUnixInteger();
+      }
+
+      if (!a.body?.additionalProgram?.additionalProgramEndAt && a.endAt) {
+        ta = DateTime.fromISO(a.endAt).toUnixInteger();
+      }
+
+      if (b.body?.additionalProgram?.additionalProgramEndAt) {
+        tb = DateTime.fromISO(
+          b.body.additionalProgram.additionalProgramEndAt,
+        ).toUnixInteger();
+      }
+
+      if (!b.body?.additionalProgram?.additionalProgramEndAt && b.endAt) {
+        tb = DateTime.fromISO(b.endAt).toUnixInteger();
+      }
+
+      if (ta > tb) {
+        return -1;
+      }
+
+      if (ta < tb) {
+        return 1;
+      }
+
+      if (a.points > b.points) {
+        return -1;
+      }
+
+      if (a.points < b.points) {
+        return 1;
+      }
+
+      return 0;
+    });
+
     if (activeFilter === ETaskType.ALL_TASK) {
       return localTasks;
     }

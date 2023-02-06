@@ -76,7 +76,7 @@ export const SuggestionsTask = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {

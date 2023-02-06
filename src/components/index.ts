@@ -17,6 +17,7 @@ export { WalletsPopup } from "./wallets-popup";
 export { WalletButton } from "./wallet-button";
 export { FilterSelect } from "./filter-select";
 export { Subscription } from "./subscription";
+export { ProjectInfo } from "./project-info";
 export { LabelsGroup } from "./labels-group";
 export { SocialMedia } from "./social-media";
 export { CookiePopup } from "./cookie-popup";
