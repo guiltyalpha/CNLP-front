@@ -105,7 +105,6 @@ export const AuthCodeStep = ({
           style="icon"
           onClick={() => {
             localStorage.removeItem("au-t");
-            localStorage.removeItem("auD-t");
             localStorage.removeItem("entryUN");
             localStorage.removeItem("entryType");
 
