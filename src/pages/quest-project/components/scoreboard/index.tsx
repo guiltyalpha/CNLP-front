@@ -10,8 +10,6 @@ import { AppContext } from "@context";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
-import { ConnectAccount } from "../connect-account";
-
 import st from "./scorebord.module.css";
 
 type Props = {
@@ -126,33 +124,23 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
               />
             </section>
           ) : (
-            <>
-              {!accountInfo?.connected ? (
-                <ConnectAccount title="No one has started the tasks, be the first and get the first place" />
-              ) : (
-                <section className={st["table-decor"]}>
-                  <div className={st.image}>
-                    <img
-                      className="lazyload"
-                      src={scoreboard}
-                      title="scoreboard"
-                    />
-                  </div>
+            <section className={st["table-decor"]}>
+              <div className={st.image}>
+                <img className="lazyload" src={scoreboard} title="scoreboard" />
+              </div>
 
-                  <p
-                    className={classnames(
-                      st.text,
-                      "c-font-16-22 c-font-color c-text-center",
-                    )}
-                  >
-                    <Trans>
-                      No one has started the tasks, be the first and get the
-                      first place
-                    </Trans>
-                  </p>
-                </section>
-              )}
-            </>
+              <p
+                className={classnames(
+                  st.text,
+                  "c-font-16-22 c-font-color c-text-center",
+                )}
+              >
+                <Trans>
+                  No one has started the tasks, be the first and get the first
+                  place
+                </Trans>
+              </p>
+            </section>
           )}
         </>
       )}
