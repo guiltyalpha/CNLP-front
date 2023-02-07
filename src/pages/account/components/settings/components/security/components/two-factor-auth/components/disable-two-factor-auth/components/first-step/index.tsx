@@ -75,7 +75,7 @@ export const TwoFactorFirstStep = ({
 
   const userPhone = useMemo(() => {
     if (accountInfo?.security?.phoneNumber) {
-      return accountInfo.security.phoneNumber.slice(-2);
+      return accountInfo.security.phoneNumber;
     }
 
     return "";
