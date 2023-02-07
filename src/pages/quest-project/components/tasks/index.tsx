@@ -18,6 +18,8 @@ import {
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
+import { amplitude } from "@analytics";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   projectData: ILoyaltyProject | null;
@@ -74,6 +76,17 @@ export const Tasks = ({
     AppContext,
     state => state.accountInfo,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const location = useLocation();
 
   const tasks = useMemo(() => {
     const localTasks: ILoyaltyTask[] = [];
@@ -229,7 +242,30 @@ export const Tasks = ({
                           },
                           "c-font-16-20",
                         )}
-                        onClick={() => setActiveFilter(type.title)}
+                        onClick={() => {
+                          setActiveFilter(type.title);
+
+                          amplitude.captureEvent({
+                            eventType: "quest_tasks_filter_tap",
+                            eventOptions: {
+                              filter_type: type.title,
+                              previous_page: prevLocation?.current || "unknown",
+                              current_page: location.pathname,
+                              is_wallet_connected: Boolean(isWalletConnected),
+                              is_logined: Boolean(accountInfo?.connected),
+                              campaign_source:
+                                sourceInfo?.campaign_source || "unknown",
+                              campaign_name:
+                                sourceInfo?.campaign_name || "unknown",
+                              campaign_creative:
+                                sourceInfo?.campaign_creative || "unknown",
+                              user_creation_time:
+                                accountInfo?.investorCreatingTime || "unknown",
+                              active_quests:
+                                accountInfo?.activeQuests || "unknown",
+                            },
+                          });
+                        }}
                       >
                         {type.title}
                       </button>

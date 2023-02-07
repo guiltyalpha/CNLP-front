@@ -20,6 +20,7 @@ import { Header } from "./components/header";
 import { Footer } from "./components/footer";
 
 import st from "./projects.module.css";
+import { amplitude } from "@analytics";
 
 const Project = () => {
   const componentMounted = useRef(true);
@@ -73,6 +74,11 @@ const Project = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
@@ -592,6 +598,21 @@ const Project = () => {
 
     if (isMobile) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
 
       sendAnalyticsData({
         ...userData,

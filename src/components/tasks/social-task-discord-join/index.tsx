@@ -19,6 +19,7 @@ import {
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   TSocialDataType,
+  ITaskTrackingData,
 } from "@models";
 import { loyaltyService, authService } from "@api";
 
@@ -34,6 +35,7 @@ type Props = {
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
   getScores: () => Promise<void>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 const icons = {
@@ -63,6 +65,7 @@ export const SocialTaskDiscordJoin = ({
   setLocalTasksData,
   setLocalPoints,
   getScores,
+  trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -288,6 +291,12 @@ export const SocialTaskDiscordJoin = ({
         setActiveStatus(4);
         setIsDone(true);
         getScores();
+
+        trackIsDone({
+          taskName: data.title,
+          taskPoints: data.points,
+          questPointsSum: localPoints.earned,
+        });
 
         return;
       }

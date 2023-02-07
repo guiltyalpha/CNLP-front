@@ -13,6 +13,7 @@ import {
   IReferralPopupResult,
   IRestrictionForWallet,
   IRestrictionForCreation,
+  ISourceInfo,
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService, authService } from "@api";
@@ -39,6 +40,7 @@ export interface IAppContext {
   isReferralCodeLoading: boolean;
   isRestrictionForWalletPopupOpen: IRestrictionForWallet | null;
   isWalletMobileConnectInit: boolean;
+  sourceInfo: ISourceInfo;
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
@@ -70,6 +72,7 @@ export interface IAppContext {
     React.SetStateAction<IRestrictionForWallet | null>
   >;
   setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
+  setSourceInfoItem: (itemName: keyof ISourceInfo, value: string) => void;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -82,6 +85,12 @@ export const AppProvider = ({ children }: any) => {
   const [accountPageActiveTab, setAccountPageActiveTab] = useState<
     "Main Activity" | "Settings"
   >("Main Activity");
+
+  const [sourceInfo, setSourceInfo] = useState<ISourceInfo>({
+    campaign_source: "unknown",
+    campaign_name: "unknown",
+    campaign_creative: "unknown",
+  });
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
   const [
@@ -165,6 +174,9 @@ export const AppProvider = ({ children }: any) => {
       setIsSocialAuthLoaded(true);
     }
   };
+
+  const setSourceInfoItem = (itemName: keyof ISourceInfo, value: string) =>
+    setSourceInfo(prev => ({ ...prev, [itemName]: value }));
 
   const saveWallet = async (
     address: string,
@@ -354,6 +366,7 @@ export const AppProvider = ({ children }: any) => {
     accountInfo,
     isMenuOpen,
     theme,
+    sourceInfo,
 
     setIsMenuOpen,
     connectWallet,
@@ -374,6 +387,7 @@ export const AppProvider = ({ children }: any) => {
     setIsInviteReferralsPopupOpen,
     setIsRestrictionForWalletPopupOpen,
     setIsRestrictionForCreationPopupOpen,
+    setSourceInfoItem,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

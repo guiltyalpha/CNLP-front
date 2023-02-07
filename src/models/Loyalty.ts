@@ -33,6 +33,12 @@ export type TStatus =
   | "additionalProgram"
   | "multipleDone";
 
+export interface ITaskTrackingData {
+  taskName: string;
+  taskPoints: number;
+  questPointsSum: number;
+}
+
 export interface ILoyaltyTaskPoints {
   total: number;
   earned: number;

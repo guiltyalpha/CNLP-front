@@ -16,7 +16,12 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  ITaskTrackingData,
+} from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -35,6 +40,7 @@ type Props = {
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
   getScores: () => Promise<void>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 const icons = {
@@ -64,6 +70,7 @@ export const QuestionTask = ({
   setLocalTasksData,
   setLocalPoints,
   getScores,
+  trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -160,6 +167,12 @@ export const QuestionTask = ({
           total: localPoints.total,
           available: localPoints.available,
           earned: localPoints.earned + item.points,
+        });
+
+        trackIsDone({
+          taskName: data.title,
+          taskPoints: data.points,
+          questPointsSum: localPoints.earned,
         });
 
         formik.resetForm();

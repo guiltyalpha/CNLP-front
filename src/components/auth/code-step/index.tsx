@@ -8,6 +8,10 @@ import { authService } from "@api";
 import { LoggerService } from "@services";
 
 import st from "./code-step.module.css";
+import { amplitude } from "@analytics";
+import { useContextSelector } from "use-context-selector";
+import { AppContext } from "@context";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   userPhoneNumber: number | null;
@@ -30,6 +34,22 @@ export const AuthCodeStep = ({
 }: Props) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const location = useLocation();
+
   const sendCode = async () => {
     if (!twoFaToken) {
       return;
@@ -41,6 +61,21 @@ export const AuthCodeStep = ({
       await authService.post2faEntryCode({ twoFactorAuthToken: twoFaToken });
 
       setCurrentStep("confirm");
+
+      amplitude.captureEvent({
+        eventType: "login_complete",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
 
       const time = DateTime.now().plus({ minutes: 2 }).toUnixInteger();
       setCurrentDate(time);

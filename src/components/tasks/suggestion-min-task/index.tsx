@@ -16,7 +16,12 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import { TStatus, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  TStatus,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  ITaskTrackingData,
+} from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -35,6 +40,7 @@ type Props = {
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
   getScores: () => Promise<void>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 const icons = {
@@ -63,6 +69,7 @@ export const SuggestionsMinTask = ({
   setLocalTasksData,
   setLocalPoints,
   getScores,
+  trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -150,6 +157,12 @@ export const SuggestionsMinTask = ({
         formik.resetForm();
         setIsDone(true);
         getScores();
+
+        trackIsDone({
+          taskName: data.title,
+          taskPoints: data.points,
+          questPointsSum: localPoints.earned,
+        });
       }
     } catch (error) {
       LoggerService.error("Error during referral task response", error);

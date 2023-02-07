@@ -1,5 +1,11 @@
 import { useMemo, lazy, Suspense, useEffect, useRef } from "react";
-import { Route, Routes, useLocation, Navigate } from "react-router-dom";
+import {
+  Route,
+  Routes,
+  useLocation,
+  Navigate,
+  useSearchParams,
+} from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
 import OneSignal from "react-onesignal";
@@ -54,12 +60,15 @@ import {
 } from "@components";
 
 import { bunnerDayEnd } from "@models";
+import { amplitude } from "@analytics";
 
 import st from "./app.module.css";
 
 export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
+
+  const [searchParams] = useSearchParams();
 
   const { address, connector, isConnected } = useAccount();
   const { isError } = useConnect();
@@ -86,10 +95,6 @@ export const App = () => {
     state => state.sendAnalyticsData,
   );
 
-  const isWalletConnected = useContextSelector(
-    AppContext,
-    state => state.isWalletConnected,
-  );
   const isWalletPopupOpen = useContextSelector(
     AppContext,
     state => state.isWalletPopupOpen,
@@ -107,11 +112,67 @@ export const App = () => {
     AppContext,
     state => state.disconnectAccount,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const language = useContextSelector(
     TranslatorContext,
     state => state.language,
   );
+
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const setSourceInfoItem = useContextSelector(
+    AppContext,
+    state => state.setSourceInfoItem,
+  );
+
+  useEffect(() => {
+    if (!setSourceInfoItem) {
+      return;
+    }
+    const campaign_source = searchParams.get("campaign_source");
+    const campaign_name = searchParams.get("campaign_name");
+    const campaign_creative = searchParams.get("campaign_creative");
+
+    if (campaign_source) {
+      localStorage.setItem("campaign_source", campaign_source);
+      setSourceInfoItem("campaign_source", campaign_source);
+    }
+    if (campaign_name) {
+      localStorage.setItem("campaign_name", campaign_name);
+      setSourceInfoItem("campaign_name", campaign_name);
+    }
+    if (campaign_creative) {
+      localStorage.setItem("campaign_creative", campaign_creative);
+      setSourceInfoItem("campaign_creative", campaign_creative);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!setSourceInfoItem) {
+      return;
+    }
+    const campaign_source = localStorage.getItem("campaign_source");
+    const campaign_name = localStorage.getItem("campaign_name");
+    const campaign_creative = localStorage.getItem("campaign_creative");
+
+    if (campaign_source) {
+      setSourceInfoItem("campaign_source", campaign_source);
+    }
+    if (campaign_name) {
+      setSourceInfoItem("campaign_name", campaign_name);
+    }
+    if (campaign_creative) {
+      setSourceInfoItem("campaign_creative", campaign_creative);
+    }
+  }, [searchParams]);
 
   useEffect(() => {
     if (language === LANGUAGES.uk.value) {
@@ -159,6 +220,23 @@ export const App = () => {
         OneSignal.on("subscriptionChange", async isSubscribed => {
           if (isSubscribed && sendAnalyticsData) {
             const userId = await OneSignal.getUserId();
+
+            amplitude.captureEvent({
+              eventType: "Push Notification Subs",
+              eventOptions: {
+                push_notification_id: userId || "",
+                previous_page: prevLocation?.current || "unknown",
+                current_page: location.pathname,
+                is_wallet_connected: Boolean(isWalletConnected),
+                is_logined: Boolean(accountInfo?.connected),
+                campaign_source: sourceInfo?.campaign_source || "unknown",
+                campaign_name: sourceInfo?.campaign_name || "unknown",
+                campaign_creative: sourceInfo?.campaign_creative || "unknown",
+                user_creation_time:
+                  accountInfo?.investorCreatingTime || "unknown",
+                active_quests: accountInfo?.activeQuests || "unknown",
+              },
+            });
 
             sendAnalyticsData({
               ...userData,
@@ -217,6 +295,21 @@ export const App = () => {
     if (isWalletPopupOpen?.status && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
+
       sendAnalyticsData({
         ...userData,
         type: "Wallet Connect click - Init",
@@ -237,6 +330,21 @@ export const App = () => {
 
     if (isConnected && connector && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
 
       sendAnalyticsData({
         ...userData,
@@ -259,6 +367,21 @@ export const App = () => {
     if (isError && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
 
+      amplitude.captureEvent({
+        eventType: "Wallet Connect - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
+
       sendAnalyticsData({
         ...userData,
         type: "Wallet Connect - done",
@@ -279,6 +402,21 @@ export const App = () => {
 
     if (isWalletConnected && sendAnalyticsData) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Verify - done",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
 
       sendAnalyticsData({
         ...userData,
