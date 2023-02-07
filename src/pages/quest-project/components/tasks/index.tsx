@@ -271,24 +271,22 @@ export const Tasks = ({
   }, [tasksList]);
 
   const setFilterType = (type: string) => {
-    () => {
-      setActiveFilter(type);
-      amplitude.captureEvent({
-        eventType: "quest_tasks_filter_tap",
-        eventOptions: {
-          filter_type: type,
-          previous_page: prevLocation?.current || "unknown",
-          current_page: location.pathname,
-          is_wallet_connected: Boolean(isWalletConnected),
-          is_logined: Boolean(accountInfo?.connected),
-          campaign_source: sourceInfo?.campaign_source || "unknown",
-          campaign_name: sourceInfo?.campaign_name || "unknown",
-          campaign_creative: sourceInfo?.campaign_creative || "unknown",
-          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
-          active_quests: accountInfo?.activeQuests || "unknown",
-        },
-      });
-    };
+    setActiveFilter(type);
+    amplitude.captureEvent({
+      eventType: "quest_tasks_filter_tap",
+      eventOptions: {
+        filter_type: type,
+        previous_page: prevLocation?.current || "unknown",
+        current_page: location.pathname,
+        is_wallet_connected: Boolean(isWalletConnected),
+        is_logined: Boolean(accountInfo?.connected),
+        campaign_source: sourceInfo?.campaign_source || "unknown",
+        campaign_name: sourceInfo?.campaign_name || "unknown",
+        campaign_creative: sourceInfo?.campaign_creative || "unknown",
+        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+        active_quests: accountInfo?.activeQuests || "unknown",
+      },
+    });
   };
 
   return (
