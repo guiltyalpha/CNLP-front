@@ -6,8 +6,13 @@ import { Trans } from "@lingui/macro";
 import { Items } from "./components/Items";
 
 import st from "./hero.module.css";
+import {useState} from "react";
+import CompleteTasksPopup from "@pages/quest/components/complete-tasks-popup";
 
 export const Hero = () => {
+
+  const [showModal, setShowModal] = useState<boolean>(false);
+
   return (
     <Box
       className={classnames(st.container)}
@@ -53,7 +58,8 @@ export const Hero = () => {
             <Button
               className={st.button}
               style="primary"
-              href="/quest/alphaguilty"
+              onClick={() => setShowModal(true)}
+              // href="/quest/alphaguilty"
               target="_self"
             >
               <Trans>Complete first task and get reward</Trans>
@@ -63,6 +69,7 @@ export const Hero = () => {
           </Box>
         </div>
       </div>
+      <CompleteTasksPopup isOpen={showModal}/>
     </Box>
   );
 };

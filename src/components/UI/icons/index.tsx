@@ -2773,6 +2773,16 @@ export const Icons = () => {
           <symbol id="quest-search" width="22" height="21" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path fill-rule="evenodd" clip-rule="evenodd" d="M9.8999 0.25C4.79129 0.25 0.649902 4.39139 0.649902 9.5C0.649902 14.6086 4.79129 18.75 9.8999 18.75C12.1843 18.75 14.2754 17.9219 15.8892 16.5494L19.7235 20.3838L20.2539 20.9142L21.3145 19.8535L20.7842 19.3232L16.9498 15.4887C18.3219 13.875 19.1499 11.7842 19.1499 9.5C19.1499 4.39139 15.0085 0.25 9.8999 0.25ZM2.1499 9.5C2.1499 5.21981 5.61972 1.75 9.8999 1.75C14.1801 1.75 17.6499 5.21981 17.6499 9.5C17.6499 13.7802 14.1801 17.25 9.8999 17.25C5.61972 17.25 2.1499 13.7802 2.1499 9.5Z" fill="white" fill-opacity="0.3"/>
           </symbol>
+
+          <symbol id="close-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.93974 8.00164L0.409813 14.5532L1.47223 15.6121L8.00215 9.06054L14.5537 15.5904L15.6126 14.528L9.06106 7.99813L15.5909 1.4466L14.5285 0.387695L7.99864 6.93923L1.44709 0.409324L0.388184 1.47174L6.93974 8.00164Z" fill="#FAFAFA"/>
+          </symbol>
+
+          <symbol id="chevron-left" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15.5 4.5L8.5 12L15.5 19.5" stroke="#FAFAFA" stroke-width="1.5"/>
+          </symbol>
+
+
         </defs>
       </svg>
     </div>
