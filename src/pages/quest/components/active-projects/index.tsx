@@ -23,6 +23,8 @@ type Props = {
   participatedProjects: ILoyaltyProject[];
   setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
   setChangeStatus: React.Dispatch<React.SetStateAction<boolean>>;
+  hasMore: boolean
+  onPageChange: () => void
 };
 
 export const ActiveProjects = ({
@@ -34,6 +36,8 @@ export const ActiveProjects = ({
   participatedProjects,
   setFiltersData,
   setChangeStatus,
+  onPageChange,
+  hasMore
 }: Props) => {
   const mainProject = useMemo(() => {
     if (filteredProjects.length > 0) {
@@ -96,11 +100,13 @@ export const ActiveProjects = ({
                />
            ))}
          </div>
-          <Box mt={3} className={'c-flex-center'}>
-            <Button style={'secondary'}>
-              Show More
-            </Button>
-          </Box>
+          {
+            hasMore && <Box mt={3} className={'c-flex-center'}>
+                <Button onClick={onPageChange} style={'secondary'}>
+                  Show More
+                </Button>
+              </Box>
+          }
         </section>
       ) : (
         <p

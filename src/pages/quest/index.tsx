@@ -47,6 +47,8 @@ const Quest = () => {
 
   const [changeStatus, setChangeStatus] = useState<boolean>(false);
 
+  const [page, setPage] = useState<number>(0);
+
   const getLoyalty = async () => {
     setIsLoaded(false);
 
@@ -235,6 +237,15 @@ const Quest = () => {
     return previousProjects;
   }, [activeProjects, participatedProjects]);
 
+  const handlePageUpdate = () => {
+    setPage(prevState => prevState + 1)
+  }
+
+  const hasMore = useMemo(() => {
+    //When API will be ready, you will can set loic
+    return true
+  }, [])
+
   useEffect(() => {
     getLoyalty();
   }, [accountInfo]);
@@ -289,6 +300,8 @@ const Quest = () => {
                 changeStatus={changeStatus}
                 setFiltersData={setFiltersData}
                 setChangeStatus={setChangeStatus}
+                hasMore={hasMore}
+                onPageChange={handlePageUpdate}
               />
             </Box>
             <p className={'c-fs-16-22 c-fw-400 c-font-color-10'}>
