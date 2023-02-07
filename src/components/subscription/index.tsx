@@ -10,6 +10,7 @@ import { Icon } from "@components";
 import { ApiService } from "@api";
 
 import st from "./subscription.module.css";
+import { amplitude } from "@analytics";
 
 export const Subscription = () => {
   const [email, setEmail] = useState("");
@@ -29,6 +30,15 @@ export const Subscription = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
@@ -56,6 +66,22 @@ export const Subscription = () => {
 
         if (sendAnalyticsData && userData) {
           const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+          amplitude.captureEvent({
+            eventType: "Email Subscription",
+            eventOptions: {
+              previous_page: prevLocation?.current || "unknown",
+              current_page: location.pathname,
+              is_wallet_connected: Boolean(isWalletConnected),
+              is_logined: Boolean(accountInfo?.connected),
+              campaign_source: sourceInfo?.campaign_source || "unknown",
+              campaign_name: sourceInfo?.campaign_name || "unknown",
+              campaign_creative: sourceInfo?.campaign_creative || "unknown",
+              user_creation_time:
+                accountInfo?.investorCreatingTime || "unknown",
+              active_quests: accountInfo?.activeQuests || "unknown",
+            },
+          });
 
           sendAnalyticsData({
             ...userData,
