@@ -15,6 +15,9 @@
     "prettier": "prettier --write \"src/**/*.{ts,tsx,js}\""
   },
   "dependencies": {
+    "@amplitude/analytics-browser": "^1.7.0",
+    "@amplitude/plugin-page-view-tracking-browser": "^0.5.5",
+    "@amplitude/plugin-web-attribution-browser": "^0.5.5",
     "@emotion/react": "^11.10.0",
     "@emotion/styled": "^11.10.0",
     "@lingui/react": "^3.15.0",

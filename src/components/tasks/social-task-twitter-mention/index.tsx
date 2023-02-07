@@ -19,6 +19,7 @@ import {
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   TSocialDataType,
+  ITaskTrackingData,
 } from "@models";
 import { loyaltyService, authService } from "@api";
 
@@ -33,6 +34,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 const icons = {
@@ -60,6 +62,7 @@ export const SocialTaskTwitterMention = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -287,6 +290,12 @@ export const SocialTaskTwitterMention = ({
 
         setActiveStatus(4);
         setIsDone(true);
+
+        trackIsDone({
+          taskName: data.title,
+          taskPoints: data.points,
+          questPointsSum: localPoints.earned,
+        });
 
         return;
       }

@@ -19,7 +19,7 @@ import {
   ReferalTaskLink,
   PartnerTask,
 } from "@components";
-import { ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { ILoyaltyTask, ILoyaltyTaskPoints, ITaskTrackingData } from "@models";
 
 import st from "./sequence-task.module.css";
 
@@ -31,6 +31,7 @@ type Props = {
   localPoints: ILoyaltyTaskPoints;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  trackIsDone: (data: ITaskTrackingData) => void;
 };
 
 export const SequenceTask = ({
@@ -41,6 +42,7 @@ export const SequenceTask = ({
   localPoints,
   setLocalTasksData,
   setLocalPoints,
+  trackIsDone,
 }: Props) => {
   return (
     <section className={st.sequence}>
@@ -59,6 +61,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -75,6 +78,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -91,6 +95,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -123,6 +128,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -139,6 +145,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -171,6 +178,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -187,6 +195,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -203,6 +212,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -235,6 +245,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -251,6 +262,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -267,6 +279,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -283,6 +296,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -315,6 +329,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }
@@ -331,6 +346,7 @@ export const SequenceTask = ({
                   localPoints={localPoints}
                   setLocalTasksData={setLocalTasksData}
                   setLocalPoints={setLocalPoints}
+                  trackIsDone={trackIsDone}
                 />
               );
             }

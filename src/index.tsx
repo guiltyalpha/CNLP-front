@@ -28,6 +28,7 @@ import {
 } from "@context";
 
 import { LoggerService } from "@services";
+import { amplitude } from "@analytics";
 import { App } from "./App";
 
 const theme = createTheme({
@@ -49,10 +50,13 @@ if (
   process.env.REACT_APP_ENVIRONMENT === "prod" ||
   process.env.REACT_APP_ENVIRONMENT === "stage"
 ) {
-  if (process && process.env && process.env.REACT_APP_GTM) {
-    const gtmId = process.env.REACT_APP_GTM || "";
+  if (process && process.env) {
+    if (process.env.REACT_APP_GTM) {
+      const gtmId = process.env.REACT_APP_GTM || "";
 
-    TagManager.initialize({ gtmId });
+      TagManager.initialize({ gtmId });
+    }
+    amplitude.initialize();
   }
 }
 
