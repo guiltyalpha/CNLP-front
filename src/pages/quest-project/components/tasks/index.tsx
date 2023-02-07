@@ -22,6 +22,8 @@ import { Scoreboard } from "../scoreboard";
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
+import { amplitude } from "@analytics";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   projectData: ILoyaltyProject | null;
@@ -48,6 +50,17 @@ export const Tasks = ({
     AppContext,
     state => state.accountInfo,
   );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const location = useLocation();
 
   const tasks = useMemo(() => {
     if (activeFilter === "All tasks") {
@@ -257,13 +270,69 @@ export const Tasks = ({
     ];
   }, [tasksList]);
 
+  const setFilterType = (type: string) => {
+    () => {
+      setActiveFilter(type);
+      amplitude.captureEvent({
+        eventType: "quest_tasks_filter_tap",
+        eventOptions: {
+          filter_type: type,
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
+    };
+  };
+
   return (
     <Box component="section">
       <Box component="section" mb={3}>
         <Tabs
           activeTab={activeTab}
           tabs={tabs}
-          changeFn={tab => setActiveTab(tab)}
+          changeFn={tab => {
+            setActiveTab(tab);
+            if (tab === "Tasks") {
+              amplitude.captureEvent({
+                eventType: "quest_tasks_bar_tap",
+                eventOptions: {
+                  previous_page: prevLocation?.current || "unknown",
+                  current_page: location.pathname,
+                  is_wallet_connected: Boolean(isWalletConnected),
+                  is_logined: Boolean(accountInfo?.connected),
+                  campaign_source: sourceInfo?.campaign_source || "unknown",
+                  campaign_name: sourceInfo?.campaign_name || "unknown",
+                  campaign_creative: sourceInfo?.campaign_creative || "unknown",
+                  user_creation_time:
+                    accountInfo?.investorCreatingTime || "unknown",
+                  active_quests: accountInfo?.activeQuests || "unknown",
+                },
+              });
+            } else if (tab === "Scoreboard") {
+              amplitude.captureEvent({
+                eventType: "quest_scoreboard_tap",
+                eventOptions: {
+                  previous_page: prevLocation?.current || "unknown",
+                  current_page: location.pathname,
+                  is_wallet_connected: Boolean(isWalletConnected),
+                  is_logined: Boolean(accountInfo?.connected),
+                  campaign_source: sourceInfo?.campaign_source || "unknown",
+                  campaign_name: sourceInfo?.campaign_name || "unknown",
+                  campaign_creative: sourceInfo?.campaign_creative || "unknown",
+                  user_creation_time:
+                    accountInfo?.investorCreatingTime || "unknown",
+                  active_quests: accountInfo?.activeQuests || "unknown",
+                },
+              });
+            }
+          }}
         />
       </Box>
 
@@ -296,7 +365,7 @@ export const Tasks = ({
                             },
                             "c-font-16-20",
                           )}
-                          onClick={() => setActiveFilter("All tasks")}
+                          onClick={() => setFilterType("All tasks")}
                         >
                           <Trans>All tasks</Trans>
                         </button>
@@ -317,7 +386,7 @@ export const Tasks = ({
                                 },
                                 "c-font-16-20",
                               )}
-                              onClick={() => setActiveFilter(type)}
+                              onClick={() => setFilterType(type)}
                             >
                               {type}
                             </button>

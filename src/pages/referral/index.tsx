@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import classnames from "classnames";
@@ -7,8 +8,45 @@ import { Blocks } from "./components/blocks";
 import { StickyBar } from "./components/sticky-bar";
 
 import st from "./referral.module.css";
+import { amplitude } from "@analytics";
+import { useContextSelector } from "use-context-selector";
+import { AppContext } from "@context";
+import { useLocation } from "react-router-dom";
 
 const Referral = () => {
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const location = useLocation();
+
+  useEffect(() => {
+    amplitude.captureEvent({
+      eventType: "referral_screen_view",
+      eventOptions: {
+        previous_page: prevLocation?.current || "unknown",
+        current_page: location.pathname,
+        is_wallet_connected: Boolean(isWalletConnected),
+        is_logined: Boolean(accountInfo?.connected),
+        campaign_source: sourceInfo?.campaign_source || "unknown",
+        campaign_name: sourceInfo?.campaign_name || "unknown",
+        campaign_creative: sourceInfo?.campaign_creative || "unknown",
+        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+        active_quests: accountInfo?.activeQuests || "unknown",
+      },
+    });
+  }, []);
+
   return (
     <div className="background-other">
       <Helmet>

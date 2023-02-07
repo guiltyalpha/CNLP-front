@@ -21,6 +21,8 @@ export interface IAccount {
   isAbilityToBeReferrer?: boolean;
   wallet: string | null;
   username: string;
+  investorCreatingTime?: number;
+  activeQuests?: number;
   connectedAccounts: {
     twitter: string | null;
     discord: string | null;

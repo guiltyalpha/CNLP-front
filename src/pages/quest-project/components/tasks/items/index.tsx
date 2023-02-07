@@ -20,9 +20,13 @@ import {
   PartnerTask,
   SequenceTask,
 } from "@components";
-import { ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import { ILoyaltyTask, ILoyaltyTaskPoints, ITaskTrackingData } from "@models";
+import { amplitude } from "@analytics";
 
 import st from "./items.module.css";
+import { useContextSelector } from "use-context-selector";
+import { AppContext } from "@context";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   tasks: ILoyaltyTask[];
@@ -43,6 +47,46 @@ export const Items = ({
   setLocalTasksData,
   setLocalPoints,
 }: Props) => {
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+
+  const location = useLocation();
+
+  const trackIsDone = ({
+    taskName,
+    taskPoints,
+    questPointsSum,
+  }: ITaskTrackingData) => {
+    amplitude.captureEvent({
+      eventType: "quest_task_done",
+      eventOptions: {
+        task_name: taskName,
+        task_points: taskPoints,
+        quest_points_sum: questPointsSum,
+        previous_page: prevLocation?.current || "unknown",
+        current_page: location.pathname,
+        is_wallet_connected: Boolean(isWalletConnected),
+        is_logined: Boolean(accountInfo?.connected),
+        campaign_source: sourceInfo?.campaign_source || "unknown",
+        campaign_name: sourceInfo?.campaign_name || "unknown",
+        campaign_creative: sourceInfo?.campaign_creative || "unknown",
+        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+        active_quests: accountInfo?.activeQuests || "unknown",
+      },
+    });
+  };
+
   return (
     <section className={st.tasks}>
       {tasks.length > 0 &&
@@ -58,6 +102,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -73,6 +118,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -88,6 +134,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -118,6 +165,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -133,6 +181,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -163,6 +212,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -178,6 +228,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -193,6 +244,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -223,6 +275,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -238,6 +291,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -253,6 +307,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -268,6 +323,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -298,6 +354,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -313,6 +370,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }
@@ -328,6 +386,7 @@ export const Items = ({
                 localPoints={localPoints}
                 setLocalTasksData={setLocalTasksData}
                 setLocalPoints={setLocalPoints}
+                trackIsDone={trackIsDone}
               />
             );
           }

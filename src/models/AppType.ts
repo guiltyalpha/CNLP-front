@@ -29,3 +29,9 @@ export interface IReferralPopupResult {
   open: boolean;
   type: "success" | "error";
 }
+
+export interface ISourceInfo {
+  campaign_source: string;
+  campaign_name: string;
+  campaign_creative: string;
+}

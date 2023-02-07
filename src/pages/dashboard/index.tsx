@@ -24,6 +24,7 @@ import { Applications } from "./components/applications";
 import { Allocations } from "./components/allocations";
 
 import st from "./dashboard.module.css";
+import { amplitude } from "@analytics";
 
 const chainFilterStatuses: IStatusAllocation[] = [
   {
@@ -79,6 +80,10 @@ const Dashboard = () => {
     AppContext,
     state => state.prevLocation,
   );
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
 
   const connectWalletF = useContextSelector(
     AppContext,
@@ -92,6 +97,7 @@ const Dashboard = () => {
     AnalyticsContext,
     state => state.sendAnalyticsData,
   );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const [listOfNetworks, setListOfNetworks] = useState<IDropListItem[]>([]);
 
@@ -256,6 +262,21 @@ const Dashboard = () => {
 
     if (isMobile) {
       const prevLocationValue = prevLocation ? prevLocation.current : null;
+
+      amplitude.captureEvent({
+        eventType: "Wallet Connect click - Init",
+        eventOptions: {
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || "unknown",
+        },
+      });
 
       sendAnalyticsData({
         ...userData,
