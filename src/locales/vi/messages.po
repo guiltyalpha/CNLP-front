@@ -110,9 +110,21 @@ msgstr "8. Hạn chế và trách nhiệm pháp lý"
 msgid "9. Disputes"
 msgstr "9. Tranh chấp"
 
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:167
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:157
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:165
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:167
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:169
+msgid "A message with a verification code has been sent to"
+msgstr ""
+
 #: src/pages/terms-and-condition/index.tsx:465
 msgid "AML & SANCTIONS COMPLIANCE."
 msgstr "AML"
+
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:112
+msgid "AQ"
+msgstr ""
 
 #: src/pages/about-us/index.tsx:19
 msgid "About us"
@@ -122,7 +134,7 @@ msgstr "Về chúng tôi"
 msgid "Access to Personal Information"
 msgstr "Truy cập thông tin cá nhân"
 
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/index.tsx:29
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/index.tsx:30
 msgid "Activate 2FA on new number"
 msgstr "Kích hoạt 2FA trên số mới"
 
@@ -134,16 +146,17 @@ msgstr "Kích hoạt trên số mới"
 msgid "Activity accounts"
 msgstr "tài khoản hoạt động"
 
-#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:121
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:211
 msgid "Add Code"
 msgstr "Thêm mã"
 
 #: src/components/account-sidebar/index.tsx:183
-#: src/pages/account/components/account-bar/index.tsx:175
+#: src/pages/account/components/account-bar/index.tsx:183
+#: src/pages/referral/components/sticky-bar/index.tsx:96
 msgid "Add new referrals"
 msgstr "Thêm giới thiệu mới"
 
-#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:80
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:174
 msgid "Add your referral code and increase your income"
 msgstr "Thêm mã giới thiệu của bạn và tăng thu nhập của bạn"
 
@@ -164,8 +177,8 @@ msgid "All projects"
 msgstr "Tất cả các dự án"
 
 #: src/pages/quest-project/components/tasks/index.tsx:301
-msgid "All tasks"
-msgstr "Tất cả các nhiệm vụ"
+#~ msgid "All tasks"
+#~ msgstr "Tất cả các nhiệm vụ"
 
 #: src/components/footer/index.tsx:56
 #~ msgid "AlphaAcademy"
@@ -174,6 +187,10 @@ msgstr "Tất cả các nhiệm vụ"
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
 #~ msgid "AlphaGuilty Incom"
 #~ msgstr "AlphaGuilty Incom"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:177
+msgid "AlphaGuilty Levels"
+msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:118
 msgid "AlphaGuilty and its licensors are the sole holders of all rights in and to the Service and code, technology, organization and structure, architecture, including copyright, trade secrets, intellectual property and other rights. You may not: (a) copy, create derivative works, distribute, publish, reverse engineer, decompile, disassemble, modify, or translate the AlphaGuilty website or the Service; or (b) use the Service that in any way is prohibited by applicable laws or regulations (each of the above herein defined as an \"Unauthorized Use\")."
@@ -196,8 +213,8 @@ msgid "AlphaGuilty grants the User a non-exclusive, personal, non-transferable r
 msgstr "AlphaGuilty cấp cho Người dùng quyền không độc quyền, cá nhân, không thể chuyển nhượng để sử dụng Dịch vụ trên máy tính cá nhân của bạn hoặc thiết bị khác truy cập Internet để truy cập và sử dụng các dịch vụ có sẵn và được mô tả trên"
 
 #: src/pages/home/components/apply-section/index.tsx:34
-msgid "AlphaGuilty is a community governed launchpad to help you launch your projects in a way that is fair for all."
-msgstr "AlphaGuilty là một bệ phóng do cộng đồng quản lý để giúp bạn khởi chạy các dự án của mình theo cách công bằng cho tất cả mọi người."
+#~ msgid "AlphaGuilty is a community governed launchpad to help you launch your projects in a way that is fair for all."
+#~ msgstr "AlphaGuilty là một bệ phóng do cộng đồng quản lý để giúp bạn khởi chạy các dự án của mình theo cách công bằng cho tất cả mọi người."
 
 #: src/pages/terms-and-condition/index.tsx:406
 msgid "AlphaGuilty is a permissionless and fully decentralised platform for token sales, swaps, and decentralized exchange. As a software development company, AlphaGuilty has no role in enforcing KYC by default, however we do provide such tools for fundraising entities using AlphaGuilty to enforce on their users, if the entities choose to do so. The use of KYC/AML tools on AlphaGuilty by fundraising entities using the Service is completely at the discretion of said entities."
@@ -231,6 +248,11 @@ msgstr "AlphaGuilty bảo lưu quyền cập nhật hoặc sửa đổi Thỏa t
 msgid "AlphaGuilty reserves the right, at any time, to ask for any KYC documentation it deems necessary to determine the identity and location of a User. AlphaGuilty reserves the right to restrict service and payment until identity is sufficiently determined."
 msgstr "AlphaGuilty có quyền, bất cứ lúc nào, yêu cầu bất kỳ tài liệu KYC nào mà họ cho là cần thiết để xác định danh tính và vị trí của Người dùng. AlphaGuilty bảo lưu quyền hạn chế dịch vụ và thanh toán cho đến khi danh tính được xác định đầy đủ."
 
+#: src/pages/home/components/top-section/index.tsx:66
+#: src/pages/launcher/index.tsx:275
+msgid "AlphaLauncher"
+msgstr ""
+
 #: src/components/header/index.tsx:73
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:33
 #: src/pages/home/components/top-section/index.tsx:52
@@ -243,8 +265,8 @@ msgstr "AlphaGuilty có quyền, bất cứ lúc nào, yêu cầu bất kỳ tà
 #~ msgstr "AlphaLoyalty Income"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:158
-msgid "AlphaLoyalty Levels"
-msgstr "Mức độ trung thành của Alpha"
+#~ msgid "AlphaLoyalty Levels"
+#~ msgstr "Mức độ trung thành của Alpha"
 
 #: src/pages/loyalty/components/hero/index.tsx:31
 #~ msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
@@ -253,6 +275,10 @@ msgstr "Mức độ trung thành của Alpha"
 #: src/pages/quest/components/hero/index.tsx:42
 msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 msgstr "AlphaQuest cho phép mọi người bắt đầu hành trình của họ bằng tiền điện tử từ đầu và tiếp tục hành trình đó với sự tự tin của Alpha."
+
+#: src/pages/home/components/apply-section/index.tsx:35
+msgid "AlphaQuest is a task platform with a unique algorithm for rewarding real users that will increase your product LTV and retention & boost your followers count and engagement in Social Media."
+msgstr ""
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
 #~ msgid "AlphaReferrals rules"
@@ -270,7 +296,7 @@ msgstr "Bạn co săn san để tạo một tai khoản?"
 msgid "Although AlphaGuilty makes no warranty as to the merit, legality or juridical nature of any token (including whether or not it is considered a security or financial instrument under any applicable Securities Laws), token sale or fundraiser on top of AlphaGuilty, we nonetheless understand the need of some token projects to require KYC/AML on their token sale participants."
 msgstr "Mặc dù AlphaGuilty không bảo đảm về giá trị, tính hợp pháp hoặc tính chất pháp lý của bất kỳ mã thông báo nào (bao gồm cả việc nó có được coi là chứng khoán hoặc công cụ tài chính theo bất kỳ Luật Chứng khoán hiện hành nào hay không), việc bán mã thông báo hoặc gây quỹ trên AlphaGuilty, tuy nhiên chúng tôi hiểu rằng cần một số dự án mã thông báo yêu cầu KYC/AML đối với những người tham gia bán mã thông báo của họ."
 
-#: src/components/tasks/question-task/index.tsx:378
+#: src/components/tasks/question-task/index.tsx:394
 msgid "Answer:"
 msgstr "Câu trả lời:"
 
@@ -286,11 +312,11 @@ msgstr "Bạn có chắc rằng bạn muốn xóa tài khoản của bạn? Tấ
 msgid "Are you sure? If you'll disconnect an account, all progress in the ongoing tasks will be deleted."
 msgstr "Bạn có chắc không? Nếu bạn ngắt kết nối tài khoản, tất cả tiến trình trong các tác vụ đang diễn ra sẽ bị xóa."
 
-#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:43
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:110
 msgid "Available Referral Income"
 msgstr "Thu nhập giới thiệu có sẵn"
 
-#: src/pages/project/components/sticky-menu/index.tsx:831
+#: src/pages/project/components/sticky-menu/index.tsx:837
 msgid "Available allocation:"
 msgstr "Phân bổ có sẵn:"
 
@@ -298,8 +324,8 @@ msgstr "Phân bổ có sẵn:"
 msgid "Available now:"
 msgstr "Sẵn ngay bây giờ:"
 
-#: src/components/auth/code-step/index.tsx:107
-#: src/components/auth/confirm-step/index.tsx:268
+#: src/components/auth/code-step/index.tsx:149
+#: src/components/auth/confirm-step/index.tsx:279
 msgid "Back"
 msgstr "Trở lại"
 
@@ -307,12 +333,16 @@ msgstr "Trở lại"
 msgid "Basic information"
 msgstr "Thông tin cơ bản"
 
+#: src/pages/referral/components/blocks/components/best-referrals/index.tsx:86
+msgid "Best Referrals"
+msgstr ""
+
 #: src/pages/project/components/footer/index.tsx:54
 #: src/pages/project/components/header/index.tsx:96
 msgid "Buy Now"
 msgstr "Mua ngay"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:156
+#: src/components/auth/referral-code-step/index.tsx:363
 msgid "By creating account i agree with"
 msgstr "Bằng cách tạo tài khoản tôi đồng ý với"
 
@@ -321,8 +351,8 @@ msgstr "Bằng cách tạo tài khoản tôi đồng ý với"
 #~ msgstr "By default, the name is part of your wallet number"
 
 #: src/pages/quest-project/components/connect-account/index.tsx:26
-msgid "By login, you agree to the"
-msgstr "Bằng cách đăng nhập, bạn đồng ý với"
+#~ msgid "By login, you agree to the"
+#~ msgstr "Bằng cách đăng nhập, bạn đồng ý với"
 
 #: src/pages/whitelisting/index.tsx:470
 msgid "By submitting this form, you agree to the"
@@ -340,30 +370,41 @@ msgstr "Bằng cách sử dụng trang web này, bạn đồng ý với"
 msgid "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
 msgstr "GIÁ TRỊ TIỀN ĐIỆN TỬ CÓ THỂ BIẾN ĐỘNG LỚN VỀ GIÁ TRỊ PHỤ THUỘC VÀO ĐIỀU KIỆN THỊ TRƯỜNG."
 
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:67
+msgid "Campaing"
+msgstr ""
+
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
-#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:256
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:269
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:97
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:125
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:252
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:259
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:113
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:260
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:256
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:181
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:267
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:269
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:118
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:111
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:258
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:271
 msgid "Cancel"
 msgstr "Hủy bỏ"
 
-#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:72
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:141
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:44
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:96
+#: src/pages/quest-project/components/sticky-menu/index.tsx:106
 msgid "Claim"
 msgstr "Yêu cầu"
+
+#: src/pages/quest-project/components/header/index.tsx:72
+msgid "Claimable period:"
+msgstr ""
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:237
 msgid "Claimed:"
 msgstr "Yêu cầu:"
 
 #: src/pages/launcher/components/filter/index.tsx:133
-#: src/pages/quest/components/filter/index.tsx:133
+#: src/pages/quest/components/filter/index.tsx:150
 msgid "Clear all filter"
 msgstr "Xóa tất cả bộ lọc"
 
@@ -375,19 +416,27 @@ msgstr "Mục đích thu thập"
 msgid "Complete first task and get reward"
 msgstr "Hoàn thành nhiệm vụ đầu tiên và nhận phần thưởng"
 
-#: src/components/auth/confirm-step/index.tsx:240
-#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:228
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:224
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:232
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:228
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:230
+#: src/components/auth/confirm-step/index.tsx:251
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:241
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:231
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:239
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:241
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:243
 msgid "Confirm"
 msgstr "Xác nhận"
 
-#: src/components/header/components/wallet/index.tsx:174
-#: src/components/wallet-button/index.tsx:179
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:67
+msgid "Congrats!"
+msgstr ""
+
+#: src/components/header/components/wallet/index.tsx:225
+#: src/components/wallet-button/index.tsx:255
 msgid "Connect Wallet"
 msgstr "Kết nối ví"
+
+#: src/components/account/index.tsx:159
+msgid "Connect wallet"
+msgstr ""
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:152
 #~ msgid "Connect your accounts"
@@ -398,13 +447,17 @@ msgid "Contact Details"
 msgstr "Chi tiết liên hệ"
 
 #: src/components/account-sidebar/index.tsx:133
-#: src/pages/account/components/account-bar/index.tsx:152
+#: src/pages/account/components/account-bar/index.tsx:160
 msgid "Contact Support"
 msgstr "Liên hệ hỗ trợ"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:145
+#: src/components/auth/referral-code-step/index.tsx:352
 msgid "Continue"
 msgstr "Tiếp tục"
+
+#: src/pages/referral/components/blocks/components/login-info/index.tsx:56
+msgid "Create account"
+msgstr ""
 
 #: src/pages/login/components/init-step/index.tsx:93
 msgid "Create one!"
@@ -445,15 +498,15 @@ msgstr "Tiếp thị trực tiếp và từ chối"
 msgid "Disable two-factor authentication"
 msgstr "Tắt xác thực hai yếu tố"
 
-#: src/components/header/components/wallet/index.tsx:134
+#: src/components/header/components/wallet/index.tsx:185
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:110
-#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:236
-#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:290
-#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:343
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:239
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:296
+#: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:352
 msgid "Disconnect"
 msgstr "Ngắt kết nối"
 
-#: src/components/wallet-button/index.tsx:154
+#: src/components/wallet-button/index.tsx:230
 msgid "Disconnect Wallet"
 msgstr "Ngắt kết nối ví"
 
@@ -461,7 +514,7 @@ msgstr "Ngắt kết nối ví"
 msgid "Disconnect account"
 msgstr "Ngắt kết nối tài khoản"
 
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:27
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:28
 msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 msgstr "Tăng gấp đôi khả năng bảo mật bằng cách bảo vệ Tài khoản Alpha của bạn bằng xác thực hai yếu tố (2FA)"
 
@@ -485,35 +538,33 @@ msgstr "Kiếm tiền điện tử với AlphaQuest"
 msgid "Earn more in 1 presale"
 msgstr "Kiếm nhiều tiền hơn trong 1 lần bán trước"
 
-#: src/components/tasks/partner-task/index.tsx:326
-#: src/components/tasks/question-task/index.tsx:314
+#: src/components/tasks/partner-task/index.tsx:342
+#: src/components/tasks/question-task/index.tsx:330
 #: src/components/tasks/referal-task/index.tsx:230
-#: src/components/tasks/referal-task-link/index.tsx:256
-#: src/components/tasks/social-task-discord-join/index.tsx:410
-#: src/components/tasks/social-task-discord-role/index.tsx:395
-#: src/components/tasks/social-task-medium-visit-link/index.tsx:257
-#: src/components/tasks/social-task-telegram-join/index.tsx:406
-#: src/components/tasks/social-task-twitter-follow/index.tsx:412
-#: src/components/tasks/social-task-twitter-mention/index.tsx:412
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:483
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:486
-#: src/components/tasks/social-task-twitter-retweet/index.tsx:412
-#: src/components/tasks/social-task-twitter-visit-link/index.tsx:327
-#: src/components/tasks/suggestion-min-task/index.tsx:302
-#: src/components/tasks/suggestion-multiple-task/index.tsx:416
-#: src/components/tasks/suggestion-task/index.tsx:311
+#: src/components/tasks/referal-task-link/index.tsx:272
+#: src/components/tasks/social-task-discord-join/index.tsx:422
+#: src/components/tasks/social-task-discord-role/index.tsx:407
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:273
+#: src/components/tasks/social-task-telegram-join/index.tsx:418
+#: src/components/tasks/social-task-twitter-follow/index.tsx:424
+#: src/components/tasks/social-task-twitter-mention/index.tsx:424
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:486
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:489
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:424
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:343
+#: src/components/tasks/suggestion-min-task/index.tsx:318
+#: src/components/tasks/suggestion-multiple-task/index.tsx:420
+#: src/components/tasks/suggestion-task/index.tsx:327
 msgid "Earned"
 msgstr "kiếm được"
 
 #: src/pages/quest/components/big-project-card/index.tsx:74
-#: src/pages/quest/components/project-card/index.tsx:66
-#: src/pages/quest/components/small-project-card/index.tsx:100
 msgid "Earned Points:"
 msgstr "Điểm kiếm được:"
 
 #: src/pages/quest-project/components/sticky-menu/index.tsx:40
-msgid "Earned points:"
-msgstr "Điểm kiếm được:"
+#~ msgid "Earned points:"
+#~ msgstr "Điểm kiếm được:"
 
 #: src/pages/privacy-policy/index.tsx:180
 msgid "Email address"
@@ -531,14 +582,14 @@ msgstr "Địa chỉ email"
 #~ msgstr "Ended AlphaLoyalty projects"
 
 #: src/pages/quest/components/previous-projects/index.tsx:22
-msgid "Ended AlphaQuest projects"
-msgstr "Các dự án AlphaQuest đã kết thúc"
+#~ msgid "Ended AlphaQuest projects"
+#~ msgstr "Các dự án AlphaQuest đã kết thúc"
 
-#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:159
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:155
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:163
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:159
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:161
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:172
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:162
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:170
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:172
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:174
 msgid "Enter the code you received via SMS"
 msgstr "Nhập mã bạn nhận được qua SMS"
 
@@ -549,12 +600,12 @@ msgstr "Nhập thông tin chi tiết của bạn để xóa tài khoản của b
 
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:119
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:129
-msgid "Enter your phone number"
-msgstr "Nhập số điện thoại của bạn"
+#~ msgid "Enter your phone number"
+#~ msgstr "Nhập số điện thoại của bạn"
 
-#: src/components/events/hero/index.tsx:75
-#~ msgid "Event participants"
-#~ msgstr "Event participants"
+#: src/components/events/hero/index.tsx:77
+msgid "Event participants"
+msgstr "Event participants"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:117
 #~ msgid "FAQ"
@@ -580,17 +631,25 @@ msgstr "Các câu hỏi thường gặp"
 msgid "From time to time we may contact you in relation to the management and administration of your"
 msgstr "Đôi khi, chúng tôi có thể liên hệ với bạn liên quan đến việc quản lý và điều hành"
 
-#: src/components/events/access/index.tsx:22
-#~ msgid "Get access to the $ALPHAG token sale!"
-#~ msgstr "Get access to the $ALPHAG token sale!"
+#: src/components/events/access/index.tsx:19
+msgid "Get access to the $ALPHAG token sale!"
+msgstr "Get access to the $ALPHAG token sale!"
 
 #: src/components/sidebar/index.tsx:106
-#: src/pages/home/components/apply-section/index.tsx:46
-#: src/pages/home/components/launch-blockchain-section/index.tsx:47
+#: src/pages/home/components/apply-section/index.tsx:48
+#: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
 msgstr "Liên lạc"
 
-#: src/pages/project/components/sticky-menu/index.tsx:928
+#: src/pages/referral/components/info/components/how-get-proffit/index.tsx:44
+msgid "Get up 25% of friends profits by building referral empire"
+msgstr ""
+
+#: src/pages/referral/components/sticky-bar/index.tsx:48
+msgid "Get up to 25% of your friends profits by building your referral empire"
+msgstr ""
+
+#: src/pages/project/components/sticky-menu/index.tsx:934
 msgid "Goal of pre-sale has been reached"
 msgstr "Đã đạt được mục tiêu bán trước"
 
@@ -600,20 +659,24 @@ msgstr "đảm bảo"
 
 #: src/components/sidebar/index.tsx:95
 #: src/pages/home/components/apply-section/index.tsx:22
-msgid "Have a great project?"
-msgstr "Có một dự án tuyệt vời?"
+#~ msgid "Have a great project?"
+#~ msgstr "Có một dự án tuyệt vời?"
 
 #: src/pages/privacy-policy/index.tsx:46
 msgid "Herein is provided the privacy policy of AlphaGuilty (owner and operator of"
 msgstr "Ở đây được cung cấp chính sách bảo mật của AlphaGuilty (chủ sở hữu và nhà điều hành của"
 
-#: src/components/UI/show-more/index.tsx:27
+#: src/components/UI/show-more/index.tsx:39
 msgid "Hide"
 msgstr "Ẩn giấu"
 
 #: src/pages/privacy-policy/index.tsx:177
 #~ msgid "Hotjar's support site"
 #~ msgstr "Hotjar's support site"
+
+#: src/pages/referral/components/sticky-bar/index.tsx:36
+msgid "INVITE FRIENDS & EARN TOKENS"
+msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:192
 msgid "IP address"
@@ -627,13 +690,21 @@ msgstr "Nếu Người dùng muốn khiếu nại, vui lòng liên hệ với nh
 msgid "If a provision of this Agreement is or becomes illegal, invalid or unenforceable in any jurisdiction, that shall not affect the validity or enforceability in that jurisdiction of any other provision hereof or the validity or enforceability in other jurisdictions of that or any other provision hereof."
 msgstr "Nếu một điều khoản của Thỏa thuận này là hoặc trở thành bất hợp pháp, không hợp lệ hoặc không thể thực thi ở bất kỳ khu vực tài phán nào, thì điều đó sẽ không ảnh hưởng đến hiệu lực hoặc khả năng thực thi ở khu vực tài phán đó của bất kỳ điều khoản nào khác trong tài liệu này hoặc hiệu lực hoặc khả năng thực thi ở các khu vực tài phán khác của điều khoản đó hoặc bất kỳ điều khoản nào khác ở đây."
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:90
+#: src/components/auth/referral-code-step/index.tsx:291
 msgid "If you have a code, you can add it here or later in the settings"
 msgstr "Nếu bạn có mã, bạn có thể thêm mã ở đây hoặc sau này trong phần cài đặt"
 
 #: src/pages/privacy-policy/index.tsx:761
 msgid "If you have any queries, requests for access or correction or complaints relating to the handling of your personal information, please contact us by email"
 msgstr "Nếu bạn có bất kỳ thắc mắc, yêu cầu truy cập hoặc chỉnh sửa hoặc khiếu nại nào liên quan đến việc xử lý thông tin cá nhân của bạn, vui lòng liên hệ với chúng tôi qua email"
+
+#: src/pages/referral/components/blocks/components/login-info/index.tsx:29
+msgid "If you invite 20 friends, YOUR REFERRAL INCOME WILL 120AQ ($120)"
+msgstr ""
+
+#: src/pages/account/components/bunner/index.tsx:37
+msgid "If you want to transfer your current AlphaQuest progress, please connect the same wallet used for AlphaQuest. Otherwise the progress will be lost."
+msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:226
 msgid "If you wish to subscribe to"
@@ -651,7 +722,15 @@ msgstr "Thông tin được đăng trên bảng thông báo hoặc được truy
 #~ msgid "Invite Code"
 #~ msgstr "Invite Code"
 
-#: src/components/invite-referrals-popup/index.tsx:86
+#: src/pages/referral/components/blocks/components/login-info/index.tsx:73
+msgid "Invite New Referrals"
+msgstr ""
+
+#: src/pages/referral/components/info/components/login-info/index.tsx:78
+msgid "Invite Now"
+msgstr ""
+
+#: src/components/invite-referrals-popup/index.tsx:41
 msgid "Invite Referrals"
 msgstr "Mời giới thiệu"
 
@@ -660,14 +739,18 @@ msgid "JURISDICTIONS. Persons located in or residents of the United States, Nort
 msgstr "KHU VỰC THẨM QUYỀN. Những người ở hoặc cư dân của Hoa Kỳ, Bắc Triều Tiên, Iran, Venezuela hoặc bất kỳ khu vực tài phán nào khác bị cấm sử dụng Dịch vụ (&quot;Khu vực tài phán bị cấm&quot;) không được phép sử dụng Dịch vụ. Để tránh nghi ngờ, các hạn chế nêu trên đối với Dịch vụ từ các Khu vực tài phán bị cấm áp dụng như nhau cho cư dân và công dân của các quốc gia khác khi nằm trong Khu vực tài phán bị cấm. Bất kỳ nỗ lực nào nhằm phá vỡ các hạn chế về việc sử dụng của bất kỳ người nào ở trong Khu vực tài phán bị cấm hoặc Khu vực tài phán hạn chế đều là vi phạm Thỏa thuận này. Nỗ lực lách luật bao gồm, nhưng không giới hạn, thao túng thông tin được AlphaGuilty sử dụng để xác định vị trí của bạn và cung cấp cho AlphaGuilty thông tin sai lệch hoặc gây hiểu lầm về vị trí hoặc nơi cư trú của bạn."
 
 #: src/pages/sign-up/components/sign-up-step/index.tsx:47
-msgid "Join AlphaLoyalty"
-msgstr "Tham gia Alpha Loyalty"
+#~ msgid "Join AlphaLoyalty"
+#~ msgstr "Tham gia Alpha Loyalty"
+
+#: src/pages/sign-up/components/sign-up-step/index.tsx:47
+msgid "Join AlphaQuest"
+msgstr ""
 
 #: src/pages/loyalty/components/active-projects/index.tsx:69
 #~ msgid "Join new AlphaLoyalty projects"
 #~ msgstr "Join new AlphaLoyalty projects"
 
-#: src/pages/quest/components/active-projects/index.tsx:70
+#: src/pages/quest/index.tsx:180
 msgid "Join new AlphaQuest projects"
 msgstr "Tham gia các dự án AlphaQuest mới"
 
@@ -683,21 +766,30 @@ msgstr "Chỉ cần đăng ký dự án của chúng tôi, hoàn thành nhiệm 
 msgid "Last claim:"
 msgstr "Yêu cầu cuối cùng:"
 
-#: src/pages/home/components/launch-blockchain-section/index.tsx:23
+#: src/pages/home/components/launch-blockchain-section/index.tsx:24
 msgid "Launch blockchain startup or presale from scratch"
 msgstr "Khởi chạy chuỗi khối khởi động hoặc bán trước từ đầu"
 
 #: src/pages/home/components/top-section/index.tsx:66
 #: src/pages/launcher/index.tsx:275
-msgid "Launcher"
-msgstr "trình khởi chạy"
+#~ msgid "Launcher"
+#~ msgstr "trình khởi chạy"
+
+#: src/pages/referral/components/info/components/how-get-proffit/index.tsx:57
+#: src/pages/referral/components/sticky-bar/index.tsx:64
+msgid "Learn How"
+msgstr ""
 
 #: src/components/banner/index.tsx:39
 msgid "Learn More"
 msgstr "Tìm hiểu thêm"
 
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:497
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:500
+#: src/pages/quest-project/components/header/index.tsx:120
+msgid "Less"
+msgstr ""
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:500
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:503
 msgid "Likes:"
 msgstr "Thích:"
 
@@ -706,11 +798,13 @@ msgid "Location data"
 msgstr "Dữ liệu vị trí"
 
 #: src/components/account-sidebar/index.tsx:156
-#: src/pages/account/components/account-bar/index.tsx:136
+#: src/pages/account/components/account-bar/index.tsx:144
 msgid "Log Out"
 msgstr "Đăng xuất"
 
-#: src/components/account/index.tsx:109
+#: src/components/account/index.tsx:213
+#: src/pages/referral/components/blocks/components/login-info/index.tsx:45
+#: src/pages/referral/components/info/components/login-info/index.tsx:62
 #: src/pages/sign-up/components/sign-up-step/index.tsx:104
 msgid "Login"
 msgstr "Đăng nhập"
@@ -720,7 +814,7 @@ msgid "Login with"
 msgstr "Đăng nhập với"
 
 #: src/components/account-sidebar/index.tsx:78
-#: src/pages/account/components/account-bar/index.tsx:82
+#: src/pages/account/components/account-bar/index.tsx:90
 msgid "Main Activity"
 msgstr "Hoạt động chính"
 
@@ -736,7 +830,7 @@ msgstr "Quản lý đơn xin việc."
 msgid "Management of your Personal Information"
 msgstr "Quản lý thông tin cá nhân của bạn"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:49
+#: src/pages/referral/components/blocks/components/current-referral-rank/components/profit/index.tsx:49
 msgid "Max. referral profit"
 msgstr "tối đa. lợi nhuận giới thiệu"
 
@@ -744,17 +838,21 @@ msgstr "tối đa. lợi nhuận giới thiệu"
 msgid "Meet the multi-chain P4A launcher"
 msgstr "Gặp gỡ trình khởi chạy P4A đa chuỗi"
 
-#: src/pages/project/components/sticky-menu/index.tsx:813
+#: src/pages/project/components/sticky-menu/index.tsx:819
 msgid "Min/Max allocation:"
 msgstr "Phân bổ tối thiểu/tối đa:"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:102
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:88
 msgid "Monthly Referral Volume"
 msgstr "Khối lượng giới thiệu hàng tháng"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:136
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:122
 msgid "Monthly vol. for referral rank transfer"
 msgstr "Tập hàng tháng để chuyển xếp hạng giới thiệu"
+
+#: src/pages/quest-project/components/header/index.tsx:124
+msgid "More"
+msgstr ""
 
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
@@ -788,13 +886,13 @@ msgstr "Không tài khoản?"
 msgid "No more bots. No more lotteries. Just real allocation and community"
 msgstr "Không còn bot nữa. Không xổ số nữa. Chỉ cần phân bổ thực sự và cộng đồng"
 
-#: src/pages/quest-project/components/scoreboard/index.tsx:159
+#: src/pages/quest-project/components/scoreboard/index.tsx:138
 msgid "No one has started the tasks, be the first and get the first place"
 msgstr "Chưa ai bắt đầu nhiệm vụ, hãy là người đầu tiên và giành vị trí đầu tiên"
 
-#: src/pages/quest-project/components/tasks/index.tsx:300
-#~ msgid "No tasks"
-#~ msgstr "No tasks"
+#: src/pages/quest-project/components/tasks/index.tsx:294
+msgid "No tasks"
+msgstr "No tasks"
 
 #: src/pages/terms-and-condition/index.tsx:695
 msgid "No waiver by AlphaGuilty of any breach of any provision of this Agreement (including the failure of AlphaGuilty to require strict and literal performance of or compliance with any provision of this Agreement) shall in any way be construed as a waiver of any subsequent breach of such provision or of any breach of any other provision of this Agreement."
@@ -853,8 +951,8 @@ msgid "Personally submitted preferences"
 msgstr "Tùy chọn gửi cá nhân"
 
 #: src/pages/account/components/bunner/index.tsx:24
-msgid "Please complete the account setup in the"
-msgstr "Vui lòng hoàn tất thiết lập tài khoản trong"
+#~ msgid "Please complete the account setup in the"
+#~ msgstr "Vui lòng hoàn tất thiết lập tài khoản trong"
 
 #: src/pages/whitelisting/index.tsx:427
 msgid "Please complete the social tasks below. They're provide increased chances of getting whitelisted."
@@ -879,14 +977,13 @@ msgstr "Vui lòng thử lại sau 24 giờ"
 msgid "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
 msgstr "Trước khi bạn sử dụng Dịch vụ và trên cơ sở liên tục, bạn đại diện, đảm bảo, giao ước và đồng ý rằng:"
 
-#: src/components/footer/index.tsx:46
+#: src/components/footer/index.tsx:43
 #: src/pages/privacy-policy/index.tsx:38
-#: src/pages/quest-project/components/connect-account/index.tsx:38
 #: src/pages/whitelisting/index.tsx:487
 msgid "Privacy Policy"
 msgstr "Chính sách bảo mật"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:161
+#: src/components/auth/referral-code-step/index.tsx:368
 msgid "Privacy policy"
 msgstr "Chính sách bảo mật"
 
@@ -902,6 +999,10 @@ msgstr "Nhóm bất hòa riêng tư"
 #~ msgid "Project"
 #~ msgstr "Project"
 
+#: src/pages/quest-project/components/sticky-menu/components/prize-pool/index.tsx:21
+msgid "Project prize pool"
+msgstr ""
+
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:73
 msgid "Projects"
 msgstr "dự án"
@@ -910,27 +1011,27 @@ msgstr "dự án"
 msgid "Raise:"
 msgstr "Nâng lên:"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:41
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:162
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:173
+#: src/pages/referral/components/blocks/components/current-referral-rank/components/profit/index.tsx:41
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:148
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:159
 msgid "Rank"
 msgstr "Cấp"
 
-#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:76
+#: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:170
 msgid "Referral"
 msgstr "Giới thiệu"
 
-#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:52
+#: src/pages/referral/components/blocks/components/referral-income-month/index.tsx:52
 msgid "Referral Income by Month"
 msgstr "Thu nhập giới thiệu theo tháng"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:82
+#: src/components/auth/referral-code-step/index.tsx:283
 msgid "Referral code"
 msgstr "mã giới thiệu"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
-msgid "Referrals"
-msgstr "giới thiệu"
+#~ msgid "Referrals"
+#~ msgstr "giới thiệu"
 
 #: src/pages/terms-and-condition/index.tsx:189
 msgid "Regardless of AlphaGuilty's efforts, AlphaGuilty makes no warranty that the service will be uninterrupted, timely or error-free, or that defects will be corrected."
@@ -940,16 +1041,17 @@ msgstr "Bất kể những nỗ lực của AlphaGuilty, AlphaGuilty không đ�
 msgid "Remember to always log out of your account when you have completed your time on the website. This is particularly important if you share a computer with another person. You are responsible for the security of and access to your own computer, mobile device or any other handset used to access the website."
 msgstr "Hãy nhớ luôn đăng xuất khỏi tài khoản của bạn khi bạn đã hoàn thành thời gian trên trang web. Điều này đặc biệt quan trọng nếu bạn dùng chung máy tính với người khác. Bạn chịu trách nhiệm bảo mật và truy cập vào máy tính, thiết bị di động hoặc bất kỳ thiết bị cầm tay nào khác được sử dụng để truy cập trang web của mình."
 
-#: src/components/auth/confirm-step/index.tsx:257
-#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:245
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:241
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:249
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:245
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:247
+#: src/components/auth/confirm-step/index.tsx:268
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:258
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:248
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:256
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:258
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:260
 msgid "Resend SMS code"
 msgstr "Gửi lại mã SMS"
 
 #: src/components/restriction-for-creation-popup/index.tsx:42
+#: src/components/restriction-for-wallet-popup/index.tsx:76
 msgid "Restriction for connection"
 msgstr "Hạn chế kết nối"
 
@@ -957,15 +1059,20 @@ msgstr "Hạn chế kết nối"
 #~ msgid "Restriction for creation"
 #~ msgstr "Restriction for creation"
 
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:507
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:510
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:510
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:513
 msgid "Retweets:"
 msgstr "Tin nhắn lại:"
 
 #: src/components/auth/code-step/index.tsx:78
 #: src/components/auth/confirm-step/index.tsx:170
-msgid "SMS will send to number ending in"
-msgstr "SMS sẽ gửi đến số kết thúc bằng"
+#~ msgid "SMS will send to number ending in"
+#~ msgstr "SMS sẽ gửi đến số kết thúc bằng"
+
+#: src/components/auth/code-step/index.tsx:119
+#: src/components/auth/confirm-step/index.tsx:179
+msgid "SMS with the code will be sent to a phone number ending with"
+msgstr ""
 
 #: src/pages/project/components/sticky-menu/index.tsx:816
 #~ msgid "SOLD OUT!"
@@ -988,30 +1095,34 @@ msgstr "Ngày bán:"
 msgid "Save"
 msgstr "Tiết kiệm"
 
-#: src/components/wallets-popup/index.tsx:121
+#: src/components/wallets-popup/index.tsx:132
 msgid "Scan with WalletConnect to connect"
 msgstr "Quét bằng WalletConnect để kết nối"
+
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:35
+msgid "Scoreboard"
+msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:549
 msgid "Security of Personal Information"
 msgstr "Bảo mật thông tin cá nhân"
 
-#: src/components/tasks/question-task/index.tsx:371
+#: src/components/tasks/question-task/index.tsx:387
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:94
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:159
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:102
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:102
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:170
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:107
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:100
 msgid "Send"
 msgstr "Gửi"
 
-#: src/components/auth/code-step/index.tsx:91
+#: src/components/auth/code-step/index.tsx:134
 msgid "Send Code"
 msgstr "Gửi mã"
 
-#: src/components/tasks/suggestion-min-task/index.tsx:355
-#: src/components/tasks/suggestion-multiple-task/index.tsx:612
-#: src/components/tasks/suggestion-task/index.tsx:383
+#: src/components/tasks/suggestion-min-task/index.tsx:371
+#: src/components/tasks/suggestion-multiple-task/index.tsx:616
+#: src/components/tasks/suggestion-task/index.tsx:399
 msgid "Send answer"
 msgstr "gửi câu trả lời"
 
@@ -1020,24 +1131,36 @@ msgstr "gửi câu trả lời"
 msgid "Send code to your current phone number"
 msgstr "Gửi mã đến số điện thoại hiện tại của bạn"
 
+#: src/pages/quest/index.tsx:207
+msgid "Seo text uniswap flow XRP celo maker amp fantom XRP revain. Dash stellar helium litecoin uniswap hedera dash digibyte stellar. Uniswap arweave amp celsius litecoin TRON IOTA. PancakeSwap tezos monero celo ox neo enjin filecoin. Decred bin helium avalanche tezos."
+msgstr ""
+
 #: src/components/account-sidebar/index.tsx:116
-#: src/pages/account/components/account-bar/index.tsx:120
+#: src/pages/account/components/account-bar/index.tsx:128
 msgid "Settings"
 msgstr "Cài đặt"
+
+#: src/pages/referral/components/info/components/login-info/index.tsx:50
+msgid "Share the referral link. Invite your friends to Sign Up"
+msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:578
 msgid "Should any dispute not be resolved to your satisfaction you may pursue remedies in the governing law jurisdiction set forth below."
 msgstr "Nếu bất kỳ tranh chấp nào không được giải quyết thỏa đáng, bạn có thể theo đuổi các biện pháp khắc phục trong khu vực tài phán của luật điều chỉnh được quy định dưới đây."
 
+#: src/pages/quest/index.tsx:201
+msgid "Show More"
+msgstr ""
+
 #: src/components/filter-wrapped/index.tsx:96
 msgid "Show Results"
 msgstr "Hiển thị kết quả"
 
-#: src/components/UI/show-more/index.tsx:31
+#: src/components/UI/show-more/index.tsx:43
 msgid "Show more"
 msgstr "Cho xem nhiều hơn"
 
-#: src/components/account/index.tsx:130
+#: src/components/account/index.tsx:234
 msgid "Sign Up"
 msgstr "Đăng ký"
 
@@ -1049,7 +1172,7 @@ msgstr "Truyền thông xã hội"
 msgid "Submit Application"
 msgstr "Gửi đơn đăng ký"
 
-#: src/components/footer/index.tsx:65
+#: src/components/footer/index.tsx:62
 msgid "Subscribe to our newsletter"
 msgstr "Theo dõi bản tin của chúng tôi"
 
@@ -1077,8 +1200,7 @@ msgstr "Điều kiện"
 #~ msgid "Terms and conditions"
 #~ msgstr "Terms and conditions"
 
-#: src/components/footer/index.tsx:37
-#: src/pages/quest-project/components/connect-account/index.tsx:31
+#: src/components/footer/index.tsx:34
 #: src/pages/whitelisting/index.tsx:478
 msgid "Terms of Service"
 msgstr "Điều khoản dịch vụ"
@@ -1095,16 +1217,16 @@ msgstr "Dịch vụ không dành cho (i) trẻ vị thành niên và cá nhân d
 msgid "The best projects will be shown here"
 msgstr "Các dự án tốt nhất sẽ được hiển thị ở đây"
 
-#: src/components/auth/confirm-step/index.tsx:176
-#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:164
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:160
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:168
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:164
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:166
+#: src/components/auth/confirm-step/index.tsx:187
+#: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:177
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:167
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:175
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:177
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:179
 msgid "The code is active during"
 msgstr "Mã đang hoạt động trong thời gian"
 
-#: src/components/subscription/index.tsx:127
+#: src/components/subscription/index.tsx:153
 msgid "The email address you've entered is invalid."
 msgstr "Địa chỉ email bạn đã nhập không hợp lệ."
 
@@ -1115,6 +1237,10 @@ msgstr "Các loại Thông tin Cá nhân mà"
 #: src/pages/terms-and-condition/index.tsx:147
 msgid "The term \"AlphaGuilty\", its domain names and any other trade marks, or service marks used by AlphaGuilty as part of the Service (the \"Trade Marks\"), are solely owned by AlphaGuilty. In addition, all content on the website, including, but not limited to, the images, pictures, graphics, photographs, animations, videos, music, audio and text (the \"Site Content\") belongs to AlphaGuilty and is protected by copyright and/or other intellectual property or other rights. You hereby acknowledge that by using the Service, you obtain no rights in the Site Content and/or the Trade Marks, or any part thereof. Under no circumstances may you use the Site Content and/or the Trade Marks without AlphaGuilty's prior written consent. Additionally, you agree not to do anything that will harm or potentially harm the rights, including the intellectual property rights of AlphaGuilty."
 msgstr "Thuật ngữ &quot;AlphaGuilty&quot;, tên miền của nó và bất kỳ nhãn hiệu thương mại hoặc nhãn hiệu dịch vụ nào khác được AlphaGuilty sử dụng như một phần của Dịch vụ (&quot;Nhãn hiệu Thương mại&quot;), chỉ thuộc sở hữu của AlphaGuilty. Ngoài ra, tất cả nội dung trên trang web, bao gồm nhưng không giới hạn ở hình ảnh, đồ họa, ảnh chụp, hoạt ảnh, video, nhạc, âm thanh và văn bản (&quot;Nội dung trang web&quot;) thuộc về AlphaGuilty và được bảo vệ bởi bản quyền và /hoặc tài sản trí tuệ khác hoặc các quyền khác. Theo đây, bạn thừa nhận rằng bằng cách sử dụng Dịch vụ, bạn không có quyền đối với Nội dung Trang web và/hoặc Nhãn hiệu Thương mại hoặc bất kỳ phần nào trong đó. Trong mọi trường hợp, bạn không thể sử dụng Nội dung Trang web và/hoặc Nhãn hiệu mà không có sự đồng ý trước bằng văn bản của AlphaGuilty. Ngoài ra, bạn đồng ý không làm bất kỳ điều gì gây tổn hại hoặc có khả năng gây tổn hại đến các quyền, bao gồm cả quyền sở hữu trí tuệ của AlphaGuilty."
+
+#: src/pages/quest/components/projects/index.tsx:36
+msgid "There are no projects"
+msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:430
 msgid "Therefore, and at the sole behest of fundraising entities and/or competent regulatory authorities:"
@@ -1152,6 +1278,10 @@ msgstr ""
 msgid "This end user agreement (the \"Agreement\") should be read by you (the \"User\" or \"you\") in its entirety prior to your use of AlphaGuilty's service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as \"AlphaGuilty\", \"us\" or \"we\") which owns and operates the website on the Internet and the Service at"
 msgstr "Bạn (&quot;Người dùng&quot; hoặc &quot;bạn&quot;) phải đọc toàn bộ thỏa thuận người dùng cuối này (&quot;Thỏa thuận&quot;) trước khi bạn sử dụng dịch vụ hoặc sản phẩm của AlphaGuilty. Xin lưu ý rằng Thỏa thuận này cấu thành một thỏa thuận ràng buộc về mặt pháp lý giữa bạn và AlphaGuilty (ở đây được gọi là &quot;AlphaGuilty&quot;, &quot;chúng tôi&quot; hoặc &quot;chúng tôi&quot;) sở hữu và điều hành trang web trên Internet và Dịch vụ tại"
 
+#: src/components/restriction-for-wallet-popup/index.tsx:107
+msgid "This wallet is already used in another account on Platform. Please disconnect it first, to use it here."
+msgstr ""
+
 #: src/components/auth/limit-message/index.tsx:43
 msgid "To Home Page"
 msgstr "Về Trang Chủ"
@@ -1176,7 +1306,7 @@ msgstr "Để thiết lập, thực hiện hoặc bảo vệ bất kỳ khiếu 
 msgid "To identify you as a User for security purposes and to comply with our legal obligations."
 msgstr "Để xác định bạn là Người dùng vì mục đích bảo mật và tuân thủ các nghĩa vụ pháp lý của chúng tôi."
 
-#: src/components/invite-referrals-popup/index.tsx:105
+#: src/components/invite-referrals-popup/index.tsx:60
 msgid "To invite new AlphaGuilty users and increase your referral income, share this information."
 msgstr "Để mời người dùng AlphaGuilty mới và tăng thu nhập giới thiệu của bạn, hãy chia sẻ thông tin này."
 
@@ -1208,13 +1338,17 @@ msgstr "3 dự án hàng đầu"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
+#: src/pages/quest/components/projects/components/project-card/index.tsx:92
+msgid "Total campaign prize-pool"
+msgstr ""
+
 #: src/pages/dashboard/components/allocations/index.tsx:142
 msgid "Try again"
 msgstr "Thử lại"
 
-#: src/components/auth/code-step/index.tsx:70
-#: src/components/auth/confirm-step/index.tsx:166
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:23
+#: src/components/auth/code-step/index.tsx:111
+#: src/components/auth/confirm-step/index.tsx:175
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:24
 msgid "Two-Factor Authentication"
 msgstr "Xác thực hai yếu tố"
 
@@ -1258,6 +1392,11 @@ msgstr "Xem bán trước"
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
 #~ msgstr "WEDNESDAY, SEPTEMBER.7"
 
+#: src/components/sidebar/index.tsx:95
+#: src/pages/home/components/apply-section/index.tsx:23
+msgid "Want to Boost community of your Project?"
+msgstr ""
+
 #: src/pages/home/components/alphabox-section/index.tsx:28
 msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
 msgstr "Chúng tôi đã tạo AlphaBox (các gói bán trước đa dạng), để người dùng của chúng tôi có thể kiếm được ít nhất gấp đôi từ bất kỳ đợt bán trước AlphaBox nào. Mỗi hộp chứa 3 tài sản đã được xác minh từ các đối tác của chúng tôi để tăng thu nhập của người dùng."
@@ -1270,7 +1409,7 @@ msgstr "Chúng tôi đã tạo ra mô hình P4A hoàn toàn mới, cho phép ng�
 msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
 msgstr "Chúng tôi đã phát triển một cách dễ dàng và an toàn để cung cấp phân bổ cho tất cả người dùng của mình. Một hệ thống tính điểm tinh vi cho phép tất cả các nhà đầu tư nhận được phân bổ trong đợt bán trước của chúng tôi."
 
-#: src/pages/home/components/launch-blockchain-section/index.tsx:34
+#: src/pages/home/components/launch-blockchain-section/index.tsx:35
 msgid "We offer a variety of tools and services from AlphaGuilty and partners to launch any blockchain startup or presale from scratch."
 msgstr "Chúng tôi cung cấp nhiều công cụ và dịch vụ từ AlphaGuilty và các đối tác để khởi chạy bất kỳ công ty khởi nghiệp hoặc bán trước blockchain nào từ đầu."
 
@@ -1291,8 +1430,12 @@ msgid "Website Use"
 msgstr "Sử dụng trang web"
 
 #: src/pages/login/components/init-step/index.tsx:40
-msgid "Welcome to AlphaLoyalty"
-msgstr "Chào mừng đến với AlphaLoyalty"
+#~ msgid "Welcome to AlphaLoyalty"
+#~ msgstr "Chào mừng đến với AlphaLoyalty"
+
+#: src/pages/login/components/init-step/index.tsx:40
+msgid "Welcome to AlphaQuest"
+msgstr ""
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:86
 #~ msgid "When an account is disabled, all progress associated with it will be deleted."
@@ -1302,7 +1445,7 @@ msgstr "Chào mừng đến với AlphaLoyalty"
 #~ msgid "Whitelist"
 #~ msgstr "Whitelist"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:117
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:103
 msgid "Will reset"
 msgstr "Sẽ thiết lập lại"
 
@@ -1330,7 +1473,7 @@ msgstr "Bạn đã làm"
 #~ msgid "You did 96 Tasks in 40 Projects"
 #~ msgstr "You did 96 Tasks in 40 Projects"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:118
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:116
 msgid "You get max"
 msgstr "Bạn nhận được tối đa"
 
@@ -1351,15 +1494,19 @@ msgstr "Bạn có thể truy cập Thông tin cá nhân được thu thập bở
 msgid "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
 msgstr "Bạn có thể chọn giao dịch với chúng tôi trên cơ sở ẩn danh hoặc sử dụng bút danh trừ khi chúng tôi không thể giao dịch với những cá nhân mà chúng tôi không thể xác định danh tính hoặc theo yêu cầu của pháp luật, chúng tôi chỉ giao dịch với những cá nhân đã được xác định. Ngoài ra, nếu bạn không cung cấp"
 
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:169
+msgid "You need"
+msgstr ""
+
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:126
 #~ msgid "You need 1,2634,97AL to get the next referral level"
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:183
-msgid "You need {0}AQ to get the next referral level"
-msgstr "Bạn cần {0}AQ để đạt cấp độ giới thiệu tiếp theo"
+#~ msgid "You need {0}AQ to get the next referral level"
+#~ msgstr "Bạn cần {0}AQ để đạt cấp độ giới thiệu tiếp theo"
 
-#: src/pages/sign-up/components/referral-code-step/index.tsx:100
+#: src/components/auth/referral-code-step/index.tsx:301
 msgid "You signed up with"
 msgstr "Bạn đã đăng ký với"
 
@@ -1376,8 +1523,8 @@ msgstr "Của bạn"
 #~ msgstr "Your AlphaLoyalty projects"
 
 #: src/pages/quest/components/participate-projects/index.tsx:28
-msgid "Your AlphaQuest projects"
-msgstr "Các dự án AlphaQuest của bạn"
+#~ msgid "Your AlphaQuest projects"
+#~ msgstr "Các dự án AlphaQuest của bạn"
 
 #: src/components/tasks/question-task/index.tsx:237
 #~ msgid "Your answer"
@@ -1387,9 +1534,21 @@ msgstr "Các dự án AlphaQuest của bạn"
 msgid "Your applications"
 msgstr "ứng dụng của bạn"
 
+#: src/pages/quest-project/components/sticky-menu/index.tsx:68
+msgid "Your current prize-pool"
+msgstr ""
+
+#: src/pages/referral/components/info/components/friends-complete-tasks/index.tsx:44
+msgid "Your friends complete tasks to earn tokens. The more tasks they’ll complete, the bigger % of profits you'll get"
+msgstr ""
+
 #: src/components/restriction-for-creation-popup/index.tsx:86
-msgid "account is already used in other account on Platform. To use, disable it in another account."
-msgstr "tài khoản đã được sử dụng trong tài khoản khác trên Nền tảng. Để sử dụng, hãy tắt nó trong một tài khoản khác."
+msgid "account is already used in another account on Platform. To use, disable it in another account."
+msgstr ""
+
+#: src/components/restriction-for-creation-popup/index.tsx:86
+#~ msgid "account is already used in other account on Platform. To use, disable it in another account."
+#~ msgstr "tài khoản đã được sử dụng trong tài khoản khác trên Nền tảng. Để sử dụng, hãy tắt nó trong một tài khoản khác."
 
 #: src/pages/privacy-policy/index.tsx:489
 msgid "account. These communications can be via any of the modes of contact recorded when registering as a User. Such communication does not affect your opt-in or opt-out status for direct marketing communications."
@@ -1420,7 +1579,7 @@ msgstr "và những thay đổi sẽ có hiệu lực tại thời điểm xuấ
 msgid "at all or in any particular form, you may contact us at any time by email to"
 msgstr "ở tất cả hoặc dưới bất kỳ hình thức cụ thể nào, bạn có thể liên hệ với chúng tôi bất cứ lúc nào qua email tới"
 
-#: src/pages/account/components/main-activity/components/referral-income-month/index.tsx:65
+#: src/pages/referral/components/blocks/components/referral-income-month/index.tsx:65
 msgid "average/month"
 msgstr "trung bình/tháng"
 
@@ -1452,17 +1611,21 @@ msgstr "không đảm bảo tính bảo mật của bất kỳ thông tin nào b
 msgid "employees, agents and contractors are required to maintain the confidentiality of Users’ Personal Information and trading behaviour."
 msgstr "nhân viên, đại lý và nhà thầu được yêu cầu duy trì tính bảo mật của Thông tin cá nhân và hành vi giao dịch của Người dùng."
 
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:68
+msgid "ended. You took"
+msgstr ""
+
 #: src/pages/home/components/top-section/index.tsx:30
 msgid "for boosting crypto portfolio"
 msgstr "để thúc đẩy danh mục đầu tư tiền điện tử"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:60
-#~ msgid "from group volume"
-#~ msgstr "from group volume"
+#: src/pages/referral/components/blocks/components/current-referral-rank/components/profit/index.tsx:53
+msgid "from group volume"
+msgstr "from group volume"
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/components/profit/index.tsx:51
-msgid "group volume"
-msgstr "khối lượng nhóm"
+#~ msgid "group volume"
+#~ msgstr "khối lượng nhóm"
 
 #: src/pages/privacy-policy/index.tsx:146
 msgid "has no control."
@@ -1488,7 +1651,7 @@ msgstr "bao gồm tên, địa chỉ email, số điện thoại, ngày sinh c�
 msgid "is transmitted at your own risk. However, once"
 msgstr "được truyền có nguy cơ của riêng bạn. Tuy nhiên, một khi"
 
-#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:60
+#: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:127
 msgid "last month"
 msgstr "tháng trước"
 
@@ -1508,13 +1671,25 @@ msgstr "có thể xem xét, thay đổi và cập nhật Chính sách quyền ri
 #~ msgid "of AQ tokens from your monthly group volume"
 #~ msgstr "of AQ tokens from your monthly group volume"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:137
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:132
 msgid "on"
 msgstr "trên"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
 #~ msgid "on 7 ranks, invite new and increase your income"
 #~ msgstr "on 7 ranks, invite new and increase your income"
+
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:38
+msgid "place"
+msgstr ""
+
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:69
+msgid "place and earned:"
+msgstr ""
+
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:48
+msgid "points"
+msgstr ""
 
 #: src/components/cookie-popup/index.tsx:37
 msgid "privacy policy"
@@ -1524,7 +1699,7 @@ msgstr "Chính sách bảo mật"
 msgid "products or services or about promotional activities which"
 msgstr "sản phẩm hoặc dịch vụ hoặc về các hoạt động quảng cáo mà"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:138
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:133
 msgid "ranks, invite new and increase your income"
 msgstr "xếp hạng, mời mới và tăng thu nhập của bạn"
 
@@ -1532,13 +1707,13 @@ msgstr "xếp hạng, mời mới và tăng thu nhập của bạn"
 msgid "receives your transmission,"
 msgstr "nhận đường truyền của bạn,"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:135
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:130
 msgid "referrals"
 msgstr "giới thiệu"
 
 #: src/pages/account/components/bunner/index.tsx:37
-msgid "setting section"
-msgstr "phần cài đặt"
+#~ msgid "setting section"
+#~ msgstr "phần cài đặt"
 
 #: src/pages/privacy-policy/index.tsx:401
 msgid "support site"
@@ -1556,11 +1731,15 @@ msgstr "có nguy cơ mất tiền điện tử"
 msgid "to check the ability to claim"
 msgstr "để kiểm tra khả năng yêu cầu bồi thường"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:120
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:173
+msgid "to get the next referral level"
+msgstr ""
+
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:118
 msgid "tokens from your monthly group volume"
 msgstr "mã thông báo từ khối lượng nhóm hàng tháng của bạn"
 
-#: src/pages/account/components/main-activity/components/monthly-referral-volume/components/progress/index.tsx:21
+#: src/pages/referral/components/blocks/components/monthly-referral-volume/components/progress/index.tsx:19
 msgid "users"
 msgstr "người dùng"
 
@@ -1629,5 +1808,5 @@ msgid "your use of the Service is at your sole option, discretion and risk;"
 msgstr "việc bạn sử dụng Dịch vụ là tùy chọn, quyết định và rủi ro của riêng bạn;"
 
 #: src/components/footer/index.tsx:32
-msgid "© 2022 AlphaGuilty."
-msgstr "© 2022 AlphaGuilty."
+#~ msgid "© 2022 AlphaGuilty."
+#~ msgstr "© 2022 AlphaGuilty."
