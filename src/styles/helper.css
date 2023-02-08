@@ -168,6 +168,41 @@
   background-color: var(--button-main-new-background-color);
 }
 
+.c-button-icon {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--subscription-color);
+  background-color: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: background-color .3s;
+}
+
+.c-button-icon:not(:disabled):hover,
+.c-button-icon.loading {
+  background-color: var(--subscription-hover-background-color);
+}
+
+.c-button-icon.success {
+  color: var(--subscription-success-color);
+  background-color: var(--subscription-success-background-color);
+}
+
+.c-button-icon:not(:disabled) {
+  cursor: pointer;
+}
+
+.c-button-icon:disabled {
+  cursor: not-allowed;
+}
+
+
 .c-input {
   margin: 0;
   padding: 12px 32px 12px 16px;

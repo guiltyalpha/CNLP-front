@@ -53,20 +53,29 @@ p {
   background-color: var(--scrollbar-background-color);
 }
 
-.os-theme-dark.scroll-table > .os-scrollbar > .os-scrollbar-track > .os-scrollbar-handle {
+.os-theme-dark.scroll-table
+  > .os-scrollbar
+  > .os-scrollbar-track
+  > .os-scrollbar-handle {
   width: 2px;
   height: 4px;
   background-color: #7e8080;
 }
 
-.os-theme-dark > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
+.os-theme-dark
+  > .os-scrollbar:hover
+  > .os-scrollbar-track
+  > .os-scrollbar-handle {
   background-color: var(--scrollbar-background-color);
-  opacity: .8;
+  opacity: 0.8;
 }
 
-.os-theme-dark.scroll-table > .os-scrollbar:hover > .os-scrollbar-track > .os-scrollbar-handle {
+.os-theme-dark.scroll-table
+  > .os-scrollbar:hover
+  > .os-scrollbar-track
+  > .os-scrollbar-handle {
   background-color: #7e8080;
-  opacity: .8;
+  opacity: 0.8;
 }
 
 .grecaptcha-badge {
@@ -83,11 +92,17 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog {
   font-family: var(--font-family-1);
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-message {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-body-message {
   color: var(--nav-menu-icon-color) !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.primary {
   padding: 13px 24px !important;
   min-width: auto !important;
   white-space: nowrap !important;
@@ -102,25 +117,37 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-butto
   border-color: transparent !important;
   outline: none !important;
   cursor: pointer !important;
-  transition: background-color .3s, border .3s, color .3s !important;
+  transition: background-color 0.3s, border 0.3s, color 0.3s !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:hover {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.primary:hover {
   background: var(--button-primary-hover-background-color) !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.primary:focus {
   background: var(--button-primary-focus-background-color) !important;
   outline: 2px solid var(--button-primary-hover-background-color) !important;
   outline-offset: 2px !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.primary:focus-visible {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.primary:focus-visible {
   outline: 2px solid var(--button-primary-hover-background-color) !important;
   outline-offset: 2px !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.secondary {
   padding: 13px 24px !important;
   min-width: auto !important;
   white-space: nowrap !important;
@@ -135,34 +162,53 @@ body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-butto
   border-color: transparent !important;
   outline: none !important;
   cursor: pointer !important;
-  transition: background-color .3s, border .3s, color .3s !important;
+  transition: background-color 0.3s, border 0.3s, color 0.3s !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:hover {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.secondary:hover {
   background: var(--button-secondary-hover-background-color) !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.secondary:focus {
   background: var(--button-secondary-focus-background-color) !important;
   outline: 2px solid var(--button-primary-hover-background-color) !important;
   outline-offset: 2px !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-button.secondary:focus-visible {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-button.secondary:focus-visible {
   outline: 2px solid var(--button-primary-hover-background-color) !important;
   outline-offset: 2px !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-body {
   margin-bottom: 20px !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-body-icon {
   width: auto !important;
   height: auto !important;
 }
 
-body #onesignal-slidedown-container #onesignal-slidedown-dialog .slidedown-body-icon img {
+body
+  #onesignal-slidedown-container
+  #onesignal-slidedown-dialog
+  .slidedown-body-icon
+  img {
   position: relative !important;
   top: initial !important;
   left: initial !important;

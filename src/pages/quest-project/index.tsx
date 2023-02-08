@@ -6,15 +6,22 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  ILoyaltyProject,
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  IScore,
+} from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { loyaltyService } from "@api";
+import { IPrize } from "@models";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
+import { Scoreboard } from "./components/scoreboard";
 
 import st from "./loyalty.module.css";
 
@@ -22,6 +29,47 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
+
+  const userPrizePool: IPrize[] = [
+    {
+      title: "112",
+      subTitle: "USDT",
+    },
+    {
+      title: "78",
+      subTitle: "NFT",
+    },
+    {
+      title: "40",
+      subTitle: "AQ",
+    },
+    {
+      title: "W",
+    },
+  ];
+
+  const projectPrizePool: IPrize[] = [
+    {
+      place: "1",
+      title: "$60 + 800SKG",
+    },
+    {
+      place: "2",
+      title: "$40 + 400SKG",
+    },
+    {
+      place: "3",
+      title: "$30 + 200SKG",
+    },
+    {
+      place: "4-10",
+      title: "$10 + 100SKG",
+    },
+    {
+      place: "11-20",
+      title: "100SKG",
+    },
+  ];
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -33,7 +81,9 @@ const QuestProject = () => {
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isScoresLoaded, setIsScoresLoaded] = useState<boolean>(false);
 
+  const [scores, setScores] = useState<IScore[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
   const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
@@ -109,7 +159,25 @@ const QuestProject = () => {
     }
   };
 
+  const getScores = async () => {
+    if (!id) {
+      return;
+    }
+
+    try {
+      setIsScoresLoaded(false);
+      const { data: scoreboardData } =
+        await loyaltyService.getLoyaltyScoreboard(id);
+      setScores(scoreboardData.scoreboard);
+    } catch (error) {
+      LoggerService.error("Failed during getScores", error);
+    } finally {
+      setIsScoresLoaded(true);
+    }
+  };
+
   useEffect(() => {
+    getScores();
     getProjectData();
   }, [accountInfo]);
 
@@ -141,18 +209,22 @@ const QuestProject = () => {
           <>
             {projectData && (
               <>
-                <div className={st.header}>
+                <Box className={st.header}>
                   <Header projectData={projectData} />
-                </div>
+                </Box>
 
-                <Box className={classnames(st.sticky)}>
+                <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
                   <StickyMenu
                     projectData={projectData}
                     localPoints={localPoints}
+                    projectPrizePool={projectPrizePool}
+                    userPrizePool={userPrizePool}
                   />
+
+                  <Scoreboard scores={scores} isScoresLoaded={isScoresLoaded} />
                 </Box>
 
-                <Box className={st.tasks} mt={{ xs: 3.75, md: 1.75 }}>
+                <Box className={st.tasks}>
                   <Tasks
                     projectData={projectData}
                     localTasksData={localTasksData}
@@ -161,6 +233,7 @@ const QuestProject = () => {
                     projectExpiredStatus={projectExpiredStatus}
                     setLocalTasksData={setLocalTasksData}
                     setLocalPoints={setLocalPoints}
+                    getScores={getScores}
                   />
                 </Box>
               </>

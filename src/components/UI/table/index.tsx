@@ -46,11 +46,20 @@ const BodyRoot = React.forwardRef(function BodyRoot(
     type: "primary" | "secondary" | "third";
     loaded: boolean;
     maxHeight?: number;
+    stickyFirstPlace?: boolean;
   },
   ref: React.ForwardedRef<any>,
 ) {
-  const { className, columns, items, maxHeight, emptyTitle, loaded, ...other } =
-    props;
+  const {
+    className,
+    columns,
+    items,
+    maxHeight,
+    emptyTitle,
+    loaded,
+    stickyFirstPlace,
+    ...other
+  } = props;
   const { width } = useWindowSize();
   const table = useRef<HTMLUListElement>(null);
   const [tableHeight, setTableHeight] = useState<number>(0);
@@ -71,6 +80,43 @@ const BodyRoot = React.forwardRef(function BodyRoot(
             display: "flex",
           }}
         >
+          {items && items.length > 5 && stickyFirstPlace && loaded && (
+            <ul
+              className="table-body-list"
+              style={{
+                position: "absolute",
+                top: "42px",
+                right: "1px",
+                left: "1px",
+                borderBottom: "1px solid rgba(39, 42, 42, 1)",
+                zIndex: 2,
+              }}
+            >
+              <li className="table-body-item">
+                <ul className="table-body-item-content-list">
+                  {columns.map((column, ic) => {
+                    return (
+                      <li
+                        className="table-body-item-content-list-item"
+                        key={ic}
+                        style={{
+                          width: column.width,
+                          justifyContent: column.align,
+                        }}
+                      >
+                        <p className="table-body-item-content-list-item-head">
+                          {!column.hideHeader && column.header}
+                        </p>
+
+                        {(column as any).render(items[0])}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </li>
+            </ul>
+          )}
+
           <Scroll type="table">
             <ul className="table-body-list" ref={table}>
               {items &&
@@ -208,6 +254,7 @@ interface ITable {
   loaded?: boolean;
   type: "primary" | "secondary" | "third";
   maxHeight?: number;
+  stickyFirstPlace?: boolean;
 }
 
 export const Table = ({
@@ -218,6 +265,7 @@ export const Table = ({
   loaded,
   type,
   maxHeight,
+  stickyFirstPlace,
 }: ITable) => {
   return (
     <Root>
@@ -232,6 +280,7 @@ export const Table = ({
         // @ts-ignore
         loaded={loaded}
         maxHeight={maxHeight}
+        stickyFirstPlace={stickyFirstPlace}
       />
     </Root>
   );
@@ -240,4 +289,5 @@ export const Table = ({
 Table.defaultProps = {
   loaded: true,
   type: "primary",
+  stickyFirstPlace: false,
 } as Partial<ITable>;

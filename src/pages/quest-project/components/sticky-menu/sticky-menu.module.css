@@ -1,33 +1,45 @@
 .wrapper {
   position: relative;
   width: 100%;
+  margin-top: 62px;
   display: flex;
   flex-direction: column;
-  background-color: var(--sticky-menu-background-color);
+  background-color: #101313;
+  border: 1px solid var(--sticky-menu-background-color);
   border-radius: 16px;
-  overflow: hidden;
 }
 
 .content {
   position: relative;
-  padding: 16px;
+  padding: 24px 24px 16px;
   display: flex;
   flex-direction: column;
   flex-grow: 1;
   z-index: 1;
 }
 
+.tooltip {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgb(255 255 255 / 20%);
+  border-radius: 50%;
+}
+
 .goal {
   display: flex;
   justify-content: center;
   align-items: center;
-  color: var(--sticky-menu-goal-color);
-  text-align: center;
 }
 
-@media (min-width: 1024px) {
-  .wrapper {
-    position: sticky;
-    top: 40px;
-  }
+.button {
+  width: 100%;
+  padding: 12px;
+}
+
+.info {
+  display: flex;
+  gap: 8px;
 }

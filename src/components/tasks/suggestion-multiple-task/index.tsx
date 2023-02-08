@@ -42,6 +42,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 const icons = {
@@ -72,6 +73,7 @@ export const SuggestionsMultipleTask = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const [suggestions, setSuggestions] = useState<ILoyaltyMultipleSuggestion[]>(
     [],
@@ -92,7 +94,7 @@ export const SuggestionsMultipleTask = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {
@@ -177,6 +179,8 @@ export const SuggestionsMultipleTask = ({
               available: localPoints.available,
               earned: localPoints.earned + item.points,
             });
+
+            getScores();
 
             formik.resetForm();
 

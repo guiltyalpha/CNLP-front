@@ -36,6 +36,10 @@
   letter-spacing: 3px;
 }
 
+.c-letter-spacing-15em {
+  letter-spacing: 0.15em;
+}
+
 /* #fafafa */
 .c-font-color {
   color: var(--text-color-2);
@@ -79,6 +83,21 @@
 /* #565959 */
 .c-font-color-9 {
   color: var(--color-b17);
+}
+
+/* 250 250 250 / 30% */
+.c-font-color-10 {
+  color: var(--color-wr-03);
+}
+
+/* #101313 */
+.c-font-color-11 {
+  color: var(--color-b0);
+}
+
+/* #5a2100 */
+.c-font-color-12 {
+  color: var(--color-r2);
 }
 
 /* #565959 */
@@ -264,6 +283,11 @@
   line-height: 28px;
 }
 
+.c-font-20-20 {
+  font-size: 20px;
+  line-height: 20px;
+}
+
 .c-font-20-24 {
   font-size: 20px;
   line-height: 24px;
@@ -297,6 +321,11 @@
 .c-font-26-33 {
   font-size: 26px;
   line-height: 33px;
+}
+
+.c-font-26-26 {
+  font-size: 26px;
+  line-height: 26px;
 }
 
 .c-font-28-30 {

@@ -1,5 +1,5 @@
 .social-network {
-  margin: 0 -10px;
+  margin: 0 -8px;
   padding: 0;
   flex-wrap: wrap;
   list-style: none;
@@ -13,7 +13,7 @@
   align-items: center;
   color: var(--social-medial-color);
   border-radius: 6px;
-  transition: background-color .3s;
+  transition: background-color 0.3s;
 }
 
 .social-network li a:hover,

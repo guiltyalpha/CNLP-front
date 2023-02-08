@@ -1,7 +1,7 @@
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { Button, Icon } from "@components";
+import { Button } from "@components";
 import accessImage from "@assets/images/global-event/access.png";
 
 import st from "./access.module.css";
@@ -15,7 +15,9 @@ type Props = {
 export const EventAccessSection = ({ text, buttonName, buttonLink }: Props) => {
   return (
     <section className={st.access}>
-      <h2 className={st.caption}>Get access to the $ALPHAG token sale!</h2>
+      <h2 className={st.caption}>
+        <Trans>Get access to the $ALPHAG token sale!</Trans>
+      </h2>
 
       <div className={st["image-wrapper"]}>
         <img

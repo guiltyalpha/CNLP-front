@@ -199,3 +199,10 @@ export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
     width: 328,
   },
 ];
+
+export interface IPrize {
+  place?: string;
+  title: string;
+  subTitle?: string;
+  image?: string;
+}

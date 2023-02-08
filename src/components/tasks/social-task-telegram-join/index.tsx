@@ -34,6 +34,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
 
@@ -64,6 +65,7 @@ export const SocialTaskTelegramJoin = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
   trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
@@ -96,7 +98,7 @@ export const SocialTaskTelegramJoin = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {
@@ -284,6 +286,7 @@ export const SocialTaskTelegramJoin = ({
 
         setActiveStatus(4);
         setIsDone(true);
+        getScores();
 
         trackIsDone({
           taskName: data.title,

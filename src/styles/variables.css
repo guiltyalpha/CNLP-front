@@ -15,7 +15,6 @@
   --color-b0: #101313;
   --color-b1: #222;
   --color-b2: #444;
-  --color-b4: #101313;
   --color-b5: #333;
   --color-b6: #222a2a;
   --color-b8: #171c1c;
@@ -42,6 +41,7 @@
 
   /* red */
   --color-r1: #ce384a;
+  --color-r2: #5a2100;
 
   /* gray */
   --color-g2: #e9e9e9;
@@ -100,7 +100,7 @@
 }
 
 [data-theme="dark"] {
-  --app-background-color: var(--color-b4);
+  --app-background-color: var(--color-b0);
 
   /* text */
   --text-color-1: var(--color-b0);
@@ -110,13 +110,13 @@
   --text-link-color: var(--color-gr2);
 
   /* header */
-  --header-background-color: var(--color-b4);
+  --header-background-color: var(--color-b0);
   --header-border-color: var(--color-b5);
   --header-logo-color: var(--color-gr2);
   --header-box-shadow-color: var(--color-b20);
 
   /* footer */
-  --footer-background-color: var(--color-b4);
+  --footer-background-color: var(--color-b0);
   --footer-logo-color: var(--color-w1);
   --footer-title-color: var(--color-w1);
   --footer-nav-color: var(--color-g6);
@@ -273,7 +273,7 @@
   --markdown-blockquote-background-color: var(--color-b12);
 
   /* sidebar */
-  --sidebar-background-color: var(--color-b4);
+  --sidebar-background-color: var(--color-b0);
   --sidebar-border-color: var(--color-b5);
   --sidebar-select-color: var(--color-g8);
   --sidebar-disabled-color: var(--color-g8);
@@ -324,11 +324,11 @@
     rgb(16 19 19 / 93.1%) 88.4%,
     rgb(16 19 19 / 96.9%) 96.7%,
     rgb(16 19 19 / 99.3%) 105%,
-    var(--color-b4) 113.3%
+    var(--color-b0) 113.3%
   );
 
   /* applications */
-  --aplications-background-color: var(--color-b4);
+  --aplications-background-color: var(--color-b0);
   --aplications-border-color: var(--color-b11);
 
   /* table */
@@ -397,7 +397,7 @@
   --about-us-background-color: var(--color-b12);
 
   /* wallets popup */
-  --wallets-popup-background-color: var(--color-b4);
+  --wallets-popup-background-color: var(--color-b0);
   --wallets-popup-box-shadow: var(--color-b20);
   --wallets-popup-button-hover-background-color: var(--color-gr4);
   --wallets-popup-text-color: var(--color-g8);

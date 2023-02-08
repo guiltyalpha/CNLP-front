@@ -299,8 +299,6 @@ export const AppProvider = ({ children }: any) => {
   const disconnectAccount = () => {
     localStorage.removeItem("au-t");
     localStorage.removeItem("au-rt");
-    localStorage.removeItem("auD-t");
-    localStorage.removeItem("auRD-t");
     localStorage.removeItem("entryUN");
     localStorage.removeItem("entryType");
 

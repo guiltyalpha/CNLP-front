@@ -181,8 +181,5 @@ export class HelperService {
 
     const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
     const auRD = DateTime.now().plus({ minutes: 10079 }).toUnixInteger();
-
-    localStorage.setItem("auD-t", `${auD}`);
-    localStorage.setItem("auRD-t", `${auRD}`);
   }
 }

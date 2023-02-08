@@ -33,6 +33,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
 };
 
 const icons = {
@@ -66,6 +67,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -97,7 +99,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {
@@ -320,6 +322,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
         });
 
         setActiveStatus(4);
+        getScores();
 
         return;
       }

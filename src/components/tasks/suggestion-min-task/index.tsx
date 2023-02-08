@@ -39,6 +39,7 @@ type Props = {
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
   setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
 
@@ -67,6 +68,7 @@ export const SuggestionsMinTask = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
   trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
@@ -80,7 +82,7 @@ export const SuggestionsMinTask = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {
@@ -154,6 +156,7 @@ export const SuggestionsMinTask = ({
 
         formik.resetForm();
         setIsDone(true);
+        getScores();
 
         trackIsDone({
           taskName: data.title,

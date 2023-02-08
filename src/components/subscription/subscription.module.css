@@ -14,40 +14,6 @@
   padding-right: 44px;
 }
 
-.button {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--subscription-color);
-  background-color: transparent;
-  border: none;
-  border-radius: 6px;
-  transition: background-color .3s;
-}
-
-.button:not(:disabled):hover,
-.button.loading {
-  background-color: var(--subscription-hover-background-color);
-}
-
-.button.success {
-  color: var(--subscription-success-color);
-  background-color: var(--subscription-success-background-color);
-}
-
-.button:not(:disabled) {
-  cursor: pointer;
-}
-
-.button:disabled {
-  cursor: not-allowed;
-}
-
 .message {
   margin-top: 4px;
 }

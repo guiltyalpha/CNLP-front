@@ -40,6 +40,8 @@
   }
 
   .filter-wrapper-desctop {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 }
