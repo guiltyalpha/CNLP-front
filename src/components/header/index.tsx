@@ -80,12 +80,12 @@ export const Header = () => {
         <Icon name="logo" height="32" width="187" />
       </Link>
 
-      {/* <Box
+      <Box
         className={st.wallet}
         sx={{ ml: "auto", mr: "12px", alignSelf: "flex-start" }}
       >
         <LanguagesSelector />
-      </Box> */}
+      </Box>
 
       {!location.pathname.includes("whitelisting") && (
         <Button

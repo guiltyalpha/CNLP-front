@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createContext } from "use-context-selector";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -50,6 +50,15 @@ export const TranslatorProvider = ({ children }: any) => {
       LANGUAGES[locale],
       ...prev.filter(item => item.value !== locale),
     ]);
+    localStorage.setItem("lng", locale);
+  }, []);
+
+  useEffect(() => {
+    const localLanguage = localStorage.getItem("lng");
+    if (localLanguage && Object.keys(LANGUAGES).includes(localLanguage)) {
+      // @ts-ignore
+      loadLocale(localLanguage);
+    }
   }, []);
 
   const value: ITranslatorContext = {
