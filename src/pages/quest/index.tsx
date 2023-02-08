@@ -13,7 +13,7 @@ import {
   IFilterItem,
 } from "@models";
 import { LoggerService, HelperService } from "@services";
-import { Loader, Button, SearchInput } from "@components";
+import { Button } from "@components";
 import { AppContext } from "@context";
 import { loyaltyService } from "@api";
 
@@ -23,13 +23,85 @@ import { Filter } from "./components/filter";
 
 import st from "./loyalty-event.module.css";
 
+const enum EFilterCategories {
+  campaings = "Campaings",
+  rewards = "Rewards",
+  statuses = "Statuses",
+}
+
 const Quest = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(false);
   const [allProjects, setAllProjects] = useState<ILoyaltyProject[]>([]);
-  const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
+  const [searchVal, setSearchVal] = useState<string>("");
+  const [filtersData, setFiltersData] = useState<IFilterData[]>([
+    {
+      id: 1,
+      title: EFilterCategories.campaings,
+      items: [
+        {
+          id: 1,
+          title: "Trending",
+          status: false,
+        },
+        {
+          id: 2,
+          title: "Newest",
+          status: false,
+        },
+      ],
+    },
+    {
+      id: 2,
+      title: EFilterCategories.rewards,
+      items: [
+        {
+          id: 3,
+          title: "Token",
+          status: false,
+        },
+        {
+          id: 4,
+          title: "NFT",
+          status: false,
+        },
+        {
+          id: 5,
+          title: "Whitelist",
+          status: false,
+        },
+      ],
+    },
+    {
+      id: 3,
+      title: EFilterCategories.statuses,
+      items: [
+        {
+          id: 6,
+          title: "Participating",
+          status: false,
+        },
+        {
+          id: 7,
+          title: "Expired",
+          status: false,
+        },
+        {
+          id: 8,
+          title: "Soon",
+          status: false,
+        },
+        {
+          id: 9,
+          title: "Done",
+          status: false,
+        },
+      ],
+    },
+  ]);
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -43,30 +115,14 @@ const Quest = () => {
       const res = await loyaltyService.getLoyaltyProjectsData();
 
       if (componentMounted.current && res && res.data) {
-        const filters = res.data.taskTypes.map(
-          (filterType: TLoyaltyTaskTitle, fi: number) => {
-            return {
-              id: fi,
-              title: filterType,
-              status: false,
-            };
-          },
-        );
-
-        setFiltersData([
-          {
-            id: 1,
-            title: "Tasks type",
-            items: filters,
-          },
-        ]);
-
         setAllProjects([...res.data.all, ...res.data.participated]);
       }
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
     } finally {
-      setIsLoaded(true);
+      setTimeout(() => {
+        setIsLoaded(true);
+      }, 100);
     }
   };
 
@@ -76,7 +132,7 @@ const Quest = () => {
     filtersData.forEach(filter => {
       filter.items.forEach((item: IFilterItem) => {
         if (item.status) {
-          activeFilterItem.push(item);
+          activeFilterItem.push({ ...item, category: filter.title });
         }
       });
     });
@@ -84,40 +140,9 @@ const Quest = () => {
     return activeFilterItem;
   }, [filtersData]);
 
-  const filteredProjects = useMemo(() => {
-    const filterString = activeFilters.reduce(
-      (previousValue, currentValue) => `${previousValue} ${currentValue.title}`,
-      "",
-    );
-
-    if (filterString === "") {
-      return allProjects;
-    }
-
-    const items: ILoyaltyProject[] = [];
-
-    allProjects.forEach(project => {
-      const includeType = HelperService.ifInclude(
-        project.taskTypes,
-        filterString,
-      );
-
-      if (includeType) {
-        items.push(project);
-      }
-    });
-
-    return items;
-  }, [allProjects, activeFilters]);
-
   const handlePageUpdate = () => {
     setPage(prevState => prevState + 1);
   };
-
-  const hasMore = useMemo(() => {
-    //When API will be ready, you will can set loic
-    return true;
-  }, []);
 
   useEffect(() => {
     getProjects();
@@ -129,7 +154,7 @@ const Quest = () => {
         prevLocation.current = location.pathname;
       }
     };
-  }, []);
+  }, [searchVal, activeFilters]);
 
   return (
     <div className="background-other">
@@ -137,63 +162,57 @@ const Quest = () => {
         <title>AlphaQuest</title>
       </Helmet>
 
-      {!isLoaded ? (
-        <Loader />
-      ) : (
-        <>
-          <Box
-            component="section"
-            className={classnames(st.wrapper, "c-wrap")}
-            mt={5}
-            mb={5}
-          >
-            <Box mb={5}>
-              <Hero />
-            </Box>
+      <Box
+        component="section"
+        className={classnames(st.wrapper, "c-wrap")}
+        mt={5}
+        mb={5}
+      >
+        <Box mb={5}>
+          <Hero />
+        </Box>
 
-            <Box
-              component="h3"
-              className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
-              mb={2}
-            >
-              <Trans>Join new AlphaQuest projects</Trans>
-            </Box>
+        <Box
+          component="h3"
+          className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+          mb={2}
+        >
+          <Trans>Join new AlphaQuest projects</Trans>
+        </Box>
 
-            <Box className={"c-flex c-flex-items-center"} gap={1} mb={3}>
-              <Filter
-                activeFilters={activeFilters}
-                filtersData={filtersData}
-                isDisabled={filteredProjects.length === 0}
-                setFiltersData={setFiltersData}
-              />
+        <Box className={"c-flex c-flex-items-center"} gap={1} mb={3}>
+          <Filter
+            className={st.filter}
+            activeFilters={activeFilters}
+            filtersData={filtersData}
+            setFiltersData={setFiltersData}
+            searchInput={true}
+            onSearch={setSearchVal}
+          />
+        </Box>
 
-              <SearchInput items={[]} onSearch={e => console.log(e)} />
-            </Box>
+        <Box mb={3}>
+          <Projects projects={allProjects} isLoaded={isLoaded} />
+        </Box>
 
-            <Box mb={3}>
-              <Projects projects={filteredProjects} />
-            </Box>
-
-            {hasMore && (
-              <Box mb={5} className={"c-flex-center"}>
-                <Button onClick={handlePageUpdate} style={"secondary"}>
-                  <Trans>Show More</Trans>
-                </Button>
-              </Box>
-            )}
-
-            <p className={"c-fs-16-22 c-fw-400 c-font-color-10"}>
-              <Trans>
-                Seo text uniswap flow XRP celo maker amp fantom XRP revain. Dash
-                stellar helium litecoin uniswap hedera dash digibyte stellar.
-                Uniswap arweave amp celsius litecoin TRON IOTA. PancakeSwap
-                tezos monero celo ox neo enjin filecoin. Decred bin helium
-                avalanche tezos.
-              </Trans>
-            </p>
+        {hasMore && (
+          <Box mb={5} className={"c-flex-center"}>
+            <Button onClick={handlePageUpdate} style={"secondary"}>
+              <Trans>Show More</Trans>
+            </Button>
           </Box>
-        </>
-      )}
+        )}
+
+        <p className={"c-fs-16-22 c-fw-400 c-font-color-10"}>
+          <Trans>
+            Seo text uniswap flow XRP celo maker amp fantom XRP revain. Dash
+            stellar helium litecoin uniswap hedera dash digibyte stellar.
+            Uniswap arweave amp celsius litecoin TRON IOTA. PancakeSwap tezos
+            monero celo ox neo enjin filecoin. Decred bin helium avalanche
+            tezos.
+          </Trans>
+        </p>
+      </Box>
     </div>
   );
 };
