@@ -85,14 +85,19 @@
   color: var(--color-b17);
 }
 
-/* #5a2100 */
+/* 250 250 250 / 30% */
 .c-font-color-10 {
-  color: var(--color-r2);
+  color: var(--color-wr-03);
 }
 
 /* #101313 */
 .c-font-color-11 {
   color: var(--color-b0);
+}
+
+/* #5a2100 */
+.c-font-color-12 {
+  color: var(--color-r2);
 }
 
 /* #565959 */

@@ -21,9 +21,22 @@
 }
 
 .content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  min-width: 0;
+}
+
+.icon.primary {
+  color: #87f696;
+}
+
+.icon.secondary {
+  color: #fff;
+}
+
+.title,
+.sub-title {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .title.primary {
@@ -39,4 +52,11 @@
   font-weight: 400;
   font-size: 14px;
   line-height: 20px;
+}
+
+.sub-title.secondary {
+  color: #fff;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
 }

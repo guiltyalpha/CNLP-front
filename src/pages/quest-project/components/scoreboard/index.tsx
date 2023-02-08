@@ -44,7 +44,7 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
             <p
               className={classnames("table-content", {
                 "c-font-color-3": isUser,
-                "c-font-color-10": place < 4,
+                "c-font-color-12": place < 4,
               })}
             >
               {place}

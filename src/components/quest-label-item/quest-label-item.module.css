@@ -5,11 +5,7 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(
-    243.7deg,
-    rgb(135 246 150 / 80%) 3.04%,
-    rgb(13 177 128 / 80%) 100%
-  );
+  background: #f5d47a;
   border-radius: 4px;
 }
 

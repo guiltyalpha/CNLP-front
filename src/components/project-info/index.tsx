@@ -48,7 +48,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = ({
 
         {approved && iconSize && (
           <Icon
-            className={st.icon}
+            className={classnames(st.icon, st[type])}
             name={"quest-check-mark"}
             size={iconSize}
             style={{ position: "absolute", bottom: 0, right: 0 }}
@@ -59,7 +59,9 @@ export const ProjectInfo: FC<ProjectInfoProps> = ({
       <div className={st.content}>
         <p className={classnames(st.title, [st[type]])}>{title}</p>
 
-        {subTitle && <p>{subTitle}</p>}
+        {subTitle && (
+          <p className={classnames(st["sub-title"], [st[type]])}>{subTitle}</p>
+        )}
       </div>
     </div>
   );

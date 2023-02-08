@@ -23,6 +23,7 @@ export { SocialMedia } from "./social-media";
 export { CookiePopup } from "./cookie-popup";
 export { ProgressBar } from "./progress-bar";
 export { ProjectCard } from "./project-card";
+export { SearchInput } from "./search-input";
 export { TimeStatus } from "./time-status";
 export { CountDown } from "./count-down";
 export { InfoCard } from "./info-card";
