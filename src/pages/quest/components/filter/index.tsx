@@ -1,25 +1,38 @@
+import { FC } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
 import { IFilterData, IFilterItem } from "@models";
-import { Button, Icon, FilterSelect, FilterWrapped } from "@components";
+import {
+  Button,
+  Icon,
+  FilterSelect,
+  FilterWrapped,
+  SearchInput,
+} from "@components";
 
 import st from "./filter.module.css";
 
-type Props = {
+type FilterProps = {
+  className?: string;
   activeFilters: IFilterItem[];
   filtersData: IFilterData[];
   isDisabled?: boolean;
+  searchInput?: boolean;
   setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
+  onSearch?: (e: any) => void;
 };
 
-export const Filter = ({
+export const Filter: FC<FilterProps> = ({
+  className,
   activeFilters,
   filtersData,
-  isDisabled,
+  isDisabled = false,
+  searchInput = false,
   setFiltersData,
-}: Props) => {
+  onSearch,
+}) => {
   const handleFiltersDataChange = (filterItem: IFilterData) => {
     const itemIndex = filtersData.findIndex(
       filter => filter.id === filterItem.id,
@@ -73,12 +86,12 @@ export const Filter = ({
   };
 
   return (
-    <section className={st.wrapper}>
+    <section className={classnames(st.wrapper, className)}>
       <div className={st["filter-wrapper-mobile"]}>
         <FilterWrapped
           filtersData={filtersData}
           isDisabled={isDisabled}
-          wrapperId="loyalty-filter"
+          wrapperId="launcher-filter"
           handleFiltersDataChange={handleFiltersDataChange}
         />
       </div>
@@ -92,6 +105,10 @@ export const Filter = ({
             handleFiltersDataChange={handleFiltersDataChange}
           />
         ))}
+
+        {searchInput && onSearch && (
+          <SearchInput items={[]} onSearch={onSearch} />
+        )}
       </div>
 
       {activeFilters.length > 0 && !isDisabled && (
@@ -99,7 +116,7 @@ export const Filter = ({
           <ul className={st["footer-list"]}>
             {activeFilters.map(filterItem => (
               <li className={st["filter-item"]} key={filterItem.id}>
-                <Button className={st.button} style="secondary" size="small">
+                <Button className={st.button} style="secondary" size="medium">
                   <Box className="c-flex-items-center">
                     <p
                       className={classnames(
@@ -138,7 +155,3 @@ export const Filter = ({
     </section>
   );
 };
-
-Filter.defaultProps = {
-  isDisabled: false,
-} as Partial<Props>;

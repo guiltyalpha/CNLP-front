@@ -2,15 +2,9 @@ import { useMemo, FC } from "react";
 import { Box } from "@mui/material";
 import { Link } from "react-router-dom";
 import { Trans } from "@lingui/macro";
-import classnames from "classnames";
 import { DateTime } from "luxon";
 
-import {
-  TimeStatus,
-  ProjectInfo,
-  CountDown,
-  QuestLabelItem,
-} from "@components";
+import { ProjectInfo, CountDown, QuestLabelItem } from "@components";
 import { ILoyaltyProject } from "@models";
 
 import st from "./project-card.module.css";

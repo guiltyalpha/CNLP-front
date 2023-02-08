@@ -47,7 +47,7 @@ export const FilterSelect = ({
       <Button
         className={st["select-button"]}
         style="outlined"
-        size="small"
+        size="medium"
         disabled={isDisabled}
         onClick={() => setIsOpened(!isOpened)}
       >
