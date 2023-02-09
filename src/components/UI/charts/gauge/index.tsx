@@ -183,9 +183,11 @@ export const Gauge = ({
               y={part[1]}
               fill="rgba(255, 255, 255, 0.3)"
               textAnchor="middle"
-              rotate={Math.round(part[0] / 2)}
+              dominantBaseline="central"
+              transform={`translate(148, 160) rotate(${Math.round(
+                part[0] / 2,
+              )}, ${part[0]}, ${part[1]})`}
               style={{
-                transform: "translate(50.5%, 85.5%)",
                 fontSize: "10px",
               }}
             >
@@ -201,10 +203,12 @@ export const Gauge = ({
               x={part[0]}
               y={part[1]}
               fill="rgba(255, 255, 255, 0.3)"
-              textAnchor="start"
-              rotate={Math.round(part[0] / 2)}
+              textAnchor="middle"
+              dominantBaseline="central"
+              transform={`translate(148, 160) rotate(${Math.round(
+                part[0] / 2,
+              )}, ${part[0]}, ${part[1]})`}
               style={{
-                transform: "translate(50%, 86%)",
                 fontSize: "5px",
               }}
             >
