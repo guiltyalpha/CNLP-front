@@ -7,6 +7,15 @@ export interface IPutInvestor {
   referralCode?: string;
 }
 
+export enum EAuthSteps {
+  LOGING = "login",
+  SIGNUP = "sign-up",
+  REFERRALCODE = "referral-code",
+  CODE = "code",
+  CONFIRM = "confirm",
+  REWARD = "reward",
+}
+
 export type TSocialAuthType = "twitter" | "discord" | "google" | "telegram";
 export interface TSocialDataType {
   code: string;

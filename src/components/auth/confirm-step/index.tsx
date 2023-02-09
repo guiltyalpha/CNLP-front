@@ -5,11 +5,12 @@ import { Box } from "@mui/material";
 import * as yup from "yup";
 import { DateTime } from "luxon";
 import Countdown from "react-countdown";
-import { HelperService, LoggerService } from "@services";
 import { Trans } from "@lingui/macro";
 
-import { Button, Input } from "@components";
 import { AppContext } from "@context";
+import { EAuthSteps } from "@models";
+import { Button, Input } from "@components";
+import { HelperService, LoggerService } from "@services";
 import { accountService, authService } from "@api";
 
 import st from "./confirm-step.module.css";
@@ -23,11 +24,7 @@ type Props = {
   userPhoneNumber: number | null;
   twoFaToken: string | null;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
-  setCurrentStep: React.Dispatch<
-    React.SetStateAction<
-      "login" | "sign-up" | "referral-code" | "code" | "confirm"
-    >
-  >;
+  setCurrentStep: React.Dispatch<React.SetStateAction<EAuthSteps>>;
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
@@ -274,7 +271,7 @@ export const AuthConfirmStep = ({
           style="icon"
           loading={!isLoaded}
           disabled={!isLoaded}
-          onClick={() => setCurrentStep("code")}
+          onClick={() => setCurrentStep(EAuthSteps.CODE)}
         >
           <Trans>Back</Trans>
         </Button>

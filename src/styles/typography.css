@@ -213,6 +213,11 @@
   line-height: 28px;
 }
 
+.c-font-13-17 {
+  font-size: 13px;
+  line-height: 17px;
+}
+
 .c-font-13-28 {
   font-size: 13px;
   line-height: 28px;
@@ -366,6 +371,11 @@
 .c-font-40-48 {
   font-size: 40px;
   line-height: 48px;
+}
+
+.c-font-44-56 {
+  font-size: 44px;
+  line-height: 56px;
 }
 
 .c-font-48-51 {

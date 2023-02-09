@@ -15,7 +15,7 @@ import {
 } from "@components";
 import { AppContext } from "@context";
 import { accountService, authService } from "@api";
-import { TSocialDataType, TSocialAuthType } from "@models";
+import { TSocialDataType, TSocialAuthType, EAuthSteps } from "@models";
 import { LoggerService, HelperService } from "@services";
 import { amplitude } from "@analytics";
 
@@ -26,9 +26,7 @@ const Login = () => {
   const location = useLocation();
 
   const [isReqError, setIsReqError] = useState<boolean>(false);
-  const [currentStep, setCurrentStep] = useState<
-    "login" | "sign-up" | "referral-code" | "code" | "confirm"
-  >("login");
+  const [currentStep, setCurrentStep] = useState<EAuthSteps>(EAuthSteps.LOGING);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
@@ -97,7 +95,7 @@ const Login = () => {
       if (res.flow === "login" && res.twoFactorAuth && res.twoFactorAuthToken) {
         setTwoFaToken(res.twoFactorAuthToken);
         setUserPhoneNumber(res.phoneNumber);
-        setCurrentStep("code");
+        setCurrentStep(EAuthSteps.CODE);
 
         return;
       }
@@ -131,7 +129,7 @@ const Login = () => {
       }
 
       if (res.flow === "create") {
-        setCurrentStep("referral-code");
+        setCurrentStep(EAuthSteps.REFERRALCODE);
       }
     } catch (error: any) {
       const response = error.response;
@@ -212,7 +210,7 @@ const Login = () => {
       </Helmet>
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
-        {!isReqError && currentStep === "login" && (
+        {!isReqError && currentStep === EAuthSteps.LOGING && (
           <AuthStep
             header={
               <>
@@ -255,11 +253,11 @@ const Login = () => {
           />
         )}
 
-        {currentStep === "referral-code" && (
+        {currentStep === EAuthSteps.REFERRALCODE && (
           <ReferralCodeStep authType={authType} />
         )}
 
-        {!isReqError && currentStep === "code" && (
+        {!isReqError && currentStep === EAuthSteps.CODE && (
           <AuthCodeStep
             twoFaToken={twoFaToken}
             userPhoneNumber={userPhoneNumber}
@@ -269,7 +267,7 @@ const Login = () => {
           />
         )}
 
-        {!isReqError && currentStep === "confirm" && (
+        {!isReqError && currentStep === EAuthSteps.CONFIRM && (
           <AuthConfirmStep
             twoFaToken={twoFaToken}
             currentDate={currentDate}
