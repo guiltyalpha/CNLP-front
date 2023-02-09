@@ -305,6 +305,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
           ...item.body,
           completedAt: socialData.success.body.completedAt,
           additionalProgram: socialData.success.body.additionalProgram,
+          taskCompletedTweetId: socialData.success.body.taskCompletedTweetId,
         };
 
         setLocalTasksData([...localTasksData, item]);
@@ -461,26 +462,13 @@ export const SocialTaskTwitterQuoteRetweet = ({
                   </div>
                 )}
 
-                {(status === "done" || status === "expired") && (
-                  <Box
-                    className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
-                    mt={1}
-                    component="p"
-                  >
-                    Earned{" "}
-                    {status === "done"
-                      ? HelperService.addNumberSeparator(data.points)
-                      : 0}
-                    pnt
-                  </Box>
-                )}
-
                 {data.body?.additionalProgram.additionalProgramEndAt && (
                   <>
                     {data.body?.additionalProgram.totalEarned >= 0 && (
                       <Box
                         component="p"
                         className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
+                        mt={1}
                         mb={{ xs: 0, md: 1 }}
                       >
                         <Trans>Earned</Trans>{" "}
@@ -581,6 +569,30 @@ export const SocialTaskTwitterQuoteRetweet = ({
 
                         <Box component="span" ml={1}>
                           {buttonName}
+                        </Box>
+                      </div>
+                    </Button>
+                  </Box>
+                )}
+
+              {accountInfo?.connectedAccounts.twitter &&
+                data.body?.taskCompletedTweetId && (
+                  <Box mt={1}>
+                    <Button
+                      className={classnames(st.button, st.button100)}
+                      style="task"
+                      size="task"
+                      type="button"
+                      href={`https://twitter.com/twitter/status/${data.body.taskCompletedTweetId}`}
+                      target="_blank"
+                    >
+                      <div
+                        className={classnames(st["button-content"], st.twitter)}
+                      >
+                        <Icon name="twitter" size="16" />
+
+                        <Box component="span" ml={1}>
+                          Check tweet
                         </Box>
                       </div>
                     </Button>
