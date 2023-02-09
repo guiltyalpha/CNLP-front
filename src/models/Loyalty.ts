@@ -79,6 +79,7 @@ export interface ILoyaltyTask {
     status?: boolean | string;
     inviteLink?: string;
     attempts?: number;
+    taskCompletedTweetId?: number;
   };
   tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";
