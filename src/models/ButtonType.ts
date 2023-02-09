@@ -109,28 +109,17 @@ export const BtnTypes: any = {
       transition: "opacity 0.3s ease 0s",
       zIndex: "-1",
     },
-    "&:hover div::before": {
+    "&:not(:disabled):hover div::before": {
       opacity: ".5",
     },
-    // ":hover": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":active": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":visited": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":focus": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
+
     ":focus-visible": {
       borderRadius: "10px",
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
     "&:disabled": {
-      background: "#3F4646",
+      background: "rgba(250, 250, 250, 0.1)",
       color: "#101313",
       cursor: "not-allowed",
 

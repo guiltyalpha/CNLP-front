@@ -159,10 +159,6 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         ...userInfo,
       });
 
-      setIsReferralPopupResultOpen({
-        open: true,
-        type: "success",
-      });
       amplitude.captureEvent({
         eventType: "signup_complete",
         eventOptions: {
@@ -179,6 +175,12 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           active_quests: accountInfo?.activeQuests || "unknown",
         },
       });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
+      });
+
       formik.resetForm();
     } catch (error: any) {
       const { response } = error;
@@ -225,10 +227,6 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         ...userInfo,
       });
 
-      setIsReferralPopupResultOpen({
-        open: true,
-        type: "success",
-      });
       amplitude.captureEvent({
         eventType: "signup_complete",
         eventOptions: {
@@ -244,6 +242,11 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || "unknown",
         },
+      });
+
+      setIsReferralPopupResultOpen({
+        open: true,
+        type: "success",
       });
     } catch (error: any) {
       const { response } = error;

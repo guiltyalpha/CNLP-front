@@ -27,6 +27,7 @@ export { SearchInput } from "./search-input";
 export { AuthStep } from "./auth/auth-step";
 export { TimeStatus } from "./time-status";
 export { CountDown } from "./count-down";
+export { GetReward } from "./get-reward";
 export { InfoCard } from "./info-card";
 export { Markdown } from "./markdown";
 export { Sidebar } from "./sidebar";

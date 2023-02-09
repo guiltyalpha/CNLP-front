@@ -2,26 +2,23 @@ import { useState } from "react";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Trans } from "@lingui/macro";
+import { useLocation } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 
-import { Button } from "@components";
 import { authService } from "@api";
+import { Button } from "@components";
 import { LoggerService } from "@services";
+import { EAuthSteps } from "@models";
+import { AppContext } from "@context";
+import { amplitude } from "@analytics";
 
 import st from "./code-step.module.css";
-import { amplitude } from "@analytics";
-import { useContextSelector } from "use-context-selector";
-import { AppContext } from "@context";
-import { useLocation } from "react-router-dom";
 
 type Props = {
   userPhoneNumber: number | null;
   twoFaToken: string | null;
   setIsReqError: React.Dispatch<React.SetStateAction<boolean>>;
-  setCurrentStep: React.Dispatch<
-    React.SetStateAction<
-      "login" | "sign-up" | "referral-code" | "code" | "confirm"
-    >
-  >;
+  setCurrentStep: React.Dispatch<React.SetStateAction<EAuthSteps>>;
   setCurrentDate: React.Dispatch<React.SetStateAction<number | null>>;
 };
 
@@ -60,7 +57,7 @@ export const AuthCodeStep = ({
     try {
       await authService.post2faEntryCode({ twoFactorAuthToken: twoFaToken });
 
-      setCurrentStep("confirm");
+      setCurrentStep(EAuthSteps.CONFIRM);
 
       amplitude.captureEvent({
         eventType: "login_complete",
@@ -143,7 +140,7 @@ export const AuthCodeStep = ({
             localStorage.removeItem("entryUN");
             localStorage.removeItem("entryType");
 
-            setCurrentStep("login");
+            setCurrentStep(EAuthSteps.LOGING);
           }}
         >
           <Trans>Back</Trans>

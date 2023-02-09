@@ -10,6 +10,7 @@ import { AppContext } from "@context";
 import { Modal } from "@components";
 
 import { SignUpTask } from "./components/sign-up";
+import { VideoQuest } from "./components/video-quest";
 
 import st from "./complete-tasks-popup.module.css";
 
@@ -22,11 +23,6 @@ const enum ETasks {
   SIGNUP = "sign up",
   QUEST = "quest",
   REWARD = "reward",
-}
-
-const enum ETasksStatus {
-  ACTIVE = "active",
-  DONE = "done",
 }
 
 const CompleteTasksPopup: FC<CompleteTasksPopupProps> = ({
@@ -87,7 +83,9 @@ const CompleteTasksPopup: FC<CompleteTasksPopupProps> = ({
               className={classnames(st.step, "c-font-12-12", {
                 "c-font-color": currentTask === ETasks.SIGNUP,
                 "c-font-color-3":
-                  currentTask === ETasks.QUEST || currentTask === ETasks.REWARD,
+                  currentTask === ETasks.QUEST ||
+                  currentTask === ETasks.REWARD ||
+                  accountInfo?.connected,
               })}
             >
               Task 1
@@ -95,8 +93,10 @@ const CompleteTasksPopup: FC<CompleteTasksPopupProps> = ({
 
             <p
               className={classnames(st.step, "c-font-12-12", {
-                "c-font-color": currentTask === ETasks.QUEST,
-                "c-font-color-2": currentTask === ETasks.SIGNUP,
+                "c-font-color":
+                  currentTask === ETasks.QUEST || accountInfo?.connected,
+                "c-font-color-2":
+                  currentTask === ETasks.SIGNUP && !accountInfo?.connected,
                 "c-font-color-3": currentTask === ETasks.REWARD,
               })}
             >
@@ -115,6 +115,8 @@ const CompleteTasksPopup: FC<CompleteTasksPopupProps> = ({
           </Box>
 
           {currentTask === ETasks.SIGNUP && <SignUpTask />}
+
+          {currentTask === ETasks.QUEST && <VideoQuest />}
         </div>
       </div>
     </Modal>
