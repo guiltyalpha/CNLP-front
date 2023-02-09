@@ -24,7 +24,6 @@ import { HelperService, LoggerService } from "@services";
 import st from "./sign-up-task.module.css";
 
 export const SignUpTask: FC = () => {
-  const componentMounted = useRef(true);
   const location = useLocation();
 
   const [isReqError, setIsReqError] = useState<boolean>(false);
