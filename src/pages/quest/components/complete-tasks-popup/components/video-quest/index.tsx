@@ -37,21 +37,9 @@ export const VideoQuest: FC = () => {
 
       <YouTube
         videoId="iBj_4jWAcFM"
-        // id=""
         className={st.iframe}
-        // iframeClassName={string}
-        // style={object}
-        // title={string}
-        // loading={string}
         opts={options}
-        // onReady={func}
-        // onPlay={() => console.log("start")}
-        // onPause={func}
         onEnd={() => setIsDisabled(false)}
-        // onError={func}
-        // onStateChange={func}
-        // onPlaybackRateChange={func}
-        // onPlaybackQualityChange={func}
       />
 
       <Box mt={3}>
