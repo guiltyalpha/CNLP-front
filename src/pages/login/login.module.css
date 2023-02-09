@@ -8,6 +8,21 @@
   text-align: center;
 }
 
+.link {
+  text-decoration: none;
+}
+
+.link:hover,
+.link:active,
+.link:focus {
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   .container {
     padding: 0 24px;

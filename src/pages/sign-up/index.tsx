@@ -1,11 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, useNavigate, Navigate } from "react-router-dom";
+import { useLocation, Link, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { Trans } from "@lingui/macro";
 
 import {
+  AuthStep,
   AuthCodeStep,
   AuthConfirmStep,
   LimitMessage,
@@ -15,11 +17,9 @@ import { AppContext } from "@context";
 import { accountService, authService } from "@api";
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { HelperService, LoggerService } from "@services";
-
-import { SignUpStep } from "./components/sign-up-step";
+import { amplitude } from "@analytics";
 
 import st from "./sign-up.module.css";
-import { amplitude } from "@analytics";
 
 const SignUp = () => {
   const componentMounted = useRef(true);
@@ -50,10 +50,6 @@ const SignUp = () => {
     AppContext,
     state => state.setIsReferralCodeLoading,
   );
-  const setAccountInfo = useContextSelector(
-    AppContext,
-    state => state.setAccountInfo,
-  );
   const setIsRestrictionForCreationPopupOpen = useContextSelector(
     AppContext,
     state => state.setIsRestrictionForCreationPopupOpen,
@@ -61,6 +57,10 @@ const SignUp = () => {
   const setIsSocialAuthLoaded = useContextSelector(
     AppContext,
     state => state.setIsSocialAuthLoaded,
+  );
+  const setAccountInfo = useContextSelector(
+    AppContext,
+    state => state.setAccountInfo,
   );
   const isWalletConnected = useContextSelector(
     AppContext,
@@ -122,6 +122,21 @@ const SignUp = () => {
         setAccountInfo({
           connected: true,
           ...userInfo,
+        });
+
+        amplitude.captureEvent({
+          eventType: "login_complete",
+          eventOptions: {
+            previous_page: prevLocation?.current || "unknown",
+            current_page: location.pathname,
+            is_wallet_connected: Boolean(isWalletConnected),
+            is_logined: Boolean(accountInfo?.connected),
+            campaign_source: sourceInfo?.campaign_source || "unknown",
+            campaign_name: sourceInfo?.campaign_name || "unknown",
+            campaign_creative: sourceInfo?.campaign_creative || "unknown",
+            user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+            active_quests: accountInfo?.activeQuests || "unknown",
+          },
         });
 
         return;
@@ -216,7 +231,50 @@ const SignUp = () => {
       </Helmet>
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
-        {currentStep === "sign-up" && <SignUpStep handleAuth={handleAuth} />}
+        {!isReqError && currentStep === "sign-up" && (
+          <AuthStep
+            header={
+              <>
+                <Box
+                  className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
+                  component="h3"
+                  mb={{ xs: 1 }}
+                >
+                  <Trans>Join AlphaQuest</Trans>
+                </Box>
+
+                <Box
+                  className="c-font-20-24 c-fw-500 c-font-color"
+                  component="p"
+                  mb={{ xs: 3 }}
+                >
+                  <Trans>
+                    To create an account, select the registration method.
+                  </Trans>
+                </Box>
+              </>
+            }
+            twitterButtonText="Sign Up via Twitter"
+            discordButtonText="Sign Up via Discord"
+            googleButtonText="Sign Up via Google"
+            handleAuth={handleAuth}
+            footer={
+              <Box
+                className="c-font-20-24 c-fw-500 c-font-color"
+                component="p"
+                mb={{ xs: 2, md: 3 }}
+              >
+                <Trans>Already have an account?</Trans>{" "}
+                <Link
+                  to="/login"
+                  className={classnames(st.link, "c-font-color-3")}
+                >
+                  <Trans>Login</Trans>
+                </Link>
+              </Box>
+            }
+          />
+        )}
 
         {currentStep === "referral-code" && (
           <ReferralCodeStep authType={authType} />

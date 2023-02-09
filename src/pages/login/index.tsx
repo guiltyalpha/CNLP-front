@@ -1,25 +1,25 @@
 import { useEffect, useRef, useState } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useLocation, Navigate } from "react-router-dom";
+import { useLocation, Link, Navigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
+import { Trans } from "@lingui/macro";
 
 import {
+  AuthStep,
   AuthCodeStep,
   AuthConfirmStep,
   LimitMessage,
   ReferralCodeStep,
 } from "@components";
 import { AppContext } from "@context";
+import { accountService, authService } from "@api";
 import { TSocialDataType, TSocialAuthType } from "@models";
 import { LoggerService, HelperService } from "@services";
-import { accountService, authService } from "@api";
-
-import { InitStep } from "./components/init-step";
+import { amplitude } from "@analytics";
 
 import st from "./login.module.css";
-import { amplitude } from "@analytics";
 
 const Login = () => {
   const componentMounted = useRef(true);
@@ -213,7 +213,46 @@ const Login = () => {
 
       <Box className={classnames(st.container)} mt={5} mb={5}>
         {!isReqError && currentStep === "login" && (
-          <InitStep handleAuth={handleAuth} />
+          <AuthStep
+            header={
+              <>
+                <Box
+                  className="c-font-24-26 c-sm-font-32-38 c-fw-500 c-font-color"
+                  component="h3"
+                  mb={{ xs: 1 }}
+                >
+                  <Trans>Welcome to AlphaQuest</Trans>
+                </Box>
+
+                <Box
+                  className="c-font-20-24 c-fw-500 c-font-color"
+                  component="p"
+                  mb={{ xs: 3 }}
+                >
+                  <Trans>Login with</Trans>
+                </Box>
+              </>
+            }
+            twitterButtonText="Twitter"
+            discordButtonText="Discord"
+            googleButtonText="Google"
+            handleAuth={handleAuth}
+            footer={
+              <Box
+                className="c-font-20-24 c-fw-500 c-font-color"
+                component="p"
+                mb={{ xs: 2, md: 3 }}
+              >
+                <Trans>No account?</Trans>{" "}
+                <Link
+                  to="/sign-up"
+                  className={classnames(st.link, "c-font-color-3")}
+                >
+                  <Trans>Create one!</Trans>
+                </Link>
+              </Box>
+            }
+          />
         )}
 
         {currentStep === "referral-code" && (
