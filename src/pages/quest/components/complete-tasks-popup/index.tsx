@@ -1,65 +1,124 @@
-import {Icon, Modal} from "@components";
-import * as React from "react";
-import {FC, useState} from "react";
-import {InitStep} from "@pages/login/components/init-step";
-import st from './complete-tasks-popup.module.css'
-import Quest2 from "./components/quest-2";
-import classNames from "classnames";
+import { FC, useMemo, useState } from "react";
+import { useContextSelector } from "use-context-selector";
+import { Box } from "@mui/material";
+import classnames from "classnames";
+import { Trans } from "@lingui/macro";
 
-interface IProps {
-    isOpen: boolean;
+import { Icon, Button } from "@components";
+
+import { AppContext } from "@context";
+import { Modal } from "@components";
+
+import { SignUpTask } from "./components/sign-up";
+
+import st from "./complete-tasks-popup.module.css";
+
+interface CompleteTasksPopupProps {
+  isPopupOpened: boolean;
+  setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-const CompleteTasksPopup: FC<IProps> = ({isOpen}) => {
+const enum ETasks {
+  SIGNUP = "sign up",
+  QUEST = "quest",
+  REWARD = "reward",
+}
 
-    //States
-    const [step, setStep] = useState<number>(0);
+const enum ETasksStatus {
+  ACTIVE = "active",
+  DONE = "done",
+}
 
-    const handleAuth = async () => {
-        await new Promise(() => {
-            console.log(1)
-        })
+const CompleteTasksPopup: FC<CompleteTasksPopupProps> = ({
+  isPopupOpened,
+  setIsPopupOpened,
+}) => {
+  const [isQuestDone, setIsQuestDone] = useState<boolean>(false);
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+
+  const currentTask = useMemo(() => {
+    if (accountInfo?.connected) {
+      return ETasks.QUEST;
     }
 
-    return <Modal isOpen={isOpen} isCloseIcon handleClose={console.log}>
-        <div className={st.wrapper}>
-            <div className={st.header}>
-                <Icon name={'chevron-left'}/>
-                <Icon name={'close-icon'}/>
-            </div>
-            <div className={st.container}>
-                <div className={st.steps}>
-                    <span className={classNames({
-                        [st.passed]: step > 0,
-                        [st.current]: step === 0
-                    }, st.step, 'c-font-12-12')}>
-                        Task 1
-                    </span>
+    if (isQuestDone) {
+      return ETasks.REWARD;
+    }
 
-                    <span className={classNames({
-                        [st.passed]: step > 1,
-                        [st.current]: step === 1
-                    }, st.step, 'c-font-12-12')}>
-                        Task 2
-                    </span>
+    return ETasks.SIGNUP;
+  }, [accountInfo]);
 
-                    <span className={classNames({
-                        [st.passed]: step > 2,
-                        [st.current]: step === 2
-                    }, st.step, 'c-font-12-12')}>
-                        Finish
-                    </span>
-                </div>
-                {
-                    step === 0 && <InitStep handleAuth={handleAuth}/>
-                }
+  return (
+    <Modal
+      isOpen={isPopupOpened}
+      closeByOutsideClick={false}
+      handleClose={() => setIsPopupOpened(false)}
+    >
+      <div className={st.wrapper}>
+        <div className={st.header}>
+          {/* <Icon name={"chevron-left"} /> */}
 
-                {
-                    step === 1 && <Quest2/>
-                }
-            </div>
+          <Box
+            className={classnames(
+              st.title,
+              "c-font-24-26 c-fw-500 c-font-color",
+            )}
+            component="p"
+          >
+            <Trans>Create Account</Trans>
+          </Box>
+
+          <Button
+            className="c-font-color"
+            style="icon"
+            type="button"
+            onClick={() => setIsPopupOpened(false)}
+          >
+            <Icon name="menu-close" size="24" />
+          </Button>
         </div>
-    </Modal>
-}
 
-export default CompleteTasksPopup
+        <div className={st.content}>
+          <Box className={st.steps} mb={3}>
+            <p
+              className={classnames(st.step, "c-font-12-12", {
+                "c-font-color": currentTask === ETasks.SIGNUP,
+                "c-font-color-3":
+                  currentTask === ETasks.QUEST || currentTask === ETasks.REWARD,
+              })}
+            >
+              Task 1
+            </p>
+
+            <p
+              className={classnames(st.step, "c-font-12-12", {
+                "c-font-color": currentTask === ETasks.QUEST,
+                "c-font-color-2": currentTask === ETasks.SIGNUP,
+                "c-font-color-3": currentTask === ETasks.REWARD,
+              })}
+            >
+              - Task 2
+            </p>
+
+            <p
+              className={classnames(st.step, "c-font-12-12", {
+                "c-font-color-2":
+                  currentTask === ETasks.SIGNUP || currentTask === ETasks.QUEST,
+                "c-font-color": currentTask === ETasks.REWARD,
+              })}
+            >
+              - Reward
+            </p>
+          </Box>
+
+          {currentTask === ETasks.SIGNUP && <SignUpTask />}
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+export default CompleteTasksPopup;

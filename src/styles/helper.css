@@ -123,7 +123,7 @@
   border-radius: 10px;
   font-family: var(--font-family-1);
   text-decoration: none;
-  transition: background-color .3s, color .3s;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .c-button-main:not(:disabled) {
@@ -181,7 +181,7 @@
   background-color: transparent;
   border: none;
   border-radius: 6px;
-  transition: background-color .3s;
+  transition: background-color 0.3s;
 }
 
 .c-button-icon:not(:disabled):hover,
@@ -210,7 +210,6 @@
   border-radius: 10px;
   border: none;
 }
-
 
 .c-input {
   margin: 0;
@@ -241,11 +240,11 @@
 .c-text-link {
   color: var(--text-link-color);
   text-decoration: none;
-  transition: opacity .3s;
+  transition: opacity 0.3s;
 }
 
 .c-text-link:hover {
-  opacity: .7;
+  opacity: 0.7;
 }
 
 .c-inline-block {

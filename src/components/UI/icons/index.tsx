@@ -2817,16 +2817,6 @@ export const Icons = () => {
               fillOpacity="0.3"
             />
           </symbol>
-
-          <symbol id="close-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M6.93974 8.00164L0.409813 14.5532L1.47223 15.6121L8.00215 9.06054L14.5537 15.5904L15.6126 14.528L9.06106 7.99813L15.5909 1.4466L14.5285 0.387695L7.99864 6.93923L1.44709 0.409324L0.388184 1.47174L6.93974 8.00164Z" fill="#FAFAFA"/>
-          </symbol>
-
-          <symbol id="chevron-left" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M15.5 4.5L8.5 12L15.5 19.5" stroke="#FAFAFA" stroke-width="1.5"/>
-          </symbol>
-
-
         </defs>
       </svg>
     </div>

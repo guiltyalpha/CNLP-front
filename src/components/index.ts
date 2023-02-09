@@ -24,6 +24,7 @@ export { CookiePopup } from "./cookie-popup";
 export { ProgressBar } from "./progress-bar";
 export { ProjectCard } from "./project-card";
 export { SearchInput } from "./search-input";
+export { AuthStep } from "./auth/auth-step";
 export { TimeStatus } from "./time-status";
 export { CountDown } from "./count-down";
 export { InfoCard } from "./info-card";
