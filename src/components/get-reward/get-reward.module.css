@@ -44,5 +44,5 @@
 }
 
 .butt {
-  min-width: 208px;
+  min-width: 208px !important;
 }

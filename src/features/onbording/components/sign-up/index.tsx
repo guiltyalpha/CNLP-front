@@ -13,17 +13,25 @@ import {
   LimitMessage,
   ReferralCodeStep,
   Button,
-  GetReward,
 } from "@components";
 import { AppContext } from "@context";
 import { accountService, authService } from "@api";
 import { amplitude } from "@analytics";
-import { TSocialDataType, TSocialAuthType, EAuthSteps } from "@models";
+import {
+  TSocialDataType,
+  TSocialAuthType,
+  EAuthSteps,
+  ILoyaltyTask,
+} from "@models";
 import { HelperService, LoggerService } from "@services";
 
 import st from "./sign-up-task.module.css";
 
-export const SignUpTask: FC = () => {
+interface SignUpTasksProps {
+  data: ILoyaltyTask | null;
+}
+
+export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
   const location = useLocation();
 
   const [isReqError, setIsReqError] = useState<boolean>(false);
@@ -280,8 +288,6 @@ export const SignUpTask: FC = () => {
           setCurrentStep={setCurrentStep}
         />
       )}
-
-      {!isReqError && currentStep === EAuthSteps.REWARD && <GetReward />}
 
       {isReqError && <LimitMessage />}
     </>

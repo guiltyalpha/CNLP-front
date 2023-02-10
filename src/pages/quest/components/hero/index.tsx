@@ -1,15 +1,20 @@
+import { FC } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { Button } from "@components";
 import { Trans } from "@lingui/macro";
+
+import { OnbordingTask } from "@features";
 
 import { Items } from "./components/Items";
 
 import st from "./hero.module.css";
 import { useState } from "react";
-import CompleteTasksPopup from "@pages/quest/components/complete-tasks-popup";
 
-export const Hero = () => {
+interface HeroProps {
+  anchorId: string;
+}
+
+export const Hero: FC<HeroProps> = ({ anchorId }) => {
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
 
   return (
@@ -54,24 +59,16 @@ export const Hero = () => {
           </Box>
 
           <Box className={st.footer}>
-            <Button
-              className={st.button}
-              type="button"
-              style="primary"
-              onClick={() => setIsPopupOpened(true)}
-            >
-              <Trans>Complete first task and get reward</Trans>
-            </Button>
+            <OnbordingTask
+              isPopupOpened={isPopupOpened}
+              anchorId={anchorId}
+              setIsPopupOpened={setIsPopupOpened}
+            />
 
             <div className={st.deco} />
           </Box>
         </div>
       </div>
-
-      <CompleteTasksPopup
-        isPopupOpened={isPopupOpened}
-        setIsPopupOpened={setIsPopupOpened}
-      />
     </Box>
   );
 };

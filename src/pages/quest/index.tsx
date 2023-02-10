@@ -6,13 +6,8 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { Trans } from "@lingui/macro";
 
-import {
-  ILoyaltyProject,
-  TLoyaltyTaskTitle,
-  IFilterData,
-  IFilterItem,
-} from "@models";
-import { LoggerService, HelperService } from "@services";
+import { ILoyaltyProject, IFilterData, IFilterItem } from "@models";
+import { LoggerService } from "@services";
 import { Button } from "@components";
 import { AppContext } from "@context";
 import { loyaltyService } from "@api";
@@ -28,6 +23,8 @@ const enum EFilterCategories {
   rewards = "Rewards",
   statuses = "Statuses",
 }
+
+const anchorId = "projects";
 
 const Quest = () => {
   const componentMounted = useRef(true);
@@ -169,11 +166,12 @@ const Quest = () => {
         mb={5}
       >
         <Box mb={5}>
-          <Hero />
+          <Hero anchorId={anchorId} />
         </Box>
 
         <Box
           component="h3"
+          id={anchorId}
           className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
           mb={2}
         >

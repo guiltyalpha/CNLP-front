@@ -15,7 +15,7 @@ import {
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
 import {
-  TStatus,
+  ETaskStatus,
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   TSocialDataType,
@@ -109,16 +109,16 @@ export const SocialTaskDiscordRole = ({
     return "";
   }, [accountInfo, projectSoonStatus]);
 
-  const status: TStatus = useMemo(() => {
+  const status: ETaskStatus = useMemo(() => {
     if (isDone) {
-      return "done";
+      return ETaskStatus.DONE;
     }
 
     if (isExpired) {
-      return "expired";
+      return ETaskStatus.EXPIRED;
     }
 
-    return "active";
+    return ETaskStatus.ACTIVE;
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
@@ -127,13 +127,23 @@ export const SocialTaskDiscordRole = ({
         id: 1,
         name: "Connect",
         title: "Connect -",
-        status: activeStatus === 1 ? "active" : activeStatus > 1 ? "done" : "",
+        status:
+          activeStatus === 1
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 1
+            ? ETaskStatus.DONE
+            : "",
       },
       {
         id: 2,
         name: "Done",
         title: "Done",
-        status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
+        status:
+          activeStatus === 2
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 2
+            ? ETaskStatus.DONE
+            : "",
       },
     ];
 
@@ -145,11 +155,11 @@ export const SocialTaskDiscordRole = ({
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
-    if (data.status === "done") {
+    if (data.status === ETaskStatus.DONE) {
       return false;
     }
 
-    if (data.status === "expired") {
+    if (data.status === ETaskStatus.EXPIRED) {
       return false;
     }
 
@@ -259,7 +269,7 @@ export const SocialTaskDiscordRole = ({
           (task: ILoyaltyTask) => task.id === data.id,
         );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "done";
+        item.status = ETaskStatus.DONE;
         item.body = {
           ...item.body,
           completedAt: socialData.success.body.completedAt,
@@ -299,7 +309,7 @@ export const SocialTaskDiscordRole = ({
       (task: ILoyaltyTask) => task.id === data.id,
     );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "expired";
+    item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
 
@@ -314,10 +324,15 @@ export const SocialTaskDiscordRole = ({
   };
 
   useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+    setIsDone(data.status === ETaskStatus.DONE);
+    setIsExpired(
+      data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
+    );
 
-    if (data.status === "done" || data.status === "expired") {
+    if (
+      data.status === ETaskStatus.DONE ||
+      data.status === ETaskStatus.EXPIRED
+    ) {
       setActiveStatus(3);
     } else {
       setActiveStatus(accountInfo?.connectedAccounts.discord ? 2 : 1);
@@ -330,7 +345,7 @@ export const SocialTaskDiscordRole = ({
         <section
           className={classnames(st.wrapper, st["wrapper-social"], {
             [st.blocked]: tooltipStatus !== "",
-            [st.done]: status !== "active",
+            [st.done]: status !== ETaskStatus.ACTIVE,
           })}
         >
           {isError && (
@@ -350,7 +365,7 @@ export const SocialTaskDiscordRole = ({
                   <Icon name={icons[status]} size="24" />
                 </div>
 
-                {status === "active" && (
+                {status === ETaskStatus.ACTIVE && (
                   <Box
                     component="p"
                     className={classnames(
@@ -366,13 +381,14 @@ export const SocialTaskDiscordRole = ({
                   </Box>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
                     ml={1}
                   >
-                    {status === "done" ? "DONE!" : "EXPIRED"}
+                    {status === ETaskStatus.DONE ? "DONE!" : "EXPIRED"}
                   </Box>
                 )}
               </div>
@@ -386,7 +402,7 @@ export const SocialTaskDiscordRole = ({
                       dateCompleted={data.body.completedAt}
                       dateStart={data.startAt}
                       dateEnd={data.endAt}
-                      done={status === "done"}
+                      done={status === ETaskStatus.DONE}
                       color="var(--text-color-2)"
                       colorfull={true}
                       expiredDate={true}
@@ -398,14 +414,15 @@ export const SocialTaskDiscordRole = ({
                   </div>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                     mt={1}
                     component="p"
                   >
                     <Trans>Earned</Trans>{" "}
-                    {status === "done"
+                    {status === ETaskStatus.DONE
                       ? HelperService.addNumberSeparator(data.points)
                       : 0}
                     pnt
@@ -421,12 +438,12 @@ export const SocialTaskDiscordRole = ({
                 <li
                   className={classnames(
                     st.step,
-                    { [st["step-active"]]: step.status === "active" },
+                    { [st["step-active"]]: step.status === ETaskStatus.ACTIVE },
                     "c-font-10-13",
                   )}
                   style={{
                     color:
-                      step.status === "done"
+                      step.status === ETaskStatus.DONE
                         ? "var(--tasks-social-text-color)"
                         : "",
                   }}
@@ -441,7 +458,7 @@ export const SocialTaskDiscordRole = ({
               <Box
                 className="c-font-color"
                 mr={{ md: 2 }}
-                mb={{ xs: status === "active" ? 1.5 : 0 }}
+                mb={{ xs: status === ETaskStatus.ACTIVE ? 1.5 : 0 }}
               >
                 <p className="c-font-24-29 c-fw-500">{data.title}</p>
 
@@ -453,7 +470,7 @@ export const SocialTaskDiscordRole = ({
               </Box>
 
               {accountInfo?.connectedAccounts.discord &&
-                status === "active" && (
+                status === ETaskStatus.ACTIVE && (
                   <Button
                     className={st.button}
                     style="task"
@@ -476,7 +493,7 @@ export const SocialTaskDiscordRole = ({
                 )}
 
               {!accountInfo?.connectedAccounts.discord &&
-                status === "active" && (
+                status === ETaskStatus.ACTIVE && (
                   <DiscordLogin
                     className={classnames(st["button-content"], st.discord)}
                     text="Connect"

@@ -1,17 +1,45 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
+import { LoggerService } from "@services";
 
 import { Icon, Button } from "@components";
+import { loyaltyService } from "@api";
 
 import st from "./get-reward.module.css";
 
 interface GetRewardProps {
   className?: string;
+  points: number;
+  taskId: number;
+  cb: () => void;
 }
 
-export const GetReward: FC<GetRewardProps> = ({ className }) => {
+export const GetReward: FC<GetRewardProps> = ({
+  className,
+  points,
+  taskId,
+  cb,
+}) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
+  const confirmFlow = async () => {
+    try {
+      setIsLoaded(false);
+      const { data: socialData } =
+        await loyaltyService.postLoyaltyTaskCompleted(taskId, {});
+
+      if (socialData.success.status) {
+        cb();
+      }
+    } catch (error: any) {
+      LoggerService.error("Error during response", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
   return (
     <>
       <Box className={classnames(st.soc)} mb={3}>
@@ -23,7 +51,7 @@ export const GetReward: FC<GetRewardProps> = ({ className }) => {
           </Box>
 
           <Box className="c-font-44-56 c-font-color-3" component="p">
-            20
+            {points}
           </Box>
 
           <Box className="c-font-13-17 c-font-color-3" component="p">
@@ -48,9 +76,8 @@ export const GetReward: FC<GetRewardProps> = ({ className }) => {
           style="colorfull"
           size="medium"
           type="button"
-          onClick={() => {
-            console.log("Continue");
-          }}
+          loading={!isLoaded}
+          onClick={confirmFlow}
         >
           <Box className="c-font-16-20 c-fw-500 c-font-color">
             <Trans>Continue</Trans>
