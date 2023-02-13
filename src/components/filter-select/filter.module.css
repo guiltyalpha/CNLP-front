@@ -28,15 +28,14 @@
 
 .menu-wrapper .content {
   position: relative;
-  padding: 16px;
   background-color: var(--menu-background-color);
-  border: 1px solid var(--menu-border-color);
   border-radius: 10px;
+  overflow: hidden;
   z-index: 2;
 }
 
 .menu-wrapper .items {
-  margin: -10px 0;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -44,12 +43,40 @@
 }
 
 .menu-wrapper .item {
-  margin: 0 -10px;
+  min-width: 0;
   display: flex;
 }
 
 .menu-wrapper .item .button {
   width: 100%;
-  padding: 6px 9px !important;
+  padding: 12px 13px;
+  display: flex;
+  align-items: flex-start;
+  color: #fff;
+  background-color: rgb(39 42 42 / 100%);
+  border: none;
+  text-align: left;
+  transition: background-color 0.3s;
   outline: none;
+}
+
+.icon {
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.menu-wrapper .item .button.active {
+  color: #87f696;
+  background-color: rgb(135 246 150 / 10%);
+}
+
+.menu-wrapper .item .button:hover {
+  background-color: rgb(135 246 150 / 20%);
+  cursor: pointer;
+}
+
+.menu-wrapper .item .button.active:focus-visible,
+.menu-wrapper .item .button:focus-visible {
+  background-color: rgb(135 246 150 / 20%);
 }

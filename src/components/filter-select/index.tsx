@@ -10,12 +10,14 @@ import st from "./filter.module.css";
 type Props = {
   filterData: IFilterData;
   isDisabled?: boolean;
-  handleFiltersDataChange: any;
+  className?: string;
+  handleFiltersDataChange: () => void;
 };
 
 export const FilterSelect = ({
   filterData,
   isDisabled,
+  className,
   handleFiltersDataChange,
 }: Props) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
@@ -38,12 +40,12 @@ export const FilterSelect = ({
         }
       });
     } catch (error) {
-      handleFiltersDataChange(filterData);
+      handleFiltersDataChange();
     }
   };
 
   return (
-    <section className={st.wrapper}>
+    <section className={classnames(st.wrapper, className)}>
       <Button
         className={st["select-button"]}
         style="outlined"
@@ -83,29 +85,22 @@ export const FilterSelect = ({
               {filterData.items.length > 0 &&
                 filterData.items.map(item => (
                   <li className={st.item} key={item.id}>
-                    <Button
-                      className={st.button}
-                      style="ghost"
-                      size="small"
+                    <button
+                      className={classnames(st.button, {
+                        [st.active]: item.status,
+                      })}
                       onClick={() => handleSelectFilter(item)}
                     >
-                      <Box
-                        className={classnames(
-                          { "c-font-color-3": item.status },
-                          "c-flex-items-center",
-                        )}
-                      >
-                        <Box className="c-font-16-20 c-fw-400" mr={2}>
-                          {item.title}
-                        </Box>
-
-                        {item.status && (
-                          <Box className="c-flex-items-center" ml="auto">
-                            <Icon name="check-mark" size="16" />
-                          </Box>
-                        )}
+                      <Box className="c-font-16-22" mr={2}>
+                        {item.title}
                       </Box>
-                    </Button>
+
+                      {item.status && (
+                        <Box className={classnames(st.icon)} ml="auto">
+                          <Icon name="check-mark" size="18" />
+                        </Box>
+                      )}
+                    </button>
                   </li>
                 ))}
             </ul>

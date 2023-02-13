@@ -15,7 +15,7 @@ import {
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
 import {
-  TStatus,
+  ETaskStatus,
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   TSocialDataType,
@@ -109,16 +109,16 @@ export const SocialTaskTwitterQuoteRetweet = ({
     return "";
   }, [accountInfo, projectSoonStatus]);
 
-  const status: TStatus = useMemo(() => {
+  const status: ETaskStatus = useMemo(() => {
     if (isDone) {
-      return "done";
+      return ETaskStatus.DONE;
     }
 
     if (isExpired) {
-      return "expired";
+      return ETaskStatus.EXPIRED;
     }
 
-    return "active";
+    return ETaskStatus.ACTIVE;
   }, [isDone, isExpired]);
 
   const progress = useMemo(() => {
@@ -127,25 +127,45 @@ export const SocialTaskTwitterQuoteRetweet = ({
         id: 1,
         name: "Connect",
         title: "Connect -",
-        status: activeStatus === 1 ? "active" : activeStatus > 1 ? "done" : "",
+        status:
+          activeStatus === 1
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 1
+            ? ETaskStatus.DONE
+            : "",
       },
       {
         id: 2,
         name: "Retweet",
         title: "Retweet -",
-        status: activeStatus === 2 ? "active" : activeStatus > 2 ? "done" : "",
+        status:
+          activeStatus === 2
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 2
+            ? ETaskStatus.DONE
+            : "",
       },
       {
         id: 3,
         name: "Confirm",
         title: "Confirm -",
-        status: activeStatus === 3 ? "active" : activeStatus > 3 ? "done" : "",
+        status:
+          activeStatus === 3
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 3
+            ? ETaskStatus.DONE
+            : "",
       },
       {
         id: 4,
         name: "Gain Likes and retweets",
         title: "Gain Likes and retweets",
-        status: activeStatus === 4 ? "active" : activeStatus > 4 ? "done" : "",
+        status:
+          activeStatus === 4
+            ? ETaskStatus.ACTIVE
+            : activeStatus > 4
+            ? ETaskStatus.DONE
+            : "",
       },
     ];
 
@@ -157,11 +177,11 @@ export const SocialTaskTwitterQuoteRetweet = ({
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
-    if (data.status === "done") {
+    if (data.status === ETaskStatus.DONE) {
       return false;
     }
 
-    if (data.status === "expired") {
+    if (data.status === ETaskStatus.EXPIRED) {
       return false;
     }
 
@@ -302,7 +322,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
           (task: ILoyaltyTask) => task.id === data.id,
         );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "additionalProgram";
+        item.status = ETaskStatus.ADDITIONAL_PROGRAM;
         item.body = {
           ...item.body,
           completedAt: socialData.success.body.completedAt,
@@ -346,9 +366,9 @@ export const SocialTaskTwitterQuoteRetweet = ({
       item.body.additionalProgram &&
       item.body.additionalProgram.additionalProgramEndAt
     ) {
-      item.status = "done";
+      item.status = ETaskStatus.DONE;
     } else {
-      item.status = "expired";
+      item.status = ETaskStatus.EXPIRED;
     }
 
     setLocalTasksData([...localTasksData, item]);
@@ -372,16 +392,21 @@ export const SocialTaskTwitterQuoteRetweet = ({
   };
 
   useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+    setIsDone(data.status === ETaskStatus.DONE);
+    setIsExpired(
+      data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
+    );
 
-    if (data.status === "done" || data.status === "expired") {
+    if (
+      data.status === ETaskStatus.DONE ||
+      data.status === ETaskStatus.EXPIRED
+    ) {
       setActiveStatus(5);
 
       return;
     }
 
-    if (data.status === "additionalProgram") {
+    if (data.status === ETaskStatus.ADDITIONAL_PROGRAM) {
       setActiveStatus(4);
     } else {
       setActiveStatus(accountInfo?.connectedAccounts.twitter ? 2 : 1);
@@ -394,7 +419,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
         <section
           className={classnames(st.wrapper, st["wrapper-social"], {
             [st.blocked]: tooltipStatus !== "",
-            [st.done]: status !== "active",
+            [st.done]: status !== ETaskStatus.ACTIVE,
           })}
         >
           {isError && (
@@ -414,7 +439,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                   <Icon name={icons[status]} size="24" />
                 </div>
 
-                {status === "active" && (
+                {status === ETaskStatus.ACTIVE && (
                   <Box
                     component="p"
                     className={classnames(
@@ -430,13 +455,14 @@ export const SocialTaskTwitterQuoteRetweet = ({
                   </Box>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
                     ml={1}
                   >
-                    {status === "done" ? "DONE!" : "EXPIRED"}
+                    {status === ETaskStatus.DONE ? "DONE!" : "EXPIRED"}
                   </Box>
                 )}
               </div>
@@ -453,7 +479,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                         data.body?.additionalProgram.additionalProgramEndAt ||
                         data.endAt
                       }
-                      done={status === "done"}
+                      done={status === ETaskStatus.DONE}
                       color="var(--text-color-2)"
                       colorfull={true}
                       expiredDate={true}
@@ -515,12 +541,12 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 <li
                   className={classnames(
                     st.step,
-                    { [st["step-active"]]: step.status === "active" },
+                    { [st["step-active"]]: step.status === ETaskStatus.ACTIVE },
                     "c-font-10-13",
                   )}
                   style={{
                     color:
-                      step.status === "done"
+                      step.status === ETaskStatus.DONE
                         ? "var(--tasks-social-text-color)"
                         : "",
                   }}
@@ -537,7 +563,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 mr={{ md: 2 }}
                 mb={{
                   xs:
-                    status === "active" &&
+                    status === ETaskStatus.ACTIVE &&
                     !data.body?.additionalProgram.additionalProgramEndAt
                       ? 1.5
                       : 0,
@@ -553,7 +579,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
               </Box>
 
               {accountInfo?.connectedAccounts.twitter &&
-                status === "active" &&
+                status === ETaskStatus.ACTIVE &&
                 !data.body?.additionalProgram.additionalProgramEndAt && (
                   <Box mt={1}>
                     <Button
@@ -603,7 +629,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 )}
 
               {!accountInfo?.connectedAccounts.twitter &&
-                status === "active" &&
+                status === ETaskStatus.ACTIVE &&
                 !data.body?.additionalProgram.additionalProgramEndAt && (
                   <TwitterLogin
                     className={classnames(st["button-content"], st.discord)}

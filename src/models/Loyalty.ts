@@ -1,37 +1,49 @@
-export type TLoyaltyTaskType =
-  | "fulfilled"
-  | "visitLink"
-  | "referralLink"
-  | "suggestion"
-  | "followTwitter"
-  | "mentionTwitter"
-  | "tweetTwitter"
-  | "reTweetTwitter"
-  | "joinDiscord"
-  | "roleDiscord"
-  | "email"
-  | "reTweetQuoteTwitter"
-  | "partner"
-  | "multipleSuggestion"
-  | "medium"
-  | "joinTelegram"
-  | "checkSpaceTwitter"
-  | "sequence";
-export type TLoyaltyTaskTitle =
-  | "Quest"
-  | "Visit site"
-  | "Refer friend"
-  | "Suggestions"
-  | "Social interaction"
-  | "Partner";
+export const enum ELoyaltyTasks {
+  FULFILLED = "fulfilled",
+  VISIT_LINK = "visitLink",
+  REFERRAL_LINK = "referralLink",
+  SUGGESTION = "suggestion",
+  FOLLOW_TWITTER = "followTwitter",
+  MENTION_TWITTER = "mentionTwitter",
+  TWEET_TWITTER = "tweetTwitter",
+  RE_TWEET_TWITTER = "reTweetTwitter",
+  JOIN_DISCORD = "joinDiscord",
+  ROLE_DISCORD = "roleDiscord",
+  EMAIL = "email",
+  RE_TWEET_QUOTE_TWITTER = "reTweetQuoteTwitter",
+  PARTNER = "partner",
+  MULTIPLE_SUGGESTION = "multipleSuggestion",
+  MEDIUM = "medium",
+  JOIN_TELEGRAM = "joinTelegram",
+  CHECK_SPACE_TWITTER = "checkSpaceTwitter",
+  SEQUENCE = "sequence",
+  WATCH_VIDEO = "watchVideo",
+  SIGN_UP = "signUp",
+  COMPLETED_ONBOARDING = "completedOnboarding",
+}
+
+export const enum ELoyaltyTaskTitle {
+  QUEST = "Quest",
+  VISIT_SITE = "Visit site",
+  REFER_FRIEND = "Refer friend",
+  SUGGESTIONS = "Suggestions",
+  SOCIAL_INTERACTION = "Social interaction",
+  PARTNER = "Partner",
+}
+
 export type TLoyaltyTabs = "Tasks" | "Scoreboard";
-export type TStatus =
-  | "active"
-  | "done"
-  | "expired"
-  | "pre-done"
-  | "additionalProgram"
-  | "multipleDone";
+
+export const enum ETaskStatus {
+  ACTIVE = "active",
+  DONE = "done",
+  EXPIRED = "expired",
+  PRE_DONE = "pre-done",
+  ADDITIONAL_PROGRAM = "additionalProgram",
+  MULTIPLE_DONE = "multipleDone",
+  CONFIRMED = "confirmed",
+  REJECTED = "rejected",
+  ON_REVIEW = "onReview",
+}
 
 export interface ITaskTrackingData {
   taskName: string;
@@ -59,10 +71,10 @@ export interface ILoyaltyTask {
   title: string;
   description: string;
   size: number;
-  type: TLoyaltyTaskType;
+  type: ELoyaltyTasks;
   startAt: string | null;
   endAt: string | null;
-  status: TStatus;
+  status: ETaskStatus;
   points: number;
   body: {
     link?: string;
@@ -80,35 +92,19 @@ export interface ILoyaltyTask {
     inviteLink?: string;
     attempts?: number;
     taskCompletedTweetId?: number;
+    videoId?: string;
+    isOnboardingTask?: boolean;
+    buttonText?: string;
+    projectLink?: string;
   };
   tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";
 }
 
-export enum ELoyaltyTaskTitle {
-  "fulfilled" = "Quest",
-  "visitLink" = "Visit site",
-  "referralLink" = "Refer friend",
-  "suggestion" = "Suggestions",
-  "multipleSuggestion" = "Suggestions",
-  "email" = "Suggestions",
-  "medium" = "Social interaction",
-  "followTwitter" = "Social interaction",
-  "mentionTwitter" = "Social interaction",
-  "tweetTwitter" = "Social interaction",
-  "reTweetTwitter" = "Social interaction",
-  "joinDiscord" = "Social interaction",
-  "roleDiscord" = "Social interaction",
-  "joinTelegram" = "Social interaction",
-  "checkSpaceTwitter" = "Social interaction",
-  "reTweetQuoteTwitter" = "Social interaction",
-  "partner" = "Partner",
-}
-
 export interface ILoyaltyProjects {
   participated: ILoyaltyProject[];
   all: ILoyaltyProject[];
-  taskTypes: TLoyaltyTaskTitle[];
+  taskTypes: ELoyaltyTaskTitle[];
 }
 
 export interface ILoyaltyProject {
@@ -122,7 +118,7 @@ export interface ILoyaltyProject {
   endAt: string;
   linkTitle: string;
   loyaltyTasks: ILoyaltyTask[];
-  taskTypes: TLoyaltyTaskType[];
+  taskTypes: ELoyaltyTasks[];
   media: any[];
   bucket: string;
   tasks: {

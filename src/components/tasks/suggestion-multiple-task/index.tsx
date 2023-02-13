@@ -19,7 +19,7 @@ import {
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
 import {
-  TStatus,
+  ETaskStatus,
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   ILoyaltyMultipleSuggestion,
@@ -105,15 +105,15 @@ export const SuggestionsMultipleTask = ({
   }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
-    if (data.status === "done") {
+    if (data.status === ETaskStatus.DONE) {
       return false;
     }
 
-    if (data.status === "expired") {
+    if (data.status === ETaskStatus.EXPIRED) {
       return false;
     }
 
-    if (data.multipleStatus === "done") {
+    if (data.multipleStatus === ETaskStatus.DONE) {
       return false;
     }
 
@@ -155,7 +155,7 @@ export const SuggestionsMultipleTask = ({
           suggestionData.success.body.suggestions.length ===
           suggestionData.success.body.attempts
             ? true
-            : "multipleDone";
+            : ETaskStatus.MULTIPLE_DONE;
 
         item.body = {
           ...item.body,
@@ -221,24 +221,24 @@ export const SuggestionsMultipleTask = ({
     onSubmit: sendForm,
   });
 
-  const status: TStatus = useMemo(() => {
+  const status: ETaskStatus = useMemo(() => {
     if (isDone) {
-      return "done";
+      return ETaskStatus.DONE;
     }
 
     if (isExpired) {
-      return "expired";
+      return ETaskStatus.EXPIRED;
     }
 
     if (
       suggestions[activeSuggesion] &&
-      (suggestions[activeSuggesion].status === "confirmed" ||
-        suggestions[activeSuggesion].status === "rejected")
+      (suggestions[activeSuggesion].status === ETaskStatus.CONFIRMED ||
+        suggestions[activeSuggesion].status === ETaskStatus.REJECTED)
     ) {
-      return "pre-done";
+      return ETaskStatus.PRE_DONE;
     }
 
-    return "active";
+    return ETaskStatus.ACTIVE;
   }, [isDone, isExpired, activeSuggesion]);
 
   const isDisabled = useMemo(() => {
@@ -271,7 +271,7 @@ export const SuggestionsMultipleTask = ({
     }
 
     if (
-      data.multipleStatus === "active" &&
+      data.multipleStatus === ETaskStatus.ACTIVE &&
       suggestions.length === activeSuggesion + 1 &&
       doneAttempts === attempts
     ) {
@@ -279,7 +279,7 @@ export const SuggestionsMultipleTask = ({
     }
 
     if (
-      data.multipleStatus === "done" &&
+      data.multipleStatus === ETaskStatus.DONE &&
       suggestions.length === activeSuggesion + 1
     ) {
       return true;
@@ -293,7 +293,7 @@ export const SuggestionsMultipleTask = ({
       (task: ILoyaltyTask) => task.id === data.id,
     );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "expired";
+    item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
 
@@ -307,8 +307,10 @@ export const SuggestionsMultipleTask = ({
   };
 
   useEffect(() => {
-    setIsDone(data["multipleStatus"] === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+    setIsDone(data["multipleStatus"] === ETaskStatus.DONE);
+    setIsExpired(
+      data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
+    );
   }, [data]);
 
   useEffect(() => {
@@ -316,19 +318,21 @@ export const SuggestionsMultipleTask = ({
       const suggestions = data.body.suggestions || [];
       const doneSuggestions = suggestions.filter(
         (task: ILoyaltyMultipleSuggestion) =>
-          task.status === "confirmed" || task.status === "rejected",
+          task.status === ETaskStatus.CONFIRMED ||
+          task.status === ETaskStatus.REJECTED,
       );
       const activeSuggesion = suggestions.filter(
-        (task: ILoyaltyMultipleSuggestion) => task.status === "onReview",
+        (task: ILoyaltyMultipleSuggestion) =>
+          task.status === ETaskStatus.ON_REVIEW,
       );
 
-      if (data.multipleStatus === "done") {
+      if (data.multipleStatus === ETaskStatus.DONE) {
         setSuggestions(doneSuggestions);
         setDoneAttempts(doneSuggestions.length);
         setActiveSuggesion(0);
       }
 
-      if (data.multipleStatus === "active") {
+      if (data.multipleStatus === ETaskStatus.ACTIVE) {
         setSuggestions(activeSuggesion);
         setDoneAttempts(activeSuggesion.length + doneSuggestions.length);
 
@@ -351,7 +355,8 @@ export const SuggestionsMultipleTask = ({
       <section
         className={classnames(st.wrapper, st["wrapper-suggestion"], {
           [st.blocked]: tooltipStatus !== "",
-          [st.done]: status !== "active" && status !== "pre-done",
+          [st.done]:
+            status !== ETaskStatus.ACTIVE && status !== ETaskStatus.PRE_DONE,
         })}
       >
         <Box className={classnames(st.left)}>
@@ -362,7 +367,7 @@ export const SuggestionsMultipleTask = ({
               </div>
 
               <div>
-                {status === "active" && (
+                {status === ETaskStatus.ACTIVE && (
                   <Box
                     component="p"
                     className={classnames(
@@ -378,13 +383,14 @@ export const SuggestionsMultipleTask = ({
                   </Box>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
                     ml={1}
                   >
-                    {status === "done" ? "DONE!" : "EXPIRED"}
+                    {status === ETaskStatus.DONE ? "DONE!" : "EXPIRED"}
                   </Box>
                 )}
               </div>
@@ -399,7 +405,7 @@ export const SuggestionsMultipleTask = ({
                     dateCompleted={data.body.completedAt}
                     dateStart={data.startAt}
                     dateEnd={data.endAt}
-                    done={status === "done"}
+                    done={status === ETaskStatus.DONE}
                     color="var(--text-color-2)"
                     colorfull={true}
                     expiredDate={true}
@@ -411,14 +417,15 @@ export const SuggestionsMultipleTask = ({
                 </div>
               )}
 
-              {(status === "done" || status === "expired") && (
+              {(status === ETaskStatus.DONE ||
+                status === ETaskStatus.EXPIRED) && (
                 <Box
                   className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                   mt={1}
                   component="p"
                 >
                   <Trans>Earned</Trans>{" "}
-                  {status === "done"
+                  {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
                   pnt
@@ -517,28 +524,33 @@ export const SuggestionsMultipleTask = ({
                 className={classnames(
                   {
                     [st["score-suggestion"]]:
-                      suggestions[activeSuggesion].status === "confirmed" ||
-                      suggestions[activeSuggesion].status === "rejected",
+                      suggestions[activeSuggesion].status ===
+                        ETaskStatus.CONFIRMED ||
+                      suggestions[activeSuggesion].status ===
+                        ETaskStatus.REJECTED,
                   },
                   "c-font-12-12",
                 )}
               >
                 - In Review
               </li>
-              {suggestions[activeSuggesion].status !== "onReview" && (
+              {suggestions[activeSuggesion].status !==
+                ETaskStatus.ON_REVIEW && (
                 <li
                   className={classnames(
                     {
                       [st["score-suggestion"]]:
-                        suggestions[activeSuggesion].status === "confirmed",
+                        suggestions[activeSuggesion].status ===
+                        ETaskStatus.CONFIRMED,
                       [st["score-rejected"]]:
-                        suggestions[activeSuggesion].status === "rejected",
+                        suggestions[activeSuggesion].status ===
+                        ETaskStatus.REJECTED,
                     },
                     "c-font-12-12",
                   )}
                 >
                   -{" "}
-                  {suggestions[activeSuggesion].status === "confirmed"
+                  {suggestions[activeSuggesion].status === ETaskStatus.CONFIRMED
                     ? "Approved"
                     : "Not Approved"}
                 </li>
@@ -554,7 +566,7 @@ export const SuggestionsMultipleTask = ({
 
           {!suggestions[activeSuggesion] ? (
             <>
-              {status === "active" ? (
+              {status === ETaskStatus.ACTIVE ? (
                 <Box
                   component="form"
                   className={st["form-vertical"]}
@@ -619,16 +631,16 @@ export const SuggestionsMultipleTask = ({
               ) : (
                 <>
                   {(data.body.suggestionDescription ||
-                    status === "expired") && (
+                    status === ETaskStatus.EXPIRED) && (
                     <p className="c-font-14-18 c-fw-700 c-font-color">
                       Answer:{" "}
-                      {status === "expired"
+                      {status === ETaskStatus.EXPIRED
                         ? "-"
                         : data.body.suggestionDescription}
                     </p>
                   )}
 
-                  {(data.body.email || status === "expired") && (
+                  {(data.body.email || status === ETaskStatus.EXPIRED) && (
                     <p className="c-font-14-18 c-fw-700 c-font-color">
                       Email: {status === "expired" ? "-" : data.body.email}
                     </p>
@@ -641,7 +653,7 @@ export const SuggestionsMultipleTask = ({
               {suggestions[activeSuggesion].description && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
                   Answer:{" "}
-                  {status === "expired"
+                  {status === ETaskStatus.EXPIRED
                     ? "-"
                     : suggestions[activeSuggesion].description}
                 </p>
@@ -650,7 +662,7 @@ export const SuggestionsMultipleTask = ({
               {suggestions[activeSuggesion].email && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
                   Email:{" "}
-                  {status === "expired"
+                  {status === ETaskStatus.EXPIRED
                     ? "-"
                     : suggestions[activeSuggesion].email}
                 </p>

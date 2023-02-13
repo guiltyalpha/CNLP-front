@@ -13,7 +13,10 @@ import {
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   ILoyaltyMultipleSuggestion,
+  ETaskStatus,
 } from "@models";
+
+import { ConnectAccount } from "../connect-account";
 
 import { Items } from "./items";
 
@@ -111,10 +114,10 @@ export const Tasks = ({
 
         if (!task.body.suggestions && !isExpired) {
           const taskItem = cloneDeep(task);
-          taskItem["multipleStatus"] = "active";
+          taskItem["multipleStatus"] = ETaskStatus.ACTIVE;
 
           if (task.startAt !== null || task.endAt !== null) {
-            localTasks.push({ ...taskItem, status: "active" });
+            localTasks.push({ ...taskItem, status: ETaskStatus.ACTIVE });
           }
         }
 
@@ -130,9 +133,9 @@ export const Tasks = ({
 
           if (isDone) {
             const taskItem = cloneDeep(task);
-            taskItem["multipleStatus"] = "done";
+            taskItem["multipleStatus"] = ETaskStatus.DONE;
 
-            localTasks.push({ ...taskItem, status: "done" });
+            localTasks.push({ ...taskItem, status: ETaskStatus.DONE });
           }
 
           const isOnReview = task.body.suggestions?.find(
@@ -144,10 +147,10 @@ export const Tasks = ({
             !isExpired
           ) {
             const taskItem = cloneDeep(task);
-            taskItem["multipleStatus"] = "active";
+            taskItem["multipleStatus"] = ETaskStatus.ACTIVE;
 
             if (task.startAt !== null || task.endAt !== null) {
-              localTasks.push({ ...taskItem, status: "active" });
+              localTasks.push({ ...taskItem, status: ETaskStatus.ACTIVE });
             }
           }
         }
@@ -206,11 +209,11 @@ export const Tasks = ({
     }
 
     if (activeFilter === ETaskType.ACTIVE) {
-      return localTasks.filter(task => task.status === "active");
+      return localTasks.filter(task => task.status === ETaskStatus.ACTIVE);
     }
 
     if (activeFilter === ETaskType.DONE) {
-      return localTasks.filter(task => task.status === "done");
+      return localTasks.filter(task => task.status === ETaskStatus.DONE);
     }
 
     return [];
@@ -219,6 +222,12 @@ export const Tasks = ({
   return (
     <Box component="section">
       <section>
+        {!accountInfo?.connected &&
+          projectData &&
+          projectData.projectName !== "AlphaGuilty" && (
+            <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+          )}
+
         {projectData && projectData.taskTypes.length > 1 && (
           <Box
             className={classnames(st["filter-wrapper"])}

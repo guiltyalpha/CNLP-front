@@ -1,19 +1,57 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
+import { LoggerService } from "@services";
 
 import { Icon, Button } from "@components";
+import { loyaltyService } from "@api";
 
 import st from "./get-reward.module.css";
 
 interface GetRewardProps {
   className?: string;
+  points: number;
+  taskId: number;
+  title?: string;
+  description?: string | null | undefined;
+  isDecor?: boolean;
+  buttonText: string | null | undefined;
+  cb: () => void;
 }
 
-export const GetReward: FC<GetRewardProps> = ({ className }) => {
+export const GetReward: FC<GetRewardProps> = ({
+  className,
+  points,
+  taskId,
+  title = "",
+  description = "",
+  isDecor = false,
+  buttonText,
+  cb,
+}) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+
+  const confirmFlow = async () => {
+    try {
+      setIsLoaded(false);
+      const { data: socialData } =
+        await loyaltyService.postLoyaltyTaskCompleted(taskId, {});
+
+      if (socialData.success.status) {
+        cb();
+      }
+    } catch (error: any) {
+      LoggerService.error("Error during response", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
+
   return (
     <>
+      {isDecor && <div className={st.wd} />}
+
       <Box className={classnames(st.soc)} mb={3}>
         <Icon className={st.icon} name="reward-decor" size="127" />
 
@@ -23,7 +61,7 @@ export const GetReward: FC<GetRewardProps> = ({ className }) => {
           </Box>
 
           <Box className="c-font-44-56 c-font-color-3" component="p">
-            20
+            {points}
           </Box>
 
           <Box className="c-font-13-17 c-font-color-3" component="p">
@@ -34,13 +72,29 @@ export const GetReward: FC<GetRewardProps> = ({ className }) => {
         <div className={st.decor} />
       </Box>
 
-      <Box className="c-font-20-24 c-font-color" component="p" mb={3}>
-        <Trans>Congrats!</Trans> 🎉{" "}
-        <Trans>
-          You've completed your first task and got points! Continue to get
-          reward!
-        </Trans>
-      </Box>
+      {title && (
+        <Box
+          className={classnames(st.cont, "c-font-20-24 c-fw-500 c-font-color")}
+          component="p"
+          mb={1}
+        >
+          {title}
+        </Box>
+      )}
+
+      {description && (
+        <Box
+          className={classnames(st.cont, "c-font-16-22 c-font-color")}
+          component="p"
+          mb={3}
+        >
+          <Trans>Congrats!</Trans> 🎉{" "}
+          <Trans>
+            You've completed your first task and got points! Continue to get
+            reward!
+          </Trans>
+        </Box>
+      )}
 
       <footer className={st.footer}>
         <Button
@@ -48,12 +102,11 @@ export const GetReward: FC<GetRewardProps> = ({ className }) => {
           style="colorfull"
           size="medium"
           type="button"
-          onClick={() => {
-            console.log("Continue");
-          }}
+          loading={!isLoaded}
+          onClick={confirmFlow}
         >
           <Box className="c-font-16-20 c-fw-500 c-font-color">
-            <Trans>Continue</Trans>
+            {buttonText ? buttonText : "Complete"}
           </Box>
         </Button>
       </footer>

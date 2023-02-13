@@ -10,3 +10,8 @@ export interface IFilterData {
   title: string;
   items: IFilterItem[];
 }
+
+export const enum EButtonLocation {
+  START = "start",
+  END = "end",
+}

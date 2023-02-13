@@ -64,6 +64,14 @@ class LoyaltyService {
 
     return Promise.reject({ message: "Invalid api address" });
   };
+
+  getOnbordingTasks = (): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.get("loyalty-tasks/onboarding");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
 }
 
 export const loyaltyService = new LoyaltyService();

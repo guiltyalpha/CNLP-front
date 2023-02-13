@@ -1,3 +1,30 @@
+.wrapper {
+  position: relative;
+}
+
+.wd {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: url("@assets/images/quest/onbording-reward.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+}
+
+.wd::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #101313;
+  opacity: 0.6;
+}
+
 .soc {
   position: relative;
   width: 50%;
@@ -6,6 +33,7 @@
   justify-content: center;
   align-items: center;
   color: #87f696;
+  z-index: 2;
 }
 
 .soc svg {
@@ -41,8 +69,13 @@
   width: 100%;
   display: flex;
   justify-content: center;
+  z-index: 2;
+}
+
+.cont {
+  z-index: 2;
 }
 
 .butt {
-  min-width: 208px;
+  min-width: 208px !important;
 }

@@ -17,7 +17,7 @@ import {
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
 import {
-  TStatus,
+  ETaskStatus,
   ILoyaltyTask,
   ILoyaltyTaskPoints,
   ITaskTrackingData,
@@ -79,9 +79,11 @@ export const QuestionTask = ({
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isExpired, setIsExpired] = useState<boolean>(
-    data.status === "expired",
+    data.status === ETaskStatus.EXPIRED,
   );
-  const [isDone, setIsDone] = useState<boolean>(data.status === "done");
+  const [isDone, setIsDone] = useState<boolean>(
+    data.status === ETaskStatus.DONE,
+  );
   const [isError, setIsError] = useState<boolean>(false);
 
   const tooltipStatus = useMemo(() => {
@@ -97,11 +99,11 @@ export const QuestionTask = ({
   }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
-    if (data.status === "done") {
+    if (data.status === ETaskStatus.DONE) {
       return false;
     }
 
-    if (data.status === "expired") {
+    if (data.status === ETaskStatus.EXPIRED) {
       return false;
     }
 
@@ -125,20 +127,22 @@ export const QuestionTask = ({
   }, [projectSoonStatus, projectExpiredStatus.status, data]);
 
   useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+    setIsDone(data.status === ETaskStatus.DONE);
+    setIsExpired(
+      data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
+    );
   }, [data]);
 
-  const status: TStatus = useMemo(() => {
+  const status: ETaskStatus = useMemo(() => {
     if (isDone) {
-      return "done";
+      return ETaskStatus.DONE;
     }
 
     if (isExpired) {
-      return "expired";
+      return ETaskStatus.EXPIRED;
     }
 
-    return "active";
+    return ETaskStatus.ACTIVE;
   }, [isDone, isExpired]);
 
   const sendForm = async (values: FormFields) => {
@@ -154,7 +158,7 @@ export const QuestionTask = ({
           (task: ILoyaltyTask) => task.id === data.id,
         );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-        item.status = "done";
+        item.status = ETaskStatus.DONE;
         item.body = {
           ...item.body,
           completedAt: fullfiledData.success.body.completedAt,
@@ -231,7 +235,7 @@ export const QuestionTask = ({
       (task: ILoyaltyTask) => task.id === data.id,
     );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "expired";
+    item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
 
@@ -249,7 +253,7 @@ export const QuestionTask = ({
       <section
         className={classnames(st.wrapper, st["wrapper-question"], {
           [st.blocked]: tooltipStatus !== "",
-          [st.done]: status !== "active",
+          [st.done]: status !== ETaskStatus.ACTIVE,
         })}
       >
         {isError && (
@@ -272,7 +276,7 @@ export const QuestionTask = ({
               </div>
 
               <div>
-                {status === "active" && (
+                {status === ETaskStatus.ACTIVE && (
                   <Box
                     component="p"
                     className={classnames(
@@ -288,13 +292,14 @@ export const QuestionTask = ({
                   </Box>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
                     ml={1}
                   >
-                    {status === "done" ? "DONE!" : "EXPIRED"}
+                    {status === ETaskStatus.DONE ? "DONE!" : "EXPIRED"}
                   </Box>
                 )}
               </div>
@@ -309,7 +314,7 @@ export const QuestionTask = ({
                     dateCompleted={data.body.completedAt}
                     dateStart={data.startAt}
                     dateEnd={data.endAt}
-                    done={status === "done"}
+                    done={status === ETaskStatus.DONE}
                     color="var(--text-color-2)"
                     colorfull={true}
                     expiredDate={true}
@@ -321,14 +326,15 @@ export const QuestionTask = ({
                 </div>
               )}
 
-              {(status === "done" || status === "expired") && (
+              {(status === ETaskStatus.DONE ||
+                status === ETaskStatus.EXPIRED) && (
                 <Box
                   className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                   mt={1}
                   component="p"
                 >
                   <Trans>Earned</Trans>{" "}
-                  {status === "done"
+                  {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
                   pnt
@@ -345,7 +351,7 @@ export const QuestionTask = ({
             <Markdown>{HelperService.parseMd(data.body.description)}</Markdown>
           )}
 
-          {status === "active" && (
+          {status === ETaskStatus.ACTIVE && (
             <Box
               component="form"
               className={st["form-vertical"]}
@@ -389,7 +395,7 @@ export const QuestionTask = ({
             </Box>
           )}
 
-          {(status === "done" || status === "expired") && (
+          {(status === ETaskStatus.DONE || status === ETaskStatus.EXPIRED) && (
             <p className="c-font-14-18 c-fw-700 c-font-color">
               <Trans>Answer:</Trans> {data.body.answer || "-"}
             </p>
