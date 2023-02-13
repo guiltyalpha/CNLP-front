@@ -20,17 +20,11 @@ export const Filter = ({
   isDisabled,
   setFiltersData,
 }: Props) => {
-  const handleFiltersDataChange = (filterItem: IFilterData) => {
-    const itemIndex = filtersData.findIndex(
-      filter => filter.id === filterItem.id,
-    );
-
-    filtersData.splice(itemIndex, 1, filterItem);
-
+  const handleFiltersDataChange = () => {
     setFiltersData([...filtersData]);
   };
 
-  const handleSingleClear = (item: IFilterItem) => {
+  const handleClearSingle = (item: IFilterItem) => {
     filtersData.forEach(filter => {
       const items: IFilterItem[] = [];
 
@@ -48,7 +42,7 @@ export const Filter = ({
     });
   };
 
-  const handleClear = () => {
+  const handleClearAll = () => {
     const clearedFilter: IFilterData[] = [];
 
     filtersData.forEach(filter => {
@@ -76,9 +70,12 @@ export const Filter = ({
     <section className={st.wrapper}>
       <div className={st["filter-wrapper-mobile"]}>
         <FilterWrapped
+          wrapperId="launcher-filter"
           filtersData={filtersData}
           isDisabled={isDisabled}
-          wrapperId="launcher-filter"
+          activeFilters={activeFilters}
+          handleClearAll={handleClearAll}
+          handleClearSingle={handleClearSingle}
           handleFiltersDataChange={handleFiltersDataChange}
         />
       </div>
@@ -115,7 +112,7 @@ export const Filter = ({
                       name="menu-close"
                       height="16"
                       width="16"
-                      onClick={() => handleSingleClear(filterItem)}
+                      onClick={() => handleClearSingle(filterItem)}
                     />
                   </Box>
                 </Button>
@@ -127,7 +124,7 @@ export const Filter = ({
             className={st["button-clear"]}
             style="ghost"
             size="small"
-            onClick={handleClear}
+            onClick={handleClearAll}
           >
             <Box className="c-font-14-18">
               <Trans>Clear all filter</Trans>

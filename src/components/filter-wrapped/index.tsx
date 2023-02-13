@@ -1,28 +1,39 @@
-import { useState, useMemo } from "react";
+import { FC, useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { IFilterData } from "@models";
-import { Scroll, Button, Icon, Portal } from "@components";
-
-import { FilterGroup } from "./filter-group";
+import { IFilterData, IFilterItem } from "@models";
+import {
+  Scroll,
+  Button,
+  Icon,
+  Portal,
+  ShowMoreSelect,
+  FilterSelectedItems,
+} from "@components";
 
 import st from "./filter-wrapped.module.css";
 
-type Props = {
+type FilterWrappedProps = {
   filtersData: IFilterData[];
   isDisabled?: boolean;
-  handleFiltersDataChange: any;
   wrapperId: string;
+  activeFilters: IFilterItem[];
+  handleClearAll: () => void;
+  handleClearSingle: (item: IFilterItem) => void;
+  handleFiltersDataChange: () => void;
 };
 
-export const FilterWrapped = ({
+export const FilterWrapped: FC<FilterWrappedProps> = ({
   filtersData,
-  isDisabled,
-  handleFiltersDataChange,
+  isDisabled = false,
   wrapperId,
-}: Props) => {
+  activeFilters,
+  handleClearAll,
+  handleClearSingle,
+  handleFiltersDataChange,
+}) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
   const showList = useMemo(() => {
@@ -33,6 +44,25 @@ export const FilterWrapped = ({
     return isOpened;
   }, [isOpened, isDisabled]);
 
+  const handleSelectFilter = (item: IFilterItem) => {
+    if (!filtersData) {
+      return;
+    }
+
+    try {
+      filtersData.forEach((filterData: IFilterData) => {
+        filterData.items.forEach((filterItem: IFilterItem) => {
+          if (filterItem.title === item.title) {
+            filterItem.status = !item.status;
+            throw filterItem;
+          }
+        });
+      });
+    } catch (filterItem) {
+      handleFiltersDataChange();
+    }
+  };
+
   return (
     <section className={st.wrapper}>
       <Button
@@ -42,20 +72,31 @@ export const FilterWrapped = ({
         disabled={isDisabled}
         onClick={() => setIsOpened(!isOpened)}
       >
-        <Box className="c-flex-items-center">
-          <Icon name="filter" size="18" />
+        <>
+          {activeFilters.length > 0 && (
+            <p
+              className={classnames(
+                st["active-filters"],
+                "c-font-12-16 c-font-color-11",
+              )}
+            >
+              {activeFilters.length}
+            </p>
+          )}
 
-          <Box className="c-font-16-20" ml={1}>
-            <Trans>Filter</Trans>
+          <Box className="c-flex-items-center">
+            <Icon name="filter" size="24" />
           </Box>
-        </Box>
+        </>
       </Button>
 
       {showList && (
         <Portal wrapperId={wrapperId}>
           <section className={st["menu-wrapper"]}>
             <header className={classnames(st.header, "c-font-color")}>
-              <p className="c-font-20-24 c-fw-500">Filter</p>
+              <p className="c-font-20-24 c-fw-500">
+                <Trans>Filtres</Trans>
+              </p>
 
               <button
                 className={st.close}
@@ -74,19 +115,27 @@ export const FilterWrapped = ({
             <section className={st["content-wrapper"]}>
               <Scroll>
                 <div className={st.content}>
+                  {activeFilters.length > 0 && !isDisabled && (
+                    <FilterSelectedItems
+                      items={activeFilters}
+                      handleClearAll={handleClearAll}
+                      handleClearSingle={handleClearSingle}
+                    />
+                  )}
+
                   {filtersData.map(filter => (
-                    <FilterGroup
+                    <ShowMoreSelect
                       key={filter.id}
-                      filterData={filter}
-                      handleFiltersDataChange={handleFiltersDataChange}
+                      title={filter.title}
+                      items={filter.items}
+                      handleSelect={handleSelectFilter}
                     />
                   ))}
-                  ;
                 </div>
               </Scroll>
             </section>
 
-            <footer className={st["footer"]}>
+            <footer className={st.footer}>
               <Button
                 className={st["footer-button"]}
                 style="primary"
@@ -102,7 +151,3 @@ export const FilterWrapped = ({
     </section>
   );
 };
-
-FilterWrapped.defaultProps = {
-  isDisabled: false,
-} as Partial<Props>;

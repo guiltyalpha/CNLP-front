@@ -178,7 +178,11 @@ const Quest = () => {
           <Trans>Join new AlphaQuest projects</Trans>
         </Box>
 
-        <Box className={"c-flex c-flex-items-center"} gap={1} mb={3}>
+        <Box
+          className={"c-flex c-flex-items-center"}
+          gap={1}
+          mb={{ xs: activeFilters.length > 0 ? 2 : 3 }}
+        >
           <Filter
             className={st.filter}
             activeFilters={activeFilters}

@@ -1,15 +1,12 @@
 import { FC } from "react";
-import { Box } from "@mui/material";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
 
 import { IFilterData, IFilterItem } from "@models";
 import {
-  Button,
-  Icon,
   FilterSelect,
   FilterWrapped,
   SearchInput,
+  FilterSelectedItems,
 } from "@components";
 
 import st from "./filter.module.css";
@@ -33,17 +30,11 @@ export const Filter: FC<FilterProps> = ({
   setFiltersData,
   onSearch,
 }) => {
-  const handleFiltersDataChange = (filterItem: IFilterData) => {
-    const itemIndex = filtersData.findIndex(
-      filter => filter.id === filterItem.id,
-    );
-
-    filtersData.splice(itemIndex, 1, filterItem);
-
+  const handleFiltersDataChange = () => {
     setFiltersData([...filtersData]);
   };
 
-  const handleSingleClear = (item: IFilterItem) => {
+  const handleClearSingle = (item: IFilterItem) => {
     filtersData.forEach(filter => {
       const items: IFilterItem[] = [];
 
@@ -61,7 +52,7 @@ export const Filter: FC<FilterProps> = ({
     });
   };
 
-  const handleClear = () => {
+  const handleClearAll = () => {
     const clearedFilter: IFilterData[] = [];
 
     filtersData.forEach(filter => {
@@ -89,9 +80,12 @@ export const Filter: FC<FilterProps> = ({
     <section className={classnames(st.wrapper, className)}>
       <div className={st["filter-wrapper-mobile"]}>
         <FilterWrapped
+          wrapperId="quest-filter"
           filtersData={filtersData}
           isDisabled={isDisabled}
-          wrapperId="launcher-filter"
+          activeFilters={activeFilters}
+          handleClearAll={handleClearAll}
+          handleClearSingle={handleClearSingle}
           handleFiltersDataChange={handleFiltersDataChange}
         />
       </div>
@@ -99,6 +93,7 @@ export const Filter: FC<FilterProps> = ({
       <div className={st["filter-wrapper-desctop"]}>
         {filtersData.map(filter => (
           <FilterSelect
+            className={st.selects}
             key={filter.id}
             filterData={filter}
             isDisabled={isDisabled}
@@ -112,45 +107,13 @@ export const Filter: FC<FilterProps> = ({
       </div>
 
       {activeFilters.length > 0 && !isDisabled && (
-        <footer className={st.footer}>
-          <ul className={st["footer-list"]}>
-            {activeFilters.map(filterItem => (
-              <li className={st["filter-item"]} key={filterItem.id}>
-                <Button className={st.button} style="secondary" size="medium">
-                  <Box className="c-flex-items-center">
-                    <p
-                      className={classnames(
-                        st["filter-item-text"],
-                        "c-font-14-18 c-font-color",
-                      )}
-                    >
-                      {filterItem.title}
-                    </p>
-
-                    <Icon
-                      className="c-font-color"
-                      name="menu-close"
-                      height="16"
-                      width="16"
-                      onClick={() => handleSingleClear(filterItem)}
-                    />
-                  </Box>
-                </Button>
-              </li>
-            ))}
-          </ul>
-
-          <Button
-            className={st["button-clear"]}
-            style="ghost"
-            size="small"
-            onClick={handleClear}
-          >
-            <Box className="c-font-14-18">
-              <Trans>Clear all filter</Trans>
-            </Box>
-          </Button>
-        </footer>
+        <div className={st.selects}>
+          <FilterSelectedItems
+            items={activeFilters}
+            handleClearAll={handleClearAll}
+            handleClearSingle={handleClearSingle}
+          />
+        </div>
       )}
     </section>
   );

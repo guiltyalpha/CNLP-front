@@ -2,6 +2,7 @@ export { RestrictionForCreationPopup } from "./restriction-for-creation-popup";
 export { RestrictionForWalletPopup } from "./restriction-for-wallet-popup";
 export { InviteReferralsPopup } from "./invite-referrals-popup";
 export { InviteReferralButton } from "./invite-referral-button";
+export { FilterSelectedItems } from "./filter-selected-items";
 export { ReferralPopupResult } from "./referral-popup-result";
 export { ReferralCodeStep } from "./auth/referral-code-step";
 export { LanguagesSelector } from "./languages-selector";
