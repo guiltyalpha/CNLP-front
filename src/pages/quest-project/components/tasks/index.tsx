@@ -16,6 +16,8 @@ import {
   ETaskStatus,
 } from "@models";
 
+import { ConnectAccount } from "../connect-account";
+
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
@@ -220,6 +222,12 @@ export const Tasks = ({
   return (
     <Box component="section">
       <section>
+        {!accountInfo?.connected &&
+          projectData &&
+          projectData.projectName !== "AlphaGuilty" && (
+            <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+          )}
+
         {projectData && projectData.taskTypes.length > 1 && (
           <Box
             className={classnames(st["filter-wrapper"])}

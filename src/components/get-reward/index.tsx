@@ -13,6 +13,10 @@ interface GetRewardProps {
   className?: string;
   points: number;
   taskId: number;
+  title?: string;
+  description?: string | null | undefined;
+  isDecor?: boolean;
+  buttonText: string | null | undefined;
   cb: () => void;
 }
 
@@ -20,6 +24,10 @@ export const GetReward: FC<GetRewardProps> = ({
   className,
   points,
   taskId,
+  title = "",
+  description = "",
+  isDecor = false,
+  buttonText,
   cb,
 }) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
@@ -42,6 +50,8 @@ export const GetReward: FC<GetRewardProps> = ({
 
   return (
     <>
+      {isDecor && <div className={st.wd} />}
+
       <Box className={classnames(st.soc)} mb={3}>
         <Icon className={st.icon} name="reward-decor" size="127" />
 
@@ -62,13 +72,29 @@ export const GetReward: FC<GetRewardProps> = ({
         <div className={st.decor} />
       </Box>
 
-      <Box className="c-font-20-24 c-font-color" component="p" mb={3}>
-        <Trans>Congrats!</Trans> 🎉{" "}
-        <Trans>
-          You've completed your first task and got points! Continue to get
-          reward!
-        </Trans>
-      </Box>
+      {title && (
+        <Box
+          className={classnames(st.cont, "c-font-20-24 c-fw-500 c-font-color")}
+          component="p"
+          mb={1}
+        >
+          {title}
+        </Box>
+      )}
+
+      {description && (
+        <Box
+          className={classnames(st.cont, "c-font-16-22 c-font-color")}
+          component="p"
+          mb={3}
+        >
+          <Trans>Congrats!</Trans> 🎉{" "}
+          <Trans>
+            You've completed your first task and got points! Continue to get
+            reward!
+          </Trans>
+        </Box>
+      )}
 
       <footer className={st.footer}>
         <Button
@@ -80,7 +106,7 @@ export const GetReward: FC<GetRewardProps> = ({
           onClick={confirmFlow}
         >
           <Box className="c-font-16-20 c-fw-500 c-font-color">
-            <Trans>Continue</Trans>
+            {buttonText ? buttonText : "Complete"}
           </Box>
         </Button>
       </footer>

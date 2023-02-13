@@ -19,7 +19,7 @@ export const enum ELoyaltyTasks {
   SEQUENCE = "sequence",
   WATCH_VIDEO = "watchVideo",
   SIGN_UP = "signUp",
-  REWARD_TOTAL = "rewardTotal",
+  COMPLETED_ONBOARDING = "completedOnboarding",
 }
 
 export const enum ELoyaltyTaskTitle {
@@ -94,6 +94,8 @@ export interface ILoyaltyTask {
     taskCompletedTweetId?: number;
     videoId?: string;
     isOnboardingTask?: boolean;
+    buttonText?: string;
+    projectLink?: string;
   };
   tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";

@@ -72,7 +72,7 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
 
   return (
     <div className={st.container}>
-      {data && data.points && (
+      {data && data.title && (
         <Box
           className={classnames(
             st.title,
@@ -81,9 +81,7 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
           component="p"
           mb={3}
         >
-          <Trans>Watch the video and learn about our</Trans> AlphaQuests.{" "}
-          <Trans>This will get you</Trans> {data.points}
-          <Trans>extra points</Trans>!
+          {data.title}
         </Box>
       )}
 
