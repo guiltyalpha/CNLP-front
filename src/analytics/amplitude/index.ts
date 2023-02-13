@@ -23,7 +23,8 @@ type EventTypes =
   | "Wallet Connect click - Init"
   | "Wallet Connect - done"
   | "Wallet Verify - done"
-  | "Email Subscription";
+  | "Email Subscription"
+  | "Page Visit";
 
 interface EventProps {
   eventType: EventTypes;
