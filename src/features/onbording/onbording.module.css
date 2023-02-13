@@ -58,3 +58,8 @@
 .anchor:hover {
   background: var(--button-primary-hover-background-color);
 }
+
+.anchor:focus-visible {
+  outline: 2px solid var(--button-primary-hover-background-color);
+  outline-offset: 2px;
+}
