@@ -259,9 +259,9 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                   description={completedOnboardingTask.body.description}
                   buttonText={completedOnboardingTask.body.buttonText}
                   cb={() => {
-                    if (completedOnboardingTask.body.projectLink) {
+                    if (completedOnboardingTask.body.linkTitle) {
                       navigate(
-                        `quest/${completedOnboardingTask.body.projectLink}`,
+                        `/quest/${completedOnboardingTask.body.linkTitle}`,
                       );
 
                       return;
