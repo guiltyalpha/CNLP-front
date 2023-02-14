@@ -35,6 +35,19 @@
     margin-right: 0;
     margin-left: 0;
   }
+
+  .sticky {
+    flex-direction: row;
+  }
+
+  .sticky-menu,
+  .scoreboard {
+    width: 50%;
+  }
+
+  .scoreboard {
+    margin-top: 62px;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -54,6 +67,7 @@
 
   .sticky {
     grid-area: sticky;
+    flex-direction: column;
   }
 
   .tasks {
@@ -62,6 +76,15 @@
 
   .footer {
     grid-area: footer;
+  }
+
+  .sticky-menu,
+  .scoreboard {
+    width: 100%;
+  }
+
+  .scoreboard {
+    margin-top: 0;
   }
 }
 

@@ -1,3 +1,4 @@
+import { FC } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import classnames from "classnames";
@@ -12,12 +13,17 @@ import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
 import st from "./scorebord.module.css";
 
-type Props = {
+type ScoreboardProps = {
+  className?: string;
   scores: IScore[];
   isScoresLoaded: boolean;
 };
 
-export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
+export const Scoreboard: FC<ScoreboardProps> = ({
+  className,
+  scores,
+  isScoresLoaded,
+}) => {
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
@@ -103,7 +109,7 @@ export const Scoreboard = ({ scores, isScoresLoaded }: Props) => {
   ];
 
   return (
-    <div style={{ position: "relative" }}>
+    <div className={className} style={{ position: "relative" }}>
       {!isScoresLoaded ? (
         <Box p={2}>
           <Loader />
