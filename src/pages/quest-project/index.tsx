@@ -215,13 +215,18 @@ const QuestProject = () => {
 
                 <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
                   <StickyMenu
+                    className={st["sticky-menu"]}
                     projectData={projectData}
                     localPoints={localPoints}
                     projectPrizePool={projectPrizePool}
                     userPrizePool={userPrizePool}
                   />
 
-                  <Scoreboard scores={scores} isScoresLoaded={isScoresLoaded} />
+                  <Scoreboard
+                    className={st.scoreboard}
+                    scores={scores}
+                    isScoresLoaded={isScoresLoaded}
+                  />
                 </Box>
 
                 <Box className={st.tasks}>

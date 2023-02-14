@@ -14,19 +14,21 @@ import { ClaimPopup } from "./components/claim-popup";
 
 import st from "./sticky-menu.module.css";
 
-type Props = {
+type StickyMenuProps = {
+  className?: string;
   projectData: ILoyaltyProject;
   localPoints: ILoyaltyTaskPoints;
   projectPrizePool: IPrize[];
   userPrizePool: IPrize[];
 };
 
-export const StickyMenu: FC<Props> = ({
+export const StickyMenu: FC<StickyMenuProps> = ({
+  className,
   projectData,
   localPoints,
   projectPrizePool,
   userPrizePool,
-}: Props) => {
+}) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
 
@@ -45,7 +47,7 @@ export const StickyMenu: FC<Props> = ({
   return (
     <>
       {projectData && (
-        <div className={st.wrapper}>
+        <div className={classnames(st.wrapper, className)}>
           <ClaimPopup
             isPopupOpened={isPopupOpened}
             setIsPopupOpened={setIsPopupOpened}
