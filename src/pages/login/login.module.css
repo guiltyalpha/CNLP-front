@@ -18,8 +18,10 @@
   text-decoration: none;
 }
 
-.link:focus-visible {
+.link:focus-visible,
+.link-u:focus-visible {
   outline: none;
+  color: #87f696;
   text-decoration: underline;
 }
 

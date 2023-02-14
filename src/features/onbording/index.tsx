@@ -5,16 +5,11 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { Icon, Button } from "@components";
-
 import { AppContext } from "@context";
-import { Modal, GetReward } from "@components";
+import { Icon, Button, Modal, GetReward, Auth, VideoQuest } from "@components";
 import { ILoyaltyTask, ELoyaltyTasks, ETaskStatus } from "@models";
 import { LoggerService } from "@services";
 import { loyaltyService } from "@api";
-
-import { SignUpTask } from "./components/sign-up";
-import { VideoQuest } from "./components/video-quest";
 
 import st from "./onbording.module.css";
 
@@ -25,7 +20,7 @@ interface OnbordingTaskProps {
 }
 
 const enum ETasks {
-  SIGNUP = "sign up",
+  SIGN_UP = "sign up",
   YOUTUBE = "youtube",
   REWARD_SIGN_UP = "reward sign up",
   COMPLETED_ONBOARDING = "completed onboarding task",
@@ -39,6 +34,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
 }) => {
   const navigate = useNavigate();
 
+  const [authType, setAuthType] = useState<"login" | "sign-up">("sign-up");
   const [signUpTask, setSignUpTask] = useState<ILoyaltyTask | null>(null);
   const [youtubeTask, setYoutubeTask] = useState<ILoyaltyTask | null>(null);
   const [completedOnboardingTask, setCompletedOnboardingTask] =
@@ -53,7 +49,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
 
   const currentTask = useMemo(() => {
     if (!accountInfo?.connected) {
-      return ETasks.SIGNUP;
+      return ETasks.SIGN_UP;
     }
 
     if (accountInfo?.connected && signUpTask?.status === ETaskStatus.ACTIVE) {
@@ -147,9 +143,10 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
               )}
               component="p"
             >
-              {currentTask === ETasks.REWARD_SIGN_UP && (
-                <Trans>Create Account</Trans>
-              )}
+              {currentTask === ETasks.SIGN_UP ||
+                (currentTask === ETasks.REWARD_SIGN_UP && (
+                  <Trans>Create Account</Trans>
+                ))}
 
               {currentTask === ETasks.YOUTUBE && <Trans>How it works?</Trans>}
 
@@ -159,7 +156,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
             </Box>
 
             <Button
-              className="c-font-color"
+              className={classnames(st.close, "c-font-color")}
               style="icon"
               type="button"
               onClick={() => setIsPopupOpened(false)}
@@ -172,7 +169,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
             <Box className={st.steps} mb={3}>
               <p
                 className={classnames(st.step, "c-font-12-12", {
-                  "c-font-color": currentTask === ETasks.SIGNUP,
+                  "c-font-color": currentTask === ETasks.SIGN_UP,
                   "c-font-color-3":
                     currentTask === ETasks.REWARD_SIGN_UP ||
                     currentTask === ETasks.YOUTUBE ||
@@ -184,7 +181,9 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
 
               <p
                 className={classnames(st.step, "c-font-12-12", {
-                  "c-font-color-2": currentTask === ETasks.REWARD_SIGN_UP,
+                  "c-font-color-2":
+                    currentTask === ETasks.REWARD_SIGN_UP ||
+                    currentTask === ETasks.SIGN_UP,
                   "c-font-color": currentTask === ETasks.YOUTUBE,
                   "c-font-color-3": currentTask === ETasks.COMPLETED_ONBOARDING,
                 })}
@@ -207,7 +206,65 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
               </p>
             </Box>
 
-            {currentTask === ETasks.SIGNUP && <SignUpTask data={signUpTask} />}
+            {currentTask === ETasks.SIGN_UP && (
+              <Auth
+                authHeader={
+                  <>
+                    <Box
+                      className="c-font-20-24 c-fw-500 c-font-color"
+                      component="h3"
+                      mb={{ xs: 1 }}
+                    >
+                      To get rewards
+                    </Box>
+
+                    <Box
+                      className="c-font-16-22 c-font-color"
+                      component="p"
+                      mb={{ xs: 3 }}
+                    >
+                      <Trans>
+                        Climb the quest scoreboard by earning points, complete
+                        tasks to get points, the higher place - the bigger
+                        reward. Create account to get your first points.
+                      </Trans>
+                    </Box>
+                  </>
+                }
+                twitterButtonText={
+                  authType === "sign-up" ? "Sign Up via Twitter" : "Twitter"
+                }
+                discordButtonText={
+                  authType === "sign-up" ? "Sign Up via Discord" : "Discord"
+                }
+                googleButtonText={
+                  authType === "sign-up" ? "Sign Up via Google" : "Google"
+                }
+                authFooter={
+                  <Box
+                    className="c-font-20-24 c-fw-500 c-font-color"
+                    component="p"
+                    mb={{ xs: 2, md: 3 }}
+                  >
+                    {authType === "sign-up"
+                      ? "Already have an account?"
+                      : "No account?"}{" "}
+                    <Button
+                      style="link"
+                      type="button"
+                      onClick={() =>
+                        setAuthType(
+                          authType === "sign-up" ? "login" : "sign-up",
+                        )
+                      }
+                      className={classnames(st.link, "c-font-color-3")}
+                    >
+                      {authType === "sign-up" ? "Login" : "Create one!"}
+                    </Button>
+                  </Box>
+                }
+              />
+            )}
 
             {currentTask === ETasks.REWARD_SIGN_UP &&
               signUpTask?.points &&

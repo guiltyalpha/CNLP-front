@@ -79,9 +79,22 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
             "c-font-20-24 c-fw-500 c-text-center c-font-color",
           )}
           component="p"
-          mb={3}
+          mb={{ xs: !data.description ? 3 : 1 }}
         >
           {data.title}
+        </Box>
+      )}
+
+      {data && data.description && (
+        <Box
+          className={classnames(
+            st.title,
+            "c-font-16-22 c-text-center c-font-color",
+          )}
+          component="p"
+          mb={3}
+        >
+          {data.description}
         </Box>
       )}
 

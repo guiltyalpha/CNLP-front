@@ -1,41 +1,39 @@
-import { FC, useEffect, useRef } from "react";
+import { FC, ReactNode, useEffect } from "react";
 import { useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useLocation } from "react-router-dom";
-import classnames from "classnames";
-import { Box } from "@mui/material";
-import { Trans } from "@lingui/macro";
 
-import {
-  AuthStep,
-  AuthCodeStep,
-  AuthConfirmStep,
-  LimitMessage,
-  ReferralCodeStep,
-  Button,
-} from "@components";
 import { AppContext } from "@context";
 import { accountService, authService } from "@api";
 import { amplitude } from "@analytics";
-import {
-  TSocialDataType,
-  TSocialAuthType,
-  EAuthSteps,
-  ILoyaltyTask,
-} from "@models";
+import { TSocialDataType, TSocialAuthType, EAuthSteps } from "@models";
 import { HelperService, LoggerService } from "@services";
 
-import st from "./sign-up-task.module.css";
+import { AuthStep } from "./components/auth-step";
+import { AuthCodeStep } from "./components/code-step";
+import { AuthConfirmStep } from "./components/confirm-step";
+import { ReferralCodeStep } from "./components/referral-code-step";
+import { LimitMessage } from "./components/limit-message";
 
-interface SignUpTasksProps {
-  data: ILoyaltyTask | null;
+interface AuthProps {
+  authHeader: ReactNode;
+  authFooter: ReactNode;
+  twitterButtonText?: string;
+  discordButtonText?: string;
+  googleButtonText?: string;
 }
 
-export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
+export const Auth: FC<AuthProps> = ({
+  authHeader,
+  authFooter,
+  twitterButtonText = "Twitter",
+  discordButtonText = "Discord",
+  googleButtonText = "Google",
+}) => {
   const location = useLocation();
 
   const [isReqError, setIsReqError] = useState<boolean>(false);
-  const [currentStep, setCurrentStep] = useState<EAuthSteps>(EAuthSteps.SIGNUP);
+  const [currentStep, setCurrentStep] = useState<EAuthSteps>(EAuthSteps.LOGING);
   const [currentDate, setCurrentDate] = useState<number | null>(null);
   const [userPhoneNumber, setUserPhoneNumber] = useState<number | null>(null);
   const [twoFaToken, setTwoFaToken] = useState<string | null>(null);
@@ -48,6 +46,14 @@ export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
+  );
+  const localReferralCode = useContextSelector(
+    AppContext,
+    state => state.localReferralCode,
+  );
+  const setIsReferralCodeLoading = useContextSelector(
+    AppContext,
+    state => state.setIsReferralCodeLoading,
   );
   const setIsRestrictionForCreationPopupOpen = useContextSelector(
     AppContext,
@@ -96,7 +102,11 @@ export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
       });
     }
 
-    if (!setAccountInfo || !setIsSocialAuthLoaded) {
+    if (
+      !setAccountInfo ||
+      !setIsSocialAuthLoaded ||
+      !setIsReferralCodeLoading
+    ) {
       return;
     }
 
@@ -150,7 +160,14 @@ export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
         return;
       }
 
-      if (res.flow === "create") {
+      if (res.flow === "create" && localReferralCode) {
+        setIsReferralCodeLoading(true);
+        setCurrentStep(EAuthSteps.REFERRALCODE);
+
+        return;
+      }
+
+      if (res.flow === "create" && !localReferralCode) {
         setCurrentStep(EAuthSteps.REFERRALCODE);
       }
     } catch (error: any) {
@@ -203,64 +220,12 @@ export const SignUpTask: FC<SignUpTasksProps> = ({ data }) => {
       {(currentStep === EAuthSteps.LOGING ||
         currentStep === EAuthSteps.SIGNUP) && (
         <AuthStep
-          header={
-            <>
-              <Box
-                className="c-font-20-24 c-fw-500 c-font-color"
-                component="h3"
-                mb={{ xs: 1 }}
-              >
-                <Trans>To get rewards</Trans>
-              </Box>
-
-              <Box
-                className="c-font-16-22 c-font-color"
-                component="p"
-                mb={{ xs: 3 }}
-              >
-                <Trans>
-                  Climb the quest scoreboard by earning points, complete tasks
-                  to get points, the higher place - the bigger reward. Create
-                  account to get your first points.
-                </Trans>
-              </Box>
-            </>
-          }
-          twitterButtonText="Twitter"
-          discordButtonText="Discord"
-          googleButtonText="Google"
+          header={authHeader}
+          twitterButtonText={twitterButtonText}
+          discordButtonText={discordButtonText}
+          googleButtonText={googleButtonText}
+          footer={authFooter}
           handleAuth={handleAuth}
-          footer={
-            <Box className="c-font-20-24 c-fw-500 c-font-color" component="p">
-              {currentStep === EAuthSteps.LOGING && (
-                <>
-                  <Trans>No account?</Trans>{" "}
-                  <Button
-                    style="link"
-                    type="button"
-                    onClick={() => setCurrentStep(EAuthSteps.SIGNUP)}
-                    className={classnames(st.link, "c-font-color-3")}
-                  >
-                    <Trans>Create one!</Trans>
-                  </Button>
-                </>
-              )}
-
-              {currentStep === EAuthSteps.SIGNUP && (
-                <>
-                  <Trans>Already have an account?</Trans>{" "}
-                  <Button
-                    style="link"
-                    type="button"
-                    onClick={() => setCurrentStep(EAuthSteps.LOGING)}
-                    className={classnames(st.link, "c-font-color-3")}
-                  >
-                    <Trans>Login</Trans>
-                  </Button>
-                </>
-              )}
-            </Box>
-          }
         />
       )}
 

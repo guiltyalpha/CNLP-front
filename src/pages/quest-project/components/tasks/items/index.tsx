@@ -19,8 +19,14 @@ import {
   ReferalTaskLink,
   PartnerTask,
   SequenceTask,
+  SignUpTask,
 } from "@components";
-import { ILoyaltyTask, ILoyaltyTaskPoints, ITaskTrackingData } from "@models";
+import {
+  ILoyaltyTask,
+  ILoyaltyTaskPoints,
+  ITaskTrackingData,
+  ELoyaltyTasks,
+} from "@models";
 import { amplitude } from "@analytics";
 
 import st from "./items.module.css";
@@ -93,7 +99,28 @@ export const Items = ({
     <section className={st.tasks}>
       {tasks.length > 0 &&
         tasks.map((task: ILoyaltyTask) => {
-          if (task.type === "partner") {
+          if (task.type === ELoyaltyTasks.SIGN_UP) {
+            return (
+              <SignUpTask
+                key={task.id}
+                data={task}
+                projectSoonStatus={projectSoonStatus}
+                projectExpiredStatus={projectExpiredStatus}
+                localTasksData={localTasksData}
+                localPoints={localPoints}
+                setLocalTasksData={setLocalTasksData}
+                setLocalPoints={setLocalPoints}
+                getScores={getScores}
+                trackIsDone={trackIsDone}
+              />
+            );
+          }
+
+          // if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
+          //   return <p>WatchVideo</p>;
+          // }
+
+          if (task.type === ELoyaltyTasks.PARTNER) {
             return (
               <PartnerTask
                 key={task.id}
@@ -110,7 +137,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "fulfilled") {
+          if (task.type === ELoyaltyTasks.FULFILLED) {
             return (
               <QuestionTask
                 key={task.id}
@@ -127,7 +154,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "suggestion") {
+          if (task.type === ELoyaltyTasks.SUGGESTION) {
             return (
               <SuggestionsTask
                 key={task.id}
@@ -144,7 +171,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "referralLink") {
+          if (task.type === ELoyaltyTasks.REFERRAL_LINK) {
             return (
               <ReferalTask
                 key={task.id}
@@ -159,7 +186,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "visitLink") {
+          if (task.type === ELoyaltyTasks.VISIT_LINK) {
             return (
               <ReferalTaskLink
                 key={task.id}
@@ -176,7 +203,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "followTwitter") {
+          if (task.type === ELoyaltyTasks.FOLLOW_TWITTER) {
             return (
               <SocialTaskTwitterFollow
                 key={task.id}
@@ -193,7 +220,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "mentionTwitter") {
+          if (task.type === ELoyaltyTasks.MENTION_TWITTER) {
             if (task.body.additionalProgram) {
               return (
                 <SocialTaskQuoteTwitterMention
@@ -226,7 +253,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "reTweetTwitter") {
+          if (task.type === ELoyaltyTasks.RE_TWEET_TWITTER) {
             return (
               <SocialTaskTwitterRetweet
                 key={task.id}
@@ -243,7 +270,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "checkSpaceTwitter") {
+          if (task.type === ELoyaltyTasks.CHECK_SPACE_TWITTER) {
             return (
               <SocialTaskTwitterVisitLink
                 key={task.id}
@@ -260,7 +287,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "reTweetQuoteTwitter") {
+          if (task.type === ELoyaltyTasks.RE_TWEET_QUOTE_TWITTER) {
             if (task.body.additionalProgram) {
               return (
                 <SocialTaskTwitterQuoteRetweet
@@ -293,7 +320,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "joinDiscord") {
+          if (task.type === ELoyaltyTasks.JOIN_DISCORD) {
             return (
               <SocialTaskDiscordJoin
                 key={task.id}
@@ -310,7 +337,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "roleDiscord") {
+          if (task.type === ELoyaltyTasks.ROLE_DISCORD) {
             return (
               <SocialTaskDiscordRole
                 key={task.id}
@@ -327,7 +354,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "email") {
+          if (task.type === ELoyaltyTasks.EMAIL) {
             return (
               <SuggestionsMinTask
                 key={task.id}
@@ -344,7 +371,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "multipleSuggestion") {
+          if (task.type === ELoyaltyTasks.MULTIPLE_SUGGESTION) {
             return (
               <SuggestionsMultipleTask
                 key={`${task.id}-${task.multipleStatus}`}
@@ -360,7 +387,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "medium") {
+          if (task.type === ELoyaltyTasks.MEDIUM) {
             return (
               <SocialTaskMediumVisitLink
                 key={task.id}
@@ -377,7 +404,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "joinTelegram") {
+          if (task.type === ELoyaltyTasks.JOIN_TELEGRAM) {
             return (
               <SocialTaskTelegramJoin
                 key={task.id}
@@ -394,7 +421,7 @@ export const Items = ({
             );
           }
 
-          if (task.type === "sequence") {
+          if (task.type === ELoyaltyTasks.SEQUENCE) {
             return (
               <SequenceTask
                 key={task.id}

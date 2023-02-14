@@ -17,7 +17,9 @@ interface GetRewardProps {
   description?: string | null | undefined;
   isDecor?: boolean;
   buttonText: string | null | undefined;
-  cb: () => void;
+  outLoaded?: boolean;
+  cb?: () => void;
+  completeFunction?: () => void;
 }
 
 export const GetReward: FC<GetRewardProps> = ({
@@ -28,7 +30,9 @@ export const GetReward: FC<GetRewardProps> = ({
   description = "",
   isDecor = false,
   buttonText,
+  outLoaded,
   cb,
+  completeFunction,
 }) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
@@ -38,7 +42,7 @@ export const GetReward: FC<GetRewardProps> = ({
       const { data: socialData } =
         await loyaltyService.postLoyaltyTaskCompleted(taskId, {});
 
-      if (socialData.success.status) {
+      if (socialData.success.status && cb) {
         cb();
       }
     } catch (error: any) {
@@ -52,7 +56,7 @@ export const GetReward: FC<GetRewardProps> = ({
     <>
       {isDecor && <div className={st.wd} />}
 
-      <Box className={classnames(st.soc)} mb={3}>
+      <Box className={classnames(st.soc, className)} mb={3}>
         <Icon className={st.icon} name="reward-decor" size="127" />
 
         <div>
@@ -102,8 +106,16 @@ export const GetReward: FC<GetRewardProps> = ({
           style="colorfull"
           size="medium"
           type="button"
-          loading={!isLoaded}
-          onClick={confirmFlow}
+          loading={!isLoaded || !outLoaded}
+          onClick={() => {
+            if (!completeFunction) {
+              confirmFlow();
+
+              return;
+            }
+
+            completeFunction();
+          }}
         >
           <Box className="c-font-16-20 c-fw-500 c-font-color">
             {buttonText ? buttonText : "Complete"}
