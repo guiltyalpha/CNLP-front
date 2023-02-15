@@ -6,7 +6,7 @@ import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { ITableColumn, IScore } from "@models";
-import { Table, Icon, Loader } from "@components";
+import { Table, Icon, Loader, ShowMore } from "@components";
 import { AppContext } from "@context";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
@@ -117,17 +117,34 @@ export const Scoreboard: FC<ScoreboardProps> = ({
       ) : (
         <>
           {scores.length > 0 ? (
-            <section className={st.table}>
-              <Table
-                mobile={0}
-                columns={columns}
-                items={scores}
-                loaded={true}
-                type="secondary"
-                emptyTitle="You haven't participated in any projects"
-                maxHeight={400}
-                stickyFirstPlace={true}
-              />
+            <section>
+              <div className={st.mobile}>
+                <ShowMore>
+                  <Table
+                    mobile={0}
+                    columns={columns}
+                    items={scores}
+                    loaded={true}
+                    type="secondary"
+                    emptyTitle="You haven't participated in any projects"
+                    maxHeight={400}
+                    stickyFirstPlace={true}
+                  />
+                </ShowMore>
+              </div>
+
+              <div className={st.desctop}>
+                <Table
+                  mobile={0}
+                  columns={columns}
+                  items={scores}
+                  loaded={true}
+                  type="secondary"
+                  emptyTitle="You haven't participated in any projects"
+                  maxHeight={400}
+                  stickyFirstPlace={true}
+                />
+              </div>
             </section>
           ) : (
             <section className={st["table-decor"]}>
