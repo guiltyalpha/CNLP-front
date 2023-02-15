@@ -92,11 +92,7 @@ export const GetReward: FC<GetRewardProps> = ({
           component="p"
           mb={3}
         >
-          <Trans>Congrats!</Trans> 🎉{" "}
-          <Trans>
-            You've completed your first task and got points! Continue to get
-            reward!
-          </Trans>
+          {description}
         </Box>
       )}
 
