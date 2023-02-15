@@ -259,25 +259,24 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
               <Auth
                 authHeader={
                   <>
-                    <Box
-                      className="c-font-20-24 c-fw-500 c-font-color"
-                      component="h3"
-                      mb={{ xs: 1 }}
-                    >
-                      <Trans>To get rewards</Trans>
-                    </Box>
+                    {signUpTask?.body.onboardingTitle && (
+                      <Box
+                        className="c-font-20-24 c-fw-500 c-font-color"
+                        component="h3"
+                      >
+                        {signUpTask.body.onboardingTitle}
+                      </Box>
+                    )}
 
-                    <Box
-                      className="c-font-16-22 c-font-color"
-                      component="p"
-                      mb={{ xs: 3 }}
-                    >
-                      <Trans>
-                        Climb the quest scoreboard by earning points, complete
-                        tasks to get points, the higher place - the bigger
-                        reward. Create account to get your first points.
-                      </Trans>
-                    </Box>
+                    {signUpTask?.body.onboardingDescription && (
+                      <Box
+                        className="c-font-16-22 c-font-color"
+                        component="p"
+                        mb={{ xs: 3 }}
+                      >
+                        {signUpTask.body.onboardingDescription}
+                      </Box>
+                    )}
                   </>
                 }
                 twitterButtonText={
