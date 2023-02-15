@@ -13,6 +13,19 @@ import { loyaltyService } from "@api";
 
 import st from "./onbording.module.css";
 
+// {
+//   "title": "Task title",
+//   "points": 50,
+//   "startAt": null,
+//   "endAt": null,
+//   "type": "watchVideo",
+//   "description": "Task description",
+//   "onboardingTitle": "Onbording title",
+//   "onboardingDescription": "Onbording description",
+//   "videoId": "ATJKnd_mHrw",
+//   "isOnboardingTask":	true
+// }
+
 interface OnbordingTaskProps {
   isPopupOpened: boolean;
   anchorId: string;
@@ -37,6 +50,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
   const [authType, setAuthType] = useState<"login" | "sign-up">("sign-up");
   const [signUpTask, setSignUpTask] = useState<ILoyaltyTask | null>(null);
   const [youtubeTask, setYoutubeTask] = useState<ILoyaltyTask | null>(null);
+  const [currentTask, setCurrentTask] = useState<ETasks | null>(null);
   const [completedOnboardingTask, setCompletedOnboardingTask] =
     useState<ILoyaltyTask | null>(null);
 
@@ -46,42 +60,6 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
     AppContext,
     state => state.accountInfo,
   );
-
-  const currentTask = useMemo(() => {
-    if (!accountInfo?.connected) {
-      return ETasks.SIGN_UP;
-    }
-
-    if (accountInfo?.connected && signUpTask?.status === ETaskStatus.ACTIVE) {
-      return ETasks.REWARD_SIGN_UP;
-    }
-
-    if (
-      accountInfo?.connected &&
-      signUpTask?.status === ETaskStatus.DONE &&
-      youtubeTask?.status === ETaskStatus.ACTIVE
-    ) {
-      return ETasks.YOUTUBE;
-    }
-
-    if (
-      accountInfo?.connected &&
-      signUpTask?.status === ETaskStatus.DONE &&
-      youtubeTask?.status === ETaskStatus.DONE &&
-      completedOnboardingTask?.status === ETaskStatus.ACTIVE
-    ) {
-      return ETasks.COMPLETED_ONBOARDING;
-    }
-
-    if (
-      accountInfo?.connected &&
-      signUpTask?.status === ETaskStatus.DONE &&
-      youtubeTask?.status === ETaskStatus.DONE &&
-      completedOnboardingTask?.status === ETaskStatus.DONE
-    ) {
-      return ETasks.DONE;
-    }
-  }, [signUpTask, youtubeTask, accountInfo]);
 
   const getTasksInfo = async () => {
     try {
@@ -108,8 +86,61 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
   };
 
   useEffect(() => {
+    if (!accountInfo?.connected) {
+      setCurrentTask(ETasks.SIGN_UP);
+
+      return;
+    }
+
+    if (
+      isLoaded &&
+      accountInfo?.connected &&
+      signUpTask?.status === ETaskStatus.ACTIVE
+    ) {
+      setCurrentTask(ETasks.REWARD_SIGN_UP);
+
+      return;
+    }
+
+    if (
+      isLoaded &&
+      accountInfo?.connected &&
+      signUpTask?.status === ETaskStatus.DONE &&
+      youtubeTask?.status === ETaskStatus.ACTIVE
+    ) {
+      setCurrentTask(ETasks.YOUTUBE);
+
+      return;
+    }
+
+    if (
+      isLoaded &&
+      accountInfo?.connected &&
+      signUpTask?.status === ETaskStatus.DONE &&
+      youtubeTask?.status === ETaskStatus.DONE &&
+      completedOnboardingTask?.status === ETaskStatus.ACTIVE
+    ) {
+      setCurrentTask(ETasks.COMPLETED_ONBOARDING);
+
+      return;
+    }
+
+    if (
+      isLoaded &&
+      accountInfo?.connected &&
+      signUpTask?.status === ETaskStatus.DONE &&
+      youtubeTask?.status === ETaskStatus.DONE &&
+      completedOnboardingTask?.status === ETaskStatus.DONE
+    ) {
+      setCurrentTask(ETasks.DONE);
+
+      return;
+    }
+  }, [accountInfo, signUpTask, youtubeTask, isLoaded]);
+
+  useEffect(() => {
     getTasksInfo();
-  }, []);
+  }, [accountInfo?.connected]);
 
   return (
     <>
@@ -136,24 +167,42 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
       >
         <div className={st.wrapper}>
           <div className={st.header}>
-            <Box
-              className={classnames(
-                st.title,
-                "c-font-24-26 c-fw-500 c-font-color",
-              )}
-              component="p"
-            >
-              {currentTask === ETasks.SIGN_UP ||
-                (currentTask === ETasks.REWARD_SIGN_UP && (
-                  <Trans>Create Account</Trans>
-                ))}
+            {(currentTask === ETasks.SIGN_UP ||
+              currentTask === ETasks.REWARD_SIGN_UP) && (
+              <Box
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
+                component="p"
+              >
+                <Trans>Create Account</Trans>
+              </Box>
+            )}
 
-              {currentTask === ETasks.YOUTUBE && <Trans>How it works?</Trans>}
+            {currentTask === ETasks.YOUTUBE && (
+              <Box
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
+                component="p"
+              >
+                <Trans>How it works?</Trans>
+              </Box>
+            )}
 
-              {currentTask === ETasks.COMPLETED_ONBOARDING && (
+            {currentTask === ETasks.COMPLETED_ONBOARDING && (
+              <Box
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
+                component="p"
+              >
                 <Trans>Let’s Start</Trans>
-              )}
-            </Box>
+              </Box>
+            )}
 
             <Button
               className={classnames(st.close, "c-font-color")}
@@ -176,7 +225,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                     currentTask === ETasks.COMPLETED_ONBOARDING,
                 })}
               >
-                Task 1
+                <Trans>Task 1</Trans>
               </p>
 
               <p
@@ -188,7 +237,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                   "c-font-color-3": currentTask === ETasks.COMPLETED_ONBOARDING,
                 })}
               >
-                - Task 2
+                - <Trans>Task 2</Trans>
               </p>
 
               <p
@@ -202,7 +251,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                   },
                 )}
               >
-                - Reward
+                - <Trans>Reward</Trans>
               </p>
             </Box>
 
@@ -215,7 +264,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                       component="h3"
                       mb={{ xs: 1 }}
                     >
-                      To get rewards
+                      <Trans>To get rewards</Trans>
                     </Box>
 
                     <Box
@@ -272,8 +321,10 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
                 <GetReward
                   points={signUpTask.points}
                   taskId={signUpTask?.id}
-                  title={signUpTask.title}
-                  description={signUpTask.body?.description}
+                  title={""}
+                  description={
+                    "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
+                  }
                   buttonText="Continue"
                   cb={() => {
                     setSignUpTask({
@@ -292,6 +343,8 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
               youtubeTask?.id && (
                 <VideoQuest
                   data={youtubeTask}
+                  title={youtubeTask.body.onboardingTitle}
+                  description={youtubeTask.body.onboardingDescription}
                   cb={() => {
                     setYoutubeTask({
                       ...youtubeTask,

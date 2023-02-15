@@ -30,7 +30,7 @@ export const GetReward: FC<GetRewardProps> = ({
   description = "",
   isDecor = false,
   buttonText,
-  outLoaded,
+  outLoaded = true,
   cb,
   completeFunction,
 }) => {
