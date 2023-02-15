@@ -57,6 +57,12 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
       textTransform: "uppercase",
       display: "none",
 
+      borderTop: "1px solid rgba(39, 42, 42, 1)",
+      borderRight: "1px solid rgba(39, 42, 42, 1)",
+      borderLeft: "1px solid rgba(39, 42, 42, 1)",
+      borderTopRightRadius: "12px",
+      borderTopLeftRadius: "12px",
+
       ".table-header-list": {
         margin: 0,
         padding: 0,
@@ -74,14 +80,6 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
 
       [`@media (min-width: ${mobile}px)`]: {
         display: "block",
-      },
-
-      "@media (min-width: 768px)": {
-        borderTop: "1px solid rgba(39, 42, 42, 1)",
-        borderRight: "1px solid rgba(39, 42, 42, 1)",
-        borderLeft: "1px solid rgba(39, 42, 42, 1)",
-        borderTopRightRadius: "12px",
-        borderTopLeftRadius: "12px",
       },
     },
     third: {
@@ -242,6 +240,13 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       lineHeight: "15px",
       fontWeight: 400,
 
+      borderRight: "1px solid var(--table-border-color)",
+      borderBottom: "1px solid var(--table-border-color)",
+      borderLeft: "1px solid var(--table-border-color)",
+      borderBottomRightRadius: "12px",
+      borderBottomLeftRadius: "12px",
+      overflow: "hidden",
+
       ".table-body-list": {
         margin: 0,
         padding: 0,
@@ -256,6 +261,10 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
 
         "&:hover": {
           backgroundColor: "var(--table-item-hover-color)",
+        },
+
+        "&:last-of-type": {
+          borderBottom: "none",
         },
       },
 
@@ -317,21 +326,6 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         ".table-body-item-content-list-item": {
           ".table-body-item-content-list-item-head": {
             display: "none",
-          },
-        },
-      },
-
-      "@media (min-width: 768px)": {
-        borderRight: "1px solid var(--table-border-color)",
-        borderBottom: "1px solid var(--table-border-color)",
-        borderLeft: "1px solid var(--table-border-color)",
-        borderBottomRightRadius: "12px",
-        borderBottomLeftRadius: "12px",
-        overflow: "hidden",
-
-        ".table-body-item": {
-          "&:last-of-type": {
-            borderBottom: "none",
           },
         },
       },
