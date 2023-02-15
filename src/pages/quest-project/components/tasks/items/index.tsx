@@ -1,24 +1,25 @@
-import React from "react";
+import { FC, useState, useEffect } from "react";
 
 import {
-  QuestionTask,
   SocialTaskTwitterQuoteRetweet,
   SocialTaskQuoteTwitterMention,
   SocialTaskTwitterVisitLink,
-  SocialTaskTwitterFollow,
+  SocialTaskMediumVisitLink,
   SocialTaskTwitterMention,
   SocialTaskTwitterRetweet,
+  SocialTaskTwitterFollow,
+  SuggestionsMultipleTask,
+  SocialTaskTelegramJoin,
   SocialTaskDiscordJoin,
   SocialTaskDiscordRole,
-  SuggestionsTask,
   SuggestionsMinTask,
-  SuggestionsMultipleTask,
-  SocialTaskMediumVisitLink,
-  SocialTaskTelegramJoin,
-  ReferalTask,
   ReferalTaskLink,
-  PartnerTask,
+  SuggestionsTask,
+  WatchVideoTask,
   SequenceTask,
+  QuestionTask,
+  ReferalTask,
+  PartnerTask,
   SignUpTask,
 } from "@components";
 import {
@@ -34,7 +35,7 @@ import { useContextSelector } from "use-context-selector";
 import { AppContext } from "@context";
 import { useLocation } from "react-router-dom";
 
-type Props = {
+type ItemsProps = {
   tasks: ILoyaltyTask[];
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
@@ -45,7 +46,7 @@ type Props = {
   getScores: () => Promise<void>;
 };
 
-export const Items = ({
+export const Items: FC<ItemsProps> = ({
   tasks,
   projectSoonStatus,
   projectExpiredStatus,
@@ -54,7 +55,7 @@ export const Items = ({
   setLocalTasksData,
   setLocalPoints,
   getScores,
-}: Props) => {
+}) => {
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
@@ -70,6 +71,34 @@ export const Items = ({
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const location = useLocation();
+  const [regularTasks, setRegularTasks] = useState<ILoyaltyTask[]>([]);
+  const [onbordingTasks, setOnbordingTasks] = useState<ILoyaltyTask[]>([]);
+
+  useEffect(() => {
+    const regularTasks: ILoyaltyTask[] = [];
+    const onbordingTasks: ILoyaltyTask[] = [];
+
+    tasks.forEach((taskItem: ILoyaltyTask) => {
+      if (taskItem.body.isOnboardingTask) {
+        onbordingTasks.push(taskItem);
+
+        return;
+      }
+
+      if (!taskItem.body.isOnboardingTask) {
+        regularTasks.push(taskItem);
+      }
+    });
+
+    if (regularTasks.length > 0) {
+      setRegularTasks(regularTasks);
+    }
+
+    if (onbordingTasks.length > 0) {
+      const sortedArr = onbordingTasks.sort((a, b) => (a.id > b.id ? 1 : -1));
+      setOnbordingTasks(sortedArr);
+    }
+  }, [tasks]);
 
   const trackIsDone = ({
     taskName,
@@ -97,13 +126,13 @@ export const Items = ({
 
   return (
     <section className={st.tasks}>
-      {tasks.length > 0 &&
-        tasks.map((task: ILoyaltyTask) => {
-          if (task.type === ELoyaltyTasks.SIGN_UP) {
+      {onbordingTasks.length > 0 &&
+        onbordingTasks.map((taskItem: ILoyaltyTask) => {
+          if (taskItem.type === ELoyaltyTasks.SIGN_UP) {
             return (
               <SignUpTask
-                key={task.id}
-                data={task}
+                key={taskItem.id}
+                data={taskItem}
                 projectSoonStatus={projectSoonStatus}
                 projectExpiredStatus={projectExpiredStatus}
                 localTasksData={localTasksData}
@@ -116,10 +145,31 @@ export const Items = ({
             );
           }
 
-          // if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
-          //   return <p>WatchVideo</p>;
-          // }
+          if (taskItem.type === ELoyaltyTasks.WATCH_VIDEO) {
+            const additionalTask = onbordingTasks.find(
+              task => task.type === ELoyaltyTasks.COMPLETED_ONBOARDING,
+            );
 
+            return (
+              <WatchVideoTask
+                key={taskItem.id}
+                data={taskItem}
+                additionalTaskData={additionalTask}
+                projectSoonStatus={projectSoonStatus}
+                projectExpiredStatus={projectExpiredStatus}
+                localTasksData={localTasksData}
+                localPoints={localPoints}
+                setLocalTasksData={setLocalTasksData}
+                setLocalPoints={setLocalPoints}
+                getScores={getScores}
+                trackIsDone={trackIsDone}
+              />
+            );
+          }
+        })}
+
+      {regularTasks.length > 0 &&
+        regularTasks.map((task: ILoyaltyTask) => {
           if (task.type === ELoyaltyTasks.PARTNER) {
             return (
               <PartnerTask

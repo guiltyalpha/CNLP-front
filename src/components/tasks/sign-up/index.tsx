@@ -20,7 +20,7 @@ import { Popup } from "./components/popup";
 import st from "../tasks.module.css";
 
 type SignUpTaskProps = {
-  data: any;
+  data: ILoyaltyTask;
   type?: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
   localPoints: ILoyaltyTaskPoints;
@@ -72,7 +72,6 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
   const [isDone, setIsDone] = useState<boolean>(false);
   const [isError, setIsError] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>("");
-  const [activeStatus, setActiveStatus] = useState<number>(1);
 
   const tooltipStatus = useMemo(() => {
     if (projectSoonStatus) {
@@ -83,29 +82,14 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
   }, [projectSoonStatus]);
 
   useEffect(() => {
+    if (accountInfo?.connected && data.status === ETaskStatus.ACTIVE) {
+      confirmFlow();
+    }
+
     setIsDone(data.status === ETaskStatus.DONE);
     setIsExpired(
       data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
     );
-
-    if (!accountInfo?.connected && data.status !== ETaskStatus.DONE) {
-      setActiveStatus(1);
-
-      return;
-    }
-
-    if (accountInfo?.connected && data.status !== ETaskStatus.DONE) {
-      setActiveStatus(2);
-
-      return;
-    }
-
-    if (
-      data.status === ETaskStatus.DONE ||
-      data.status === ETaskStatus.EXPIRED
-    ) {
-      setActiveStatus(3);
-    }
   }, [accountInfo, data]);
 
   const status: ETaskStatus = useMemo(() => {
@@ -119,39 +103,6 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
 
     return ETaskStatus.ACTIVE;
   }, [isDone, isExpired]);
-
-  const progress = useMemo(() => {
-    const steps = [
-      {
-        id: 1,
-        name: "Start",
-        title: "Start -",
-        status:
-          activeStatus === 1
-            ? ETaskStatus.ACTIVE
-            : activeStatus > 1
-            ? ETaskStatus.DONE
-            : "",
-      },
-      {
-        id: 2,
-        name: "Complete",
-        title: "Complete",
-        status:
-          activeStatus === 2
-            ? ETaskStatus.ACTIVE
-            : activeStatus > 2
-            ? ETaskStatus.DONE
-            : "",
-      },
-    ];
-
-    return steps;
-  }, [activeStatus]);
-
-  const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || ETaskStatus.DONE;
-  }, [activeStatus]);
 
   const showTimer = useMemo(() => {
     if (data.status === ETaskStatus.DONE) {
@@ -196,6 +147,7 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
   const confirmFlow = async () => {
     try {
       setIsLoaded(false);
+
       const { data: socialData } =
         await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
@@ -218,7 +170,6 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
           earned: localPoints.earned + item.points,
         });
 
-        setActiveStatus(4);
         setIsDone(true);
         getScores();
 
@@ -232,12 +183,9 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
       }
 
       setIsError(true);
-      setErrorMessage(
-        "You have completed not enough tasks in the partner’s project",
-      );
-      setActiveStatus(1);
+      setErrorMessage("Sign-up task not completed");
     } catch (error: any) {
-      LoggerService.error("Error during referral task response", error);
+      LoggerService.error("Error during sign-up task response", error);
     } finally {
       setIsLoaded(true);
       setIsPopupOpened(false);
@@ -247,10 +195,7 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
   const handleClick = () => {
     setIsError(false);
     setErrorMessage("");
-
-    if (buttonName === "Start" || buttonName === "Complete") {
-      setIsPopupOpened(true);
-    }
+    setIsPopupOpened(true);
   };
 
   const handleTaskExpired = () => {
@@ -269,7 +214,6 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
     });
 
     setIsExpired(true);
-    setActiveStatus(4);
   };
 
   return (
@@ -366,33 +310,9 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
           </Box>
 
           <section className={st.content}>
-            <Box component="ul" className={st.steps} mb={{ xs: 0.5, md: 0 }}>
-              {progress.map(step => (
-                <li
-                  className={classnames(
-                    st.step,
-                    { [st["step-active"]]: step.status === ETaskStatus.ACTIVE },
-                    "c-font-10-13",
-                  )}
-                  style={{
-                    color:
-                      step.status === ETaskStatus.DONE
-                        ? "var(--tasks-partner-text-color)"
-                        : "",
-                  }}
-                  key={step.id}
-                >
-                  {step.title}
-                </li>
-              ))}
-            </Box>
-
             <Popup
               isPopupOpened={isPopupOpened}
-              signUpTask={data}
-              isLoaded={isLoaded}
               setIsPopupOpened={setIsPopupOpened}
-              confirmFlow={confirmFlow}
             />
 
             <div className={st["social-content"]}>
@@ -420,7 +340,7 @@ export const SignUpTask: FC<SignUpTaskProps> = ({
                   disabled={isDisabled}
                   onClick={handleClick}
                 >
-                  {buttonName}
+                  <Trans>Sign Up or Login</Trans>
                 </Button>
               )}
             </div>

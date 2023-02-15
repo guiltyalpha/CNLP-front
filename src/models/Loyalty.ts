@@ -96,6 +96,8 @@ export interface ILoyaltyTask {
     isOnboardingTask?: boolean;
     buttonText?: string;
     linkTitle?: string;
+    onboardingTitle?: string;
+    onboardingDescription?: string;
   };
   tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";

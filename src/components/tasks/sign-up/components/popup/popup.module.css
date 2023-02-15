@@ -12,6 +12,7 @@
 .header {
   position: relative;
   padding: 16px 38px;
+  min-height: 59px;
   display: flex;
   align-items: center;
   border-bottom: 1px solid rgb(255 255 255 / 10%);

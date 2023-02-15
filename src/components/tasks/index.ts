@@ -16,4 +16,5 @@ export { QuestionTask } from "./question-task";
 export { ReferalTask } from "./referal-task";
 export { PartnerTask } from "./partner-task";
 export { SequenceTask } from "./sequence-task";
+export { WatchVideoTask } from "./watch-video";
 export { SignUpTask } from "./sign-up";

@@ -13,7 +13,11 @@ import st from "./video-quest.module.css";
 
 interface VideoQuestProps {
   data: ILoyaltyTask | null;
-  cb: () => void;
+  title?: string;
+  description?: string;
+  outLoaded?: boolean;
+  cb?: () => void;
+  completeFunction?: () => void;
 }
 
 const options = {
@@ -26,7 +30,14 @@ const options = {
   },
 };
 
-export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
+export const VideoQuest: FC<VideoQuestProps> = ({
+  data,
+  title = "",
+  description = "",
+  outLoaded = true,
+  cb,
+  completeFunction,
+}) => {
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
 
@@ -60,7 +71,7 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
       const { data: socialData } =
         await loyaltyService.postLoyaltyTaskCompleted(data.id, {});
 
-      if (socialData.success.status) {
+      if (socialData.success.status && cb) {
         cb();
       }
     } catch (error: any) {
@@ -72,20 +83,20 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
 
   return (
     <div className={st.container}>
-      {data && data.title && (
+      {title && (
         <Box
           className={classnames(
             st.title,
             "c-font-20-24 c-fw-500 c-text-center c-font-color",
           )}
           component="p"
-          mb={{ xs: !data.description ? 3 : 1 }}
+          mb={{ xs: !description ? 3 : 1 }}
         >
-          {data.title}
+          {title}
         </Box>
       )}
 
-      {data && data.description && (
+      {description && (
         <Box
           className={classnames(
             st.title,
@@ -94,7 +105,7 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
           component="p"
           mb={3}
         >
-          {data.description}
+          {description}
         </Box>
       )}
 
@@ -115,9 +126,17 @@ export const VideoQuest: FC<VideoQuestProps> = ({ data, cb }) => {
               style="colorfull"
               size="medium"
               type="button"
-              loading={!isLoaded}
+              loading={!isLoaded || !outLoaded}
               disabled={disabled}
-              onClick={confirmFlow}
+              onClick={() => {
+                if (!completeFunction) {
+                  confirmFlow();
+
+                  return;
+                }
+
+                completeFunction();
+              }}
             >
               <Box className="c-font-16-20 c-fw-500">
                 <Trans>Complete</Trans>
