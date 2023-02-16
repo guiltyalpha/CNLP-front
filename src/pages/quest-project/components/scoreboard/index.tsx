@@ -6,7 +6,7 @@ import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
-import { ITableColumn, IScore, IUserInfo } from "@models";
+import { ITableColumn, IScore } from "@models";
 import { Table, Icon, Loader } from "@components";
 import { AppContext } from "@context";
 import { loyaltyService } from "@api";
