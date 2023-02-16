@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useState } from "react";
+import { FC, useEffect, useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useNavigate } from "react-router-dom";
 import { Box } from "@mui/material";
@@ -133,6 +133,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
       completedOnboardingTask?.status === ETaskStatus.DONE
     ) {
       setCurrentTask(ETasks.DONE);
+      setIsPopupOpened(false);
 
       return;
     }
