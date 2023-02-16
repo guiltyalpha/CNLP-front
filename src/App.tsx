@@ -41,6 +41,7 @@ const NotFound = lazy(() => import("@pages/not-found"));
 const Launcher = lazy(() => import("@pages/launcher"));
 const Referral = lazy(() => import("@pages/referral"));
 const Account = lazy(() => import("@pages/account"));
+const CookiesPolicy = lazy(() => import("@pages/cookies-policy"));
 
 import {
   Icons,
@@ -512,6 +513,7 @@ export const App = () => {
                       element={<TermsAndCondition />}
                     />
                     <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                    <Route path="/cookies-policy" element={<CookiesPolicy />} />
                     <Route path="/alpha-launcher" element={<Launcher />} />
                     <Route path="/account" element={<Account />} />
                     <Route

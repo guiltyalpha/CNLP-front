@@ -26,7 +26,11 @@ const HeaderRoot = React.forwardRef(function HeaderRoot(
             <li
               className="table-header-item"
               key={ic}
-              style={{ width: column.width, justifyContent: column.align }}
+              style={{
+                width: column.width,
+                justifyContent: column.align,
+                alignItems: column.verticalAlign,
+              }}
             >
               {!column.hideHeader && column.header}
             </li>
@@ -133,6 +137,7 @@ const BodyRoot = React.forwardRef(function BodyRoot(
                             style={{
                               width: column.width,
                               justifyContent: column.align,
+                              alignItems: column.verticalAlign,
                             }}
                           >
                             <p className="table-body-item-content-list-item-head">
@@ -191,6 +196,7 @@ const BodyRoot = React.forwardRef(function BodyRoot(
                         style={{
                           width: column.width,
                           justifyContent: column.align,
+                          alignItems: column.verticalAlign,
                         }}
                       >
                         <p className="table-body-item-content-list-item-head">
