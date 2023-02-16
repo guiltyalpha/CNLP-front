@@ -4,7 +4,7 @@ import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
 import { ILoyaltyProject, ILoyaltyTaskPoints, IPrize } from "@models";
-import { Tooltip, Button, QuestLabelItem } from "@components";
+import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
 
@@ -20,6 +20,7 @@ type StickyMenuProps = {
   localPoints: ILoyaltyTaskPoints;
   projectPrizePool: IPrize[];
   userPrizePool: IPrize[];
+  isShowDetails: boolean;
 };
 
 export const StickyMenu: FC<StickyMenuProps> = ({
@@ -28,6 +29,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
   localPoints,
   projectPrizePool,
   userPrizePool,
+  isShowDetails,
 }) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
@@ -95,21 +97,29 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                 ))}
             </Box>
 
-            <Box mb={3}>
-              <Button
-                className={st.button}
-                style="task"
-                size="task"
-                type="button"
-                loading={!isLoaded}
-                disabled={true}
-                onClick={() => setIsPopupOpened(true)}
-              >
-                <Trans>Claim</Trans>
-              </Button>
+            <Button
+              className={st.button}
+              style="task"
+              size="task"
+              type="button"
+              loading={!isLoaded}
+              disabled={true}
+              onClick={() => setIsPopupOpened(true)}
+            >
+              <Trans>Claim</Trans>
+            </Button>
+
+            <Box mt={3} className={st.desctop}>
+              <PrizePool data={projectPrizePool} />
             </Box>
 
-            <PrizePool data={projectPrizePool} />
+            <Box className={st.mobile}>
+              <ShowMore isOpened={isShowDetails} hideBtn={true}>
+                <Box mt={3}>
+                  <PrizePool data={projectPrizePool} />
+                </Box>
+              </ShowMore>
+            </Box>
           </div>
         </div>
       )}

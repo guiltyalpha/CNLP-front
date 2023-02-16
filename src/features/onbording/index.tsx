@@ -156,7 +156,13 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
           loading={!isLoaded}
           onClick={() => setIsPopupOpened(true)}
         >
-          <Trans>Complete first task and get reward</Trans>
+          <p>
+            <Trans>Complete</Trans>{" "}
+            <span className={st["mobile-hide"]}>
+              <Trans>first</Trans>
+            </span>{" "}
+            <Trans>task and get reward</Trans>
+          </p>
         </Button>
       )}
 
