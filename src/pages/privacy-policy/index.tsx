@@ -58,7 +58,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>What information do we collect?</Trans>
+          1. <Trans>What information do we collect?</Trans>
         </Box>
 
         <Box
@@ -183,7 +183,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>How do we use the information received from you?</Trans>
+          2. <Trans>How do we use the information received from you?</Trans>
         </Box>
 
         <Box
@@ -295,7 +295,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>How do we share your information?</Trans>
+          3. <Trans>How do we share your information?</Trans>
         </Box>
 
         <Box
@@ -318,7 +318,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>Disclosure of information pursuant to law.</Trans>
+          4. <Trans>Disclosure of information pursuant to law.</Trans>
         </Box>
 
         <Box
@@ -340,7 +340,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>How long do we store information about you?</Trans>
+          5. <Trans>How long do we store information about you?</Trans>
         </Box>
 
         <Box
@@ -398,7 +398,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>Where is the information stored?</Trans>
+          6. <Trans>Where is the information stored?</Trans>
         </Box>
 
         <Box
@@ -419,7 +419,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>How to control your own data?</Trans>
+          7. <Trans>How to control your own data?</Trans>
         </Box>
 
         <Box
@@ -456,7 +456,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>How do we protect your information?</Trans>
+          8. <Trans>How do we protect your information?</Trans>
         </Box>
 
         <Box
@@ -487,7 +487,7 @@ const PrivacyPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          <Trans>Final provisions</Trans>
+          9. <Trans>Final provisions</Trans>
         </Box>
 
         <Box
@@ -525,12 +525,12 @@ const PrivacyPolicy = () => {
           </Trans>
           {" ("}
           <Link
-            href="https://alphaguilty.io/"
+            href="mailto:support@alphaguilty.io"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            alphaguilty.io
+            support@alphaguilty.io
           </Link>
           {") "}
           <Trans>and we will happily answer them.</Trans>
