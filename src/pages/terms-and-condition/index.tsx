@@ -43,7 +43,7 @@ const TermsAndCondition = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          1.1. <Trans>Definition of terms</Trans>
+          1. <Trans>Definition of terms</Trans>
         </Box>
 
         <Box
@@ -51,6 +51,7 @@ const TermsAndCondition = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
+          1.1.{" "}
           <strong>
             <Trans>User Agreement</Trans>
           </strong>{" "}
