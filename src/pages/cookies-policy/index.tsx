@@ -598,12 +598,12 @@ const CookiesPolicy = () => {
             <Trans>Explorer:</Trans>
           </strong>{" "}
           <Link
-            href="http://bit.ly/3RW5coj"
+            href="https://bit.ly/3RW5coj"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            http://bit.ly/3RW5coj
+            https://bit.ly/3RW5coj
           </Link>
         </Box>
 
@@ -616,12 +616,12 @@ const CookiesPolicy = () => {
             <Trans>Mozilla Firefox:</Trans>
           </strong>{" "}
           <Link
-            href="http://bit.ly/3luWGQV"
+            href="https://bit.ly/3luWGQV"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            http://bit.ly/3luWGQV
+            https://bit.ly/3luWGQV
           </Link>
         </Box>
 
@@ -634,12 +634,12 @@ const CookiesPolicy = () => {
             <Trans>Google Chrome:</Trans>
           </strong>{" "}
           <Link
-            href="http://bit.ly/3xnBUFA"
+            href="https://bit.ly/3xnBUFA"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            http://bit.ly/3xnBUFA
+            https://bit.ly/3xnBUFA
           </Link>
         </Box>
 
@@ -652,12 +652,12 @@ const CookiesPolicy = () => {
             <Trans>Safari:</Trans>
           </strong>{" "}
           <Link
-            href="http://bit.ly/3HRREpa"
+            href="https://bit.ly/3HRREpa"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            http://bit.ly/3HRREpa
+            https://bit.ly/3HRREpa
           </Link>
         </Box>
 
@@ -670,12 +670,12 @@ const CookiesPolicy = () => {
             <Trans>Opera:</Trans>
           </strong>{" "}
           <Link
-            href="http://bit.ly/3lCw0O2"
+            href="https://bit.ly/3lCw0O2"
             target="_blank"
             rel="noreferrer"
             underline="hover"
           >
-            http://bit.ly/3lCw0O2
+            https://bit.ly/3lCw0O2
           </Link>
         </Box>
 
