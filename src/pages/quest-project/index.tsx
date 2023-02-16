@@ -82,6 +82,7 @@ const QuestProject = () => {
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [isScoresLoaded, setIsScoresLoaded] = useState<boolean>(false);
+  const [isShowDetails, setIsShowDetails] = useState<boolean>(false);
 
   const [scores, setScores] = useState<IScore[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
@@ -220,12 +221,15 @@ const QuestProject = () => {
                     localPoints={localPoints}
                     projectPrizePool={projectPrizePool}
                     userPrizePool={userPrizePool}
+                    isShowDetails={isShowDetails}
                   />
 
                   <Scoreboard
                     className={st.scoreboard}
                     scores={scores}
                     isScoresLoaded={isScoresLoaded}
+                    isShowDetails={isShowDetails}
+                    setIsShowDetails={setIsShowDetails}
                   />
                 </Box>
 

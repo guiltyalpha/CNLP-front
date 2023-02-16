@@ -17,12 +17,16 @@ type ScoreboardProps = {
   className?: string;
   scores: IScore[];
   isScoresLoaded: boolean;
+  isShowDetails: boolean;
+  setIsShowDetails: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export const Scoreboard: FC<ScoreboardProps> = ({
   className,
   scores,
   isScoresLoaded,
+  isShowDetails,
+  setIsShowDetails,
 }) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -119,7 +123,10 @@ export const Scoreboard: FC<ScoreboardProps> = ({
           {scores.length > 0 ? (
             <section>
               <div className={st.mobile}>
-                <ShowMore>
+                <ShowMore
+                  isOpened={isShowDetails}
+                  setIsOpened={setIsShowDetails}
+                >
                   <Table
                     mobile={0}
                     columns={columns}

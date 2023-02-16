@@ -54,11 +54,11 @@ export const Hero: FC<HeroProps> = ({ anchorId }) => {
             </Trans>
           </Box>
 
-          <Box mb={{ xs: 2, sm: 5 }}>
+          <Box className={st.items} mb={{ xs: 0, sm: 5 }}>
             <Items />
           </Box>
 
-          <Box className={st.footer}>
+          <Box className={st.footer} mb={{ xs: 3 }}>
             <OnbordingTask
               isPopupOpened={isPopupOpened}
               anchorId={anchorId}

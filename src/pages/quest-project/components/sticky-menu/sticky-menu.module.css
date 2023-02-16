@@ -1,6 +1,6 @@
 .wrapper {
   position: relative;
-  width: 100%;
+  flex: 1;
   margin-top: 62px;
   display: flex;
   flex-direction: column;
@@ -42,4 +42,28 @@
 .info {
   display: flex;
   gap: 8px;
+}
+
+.hide {
+  display: none;
+}
+
+.desctop {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .mobile {
+    display: none;
+  }
+
+  .desctop {
+    display: block;
+  }
+}
+
+@media (min-width: 1024px) {
+  .wrapper {
+    flex: initial;
+  }
 }

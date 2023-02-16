@@ -1,5 +1,5 @@
+import { useRef, useMemo, useState } from "react";
 import { Box } from "@mui/material";
-import { useRef, useState } from "react";
 import { Trans } from "@lingui/macro";
 
 import { Button, Icon } from "@components";
@@ -8,50 +8,74 @@ import st from "./show-more.module.css";
 
 type Props = {
   children: any;
+  hideBtn?: boolean;
+  isOpened?: boolean | null;
+  setIsOpened?: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-export const ShowMore = ({ children }: Props) => {
+export const ShowMore = ({
+  children,
+  isOpened,
+  setIsOpened,
+  hideBtn = false,
+}: Props) => {
   const wrapper = useRef<HTMLDivElement>(null);
-  const [isOpened, setIsOpened] = useState<boolean>(false);
+  const [isOpenedLocal, setIsOpenedLocal] = useState<boolean>(false);
+
+  const handleToogle = () => {
+    if (isOpened !== undefined && setIsOpened !== undefined) {
+      setIsOpened(!isOpened);
+
+      return;
+    }
+
+    setIsOpenedLocal(!isOpenedLocal);
+  };
+
+  const opened = useMemo(() => {
+    if (isOpened !== undefined) {
+      return isOpened;
+    }
+
+    return isOpenedLocal;
+  }, [isOpened, isOpenedLocal]);
 
   return (
     <section>
       <Box
-        mb={{ xs: isOpened ? 1.2 : 0 }}
+        mb={{ xs: opened ? 1.2 : 0 }}
         className={st.content}
         ref={wrapper}
         style={{
-          height: isOpened ? `${wrapper.current?.scrollHeight}px` : "0px",
+          height: opened ? `${wrapper.current?.scrollHeight}px` : "0px",
         }}
       >
         {children}
       </Box>
 
-      <header className={st.header}>
-        <Button
-          className={st.button}
-          style="link"
-          onClick={() => setIsOpened(!isOpened)}
-        >
-          <>
-            {isOpened ? (
-              <span>
-                <Trans>Hide</Trans>
-              </span>
-            ) : (
-              <span>
-                <Trans>Show more</Trans>
-              </span>
-            )}
+      {!hideBtn && (
+        <header className={st.header}>
+          <Button className={st.button} style="link" onClick={handleToogle}>
+            <>
+              {opened ? (
+                <span>
+                  <Trans>Hide</Trans>
+                </span>
+              ) : (
+                <span>
+                  <Trans>Show more</Trans>
+                </span>
+              )}
 
-            <Icon
-              style={{ transform: isOpened ? "rotate(180deg)" : undefined }}
-              name="menu-select"
-              size="16"
-            />
-          </>
-        </Button>
-      </header>
+              <Icon
+                style={{ transform: opened ? "rotate(180deg)" : undefined }}
+                name="menu-select"
+                size="16"
+              />
+            </>
+          </Button>
+        </header>
+      )}
     </section>
   );
 };
