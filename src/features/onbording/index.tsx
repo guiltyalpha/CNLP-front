@@ -62,22 +62,33 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
   );
 
   const getTasksInfo = async () => {
+    setIsLoaded(false);
+
     try {
       const { data } = await loyaltyService.getOnbordingTasks();
 
-      data.forEach((task: ILoyaltyTask) => {
-        if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
-          setYoutubeTask(task);
-        }
+      const youtubeTask = data.find(
+        (task: ILoyaltyTask) => task.type === ELoyaltyTasks.WATCH_VIDEO,
+      );
+      const signUpTask = data.find(
+        (task: ILoyaltyTask) => task.type === ELoyaltyTasks.SIGN_UP,
+      );
+      const completedOnboardingTask = data.find(
+        (task: ILoyaltyTask) =>
+          task.type === ELoyaltyTasks.COMPLETED_ONBOARDING,
+      );
 
-        if (task.type === ELoyaltyTasks.SIGN_UP) {
-          setSignUpTask(task);
-        }
+      if (youtubeTask !== -1) {
+        setYoutubeTask(youtubeTask);
+      }
 
-        if (task.type === ELoyaltyTasks.COMPLETED_ONBOARDING) {
-          setCompletedOnboardingTask(task);
-        }
-      });
+      if (signUpTask !== -1) {
+        setSignUpTask(signUpTask);
+      }
+
+      if (completedOnboardingTask !== -1) {
+        setCompletedOnboardingTask(completedOnboardingTask);
+      }
     } catch (error) {
       LoggerService.error("Error during response", error);
     } finally {
@@ -86,24 +97,23 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
   };
 
   useEffect(() => {
+    if (!isLoaded) {
+      return;
+    }
+
     if (!accountInfo?.connected) {
       setCurrentTask(ETasks.SIGN_UP);
 
       return;
     }
 
-    if (
-      isLoaded &&
-      accountInfo?.connected &&
-      signUpTask?.status === ETaskStatus.ACTIVE
-    ) {
+    if (accountInfo?.connected && signUpTask?.status === ETaskStatus.ACTIVE) {
       setCurrentTask(ETasks.REWARD_SIGN_UP);
 
       return;
     }
 
     if (
-      isLoaded &&
       accountInfo?.connected &&
       signUpTask?.status === ETaskStatus.DONE &&
       youtubeTask?.status === ETaskStatus.ACTIVE
@@ -114,7 +124,6 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
     }
 
     if (
-      isLoaded &&
       accountInfo?.connected &&
       signUpTask?.status === ETaskStatus.DONE &&
       youtubeTask?.status === ETaskStatus.DONE &&
@@ -126,18 +135,15 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
     }
 
     if (
-      isLoaded &&
       accountInfo?.connected &&
       signUpTask?.status === ETaskStatus.DONE &&
       youtubeTask?.status === ETaskStatus.DONE &&
       completedOnboardingTask?.status === ETaskStatus.DONE
     ) {
-      setCurrentTask(ETasks.DONE);
       setIsPopupOpened(false);
-
-      return;
+      setCurrentTask(ETasks.DONE);
     }
-  }, [accountInfo, signUpTask, youtubeTask, isLoaded]);
+  }, [signUpTask, youtubeTask, completedOnboardingTask]);
 
   useEffect(() => {
     getTasksInfo();
@@ -168,7 +174,9 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
       )}
 
       <Modal
-        isOpen={isPopupOpened}
+        isOpen={
+          isPopupOpened && currentTask !== null && currentTask !== ETasks.DONE
+        }
         closeByOutsideClick={false}
         handleClose={() => setIsPopupOpened(false)}
       >
@@ -222,45 +230,48 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
           </div>
 
           <div className={st.content}>
-            <Box className={st.steps} mb={3}>
-              <p
-                className={classnames(st.step, "c-font-12-12", {
-                  "c-font-color": currentTask === ETasks.SIGN_UP,
-                  "c-font-color-3":
-                    currentTask === ETasks.REWARD_SIGN_UP ||
-                    currentTask === ETasks.YOUTUBE ||
-                    currentTask === ETasks.COMPLETED_ONBOARDING,
-                })}
-              >
-                <Trans>Task 1</Trans>
-              </p>
+            {currentTask !== null && (
+              <Box className={st.steps} mb={3}>
+                <p
+                  className={classnames(st.step, "c-font-12-12", {
+                    "c-font-color": currentTask === ETasks.SIGN_UP,
+                    "c-font-color-3":
+                      currentTask === ETasks.REWARD_SIGN_UP ||
+                      currentTask === ETasks.YOUTUBE ||
+                      currentTask === ETasks.COMPLETED_ONBOARDING,
+                  })}
+                >
+                  <Trans>Task 1</Trans>
+                </p>
 
-              <p
-                className={classnames(st.step, "c-font-12-12", {
-                  "c-font-color-2":
-                    currentTask === ETasks.REWARD_SIGN_UP ||
-                    currentTask === ETasks.SIGN_UP,
-                  "c-font-color": currentTask === ETasks.YOUTUBE,
-                  "c-font-color-3": currentTask === ETasks.COMPLETED_ONBOARDING,
-                })}
-              >
-                - <Trans>Task 2</Trans>
-              </p>
-
-              <p
-                className={classnames(
-                  st.step,
-                  "c-font-12-12",
-                  "c-font-color-2",
-                  {
+                <p
+                  className={classnames(st.step, "c-font-12-12", {
+                    "c-font-color-2":
+                      currentTask === ETasks.REWARD_SIGN_UP ||
+                      currentTask === ETasks.SIGN_UP,
+                    "c-font-color": currentTask === ETasks.YOUTUBE,
                     "c-font-color-3":
                       currentTask === ETasks.COMPLETED_ONBOARDING,
-                  },
-                )}
-              >
-                - <Trans>Reward</Trans>
-              </p>
-            </Box>
+                  })}
+                >
+                  - <Trans>Task 2</Trans>
+                </p>
+
+                <p
+                  className={classnames(
+                    st.step,
+                    "c-font-12-12",
+                    "c-font-color-2",
+                    {
+                      "c-font-color-3":
+                        currentTask === ETasks.COMPLETED_ONBOARDING,
+                    },
+                  )}
+                >
+                  - <Trans>Reward</Trans>
+                </p>
+              </Box>
+            )}
 
             {currentTask === ETasks.SIGN_UP && (
               <Auth

@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect } from "react";
+import { FC, ReactNode } from "react";
 import { useState } from "react";
 import { useContextSelector } from "use-context-selector";
 import { useLocation } from "react-router-dom";
@@ -140,8 +140,6 @@ export const Auth: FC<AuthProps> = ({
           ...userInfo,
         });
 
-        setCurrentStep(EAuthSteps.REWARD);
-
         amplitude.captureEvent({
           eventType: "login_complete",
           eventOptions: {
@@ -208,12 +206,6 @@ export const Auth: FC<AuthProps> = ({
       setIsSocialAuthLoaded(true);
     }
   };
-
-  useEffect(() => {
-    if (accountInfo?.connected) {
-      setCurrentStep(EAuthSteps.REWARD);
-    }
-  }, [accountInfo]);
 
   return (
     <>
