@@ -362,6 +362,7 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({
               completedOnboardingTask && (
                 <GetReward
                   points={youtubeTask.points + signUpTask.points}
+                  preHead="TOTAL"
                   isDecor={true}
                   taskId={completedOnboardingTask.id}
                   title={completedOnboardingTask.title}

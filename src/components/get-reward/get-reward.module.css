@@ -10,7 +10,7 @@
   left: 0;
   background-image: url("@assets/images/quest/onbording-reward.png");
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: right 50% top -30px;
   z-index: 1;
 }
 

@@ -11,6 +11,7 @@ import st from "./get-reward.module.css";
 
 interface GetRewardProps {
   className?: string;
+  preHead?: string;
   points: number;
   taskId: number;
   title?: string;
@@ -24,6 +25,7 @@ interface GetRewardProps {
 
 export const GetReward: FC<GetRewardProps> = ({
   className,
+  preHead = "EARNED",
   points,
   taskId,
   title = "",
@@ -61,7 +63,7 @@ export const GetReward: FC<GetRewardProps> = ({
 
         <div>
           <Box className="c-font-13-17 c-font-color-3" component="p">
-            <Trans>EARNED</Trans>
+            {preHead}
           </Box>
 
           <Box className="c-font-44-56 c-font-color-3" component="p">
@@ -113,7 +115,7 @@ export const GetReward: FC<GetRewardProps> = ({
             completeFunction();
           }}
         >
-          <Box className="c-font-16-20 c-fw-500 c-font-color">
+          <Box className="c-font-16-20 c-fw-500">
             {buttonText ? buttonText : "Complete"}
           </Box>
         </Button>
