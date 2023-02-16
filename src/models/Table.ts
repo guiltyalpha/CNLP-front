@@ -13,6 +13,7 @@ export interface ITableColumn<T> {
       ) => string | number);
   hideHeader?: boolean;
   align?: "flex-start" | "center" | "flex-end";
+  verticalAlign?: "flex-start" | "center" | "flex-end";
   width: string;
 }
 
@@ -80,6 +81,12 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
 
       [`@media (min-width: ${mobile}px)`]: {
         display: "block",
+
+        borderTop: "1px solid rgba(39, 42, 42, 1)",
+        borderRight: "1px solid rgba(39, 42, 42, 1)",
+        borderLeft: "1px solid rgba(39, 42, 42, 1)",
+        borderTopRightRadius: "12px",
+        borderTopLeftRadius: "12px",
       },
     },
     third: {
@@ -287,10 +294,17 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
+
+        ".table-body-item-content-list-item-head": {
+          width: "32%",
+          minWidth: "32%",
+        },
       },
 
       ".table-body-item-content-list-item .table-content": {
         position: "relative",
+        marginLeft: "16px",
+        textAlign: "left",
         zIndex: 2,
       },
 
@@ -319,6 +333,23 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       },
 
       [`@media (min-width: ${mobile}px)`]: {
+        borderRight: "1px solid var(--table-border-color)",
+        borderBottom: "1px solid var(--table-border-color)",
+        borderLeft: "1px solid var(--table-border-color)",
+        borderBottomRightRadius: "12px",
+        borderBottomLeftRadius: "12px",
+        overflow: "hidden",
+
+        ".table-body-item": {
+          "&:last-of-type": {
+            borderBottom: "none",
+          },
+        },
+
+        ".table-body-item-content-list-item .table-content": {
+          marginLeft: "0",
+        },
+
         ".table-body-item-content-list": {
           flexDirection: "row",
         },
@@ -326,6 +357,8 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         ".table-body-item-content-list-item": {
           ".table-body-item-content-list-item-head": {
             display: "none",
+            width: "auto",
+            minWidth: "auto",
           },
         },
       },
@@ -372,6 +405,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
 
       ".table-body-item-content-list-item .table-content": {
         position: "relative",
+        marginLeft: "16px",
         zIndex: 2,
       },
 
@@ -389,6 +423,10 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       },
 
       [`@media (min-width: ${mobile}px)`]: {
+        ".table-body-item-content-list-item .table-content": {
+          marginLeft: "0",
+        },
+
         ".table-body-item-content-list": {
           flexDirection: "row",
         },

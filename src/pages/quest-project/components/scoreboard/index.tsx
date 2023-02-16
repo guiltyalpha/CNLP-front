@@ -5,8 +5,8 @@ import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
-import { ITableColumn, IScore } from "@models";
 import { Table, Icon, Loader, ShowMore } from "@components";
+import { ITableColumn, IScore } from "@models";
 import { AppContext } from "@context";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";

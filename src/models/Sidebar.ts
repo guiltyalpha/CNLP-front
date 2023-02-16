@@ -180,6 +180,14 @@ export const MENU: IMenuItem[] = [
         status: "active",
         closeMenu: true,
       },
+      {
+        id: 3,
+        path: "/cookies-policy",
+        title: "Cookies Policy",
+        type: "self",
+        status: "active",
+        closeMenu: true,
+      },
     ],
   },
 ];
@@ -199,4 +207,5 @@ export const PATHS = {
   "/videos": EPATH_IDS.KNOWLEDGE,
   "/terms-and-condition": EPATH_IDS.MORE,
   "/privacy-policy": EPATH_IDS.MORE,
+  "/cookies-policy": EPATH_IDS.MORE,
 };
