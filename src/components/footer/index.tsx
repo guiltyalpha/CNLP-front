@@ -43,6 +43,12 @@ export const Footer = () => {
               <Trans>Privacy Policy</Trans>
             </Link>
           </div>
+          <Link
+            to="/cookies-policy"
+            className={classnames(st.link, "c-font-12-16")}
+          >
+            <Trans>Cookies Policy</Trans>
+          </Link>
         </section>
 
         <section className={classnames(st.section, st.bl2)}>
