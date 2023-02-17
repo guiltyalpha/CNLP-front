@@ -18,12 +18,7 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import {
-  ETaskStatus,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  ILoyaltyMultipleSuggestion,
-} from "@models";
+import { ETaskStatus, ILoyaltyTask, ILoyaltyMultipleSuggestion } from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -37,11 +32,11 @@ type Props = {
   data: ILoyaltyTask;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
 };
 
@@ -174,11 +169,7 @@ export const SuggestionsMultipleTask = ({
           setTimeout(() => {
             setLocalTasksData([...localTasksData, item]);
 
-            setLocalPoints({
-              total: localPoints.total,
-              available: localPoints.available,
-              earned: localPoints.earned + item.points,
-            });
+            setLocalPoints(localPoints + item.points);
 
             getScores();
 
@@ -297,12 +288,6 @@ export const SuggestionsMultipleTask = ({
 
     setLocalTasksData([...localTasksData, item]);
 
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
-
     setIsExpired(true);
   };
 
@@ -321,6 +306,7 @@ export const SuggestionsMultipleTask = ({
           task.status === ETaskStatus.CONFIRMED ||
           task.status === ETaskStatus.REJECTED,
       );
+
       const activeSuggesion = suggestions.filter(
         (task: ILoyaltyMultipleSuggestion) =>
           task.status === ETaskStatus.ON_REVIEW,
@@ -334,7 +320,7 @@ export const SuggestionsMultipleTask = ({
 
       if (data.multipleStatus === ETaskStatus.ACTIVE) {
         setSuggestions(activeSuggesion);
-        setDoneAttempts(activeSuggesion.length + doneSuggestions.length);
+        setDoneAttempts(+activeSuggesion.length + +doneSuggestions.length);
 
         if (
           activeSuggesion.length ===

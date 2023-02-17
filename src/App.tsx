@@ -479,22 +479,20 @@ export const App = () => {
             {!location.pathname.includes("whitelisting") && <Sidebar />}
             {<AccountSidebar />}
 
-            <Suspense
-              fallback={
-                <>
-                  <div className={st.content}>
-                    <div
-                      className="background-other"
-                      style={{ position: "relative" }}
-                    >
-                      <Loader />
-                    </div>
-                  </div>
-                </>
-              }
-            >
-              <div className={st.content}>
-                <Scroll scrollTo={scrollTo}>
+            <div className={st.content}>
+              <Scroll scrollTo={scrollTo}>
+                <Suspense
+                  fallback={
+                    <>
+                      <div
+                        className="background-other"
+                        style={{ position: "relative" }}
+                      >
+                        <Loader />
+                      </div>
+                    </>
+                  }
+                >
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/twitter/callback" element={<SocialAuth />} />
@@ -542,9 +540,9 @@ export const App = () => {
                   </Routes>
 
                   {!location.pathname.includes("whitelisting") && <Footer />}
-                </Scroll>
-              </div>
-            </Suspense>
+                </Suspense>
+              </Scroll>
+            </div>
           </div>
         </div>
       )}

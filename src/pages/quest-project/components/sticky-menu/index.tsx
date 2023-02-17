@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { ILoyaltyProject, ILoyaltyTaskPoints, IPrize } from "@models";
+import { ILoyaltyProject, IPrize } from "@models";
 import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
@@ -17,7 +17,7 @@ import st from "./sticky-menu.module.css";
 type StickyMenuProps = {
   className?: string;
   projectData: ILoyaltyProject;
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectPrizePool: IPrize[];
   userPrizePool: IPrize[];
   isShowDetails: boolean;

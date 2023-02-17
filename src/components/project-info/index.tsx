@@ -7,7 +7,7 @@ import { Image, Icon } from "@components";
 import st from "./project-info.module.css";
 
 interface ProjectInfoProps {
-  image?: string;
+  image?: string | null;
   imageSize?: string;
   iconSize?: string;
   approved: boolean;
@@ -17,7 +17,7 @@ interface ProjectInfoProps {
 }
 
 export const ProjectInfo: FC<ProjectInfoProps> = ({
-  image = undefined,
+  image = null,
   imageSize = "36",
   iconSize = "12",
   approved,
@@ -43,7 +43,7 @@ export const ProjectInfo: FC<ProjectInfoProps> = ({
             height: `${imageSize}px`,
           }}
         >
-          <Image src={image} size="16" />
+          <Image src={image ? image : ""} size="16" />
         </div>
 
         {approved && iconSize && (

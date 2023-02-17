@@ -6,12 +6,7 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import {
-  ILoyaltyProject,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  IScore,
-} from "@models";
+import { ILoyaltyProject, ILoyaltyTask, IScore } from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
@@ -87,11 +82,7 @@ const QuestProject = () => {
   const [scores, setScores] = useState<IScore[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
-  const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
-    total: 0,
-    available: 0,
-    earned: 0,
-  });
+  const [localPoints, setLocalPoints] = useState<number>(0);
 
   const projectSoonStatus = useMemo(() => {
     if (!projectData) {
@@ -146,12 +137,12 @@ const QuestProject = () => {
     }
 
     try {
-      const res = await loyaltyService.getLoyaltyProjectData(id);
+      const { data } = await loyaltyService.getLoyaltyProjectData(id);
 
-      if (res && res.data) {
-        setProjectData(res.data);
-        setLocalTasksData(res.data.loyaltyTasks);
-        setLocalPoints(res.data.points);
+      setProjectData(data);
+
+      if (data.loyaltyTasks) {
+        setLocalTasksData(data.loyaltyTasks);
       }
     } catch (error: any) {
       LoggerService.error("Failed during get project data", error);
@@ -170,6 +161,7 @@ const QuestProject = () => {
       const { data: scoreboardData } =
         await loyaltyService.getLoyaltyScoreboard(id);
       setScores(scoreboardData.scoreboard);
+      setLocalPoints(scoreboardData.userInfo.earnedPoints);
     } catch (error) {
       LoggerService.error("Failed during getScores", error);
     } finally {
