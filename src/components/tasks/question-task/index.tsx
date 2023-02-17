@@ -16,12 +16,7 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import {
-  ETaskStatus,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  ITaskTrackingData,
-} from "@models";
+import { ETaskStatus, ILoyaltyTask, ITaskTrackingData } from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -34,11 +29,11 @@ type Props = {
   data: any;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
@@ -167,16 +162,12 @@ export const QuestionTask = ({
 
         setLocalTasksData([...localTasksData, item]);
 
-        setLocalPoints({
-          total: localPoints.total,
-          available: localPoints.available,
-          earned: localPoints.earned + item.points,
-        });
+        setLocalPoints(localPoints + item.points);
 
         trackIsDone({
           taskName: data.title,
           taskPoints: data.points,
-          questPointsSum: localPoints.earned,
+          questPointsSum: localPoints + item.points,
         });
 
         formik.resetForm();
@@ -238,12 +229,6 @@ export const QuestionTask = ({
     item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
-
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
 
     setIsExpired(true);
   };

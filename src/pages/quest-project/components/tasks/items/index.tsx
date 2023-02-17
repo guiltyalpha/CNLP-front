@@ -22,12 +22,7 @@ import {
   PartnerTask,
   SignUpTask,
 } from "@components";
-import {
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  ITaskTrackingData,
-  ELoyaltyTasks,
-} from "@models";
+import { ILoyaltyTask, ITaskTrackingData, ELoyaltyTasks } from "@models";
 import { amplitude } from "@analytics";
 
 import st from "./items.module.css";
@@ -40,9 +35,9 @@ type ItemsProps = {
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
 };
 

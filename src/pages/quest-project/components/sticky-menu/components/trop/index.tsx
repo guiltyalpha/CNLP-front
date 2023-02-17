@@ -6,13 +6,12 @@ import { Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
 import { HelperService } from "@services";
-import { ILoyaltyTaskPoints } from "@models";
 
 import st from "./trop.module.css";
 
 type Props = {
   place: string;
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
 };
 
 export const Trop: FC<Props> = ({ place, localPoints }) => {
@@ -44,8 +43,7 @@ export const Trop: FC<Props> = ({ place, localPoints }) => {
       <Box
         className={classnames(st.goal, "c-font-20-20 c-fw-500 c-font-color-3")}
       >
-        {HelperService.addNumberSeparator(localPoints.earned)}{" "}
-        <Trans>points</Trans>
+        {HelperService.addNumberSeparator(localPoints)} <Trans>points</Trans>
       </Box>
     </Box>
   );

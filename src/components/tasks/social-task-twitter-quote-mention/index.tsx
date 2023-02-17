@@ -14,12 +14,7 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import {
-  ETaskStatus,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  TSocialDataType,
-} from "@models";
+import { ETaskStatus, ILoyaltyTask, TSocialDataType } from "@models";
 import { loyaltyService, authService } from "@api";
 
 import st from "../tasks.module.css";
@@ -28,11 +23,11 @@ type Props = {
   data: any;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
 };
 
@@ -329,15 +324,11 @@ export const SocialTaskQuoteTwitterMention = ({
 
         setLocalTasksData([...localTasksData, item]);
 
-        const plus = item.body.additionalProgram
+        const plus: number = item.body.additionalProgram
           ? item.body.additionalProgram.totalEarned
           : 0;
 
-        setLocalPoints({
-          total: localPoints.total,
-          available: localPoints.available,
-          earned: +localPoints.earned + plus,
-        });
+        setLocalPoints(localPoints + plus);
 
         setActiveStatus(4);
         getScores();
@@ -369,12 +360,6 @@ export const SocialTaskQuoteTwitterMention = ({
     }
 
     setLocalTasksData([...localTasksData, item]);
-
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
 
     if (
       item.body.additionalProgram &&

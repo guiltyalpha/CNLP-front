@@ -3,15 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import {
-  Image,
-  TimeStatus,
-  Markdown,
-  Button,
-  Icon,
-  SocialMedia,
-  ProjectInfo,
-} from "@components";
+import { TimeStatus, Markdown, ShowMore, ProjectInfo } from "@components";
 import { HelperService } from "@services";
 import { ILoyaltyProject } from "@models";
 
@@ -53,17 +45,17 @@ export const Header = ({ projectData }: Props) => {
             </Box>
           </Box>
 
-          {projectData.projectName && (
+          {projectData.name && (
             <Box
               component="h1"
               mt={{ sm: 0.75 }}
               className="c-font-32-38 c-sm-font-48-56"
             >
-              {projectData.projectName}
+              {projectData.name}
             </Box>
           )}
 
-          {projectData.projectName && (
+          {projectData.name && (
             <Box
               component="p"
               mt={{ sm: 0.75 }}
@@ -73,7 +65,7 @@ export const Header = ({ projectData }: Props) => {
             </Box>
           )}
 
-          {projectData.projectDescription && (
+          {projectData.shortDescription && (
             <Box
               className={classnames(
                 { [st.desc]: !isShowMore },
@@ -82,76 +74,29 @@ export const Header = ({ projectData }: Props) => {
               mt={{ xs: 1, sm: 1.75 }}
               mb={{ xs: isShowMore ? 0 : 1.2 }}
             >
-              <Markdown>
-                {HelperService.parseMd(projectData.shortDescription)}
-              </Markdown>
+              {projectData.shortDescription}
             </Box>
           )}
 
-          <div style={{ display: isShowMore ? "block" : "none" }}>
-            <Box>
-              {projectData.backgroundImage && (
-                <Box className={st.image} mt={3}>
-                  <Image
-                    src={projectData.backgroundImage}
-                    alt={projectData.projectName}
-                    isBackground={false}
-                  />
-                </Box>
-              )}
-
-              {projectData.projectDescription && (
-                <Markdown>
-                  {HelperService.parseMd(projectData.projectDescription)}
-                </Markdown>
-              )}
-            </Box>
-          </div>
-
-          <Box mb={1.2} ml={-1}>
-            <Button
-              className={st.button}
-              style="link"
-              onClick={() => setIsShowMore(!isShowMore)}
+          {projectData.projectDescription && (
+            <ShowMore
+              isOpened={isShowMore}
+              setIsOpened={setIsShowMore}
+              headerClassName={classnames(st["show-more-btn"], {
+                [st.opened]: isShowMore,
+              })}
             >
-              <>
-                {isShowMore ? (
-                  <span>
-                    <Trans>Less</Trans>
-                  </span>
-                ) : (
-                  <span>
-                    <Trans>More</Trans>
-                  </span>
-                )}
+              <Markdown>
+                {HelperService.parseMd(projectData.projectDescription)}
+              </Markdown>
+            </ShowMore>
+          )}
 
-                <Icon
-                  style={{
-                    transform: isShowMore ? "rotate(180deg)" : undefined,
-                  }}
-                  name="menu-select"
-                  size="16"
-                />
-              </>
-            </Button>
-          </Box>
-
-          <Box mb={1.2}>
-            <SocialMedia
-              size="20"
-              web={"https://google.com"}
-              instagram={"https://google.com"}
-              telegram={"https://google.com"}
-              discord={"https://google.com"}
-              // twitter={media.twitter}
-              // facebook={media.facebook}
-              // reddit={media.reddit}
-              // github={media.github}
-              // linkedin={media.linkedin}
-              // youtube={media.youtube}
-              // medium={media.medium}
-            />
-          </Box>
+          {projectData.socialDescription && (
+            <Markdown>
+              {HelperService.parseMd(projectData.socialDescription)}
+            </Markdown>
+          )}
         </header>
       )}
     </>

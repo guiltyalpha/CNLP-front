@@ -11,7 +11,6 @@ import { AppContext } from "@context";
 import {
   ILoyaltyProject,
   ILoyaltyTask,
-  ILoyaltyTaskPoints,
   ILoyaltyMultipleSuggestion,
   ETaskStatus,
 } from "@models";
@@ -27,11 +26,11 @@ import { useLocation } from "react-router-dom";
 type Props = {
   projectData: ILoyaltyProject | null;
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
 };
 
@@ -224,11 +223,11 @@ export const Tasks = ({
       <section>
         {!accountInfo?.connected &&
           projectData &&
-          projectData.projectName !== "AlphaGuilty" && (
+          projectData.name !== "AlphaGuilty" && (
             <ConnectAccount title="Tasks are disabled, to make them available, please login" />
           )}
 
-        {projectData && projectData.taskTypes.length > 1 && (
+        {projectData && (
           <Box
             className={classnames(st["filter-wrapper"])}
             component="section"

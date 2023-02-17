@@ -8,7 +8,7 @@
     (-webkit-line-clamp: 2)
 ) {
   .desc {
-    display: -webkit-box;
+    display: flex;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     text-overflow: ellipsis;
@@ -31,25 +31,16 @@
   object-fit: cover;
 }
 
-.button {
-  display: flex;
-  align-items: center;
-  color: rgb(255 255 255 / 30%) !important;
-  font-weight: 400 !important;
+.show-more-btn {
+  margin: 16px -8px;
+  justify-content: flex-start;
+}
+
+.show-more-btn button {
   font-size: 16px !important;
   line-height: 22px !important;
 }
 
-.button:focus-visible {
-  outline: 2px solid #fafafa !important;
-}
-
-.button:hover,
-.button:active,
-.button:focus {
-  text-decoration: none !important;
-}
-
-.button svg {
-  margin: 2px 0 0 4px;
+.opened {
+  margin-top: 0;
 }

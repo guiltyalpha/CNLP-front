@@ -12,7 +12,7 @@ class LoyaltyService {
       : null;
   }
 
-  getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects>> => {
+  getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects[]>> => {
     if (this.apiService) {
       return this.apiService.get("loyalty-projects");
     }

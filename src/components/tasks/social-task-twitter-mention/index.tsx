@@ -17,7 +17,6 @@ import { AppContext } from "@context";
 import {
   ETaskStatus,
   ILoyaltyTask,
-  ILoyaltyTaskPoints,
   TSocialDataType,
   ITaskTrackingData,
 } from "@models";
@@ -29,11 +28,11 @@ type Props = {
   data: any;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
@@ -299,11 +298,7 @@ export const SocialTaskTwitterMention = ({
 
         setLocalTasksData([...localTasksData, item]);
 
-        setLocalPoints({
-          total: localPoints.total,
-          available: localPoints.available,
-          earned: localPoints.earned + item.points,
-        });
+        setLocalPoints(localPoints + item.points);
 
         setActiveStatus(4);
         setIsDone(true);
@@ -312,7 +307,7 @@ export const SocialTaskTwitterMention = ({
         trackIsDone({
           taskName: data.title,
           taskPoints: data.points,
-          questPointsSum: localPoints.earned,
+          questPointsSum: localPoints + item.points,
         });
 
         return;
@@ -334,12 +329,6 @@ export const SocialTaskTwitterMention = ({
     item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
-
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
 
     setIsExpired(true);
     setActiveStatus(4);

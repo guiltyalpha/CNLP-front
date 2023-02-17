@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { Trans } from "@lingui/macro";
 
-import { ILoyaltyProject, IFilterData, IFilterItem } from "@models";
+import { ILoyaltyProjects, IFilterData, IFilterItem } from "@models";
 import { LoggerService } from "@services";
 import { Button } from "@components";
 import { AppContext } from "@context";
@@ -32,7 +32,7 @@ const Quest = () => {
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
   const [hasMore, setHasMore] = useState<boolean>(false);
-  const [allProjects, setAllProjects] = useState<ILoyaltyProject[]>([]);
+  const [allProjects, setAllProjects] = useState<ILoyaltyProjects[]>([]);
   const [searchVal, setSearchVal] = useState<string>("");
   const [filtersData, setFiltersData] = useState<IFilterData[]>([
     {
@@ -109,10 +109,10 @@ const Quest = () => {
     setIsLoaded(false);
 
     try {
-      const res = await loyaltyService.getLoyaltyProjectsData();
+      const { data } = await loyaltyService.getLoyaltyProjectsData();
 
-      if (componentMounted.current && res && res.data) {
-        setAllProjects([...res.data.all, ...res.data.participated]);
+      if (componentMounted.current && data) {
+        setAllProjects(data);
       }
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
@@ -185,10 +185,10 @@ const Quest = () => {
         >
           <Filter
             className={st.filter}
-            activeFilters={activeFilters}
-            filtersData={filtersData}
-            setFiltersData={setFiltersData}
             searchInput={true}
+            filtersData={filtersData}
+            activeFilters={activeFilters}
+            setFiltersData={setFiltersData}
             onSearch={setSearchVal}
           />
         </Box>

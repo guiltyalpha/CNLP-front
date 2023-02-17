@@ -1,4 +1,5 @@
 import { useRef, useMemo, useState } from "react";
+import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
@@ -10,14 +11,16 @@ type Props = {
   children: any;
   hideBtn?: boolean;
   isOpened?: boolean | null;
+  headerClassName?: string;
   setIsOpened?: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export const ShowMore = ({
   children,
-  isOpened,
-  setIsOpened,
   hideBtn = false,
+  isOpened,
+  headerClassName,
+  setIsOpened,
 }: Props) => {
   const wrapper = useRef<HTMLDivElement>(null);
   const [isOpenedLocal, setIsOpenedLocal] = useState<boolean>(false);
@@ -54,7 +57,7 @@ export const ShowMore = ({
       </Box>
 
       {!hideBtn && (
-        <header className={st.header}>
+        <header className={classnames(st.header, headerClassName)}>
           <Button className={st.button} style="link" onClick={handleToogle}>
             <>
               {opened ? (

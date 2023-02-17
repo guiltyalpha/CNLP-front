@@ -7,12 +7,7 @@ import { Trans } from "@lingui/macro";
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import {
-  ETaskStatus,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  ITaskTrackingData,
-} from "@models";
+import { ETaskStatus, ILoyaltyTask, ITaskTrackingData } from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -21,11 +16,11 @@ type Props = {
   data: ILoyaltyTask;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
   getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
@@ -153,11 +148,7 @@ export const ReferalTaskLink = ({
 
         setLocalTasksData([...localTasksData, item]);
 
-        setLocalPoints({
-          total: localPoints.total,
-          available: localPoints.available,
-          earned: localPoints.earned + item.points,
-        });
+        setLocalPoints(localPoints + item.points);
 
         setIsDone(true);
         getScores();
@@ -165,7 +156,7 @@ export const ReferalTaskLink = ({
         trackIsDone({
           taskName: data.title,
           taskPoints: data.points,
-          questPointsSum: localPoints.earned,
+          questPointsSum: localPoints + item.points,
         });
 
         return;
@@ -185,12 +176,6 @@ export const ReferalTaskLink = ({
     item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
-
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
 
     setIsExpired(true);
   };
