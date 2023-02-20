@@ -62,7 +62,13 @@ export interface ILoyaltyTask {
   multipleStatus: "active" | "done";
 }
 
+export interface IGetLoyaltyProjects {
+  loyaltyProjects: ILoyaltyProjects[];
+  projectsTitle: string[];
+}
+
 export interface ILoyaltyProjects {
+  id: number;
   linkTitle: string;
   name: string;
   title: string;
@@ -112,10 +118,20 @@ export interface RewardTable {
 
 export enum LoyaltyProjectStatuses {
   Soon = "Soon",
-  Done = "Done",
   Expired = "Expired",
   Participating = "Participating",
   Active = "Active",
+}
+
+export enum LoyaltyProjectReward {
+  Token = "Token",
+  NFT = "NFT",
+  Whitelist = "Whitelist",
+}
+
+export enum LoyaltyProjectTrending {
+  Trending = "Trending",
+  Newest = "Newest",
 }
 
 export interface PartnerProject {

@@ -261,7 +261,9 @@ export const App = () => {
       isAnalyticsDataLoaded &&
       isAccountLoaded
     ) {
-      (scrollTo as any).current(0);
+      if (location.pathname !== "/quest") {
+        (scrollTo as any).current(0);
+      }
     }
 
     amplitude.captureEvent({

@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
+import { DateTime } from "luxon";
 
 import { TimeStatus, Markdown, ShowMore, ProjectInfo } from "@components";
 import { HelperService } from "@services";
@@ -17,11 +18,23 @@ export const Header = ({ projectData }: Props) => {
   const [isShowMore, setIsShowMore] = useState<boolean>(false);
 
   const claimStart = useMemo(() => {
-    return "Jan 24";
+    if (projectData?.claimingStartAt) {
+      return DateTime.fromISO(`${projectData.claimingStartAt}`)
+        .toUTC()
+        .toFormat("dd MMM");
+    }
+
+    return null;
   }, []);
 
   const claimEnd = useMemo(() => {
-    return "Feb 2";
+    if (projectData?.claimingEndAt) {
+      return DateTime.fromISO(`${projectData.claimingEndAt}`)
+        .toUTC()
+        .toFormat("dd MMM");
+    }
+
+    return null;
   }, []);
 
   return (
@@ -55,7 +68,7 @@ export const Header = ({ projectData }: Props) => {
             </Box>
           )}
 
-          {projectData.name && (
+          {claimStart && claimEnd && (
             <Box
               component="p"
               mt={{ sm: 0.75 }}
