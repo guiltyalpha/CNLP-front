@@ -63,6 +63,7 @@ export interface ILoyaltyTask {
 }
 
 export interface ILoyaltyProjects {
+  id: number;
   linkTitle: string;
   name: string;
   title: string;

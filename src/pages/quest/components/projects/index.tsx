@@ -22,7 +22,7 @@ export const Projects: FC<ProjectsProps> = ({ projects, isLoaded }) => {
           {projects && projects.length > 0 ? (
             <section className={st.items}>
               {projects.map((item: ILoyaltyProjects) => (
-                <ProjectCard key={item.name} data={item} />
+                <ProjectCard key={item.id} data={item} />
               ))}
             </section>
           ) : (
