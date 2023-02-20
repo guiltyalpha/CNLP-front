@@ -73,6 +73,7 @@ export interface IAppContext {
   >;
   setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
   setSourceInfoItem: (itemName: keyof ISourceInfo, value: string) => void;
+  getUserInitialInfo: () => Promise<void>;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -390,6 +391,7 @@ export const AppProvider = ({ children }: any) => {
     setIsRestrictionForWalletPopupOpen,
     setIsRestrictionForCreationPopupOpen,
     setSourceInfoItem,
+    getUserInitialInfo,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
