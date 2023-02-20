@@ -6,7 +6,7 @@ import { Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { Table, Icon, Loader, ShowMore } from "@components";
-import { ITableColumn, IScore } from "@models";
+import { ITableColumn, LoyaltyProjectsScoreboard } from "@models";
 import { AppContext } from "@context";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
@@ -15,7 +15,7 @@ import st from "./scorebord.module.css";
 
 type ScoreboardProps = {
   className?: string;
-  scores: IScore[];
+  scores: LoyaltyProjectsScoreboard[];
   isScoresLoaded: boolean;
   isShowDetails: boolean;
   setIsShowDetails: React.Dispatch<React.SetStateAction<boolean>>;
@@ -33,10 +33,10 @@ export const Scoreboard: FC<ScoreboardProps> = ({
     state => state.accountInfo,
   );
 
-  const columns: ITableColumn<IScore>[] = [
+  const columns: ITableColumn<LoyaltyProjectsScoreboard>[] = [
     {
       header: "Place",
-      render: ({ place, wallet }: IScore) => {
+      render: ({ place, wallet }: LoyaltyProjectsScoreboard) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
           : false;
@@ -67,7 +67,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
     },
     {
       header: "User",
-      render: ({ wallet }: IScore) => {
+      render: ({ wallet }: LoyaltyProjectsScoreboard) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
           : false;
@@ -91,7 +91,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
     },
     {
       header: "Points",
-      render: ({ earnedPoints, wallet }: IScore) => {
+      render: ({ earnedPoints, wallet }: LoyaltyProjectsScoreboard) => {
         const number = earnedPoints.toFixed(2);
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
@@ -120,7 +120,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
         </Box>
       ) : (
         <>
-          {scores.length > 0 ? (
+          {scores && scores.length > 0 ? (
             <section>
               <div className={st.mobile}>
                 <ShowMore

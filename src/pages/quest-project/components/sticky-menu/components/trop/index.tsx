@@ -10,7 +10,7 @@ import { HelperService } from "@services";
 import st from "./trop.module.css";
 
 type Props = {
-  place: string;
+  place: number;
   localPoints: number;
 };
 

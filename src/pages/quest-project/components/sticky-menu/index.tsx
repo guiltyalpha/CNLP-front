@@ -3,7 +3,7 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { ILoyaltyProject, IPrize } from "@models";
+import { ILoyaltyProject, RewardToken } from "@models";
 import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
 import { LoggerService } from "@services";
 import { accountService } from "@api";
@@ -18,18 +18,16 @@ type StickyMenuProps = {
   className?: string;
   projectData: ILoyaltyProject;
   localPoints: number;
-  projectPrizePool: IPrize[];
-  userPrizePool: IPrize[];
   isShowDetails: boolean;
+  place: number | null;
 };
 
 export const StickyMenu: FC<StickyMenuProps> = ({
   className,
   projectData,
   localPoints,
-  projectPrizePool,
-  userPrizePool,
   isShowDetails,
+  place,
 }) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
@@ -53,73 +51,95 @@ export const StickyMenu: FC<StickyMenuProps> = ({
           <ClaimPopup
             isPopupOpened={isPopupOpened}
             setIsPopupOpened={setIsPopupOpened}
-            userPrizePool={userPrizePool}
+            rewards={projectData.rewards}
             claim={claim}
           />
 
           <div className={st.content}>
-            <Trop place="40" localPoints={localPoints} />
+            {place && <Trop place={place} localPoints={localPoints} />}
 
-            <Box
-              className={classnames(
-                st.goal,
-                "c-font-16-22 c-fw-500 c-font-color",
-              )}
-              component="p"
-              mt={3}
-              mb={2}
-            >
-              <Trans>Your current prize-pool</Trans>
-
-              <Tooltip value="" placement="top" followCursor>
+            {(projectData.projectInvestorInfo.curentPrizePool.whitelisting ||
+              projectData.projectInvestorInfo.curentPrizePool.tokens.length >
+                0) && (
+              <>
                 <Box
                   className={classnames(
-                    st.tooltip,
-                    "c-font-10-10 c-font-color-2",
+                    st.goal,
+                    "c-font-16-22 c-fw-500 c-font-color",
                   )}
-                  component="span"
-                  ml={0.5}
+                  component="p"
+                  mt={3}
+                  mb={2}
                 >
-                  ?
+                  <Trans>Your current prize-pool</Trans>
+
+                  <Tooltip value="" placement="top" followCursor>
+                    <Box
+                      className={classnames(
+                        st.tooltip,
+                        "c-font-10-10 c-font-color-2",
+                      )}
+                      component="span"
+                      ml={0.5}
+                    >
+                      ?
+                    </Box>
+                  </Tooltip>
                 </Box>
-              </Tooltip>
-            </Box>
 
-            <Box className={st.info} mb={3}>
-              {userPrizePool &&
-                userPrizePool.length > 0 &&
-                userPrizePool.map((item: IPrize, ii) => (
-                  <QuestLabelItem
-                    title={item.title}
-                    subTitle={item.subTitle}
-                    key={ii}
-                  />
-                ))}
-            </Box>
+                <Box className={st.info} mb={3}>
+                  {projectData.projectInvestorInfo.curentPrizePool.tokens
+                    .length > 0 &&
+                    projectData.projectInvestorInfo.curentPrizePool.tokens.map(
+                      (rewardItem: RewardToken, ri) => (
+                        <QuestLabelItem
+                          key={ri}
+                          title={rewardItem.symbol}
+                          subTitle={rewardItem.amount}
+                          image=""
+                        />
+                      ),
+                    )}
 
-            <Button
-              className={st.button}
-              style="task"
-              size="task"
-              type="button"
-              loading={!isLoaded}
-              disabled={true}
-              onClick={() => setIsPopupOpened(true)}
-            >
-              <Trans>Claim</Trans>
-            </Button>
-
-            <Box mt={3} className={st.desctop}>
-              <PrizePool data={projectPrizePool} />
-            </Box>
-
-            <Box className={st.mobile}>
-              <ShowMore isOpened={isShowDetails} hideBtn={true}>
-                <Box mt={3}>
-                  <PrizePool data={projectPrizePool} />
+                  {projectData.projectInvestorInfo.curentPrizePool
+                    .whitelisting && <QuestLabelItem title={"WL"} />}
                 </Box>
-              </ShowMore>
-            </Box>
+
+                <Button
+                  className={st.button}
+                  style="task"
+                  size="task"
+                  type="button"
+                  loading={!isLoaded}
+                  disabled={true}
+                  onClick={() => setIsPopupOpened(true)}
+                >
+                  <Trans>Claim</Trans>
+                </Button>
+              </>
+            )}
+
+            {projectData.projectInvestorInfo &&
+              projectData.projectInvestorInfo.rewardsTable &&
+              projectData.projectInvestorInfo.rewardsTable.length > 0 && (
+                <>
+                  <Box mt={3} className={st.desctop}>
+                    <PrizePool
+                      data={projectData.projectInvestorInfo.rewardsTable}
+                    />
+                  </Box>
+
+                  <Box className={st.mobile}>
+                    <ShowMore isOpened={isShowDetails} hideBtn={true}>
+                      <Box mt={3}>
+                        <PrizePool
+                          data={projectData.projectInvestorInfo.rewardsTable}
+                        />
+                      </Box>
+                    </ShowMore>
+                  </Box>
+                </>
+              )}
           </div>
         </div>
       )}

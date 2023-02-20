@@ -2,12 +2,12 @@ import { FC } from "react";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
-import { IPrize } from "@models";
+import { RewardTable } from "@models";
 
 import st from "./prize-pool.module.css";
 
 type Props = {
-  data: IPrize[];
+  data: RewardTable[];
 };
 
 export const PrizePool: FC<Props> = ({ data }: Props) => {
@@ -23,14 +23,14 @@ export const PrizePool: FC<Props> = ({ data }: Props) => {
 
       {data &&
         data.length > 0 &&
-        data.map((item: IPrize) => (
+        data.map((item: RewardTable) => (
           <Box className={st["info-item"]} mb={0.5} key={item.place}>
             <p className="c-font-16-20 c-font-color">{item.place}</p>
 
             <div className={st["info-decor"]} />
 
             <p className="c-font-16-20 c-font-color-3 c-nowrap c-text-right">
-              {item.title}
+              {item.placeRewards}
             </p>
           </Box>
         ))}
