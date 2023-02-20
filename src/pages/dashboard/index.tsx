@@ -273,7 +273,7 @@ const Dashboard = () => {
           campaign_name: sourceInfo?.campaign_name || "unknown",
           campaign_creative: sourceInfo?.campaign_creative || "unknown",
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
-          active_quests: accountInfo?.activeQuests || "unknown",
+          active_quests: accountInfo?.activeQuests || 0,
         },
       });
 

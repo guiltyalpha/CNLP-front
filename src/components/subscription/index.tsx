@@ -79,7 +79,7 @@ export const Subscription = () => {
               campaign_creative: sourceInfo?.campaign_creative || "unknown",
               user_creation_time:
                 accountInfo?.investorCreatingTime || "unknown",
-              active_quests: accountInfo?.activeQuests || "unknown",
+              active_quests: accountInfo?.activeQuests || 0,
             },
           });
 
@@ -133,7 +133,7 @@ export const Subscription = () => {
         <button
           className={classnames(
             { [st.loading]: !isLoaded, [st.success]: isSuccess },
-            'c-button-icon',
+            "c-button-icon",
           )}
           onClick={handleClick}
           disabled={!isLoaded}
