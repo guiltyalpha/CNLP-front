@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button, QuestLabelItem } from "@components";
-import { IPrize } from "@models";
+import { Rewards, RewardToken } from "@models";
 
 import accountImg from "@assets/images/account/account.png";
 
@@ -12,14 +12,14 @@ import st from "./claim-popup.module.css";
 
 type Props = {
   isPopupOpened: boolean;
-  userPrizePool: IPrize[];
+  rewards: Rewards;
   setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
   claim: () => Promise<void>;
 };
 
 export const ClaimPopup: FC<Props> = ({
   isPopupOpened,
-  userPrizePool,
+  rewards,
   setIsPopupOpened,
   claim,
 }) => {
@@ -69,17 +69,21 @@ export const ClaimPopup: FC<Props> = ({
                 <Trans>place and earned:</Trans>
               </Box>
 
-              <Box className={st.info} mb={3}>
-                {userPrizePool &&
-                  userPrizePool.length > 0 &&
-                  userPrizePool.map((item: IPrize, ii) => (
-                    <QuestLabelItem
-                      title={item.title}
-                      subTitle={item.subTitle}
-                      key={ii}
-                    />
-                  ))}
-              </Box>
+              {(rewards.whitelisting || rewards.tokens.length > 0) && (
+                <Box className={st.info} mb={3}>
+                  {rewards.tokens.length > 0 &&
+                    rewards.tokens.map((rewardItem: RewardToken, ri) => (
+                      <QuestLabelItem
+                        key={ri}
+                        title={rewardItem.amount}
+                        subTitle={rewardItem.symbol}
+                        image=""
+                      />
+                    ))}
+
+                  {rewards.whitelisting && <QuestLabelItem title={"WL"} />}
+                </Box>
+              )}
 
               <footer className={st.footer}>
                 <Button

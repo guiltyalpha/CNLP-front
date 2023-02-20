@@ -87,6 +87,27 @@ export interface ILoyaltyProject {
   claimingEndAt: string | null;
   projectDescription: string;
   loyaltyTasks?: ILoyaltyTask[];
+  projectInvestorInfo: StickyMenuInvestorInfo;
+}
+
+export interface StickyMenuInvestorInfo {
+  scoreboard: LoyaltyProjectsScoreboard[];
+  rewardsTable: RewardTable[];
+  place: number;
+  earnedPoints: number;
+  curentPrizePool: Rewards;
+}
+
+export interface LoyaltyProjectsScoreboard {
+  id: number;
+  place: number;
+  wallet: string;
+  earnedPoints: number;
+}
+
+export interface RewardTable {
+  place: string;
+  placeRewards: string;
 }
 
 export enum LoyaltyProjectStatuses {
@@ -103,7 +124,7 @@ export interface PartnerProject {
   name: string;
 }
 
-interface Rewards {
+export interface Rewards {
   whitelisting?: boolean | undefined;
   tokens: RewardToken[];
 }
@@ -118,16 +139,6 @@ export interface IUserInfo {
   earnedPoints: number;
   projectTasksCount: number;
   wallet: string;
-}
-
-export interface IScore {
-  id: number;
-  place: number;
-  wallet: string;
-  earnedPoints: number;
-  projectTasksCount: number;
-  completedProjectTasksCount: number;
-  userInfo: IUserInfo | null;
 }
 
 export interface ILoyaltyMultipleSuggestion {

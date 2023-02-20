@@ -6,12 +6,15 @@ import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, IScore } from "@models";
+import {
+  ILoyaltyProject,
+  ILoyaltyTask,
+  LoyaltyProjectsScoreboard,
+} from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
 import { loyaltyService } from "@api";
-import { IPrize } from "@models";
 
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
@@ -24,47 +27,6 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
-
-  const userPrizePool: IPrize[] = [
-    {
-      title: "112",
-      subTitle: "USDT",
-    },
-    {
-      title: "78",
-      subTitle: "NFT",
-    },
-    {
-      title: "40",
-      subTitle: "AQ",
-    },
-    {
-      title: "W",
-    },
-  ];
-
-  const projectPrizePool: IPrize[] = [
-    {
-      place: "1",
-      title: "$60 + 800SKG",
-    },
-    {
-      place: "2",
-      title: "$40 + 400SKG",
-    },
-    {
-      place: "3",
-      title: "$30 + 200SKG",
-    },
-    {
-      place: "4-10",
-      title: "$10 + 100SKG",
-    },
-    {
-      place: "11-20",
-      title: "100SKG",
-    },
-  ];
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -79,8 +41,9 @@ const QuestProject = () => {
   const [isScoresLoaded, setIsScoresLoaded] = useState<boolean>(false);
   const [isShowDetails, setIsShowDetails] = useState<boolean>(false);
 
-  const [scores, setScores] = useState<IScore[]>([]);
+  const [scores, setScores] = useState<LoyaltyProjectsScoreboard[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
+  const [userPlace, setUserPlace] = useState<number | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
   const [localPoints, setLocalPoints] = useState<number>(0);
 
@@ -144,10 +107,17 @@ const QuestProject = () => {
       if (data.loyaltyTasks) {
         setLocalTasksData(data.loyaltyTasks);
       }
+
+      if (data.projectInvestorInfo) {
+        setScores(data.projectInvestorInfo.scoreboard);
+        setLocalPoints(data.projectInvestorInfo.earnedPoints);
+        setUserPlace(data.projectInvestorInfo.place);
+      }
     } catch (error: any) {
       LoggerService.error("Failed during get project data", error);
     } finally {
       setIsLoaded(true);
+      setIsScoresLoaded(true);
     }
   };
 
@@ -160,8 +130,10 @@ const QuestProject = () => {
       setIsScoresLoaded(false);
       const { data: scoreboardData } =
         await loyaltyService.getLoyaltyScoreboard(id);
+
       setScores(scoreboardData.scoreboard);
       setLocalPoints(scoreboardData.userInfo.earnedPoints);
+      setUserPlace(scoreboardData.userInfo.place);
     } catch (error) {
       LoggerService.error("Failed during getScores", error);
     } finally {
@@ -170,7 +142,6 @@ const QuestProject = () => {
   };
 
   useEffect(() => {
-    getScores();
     getProjectData();
   }, [accountInfo]);
 
@@ -207,14 +178,15 @@ const QuestProject = () => {
                 </Box>
 
                 <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
-                  <StickyMenu
-                    className={st["sticky-menu"]}
-                    projectData={projectData}
-                    localPoints={localPoints}
-                    projectPrizePool={projectPrizePool}
-                    userPrizePool={userPrizePool}
-                    isShowDetails={isShowDetails}
-                  />
+                  {userPlace !== 0 && (
+                    <StickyMenu
+                      className={st["sticky-menu"]}
+                      projectData={projectData}
+                      localPoints={localPoints}
+                      place={userPlace}
+                      isShowDetails={isShowDetails}
+                    />
+                  )}
 
                   <Scoreboard
                     className={st.scoreboard}
