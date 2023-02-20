@@ -1,4 +1,4 @@
-import React from "react";
+import { useCallback } from "react";
 
 import {
   QuestionTask,
@@ -59,33 +59,41 @@ export const Items = ({
     AppContext,
     state => state.accountInfo,
   );
+  const getAccountInfo = useContextSelector(
+    AppContext,
+    state => state.getUserInitialInfo,
+  );
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
   const location = useLocation();
 
-  const trackIsDone = ({
-    taskName,
-    taskPoints,
-    questPointsSum,
-  }: ITaskTrackingData) => {
-    amplitude.captureEvent({
-      eventType: "quest_task_done",
-      eventOptions: {
-        task_name: taskName,
-        task_points: taskPoints,
-        quest_points_sum: questPointsSum,
-        previous_page: prevLocation?.current || "unknown",
-        current_page: location.pathname,
-        is_wallet_connected: Boolean(isWalletConnected),
-        is_logined: Boolean(accountInfo?.connected),
-        campaign_source: sourceInfo?.campaign_source || "unknown",
-        campaign_name: sourceInfo?.campaign_name || "unknown",
-        campaign_creative: sourceInfo?.campaign_creative || "unknown",
-        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
-        active_quests: accountInfo?.activeQuests || "unknown",
-      },
-    });
-  };
+  const trackIsDone = useCallback(
+    async ({ taskName, taskPoints, questPointsSum }: ITaskTrackingData) => {
+      if (!getAccountInfo) {
+        return;
+      }
+      await getAccountInfo();
+
+      amplitude.captureEvent({
+        eventType: "quest_task_done",
+        eventOptions: {
+          task_name: taskName,
+          task_points: taskPoints,
+          quest_points_sum: questPointsSum,
+          previous_page: prevLocation?.current || "unknown",
+          current_page: location.pathname,
+          is_wallet_connected: Boolean(isWalletConnected),
+          is_logined: Boolean(accountInfo?.connected),
+          campaign_source: sourceInfo?.campaign_source || "unknown",
+          campaign_name: sourceInfo?.campaign_name || "unknown",
+          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
+          active_quests: accountInfo?.activeQuests || 0,
+        },
+      });
+    },
+    [accountInfo],
+  );
 
   return (
     <section className={st.tasks}>
