@@ -103,6 +103,7 @@ export const Input = ({
   onFocus,
   onBlur,
   onKeyDown,
+  onClick,
 }: Props) => {
   return (
     <CustomInput
@@ -119,6 +120,7 @@ export const Input = ({
       onFocus={onFocus}
       onBlur={onBlur}
       onKeyDown={onKeyDown}
+      onClick={onClick}
     />
   );
 };
