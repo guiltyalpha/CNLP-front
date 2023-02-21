@@ -74,7 +74,15 @@ export const SearchInput: FC<SearchInputProps> = ({
 
   return (
     <div className={st["container"]} ref={search}>
-      <div className={st["input-wrapper"]} ref={setReferenceElement}>
+      <form
+        onSubmit={e => {
+          e.preventDefault();
+
+          onSearch(inputValue);
+        }}
+        className={st["input-wrapper"]}
+        ref={setReferenceElement}
+      >
         <Input
           type="text"
           value={inputValue}
@@ -102,7 +110,7 @@ export const SearchInput: FC<SearchInputProps> = ({
         >
           <Icon name="quest-search" size="20" />
         </Button>
-      </div>
+      </form>
 
       {isDisplayed && (
         <div
