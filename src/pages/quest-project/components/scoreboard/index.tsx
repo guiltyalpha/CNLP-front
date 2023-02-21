@@ -159,17 +159,32 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                 <img className="lazyload" src={scoreboard} title="scoreboard" />
               </div>
 
-              <p
-                className={classnames(
-                  st.text,
-                  "c-font-16-22 c-font-color c-text-center",
-                )}
-              >
-                <Trans>
-                  No one has started the tasks, be the first and get the first
-                  place
-                </Trans>
-              </p>
+              <div className={st.content}>
+                <Box className={st.position} mb={2}>
+                  <Icon name="place-1" size="40" />
+
+                  <p
+                    className={classnames(
+                      st.point,
+                      "c-font-16-22 c-font-color-12 c-text-center",
+                    )}
+                  >
+                    1
+                  </p>
+                </Box>
+
+                <p
+                  className={classnames(
+                    st.text,
+                    "c-font-16-22 c-font-color c-text-center",
+                  )}
+                >
+                  <Trans>
+                    No one has started the tasks, be the first and get the first
+                    place
+                  </Trans>
+                </p>
+              </div>
             </section>
           )}
         </>
