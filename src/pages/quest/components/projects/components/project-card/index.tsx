@@ -83,7 +83,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
             ))}
         </Box>
 
-        {data.partnerProjects.length === 1 && data.title && (
+        {data.partnerProjects.length > 1 && data.title && (
           <Box className={"c-font-20-24 c-font-color"} mt={0.5} mb={1}>
             {data.title}
           </Box>
