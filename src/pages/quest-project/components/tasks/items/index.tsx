@@ -165,6 +165,23 @@ export const Items: FC<ItemsProps> = ({
 
       {regularTasks.length > 0 &&
         regularTasks.map((task: ILoyaltyTask) => {
+          if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
+            return (
+              <WatchVideoTask
+                key={task.id}
+                data={task}
+                projectSoonStatus={projectSoonStatus}
+                projectExpiredStatus={projectExpiredStatus}
+                localTasksData={localTasksData}
+                localPoints={localPoints}
+                setLocalTasksData={setLocalTasksData}
+                setLocalPoints={setLocalPoints}
+                getScores={getScores}
+                trackIsDone={trackIsDone}
+              />
+            );
+          }
+
           if (task.type === ELoyaltyTasks.PARTNER) {
             return (
               <PartnerTask
