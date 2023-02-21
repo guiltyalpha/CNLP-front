@@ -1,6 +1,5 @@
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
-
 import { Box } from "@mui/material";
 
 import { Button } from "@components";
