@@ -53,7 +53,10 @@ export const AlphaLoyaltyIncome = () => {
       <Box component="header" className={st.header} mb={1.5}>
         <p className="c-font-14-20 c-font-color">AlphaQuest Income</p>
 
-        <Link to="/quest" className={classnames(st.link, "c-font-14-20")}>
+        <Link
+          to="/quest?page=1&trending=trending&status=active"
+          className={classnames(st.link, "c-font-14-20")}
+        >
           <Trans>All projects</Trans>
         </Link>
       </Box>

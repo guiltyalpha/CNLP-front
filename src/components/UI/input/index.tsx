@@ -40,7 +40,7 @@ const CustomInput = React.forwardRef(
               {...props}
             />
 
-            {props.value && (
+            {props.value && props.clearBtn && (
               <div
                 style={{
                   position: "absolute",
@@ -85,6 +85,7 @@ interface Props extends InputUnstyledProps {
   name?: string;
   styles?: IInputType;
   type?: "text" | "number" | "password";
+  clearBtn?: boolean;
 }
 
 export const Input = ({
@@ -97,7 +98,11 @@ export const Input = ({
   error,
   errortext,
   type,
+  clearBtn,
   onChange,
+  onFocus,
+  onBlur,
+  onKeyDown,
 }: Props) => {
   return (
     <CustomInput
@@ -111,6 +116,9 @@ export const Input = ({
       type={type}
       errortext={errortext}
       onChange={onChange}
+      onFocus={onFocus}
+      onBlur={onBlur}
+      onKeyDown={onKeyDown}
     />
   );
 };
@@ -118,4 +126,5 @@ export const Input = ({
 Input.defaultProps = {
   styles: "primary",
   type: "text",
+  clearBtn: true,
 } as Partial<Props>;

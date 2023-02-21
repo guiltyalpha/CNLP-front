@@ -58,11 +58,11 @@ export interface ILoyaltyTask {
   status: ETaskStatus;
   points: number;
   body: any;
-  // tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";
 }
 
 export interface IGetLoyaltyProjects {
+  isShowMore: boolean;
   loyaltyProjects: ILoyaltyProjects[];
   projectsTitle: string[];
 }

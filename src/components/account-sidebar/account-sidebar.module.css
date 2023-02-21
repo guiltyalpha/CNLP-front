@@ -11,7 +11,7 @@
   font-family: var(--font-family-1);
   overflow: hidden;
   z-index: 11;
-  transition: left .3s;
+  transition: left 0.3s;
 }
 
 .wrapper.opend {
@@ -43,7 +43,7 @@
   margin-right: 0 !important;
   margin-left: auto;
   color: var(--sidebar-select-color);
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .icon.opened {
