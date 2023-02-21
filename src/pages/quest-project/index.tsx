@@ -178,15 +178,13 @@ const QuestProject = () => {
                 </Box>
 
                 <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
-                  {userPlace !== 0 && (
-                    <StickyMenu
-                      className={st["sticky-menu"]}
-                      projectData={projectData}
-                      localPoints={localPoints}
-                      place={userPlace}
-                      isShowDetails={isShowDetails}
-                    />
-                  )}
+                  <StickyMenu
+                    className={st["sticky-menu"]}
+                    projectData={projectData}
+                    localPoints={localPoints}
+                    place={userPlace}
+                    isShowDetails={isShowDetails}
+                  />
 
                   <Scoreboard
                     className={st.scoreboard}

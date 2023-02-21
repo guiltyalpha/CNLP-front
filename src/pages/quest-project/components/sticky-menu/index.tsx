@@ -56,7 +56,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
           />
 
           <div className={st.content}>
-            {place && <Trop place={place} localPoints={localPoints} />}
+            <Trop place={place} localPoints={localPoints} />
 
             {(projectData.projectInvestorInfo.curentPrizePool.whitelisting ||
               projectData.projectInvestorInfo.curentPrizePool.tokens.length >

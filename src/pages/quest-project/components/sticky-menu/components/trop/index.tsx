@@ -1,5 +1,4 @@
 import { FC } from "react";
-import { useRef } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
@@ -10,7 +9,7 @@ import { HelperService } from "@services";
 import st from "./trop.module.css";
 
 type Props = {
-  place: number;
+  place: number | null;
   localPoints: number;
 };
 
@@ -23,7 +22,7 @@ export const Trop: FC<Props> = ({ place, localPoints }) => {
           mt={1.5}
           mb={0.625}
         >
-          {place}
+          {place === 0 ? "-" : place}
         </Box>
 
         <div className={st.icon}>

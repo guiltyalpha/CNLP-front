@@ -1,6 +1,6 @@
-import { useEffect, useState, useRef, useMemo, useCallback } from "react";
-import { useContextSelector } from "use-context-selector";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
+import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -31,41 +31,34 @@ const enum EFilterCategories {
   status = "Statuses",
 }
 
-const POST_PER_PAGE = 9;
-
 const anchorId = "projects";
-let initialRender = true;
 
 const Quest = () => {
   const componentMounted = useRef(true);
   const location = useLocation();
-
   const [searchParams, setSearchParams] = useSearchParams();
+
   const [activeFilters, setActiveFilters] = useState<IFilterItem[]>([]);
-  const [filterParams, setFilterParams] = useState<{ [key: string]: string }>(
-    {},
-  );
 
   const filterCampaings = searchParams.get("trending") || "";
   const filterRewards = searchParams.get("reward") || "";
   const filterStatuses = searchParams.get("status") || "";
+  const filterSearch = searchParams.get("search") || "";
+
+  const [campaingsVal, setCampaingsVal] = useState<string>(filterCampaings);
+  const [rewardsVal, setRewardsVal] = useState<string>(filterRewards);
+  const [statusesVal, setStatusesVal] = useState<string>(filterStatuses);
+  const [searchVal, setSearchVal] = useState<string>(filterSearch);
+
+  const [inputValue, setInputValue] = useState<string>(filterSearch);
+  const [searchValues, setSearchValues] = useState<string[]>([]);
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isMoreLoaded, setIsMoreLoaded] = useState<boolean>(true);
   const [allProjects, setAllProjects] = useState<ILoyaltyProjects[]>([]);
 
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pages, setPages] = useState<number>(1);
-
-  const [searchVal, setSearchVal] = useState<string>("");
-
-  const hasMore = useMemo(() => {
-    if (currentPage < pages) {
-      return true;
-    }
-
-    return false;
-  }, [pages, currentPage]);
+  const [hasMore, setHasMore] = useState<boolean>(false);
 
   const [filtersData, setFiltersData] = useState<IFilterData[]>([
     {
@@ -158,13 +151,31 @@ const Quest = () => {
 
   const handleMore = async () => {
     setIsMoreLoaded(false);
+
     const newPage = currentPage + 1;
     setCurrentPage(newPage);
 
-    const params = {
-      ...filterParams,
-      page: newPage,
+    const params: { [key: string]: string } = {
+      page: `${newPage}`,
     };
+
+    if (campaingsVal) {
+      params.trending = campaingsVal;
+    }
+
+    if (rewardsVal) {
+      params.reward = rewardsVal;
+    }
+
+    if (statusesVal) {
+      params.status = statusesVal;
+    }
+
+    if (searchVal) {
+      params.search = searchVal;
+    }
+
+    setSearchParams(params);
 
     try {
       const { data } = await loyaltyService.getLoyaltyProjectsData(params);
@@ -172,6 +183,8 @@ const Quest = () => {
       if (componentMounted.current && data) {
         setAllProjects([...allProjects, ...data.loyaltyProjects]);
       }
+
+      setHasMore(data.isShowMore);
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
     } finally {
@@ -181,11 +194,27 @@ const Quest = () => {
 
   const getProjects = async () => {
     setIsLoaded(false);
-
-    const params = {
-      ...filterParams,
-      page: currentPage,
+    const params: { [key: string]: string } = {
+      page: `${currentPage}`,
     };
+
+    if (campaingsVal) {
+      params.trending = campaingsVal;
+    }
+
+    if (rewardsVal) {
+      params.reward = rewardsVal;
+    }
+
+    if (statusesVal) {
+      params.status = statusesVal;
+    }
+
+    if (searchVal) {
+      params.search = searchVal;
+    }
+
+    setSearchParams(params);
 
     try {
       const { data } = await loyaltyService.getLoyaltyProjectsData(params);
@@ -194,8 +223,9 @@ const Quest = () => {
         setAllProjects(data.loyaltyProjects);
       }
 
-      const pages = Math.ceil(data.projectsTitle.length / POST_PER_PAGE);
-      setPages(pages);
+      setSearchValues(data.projectsTitle);
+
+      setHasMore(data.isShowMore);
     } catch (error: any) {
       LoggerService.error("Error during event response", error);
     } finally {
@@ -241,24 +271,12 @@ const Quest = () => {
       });
     });
 
-    const params: { [key: string]: string } = {};
-
-    if (postTrending) {
-      params.trending = postTrending;
-    }
-
-    if (postReward) {
-      params.reward = postReward;
-    }
-
-    if (postStatus) {
-      params.status = postStatus;
-    }
+    setCampaingsVal(postTrending);
+    setRewardsVal(postReward);
+    setStatusesVal(postStatus);
 
     setCurrentPage(1);
     setActiveFilters(activeFilterItem);
-    setFilterParams(params);
-    setSearchParams(params);
   }, [filtersData]);
 
   useEffect(() => {
@@ -266,12 +284,8 @@ const Quest = () => {
   }, [filtersData]);
 
   useEffect(() => {
-    if (initialRender) {
-      initialRender = false;
-    } else {
-      getProjects();
-    }
-  }, [filterParams]);
+    getProjects();
+  }, [campaingsVal, rewardsVal, statusesVal, searchVal]);
 
   useEffect(() => {
     return () => {
@@ -315,19 +329,33 @@ const Quest = () => {
         >
           <Filter
             className={st.filter}
-            searchInput={true}
             filtersData={filtersData}
             activeFilters={activeFilters}
+            searchInput={true}
+            inputValue={inputValue}
+            searchItems={searchValues}
+            setInputValue={setInputValue}
             setFiltersData={setFiltersData}
             onSearch={setSearchVal}
           />
         </Box>
 
+        {searchVal && (
+          <Box
+            component="p"
+            id={anchorId}
+            className="c-font-20-24 c-font-color"
+            mb={3}
+          >
+            {allProjects.length} <Trans>results found for</Trans> "{searchVal}"
+          </Box>
+        )}
+
         <Box mb={3}>
           <Projects projects={allProjects} isLoaded={isLoaded} />
         </Box>
 
-        {hasMore && (
+        {hasMore && isLoaded && (
           <Box mb={5} className={"c-flex-center"}>
             <Button
               style={"secondary"}

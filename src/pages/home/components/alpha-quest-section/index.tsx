@@ -48,7 +48,7 @@ export const AlphaQuest = () => {
         <Button
           className={st.button}
           style="colorfull"
-          href="/quest"
+          href="/quest?page=1&trending=trending&status=active"
           target="_self"
         >
           <div>AlphaQuest</div>

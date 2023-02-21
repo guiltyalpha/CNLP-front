@@ -27,12 +27,9 @@ export const Projects: FC<ProjectsProps> = ({ projects, isLoaded }) => {
             </section>
           ) : (
             <p
-              className={classNames(
-                st.message,
-                "c-font-16-20 c-sm-font-20-24 c-fw-500 c-font-color-9",
-              )}
+              className={classNames(st.message, "c-font-16-20 c-font-color-9")}
             >
-              <Trans>There are no projects</Trans>
+              <Trans>No projects found.</Trans>
             </p>
           )}
         </>

@@ -13,20 +13,26 @@ import st from "./filter.module.css";
 
 type FilterProps = {
   className?: string;
+  isDisabled?: boolean;
   activeFilters: IFilterItem[];
   filtersData: IFilterData[];
-  isDisabled?: boolean;
+  searchItems: string[];
   searchInput?: boolean;
+  inputValue: string;
+  setInputValue: React.Dispatch<React.SetStateAction<string>>;
   setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
   onSearch?: (e: any) => void;
 };
 
 export const Filter: FC<FilterProps> = ({
   className,
+  isDisabled = false,
   activeFilters,
   filtersData,
-  isDisabled = false,
+  searchItems,
   searchInput = false,
+  inputValue,
+  setInputValue,
   setFiltersData,
   onSearch,
 }) => {
@@ -36,8 +42,6 @@ export const Filter: FC<FilterProps> = ({
 
   const handleClearSingle = (item: IFilterItem) => {
     filtersData.forEach(filter => {
-      const items: IFilterItem[] = [];
-
       try {
         filter.items.forEach((filterItem: IFilterItem) => {
           if (filterItem.title === item.title) {
@@ -102,7 +106,12 @@ export const Filter: FC<FilterProps> = ({
         ))}
 
         {searchInput && onSearch && (
-          <SearchInput items={[]} onSearch={onSearch} />
+          <SearchInput
+            items={searchItems}
+            inputValue={inputValue}
+            setInputValue={setInputValue}
+            onSearch={onSearch}
+          />
         )}
       </div>
 

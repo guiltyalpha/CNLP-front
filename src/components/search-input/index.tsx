@@ -1,129 +1,135 @@
 import {
-  ChangeEvent,
   FC,
   KeyboardEvent,
-  useCallback,
-  useEffect,
+  useMemo,
   useState,
+  useRef,
+  ChangeEvent,
 } from "react";
-import st from "./search-input.module.css";
-import classnames from "classnames";
-import { Icon } from "@components";
-import { CSSTransition } from "react-transition-group";
-import { useDebounce } from "@hooks/useDebounce";
+import ReactHtmlParser from "html-react-parser";
+import { usePopper } from "react-popper";
 
-interface IProps {
-  onSearch: (v?: string) => void;
-  isSuccess?: boolean | null;
-  isLoaded?: boolean | null;
+import classnames from "classnames";
+import { Button, Icon, Input } from "@components";
+import { useOnClickOutside } from "@hooks";
+
+import st from "./search-input.module.css";
+
+interface SearchInputProps {
   items: string[];
+  inputValue: string;
+  setInputValue: React.Dispatch<React.SetStateAction<string>>;
+  onSearch: (v?: string) => void;
 }
 
-export const SearchInput: FC<IProps> = ({
-  isLoaded = null,
-  isSuccess = null,
+export const SearchInput: FC<SearchInputProps> = ({
   items = [],
+  inputValue,
+  setInputValue,
   onSearch,
 }) => {
-  //States
-  const [value, setValue] = useState<string>("");
-  const debounceValue = useDebounce(value, 300);
-  const [showItems, setShowItems] = useState<boolean>(false);
+  const [isDisplayed, setIsDislayed] = useState<boolean>(false);
 
-  //Methods
-  const handleClick = useCallback(() => {
-    onSearch(value);
-  }, [value]);
+  const search = useRef(null);
+  const [referenceElement, setReferenceElement] =
+    useState<HTMLElement | null>();
+  const [popperElement, setPopperElement] = useState<HTMLElement | null>();
 
-  const handleChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
-    setValue(e.target.value);
-    setShowItems(!!e.target.value);
-  }, []);
+  const { styles, attributes } = usePopper(referenceElement, popperElement, {
+    modifiers: [
+      {
+        name: "offset",
+        options: {
+          offset: [0, 4],
+        },
+      },
+    ],
+    placement: "bottom-end",
+    strategy: "absolute",
+  });
 
-  const handleKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLInputElement>) => {
-      if (e.code === "Enter") {
-        onSearch(value);
-      }
-    },
-    [value],
-  );
+  const boldString = (str: string, substr: string) => {
+    const regexp = RegExp(substr, "gi");
 
-  const handleSelectItem = useCallback((item: string) => {
-    return () => onSearch(item);
-  }, []);
+    return str.replace(regexp, "<span>$&</span>");
+  };
 
-  const handleClickBackdrop = useCallback(() => {
-    return setShowItems(false);
-  }, []);
+  useOnClickOutside(search, e => {
+    const el = (e.target as HTMLElement).closest(".customselector");
 
-  //Effects
+    if (!el) {
+      setIsDislayed(false);
+    }
+  });
 
-  useEffect(() => {
-    onSearch(debounceValue);
-  }, [debounceValue]);
+  const filteredList = useMemo(() => {
+    if (inputValue) {
+      return items.filter(item =>
+        item.toLowerCase().includes(inputValue.toLowerCase()),
+      );
+    }
+
+    return items;
+  }, [inputValue, items]);
 
   return (
-    <div className={st["container"]}>
-      <div className={st["input-wrapper"]}>
-        <input
-          className={"c-input"}
+    <div className={st["container"]} ref={search}>
+      <div className={st["input-wrapper"]} ref={setReferenceElement}>
+        <Input
           type="text"
-          onKeyDown={handleKeyDown}
-          onChange={handleChange}
+          value={inputValue}
           placeholder={"Search"}
+          clearBtn={false}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => {
+            const { value } = e.target;
+            setInputValue(value.toLowerCase());
+          }}
+          onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
+            if (e.key === "Enter") {
+              onSearch(inputValue);
+            }
+          }}
+          onFocus={() => {
+            setIsDislayed(true);
+          }}
         />
-        <button
-          className={classnames(
-            { [st.loading]: isLoaded === false, [st.success]: isSuccess },
-            "c-button-icon",
-          )}
-          onClick={handleClick}
-          disabled={isLoaded === false}
+
+        <Button
+          className={st.button}
+          style="icon"
+          type="button"
+          onClick={() => onSearch(inputValue)}
         >
-          {isLoaded === null && <Icon name="quest-search" size="20" />}
-
-          {isLoaded && isSuccess === false && (
-            <Icon name="check-mark" size="20" />
-          )}
-
-          {isLoaded === false && (
-            <Icon className={classnames("rotating")} name="loading" size="20" />
-          )}
-        </button>
+          <Icon name="quest-search" size="20" />
+        </Button>
       </div>
 
-      <CSSTransition
-        in={showItems}
-        timeout={200}
-        classNames={{
-          enter: st["dropdown-enter"],
-          enterActive: st["dropdown-enter-active"],
-          exit: st["dropdown-exit"],
-          exitActive: st["dropdown-exit-active"],
-        }}
-        unmountOnExit
-      >
-        {
-          <ul className={st["dropdown"]}>
-            {items.map((item, i) => (
-              <li
-                onClick={handleSelectItem(item)}
-                key={i}
-                className={classnames(
-                  "c-font-16-22 c-fw-400 c-font-color-8",
-                  st["item"],
-                )}
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-        }
-      </CSSTransition>
+      {isDisplayed && (
+        <div
+          className={st["dropdown"]}
+          ref={setPopperElement}
+          style={{ ...styles.popper }}
+          {...attributes.popper}
+        >
+          {filteredList.map((item, i) => (
+            <button
+              key={i}
+              className={classnames(
+                "c-font-16-22 c-fw-400 c-font-color-8",
+                st["item"],
+              )}
+              onClick={() => {
+                const value = item.toLowerCase();
 
-      {showItems && (
-        <div className={st["backdrop"]} onClick={handleClickBackdrop} />
+                setInputValue(value);
+                setIsDislayed(false);
+                onSearch(value);
+              }}
+            >
+              <p>{ReactHtmlParser(boldString(item, inputValue))}</p>
+            </button>
+          ))}
+        </div>
       )}
     </div>
   );
