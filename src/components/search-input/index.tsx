@@ -88,6 +88,10 @@ export const SearchInput: FC<SearchInputProps> = ({
           value={inputValue}
           placeholder={"Search"}
           clearBtn={false}
+          onClick={() => {
+            alert(".");
+            setIsDislayed(true);
+          }}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             const { value } = e.target;
             setInputValue(value.toLowerCase());
@@ -96,9 +100,6 @@ export const SearchInput: FC<SearchInputProps> = ({
             if (e.key === "Enter") {
               onSearch(inputValue);
             }
-          }}
-          onFocus={() => {
-            setIsDislayed(true);
           }}
         />
 
