@@ -89,7 +89,6 @@ export const SearchInput: FC<SearchInputProps> = ({
           placeholder={"Search"}
           clearBtn={false}
           onClick={() => {
-            alert(".");
             setIsDislayed(true);
           }}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
