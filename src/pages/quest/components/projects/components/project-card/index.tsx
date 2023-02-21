@@ -3,6 +3,7 @@ import { Box } from "@mui/material";
 import { Link } from "react-router-dom";
 import { Trans } from "@lingui/macro";
 import { DateTime } from "luxon";
+import classnames from "classnames";
 
 import { ProjectInfo, CountDown, QuestLabelItem } from "@components";
 import {
@@ -50,7 +51,13 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
   }, [data]);
 
   return (
-    <Link to={`/quest/${data.linkTitle}`} className={st.wrapper}>
+    <Link
+      to={`/quest/${data.linkTitle}`}
+      className={classnames(st.wrapper, {
+        [st.participated]:
+          data.status === LoyaltyProjectStatuses.Participating.toLowerCase(),
+      })}
+    >
       <div className={st.content}>
         <Box mb={2}>
           <Box className={st.head} mb={1.5}>
