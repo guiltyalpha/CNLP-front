@@ -73,7 +73,11 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                 >
                   <Trans>Your current prize-pool</Trans>
 
-                  <Tooltip value="" placement="top" followCursor>
+                  <Tooltip
+                    value="Claimable period has not started yet"
+                    placement="top"
+                    followCursor
+                  >
                     <Box
                       className={classnames(
                         st.tooltip,

@@ -5,10 +5,15 @@
   color: initial;
   background: url("@assets/images/quest/quest-card-bg.png") no-repeat center;
   background-size: cover;
+  border: 1px solid transparent;
   border-radius: 16px;
   text-decoration: none;
   overflow: hidden;
   min-height: 252px;
+}
+
+.participated {
+  border: 1px solid #f5d47a;
 }
 
 .image {
