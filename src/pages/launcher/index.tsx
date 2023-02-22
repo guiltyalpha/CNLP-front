@@ -275,11 +275,11 @@ const Launcher = () => {
               <Trans>AlphaLauncher</Trans>
             </Box>
 
-            {/* <Filter
+            <Filter
               activeFilters={activeFilters}
               filtersData={filtersData}
               setFiltersData={setFiltersData}
-            /> */}
+            />
           </Box>
 
           {liveFilteredProjects.length > 0 && (
