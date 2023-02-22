@@ -100,7 +100,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                           key={ri}
                           title={rewardItem.symbol}
                           subTitle={rewardItem.amount}
-                          image=""
+                          image={rewardItem.logo}
                         />
                       ),
                     )}

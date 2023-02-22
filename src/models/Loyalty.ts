@@ -148,6 +148,7 @@ export interface Rewards {
 export interface RewardToken {
   symbol: string;
   amount: string;
+  logo?: string;
 }
 
 export interface IUserInfo {

@@ -21,6 +21,7 @@ export { CookiePopup } from "./cookie-popup";
 export { ProgressBar } from "./progress-bar";
 export { ProjectCard } from "./project-card";
 export { SearchInput } from "./search-input";
+export { BreadCrumbs } from "./breadcrumbs";
 export { TimeStatus } from "./time-status";
 export { VideoQuest } from "./video-quest";
 export { CountDown } from "./count-down";

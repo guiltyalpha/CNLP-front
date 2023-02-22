@@ -77,7 +77,7 @@ export const ClaimPopup: FC<Props> = ({
                         key={ri}
                         title={rewardItem.amount}
                         subTitle={rewardItem.symbol}
-                        image=""
+                        image={rewardItem.logo}
                       />
                     ))}
 
