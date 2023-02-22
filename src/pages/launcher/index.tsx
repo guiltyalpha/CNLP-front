@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect, useMemo } from "react";
+import { useRef, useState, useEffect, useMemo, useCallback } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
@@ -7,7 +7,7 @@ import { Trans } from "@lingui/macro";
 
 import { HelperService, LoggerService } from "@services";
 import { WagmiContext, AppContext } from "@context";
-import { IProjects, IFilterItem, IFilterData } from "@models";
+import { IProjects, INetwork, ISelect } from "@models";
 import { Loader } from "@components";
 import { homeService } from "@api";
 
@@ -31,72 +31,159 @@ const Launcher = () => {
   const [liveProjects, setLiveProjects] = useState<IProjects[]>([]);
   const [previousProjects, setPreviousProjects] = useState<IProjects[]>([]);
   const [upcomingProjects, setUpcomingProjects] = useState<IProjects[]>([]);
-  const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
+
+  const [categoryValues, setCategoryValues] = useState<string[]>([]);
+  const [networksValues, setNetworksValues] = useState<string[]>([]);
+  const [statusValues, setStatusValues] = useState<string[]>([]);
+
+  const categorySelectData: ISelect = useMemo(() => {
+    return {
+      title: "Category",
+      items: [
+        {
+          id: 1,
+          title: "Token sale",
+          value: "token sale",
+        },
+        {
+          id: 2,
+          title: "NFT sale",
+          value: "nft sale",
+        },
+      ],
+    };
+  }, []);
+
+  const statusSelectData: ISelect = useMemo(() => {
+    return {
+      title: "Status",
+      items: [
+        {
+          id: 1,
+          title: "Sale",
+          value: "Sale",
+        },
+        {
+          id: 2,
+          title: "Ended",
+          value: "Ended",
+        },
+        {
+          id: 3,
+          title: "Whitelisting Open",
+          value: "Whitelisting Open",
+        },
+        {
+          id: 4,
+          title: "Whitelisting Closed",
+          value: "Whitelisting Closed",
+        },
+      ],
+    };
+  }, []);
+
+  const networksSelectData: ISelect = useMemo(() => {
+    if (!networks) {
+      return {
+        id: 3,
+        title: "Network",
+        items: [],
+      };
+    }
+
+    return {
+      id: 3,
+      title: "Network",
+      items: networks.map((network: INetwork) => ({
+        id: network.chainId,
+        title: network.name,
+        value: network.name,
+      })),
+    };
+  }, [networks]);
+
+  const checkItems = (projects: IProjects[]) => {
+    const items: IProjects[] = [];
+
+    projects.forEach(project => {
+      const projectCategory = project.isNFT ? "nft sale" : "token sale";
+
+      let includeCategory = true;
+      let includeStatus = true;
+      let includeNetwork = true;
+
+      if (categoryValues.length > 0) {
+        includeCategory = HelperService.ifInclude(
+          categoryValues,
+          projectCategory,
+        );
+      }
+
+      if (statusValues.length > 0 && project.status) {
+        includeStatus = HelperService.ifInclude(statusValues, project.status);
+      }
+
+      if (networksValues.length > 0) {
+        includeNetwork = HelperService.ifInclude(
+          networksValues,
+          project.network.networkName,
+        );
+      }
+
+      if (includeCategory && includeStatus && includeNetwork) {
+        items.push(project);
+      }
+    });
+
+    return items;
+  };
+
+  const liveFilteredProjects = useMemo(() => {
+    if (
+      categoryValues.length === 0 &&
+      statusValues.length === 0 &&
+      networksValues.length === 0
+    ) {
+      return liveProjects;
+    }
+
+    const items = checkItems(liveProjects);
+
+    return items;
+  }, [liveProjects, categoryValues, networksValues, statusValues]);
+
+  const upcomingFilteredProjects = useMemo(() => {
+    if (
+      categoryValues.length === 0 &&
+      statusValues.length === 0 &&
+      networksValues.length === 0
+    ) {
+      return upcomingProjects;
+    }
+
+    const items = checkItems(upcomingProjects);
+
+    return items;
+  }, [upcomingProjects, categoryValues, networksValues, statusValues]);
+
+  const previousFilteredProjects = useMemo(() => {
+    if (
+      categoryValues.length === 0 &&
+      statusValues.length === 0 &&
+      networksValues.length === 0
+    ) {
+      return previousProjects;
+    }
+
+    const items = checkItems(previousProjects);
+
+    return items;
+  }, [previousProjects, categoryValues, networksValues, statusValues]);
 
   const getProjects = async () => {
     if (!networks) {
       return;
     }
-
-    const networksList = networks.map((network, i) => {
-      return {
-        id: i + 7,
-        title: network.name,
-        status: false,
-      };
-    });
-
-    const filterTypes = [
-      {
-        id: 1,
-        title: "Category",
-        items: [
-          {
-            id: 1,
-            title: "Token sale",
-            status: false,
-          },
-          {
-            id: 2,
-            title: "NFT sale",
-            status: false,
-          },
-        ],
-      },
-      {
-        id: 2,
-        title: "Status",
-        items: [
-          {
-            id: 3,
-            title: "Sale",
-            status: false,
-          },
-          {
-            id: 4,
-            title: "Ended",
-            status: false,
-          },
-          {
-            id: 5,
-            title: "Whitelisting Open",
-            status: false,
-          },
-          {
-            id: 6,
-            title: "Whitelisting Closed",
-            status: false,
-          },
-        ],
-      },
-      {
-        id: 3,
-        title: "Network",
-        items: networksList,
-      },
-    ];
-
-    setFiltersData(filterTypes);
 
     try {
       const { data: allProjects } = await homeService.getHomeProjectsData();
@@ -122,125 +209,11 @@ const Launcher = () => {
     }
   };
 
-  const activeFilters = useMemo(() => {
-    const activeFilterItem: IFilterItem[] = [];
-
-    filtersData.forEach(filter => {
-      filter.items.forEach((item: IFilterItem) => {
-        if (item.status) {
-          activeFilterItem.push({ ...item, category: filter.title });
-        }
-      });
-    });
-
-    return activeFilterItem;
-  }, [filtersData]);
-
-  const filters = useMemo(() => {
-    const selectedFilters: {
-      category: string[];
-      status: string[];
-      network: string[];
-    } = {
-      category: [],
-      status: [],
-      network: [],
-    };
-
-    activeFilters.forEach(filterItem => {
-      if (filterItem.category === "Category") {
-        selectedFilters.category.push(filterItem.title);
-      }
-
-      if (filterItem.category === "Status") {
-        selectedFilters.status.push(filterItem.title);
-      }
-
-      if (filterItem.category === "Network") {
-        selectedFilters.network.push(filterItem.title);
-      }
-    });
-
-    return selectedFilters;
-  }, [activeFilters]);
-
-  const checkItems = (projects: IProjects[]) => {
-    const items: IProjects[] = [];
-
-    projects.forEach(project => {
-      const projectCategory = project.isNFT ? "NFT sale" : "Token sale";
-
-      let includeCategory = true;
-      let includeStatus = true;
-      let includeNetwork = true;
-
-      if (filters.category.length > 0) {
-        includeCategory = HelperService.ifInclude(
-          filters.category,
-          projectCategory,
-        );
-      }
-
-      if (filters.status.length > 0 && project.status) {
-        includeStatus = HelperService.ifInclude(filters.status, project.status);
-      }
-
-      if (filters.network.length > 0) {
-        includeNetwork = HelperService.ifInclude(
-          filters.network,
-          project.network.networkName,
-        );
-      }
-
-      if (includeCategory && includeStatus && includeNetwork) {
-        items.push(project);
-      }
-    });
-
-    return items;
-  };
-
-  const liveFilteredProjects = useMemo(() => {
-    if (
-      filters.category.length === 0 &&
-      filters.status.length === 0 &&
-      filters.network.length === 0
-    ) {
-      return liveProjects;
-    }
-
-    const items = checkItems(liveProjects);
-
-    return items;
-  }, [liveProjects, filters, activeFilters]);
-
-  const upcomingFilteredProjects = useMemo(() => {
-    if (
-      filters.category.length === 0 &&
-      filters.status.length === 0 &&
-      filters.network.length === 0
-    ) {
-      return upcomingProjects;
-    }
-
-    const items = checkItems(upcomingProjects);
-
-    return items;
-  }, [upcomingProjects, filters, activeFilters]);
-
-  const previousFilteredProjects = useMemo(() => {
-    if (
-      filters.category.length === 0 &&
-      filters.status.length === 0 &&
-      filters.network.length === 0
-    ) {
-      return previousProjects;
-    }
-
-    const items = checkItems(previousProjects);
-
-    return items;
-  }, [previousProjects, filters, activeFilters]);
+  const handleCLearAllFilters = useCallback(() => {
+    setCategoryValues([]);
+    setNetworksValues([]);
+    setStatusValues([]);
+  }, []);
 
   useEffect(() => {
     getProjects();
@@ -275,11 +248,18 @@ const Launcher = () => {
               <Trans>AlphaLauncher</Trans>
             </Box>
 
-            {/* <Filter
-              activeFilters={activeFilters}
-              filtersData={filtersData}
-              setFiltersData={setFiltersData}
-            /> */}
+            <Filter
+              categoryValues={categoryValues}
+              setCategoryValues={setCategoryValues}
+              categorySelectData={categorySelectData}
+              networksValues={networksValues}
+              setNetworksValues={setNetworksValues}
+              networksSelectData={networksSelectData}
+              statusValues={statusValues}
+              setStatusValues={setStatusValues}
+              statusSelectData={statusSelectData}
+              handleCLearAllFilters={handleCLearAllFilters}
+            />
           </Box>
 
           {liveFilteredProjects.length > 0 && (

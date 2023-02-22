@@ -1,8 +1,15 @@
 import { FC } from "react";
 import classnames from "classnames";
 
-import { IFilterData, ISelect } from "@models";
-import { FilterSelect, SearchInput, FilterSelectedItems } from "@components";
+import { ISelect } from "@models";
+import {
+  FilterSelect,
+  SearchInput,
+  FilterWrapped,
+  ShowMoreSelect,
+} from "@components";
+
+import { FilterSelectedItems } from "../filter-selected-items";
 
 import st from "./filter.module.css";
 
@@ -58,15 +65,56 @@ export const Filter: FC<FilterProps> = ({
   return (
     <section className={classnames(st.wrapper, className)}>
       <div className={st["filter-wrapper-mobile"]}>
-        {/* <FilterWrapped
+        <FilterWrapped
           wrapperId="quest-filter"
-          filtersData={filtersData}
           isDisabled={isDisabled}
-          activeFilters={activeFilters}
-          handleClearAll={handleClearAll}
-          handleClearSingle={handleClearSingle}
-          handleFiltersDataChange={handleFiltersDataChange}
-        /> */}
+          activeFiltersNumber={
+            campaingsValues.length +
+            rewardsValues.length +
+            statusesValues.length
+          }
+        >
+          <>
+            {(campaingsValues.length > 0 ||
+              rewardsValues.length > 0 ||
+              statusesValues.length > 0) &&
+              !isDisabled && (
+                <FilterSelectedItems
+                  campaingsValues={campaingsValues}
+                  rewardsValues={rewardsValues}
+                  statusesValues={statusesValues}
+                  setCampaingsValues={setCampaingsValues}
+                  setRewardsValues={setRewardsValues}
+                  setStatusesValues={setStatusesValues}
+                  handleCLearAllFilters={handleCLearAllFilters}
+                />
+              )}
+
+            {campaingsSelectData && (
+              <ShowMoreSelect
+                selectedValues={campaingsValues}
+                selectData={campaingsSelectData}
+                handleSelectedValuesChange={setCampaingsValues}
+              />
+            )}
+
+            {rewardsSelectData && (
+              <ShowMoreSelect
+                selectedValues={rewardsValues}
+                selectData={rewardsSelectData}
+                handleSelectedValuesChange={setRewardsValues}
+              />
+            )}
+
+            {statusesSelectData && (
+              <ShowMoreSelect
+                selectedValues={statusesValues}
+                selectData={statusesSelectData}
+                handleSelectedValuesChange={setStatusesValues}
+              />
+            )}
+          </>
+        </FilterWrapped>
       </div>
 
       <div className={st["filter-wrapper-desctop"]}>
@@ -80,7 +128,7 @@ export const Filter: FC<FilterProps> = ({
           />
         )}
 
-        {campaingsSelectData && (
+        {rewardsSelectData && (
           <FilterSelect
             className={st.selects}
             isDisabled={isDisabled}

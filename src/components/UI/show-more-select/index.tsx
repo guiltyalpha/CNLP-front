@@ -1,26 +1,51 @@
-import { FC, useState } from "react";
+import { FC, useState, useMemo } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 
-import { IFilterItem } from "@models";
+import { ISelect, ISelectItem } from "@models";
 import { Icon } from "@components";
 
 import st from "./show-more-select.module.css";
 
 type ShowMoreSelectProps = {
   className?: string;
-  title: string;
-  items: IFilterItem[];
-  handleSelect: (item: IFilterItem) => void;
+  selectedValues: string[];
+  selectData: ISelect;
+  handleSelectedValuesChange: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
 export const ShowMoreSelect: FC<ShowMoreSelectProps> = ({
   className,
-  title,
-  items,
-  handleSelect,
+  selectedValues,
+  selectData,
+  handleSelectedValuesChange,
 }) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
+
+  const selectItems = useMemo(() => {
+    const selectedValuesString = selectedValues.join(",");
+
+    return selectData.items.map((item: ISelectItem) => ({
+      ...item,
+      isSelected: selectedValuesString.includes(item.value),
+    }));
+  }, [selectData, selectedValues]);
+
+  const handleToogle = (value: string, status: boolean) => {
+    const newState = [...selectedValues];
+
+    if (status) {
+      const itemIndex = selectedValues.findIndex(item => item === value);
+      newState.splice(itemIndex, 1);
+
+      handleSelectedValuesChange(newState);
+
+      return;
+    }
+
+    newState.push(value);
+    handleSelectedValuesChange(newState);
+  };
 
   return (
     <section className={className}>
@@ -33,7 +58,7 @@ export const ShowMoreSelect: FC<ShowMoreSelectProps> = ({
         onClick={() => setIsOpened(!isOpened)}
       >
         <Box component="p" className={classnames("c-font-20-24")} mr={2}>
-          {title}
+          {selectData.title}
         </Box>
 
         <Box ml="auto" className={st["menu-btn-icon"]}>
@@ -46,18 +71,20 @@ export const ShowMoreSelect: FC<ShowMoreSelectProps> = ({
       </button>
 
       <Box className={classnames(st.content, { [st.show]: isOpened })}>
-        {items.length > 0 &&
-          items.map((item: IFilterItem) => (
+        {selectItems.length > 0 &&
+          selectItems.map((item: ISelectItem) => (
             <button
-              className={classnames(st.button, { [st.active]: item.status })}
+              className={classnames(st.button, {
+                [st.active]: item.isSelected,
+              })}
               key={item.id}
-              onClick={() => handleSelect(item)}
+              onClick={() => handleToogle(item.value, Boolean(item.isSelected))}
             >
               <Box className="c-font-16-24 c-fw-400" component="p" mr={2}>
                 {item.title}
               </Box>
 
-              {item.status && (
+              {item.isSelected && (
                 <Box className={st.icon} ml="auto">
                   <Icon name="check-mark" size="18" />
                 </Box>

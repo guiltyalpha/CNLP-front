@@ -17,7 +17,7 @@ type Props = {
 
 export const FilterSelect = ({
   className,
-  isDisabled,
+  isDisabled = false,
   selectedValues,
   selectData,
   handleSelectedValuesChange,

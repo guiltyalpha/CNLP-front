@@ -1,38 +1,24 @@
-import { FC, useState, useMemo } from "react";
+import { FC, useState, useMemo, ReactNode } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { IFilterData, IFilterItem } from "@models";
-import {
-  Scroll,
-  Button,
-  Icon,
-  Portal,
-  ShowMoreSelect,
-  FilterSelectedItems,
-} from "@components";
+import { Scroll, Button, Icon, Portal } from "@components";
 
 import st from "./filter-wrapped.module.css";
 
 type FilterWrappedProps = {
-  filtersData: IFilterData[];
   isDisabled?: boolean;
+  children: ReactNode;
   wrapperId: string;
-  activeFilters: IFilterItem[];
-  handleClearAll: () => void;
-  handleClearSingle: (item: IFilterItem) => void;
-  handleFiltersDataChange: () => void;
+  activeFiltersNumber: number;
 };
 
 export const FilterWrapped: FC<FilterWrappedProps> = ({
-  filtersData,
   isDisabled = false,
+  children,
   wrapperId,
-  activeFilters,
-  handleClearAll,
-  handleClearSingle,
-  handleFiltersDataChange,
+  activeFiltersNumber,
 }) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
@@ -44,25 +30,6 @@ export const FilterWrapped: FC<FilterWrappedProps> = ({
     return isOpened;
   }, [isOpened, isDisabled]);
 
-  const handleSelectFilter = (item: IFilterItem) => {
-    if (!filtersData) {
-      return;
-    }
-
-    try {
-      filtersData.forEach((filterData: IFilterData) => {
-        filterData.items.forEach((filterItem: IFilterItem) => {
-          if (filterItem.title === item.title) {
-            filterItem.status = !item.status;
-            throw filterItem;
-          }
-        });
-      });
-    } catch (filterItem) {
-      handleFiltersDataChange();
-    }
-  };
-
   return (
     <section className={st.wrapper}>
       <Button
@@ -73,14 +40,14 @@ export const FilterWrapped: FC<FilterWrappedProps> = ({
         onClick={() => setIsOpened(!isOpened)}
       >
         <>
-          {activeFilters.length > 0 && (
+          {activeFiltersNumber > 0 && (
             <p
               className={classnames(
                 st["active-filters"],
                 "c-font-12-16 c-font-color-11",
               )}
             >
-              {activeFilters.length}
+              {activeFiltersNumber}
             </p>
           )}
 
@@ -114,24 +81,7 @@ export const FilterWrapped: FC<FilterWrappedProps> = ({
 
             <section className={st["content-wrapper"]}>
               <Scroll>
-                <div className={st.content}>
-                  {/* {activeFilters.length > 0 && !isDisabled && (
-                    <FilterSelectedItems
-                      items={activeFilters}
-                      handleClearAll={handleClearAll}
-                      handleClearSingle={handleClearSingle}
-                    />
-                  )} */}
-
-                  {filtersData.map(filter => (
-                    <ShowMoreSelect
-                      key={filter.id}
-                      title={filter.title}
-                      items={filter.items}
-                      handleSelect={handleSelectFilter}
-                    />
-                  ))}
-                </div>
+                <div className={st.content}>{children}</div>
               </Scroll>
             </section>
 
