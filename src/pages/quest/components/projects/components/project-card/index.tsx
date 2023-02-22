@@ -110,7 +110,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
                     key={ri}
                     title={rewardItem.amount}
                     subTitle={rewardItem.symbol}
-                    image=""
+                    image={rewardItem.logo}
                   />
                 ))}
 
