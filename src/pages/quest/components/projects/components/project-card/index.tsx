@@ -79,6 +79,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
           {data.partnerProjects.length > 0 &&
             data.partnerProjects.map((partnerProject: PartnerProject) => (
               <ProjectInfo
+                key={partnerProject.name}
                 title={partnerProject.name}
                 subTitle={data.partnerProjects.length === 1 ? data.title : ""}
                 image={partnerProject.logo}
@@ -104,11 +105,12 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
 
             <Box className={st.items}>
               {data.rewards.tokens.length > 0 &&
-                data.rewards.tokens.map((rewardItem: RewardToken) => (
+                data.rewards.tokens.map((rewardItem: RewardToken, ri) => (
                   <QuestLabelItem
+                    key={ri}
                     title={rewardItem.amount}
                     subTitle={rewardItem.symbol}
-                    image=""
+                    image={rewardItem.logo}
                   />
                 ))}
 

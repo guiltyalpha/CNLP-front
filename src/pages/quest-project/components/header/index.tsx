@@ -4,9 +4,15 @@ import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 import { DateTime } from "luxon";
 
-import { TimeStatus, Markdown, ShowMore, ProjectInfo } from "@components";
+import {
+  TimeStatus,
+  Markdown,
+  ShowMore,
+  ProjectInfo,
+  BreadCrumbs,
+} from "@components";
 import { HelperService } from "@services";
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProject, PartnerProject } from "@models";
 
 import st from "./header.module.css";
 
@@ -37,14 +43,46 @@ export const Header = ({ projectData }: Props) => {
     return null;
   }, []);
 
+  const links = useMemo(() => {
+    return [
+      {
+        id: 1,
+        title: "AlphaQuest",
+        link: "/quest?page=1&trending=trending&status=active",
+      },
+      {
+        id: 2,
+        title: projectData?.name,
+        link: "/",
+      },
+    ];
+  }, [projectData]);
+
   return (
     <>
       {projectData && (
         <header className="c-font-color">
-          <Box className={st.header}>
-            <ProjectInfo title="AGTEAM PROJECT" approved={true} />
+          {links && (
+            <Box mb={2}>
+              <BreadCrumbs links={links} />
+            </Box>
+          )}
 
-            <Box ml="auto">
+          <Box className={st.header}>
+            <div className={st.partners}>
+              {projectData.partnerProjects.map(
+                (partnerProject: PartnerProject) => (
+                  <ProjectInfo
+                    key={partnerProject.name}
+                    title={partnerProject.name}
+                    image={partnerProject.logo}
+                    approved={partnerProject.verificationIcon}
+                  />
+                ),
+              )}
+            </div>
+
+            <Box ml="auto" mt={0.5}>
               <Box
                 sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
               >

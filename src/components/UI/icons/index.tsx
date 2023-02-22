@@ -1769,10 +1769,10 @@ export const Icons = () => {
             </defs>
           </symbol>
 
-          <symbol id="slider-arrow" viewBox="0 0 10 16">
+          <symbol id="slider-arrow" viewBox="0 0 10 16" fill="none">
             <path
               d="M2 2L8 8L2 14"
-              stroke="#FAFAFA"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="square"
             />
