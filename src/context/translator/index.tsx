@@ -12,15 +12,15 @@ interface IlanguageObject {
 interface ILanguages {
   en: IlanguageObject;
   uk: IlanguageObject;
-  es: IlanguageObject;
-  vi: IlanguageObject;
+  // es: IlanguageObject;
+  // vi: IlanguageObject;
 }
 
 export const LANGUAGES: ILanguages = {
   en: { name: "ENG", value: "en", icon: "usa" },
   uk: { name: "UKR", value: "uk", icon: "ua" },
-  es: { name: "SPA", value: "es", icon: "esp" },
-  vi: { name: "VIE", value: "vi", icon: "vie" },
+  // es: { name: "SPA", value: "es", icon: "esp" },
+  // vi: { name: "VIE", value: "vi", icon: "vie" },
 };
 
 export type ILanguage = keyof typeof LANGUAGES;

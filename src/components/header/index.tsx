@@ -116,7 +116,7 @@ export const Header = () => {
       )}
 
       <>
-        <Box className={st.wallet} sx={{ ml: "auto" }}>
+        <Box className={st.wallet}>
           <Button style="checked" size="small" target="_self" href="/quest">
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Icon name="menu-loyalty" width="18" height="18" />
