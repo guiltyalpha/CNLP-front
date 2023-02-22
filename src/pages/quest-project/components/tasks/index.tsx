@@ -218,6 +218,30 @@ export const Tasks = ({
     return [];
   }, [localTasksData, activeFilter]);
 
+  const tasksObj = useMemo(() => {
+    const regularTasks: ILoyaltyTask[] = [];
+    const onbordingTasks: ILoyaltyTask[] = [];
+
+    tasks.forEach((taskItem: ILoyaltyTask) => {
+      if (taskItem.body.isOnboardingTask) {
+        onbordingTasks.push(taskItem);
+
+        return;
+      }
+
+      if (!taskItem.body.isOnboardingTask) {
+        regularTasks.push(taskItem);
+      }
+    });
+
+    const sortedArr = onbordingTasks.sort((a, b) => (a.type > b.type ? 1 : -1));
+
+    return {
+      regularTasks,
+      onbordingTasks: sortedArr,
+    };
+  }, [tasks, activeFilter]);
+
   return (
     <Box component="section">
       <section>
@@ -285,16 +309,41 @@ export const Tasks = ({
           </Box>
         )}
 
-        <Items
-          tasks={tasks}
-          projectSoonStatus={projectSoonStatus}
-          projectExpiredStatus={projectExpiredStatus}
-          localTasksData={localTasksData}
-          localPoints={localPoints}
-          setLocalTasksData={setLocalTasksData}
-          setLocalPoints={setLocalPoints}
-          getScores={getScores}
-        />
+        {tasksObj.onbordingTasks && tasksObj.onbordingTasks.length > 0 && (
+          <Box
+            component="section"
+            mb={{
+              xs:
+                tasksObj.regularTasks && tasksObj.regularTasks.length > 0
+                  ? 2
+                  : 0,
+            }}
+          >
+            <Items
+              tasks={tasksObj.onbordingTasks}
+              projectSoonStatus={projectSoonStatus}
+              projectExpiredStatus={projectExpiredStatus}
+              localTasksData={localTasksData}
+              localPoints={localPoints}
+              setLocalTasksData={setLocalTasksData}
+              setLocalPoints={setLocalPoints}
+              getScores={getScores}
+            />
+          </Box>
+        )}
+
+        {tasksObj.regularTasks && tasksObj.regularTasks.length > 0 && (
+          <Items
+            tasks={tasksObj.regularTasks}
+            projectSoonStatus={projectSoonStatus}
+            projectExpiredStatus={projectExpiredStatus}
+            localTasksData={localTasksData}
+            localPoints={localPoints}
+            setLocalTasksData={setLocalTasksData}
+            setLocalPoints={setLocalPoints}
+            getScores={getScores}
+          />
+        )}
       </section>
 
       {tasks && tasks.length === 0 && (
