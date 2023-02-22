@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
@@ -98,7 +98,6 @@ const statusesSelectData: ISelect = {
 };
 
 const Quest = () => {
-  const componentMounted = useRef(true);
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -194,7 +193,7 @@ const Quest = () => {
       // }
 
       setCurrentPage(1);
-      getProjects();
+      getProjects("regular");
     }
   }, [campaingsValues, rewardsValues, statusesValues]);
 
@@ -204,7 +203,7 @@ const Quest = () => {
     setSearchVal(v || "");
   };
 
-  const getProjects = async (type?: "more") => {
+  const getProjects = async (type: "more" | "regular") => {
     const params: { [key: string]: string } = {};
 
     if (type === "more") {
@@ -216,7 +215,9 @@ const Quest = () => {
 
         params.page = `${newPage}`;
       }
-    } else {
+    }
+
+    if (type === "regular") {
       setIsLoaded(false);
 
       if (currentPage) {
@@ -245,11 +246,11 @@ const Quest = () => {
     try {
       const { data } = await loyaltyService.getLoyaltyProjectsData(params);
 
-      if (componentMounted.current && data && type === "more") {
+      if (data && type === "more") {
         setAllProjects([...allProjects, ...data.loyaltyProjects]);
       }
 
-      if (componentMounted.current && data && !type) {
+      if (data && type === "regular") {
         setAllProjects(data.loyaltyProjects);
       }
 
@@ -271,8 +272,6 @@ const Quest = () => {
     init();
 
     return () => {
-      componentMounted.current = false;
-
       if (prevLocation) {
         prevLocation.current = location.pathname;
       }
@@ -336,7 +335,7 @@ const Quest = () => {
           />
         </Box>
 
-        {searchVal && searchCount && (
+        {searchVal && searchCount !== null && (
           <Box
             component="p"
             id={anchorId}
