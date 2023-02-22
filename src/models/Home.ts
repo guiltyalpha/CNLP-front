@@ -41,7 +41,7 @@ export const Ecosystem: IEcosystemItem[] = [
     description: "Earn crypto, allocations, and gifts with $0 investment",
     status: "active",
     statusText: "",
-    path: "/quest?page=1&trending=trending&status=active",
+    path: "/quest",
     type: "self",
     icon: "ecosystem-loyalty",
   },

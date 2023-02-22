@@ -2,23 +2,25 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { IFilterItem, IFilterData } from "@models";
+import { ISelect, ISelectItem } from "@models";
 import { Button, Icon } from "@components";
 
 import st from "./filter.module.css";
 
 type Props = {
-  filterData: IFilterData;
-  isDisabled?: boolean;
   className?: string;
-  handleFiltersDataChange: () => void;
+  isDisabled?: boolean;
+  selectedValues: string[];
+  selectData: ISelect;
+  handleSelectedValuesChange: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
 export const FilterSelect = ({
-  filterData,
-  isDisabled,
   className,
-  handleFiltersDataChange,
+  isDisabled,
+  selectedValues,
+  selectData,
+  handleSelectedValuesChange,
 }: Props) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
@@ -30,18 +32,29 @@ export const FilterSelect = ({
     return isOpened;
   }, [isOpened, isDisabled]);
 
-  const handleSelectFilter = (item: IFilterItem) => {
-    try {
-      filterData.items.forEach((filterItem: IFilterItem) => {
-        if (filterItem.title === item.title) {
-          filterItem.status = !filterItem.status;
+  const selectItems = useMemo(() => {
+    const selectedValuesString = selectedValues.join(",");
 
-          throw true;
-        }
-      });
-    } catch (error) {
-      handleFiltersDataChange();
+    return selectData.items.map((item: ISelectItem) => ({
+      ...item,
+      isSelected: selectedValuesString.includes(item.value),
+    }));
+  }, [selectData, selectedValues]);
+
+  const handleToogle = (value: string, status: boolean) => {
+    const newState = [...selectedValues];
+
+    if (status) {
+      const itemIndex = selectedValues.findIndex(item => item === value);
+      newState.splice(itemIndex, 1);
+
+      handleSelectedValuesChange(newState);
+
+      return;
     }
+
+    newState.push(value);
+    handleSelectedValuesChange(newState);
   };
 
   return (
@@ -55,7 +68,7 @@ export const FilterSelect = ({
       >
         <Box className="c-flex-items-center">
           <Box className="c-font-16-20" mr={2}>
-            {filterData.title}
+            {selectData.title}
           </Box>
 
           <Box
@@ -82,20 +95,20 @@ export const FilterSelect = ({
 
           <div className={st.content}>
             <ul className={st.items}>
-              {filterData.items.length > 0 &&
-                filterData.items.map(item => (
+              {selectItems.length > 0 &&
+                selectItems.map(item => (
                   <li className={st.item} key={item.id}>
                     <button
                       className={classnames(st.button, {
-                        [st.active]: item.status,
+                        [st.active]: item.isSelected,
                       })}
-                      onClick={() => handleSelectFilter(item)}
+                      onClick={() => handleToogle(item.value, item.isSelected)}
                     >
                       <Box className="c-font-16-22" mr={2}>
                         {item.title}
                       </Box>
 
-                      {item.status && (
+                      {item.isSelected && (
                         <Box className={classnames(st.icon)} ml="auto">
                           <Icon name="check-mark" size="18" />
                         </Box>

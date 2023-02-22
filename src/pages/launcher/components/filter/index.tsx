@@ -81,14 +81,14 @@ export const Filter = ({
       </div>
 
       <div className={st["filter-wrapper-desctop"]}>
-        {filtersData.map(filter => (
+        {/* {filtersData.map(filter => (
           <FilterSelect
             key={filter.id}
             filterData={filter}
             isDisabled={isDisabled}
             handleFiltersDataChange={handleFiltersDataChange}
           />
-        ))}
+        ))} */}
       </div>
 
       {activeFilters.length > 0 && !isDisabled && (

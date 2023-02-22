@@ -48,7 +48,7 @@ export const Header = ({ projectData }: Props) => {
       {
         id: 1,
         title: "AlphaQuest",
-        link: "/quest?page=1&trending=trending&status=active",
+        link: "/quest",
       },
       {
         id: 2,

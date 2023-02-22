@@ -25,7 +25,7 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
   },
   {
     id: 3,
-    path: "/quest?page=1&trending=trending&status=active",
+    path: "/quest",
     title: "AlphaQuest",
     disabled: false,
     type: "self",

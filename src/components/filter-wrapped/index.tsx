@@ -115,13 +115,13 @@ export const FilterWrapped: FC<FilterWrappedProps> = ({
             <section className={st["content-wrapper"]}>
               <Scroll>
                 <div className={st.content}>
-                  {activeFilters.length > 0 && !isDisabled && (
+                  {/* {activeFilters.length > 0 && !isDisabled && (
                     <FilterSelectedItems
                       items={activeFilters}
                       handleClearAll={handleClearAll}
                       handleClearSingle={handleClearSingle}
                     />
-                  )}
+                  )} */}
 
                   {filtersData.map(filter => (
                     <ShowMoreSelect

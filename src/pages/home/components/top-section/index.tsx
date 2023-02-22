@@ -69,7 +69,7 @@ export const TopSection = () => {
             <Button
               className={st.button}
               style="colorfull"
-              href="/quest?page=1&trending=trending&status=active"
+              href="/quest"
               target="_self"
             >
               <div>AlphaQuest</div>

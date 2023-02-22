@@ -62,6 +62,7 @@ export interface ILoyaltyTask {
 }
 
 export interface IGetLoyaltyProjects {
+  searchCount: number;
   isShowMore: boolean;
   loyaltyProjects: ILoyaltyProjects[];
   projectsTitle: string[];

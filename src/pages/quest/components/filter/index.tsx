@@ -1,89 +1,64 @@
 import { FC } from "react";
 import classnames from "classnames";
 
-import { IFilterData, IFilterItem } from "@models";
-import {
-  FilterSelect,
-  FilterWrapped,
-  SearchInput,
-  FilterSelectedItems,
-} from "@components";
+import { IFilterData, ISelect } from "@models";
+import { FilterSelect, SearchInput, FilterSelectedItems } from "@components";
 
 import st from "./filter.module.css";
 
 type FilterProps = {
   className?: string;
   isDisabled?: boolean;
-  activeFilters: IFilterItem[];
-  filtersData: IFilterData[];
-  searchItems: string[];
+
+  campaingsValues: string[];
+  campaingsSelectData: ISelect;
+  setCampaingsValues: React.Dispatch<React.SetStateAction<string[]>>;
+
+  rewardsValues: string[];
+  rewardsSelectData: ISelect;
+  setRewardsValues: React.Dispatch<React.SetStateAction<string[]>>;
+
+  statusesValues: string[];
+  statusesSelectData: ISelect;
+  setStatusesValues: React.Dispatch<React.SetStateAction<string[]>>;
+
+  handleCLearAllFilters: () => void;
+
   searchInput?: boolean;
+  searchItems: string[];
   inputValue: string;
   setInputValue: React.Dispatch<React.SetStateAction<string>>;
-  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
-  onSearch?: (e: any) => void;
+  onSearch?: (v?: string | undefined) => void;
 };
 
 export const Filter: FC<FilterProps> = ({
   className,
   isDisabled = false,
-  activeFilters,
-  filtersData,
-  searchItems,
+
+  campaingsValues,
+  campaingsSelectData,
+  setCampaingsValues,
+
+  rewardsValues,
+  rewardsSelectData,
+  setRewardsValues,
+
+  statusesValues,
+  statusesSelectData,
+  setStatusesValues,
+
+  handleCLearAllFilters,
+
   searchInput = false,
+  searchItems,
   inputValue,
   setInputValue,
-  setFiltersData,
   onSearch,
 }) => {
-  const handleFiltersDataChange = () => {
-    setFiltersData([...filtersData]);
-  };
-
-  const handleClearSingle = (item: IFilterItem) => {
-    filtersData.forEach(filter => {
-      try {
-        filter.items.forEach((filterItem: IFilterItem) => {
-          if (filterItem.title === item.title) {
-            filterItem.status = false;
-
-            throw true;
-          }
-        });
-      } catch (error) {
-        setFiltersData([...filtersData]);
-      }
-    });
-  };
-
-  const handleClearAll = () => {
-    const clearedFilter: IFilterData[] = [];
-
-    filtersData.forEach(filter => {
-      const items: IFilterItem[] = [];
-
-      filter.items.forEach((item: IFilterItem) => {
-        items.push({
-          ...item,
-          status: false,
-        });
-      });
-
-      const filterItem = {
-        ...filter,
-        items: items,
-      };
-
-      clearedFilter.push(filterItem);
-    });
-
-    setFiltersData(clearedFilter);
-  };
-
   return (
     <section className={classnames(st.wrapper, className)}>
       <div className={st["filter-wrapper-mobile"]}>
-        <FilterWrapped
+        {/* <FilterWrapped
           wrapperId="quest-filter"
           filtersData={filtersData}
           isDisabled={isDisabled}
@@ -91,19 +66,39 @@ export const Filter: FC<FilterProps> = ({
           handleClearAll={handleClearAll}
           handleClearSingle={handleClearSingle}
           handleFiltersDataChange={handleFiltersDataChange}
-        />
+        /> */}
       </div>
 
       <div className={st["filter-wrapper-desctop"]}>
-        {filtersData.map(filter => (
+        {campaingsSelectData && (
           <FilterSelect
             className={st.selects}
-            key={filter.id}
-            filterData={filter}
             isDisabled={isDisabled}
-            handleFiltersDataChange={handleFiltersDataChange}
+            selectedValues={campaingsValues}
+            selectData={campaingsSelectData}
+            handleSelectedValuesChange={setCampaingsValues}
           />
-        ))}
+        )}
+
+        {campaingsSelectData && (
+          <FilterSelect
+            className={st.selects}
+            isDisabled={isDisabled}
+            selectedValues={rewardsValues}
+            selectData={rewardsSelectData}
+            handleSelectedValuesChange={setRewardsValues}
+          />
+        )}
+
+        {statusesSelectData && (
+          <FilterSelect
+            className={st.selects}
+            isDisabled={isDisabled}
+            selectedValues={statusesValues}
+            selectData={statusesSelectData}
+            handleSelectedValuesChange={setStatusesValues}
+          />
+        )}
 
         {searchInput && onSearch && (
           <SearchInput
@@ -115,15 +110,22 @@ export const Filter: FC<FilterProps> = ({
         )}
       </div>
 
-      {activeFilters.length > 0 && !isDisabled && (
-        <div className={st.selects}>
-          <FilterSelectedItems
-            items={activeFilters}
-            handleClearAll={handleClearAll}
-            handleClearSingle={handleClearSingle}
-          />
-        </div>
-      )}
+      {(campaingsValues.length > 0 ||
+        rewardsValues.length > 0 ||
+        statusesValues.length > 0) &&
+        !isDisabled && (
+          <div className={st.selects}>
+            <FilterSelectedItems
+              campaingsValues={campaingsValues}
+              rewardsValues={rewardsValues}
+              statusesValues={statusesValues}
+              setCampaingsValues={setCampaingsValues}
+              setRewardsValues={setRewardsValues}
+              setStatusesValues={setStatusesValues}
+              handleCLearAllFilters={handleCLearAllFilters}
+            />
+          </div>
+        )}
     </section>
   );
 };
