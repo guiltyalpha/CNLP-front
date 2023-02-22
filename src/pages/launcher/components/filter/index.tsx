@@ -69,7 +69,7 @@ export const Filter = ({
   return (
     <section className={st.wrapper}>
       <div className={st["filter-wrapper-mobile"]}>
-        <FilterWrapped
+        {/* <FilterWrapped
           wrapperId="launcher-filter"
           filtersData={filtersData}
           isDisabled={isDisabled}
@@ -77,7 +77,7 @@ export const Filter = ({
           handleClearAll={handleClearAll}
           handleClearSingle={handleClearSingle}
           handleFiltersDataChange={handleFiltersDataChange}
-        />
+        /> */}
       </div>
 
       <div className={st["filter-wrapper-desctop"]}>
