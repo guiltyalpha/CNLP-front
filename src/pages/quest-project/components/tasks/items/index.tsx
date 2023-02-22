@@ -1,4 +1,4 @@
-import { FC, useState, useEffect, useCallback } from "react";
+import { FC, useCallback } from "react";
 
 import {
   SocialTaskTwitterQuoteRetweet,
@@ -68,36 +68,7 @@ export const Items: FC<ItemsProps> = ({
     state => state.getUserInitialInfo,
   );
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
-
   const location = useLocation();
-  const [regularTasks, setRegularTasks] = useState<ILoyaltyTask[]>([]);
-  const [onbordingTasks, setOnbordingTasks] = useState<ILoyaltyTask[]>([]);
-
-  useEffect(() => {
-    const regularTasks: ILoyaltyTask[] = [];
-    const onbordingTasks: ILoyaltyTask[] = [];
-
-    tasks.forEach((taskItem: ILoyaltyTask) => {
-      if (taskItem.body.isOnboardingTask) {
-        onbordingTasks.push(taskItem);
-
-        return;
-      }
-
-      if (!taskItem.body.isOnboardingTask) {
-        regularTasks.push(taskItem);
-      }
-    });
-
-    if (regularTasks.length > 0) {
-      setRegularTasks(regularTasks);
-    }
-
-    if (onbordingTasks.length > 0) {
-      const sortedArr = onbordingTasks.sort((a, b) => (a.id > b.id ? 1 : -1));
-      setOnbordingTasks(sortedArr);
-    }
-  }, [tasks]);
 
   const trackIsDone = useCallback(
     async ({ taskName, taskPoints, questPointsSum }: ITaskTrackingData) => {
@@ -129,13 +100,13 @@ export const Items: FC<ItemsProps> = ({
 
   return (
     <section className={st.tasks}>
-      {onbordingTasks.length > 0 &&
-        onbordingTasks.map((taskItem: ILoyaltyTask) => {
-          if (taskItem.type === ELoyaltyTasks.SIGN_UP) {
+      {tasks.length > 0 &&
+        tasks.map((task: ILoyaltyTask) => {
+          if (task.type === ELoyaltyTasks.SIGN_UP) {
             return (
               <SignUpTask
-                key={taskItem.id}
-                data={taskItem}
+                key={task.id}
+                data={task}
                 projectSoonStatus={projectSoonStatus}
                 projectExpiredStatus={projectExpiredStatus}
                 localTasksData={localTasksData}
@@ -148,36 +119,16 @@ export const Items: FC<ItemsProps> = ({
             );
           }
 
-          if (taskItem.type === ELoyaltyTasks.WATCH_VIDEO) {
-            const additionalTask = onbordingTasks.find(
+          if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
+            const additionalTask = tasks.find(
               task => task.type === ELoyaltyTasks.COMPLETED_ONBOARDING,
             );
 
             return (
               <WatchVideoTask
-                key={taskItem.id}
-                data={taskItem}
-                additionalTaskData={additionalTask}
-                projectSoonStatus={projectSoonStatus}
-                projectExpiredStatus={projectExpiredStatus}
-                localTasksData={localTasksData}
-                localPoints={localPoints}
-                setLocalTasksData={setLocalTasksData}
-                setLocalPoints={setLocalPoints}
-                getScores={getScores}
-                trackIsDone={trackIsDone}
-              />
-            );
-          }
-        })}
-
-      {regularTasks.length > 0 &&
-        regularTasks.map((task: ILoyaltyTask) => {
-          if (task.type === ELoyaltyTasks.WATCH_VIDEO) {
-            return (
-              <WatchVideoTask
                 key={task.id}
                 data={task}
+                additionalTaskData={additionalTask}
                 projectSoonStatus={projectSoonStatus}
                 projectExpiredStatus={projectExpiredStatus}
                 localTasksData={localTasksData}
