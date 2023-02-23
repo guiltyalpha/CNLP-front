@@ -22,3 +22,8 @@
   object-fit: cover;
   object-position: center;
 }
+
+.footer {
+  display: flex;
+  align-items: center;
+}

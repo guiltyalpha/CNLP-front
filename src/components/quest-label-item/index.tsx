@@ -23,7 +23,7 @@ export const QuestLabelItem: FC<IProps> = ({ title, image, subTitle }) => {
         {title}
       </Box>
 
-      <div>
+      <div className={st.footer}>
         {imageUrl && (
           <Box className={st.image} mr={0.5}>
             <img src={imageUrl} alt={subTitle ? subTitle : ""} />
