@@ -98,6 +98,7 @@ export interface ILoyaltyProject {
 }
 
 export interface StickyMenuInvestorInfo {
+  isClaimed: boolean | undefined;
   scoreboard: LoyaltyProjectsScoreboard[];
   rewardsTable: RewardTable[];
   place: number;

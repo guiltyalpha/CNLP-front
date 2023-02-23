@@ -9,7 +9,7 @@ import { ILoyaltyProject, RewardToken, LoyaltyProjectStatuses } from "@models";
 import { AppContext } from "@context";
 import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
 import { LoggerService, HelperService } from "@services";
-import { accountService } from "@api";
+import { accountService, loyaltyService } from "@api";
 
 import { Trop } from "./components/trop";
 import { PrizePool } from "./components/prize-pool";
@@ -62,12 +62,16 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       return true;
     }
 
+    if (projectData.projectInvestorInfo.isClaimed) {
+      return true;
+    }
+
     if (!isClaimAvailable) {
       return true;
     }
 
     return false;
-  }, [accountInfo, isClaimAvailable]);
+  }, [accountInfo, isClaimAvailable, projectData]);
 
   const isOnTheFirstPlace = useMemo(() => {
     if (place !== 1) {
@@ -86,12 +90,12 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       return "Claimable period has not started yet";
     }
 
-    // if (isDisabled && isClaimed) {
-    //   return "Prize was claimed successfuly";
-    // }
+    if (projectData.projectInvestorInfo.isClaimed) {
+      return "Prize was claimed successfuly";
+    }
 
     return "";
-  }, [isDisabled, isClaimAvailable, accountInfo]);
+  }, [isDisabled, isClaimAvailable, accountInfo, projectData]);
 
   const pointsToNextLevel = useMemo(() => {
     if (projectData.projectInvestorInfo.nextPrizePool?.pointsToNextLevel) {
@@ -130,14 +134,16 @@ export const StickyMenu: FC<StickyMenuProps> = ({
   //   return 0;
   // }, [projectData]);
 
-  // const claim = async () => {
-  const claim = () => {
+  const claim = async () => {
     try {
       setIsLoaded(false);
 
-      console.log("claim");
+      const data = {
+        linkTitle: projectData.linkTitle,
+        curentPrizePool: projectData.projectInvestorInfo.curentPrizePool,
+      };
 
-      // const { data } = await accountService.putClaimReferralTokens();
+      await loyaltyService.postClaim(data);
     } catch (error: any) {
       LoggerService.error("Failed during claim", error);
     } finally {

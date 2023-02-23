@@ -187,7 +187,7 @@ export const Header = ({ projectData }: Props) => {
               className={classnames({ [st.desc]: !isShowMore }, "c-font-16-22")}
               mt={{ xs: 1, sm: 1.75 }}
             >
-              {projectData.shortDescription}
+              <Markdown>{projectData.shortDescription}</Markdown>
             </Box>
           )}
 
