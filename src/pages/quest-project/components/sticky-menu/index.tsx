@@ -132,7 +132,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
       const data = {
         linkTitle: projectData.linkTitle,
-        curentPrizePool: projectData.projectInvestorInfo.curentPrizePool,
+        tokens: projectData.projectInvestorInfo.curentPrizePool.tokens,
       };
 
       await loyaltyService.postClaim(data);
