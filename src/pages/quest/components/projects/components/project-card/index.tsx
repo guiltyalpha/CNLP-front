@@ -20,40 +20,6 @@ type ProjectCardProps = {
 };
 
 export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
-  const status = useMemo(() => {
-    if (data.status === LoyaltyProjectStatuses.Participating) {
-      return LoyaltyProjectStatuses.Participating;
-    }
-
-    if (data.status === LoyaltyProjectStatuses.Expired) {
-      return LoyaltyProjectStatuses.Expired;
-    }
-
-    const now = DateTime.now().toMillis();
-    const end = data.endAt
-      ? DateTime.fromISO(`${data.endAt}`).toUTC().toMillis()
-      : null;
-
-    if (end && end > now) {
-      return LoyaltyProjectStatuses.Active;
-    }
-  }, [data]);
-
-  const timeStatus = useMemo(() => {
-    const now = DateTime.now().toMillis();
-    const end = data.endAt
-      ? DateTime.fromISO(`${data.endAt}`).toUTC().toMillis()
-      : null;
-
-    if (end && end < now) {
-      return LoyaltyProjectStatuses.Expired;
-    }
-
-    if (end && end > now) {
-      return LoyaltyProjectStatuses.Active;
-    }
-  }, [data]);
-
   return (
     <Link
       to={`/quest/${data.linkTitle}`}
@@ -63,25 +29,33 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
       })}
     >
       <div className={st.content}>
-        <Box mb={2}>
+        <Box>
           <Box className={st.head} mb={1.5}>
-            {status && (
-              <p className="c-font-12-15 c-font-color-8 c-uppercase">
-                {status}
+            {data.status && (
+              <p className="c-font-12-15 c-font-color c-uppercase">
+                {data.status}
               </p>
             )}
 
-            {timeStatus === LoyaltyProjectStatuses.Expired && (
-              <p className="c-font-12-15 c-font-color-8">
-                {DateTime.fromISO(`${data.endAt}`)
-                  .toUTC()
-                  .toFormat("dd MMM yyyy")}
-              </p>
-            )}
+            {(data.status === LoyaltyProjectStatuses.Expired ||
+              data.status === LoyaltyProjectStatuses.Soon) &&
+              data.endAt && (
+                <p className="c-font-12-15 c-font-color">
+                  {DateTime.fromISO(`${data.endAt}`)
+                    .toUTC()
+                    .toFormat("dd MMM yyyy")}
+                </p>
+              )}
 
-            {timeStatus === LoyaltyProjectStatuses.Active && (
-              <CountDown date={data.endAt} color="#fff" />
-            )}
+            {(data.status === LoyaltyProjectStatuses.Active ||
+              data.status === LoyaltyProjectStatuses.Participating) &&
+              data.endAt && (
+                <CountDown
+                  className="c-font-12-15"
+                  date={data.endAt}
+                  color="#fff"
+                />
+              )}
           </Box>
 
           {data.partnerProjects.length > 0 &&
@@ -99,11 +73,17 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
             ))}
         </Box>
 
-        {data.partnerProjects.length > 1 && data.title && (
-          <Box className={"c-font-20-24 c-font-color"} mt={0.5} mb={1}>
-            {data.title}
-          </Box>
-        )}
+        {(data.partnerProjects.length > 1 ||
+          data.partnerProjects.length === 0) &&
+          data.title && (
+            <Box
+              className={"c-font-20-24 c-font-color"}
+              mt={{ xs: data.partnerProjects.length > 1 ? 0.5 : 0 }}
+              mb={1}
+            >
+              {data.title}
+            </Box>
+          )}
 
         {(data.rewards.whitelisting || data.rewards.tokens.length > 0) && (
           <Box mt="auto">

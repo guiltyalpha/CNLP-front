@@ -137,7 +137,7 @@ export const Header = ({ projectData }: Props) => {
                   )}
 
                 {timeStatus === LoyaltyProjectStatuses.Soon && (
-                  <p className="c-font-12-15 c-font-color-8">
+                  <p className="c-font-12-15 c-font-color-3">
                     {DateTime.fromISO(`${projectData.startAt}`)
                       .toUTC()
                       .toFormat("dd MMM yyyy")}
@@ -154,6 +154,7 @@ export const Header = ({ projectData }: Props) => {
 
                 {timeStatus === LoyaltyProjectStatuses.Active && (
                   <CountDown
+                    className="c-font-14-16"
                     date={projectData.endAt}
                     color="var(--color-gr2)"
                   />

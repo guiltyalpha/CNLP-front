@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
@@ -27,6 +27,7 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -101,6 +102,10 @@ const QuestProject = () => {
 
     try {
       const { data } = await loyaltyService.getLoyaltyProjectData(id);
+
+      if (!data) {
+        navigate("/404");
+      }
 
       setProjectData(data);
 

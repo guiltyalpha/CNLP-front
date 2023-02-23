@@ -83,7 +83,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
   const btnTooltip = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "-";
+      return "";
     }
 
     if (!isClaimAvailable) {
