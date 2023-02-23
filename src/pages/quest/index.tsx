@@ -123,21 +123,10 @@ const Quest = () => {
   );
 
   const init = () => {
-    const campaings =
-      localStorage.getItem("filter-campaings") ||
-      searchParams.get("trending") ||
-      "";
-    const rewards =
-      localStorage.getItem("filter-rewards") ||
-      searchParams.get("reward") ||
-      "";
-    const statuses =
-      localStorage.getItem("filter-statuses") ||
-      searchParams.get("status") ||
-      "";
-
-    const search =
-      localStorage.getItem("filter-search") || searchParams.get("search") || "";
+    const campaings = searchParams.get("trending") || "";
+    const rewards = searchParams.get("reward") || "";
+    const statuses = searchParams.get("status") || "";
+    const search = searchParams.get("search") || "";
 
     if (campaings !== "") {
       setCampaingsValues(campaings.split(","));
@@ -170,28 +159,12 @@ const Quest = () => {
     setCampaingsValues([]);
     setRewardsValues([]);
     setStatusesValues([]);
-
-    // localStorage.removeItem("filter-campaings");
-    // localStorage.removeItem("filter-rewards");
-    // localStorage.removeItem("filter-statuses");
   }, []);
 
   useEffect(() => {
     if (initState) {
       initState = false;
     } else {
-      // if (campaingsValues.length > 0) {
-      //   localStorage.setItem("filter-campaings", campaingsValues.join(","));
-      // }
-
-      // if (rewardsValues.length > 0) {
-      //   localStorage.setItem("filter-rewards", rewardsValues.join(","));
-      // }
-
-      // if (statusesValues.length > 0) {
-      //   localStorage.setItem("filter-statuses", statusesValues.join(","));
-      // }
-
       setCurrentPage(1);
       getProjects("regular");
     }

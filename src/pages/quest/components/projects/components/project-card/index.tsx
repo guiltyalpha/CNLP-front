@@ -72,7 +72,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
             )}
 
             {timeStatus === LoyaltyProjectStatuses.Active && (
-              <CountDown date={data.endAt} color={"#fff"} />
+              <CountDown date={data.endAt} color="#fff" />
             )}
           </Box>
 

@@ -1,11 +1,14 @@
-import { useState, FC } from "react";
+import { useState, useMemo, FC } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
+import { useContextSelector } from "use-context-selector";
+import { DateTime } from "luxon";
 
-import { ILoyaltyProject, RewardToken } from "@models";
+import { ILoyaltyProject, RewardToken, LoyaltyProjectStatuses } from "@models";
+import { AppContext } from "@context";
 import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
-import { LoggerService } from "@services";
+import { LoggerService, HelperService } from "@services";
 import { accountService } from "@api";
 
 import { Trop } from "./components/trop";
@@ -32,11 +35,99 @@ export const StickyMenu: FC<StickyMenuProps> = ({
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
 
-  const claim = async () => {
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+
+  const isClaimAvailable = useMemo(() => {
+    const claimStart = projectData.claimingStartAt
+      ? DateTime.fromISO(projectData.claimingStartAt).toUTC().toMillis()
+      : null;
+    const claimEnd = projectData.claimingEndAt
+      ? DateTime.fromISO(projectData.claimingEndAt).toUTC().toMillis()
+      : null;
+
+    if (claimStart && claimEnd) {
+      const today = DateTime.now().toUTC().toMillis();
+
+      return claimStart <= today && today < claimEnd;
+    }
+
+    return false;
+  }, [projectData]);
+
+  const isDisabled = useMemo(() => {
+    if (!accountInfo?.connected) {
+      return true;
+    }
+
+    if (!isClaimAvailable) {
+      return true;
+    }
+
+    return false;
+  }, [accountInfo, isClaimAvailable]);
+
+  const isOnTheFirstPlace = useMemo(() => {
+    if (place !== 1) {
+      return false;
+    }
+
+    return true;
+  }, [place]);
+
+  const btnTooltip = useMemo(() => {
+    if (!accountInfo?.connected) {
+      return "-";
+    }
+
+    if (!isClaimAvailable) {
+      return "Claimable period has not started yet";
+    }
+    // if (isDisabled && isClaimed) {
+    //   return "Prize was claimed successfuly";
+    // }
+
+    return "";
+  }, [isDisabled, isClaimAvailable, accountInfo]);
+
+  const projectRewards = useMemo(() => {
+    const rewards: string[] = [];
+
+    if (projectData.rewards.tokens && projectData.rewards.tokens.length > 0) {
+      projectData.rewards.tokens.forEach(token => {
+        rewards.push(`${token.amount} ${token.symbol}`);
+      });
+    }
+
+    return rewards.join(" | ");
+  }, [projectData]);
+
+  // const campaingPoints = useMemo(() => {
+  //   if (projectData.loyaltyTasks && projectData.loyaltyTasks.length > 0) {
+  //     const sumOfPoints = projectData.loyaltyTasks.reduce((sum, item) => {
+  //       return sum + item.points;
+  //     }, 0);
+
+  //     const addSeparator = HelperService.addNumberSeparator(sumOfPoints);
+
+  //     if (addSeparator) {
+  //       return +addSeparator;
+  //     }
+  //   }
+
+  //   return 0;
+  // }, [projectData]);
+
+  // const claim = async () => {
+  const claim = () => {
     try {
       setIsLoaded(false);
 
-      const { data } = await accountService.putClaimReferralTokens();
+      console.log("claim");
+
+      // const { data } = await accountService.putClaimReferralTokens();
     } catch (error: any) {
       LoggerService.error("Failed during claim", error);
     } finally {
@@ -51,7 +142,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
           <ClaimPopup
             isPopupOpened={isPopupOpened}
             setIsPopupOpened={setIsPopupOpened}
-            rewards={projectData.rewards}
+            userData={projectData.projectInvestorInfo}
+            campaingName={projectData.name}
             claim={claim}
           />
 
@@ -74,7 +166,11 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   <Trans>Your current prize-pool</Trans>
 
                   <Tooltip
-                    value="Claimable period has not started yet"
+                    value={
+                      !isClaimAvailable
+                        ? "Claimable period has not started yet"
+                        : "Your current prize pool that is relevant to the place in Scoreboard"
+                    }
                     placement="top"
                     followCursor
                   >
@@ -98,8 +194,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                       (rewardItem: RewardToken, ri) => (
                         <QuestLabelItem
                           key={ri}
-                          title={rewardItem.symbol}
-                          subTitle={rewardItem.amount}
+                          title={rewardItem.amount}
+                          subTitle={rewardItem.symbol}
                           image={rewardItem.logo}
                         />
                       ),
@@ -109,17 +205,50 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                     .whitelisting && <QuestLabelItem title={"WL"} />}
                 </Box>
 
-                <Button
-                  className={st.button}
-                  style="task"
-                  size="task"
-                  type="button"
-                  loading={!isLoaded}
-                  disabled={true}
-                  onClick={() => setIsPopupOpened(true)}
-                >
-                  <Trans>Claim</Trans>
-                </Button>
+                {!accountInfo?.connected &&
+                  projectData.status !== LoyaltyProjectStatuses.Soon && (
+                    <Box
+                      className="c-font-16-22 c-fw-500 c-font-color c-text-center"
+                      component="p"
+                      mb={3}
+                    >
+                      <Trans>
+                        You don’t have any prizes yet. Go and do tasks to get a
+                        place in Scoreboard and earn rewards
+                      </Trans>
+                    </Box>
+                  )}
+
+                {!isOnTheFirstPlace &&
+                  localPoints > 0 &&
+                  projectData.status !== LoyaltyProjectStatuses.Soon && (
+                    <Box
+                      className="c-font-16-22 c-fw-500 c-font-color c-text-center"
+                      component="p"
+                      mb={3}
+                    >
+                      <Trans>You need to</Trans>{" "}
+                      <span className="c-font-color-3">- pnts</span>{" "}
+                      <Trans>more to get</Trans>{" "}
+                      <span className="c-font-color-3">{projectRewards}</span>
+                    </Box>
+                  )}
+
+                <Tooltip value={btnTooltip} placement="top" followCursor>
+                  <Box>
+                    <Button
+                      className={st.button}
+                      style="task"
+                      size="task"
+                      type="button"
+                      loading={!isLoaded}
+                      disabled={isDisabled}
+                      onClick={() => setIsPopupOpened(true)}
+                    >
+                      <Trans>Claim</Trans>
+                    </Button>
+                  </Box>
+                </Tooltip>
               </>
             )}
 

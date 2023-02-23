@@ -3,6 +3,18 @@
   align-items: flex-start;
 }
 
+.time {
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  background: rgb(255 255 255 / 5%);
+  border-radius: 4px;
+}
+
+.time-text {
+  text-transform: uppercase;
+}
+
 .partners {
   display: flex;
   flex-direction: column;

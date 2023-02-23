@@ -1,10 +1,10 @@
-import { FC } from "react";
+import { FC, useMemo } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button, QuestLabelItem } from "@components";
-import { Rewards, RewardToken } from "@models";
+import { StickyMenuInvestorInfo, Rewards, RewardToken } from "@models";
 
 import accountImg from "@assets/images/account/account.png";
 
@@ -12,17 +12,43 @@ import st from "./claim-popup.module.css";
 
 type Props = {
   isPopupOpened: boolean;
-  rewards: Rewards;
+  userData: StickyMenuInvestorInfo;
+  campaingName: string;
   setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
-  claim: () => Promise<void>;
+  claim: () => void;
 };
 
 export const ClaimPopup: FC<Props> = ({
   isPopupOpened,
-  rewards,
+  userData,
+  campaingName,
   setIsPopupOpened,
   claim,
 }) => {
+  const place = useMemo(() => {
+    if (userData.place) {
+      return userData.place;
+    }
+
+    return "-";
+  }, [userData]);
+
+  const whitelisting = useMemo(() => {
+    if (userData.curentPrizePool.whitelisting) {
+      return userData.curentPrizePool.whitelisting;
+    }
+
+    return null;
+  }, [userData]);
+
+  const tokens = useMemo(() => {
+    if (userData.curentPrizePool.tokens) {
+      return userData.curentPrizePool.tokens;
+    }
+
+    return [];
+  }, [userData]);
+
   return (
     <>
       {isPopupOpened && (
@@ -63,16 +89,16 @@ export const ClaimPopup: FC<Props> = ({
                 <div className={st.decor} />
               </Box>
 
-              <Box className="c-font-20-24 c-font-color" component="p" mb={1}>
-                <Trans>Congrats!</Trans> 🎉 <Trans>Campaing</Trans> " "{" "}
-                <Trans>ended. You took</Trans> 7th{" "}
+              <Box className="c-font-20-24 c-font-color" component="p" mb={3}>
+                <Trans>Congrats!</Trans> 🎉 <Trans>Campaing</Trans> "
+                {campaingName}" <Trans>ended. You took</Trans> {place}th{" "}
                 <Trans>place and earned:</Trans>
               </Box>
 
-              {(rewards.whitelisting || rewards.tokens.length > 0) && (
+              {(whitelisting || tokens.length > 0) && (
                 <Box className={st.info} mb={3}>
-                  {rewards.tokens.length > 0 &&
-                    rewards.tokens.map((rewardItem: RewardToken, ri) => (
+                  {tokens.length > 0 &&
+                    tokens.map((rewardItem: RewardToken, ri) => (
                       <QuestLabelItem
                         key={ri}
                         title={rewardItem.amount}
@@ -81,7 +107,7 @@ export const ClaimPopup: FC<Props> = ({
                       />
                     ))}
 
-                  {rewards.whitelisting && <QuestLabelItem title={"WL"} />}
+                  {whitelisting && <QuestLabelItem title={"WL"} />}
                 </Box>
               )}
 

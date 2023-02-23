@@ -5,14 +5,18 @@ import { Trans } from "@lingui/macro";
 import { DateTime } from "luxon";
 
 import {
-  TimeStatus,
   Markdown,
   ShowMore,
   ProjectInfo,
   BreadCrumbs,
+  CountDown,
 } from "@components";
 import { HelperService } from "@services";
-import { ILoyaltyProject, PartnerProject } from "@models";
+import {
+  ILoyaltyProject,
+  PartnerProject,
+  LoyaltyProjectStatuses,
+} from "@models";
 
 import st from "./header.module.css";
 
@@ -58,6 +62,29 @@ export const Header = ({ projectData }: Props) => {
     ];
   }, [projectData]);
 
+  const timeStatus = useMemo(() => {
+    const now = DateTime.now().toMillis();
+
+    const start = projectData?.startAt
+      ? DateTime.fromISO(`${projectData.startAt}`).toUTC().toMillis()
+      : null;
+
+    const end = projectData?.endAt
+      ? DateTime.fromISO(`${projectData.endAt}`).toUTC().toMillis()
+      : null;
+
+    if (start && start > now) {
+      return LoyaltyProjectStatuses.Soon;
+    }
+    if (start && end && start <= now && now < end) {
+      return LoyaltyProjectStatuses.Active;
+    }
+
+    if (end && end < now) {
+      return LoyaltyProjectStatuses.Expired;
+    }
+  }, [projectData]);
+
   return (
     <>
       {projectData && (
@@ -82,16 +109,55 @@ export const Header = ({ projectData }: Props) => {
               )}
             </div>
 
-            <Box ml="auto" mt={0.5}>
+            <Box ml="auto" mt={0.65}>
               <Box
+                className={st.time}
                 sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
               >
-                <TimeStatus
-                  style="secondary"
-                  dateStart={projectData.startAt}
-                  dateEnd={projectData.endAt}
-                  color="var(--color-gr2)"
-                />
+                <p
+                  className={classnames(
+                    st["time-text"],
+                    "c-font-14-16 c-font-color-3",
+                  )}
+                >
+                  {projectData.status}
+                </p>
+
+                {projectData.status &&
+                  (timeStatus === LoyaltyProjectStatuses.Soon ||
+                    timeStatus === LoyaltyProjectStatuses.Active ||
+                    timeStatus === LoyaltyProjectStatuses.Expired) && (
+                    <Box
+                      component="p"
+                      mx={1}
+                      className="c-font-10-16 c-font-color-3"
+                    >
+                      |
+                    </Box>
+                  )}
+
+                {timeStatus === LoyaltyProjectStatuses.Soon && (
+                  <p className="c-font-12-15 c-font-color-8">
+                    {DateTime.fromISO(`${projectData.startAt}`)
+                      .toUTC()
+                      .toFormat("dd MMM yyyy")}
+                  </p>
+                )}
+
+                {timeStatus === LoyaltyProjectStatuses.Expired && (
+                  <p className="c-font-12-15 c-font-color-3">
+                    {DateTime.fromISO(`${projectData.endAt}`)
+                      .toUTC()
+                      .toFormat("dd MMM yyyy")}
+                  </p>
+                )}
+
+                {timeStatus === LoyaltyProjectStatuses.Active && (
+                  <CountDown
+                    date={projectData.endAt}
+                    color="var(--color-gr2)"
+                  />
+                )}
               </Box>
             </Box>
           </Box>
