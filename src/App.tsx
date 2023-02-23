@@ -237,6 +237,7 @@ export const App = () => {
                   accountInfo?.investorCreatingTime || "unknown",
                 active_quests: accountInfo?.activeQuests || 0,
               },
+              userId: accountInfo?.analytics_id,
             });
 
             sendAnalyticsData({
@@ -261,7 +262,9 @@ export const App = () => {
       isAnalyticsDataLoaded &&
       isAccountLoaded
     ) {
-      (scrollTo as any).current(0);
+      if (location.pathname !== "/quest") {
+        (scrollTo as any).current(0);
+      }
     }
 
     amplitude.captureEvent({
@@ -277,6 +280,7 @@ export const App = () => {
         user_creation_time: accountInfo?.investorCreatingTime || "unknown",
         active_quests: accountInfo?.activeQuests || 0,
       },
+      userId: accountInfo?.analytics_id,
     });
 
     if (
@@ -324,6 +328,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -360,6 +365,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -396,6 +402,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -432,6 +439,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -479,22 +487,20 @@ export const App = () => {
             {!location.pathname.includes("whitelisting") && <Sidebar />}
             {<AccountSidebar />}
 
-            <Suspense
-              fallback={
-                <>
-                  <div className={st.content}>
-                    <div
-                      className="background-other"
-                      style={{ position: "relative" }}
-                    >
-                      <Loader />
-                    </div>
-                  </div>
-                </>
-              }
-            >
-              <div className={st.content}>
-                <Scroll scrollTo={scrollTo}>
+            <div className={st.content}>
+              <Scroll scrollTo={scrollTo}>
+                <Suspense
+                  fallback={
+                    <>
+                      <div
+                        className="background-other"
+                        style={{ position: "relative" }}
+                      >
+                        <Loader />
+                      </div>
+                    </>
+                  }
+                >
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/twitter/callback" element={<SocialAuth />} />
@@ -542,9 +548,9 @@ export const App = () => {
                   </Routes>
 
                   {!location.pathname.includes("whitelisting") && <Footer />}
-                </Scroll>
-              </div>
-            </Suspense>
+                </Suspense>
+              </Scroll>
+            </div>
           </div>
         </div>
       )}

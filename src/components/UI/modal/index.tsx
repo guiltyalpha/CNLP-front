@@ -1,4 +1,4 @@
-import * as React from "react";
+import { FC } from "react";
 import { styled } from "@mui/material/styles";
 import Dialog from "@mui/material/Dialog";
 import DialogContent from "@mui/material/DialogContent";
@@ -18,23 +18,32 @@ export interface DialogHeader {
   onClose: () => void;
 }
 
-type Props = {
+interface ModalProps {
   isOpen: boolean;
   children: React.ReactNode;
-  isCloseIcon: boolean;
+  closeByOutsideClick?: boolean;
   handleClose: () => void;
-};
+}
 
-export const Modal = ({ isOpen, children, handleClose }: Props) => {
+export const Modal: FC<ModalProps> = ({
+  isOpen,
+  children,
+  closeByOutsideClick = true,
+  handleClose,
+}) => {
   return (
-    <BootstrapDialog onClose={handleClose} open={isOpen} onClick={handleClose}>
+    <BootstrapDialog
+      onClose={handleClose}
+      open={isOpen}
+      onClick={() => {
+        if (closeByOutsideClick) {
+          handleClose();
+        }
+      }}
+    >
       <DialogContent onClick={e => e.stopPropagation()}>
         {children}
       </DialogContent>
     </BootstrapDialog>
   );
 };
-
-Modal.defaultProps = {
-  isCloseIcon: true,
-} as Partial<Props>;

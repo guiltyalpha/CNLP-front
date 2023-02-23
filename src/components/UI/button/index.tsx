@@ -1,4 +1,5 @@
 import { ReactElement } from "react";
+import classnames from "classnames";
 import { styled } from "@mui/material/styles";
 import { useNavigate } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
@@ -32,18 +33,22 @@ export const Button = styled(
     disabled,
     target,
     onClick,
+    ...otherProps
   }: Props) => {
     const navigate = useNavigate();
 
     return href ? (
       <button
         id={id}
-        className={className}
+        className={classnames(className, { disabled: disabled })}
         //@ts-ignore
         target={target}
-        disabled={disabled}
         type={type}
         onClick={() => {
+          if (disabled) {
+            return;
+          }
+
           if (target === "_self") {
             navigate(href);
           }
@@ -56,6 +61,7 @@ export const Button = styled(
             onClick();
           }
         }}
+        {...otherProps}
       >
         {loading ? (
           <p className="loadtrt">
@@ -68,12 +74,20 @@ export const Button = styled(
     ) : (
       <button
         id={id}
-        className={className}
+        className={classnames(className, { disabled: disabled })}
         //@ts-ignore
         target={target}
-        disabled={disabled}
         type={type}
-        onClick={onClick}
+        onClick={() => {
+          if (disabled) {
+            return;
+          }
+
+          if (onClick) {
+            onClick();
+          }
+        }}
+        {...otherProps}
       >
         {loading ? (
           <p className="loadtrt">

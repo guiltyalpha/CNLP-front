@@ -29,3 +29,4 @@ export * from "./Event";
 export * from "./Blog";
 export * from "./Home";
 export * from "./Links";
+export * from "./Select";

@@ -1,7 +1,7 @@
 import { AxiosResponse } from "axios";
 
 import { ApiService } from "@api";
-import { IEvent, ILoyaltyProjects, ILoyaltyProject } from "@models";
+import { IEvent, IGetLoyaltyProjects, ILoyaltyProject, Rewards } from "@models";
 
 class LoyaltyService {
   private apiService: any;
@@ -12,9 +12,15 @@ class LoyaltyService {
       : null;
   }
 
-  getLoyaltyProjectsData = (): Promise<AxiosResponse<ILoyaltyProjects>> => {
+  getLoyaltyProjectsData = (
+    params: any,
+  ): Promise<AxiosResponse<IGetLoyaltyProjects>> => {
     if (this.apiService) {
-      return this.apiService.get("loyalty-projects");
+      const path = params
+        ? `loyalty-projects?${new URLSearchParams(params).toString()}`
+        : "loyalty-projects/";
+
+      return this.apiService.get(path);
     }
 
     return Promise.reject({ message: "Invalid api address" });
@@ -60,6 +66,28 @@ class LoyaltyService {
   getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
       return this.apiService.get(`loyalty-project/${id}/scoreboard`);
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  getOnbordingTasks = (): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.get("loyalty-tasks/onboarding");
+    }
+
+    return Promise.reject({ message: "Invalid api address" });
+  };
+
+  postClaim = (data: {
+    linkTitle: string;
+    curentPrizePool: Rewards;
+  }): Promise<AxiosResponse<any>> => {
+    if (this.apiService) {
+      return this.apiService.post(
+        `loyalty-project/${data.linkTitle}/claim`,
+        data.curentPrizePool,
+      );
     }
 
     return Promise.reject({ message: "Invalid api address" });

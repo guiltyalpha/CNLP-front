@@ -1,28 +1,25 @@
-import { useState, useMemo } from "react";
+import { FC, useState, useMemo, ReactNode } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { IFilterData } from "@models";
 import { Scroll, Button, Icon, Portal } from "@components";
-
-import { FilterGroup } from "./filter-group";
 
 import st from "./filter-wrapped.module.css";
 
-type Props = {
-  filtersData: IFilterData[];
+type FilterWrappedProps = {
   isDisabled?: boolean;
-  handleFiltersDataChange: any;
+  children: ReactNode;
   wrapperId: string;
+  activeFiltersNumber: number;
 };
 
-export const FilterWrapped = ({
-  filtersData,
-  isDisabled,
-  handleFiltersDataChange,
+export const FilterWrapped: FC<FilterWrappedProps> = ({
+  isDisabled = false,
+  children,
   wrapperId,
-}: Props) => {
+  activeFiltersNumber,
+}) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
   const showList = useMemo(() => {
@@ -42,20 +39,31 @@ export const FilterWrapped = ({
         disabled={isDisabled}
         onClick={() => setIsOpened(!isOpened)}
       >
-        <Box className="c-flex-items-center">
-          <Icon name="filter" size="18" />
+        <>
+          {activeFiltersNumber > 0 && (
+            <p
+              className={classnames(
+                st["active-filters"],
+                "c-font-12-16 c-font-color-11",
+              )}
+            >
+              {activeFiltersNumber}
+            </p>
+          )}
 
-          <Box className="c-font-16-20" ml={1}>
-            <Trans>Filter</Trans>
+          <Box className="c-flex-items-center">
+            <Icon name="filter" size="24" />
           </Box>
-        </Box>
+        </>
       </Button>
 
       {showList && (
         <Portal wrapperId={wrapperId}>
           <section className={st["menu-wrapper"]}>
             <header className={classnames(st.header, "c-font-color")}>
-              <p className="c-font-20-24 c-fw-500">Filter</p>
+              <p className="c-font-20-24 c-fw-500">
+                <Trans>Filtres</Trans>
+              </p>
 
               <button
                 className={st.close}
@@ -73,20 +81,11 @@ export const FilterWrapped = ({
 
             <section className={st["content-wrapper"]}>
               <Scroll>
-                <div className={st.content}>
-                  {filtersData.map(filter => (
-                    <FilterGroup
-                      key={filter.id}
-                      filterData={filter}
-                      handleFiltersDataChange={handleFiltersDataChange}
-                    />
-                  ))}
-                  ;
-                </div>
+                <div className={st.content}>{children}</div>
               </Scroll>
             </section>
 
-            <footer className={st["footer"]}>
+            <footer className={st.footer}>
               <Button
                 className={st["footer-button"]}
                 style="primary"
@@ -102,7 +101,3 @@ export const FilterWrapped = ({
     </section>
   );
 };
-
-FilterWrapped.defaultProps = {
-  isDisabled: false,
-} as Partial<Props>;

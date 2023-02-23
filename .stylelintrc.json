@@ -2,7 +2,7 @@
   "extends": ["stylelint-config-standard", "stylelint-config-prettier"],
   "plugins": ["stylelint-order"],
   "rules": {
-    "number-leading-zero": "never",
+    "number-leading-zero": "always",
     "max-line-length": null,
     "no-descending-specificity": null,
     "font-family-no-missing-generic-family-keyword": null,

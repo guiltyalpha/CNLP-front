@@ -1,0 +1,20 @@
+.circle-image {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+}
+
+.circle-image > img {
+  border-radius: 50%;
+}
+
+.circle-image-approved {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 20px;
+  height: 20px;
+  z-index: 2;
+}

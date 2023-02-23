@@ -1,7 +1,37 @@
+.content {
+  position: absolute;
+  top: calc(50% - 50px);
+  right: 0;
+  left: 0;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.position {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.point {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .place {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -9,29 +39,13 @@
 
 .decor {
   position: absolute !important;
-  top: -1px;
+  top: 0;
   left: 0;
-}
-
-.table {
-  margin-right: -16px;
-  margin-left: -16px;
-}
-
-.table-decor {
-  position: relative;
-  width: 100%;
-  max-width: 650px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .image {
   position: relative;
   width: 100%;
-  max-width: 496px;
   z-index: 1;
 }
 
@@ -42,13 +56,19 @@
 }
 
 .text {
-  position: absolute;
-  z-index: 2;
+  max-width: 260px;
+}
+
+.desctop {
+  display: none;
 }
 
 @media (min-width: 768px) {
-  .table {
-    margin-right: 0;
-    margin-left: 0;
+  .mobile {
+    display: none;
+  }
+
+  .desctop {
+    display: block;
   }
 }

@@ -1,3 +1,4 @@
+import { FC } from "react";
 import Countdown from "react-countdown";
 
 const renderer = ({ formatted }: any) => {
@@ -9,28 +10,32 @@ const renderer = ({ formatted }: any) => {
   );
 };
 
-type Props = {
+interface CountDownrops {
+  className?: string;
   date: string | number | null | undefined;
   color?: string;
-  onComplete: () => void;
-};
+  onComplete?: () => void;
+}
 
-export const CountDown = ({ date, color, onComplete }: Props) => {
+export const CountDown: FC<CountDownrops> = ({
+  date,
+  color = "var(--timer-color)",
+  className,
+  onComplete,
+}) => {
   return (
-    <p className="c-font-14-20 c-fw-500" style={{ color: color }}>
+    <p className={className} style={{ color: color }}>
       <Countdown
         date={date}
         renderer={renderer}
         zeroPadTime={2}
         zeroPadDays={2}
         onComplete={() => {
-          onComplete();
+          if (onComplete) {
+            onComplete();
+          }
         }}
       />
     </p>
   );
 };
-
-CountDown.defaultProps = {
-  color: "var(--timer-color)",
-} as Partial<Props>;

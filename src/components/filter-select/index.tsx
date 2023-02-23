@@ -2,21 +2,25 @@ import { useState, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 
-import { IFilterItem, IFilterData } from "@models";
+import { ISelect, ISelectItem } from "@models";
 import { Button, Icon } from "@components";
 
 import st from "./filter.module.css";
 
 type Props = {
-  filterData: IFilterData;
+  className?: string;
   isDisabled?: boolean;
-  handleFiltersDataChange: any;
+  selectedValues: string[];
+  selectData: ISelect;
+  handleSelectedValuesChange: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
 export const FilterSelect = ({
-  filterData,
-  isDisabled,
-  handleFiltersDataChange,
+  className,
+  isDisabled = false,
+  selectedValues,
+  selectData,
+  handleSelectedValuesChange,
 }: Props) => {
   const [isOpened, setIsOpened] = useState<boolean>(false);
 
@@ -28,32 +32,43 @@ export const FilterSelect = ({
     return isOpened;
   }, [isOpened, isDisabled]);
 
-  const handleSelectFilter = (item: IFilterItem) => {
-    try {
-      filterData.items.forEach((filterItem: IFilterItem) => {
-        if (filterItem.title === item.title) {
-          filterItem.status = !filterItem.status;
+  const selectItems = useMemo(() => {
+    const selectedValuesString = selectedValues.join(",");
 
-          throw true;
-        }
-      });
-    } catch (error) {
-      handleFiltersDataChange(filterData);
+    return selectData.items.map((item: ISelectItem) => ({
+      ...item,
+      isSelected: selectedValuesString.includes(item.value),
+    }));
+  }, [selectData, selectedValues]);
+
+  const handleToogle = (value: string, status: boolean) => {
+    const newState = [...selectedValues];
+
+    if (status) {
+      const itemIndex = selectedValues.findIndex(item => item === value);
+      newState.splice(itemIndex, 1);
+
+      handleSelectedValuesChange(newState);
+
+      return;
     }
+
+    newState.push(value);
+    handleSelectedValuesChange(newState);
   };
 
   return (
-    <section className={st.wrapper}>
+    <section className={classnames(st.wrapper, className)}>
       <Button
         className={st["select-button"]}
         style="outlined"
-        size="small"
+        size="medium"
         disabled={isDisabled}
         onClick={() => setIsOpened(!isOpened)}
       >
         <Box className="c-flex-items-center">
           <Box className="c-font-16-20" mr={2}>
-            {filterData.title}
+            {selectData.title}
           </Box>
 
           <Box
@@ -80,32 +95,25 @@ export const FilterSelect = ({
 
           <div className={st.content}>
             <ul className={st.items}>
-              {filterData.items.length > 0 &&
-                filterData.items.map(item => (
+              {selectItems.length > 0 &&
+                selectItems.map(item => (
                   <li className={st.item} key={item.id}>
-                    <Button
-                      className={st.button}
-                      style="ghost"
-                      size="small"
-                      onClick={() => handleSelectFilter(item)}
+                    <button
+                      className={classnames(st.button, {
+                        [st.active]: item.isSelected,
+                      })}
+                      onClick={() => handleToogle(item.value, item.isSelected)}
                     >
-                      <Box
-                        className={classnames(
-                          { "c-font-color-3": item.status },
-                          "c-flex-items-center",
-                        )}
-                      >
-                        <Box className="c-font-16-20 c-fw-400" mr={2}>
-                          {item.title}
-                        </Box>
-
-                        {item.status && (
-                          <Box className="c-flex-items-center" ml="auto">
-                            <Icon name="check-mark" size="16" />
-                          </Box>
-                        )}
+                      <Box className="c-font-16-22" mr={2}>
+                        {item.title}
                       </Box>
-                    </Button>
+
+                      {item.isSelected && (
+                        <Box className={classnames(st.icon)} ml="auto">
+                          <Icon name="check-mark" size="18" />
+                        </Box>
+                      )}
+                    </button>
                   </li>
                 ))}
             </ul>

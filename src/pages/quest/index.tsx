@@ -1,248 +1,250 @@
-import { useEffect, useState, useRef, useMemo } from "react";
+import { useEffect, useState, useCallback } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
-import { useLocation } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
+import { Trans } from "@lingui/macro";
 
 import {
-  ILoyaltyProject,
-  TLoyaltyTaskTitle,
-  IFilterData,
-  IFilterItem,
+  ILoyaltyProjects,
+  LoyaltyProjectStatuses,
+  LoyaltyProjectReward,
+  LoyaltyProjectTrending,
+  ISelect,
 } from "@models";
-import { LoggerService, HelperService } from "@services";
-import { Loader } from "@components";
+
+import { LoggerService } from "@services";
+import { Button } from "@components";
 import { AppContext } from "@context";
 import { loyaltyService } from "@api";
 
 import { Hero } from "./components/hero";
-import { ParticipateProjects } from "./components/participate-projects";
-import { ActiveProjects } from "./components/active-projects";
-import { PreviousProjects } from "./components/previous-projects";
+import { Projects } from "./components/projects";
+import { Filter } from "./components/filter";
 
 import st from "./loyalty-event.module.css";
 
+const enum EFilterCategories {
+  trending = "Campaings",
+  rewards = "Rewards",
+  status = "Statuses",
+}
+
+const anchorId = "projects";
+let initState = true;
+
+const campaingsSelectData: ISelect = {
+  title: EFilterCategories.trending,
+  items: [
+    {
+      id: 1,
+      title: LoyaltyProjectTrending.Trending,
+      value: LoyaltyProjectTrending.Trending.toLowerCase(),
+    },
+    {
+      id: 2,
+      title: LoyaltyProjectTrending.Newest,
+      value: LoyaltyProjectTrending.Newest.toLowerCase(),
+    },
+  ],
+};
+
+const rewardsSelectData: ISelect = {
+  title: EFilterCategories.rewards,
+  items: [
+    {
+      id: 3,
+      title: LoyaltyProjectReward.Token,
+      value: LoyaltyProjectReward.Token.toLowerCase(),
+    },
+    {
+      id: 4,
+      title: LoyaltyProjectReward.NFT,
+      value: LoyaltyProjectReward.NFT.toLowerCase(),
+    },
+    {
+      id: 5,
+      title: LoyaltyProjectReward.Whitelist,
+      value: LoyaltyProjectReward.Whitelist.toLowerCase(),
+    },
+  ],
+};
+
+const statusesSelectData: ISelect = {
+  title: EFilterCategories.status,
+  items: [
+    {
+      id: 6,
+      title: "Participating",
+      value: LoyaltyProjectStatuses.Participating.toLowerCase(),
+    },
+    {
+      id: 7,
+      title: "Expired",
+      value: LoyaltyProjectStatuses.Expired.toLowerCase(),
+    },
+    {
+      id: 8,
+      title: "Soon",
+      value: LoyaltyProjectStatuses.Soon.toLowerCase(),
+    },
+    {
+      id: 9,
+      title: "Active",
+      value: LoyaltyProjectStatuses.Active.toLowerCase(),
+    },
+  ],
+};
+
 const Quest = () => {
-  const componentMounted = useRef(true);
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isMoreLoaded, setIsMoreLoaded] = useState<boolean>(true);
+  const [allProjects, setAllProjects] = useState<ILoyaltyProjects[]>([]);
+  const [currentPage, setCurrentPage] = useState<number | null>(1);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [searchCount, setSearchCount] = useState<number | null>(null);
+
+  const [campaingsValues, setCampaingsValues] = useState<string[]>([]);
+  const [rewardsValues, setRewardsValues] = useState<string[]>([]);
+  const [statusesValues, setStatusesValues] = useState<string[]>([]);
+
+  const [searchVal, setSearchVal] = useState<string>("");
+
+  const [inputValue, setInputValue] = useState<string>("");
+  const [searchValues, setSearchValues] = useState<string[]>([]);
 
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
   );
-  const accountInfo = useContextSelector(
-    AppContext,
-    state => state.accountInfo,
-  );
 
-  const [isLoaded, setIsLoaded] = useState<boolean>(true);
-  const [loyaltyAllProjects, setLoyaltyAllProjects] = useState<
-    ILoyaltyProject[]
-  >([]);
-  const [loyaltyParticipatedProjects, setLoyaltyParticipatedProjects] =
-    useState<ILoyaltyProject[]>([]);
-  const [filtersData, setFiltersData] = useState<IFilterData[]>([]);
+  const init = () => {
+    const campaings = searchParams.get("trending") || "";
+    const rewards = searchParams.get("reward") || "";
+    const statuses = searchParams.get("status") || "";
+    const search = searchParams.get("search") || "";
 
-  const [changeStatus, setChangeStatus] = useState<boolean>(false);
+    if (campaings !== "") {
+      setCampaingsValues(campaings.split(","));
+    } else {
+      setCampaingsValues([]);
+    }
 
-  const getLoyalty = async () => {
-    setIsLoaded(false);
+    if (rewards !== "") {
+      setRewardsValues(rewards.split(","));
+    } else {
+      setRewardsValues([]);
+    }
 
-    try {
-      const res = await loyaltyService.getLoyaltyProjectsData();
+    if (statuses !== "") {
+      setStatusesValues(statuses.split(","));
+    } else {
+      setStatusesValues([]);
+    }
 
-      if (componentMounted.current && res && res.data) {
-        const filters = res.data.taskTypes.map(
-          (filterType: TLoyaltyTaskTitle, fi: number) => {
-            return {
-              id: fi,
-              title: filterType,
-              status: false,
-            };
-          },
-        );
-
-        setFiltersData([
-          {
-            id: 1,
-            title: "Tasks type",
-            items: filters,
-          },
-        ]);
-
-        setLoyaltyAllProjects(res.data.all);
-        setLoyaltyParticipatedProjects(res.data.participated);
-      }
-    } catch (error: any) {
-      LoggerService.error("Error during event response", error);
-    } finally {
-      setIsLoaded(true);
+    if (search !== "") {
+      setSearchVal(search);
+      setInputValue(search);
+    } else {
+      setSearchVal("");
+      setInputValue("");
     }
   };
 
-  const activeFilters = useMemo(() => {
-    const activeFilterItem: IFilterItem[] = [];
+  const handleCLearAllFilters = useCallback(() => {
+    setCampaingsValues([]);
+    setRewardsValues([]);
+    setStatusesValues([]);
+  }, []);
 
-    filtersData.forEach(filter => {
-      filter.items.forEach((item: IFilterItem) => {
-        if (item.status) {
-          activeFilterItem.push(item);
-        }
-      });
-    });
+  useEffect(() => {
+    if (initState) {
+      initState = false;
+    } else {
+      setCurrentPage(1);
+      getProjects("regular");
+    }
+  }, [campaingsValues, rewardsValues, statusesValues]);
 
-    return activeFilterItem;
-  }, [filtersData]);
+  const handleOnSearch = (v?: string) => {
+    setCurrentPage(1);
+    handleCLearAllFilters();
+    setSearchVal(v || "");
+  };
 
-  const activeProjects = useMemo(() => {
-    const now = DateTime.now().toUnixInteger();
+  const getProjects = async (type: "more" | "regular") => {
+    const params: { [key: string]: string } = {};
 
-    const projects = loyaltyAllProjects.filter(project => {
-      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+    if (type === "more") {
+      setIsMoreLoaded(false);
 
-      return project.startAt === null || now <= projectEndDate;
-    });
+      if (currentPage) {
+        const newPage = currentPage + 1;
+        setCurrentPage(newPage);
 
-    const tba: ILoyaltyProject[] = [];
-    const future: ILoyaltyProject[] = [];
-    const current: ILoyaltyProject[] = [];
-
-    projects.forEach(project => {
-      const startAt = DateTime.fromISO(project.startAt).toUnixInteger();
-
-      if (startAt <= now) {
-        current.push(project);
+        params.page = `${newPage}`;
       }
-
-      if (project.startAt === null) {
-        tba.push(project);
-      }
-
-      if (startAt >= now) {
-        future.push(project);
-      }
-    });
-
-    current.sort((a, b) => {
-      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
-      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
-
-      if (ta > tb) {
-        return 1;
-      }
-
-      if (ta < tb) {
-        return -1;
-      }
-
-      return 0;
-    });
-
-    future.sort((a, b) => {
-      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
-      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
-
-      if (ta > tb) {
-        return 1;
-      }
-
-      if (ta < tb) {
-        return -1;
-      }
-
-      return 0;
-    });
-
-    return [...current, ...future, ...tba];
-  }, [loyaltyAllProjects, changeStatus]);
-
-  const filteredActiveProjects = useMemo(() => {
-    const filterString = activeFilters.reduce(
-      (previousValue, currentValue) => `${previousValue} ${currentValue.title}`,
-      "",
-    );
-
-    if (filterString === "") {
-      return activeProjects;
     }
 
-    const items: ILoyaltyProject[] = [];
+    if (type === "regular") {
+      setIsLoaded(false);
 
-    activeProjects.forEach(project => {
-      const includeType = HelperService.ifInclude(
-        project.taskTypes,
-        filterString,
-      );
-
-      if (includeType) {
-        items.push(project);
+      if (currentPage) {
+        params.page = `${currentPage}`;
       }
-    });
+    }
 
-    return items;
-  }, [activeProjects, activeFilters]);
+    if (campaingsValues && campaingsValues.length > 0) {
+      params.trending = campaingsValues.join(",");
+    }
 
-  const participatedProjects = useMemo(() => {
-    const now = DateTime.now().toUnixInteger();
+    if (rewardsValues && rewardsValues.length > 0) {
+      params.reward = rewardsValues.join(",");
+    }
 
-    const projects = loyaltyParticipatedProjects.filter(project => {
-      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
+    if (statusesValues && statusesValues.length > 0) {
+      params.status = statusesValues.join(",");
+    }
 
-      return now < projectEndDate && project.tasks.total > project.tasks.done;
-    });
+    if (searchVal) {
+      params.search = searchVal;
+    }
 
-    return projects.sort((a, b) => {
-      const ta = DateTime.fromISO(a.startAt).toUnixInteger();
-      const tb = DateTime.fromISO(b.startAt).toUnixInteger();
+    setSearchParams(params);
 
-      if (ta > tb) {
-        return 1;
-      }
+    try {
+      const { data } = await loyaltyService.getLoyaltyProjectsData(params);
 
-      if (ta < tb) {
-        return -1;
+      if (data && type === "more") {
+        setAllProjects([...allProjects, ...data.loyaltyProjects]);
       }
 
-      return 0;
-    });
-  }, [loyaltyParticipatedProjects, changeStatus]);
+      if (data && type === "regular") {
+        setAllProjects(data.loyaltyProjects);
+      }
 
-  const previousProjects = useMemo(() => {
-    const now = DateTime.now().toUnixInteger();
-
-    const participatedProjects = loyaltyParticipatedProjects.filter(project => {
-      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
-
-      return (
-        now >= projectEndDate ||
-        (project.tasks.total === project.tasks.done && project.tasks.done > 0)
-      );
-    });
-
-    const activeProjects = loyaltyAllProjects.filter(project => {
-      const projectEndDate = DateTime.fromISO(project.endAt).toUnixInteger();
-
-      return (
-        now >= projectEndDate ||
-        (project.tasks.total === project.tasks.done && project.tasks.done > 0)
-      );
-    });
-
-    const previousProjects = [...activeProjects, ...participatedProjects];
-
-    return previousProjects;
-  }, [activeProjects, participatedProjects]);
+      setSearchCount(data.searchCount);
+      setSearchValues(data.projectsTitle);
+      setHasMore(data.isShowMore);
+    } catch (error: any) {
+      LoggerService.error("Error during event response", error);
+    } finally {
+      if (type === "more") {
+        setIsMoreLoaded(true);
+      } else {
+        setIsLoaded(true);
+      }
+    }
+  };
 
   useEffect(() => {
-    getLoyalty();
-  }, [accountInfo]);
+    init();
 
-  useEffect(() => {
     return () => {
-      componentMounted.current = false;
-
       if (prevLocation) {
         prevLocation.current = location.pathname;
       }
@@ -255,49 +257,85 @@ const Quest = () => {
         <title>AlphaQuest</title>
       </Helmet>
 
-      {!isLoaded ? (
-        <Loader />
-      ) : (
-        <>
+      <Box
+        component="section"
+        className={classnames(st.wrapper, "c-wrap")}
+        mt={5}
+        mb={5}
+      >
+        <Box mb={5}>
+          <Hero anchorId={anchorId} />
+        </Box>
+
+        <Box
+          component="h3"
+          id={anchorId}
+          className="c-font-20-24 c-sm-font-32-38 c-fw-500 c-font-color"
+          mb={2}
+        >
+          <Trans>Join new AlphaQuest projects</Trans>
+        </Box>
+
+        <Box
+          className={"c-flex c-flex-items-center"}
+          gap={1}
+          mb={{
+            xs:
+              campaingsValues.length > 0 ||
+              rewardsValues.length > 0 ||
+              statusesValues.length > 0
+                ? 2
+                : 3,
+          }}
+        >
+          <Filter
+            className={st.filter}
+            campaingsValues={campaingsValues}
+            setCampaingsValues={setCampaingsValues}
+            campaingsSelectData={campaingsSelectData}
+            rewardsValues={rewardsValues}
+            setRewardsValues={setRewardsValues}
+            rewardsSelectData={rewardsSelectData}
+            statusesValues={statusesValues}
+            setStatusesValues={setStatusesValues}
+            statusesSelectData={statusesSelectData}
+            handleCLearAllFilters={handleCLearAllFilters}
+            searchInput={true}
+            searchItems={searchValues}
+            inputValue={inputValue}
+            setInputValue={setInputValue}
+            onSearch={handleOnSearch}
+          />
+        </Box>
+
+        {searchVal && searchCount !== null && (
           <Box
-            component="section"
-            className={classnames(st.wrapper, "c-wrap")}
-            mt={5}
-            mb={5}
+            component="p"
+            id={anchorId}
+            className="c-font-20-24 c-font-color"
+            mb={3}
           >
-            <Box mb={5}>
-              <Hero />
-            </Box>
-
-            {participatedProjects.length > 0 && (
-              <Box mb={5}>
-                <ParticipateProjects
-                  projects={participatedProjects}
-                  changeStatus={changeStatus}
-                  setChangeStatus={setChangeStatus}
-                />
-              </Box>
-            )}
-
-            <Box mb={5}>
-              <ActiveProjects
-                activeFilters={activeFilters}
-                filtersData={filtersData}
-                projects={activeProjects}
-                participatedProjects={participatedProjects}
-                filteredProjects={filteredActiveProjects}
-                changeStatus={changeStatus}
-                setFiltersData={setFiltersData}
-                setChangeStatus={setChangeStatus}
-              />
-            </Box>
-
-            {previousProjects.length > 0 && (
-              <PreviousProjects projects={previousProjects} />
-            )}
+            {searchCount} <Trans>results found for</Trans> "{searchVal}"
           </Box>
-        </>
-      )}
+        )}
+
+        <Box mb={3}>
+          <Projects projects={allProjects} isLoaded={isLoaded} />
+        </Box>
+
+        {hasMore && isLoaded && (
+          <Box className={"c-flex-center"}>
+            <Button
+              style={"secondary"}
+              loading={!isMoreLoaded}
+              disabled={!isMoreLoaded}
+              onClick={() => getProjects("more")}
+            >
+              <Trans>Show More</Trans>
+            </Button>
+          </Box>
+        )}
+      </Box>
     </div>
   );
 };

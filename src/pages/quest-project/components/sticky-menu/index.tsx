@@ -1,49 +1,299 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useState, useMemo, FC } from "react";
+import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
+import { useContextSelector } from "use-context-selector";
+import { DateTime } from "luxon";
 
-import { HelperService } from "@services";
-import { ILoyaltyProject, ILoyaltyTaskPoints } from "@models";
+import { ILoyaltyProject, RewardToken, LoyaltyProjectStatuses } from "@models";
+import { AppContext } from "@context";
+import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
+import { LoggerService, HelperService } from "@services";
+import { loyaltyService } from "@api";
+
+import { Trop } from "./components/trop";
+import { PrizePool } from "./components/prize-pool";
+import { ClaimPopup } from "./components/claim-popup";
 
 import st from "./sticky-menu.module.css";
 
-type Props = {
+type StickyMenuProps = {
+  className?: string;
   projectData: ILoyaltyProject;
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
+  isShowDetails: boolean;
+  place: number | null;
 };
 
-export const StickyMenu = ({ projectData, localPoints }: Props) => {
-  const componentMounted = useRef(true);
+export const StickyMenu: FC<StickyMenuProps> = ({
+  className,
+  projectData,
+  localPoints,
+  isShowDetails,
+  place,
+}) => {
+  const [isLoaded, setIsLoaded] = useState<boolean>(true);
+  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
+  const [isLocalyClaimed, setIsLocalyClaimed] = useState<boolean>(false);
 
-  const balanceFontSizeClass = useMemo(() => {
-    if (!projectData) {
-      return null;
+  const accountInfo = useContextSelector(
+    AppContext,
+    state => state.accountInfo,
+  );
+
+  const isClaimAvailable = useMemo(() => {
+    const claimStart = projectData.claimingStartAt
+      ? DateTime.fromISO(projectData.claimingStartAt).toUTC().toMillis()
+      : null;
+    const claimEnd = projectData.claimingEndAt
+      ? DateTime.fromISO(projectData.claimingEndAt).toUTC().toMillis()
+      : null;
+
+    if (claimStart && claimEnd) {
+      const today = DateTime.now().toUTC().toMillis();
+
+      return claimStart <= today && today < claimEnd;
     }
 
-    return `${projectData.points.total}`.length < 13
-      ? "c-font-32-42"
-      : "c-font-16-22";
+    return false;
   }, [projectData]);
 
-  useEffect(() => {
-    return () => {
-      componentMounted.current = false;
-    };
-  }, []);
+  const isDisabled = useMemo(() => {
+    if (!accountInfo?.connected) {
+      return true;
+    }
+
+    if (isLocalyClaimed) {
+      return true;
+    }
+
+    if (!isLoaded) {
+      return true;
+    }
+
+    if (projectData.projectInvestorInfo.isClaimed) {
+      return true;
+    }
+
+    if (!isClaimAvailable) {
+      return true;
+    }
+
+    return false;
+  }, [accountInfo, isClaimAvailable, projectData, isLoaded, isLocalyClaimed]);
+
+  const btnTooltip = useMemo(() => {
+    if (!isClaimAvailable) {
+      return "Claimable period has not started yet";
+    }
+
+    if (projectData.projectInvestorInfo.isClaimed || isLocalyClaimed) {
+      return "Prize was claimed successfuly";
+    }
+
+    return "";
+  }, [isDisabled, isClaimAvailable, accountInfo, projectData, isLocalyClaimed]);
+
+  const pointsToNextLevel = useMemo(() => {
+    if (projectData.projectInvestorInfo.nextPrizePool?.pointsToNextLevel) {
+      return HelperService.addNumberSeparator(
+        +projectData.projectInvestorInfo.nextPrizePool.pointsToNextLevel,
+      );
+    }
+
+    return "";
+  }, [projectData]);
+
+  const projectRewards = useMemo(() => {
+    if (
+      projectData.projectInvestorInfo.nextPrizePool &&
+      projectData.projectInvestorInfo.nextPrizePool.rewards
+    ) {
+      return projectData.projectInvestorInfo.nextPrizePool.rewards;
+    }
+
+    return "";
+  }, [projectData]);
+
+  // const campaingPoints = useMemo(() => {
+  //   if (projectData.loyaltyTasks && projectData.loyaltyTasks.length > 0) {
+  //     const sumOfPoints = projectData.loyaltyTasks.reduce((sum, item) => {
+  //       return sum + item.points;
+  //     }, 0);
+
+  //     const addSeparator = HelperService.addNumberSeparator(sumOfPoints);
+
+  //     if (addSeparator) {
+  //       return +addSeparator;
+  //     }
+  //   }
+
+  //   return 0;
+  // }, [projectData]);
+
+  const claim = async () => {
+    try {
+      setIsLoaded(false);
+
+      const data = {
+        linkTitle: projectData.linkTitle,
+        curentPrizePool: projectData.projectInvestorInfo.curentPrizePool,
+      };
+
+      await loyaltyService.postClaim(data);
+      setIsLocalyClaimed(true);
+      setIsPopupOpened(false);
+    } catch (error: any) {
+      LoggerService.error("Failed during claim", error);
+    } finally {
+      setIsLoaded(true);
+    }
+  };
 
   return (
     <>
       {projectData && (
-        <div className={st.wrapper}>
+        <div className={classnames(st.wrapper, className)}>
+          <ClaimPopup
+            isPopupOpened={isPopupOpened}
+            userData={projectData.projectInvestorInfo}
+            campaingName={projectData.name}
+            isLoaded={isLoaded}
+            setIsPopupOpened={setIsPopupOpened}
+            claim={claim}
+          />
+
           <div className={st.content}>
-            <p className="c-font-14-19 c-font-color-2 c-text-center">
-              <Trans>Earned points:</Trans>
-            </p>
-            <p
-              className={classnames(st.goal, balanceFontSizeClass, "c-fw-500")}
-            >
-              {HelperService.addNumberSeparator(localPoints.earned)}
-            </p>
+            <Trop place={place} localPoints={localPoints} />
+
+            {(projectData.projectInvestorInfo.curentPrizePool.whitelisting ||
+              projectData.projectInvestorInfo.curentPrizePool.tokens.length >
+                0) && (
+              <>
+                <Box
+                  className={classnames(
+                    st.goal,
+                    "c-font-16-22 c-fw-500 c-font-color",
+                  )}
+                  component="p"
+                  mt={3}
+                  mb={2}
+                >
+                  <Trans>Your current prize-pool</Trans>
+
+                  <Tooltip
+                    value={
+                      !isClaimAvailable
+                        ? "Claimable period has not started yet"
+                        : "Your current prize pool that is relevant to the place in Scoreboard"
+                    }
+                    placement="top"
+                    followCursor
+                  >
+                    <Box
+                      className={classnames(
+                        st.tooltip,
+                        "c-font-10-10 c-font-color-2",
+                      )}
+                      component="span"
+                      ml={0.5}
+                    >
+                      ?
+                    </Box>
+                  </Tooltip>
+                </Box>
+
+                <Box className={st.info} mb={3}>
+                  {projectData.projectInvestorInfo.curentPrizePool.tokens
+                    .length > 0 &&
+                    projectData.projectInvestorInfo.curentPrizePool.tokens.map(
+                      (rewardItem: RewardToken, ri) => (
+                        <QuestLabelItem
+                          key={ri}
+                          title={rewardItem.amount}
+                          subTitle={rewardItem.symbol}
+                          image={rewardItem.logo}
+                        />
+                      ),
+                    )}
+
+                  {projectData.projectInvestorInfo.curentPrizePool
+                    .whitelisting && <QuestLabelItem title={"WL"} />}
+                </Box>
+
+                {accountInfo?.connected &&
+                  projectData.status !== LoyaltyProjectStatuses.Soon &&
+                  projectData.projectInvestorInfo.earnedPoints === 0 && (
+                    <Box
+                      className="c-font-16-22 c-fw-500 c-font-color c-text-center"
+                      component="p"
+                      mb={3}
+                    >
+                      <Trans>
+                        You don’t have any prizes yet. Go and do tasks to get a
+                        place in Scoreboard and earn rewards
+                      </Trans>
+                    </Box>
+                  )}
+
+                {accountInfo?.connected &&
+                  projectData.status !== LoyaltyProjectStatuses.Soon &&
+                  projectData.projectInvestorInfo.earnedPoints === 0 &&
+                  projectData.projectInvestorInfo.nextPrizePool &&
+                  place !== 1 && (
+                    <Box
+                      className="c-font-16-22 c-fw-500 c-font-color c-text-center"
+                      component="p"
+                      mb={3}
+                    >
+                      <Trans>You need to</Trans>{" "}
+                      <span className="c-font-color-3">
+                        {pointsToNextLevel}
+                      </span>{" "}
+                      <Trans>more to get</Trans>{" "}
+                      <span className="c-font-color-3">{projectRewards}</span>
+                    </Box>
+                  )}
+
+                <Tooltip value={btnTooltip} placement="top" followCursor>
+                  <Box>
+                    <Button
+                      className={st.button}
+                      style="task"
+                      size="task"
+                      type="button"
+                      loading={!isLoaded}
+                      disabled={isDisabled}
+                      onClick={() => setIsPopupOpened(true)}
+                    >
+                      <Trans>Claim</Trans>
+                    </Button>
+                  </Box>
+                </Tooltip>
+              </>
+            )}
+
+            {projectData.projectInvestorInfo &&
+              projectData.projectInvestorInfo.rewardsTable &&
+              projectData.projectInvestorInfo.rewardsTable.length > 0 && (
+                <>
+                  <Box mt={3} className={st.desctop}>
+                    <PrizePool
+                      data={projectData.projectInvestorInfo.rewardsTable}
+                    />
+                  </Box>
+
+                  <Box className={st.mobile}>
+                    <ShowMore isOpened={isShowDetails} hideBtn={true}>
+                      <Box mt={3}>
+                        <PrizePool
+                          data={projectData.projectInvestorInfo.rewardsTable}
+                        />
+                      </Box>
+                    </ShowMore>
+                  </Box>
+                </>
+              )}
           </div>
         </div>
       )}

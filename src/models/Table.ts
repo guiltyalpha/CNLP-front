@@ -48,7 +48,7 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
       },
     },
     secondary: {
-      color: "rgba(255, 255, 255, 0.41)",
+      color: "#fff",
       backgroundColor: "#1B2020",
       fontFamily: "var(--font-family-1)",
       fontSize: "12px",
@@ -57,6 +57,12 @@ export const TableTypesHead: any = (type: string, mobile: number) => {
       fontWeight: 400,
       textTransform: "uppercase",
       display: "none",
+
+      borderTop: "1px solid rgba(39, 42, 42, 1)",
+      borderRight: "1px solid rgba(39, 42, 42, 1)",
+      borderLeft: "1px solid rgba(39, 42, 42, 1)",
+      borderTopRightRadius: "12px",
+      borderTopLeftRadius: "12px",
 
       ".table-header-list": {
         margin: 0,
@@ -241,6 +247,13 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       lineHeight: "15px",
       fontWeight: 400,
 
+      borderRight: "1px solid var(--table-border-color)",
+      borderBottom: "1px solid var(--table-border-color)",
+      borderLeft: "1px solid var(--table-border-color)",
+      borderBottomRightRadius: "12px",
+      borderBottomLeftRadius: "12px",
+      overflow: "hidden",
+
       ".table-body-list": {
         margin: 0,
         padding: 0,
@@ -250,10 +263,15 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       ".table-body-item": {
         position: "relative",
         borderBottom: "1px solid rgba(39, 42, 42, 1)",
+        backgroundColor: "#101313",
         transition: "background-color .3s",
 
         "&:hover": {
           backgroundColor: "var(--table-item-hover-color)",
+        },
+
+        "&:last-of-type": {
+          borderBottom: "none",
         },
       },
 
@@ -272,7 +290,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
       },
 
       ".table-body-item-content-list-item": {
-        padding: "13px",
+        padding: "10px",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
@@ -297,7 +315,7 @@ export const TableTypesBody: any = (type: string, mobile: number) => {
         bottom: 0,
         left: 0,
         background:
-          "radial-gradient(98.68% 23568.18% at 98.68% 100%, #101313 0%, #183733 42.46%, #211F30 80.57%, #101313 100%)",
+          "linear-gradient(0deg, rgba(135, 246, 150, 0.05), rgba(135, 246, 150, 0.05)), #101313",
         zIndex: 1,
       },
 

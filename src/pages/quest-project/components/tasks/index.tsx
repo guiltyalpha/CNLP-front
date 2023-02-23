@@ -1,24 +1,22 @@
 import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
+import { Trans } from "@lingui/macro";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { DateTime } from "luxon";
 import { cloneDeep } from "lodash";
-import { Trans } from "@lingui/macro";
+import { DateTime } from "luxon";
 
-import { Tabs, Scroll } from "@components";
+import { Scroll } from "@components";
 import { AppContext } from "@context";
 import {
-  TLoyaltyTabs,
   ILoyaltyProject,
   ILoyaltyTask,
-  ELoyaltyTaskTitle,
-  ILoyaltyTaskPoints,
   ILoyaltyMultipleSuggestion,
+  ETaskStatus,
 } from "@models";
 
 import { ConnectAccount } from "../connect-account";
-import { Scoreboard } from "../scoreboard";
+
 import { Items } from "./items";
 
 import st from "./tasks.module.css";
@@ -28,12 +26,24 @@ import { useLocation } from "react-router-dom";
 type Props = {
   projectData: ILoyaltyProject | null;
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
+  getScores: () => Promise<void>;
 };
+
+enum ETaskType {
+  ALL_TASK = "All tasks",
+  ACTIVE = "Active",
+  DONE = "Done",
+}
+
+interface ITask {
+  id: number;
+  title: ETaskType;
+}
 
 export const Tasks = ({
   projectData,
@@ -43,9 +53,27 @@ export const Tasks = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
 }: Props) => {
-  const [activeTab, setActiveTab] = useState<TLoyaltyTabs | string>("Tasks");
-  const [activeFilter, setActiveFilter] = useState<string>("All tasks");
+  const filterTypes: ITask[] = [
+    {
+      id: 1,
+      title: ETaskType.ALL_TASK,
+    },
+    {
+      id: 2,
+      title: ETaskType.ACTIVE,
+    },
+    {
+      id: 3,
+      title: ETaskType.DONE,
+    },
+  ];
+
+  const [activeFilter, setActiveFilter] = useState<ETaskType>(
+    ETaskType.ALL_TASK,
+  );
+
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
@@ -63,34 +91,9 @@ export const Tasks = ({
   const location = useLocation();
 
   const tasks = useMemo(() => {
-    if (activeFilter === "All tasks") {
-      return localTasksData;
-    }
+    const localTasks: ILoyaltyTask[] = [];
 
-    return localTasksData.filter(
-      task => (ELoyaltyTaskTitle as any)[task.type] === activeFilter,
-    );
-  }, [localTasksData, activeFilter]);
-
-  const tasksList = useMemo(() => {
-    if (!tasks) {
-      return [];
-    }
-
-    const expired: ILoyaltyTask[] = [];
-    const active: ILoyaltyTask[] = [];
-    const done: ILoyaltyTask[] = [];
-    const nullable: ILoyaltyTask[] = [];
-
-    tasks.forEach((task: ILoyaltyTask) => {
-      if (task.status === "active" || task.status === "additionalProgram") {
-        if (task.startAt === null || task.endAt === null) {
-          nullable.push(task);
-        } else {
-          active.push(task);
-        }
-      }
-
+    localTasksData.forEach((task: ILoyaltyTask) => {
       if (task.status === "multipleDone") {
         let isExpired = false;
 
@@ -110,12 +113,10 @@ export const Tasks = ({
 
         if (!task.body.suggestions && !isExpired) {
           const taskItem = cloneDeep(task);
-          taskItem["multipleStatus"] = "active";
+          taskItem["multipleStatus"] = ETaskStatus.ACTIVE;
 
-          if (task.startAt === null || task.endAt === null) {
-            nullable.push(taskItem);
-          } else {
-            active.push(taskItem);
+          if (task.startAt !== null || task.endAt !== null) {
+            localTasks.push({ ...taskItem, status: ETaskStatus.ACTIVE });
           }
         }
 
@@ -131,9 +132,9 @@ export const Tasks = ({
 
           if (isDone) {
             const taskItem = cloneDeep(task);
-            taskItem["multipleStatus"] = "done";
+            taskItem["multipleStatus"] = ETaskStatus.DONE;
 
-            done.push(taskItem);
+            localTasks.push({ ...taskItem, status: ETaskStatus.DONE });
           }
 
           const isOnReview = task.body.suggestions?.find(
@@ -145,39 +146,21 @@ export const Tasks = ({
             !isExpired
           ) {
             const taskItem = cloneDeep(task);
-            taskItem["multipleStatus"] = "active";
+            taskItem["multipleStatus"] = ETaskStatus.ACTIVE;
 
-            if (task.startAt === null || task.endAt === null) {
-              nullable.push(taskItem);
-            } else {
-              active.push(taskItem);
+            if (task.startAt !== null || task.endAt !== null) {
+              localTasks.push({ ...taskItem, status: ETaskStatus.ACTIVE });
             }
           }
         }
+
+        return;
       }
 
-      if (task.status === "done") {
-        done.push(task);
-      }
-
-      if (task.status === "expired") {
-        expired.push(task);
-      }
+      localTasks.push(task);
     });
 
-    nullable.sort((a, b) => {
-      if (a.points > b.points) {
-        return -1;
-      }
-
-      if (a.points < b.points) {
-        return 1;
-      }
-
-      return 0;
-    });
-
-    active.sort((a, b) => {
+    localTasks.sort((a, b) => {
       let ta: any = null;
       let tb: any = null;
 
@@ -201,11 +184,11 @@ export const Tasks = ({
         tb = DateTime.fromISO(b.endAt).toUnixInteger();
       }
 
-      if (ta < tb) {
+      if (ta > tb) {
         return -1;
       }
 
-      if (ta > tb) {
+      if (ta < tb) {
         return 1;
       }
 
@@ -220,200 +203,155 @@ export const Tasks = ({
       return 0;
     });
 
-    done.sort((a, b) => {
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return 1;
+    if (activeFilter === ETaskType.ALL_TASK) {
+      return localTasks;
+    }
+
+    if (activeFilter === ETaskType.ACTIVE) {
+      return localTasks.filter(task => task.status === ETaskStatus.ACTIVE);
+    }
+
+    if (activeFilter === ETaskType.DONE) {
+      return localTasks.filter(task => task.status === ETaskStatus.DONE);
+    }
+
+    return [];
+  }, [localTasksData, activeFilter]);
+
+  const tasksObj = useMemo(() => {
+    const regularTasks: ILoyaltyTask[] = [];
+    const onbordingTasks: ILoyaltyTask[] = [];
+
+    tasks.forEach((taskItem: ILoyaltyTask) => {
+      if (taskItem.body.isOnboardingTask) {
+        onbordingTasks.push(taskItem);
+
+        return;
       }
 
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return -1;
+      if (!taskItem.body.isOnboardingTask) {
+        regularTasks.push(taskItem);
       }
-
-      return 0;
     });
 
-    expired.sort((a, b) => {
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] > (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return 1;
-      }
+    const sortedArr = onbordingTasks.sort((a, b) => (a.type > b.type ? 1 : -1));
 
-      if (
-        (ELoyaltyTaskTitle as any)[a.type] < (ELoyaltyTaskTitle as any)[b.type]
-      ) {
-        return -1;
-      }
-
-      return 0;
-    });
-
-    return [...active, ...nullable, ...done, ...expired];
-  }, [tasks]);
-
-  const tabs = useMemo(() => {
-    return [
-      {
-        id: 1,
-        tab: "Tasks",
-        title: `Tasks (${tasksList && tasksList.length})`,
-      },
-      {
-        id: 2,
-        tab: "Scoreboard",
-        title: "Scoreboard",
-      },
-    ];
-  }, [tasksList]);
-
-  const setFilterType = (type: string) => {
-    setActiveFilter(type);
-    amplitude.captureEvent({
-      eventType: "quest_tasks_filter_tap",
-      eventOptions: {
-        filter_type: type,
-        previous_page: prevLocation?.current || "unknown",
-        current_page: location.pathname,
-        is_wallet_connected: Boolean(isWalletConnected),
-        is_logined: Boolean(accountInfo?.connected),
-        campaign_source: sourceInfo?.campaign_source || "unknown",
-        campaign_name: sourceInfo?.campaign_name || "unknown",
-        campaign_creative: sourceInfo?.campaign_creative || "unknown",
-        user_creation_time: accountInfo?.investorCreatingTime || "unknown",
-        active_quests: accountInfo?.activeQuests || 0,
-      },
-    });
-  };
+    return {
+      regularTasks,
+      onbordingTasks: sortedArr,
+    };
+  }, [tasks, activeFilter]);
 
   return (
     <Box component="section">
-      <Box component="section" mb={3}>
-        <Tabs
-          activeTab={activeTab}
-          tabs={tabs}
-          changeFn={tab => {
-            setActiveTab(tab);
-            if (tab === "Tasks") {
-              amplitude.captureEvent({
-                eventType: "quest_tasks_bar_tap",
-                eventOptions: {
-                  previous_page: prevLocation?.current || "unknown",
-                  current_page: location.pathname,
-                  is_wallet_connected: Boolean(isWalletConnected),
-                  is_logined: Boolean(accountInfo?.connected),
-                  campaign_source: sourceInfo?.campaign_source || "unknown",
-                  campaign_name: sourceInfo?.campaign_name || "unknown",
-                  campaign_creative: sourceInfo?.campaign_creative || "unknown",
-                  user_creation_time:
-                    accountInfo?.investorCreatingTime || "unknown",
-                  active_quests: accountInfo?.activeQuests || 0,
-                },
-              });
-            } else if (tab === "Scoreboard") {
-              amplitude.captureEvent({
-                eventType: "quest_scoreboard_tap",
-                eventOptions: {
-                  previous_page: prevLocation?.current || "unknown",
-                  current_page: location.pathname,
-                  is_wallet_connected: Boolean(isWalletConnected),
-                  is_logined: Boolean(accountInfo?.connected),
-                  campaign_source: sourceInfo?.campaign_source || "unknown",
-                  campaign_name: sourceInfo?.campaign_name || "unknown",
-                  campaign_creative: sourceInfo?.campaign_creative || "unknown",
-                  user_creation_time:
-                    accountInfo?.investorCreatingTime || "unknown",
-                  active_quests: accountInfo?.activeQuests || 0,
-                },
-              });
-            }
-          }}
-        />
-      </Box>
+      <section>
+        {!accountInfo?.connected &&
+          projectData &&
+          projectData.name !== "AlphaGuilty" && (
+            <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+          )}
 
-      {activeTab === "Tasks" && (
-        <>
-          <section>
-            {!accountInfo?.connected && (
-              <ConnectAccount title="Tasks are disabled, to make them available, please login" />
-            )}
-
-            {projectData && projectData.taskTypes.length > 1 && (
-              <Box
-                className={classnames(st["filter-wrapper"])}
-                component="section"
-                mb={1.5}
+        {projectData && (
+          <Box
+            className={classnames(st["filter-wrapper"])}
+            component="section"
+            mb={1.5}
+          >
+            <div className={st["filter-content"]}>
+              <Scroll
+                overflowBehavior={{ x: "scroll", y: "hidden" }}
+                type="table"
               >
-                <div className={st["filter-content"]}>
-                  <Scroll
-                    overflowBehavior={{ x: "scroll", y: "hidden" }}
-                    type="table"
-                  >
-                    <ul className={st.filter}>
-                      <li>
-                        <button
-                          className={classnames(
-                            st["filter-item"],
-                            {
-                              [st["filter-item-active"]]:
-                                activeFilter === "All tasks",
+                <ul className={st.filter}>
+                  {filterTypes.map(type => (
+                    <li key={type.id}>
+                      <button
+                        className={classnames(
+                          st["filter-item"],
+                          {
+                            [st["filter-item-active"]]:
+                              activeFilter === type.title,
+                          },
+                          "c-font-16-20",
+                        )}
+                        onClick={() => {
+                          setActiveFilter(type.title);
+
+                          amplitude.captureEvent({
+                            eventType: "quest_tasks_filter_tap",
+                            eventOptions: {
+                              filter_type: type.title,
+                              previous_page: prevLocation?.current || "unknown",
+                              current_page: location.pathname,
+                              is_wallet_connected: Boolean(isWalletConnected),
+                              is_logined: Boolean(accountInfo?.connected),
+                              campaign_source:
+                                sourceInfo?.campaign_source || "unknown",
+                              campaign_name:
+                                sourceInfo?.campaign_name || "unknown",
+                              campaign_creative:
+                                sourceInfo?.campaign_creative || "unknown",
+                              user_creation_time:
+                                accountInfo?.investorCreatingTime || "unknown",
+                              active_quests:
+                                accountInfo?.activeQuests || "unknown",
                             },
-                            "c-font-16-20",
-                          )}
-                          onClick={() => setFilterType("All tasks")}
-                        >
-                          <Trans>All tasks</Trans>
-                        </button>
-                      </li>
+                            userId: accountInfo?.analytics_id,
+                          });
+                        }}
+                      >
+                        {type.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Scroll>
+            </div>
+          </Box>
+        )}
 
-                      {projectData.taskTypes
-                        .filter(
-                          (value, index, self) => self.indexOf(value) === index,
-                        )
-                        .map((type, it) => (
-                          <li key={it}>
-                            <button
-                              className={classnames(
-                                st["filter-item"],
-                                {
-                                  [st["filter-item-active"]]:
-                                    activeFilter === type,
-                                },
-                                "c-font-16-20",
-                              )}
-                              onClick={() => setFilterType(type)}
-                            >
-                              {type}
-                            </button>
-                          </li>
-                        ))}
-                    </ul>
-                  </Scroll>
-                </div>
-              </Box>
-            )}
-
+        {tasksObj.onbordingTasks && tasksObj.onbordingTasks.length > 0 && (
+          <Box
+            component="section"
+            mb={{
+              xs:
+                tasksObj.regularTasks && tasksObj.regularTasks.length > 0
+                  ? 2
+                  : 0,
+            }}
+          >
             <Items
-              tasks={tasksList}
+              tasks={tasksObj.onbordingTasks}
               projectSoonStatus={projectSoonStatus}
               projectExpiredStatus={projectExpiredStatus}
               localTasksData={localTasksData}
               localPoints={localPoints}
               setLocalTasksData={setLocalTasksData}
               setLocalPoints={setLocalPoints}
+              getScores={getScores}
             />
-          </section>
+          </Box>
+        )}
 
-          {tasksList && tasksList.length === 0 && (
-            <p className="c-font-16-20 c-font-color">No tasks</p>
-          )}
-        </>
+        {tasksObj.regularTasks && tasksObj.regularTasks.length > 0 && (
+          <Items
+            tasks={tasksObj.regularTasks}
+            projectSoonStatus={projectSoonStatus}
+            projectExpiredStatus={projectExpiredStatus}
+            localTasksData={localTasksData}
+            localPoints={localPoints}
+            setLocalTasksData={setLocalTasksData}
+            setLocalPoints={setLocalPoints}
+            getScores={getScores}
+          />
+        )}
+      </section>
+
+      {tasks && tasks.length === 0 && (
+        <p className="c-font-16-20 c-font-color">
+          <Trans>No tasks</Trans>
+        </p>
       )}
-
-      {activeTab === "Scoreboard" && <Scoreboard />}
     </Box>
   );
 };

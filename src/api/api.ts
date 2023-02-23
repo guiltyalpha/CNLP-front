@@ -36,16 +36,13 @@ export class ApiService {
         const originalRequest = error.config;
 
         const refreshToken = localStorage.getItem("au-rt");
-        const refreshTokenExpireTime = localStorage.getItem("auRD-t");
 
         const now = DateTime.now().toUnixInteger();
 
         if (
           error?.response?.status === 401 &&
           !originalRequest._retry &&
-          refreshTokenExpireTime &&
-          refreshToken &&
-          +refreshTokenExpireTime > now
+          refreshToken
         ) {
           originalRequest._retry = true;
 
@@ -55,9 +52,6 @@ export class ApiService {
             });
 
             localStorage.setItem("au-t", data.accessToken);
-
-            const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
-            localStorage.setItem("auD-t", `${auD}`);
 
             return this.axiosInstance(originalRequest);
           } catch (error: any) {

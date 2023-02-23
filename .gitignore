@@ -9,6 +9,7 @@
 
 /.vscode
 .vscode
+/reqq
 
 # testing
 /coverage
@@ -29,3 +30,6 @@ yarn-debug.log*
 yarn-error.log*
 
 tasks.txt
+
+.idea
+.vscode
