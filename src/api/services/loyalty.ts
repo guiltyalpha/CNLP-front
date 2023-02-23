@@ -84,9 +84,10 @@ class LoyaltyService {
     curentPrizePool: Rewards;
   }): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.post(`loyalty-project/${data.linkTitle}/claim`, {
-        ...data.curentPrizePool,
-      });
+      return this.apiService.post(
+        `loyalty-project/${data.linkTitle}/claim`,
+        data.curentPrizePool,
+      );
     }
 
     return Promise.reject({ message: "Invalid api address" });
