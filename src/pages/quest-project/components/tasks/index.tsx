@@ -296,6 +296,7 @@ export const Tasks = ({
                               active_quests:
                                 accountInfo?.activeQuests || "unknown",
                             },
+                            userId: accountInfo?.analytics_id,
                           });
                         }}
                       >

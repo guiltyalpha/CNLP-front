@@ -44,6 +44,7 @@ const SignUp = () => {
         user_creation_time: accountInfo?.investorCreatingTime || "unknown",
         active_quests: accountInfo?.activeQuests || 0,
       },
+      userId: accountInfo?.analytics_id,
     });
 
     return () => {

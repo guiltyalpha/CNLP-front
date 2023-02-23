@@ -99,6 +99,7 @@ export const Auth: FC<AuthProps> = ({
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
     }
 
@@ -153,6 +154,7 @@ export const Auth: FC<AuthProps> = ({
             user_creation_time: accountInfo?.investorCreatingTime || "unknown",
             active_quests: accountInfo?.activeQuests || 0,
           },
+          userId: accountInfo?.analytics_id,
         });
 
         return;

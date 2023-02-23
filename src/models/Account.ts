@@ -32,6 +32,7 @@ export interface IAccount {
   username: string;
   investorCreatingTime?: number;
   activeQuests?: number;
+  analytics_id?: string;
   connectedAccounts: {
     twitter: string | null;
     discord: string | null;

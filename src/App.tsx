@@ -237,6 +237,7 @@ export const App = () => {
                   accountInfo?.investorCreatingTime || "unknown",
                 active_quests: accountInfo?.activeQuests || 0,
               },
+              userId: accountInfo?.analytics_id,
             });
 
             sendAnalyticsData({
@@ -279,6 +280,7 @@ export const App = () => {
         user_creation_time: accountInfo?.investorCreatingTime || "unknown",
         active_quests: accountInfo?.activeQuests || 0,
       },
+      userId: accountInfo?.analytics_id,
     });
 
     if (
@@ -326,6 +328,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -362,6 +365,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -398,6 +402,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({
@@ -434,6 +439,7 @@ export const App = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       sendAnalyticsData({

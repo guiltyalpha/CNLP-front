@@ -137,6 +137,7 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       setAccountInfo({
@@ -174,6 +175,7 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       setIsReferralPopupResultOpen({
@@ -242,6 +244,7 @@ export const ReferralCodeStep = ({ authType }: Props) => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
 
       setIsReferralPopupResultOpen({
