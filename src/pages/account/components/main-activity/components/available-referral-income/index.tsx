@@ -95,6 +95,7 @@ export const AvailableReferralIncome = () => {
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
+        userId: accountInfo?.analytics_id,
       });
     } catch (error: any) {
       LoggerService.error("Failed during claim", error);
