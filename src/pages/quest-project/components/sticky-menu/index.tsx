@@ -231,7 +231,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
                 {!isOnTheFirstPlace &&
                   localPoints > 0 &&
-                  projectData.status !== LoyaltyProjectStatuses.Soon && (
+                  projectData.status !== LoyaltyProjectStatuses.Soon &&
+                  projectData.projectInvestorInfo.nextPrizePool && (
                     <Box
                       className="c-font-16-22 c-fw-500 c-font-color c-text-center"
                       component="p"
