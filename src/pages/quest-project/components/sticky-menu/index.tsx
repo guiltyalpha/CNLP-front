@@ -34,6 +34,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 }) => {
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
+  const [isLocalyClaimed, setIsLocalyClaimed] = useState<boolean>(false);
 
   const accountInfo = useContextSelector(
     AppContext,
@@ -62,6 +63,10 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       return true;
     }
 
+    if (isLocalyClaimed) {
+      return true;
+    }
+
     if (!isLoaded) {
       return true;
     }
@@ -75,19 +80,19 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     }
 
     return false;
-  }, [accountInfo, isClaimAvailable, projectData, isLoaded]);
+  }, [accountInfo, isClaimAvailable, projectData, isLoaded, isLocalyClaimed]);
 
   const btnTooltip = useMemo(() => {
     if (!isClaimAvailable) {
       return "Claimable period has not started yet";
     }
 
-    if (projectData.projectInvestorInfo.isClaimed) {
+    if (projectData.projectInvestorInfo.isClaimed || isLocalyClaimed) {
       return "Prize was claimed successfuly";
     }
 
     return "";
-  }, [isDisabled, isClaimAvailable, accountInfo, projectData]);
+  }, [isDisabled, isClaimAvailable, accountInfo, projectData, isLocalyClaimed]);
 
   const pointsToNextLevel = useMemo(() => {
     if (projectData.projectInvestorInfo.nextPrizePool?.pointsToNextLevel) {
@@ -136,6 +141,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       };
 
       await loyaltyService.postClaim(data);
+      setIsLocalyClaimed(true);
       setIsPopupOpened(false);
     } catch (error: any) {
       LoggerService.error("Failed during claim", error);
