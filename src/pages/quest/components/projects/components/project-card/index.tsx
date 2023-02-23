@@ -21,8 +21,6 @@ type ProjectCardProps = {
 
 export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
   const status = useMemo(() => {
-    console.log(data.status);
-
     if (data.status === LoyaltyProjectStatuses.Participating) {
       return LoyaltyProjectStatuses.Participating;
     }

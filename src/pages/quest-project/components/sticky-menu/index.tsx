@@ -85,6 +85,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     if (!isClaimAvailable) {
       return "Claimable period has not started yet";
     }
+
     // if (isDisabled && isClaimed) {
     //   return "Prize was claimed successfuly";
     // }
@@ -92,16 +93,25 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     return "";
   }, [isDisabled, isClaimAvailable, accountInfo]);
 
-  const projectRewards = useMemo(() => {
-    const rewards: string[] = [];
-
-    if (projectData.rewards.tokens && projectData.rewards.tokens.length > 0) {
-      projectData.rewards.tokens.forEach(token => {
-        rewards.push(`${token.amount} ${token.symbol}`);
-      });
+  const pointsToNextLevel = useMemo(() => {
+    if (projectData.projectInvestorInfo.nextPrizePool?.pointsToNextLevel) {
+      return HelperService.addNumberSeparator(
+        +projectData.projectInvestorInfo.nextPrizePool.pointsToNextLevel,
+      );
     }
 
-    return rewards.join(" | ");
+    return "";
+  }, [projectData]);
+
+  const projectRewards = useMemo(() => {
+    if (
+      projectData.projectInvestorInfo.nextPrizePool &&
+      projectData.projectInvestorInfo.nextPrizePool.rewards
+    ) {
+      return projectData.projectInvestorInfo.nextPrizePool.rewards;
+    }
+
+    return "";
   }, [projectData]);
 
   // const campaingPoints = useMemo(() => {
@@ -228,7 +238,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                       mb={3}
                     >
                       <Trans>You need to</Trans>{" "}
-                      <span className="c-font-color-3">- pnts</span>{" "}
+                      <span className="c-font-color-3">
+                        {pointsToNextLevel}
+                      </span>{" "}
                       <Trans>more to get</Trans>{" "}
                       <span className="c-font-color-3">{projectRewards}</span>
                     </Box>

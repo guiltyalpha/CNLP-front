@@ -103,6 +103,12 @@ export interface StickyMenuInvestorInfo {
   place: number;
   earnedPoints: number;
   curentPrizePool: Rewards;
+  nextPrizePool: NextPrizePool | undefined;
+}
+
+export interface NextPrizePool {
+  pointsToNextLevel: string;
+  rewards: string;
 }
 
 export interface LoyaltyProjectsScoreboard {
