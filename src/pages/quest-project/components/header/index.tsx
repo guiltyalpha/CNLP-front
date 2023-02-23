@@ -137,7 +137,7 @@ export const Header = ({ projectData }: Props) => {
                   )}
 
                 {timeStatus === LoyaltyProjectStatuses.Soon && (
-                  <p className="c-font-12-15 c-font-color-3">
+                  <p className="c-font-14-16 c-font-color-3">
                     {DateTime.fromISO(`${projectData.startAt}`)
                       .toUTC()
                       .toFormat("dd MMM yyyy")}
@@ -145,7 +145,7 @@ export const Header = ({ projectData }: Props) => {
                 )}
 
                 {timeStatus === LoyaltyProjectStatuses.Expired && (
-                  <p className="c-font-12-15 c-font-color-3">
+                  <p className="c-font-14-16 c-font-color-3">
                     {DateTime.fromISO(`${projectData.endAt}`)
                       .toUTC()
                       .toFormat("dd MMM yyyy")}

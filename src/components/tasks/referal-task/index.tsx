@@ -32,10 +32,14 @@ const icons = {
 // {
 //   "title": "Referal task",
 //   "points": 10,
-//   "startAt": "2022-09-15T14:47:11.394Z",
-//   "endAt": "2022-12-15T14:47:11.394Z",
+//   "startAt": "2023-01-23T14:47:11.394Z",
+//   "languages": [
+//     "en"
+//   ],
+//   "endAt": "2023-06-26T14:47:11.394Z",
 //   "type": "visitLink",
-//   "link": "https://goolge.com"
+//   "link": "https://goolge.com",
+//   "description": "string"
 // }
 
 export const ReferalTask = ({
