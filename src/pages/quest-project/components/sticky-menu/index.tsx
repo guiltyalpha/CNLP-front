@@ -9,7 +9,7 @@ import { ILoyaltyProject, RewardToken, LoyaltyProjectStatuses } from "@models";
 import { AppContext } from "@context";
 import { Tooltip, Button, QuestLabelItem, ShowMore } from "@components";
 import { LoggerService, HelperService } from "@services";
-import { accountService, loyaltyService } from "@api";
+import { loyaltyService } from "@api";
 
 import { Trop } from "./components/trop";
 import { PrizePool } from "./components/prize-pool";
