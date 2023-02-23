@@ -1,12 +1,7 @@
 import { AxiosResponse } from "axios";
 
 import { ApiService } from "@api";
-import {
-  IEvent,
-  IGetLoyaltyProjects,
-  ILoyaltyProject,
-  RewardToken,
-} from "@models";
+import { IEvent, IGetLoyaltyProjects, ILoyaltyProject, Rewards } from "@models";
 
 class LoyaltyService {
   private apiService: any;
@@ -86,11 +81,11 @@ class LoyaltyService {
 
   postClaim = (data: {
     linkTitle: string;
-    tokens: RewardToken[];
+    curentPrizePool: Rewards;
   }): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
       return this.apiService.post(`loyalty-project/${data.linkTitle}/claim`, {
-        curentPrizePool: data.tokens,
+        ...data.curentPrizePool,
       });
     }
 
