@@ -4,7 +4,7 @@ import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
 import { Icon, Modal, Button, QuestLabelItem } from "@components";
-import { StickyMenuInvestorInfo, Rewards, RewardToken } from "@models";
+import { StickyMenuInvestorInfo, RewardToken } from "@models";
 
 import accountImg from "@assets/images/account/account.png";
 
@@ -13,6 +13,7 @@ import st from "./claim-popup.module.css";
 type Props = {
   isPopupOpened: boolean;
   userData: StickyMenuInvestorInfo;
+  isLoaded: boolean;
   campaingName: string;
   setIsPopupOpened: React.Dispatch<React.SetStateAction<boolean>>;
   claim: () => void;
@@ -21,6 +22,7 @@ type Props = {
 export const ClaimPopup: FC<Props> = ({
   isPopupOpened,
   userData,
+  isLoaded,
   campaingName,
   setIsPopupOpened,
   claim,
@@ -117,9 +119,10 @@ export const ClaimPopup: FC<Props> = ({
                   style="colorfull"
                   size="medium"
                   type="button"
+                  loading={!isLoaded}
+                  disabled={!isLoaded}
                   onClick={() => {
                     claim();
-                    setIsPopupOpened(false);
                   }}
                 >
                   <Box className="c-font-16-20 c-fw-500">

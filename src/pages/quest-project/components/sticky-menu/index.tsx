@@ -62,6 +62,10 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       return true;
     }
 
+    if (!isLoaded) {
+      return true;
+    }
+
     if (projectData.projectInvestorInfo.isClaimed) {
       return true;
     }
@@ -71,7 +75,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     }
 
     return false;
-  }, [accountInfo, isClaimAvailable, projectData]);
+  }, [accountInfo, isClaimAvailable, projectData, isLoaded]);
 
   const isOnTheFirstPlace = useMemo(() => {
     if (place !== 1) {
@@ -144,6 +148,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
       };
 
       await loyaltyService.postClaim(data);
+      setIsPopupOpened(false);
     } catch (error: any) {
       LoggerService.error("Failed during claim", error);
     } finally {
@@ -157,9 +162,10 @@ export const StickyMenu: FC<StickyMenuProps> = ({
         <div className={classnames(st.wrapper, className)}>
           <ClaimPopup
             isPopupOpened={isPopupOpened}
-            setIsPopupOpened={setIsPopupOpened}
             userData={projectData.projectInvestorInfo}
             campaingName={projectData.name}
+            isLoaded={isLoaded}
+            setIsPopupOpened={setIsPopupOpened}
             claim={claim}
           />
 
