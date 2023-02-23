@@ -77,19 +77,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     return false;
   }, [accountInfo, isClaimAvailable, projectData, isLoaded]);
 
-  const isOnTheFirstPlace = useMemo(() => {
-    if (place !== 1) {
-      return false;
-    }
-
-    return true;
-  }, [place]);
-
   const btnTooltip = useMemo(() => {
-    if (!accountInfo?.connected) {
-      return "";
-    }
-
     if (!isClaimAvailable) {
       return "Claimable period has not started yet";
     }
@@ -227,8 +215,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                     .whitelisting && <QuestLabelItem title={"WL"} />}
                 </Box>
 
-                {!accountInfo?.connected &&
-                  projectData.status !== LoyaltyProjectStatuses.Soon && (
+                {accountInfo?.connected &&
+                  projectData.status !== LoyaltyProjectStatuses.Soon &&
+                  projectData.projectInvestorInfo.earnedPoints === 0 && (
                     <Box
                       className="c-font-16-22 c-fw-500 c-font-color c-text-center"
                       component="p"
@@ -241,10 +230,11 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                     </Box>
                   )}
 
-                {!isOnTheFirstPlace &&
-                  localPoints > 0 &&
+                {accountInfo?.connected &&
                   projectData.status !== LoyaltyProjectStatuses.Soon &&
-                  projectData.projectInvestorInfo.nextPrizePool && (
+                  projectData.projectInvestorInfo.earnedPoints === 0 &&
+                  projectData.projectInvestorInfo.nextPrizePool &&
+                  place !== 1 && (
                     <Box
                       className="c-font-16-22 c-fw-500 c-font-color c-text-center"
                       component="p"
