@@ -73,7 +73,7 @@ export interface IAppContext {
   >;
   setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
   setSourceInfoItem: (itemName: keyof ISourceInfo, value: string) => void;
-  getUserInitialInfo: () => Promise<void>;
+  getUserInitialInfo: () => Promise<IAccount>;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -230,8 +230,15 @@ export const AppProvider = ({ children }: any) => {
         connected: true,
         ...data,
       });
+
+      return {
+        connected: true,
+        ...data,
+      };
     } catch (error) {
       LoggerService.error("Error during get user info", error);
+
+      return null;
     } finally {
       setIsAccountLoaded(true);
     }
