@@ -75,7 +75,7 @@ export const Items: FC<ItemsProps> = ({
       if (!getAccountInfo) {
         return;
       }
-      await getAccountInfo();
+      const data = await getAccountInfo();
 
       amplitude.captureEvent({
         eventType: "quest_task_done",
@@ -86,16 +86,16 @@ export const Items: FC<ItemsProps> = ({
           previous_page: prevLocation?.current || "unknown",
           current_page: location.pathname,
           is_wallet_connected: Boolean(isWalletConnected),
-          is_logined: Boolean(accountInfo?.connected),
+          is_logined: Boolean(data?.connected),
           campaign_source: sourceInfo?.campaign_source || "unknown",
           campaign_name: sourceInfo?.campaign_name || "unknown",
           campaign_creative: sourceInfo?.campaign_creative || "unknown",
-          user_creation_time: accountInfo?.investorCreatingTime || "unknown",
-          active_quests: accountInfo?.activeQuests || 0,
+          user_creation_time: data?.investorCreatingTime || "unknown",
+          active_quests: data?.activeQuests || 0,
         },
       });
     },
-    [accountInfo],
+    [],
   );
 
   return (
