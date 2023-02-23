@@ -1,4 +1,4 @@
-import { FC, ReactNode } from "react";
+import { FC, useMemo } from "react";
 import st from "./quest-label-item.module.css";
 import { Box } from "@mui/material";
 
@@ -9,6 +9,14 @@ interface IProps {
 }
 
 export const QuestLabelItem: FC<IProps> = ({ title, image, subTitle }) => {
+  const imageUrl = useMemo(() => {
+    if (image) {
+      return `${process.env.REACT_APP_S3_BUCKET}/${image}`;
+    }
+
+    return null;
+  }, [image]);
+
   return (
     <Box className={st.wrapper}>
       <Box className="c-font-20-24 c-fw-500" component="p">
@@ -16,9 +24,9 @@ export const QuestLabelItem: FC<IProps> = ({ title, image, subTitle }) => {
       </Box>
 
       <div>
-        {image && (
+        {imageUrl && (
           <Box className={st.image} mr={0.5}>
-            <img src={image} alt={subTitle ? subTitle : ""} />
+            <img src={imageUrl} alt={subTitle ? subTitle : ""} />
           </Box>
         )}
 
