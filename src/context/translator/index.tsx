@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { createContext } from "use-context-selector";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
+import { detect, fromNavigator } from "@lingui/detect-locale";
 
 interface IlanguageObject {
   name: string;
@@ -58,6 +59,19 @@ export const TranslatorProvider = ({ children }: any) => {
     if (localLanguage && Object.keys(LANGUAGES).includes(localLanguage)) {
       // @ts-ignore
       loadLocale(localLanguage);
+    } else {
+      const detectedLanguage = detect(fromNavigator(), DEFAULT_LOCALE);
+      console.log("detectedLanguage", detectedLanguage);
+      if (
+        detectedLanguage &&
+        (Object.keys(LANGUAGES).includes(detectedLanguage) ||
+          detectedLanguage === "ru")
+      ) {
+        loadLocale(
+          // @ts-ignore
+          detectedLanguage === "ru" ? "uk" : detectedLanguage,
+        );
+      }
     }
   }, []);
 
