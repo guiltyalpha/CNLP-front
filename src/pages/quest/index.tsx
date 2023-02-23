@@ -76,22 +76,22 @@ const statusesSelectData: ISelect = {
   items: [
     {
       id: 6,
-      title: LoyaltyProjectStatuses.Participating,
+      title: "Participating",
       value: LoyaltyProjectStatuses.Participating.toLowerCase(),
     },
     {
       id: 7,
-      title: LoyaltyProjectStatuses.Expired,
+      title: "Expired",
       value: LoyaltyProjectStatuses.Expired.toLowerCase(),
     },
     {
       id: 8,
-      title: LoyaltyProjectStatuses.Soon,
+      title: "Soon",
       value: LoyaltyProjectStatuses.Soon.toLowerCase(),
     },
     {
       id: 9,
-      title: LoyaltyProjectStatuses.Active,
+      title: "Active",
       value: LoyaltyProjectStatuses.Active.toLowerCase(),
     },
   ],

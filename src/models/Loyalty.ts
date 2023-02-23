@@ -118,10 +118,10 @@ export interface RewardTable {
 }
 
 export enum LoyaltyProjectStatuses {
-  Soon = "Soon",
-  Expired = "Expired",
-  Participating = "Participating",
-  Active = "Active",
+  Soon = "soon",
+  Expired = "expired",
+  Participating = "participating",
+  Active = "active",
 }
 
 export enum LoyaltyProjectReward {

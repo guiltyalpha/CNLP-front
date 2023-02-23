@@ -21,6 +21,12 @@ type ProjectCardProps = {
 
 export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
   const status = useMemo(() => {
+    console.log(data.status);
+
+    if (data.status === LoyaltyProjectStatuses.Participating) {
+      return LoyaltyProjectStatuses.Participating;
+    }
+
     if (data.status === LoyaltyProjectStatuses.Expired) {
       return LoyaltyProjectStatuses.Expired;
     }
@@ -61,7 +67,11 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
       <div className={st.content}>
         <Box mb={2}>
           <Box className={st.head} mb={1.5}>
-            {status && <p className="c-font-12-15 c-font-color-8">{status}</p>}
+            {status && (
+              <p className="c-font-12-15 c-font-color-8 c-uppercase">
+                {status}
+              </p>
+            )}
 
             {timeStatus === LoyaltyProjectStatuses.Expired && (
               <p className="c-font-12-15 c-font-color-8">
