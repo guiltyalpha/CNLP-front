@@ -26,7 +26,7 @@ import { Filter } from "./components/filter";
 import st from "./loyalty-event.module.css";
 
 const enum EFilterCategories {
-  trending = "Campaings",
+  trending = "Campaigns",
   rewards = "Rewards",
   status = "Statuses",
 }
