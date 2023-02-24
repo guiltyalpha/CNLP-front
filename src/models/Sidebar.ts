@@ -85,14 +85,6 @@ export const MENU: IMenuItem[] = [
         closeMenu: true,
       },
       {
-        id: 4,
-        path: ELinks.medium,
-        title: "Medium",
-        type: "redirect",
-        status: "active",
-        closeMenu: true,
-      },
-      {
         id: 5,
         path: ELinks.tiktok,
         title: "TikTok",

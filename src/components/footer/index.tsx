@@ -76,7 +76,6 @@ export const Footer = () => {
               twitter={ELinks.twitter}
               telegram={ELinks.telegram}
               discord={ELinks.discord}
-              medium={ELinks.medium}
               tiktok={ELinks.tiktok}
               youtube={ELinks.youtube}
             />
