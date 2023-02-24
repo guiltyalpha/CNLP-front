@@ -1,5 +1,4 @@
 import axios, { AxiosInstance, AxiosResponse } from "axios";
-import { DateTime } from "luxon";
 
 import { authService } from "@api";
 
@@ -36,8 +35,6 @@ export class ApiService {
         const originalRequest = error.config;
 
         const refreshToken = localStorage.getItem("au-rt");
-
-        const now = DateTime.now().toUnixInteger();
 
         if (
           error?.response?.status === 401 &&

@@ -234,11 +234,11 @@ export const Tasks = ({
       }
     });
 
-    const sortedArr = onbordingTasks.sort((a, b) => (a.type > b.type ? 1 : -1));
+    onbordingTasks.sort((a, b) => (a.type > b.type ? 1 : -1));
 
     return {
       regularTasks,
-      onbordingTasks: sortedArr,
+      onbordingTasks,
     };
   }, [tasks, activeFilter]);
 

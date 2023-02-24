@@ -32,7 +32,6 @@ const enum EFilterCategories {
 }
 
 const anchorId = "projects";
-let initState = true;
 
 const campaingsSelectData: ISelect = {
   title: EFilterCategories.trending,
@@ -111,6 +110,7 @@ const Quest = () => {
   const [campaingsValues, setCampaingsValues] = useState<string[]>([]);
   const [rewardsValues, setRewardsValues] = useState<string[]>([]);
   const [statusesValues, setStatusesValues] = useState<string[]>([]);
+  const [isInit, setIsInit] = useState<boolean>(false);
 
   const [searchVal, setSearchVal] = useState<string>("");
 
@@ -153,6 +153,8 @@ const Quest = () => {
       setSearchVal("");
       setInputValue("");
     }
+
+    setIsInit(true);
   };
 
   const handleCLearAllFilters = useCallback(() => {
@@ -162,9 +164,7 @@ const Quest = () => {
   }, []);
 
   useEffect(() => {
-    if (initState) {
-      initState = false;
-    } else {
+    if (isInit) {
       setCurrentPage(1);
       getProjects("regular");
     }
@@ -245,6 +245,8 @@ const Quest = () => {
     init();
 
     return () => {
+      setIsInit(false);
+
       if (prevLocation) {
         prevLocation.current = location.pathname;
       }

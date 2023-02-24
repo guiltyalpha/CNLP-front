@@ -100,9 +100,9 @@ export const ClaimPopup: FC<Props> = ({
               {(whitelisting || tokens.length > 0) && (
                 <Box className={st.info} mb={3}>
                   {tokens.length > 0 &&
-                    tokens.map((rewardItem: RewardToken, ri) => (
+                    tokens.map((rewardItem: RewardToken) => (
                       <QuestLabelItem
-                        key={ri}
+                        key={rewardItem.symbol}
                         title={rewardItem.amount}
                         subTitle={rewardItem.symbol}
                         image={rewardItem.logo}

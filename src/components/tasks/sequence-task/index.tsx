@@ -49,7 +49,7 @@ export const SequenceTask = ({
   return (
     <section className={st.sequence}>
       <>
-        {/* {data.tasks.length > 0 &&
+        {data.tasks.length > 0 &&
           data.tasks.map((task: ILoyaltyTask) => {
             if (task.type === "partner") {
               return (
@@ -369,7 +369,7 @@ export const SequenceTask = ({
                 />
               );
             }
-          })} */}
+          })}
       </>
     </section>
   );
