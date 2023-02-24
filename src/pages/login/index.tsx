@@ -80,7 +80,7 @@ const Login = () => {
                 component="h3"
                 mb={{ xs: 1 }}
               >
-                <Trans>Welcome to AlphaQuest</Trans>
+                <Trans>Welcome to</Trans> AlphaGuilty
               </Box>
 
               <Box
