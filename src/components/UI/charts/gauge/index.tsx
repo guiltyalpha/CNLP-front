@@ -30,7 +30,7 @@ export const Gauge = ({
 
   const max = useMemo(() => {
     if (!nextLevel) {
-      return 0;
+      return currentLevelParts[currentLevelParts.length - 1].tokensFrom;
     }
 
     return nextLevel?.tokensFrom;

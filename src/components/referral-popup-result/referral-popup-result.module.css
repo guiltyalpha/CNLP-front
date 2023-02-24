@@ -1,5 +1,5 @@
 .wrapper {
-  width: 80vw;
+  width: 90vw;
   max-width: 480px;
   min-width: 288px;
   display: flex;
@@ -40,7 +40,7 @@
 
 .item-wrapper {
   padding-bottom: 5px;
-  border-bottom: 1px solid  rgb(255 255 255 / 10%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
 }
 
 .item-value {

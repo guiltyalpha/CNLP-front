@@ -1,12 +1,16 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, useLocation, useNavigate } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
 import { Helmet } from "react-helmet";
 
-import { ILoyaltyProject, ILoyaltyTask, ILoyaltyTaskPoints } from "@models";
+import {
+  ILoyaltyProject,
+  ILoyaltyTask,
+  LoyaltyProjectsScoreboard,
+} from "@models";
 import { AppContext } from "@context";
 import { LoggerService } from "@services";
 import { Loader } from "@components";
@@ -15,6 +19,7 @@ import { loyaltyService } from "@api";
 import { Header } from "./components/header";
 import { Tasks } from "./components/tasks";
 import { StickyMenu } from "./components/sticky-menu";
+import { Scoreboard } from "./components/scoreboard";
 
 import st from "./loyalty.module.css";
 
@@ -22,6 +27,7 @@ const QuestProject = () => {
   const componentMounted = useRef(true);
   const { id } = useParams();
   const location = useLocation();
+  const navigate = useNavigate();
 
   const prevLocation = useContextSelector(
     AppContext,
@@ -33,14 +39,14 @@ const QuestProject = () => {
   );
 
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [isScoresLoaded, setIsScoresLoaded] = useState<boolean>(false);
+  const [isShowDetails, setIsShowDetails] = useState<boolean>(false);
 
+  const [scores, setScores] = useState<LoyaltyProjectsScoreboard[]>([]);
   const [projectData, setProjectData] = useState<ILoyaltyProject | null>(null);
+  const [userPlace, setUserPlace] = useState<number | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
-  const [localPoints, setLocalPoints] = useState<ILoyaltyTaskPoints>({
-    total: 0,
-    available: 0,
-    earned: 0,
-  });
+  const [localPoints, setLocalPoints] = useState<number>(0);
 
   const projectSoonStatus = useMemo(() => {
     if (!projectData) {
@@ -95,17 +101,48 @@ const QuestProject = () => {
     }
 
     try {
-      const res = await loyaltyService.getLoyaltyProjectData(id);
+      const { data } = await loyaltyService.getLoyaltyProjectData(id);
 
-      if (res && res.data) {
-        setProjectData(res.data);
-        setLocalTasksData(res.data.loyaltyTasks);
-        setLocalPoints(res.data.points);
+      if (!data) {
+        navigate("/404");
+      }
+
+      setProjectData(data);
+
+      if (data.loyaltyTasks) {
+        setLocalTasksData(data.loyaltyTasks);
+      }
+
+      if (data.projectInvestorInfo) {
+        setScores(data.projectInvestorInfo.scoreboard);
+        setLocalPoints(data.projectInvestorInfo.earnedPoints);
+        setUserPlace(data.projectInvestorInfo.place);
       }
     } catch (error: any) {
       LoggerService.error("Failed during get project data", error);
     } finally {
       setIsLoaded(true);
+      setIsScoresLoaded(true);
+    }
+  };
+
+  const getScores = async () => {
+    if (!id) {
+      return;
+    }
+
+    try {
+      setIsScoresLoaded(false);
+      const { data: scoreboardData } =
+        await loyaltyService.getLoyaltyScoreboard(id);
+
+      setScores(scoreboardData.scoreboard);
+      setLocalPoints(scoreboardData.userInfo.earnedPoints);
+      setUserPlace(scoreboardData.userInfo.place);
+    } catch (error) {
+      LoggerService.error("Failed during getScores", error);
+    } finally {
+      setIsScoresLoaded(true);
     }
   };
 
@@ -141,18 +178,29 @@ const QuestProject = () => {
           <>
             {projectData && (
               <>
-                <div className={st.header}>
+                <Box className={st.header}>
                   <Header projectData={projectData} />
-                </div>
+                </Box>
 
-                <Box className={classnames(st.sticky)}>
+                <Box className={st.sticky} mb={{ xs: 3, md: 0 }}>
                   <StickyMenu
+                    className={st["sticky-menu"]}
                     projectData={projectData}
                     localPoints={localPoints}
+                    place={userPlace}
+                    isShowDetails={isShowDetails}
+                  />
+
+                  <Scoreboard
+                    className={st.scoreboard}
+                    scores={scores}
+                    isScoresLoaded={isScoresLoaded}
+                    isShowDetails={isShowDetails}
+                    setIsShowDetails={setIsShowDetails}
                   />
                 </Box>
 
-                <Box className={st.tasks} mt={{ xs: 3.75, md: 1.75 }}>
+                <Box className={st.tasks}>
                   <Tasks
                     projectData={projectData}
                     localTasksData={localTasksData}
@@ -161,6 +209,7 @@ const QuestProject = () => {
                     projectExpiredStatus={projectExpiredStatus}
                     setLocalTasksData={setLocalTasksData}
                     setLocalPoints={setLocalPoints}
+                    getScores={getScores}
                   />
                 </Box>
               </>

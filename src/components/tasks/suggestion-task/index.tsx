@@ -16,12 +16,7 @@ import {
 } from "@components";
 import { HelperService, LoggerService } from "@services";
 import { AppContext } from "@context";
-import {
-  TStatus,
-  ILoyaltyTask,
-  ILoyaltyTaskPoints,
-  ITaskTrackingData,
-} from "@models";
+import { ETaskStatus, ILoyaltyTask, ITaskTrackingData } from "@models";
 import { loyaltyService } from "@api";
 
 import st from "../tasks.module.css";
@@ -35,11 +30,12 @@ type Props = {
   data: any;
   type: "primary" | "sequence";
   localTasksData: ILoyaltyTask[];
-  localPoints: ILoyaltyTaskPoints;
+  localPoints: number;
   projectSoonStatus: boolean;
   projectExpiredStatus: any;
   setLocalTasksData: React.Dispatch<React.SetStateAction<ILoyaltyTask[]>>;
-  setLocalPoints: React.Dispatch<React.SetStateAction<ILoyaltyTaskPoints>>;
+  setLocalPoints: React.Dispatch<React.SetStateAction<number>>;
+  getScores: () => Promise<void>;
   trackIsDone: (data: ITaskTrackingData) => void;
 };
 
@@ -68,6 +64,7 @@ export const SuggestionsTask = ({
   projectExpiredStatus,
   setLocalTasksData,
   setLocalPoints,
+  getScores,
   trackIsDone,
 }: Props) => {
   const accountInfo = useContextSelector(
@@ -81,7 +78,7 @@ export const SuggestionsTask = ({
 
   const tooltipStatus = useMemo(() => {
     if (!accountInfo?.connected) {
-      return "Login to start task";
+      return "Log in or sign up to start the task";
     }
 
     if (projectSoonStatus) {
@@ -92,11 +89,11 @@ export const SuggestionsTask = ({
   }, [accountInfo, projectSoonStatus]);
 
   const showTimer = useMemo(() => {
-    if (data.status === "done") {
+    if (data.status === ETaskStatus.DONE) {
       return false;
     }
 
-    if (data.status === "expired") {
+    if (data.status === ETaskStatus.EXPIRED) {
       return false;
     }
 
@@ -134,7 +131,7 @@ export const SuggestionsTask = ({
         );
         const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
 
-        item.status = "done";
+        item.status = ETaskStatus.DONE;
         item.body = {
           ...item.body,
           completedAt: suggestionData.success.body.completedAt,
@@ -144,19 +141,16 @@ export const SuggestionsTask = ({
 
         setLocalTasksData([...localTasksData, item]);
 
-        setLocalPoints({
-          total: localPoints.total,
-          available: localPoints.available,
-          earned: localPoints.earned + item.points,
-        });
+        setLocalPoints(localPoints + item.points);
 
         formik.resetForm();
         setIsDone(true);
+        getScores();
 
         trackIsDone({
           taskName: data.title,
           taskPoints: data.points,
-          questPointsSum: localPoints.earned,
+          questPointsSum: localPoints + item.points,
         });
       }
     } catch (error) {
@@ -191,16 +185,16 @@ export const SuggestionsTask = ({
     onSubmit: sendForm,
   });
 
-  const status: TStatus = useMemo(() => {
+  const status: ETaskStatus = useMemo(() => {
     if (isDone) {
-      return "done";
+      return ETaskStatus.DONE;
     }
 
     if (isExpired) {
-      return "expired";
+      return ETaskStatus.EXPIRED;
     }
 
-    return "active";
+    return ETaskStatus.ACTIVE;
   }, [isDone, isExpired]);
 
   const isDisabled = useMemo(() => {
@@ -232,22 +226,18 @@ export const SuggestionsTask = ({
       (task: ILoyaltyTask) => task.id === data.id,
     );
     const item: ILoyaltyTask = localTasksData.splice(index, 1)[0];
-    item.status = "expired";
+    item.status = ETaskStatus.EXPIRED;
 
     setLocalTasksData([...localTasksData, item]);
-
-    setLocalPoints({
-      total: localPoints.total - item.points,
-      available: localPoints.available,
-      earned: localPoints.earned,
-    });
 
     setIsExpired(true);
   };
 
   useEffect(() => {
-    setIsDone(data.status === "done");
-    setIsExpired(data.status === "expired" || projectExpiredStatus.status);
+    setIsDone(data.status === ETaskStatus.DONE);
+    setIsExpired(
+      data.status === ETaskStatus.EXPIRED || projectExpiredStatus.status,
+    );
   }, [data]);
 
   return (
@@ -255,7 +245,7 @@ export const SuggestionsTask = ({
       <section
         className={classnames(st.wrapper, st["wrapper-suggestion"], {
           [st.blocked]: tooltipStatus !== "",
-          [st.done]: status !== "active",
+          [st.done]: status !== ETaskStatus.ACTIVE,
         })}
       >
         <Box className={classnames(st.left)}>
@@ -266,7 +256,7 @@ export const SuggestionsTask = ({
               </div>
 
               <div>
-                {status === "active" && (
+                {status === ETaskStatus.ACTIVE && (
                   <Box
                     component="p"
                     className={classnames(
@@ -282,13 +272,14 @@ export const SuggestionsTask = ({
                   </Box>
                 )}
 
-                {(status === "done" || status === "expired") && (
+                {(status === ETaskStatus.DONE ||
+                  status === ETaskStatus.EXPIRED) && (
                   <Box
                     className="c-font-20-22 c-sm-font-24-29 c-fw-500 c-font-color"
                     component="p"
                     ml={1}
                   >
-                    {status === "done" ? "DONE!" : "EXPIRED"}
+                    {status === ETaskStatus.DONE ? "DONE!" : "EXPIRED"}
                   </Box>
                 )}
               </div>
@@ -303,7 +294,7 @@ export const SuggestionsTask = ({
                     dateCompleted={data.body.completedAt}
                     dateStart={data.startAt}
                     dateEnd={data.endAt}
-                    done={status === "done"}
+                    done={status === ETaskStatus.DONE}
                     color="var(--text-color-2)"
                     colorfull={true}
                     expiredDate={true}
@@ -315,14 +306,15 @@ export const SuggestionsTask = ({
                 </div>
               )}
 
-              {(status === "done" || status === "expired") && (
+              {(status === ETaskStatus.DONE ||
+                status === ETaskStatus.EXPIRED) && (
                 <Box
                   className="c-font-12-14 c-sm-font-14-16 c-fw-500 c-font-color"
                   mt={1}
                   component="p"
                 >
                   <Trans>Earned</Trans>{" "}
-                  {status === "done"
+                  {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
                   pnt
@@ -339,7 +331,7 @@ export const SuggestionsTask = ({
             <Markdown>{HelperService.parseMd(data.body.description)}</Markdown>
           )}
 
-          {status === "active" ? (
+          {status === ETaskStatus.ACTIVE ? (
             <Box
               component="form"
               className={st["form-vertical"]}
@@ -398,16 +390,20 @@ export const SuggestionsTask = ({
             </Box>
           ) : (
             <>
-              {(data.body.suggestionDescription || status === "expired") && (
+              {(data.body.suggestionDescription ||
+                status === ETaskStatus.EXPIRED) && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
                   Answer:{" "}
-                  {status === "expired" ? "-" : data.body.suggestionDescription}
+                  {status === ETaskStatus.EXPIRED
+                    ? "-"
+                    : data.body.suggestionDescription}
                 </p>
               )}
 
-              {(data.body.email || status === "expired") && (
+              {(data.body.email || status === ETaskStatus.EXPIRED) && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
-                  Email: {status === "expired" ? "-" : data.body.email}
+                  Email:{" "}
+                  {status === ETaskStatus.EXPIRED ? "-" : data.body.email}
                 </p>
               )}
             </>

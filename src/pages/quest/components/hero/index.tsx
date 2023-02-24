@@ -1,13 +1,22 @@
+import { FC } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { Button } from "@components";
 import { Trans } from "@lingui/macro";
+
+import { OnbordingTask } from "@features";
 
 import { Items } from "./components/Items";
 
 import st from "./hero.module.css";
+import { useState } from "react";
 
-export const Hero = () => {
+interface HeroProps {
+  anchorId: string;
+}
+
+export const Hero: FC<HeroProps> = ({ anchorId }) => {
+  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
+
   return (
     <Box
       className={classnames(st.container)}
@@ -45,19 +54,16 @@ export const Hero = () => {
             </Trans>
           </Box>
 
-          <Box mb={{ xs: 2, sm: 5 }}>
+          <Box className={st.items} mb={{ xs: 0, sm: 5 }}>
             <Items />
           </Box>
 
-          <Box className={st.footer}>
-            <Button
-              className={st.button}
-              style="primary"
-              href="/quest/alphaguilty"
-              target="_self"
-            >
-              <Trans>Complete first task and get reward</Trans>
-            </Button>
+          <Box className={st.footer} mb={{ xs: 3 }}>
+            <OnbordingTask
+              isPopupOpened={isPopupOpened}
+              anchorId={anchorId}
+              setIsPopupOpened={setIsPopupOpened}
+            />
 
             <div className={st.deco} />
           </Box>

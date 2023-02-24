@@ -81,6 +81,7 @@ export const Subscription = () => {
                 accountInfo?.investorCreatingTime || "unknown",
               active_quests: accountInfo?.activeQuests || 0,
             },
+            userId: accountInfo?.analytics_id,
           });
 
           sendAnalyticsData({
@@ -133,7 +134,7 @@ export const Subscription = () => {
         <button
           className={classnames(
             { [st.loading]: !isLoaded, [st.success]: isSuccess },
-            st.button,
+            "c-button-icon",
           )}
           onClick={handleClick}
           disabled={!isLoaded}

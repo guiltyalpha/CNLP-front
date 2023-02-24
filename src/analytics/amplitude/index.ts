@@ -29,11 +29,12 @@ type EventTypes =
 interface EventProps {
   eventType: EventTypes;
   eventOptions?: Record<string, any>;
+  userId?: string;
 }
 
 class Amplitude {
-  public static captureEvent({ eventType, eventOptions }: EventProps) {
-    track(eventType, eventOptions);
+  public static captureEvent({ eventType, eventOptions, userId }: EventProps) {
+    track(eventType, eventOptions, { user_id: userId });
   }
 
   public static initialize() {

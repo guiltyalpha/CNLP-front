@@ -31,12 +31,17 @@
   background: var(--tasks-partner-background);
 }
 
+.wrapper-watch-video {
+  background: var(--tasks-watch-video-background);
+}
+
 .wrapper-question.done,
 .wrapper-social.done,
 .wrapper-referal.done,
 .wrapper-referal-link.done,
 .wrapper-suggestion.done,
-.wrapper-partner.done {
+.wrapper-partner.done,
+.wrapper-watch-video.done {
   background: transparent;
 }
 
@@ -64,8 +69,12 @@
   border: 1px solid var(--tasks-partner-text-color);
 }
 
+.wrapper-watch-video.done {
+  border: 1px solid var(--tasks-watch-video-text-color);
+}
+
 .blocked {
-  opacity: .6;
+  opacity: 0.6;
 }
 
 .blocked::after {
@@ -130,6 +139,10 @@
 
 .score-rejected {
   color: var(--tasks-rejected-text-color);
+}
+
+.score-watch-video {
+  color: var(--tasks-watch-video-text-color);
 }
 
 .content {
@@ -206,6 +219,10 @@
 
 .button:not(:disabled) .button-content.telegram svg {
   color: var(--tasks-telegram-icon-color);
+}
+
+.button:not(:disabled) .button-content.watch-video svg {
+  color: var(--tasks-watch-video-text-color);
 }
 
 .button100 {

@@ -1,55 +1,73 @@
-import { useState, useEffect } from "react";
+import { FC } from "react";
 import { useContextSelector } from "use-context-selector";
-import { useParams } from "react-router-dom";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { Trans } from "@lingui/macro";
 
-import { HelperService, LoggerService } from "@services";
-import { ITableColumn, IScore } from "@models";
-import { Table, Icon, Loader } from "@components";
+import { HelperService } from "@services";
+import { Table, Icon, Loader, ShowMore } from "@components";
+import { ITableColumn, LoyaltyProjectsScoreboard } from "@models";
 import { AppContext } from "@context";
-import { loyaltyService } from "@api";
 
 import scoreboard from "@assets/images/scoreboard/scoreboard.png";
 
-import { ConnectAccount } from "../connect-account";
-
 import st from "./scorebord.module.css";
 
-export const Scoreboard = () => {
-  const { id } = useParams();
+type ScoreboardProps = {
+  className?: string;
+  scores: LoyaltyProjectsScoreboard[];
+  isScoresLoaded: boolean;
+  isShowDetails: boolean;
+  setIsShowDetails: React.Dispatch<React.SetStateAction<boolean>>;
+};
 
+export const Scoreboard: FC<ScoreboardProps> = ({
+  className,
+  scores,
+  isScoresLoaded,
+  isShowDetails,
+  setIsShowDetails,
+}) => {
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
   );
 
-  const [scores, setScores] = useState<IScore[]>([]);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
-
-  const columns: ITableColumn<IScore>[] = [
+  const columns: ITableColumn<LoyaltyProjectsScoreboard>[] = [
     {
       header: "Place",
-      render: ({ place }: IScore) => (
-        <div className={st.place}>
-          {place < 4 && (
-            <Icon
-              className={classnames("table-content", st.decor)}
-              name={`place-${place}`}
-              size="24"
-            />
-          )}
+      render: ({ place, wallet }: LoyaltyProjectsScoreboard) => {
+        const isUser = accountInfo?.username
+          ? accountInfo?.username === wallet
+          : false;
 
-          <p className="table-content">{place}</p>
-        </div>
-      ),
-      width: "23%",
+        return (
+          <div className={st.place}>
+            {place < 4 && (
+              <Icon
+                className={classnames("table-content", st.decor)}
+                name={`place-${place}`}
+                size="20"
+              />
+            )}
+
+            <p
+              className={classnames("table-content", {
+                "c-font-color-3": isUser,
+                "c-font-color-12": place < 4,
+              })}
+            >
+              {place}
+            </p>
+          </div>
+        );
+      },
+      width: "33%",
       align: "center",
     },
     {
-      header: "Name",
-      render: ({ wallet }: IScore) => {
+      header: "User",
+      render: ({ wallet }: LoyaltyProjectsScoreboard) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
           : false;
@@ -58,112 +76,116 @@ export const Scoreboard = () => {
           <>
             {isUser && <div className="decor" />}
 
-            <p className="table-content">{wallet}</p>
+            <p
+              className={classnames("table-content", {
+                "c-font-color-3": isUser,
+              })}
+            >
+              {wallet}
+            </p>
           </>
         );
       },
-      width: "23%",
+      width: "33%",
       align: "center",
     },
     {
-      header: "Points on Project",
-      render: ({ earnedPoints }: IScore) => {
+      header: "Points",
+      render: ({ earnedPoints, wallet }: LoyaltyProjectsScoreboard) => {
         const number = earnedPoints.toFixed(2);
+        const isUser = accountInfo?.username
+          ? accountInfo?.username === wallet
+          : false;
 
         return (
-          <p className="table-content">
+          <p
+            className={classnames("table-content", {
+              "c-font-color-3": isUser,
+            })}
+          >
             {HelperService.addNumberSeparator(number)}
           </p>
         );
       },
-      width: "31%",
-      align: "center",
-    },
-    {
-      header: "Tasks",
-      render: ({ projectTasksCount, completedProjectTasksCount }: IScore) => (
-        <>
-          <p className="table-content c-font-color-8">
-            {completedProjectTasksCount}
-          </p>
-          <p className="table-content c-font-color-5">/</p>
-          <p className="table-content c-font-color-5">{projectTasksCount}</p>
-        </>
-      ),
-      width: "23%",
+      width: "33%",
       align: "center",
     },
   ];
 
-  const getScores = async () => {
-    if (!id) {
-      return;
-    }
-
-    try {
-      setIsLoaded(false);
-      const { data: scoreboardData } =
-        await loyaltyService.getLoyaltyScoreboard(id);
-      setScores(scoreboardData.scoreboard);
-    } catch (error) {
-      LoggerService.error("Failed during getScores", error);
-    } finally {
-      setIsLoaded(true);
-    }
-  };
-
-  useEffect(() => {
-    getScores();
-  }, [accountInfo]);
-
   return (
-    <div style={{ position: "relative" }}>
-      {!isLoaded ? (
+    <div className={className} style={{ position: "relative" }}>
+      {!isScoresLoaded ? (
         <Box p={2}>
           <Loader />
         </Box>
       ) : (
         <>
-          {scores.length > 0 ? (
-            <section className={st.table}>
-              <Table
-                mobile={0}
-                columns={columns}
-                items={scores}
-                loaded={true}
-                type="secondary"
-                emptyTitle="You haven't participated in any projects"
-                maxHeight={509}
-              />
+          {scores && scores.length > 0 ? (
+            <section>
+              <div className={st.mobile}>
+                <ShowMore
+                  isOpened={isShowDetails}
+                  setIsOpened={setIsShowDetails}
+                >
+                  <Table
+                    mobile={0}
+                    columns={columns}
+                    items={scores}
+                    loaded={true}
+                    type="secondary"
+                    emptyTitle="You haven't participated in any projects"
+                    maxHeight={400}
+                    stickyFirstPlace={true}
+                  />
+                </ShowMore>
+              </div>
+
+              <div className={st.desctop}>
+                <Table
+                  mobile={0}
+                  columns={columns}
+                  items={scores}
+                  loaded={true}
+                  type="secondary"
+                  emptyTitle="You haven't participated in any projects"
+                  maxHeight={400}
+                  stickyFirstPlace={true}
+                />
+              </div>
             </section>
           ) : (
-            <>
-              {!accountInfo?.connected ? (
-                <ConnectAccount title="No one has started the tasks, be the first and get the first place" />
-              ) : (
-                <section className={st["table-decor"]}>
-                  <div className={st.image}>
-                    <img
-                      className="lazyload"
-                      src={scoreboard}
-                      title="scoreboard"
-                    />
-                  </div>
+            <section className={st["table-decor"]}>
+              <div className={st.image}>
+                <img className="lazyload" src={scoreboard} title="scoreboard" />
+              </div>
+
+              <div className={st.content}>
+                <Box className={st.position} mb={2}>
+                  <Icon name="place-1" size="40" />
 
                   <p
                     className={classnames(
-                      st.text,
-                      "c-font-16-22 c-sm-font-20-24 c-font-color c-text-center",
+                      st.point,
+                      "c-font-16-22 c-font-color-12 c-text-center",
                     )}
                   >
-                    <Trans>
-                      No one has started the tasks, be the first and get the
-                      first place
-                    </Trans>
+                    1
                   </p>
-                </section>
-              )}
-            </>
+                </Box>
+
+                <p
+                  className={classnames(
+                    st.text,
+                    "c-font-16-22 c-font-color c-text-center",
+                  )}
+                >
+                  <Trans>
+                    No one has started the tasks, be the first and get the first
+                    place
+                  </Trans>
+                </p>
+              </div>
+            </section>
           )}
         </>
       )}

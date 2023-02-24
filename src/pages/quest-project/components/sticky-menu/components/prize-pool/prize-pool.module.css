@@ -1,0 +1,26 @@
+.info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info-decor {
+  flex: 1;
+  height: 15px;
+  min-width: 10px;
+  margin: 0 5px 5px;
+  background-image: linear-gradient(
+    to right,
+    var(--sticky-menu-info-title-color) 33%,
+    rgb(255 255 255 / 0%) 0%
+  );
+  background-position: bottom;
+  background-size: 5px 1px;
+  background-repeat: repeat-x;
+}

@@ -7,22 +7,47 @@
   width: 100%;
 }
 
+.content {
+  display: grid;
+  grid-template-areas:
+    "title"
+    "decor"
+    "text"
+    "footer"
+    "items";
+}
+
+.title {
+  grid-area: title;
+}
+
+.text {
+  grid-area: text;
+}
+
+.items {
+  grid-area: items;
+}
+
+.footer {
+  grid-area: footer;
+}
+
 .decor {
+  grid-area: decor;
   width: calc(100% + 64px);
   height: 256px;
   margin: -20px -32px;
   display: inline-block;
   background-image: url("@assets/images/loyalty/loyalty-m.png");
-  background-image:
-    -webkit-image-set(
-      url("@assets/images/loyalty/loyalty-m.png") 1x,
-      url("@assets/images/loyalty/loyalty-m-2x.png") 2x
-    );
-  background-image:
-    image-set(
-      url("@assets/images/loyalty/loyalty-m.png") 1x,
-      url("@assets/images/loyalty/loyalty-m-2x.png") 2x
-    );
+  background-image: -webkit-image-set(
+    url("@assets/images/loyalty/loyalty-m.png") 1x,
+    url("@assets/images/loyalty/loyalty-m-2x.png") 2x
+  );
+  background-image: image-set(
+    url("@assets/images/loyalty/loyalty-m.png") 1x,
+    url("@assets/images/loyalty/loyalty-m-2x.png") 2x
+  );
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
@@ -43,22 +68,30 @@
 }
 
 @media (min-width: 768px) {
+  .content {
+    display: grid;
+    grid-template-areas:
+      "title"
+      "decor"
+      "text"
+      "items"
+      "footer";
+  }
+
   .decor {
     position: absolute;
     top: -45px;
     right: 0;
     height: 545px;
     background-image: url("@assets/images/loyalty/loyalty-d.png");
-    background-image:
-      -webkit-image-set(
-        url("@assets/images/loyalty/loyalty-d.png") 1x,
-        url("@assets/images/loyalty/loyalty-d-2x.png") 2x
-      );
-    background-image:
-      image-set(
-        url("@assets/images/loyalty/loyalty-d.png") 1x,
-        url("@assets/images/loyalty/loyalty-d-2x.png") 2x
-      );
+    background-image: -webkit-image-set(
+      url("@assets/images/loyalty/loyalty-d.png") 1x,
+      url("@assets/images/loyalty/loyalty-d-2x.png") 2x
+    );
+    background-image: image-set(
+      url("@assets/images/loyalty/loyalty-d.png") 1x,
+      url("@assets/images/loyalty/loyalty-d-2x.png") 2x
+    );
     background-position: top 0 right calc(50% - 145px);
   }
 

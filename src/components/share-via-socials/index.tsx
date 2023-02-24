@@ -56,6 +56,7 @@ export const ShareViaSocials = () => {
         user_creation_time: accountInfo?.investorCreatingTime || "unknown",
         active_quests: accountInfo?.activeQuests || 0,
       },
+      userId: accountInfo?.analytics_id,
     });
 
   return (
@@ -77,7 +78,10 @@ export const ShareViaSocials = () => {
         <li className={st.item}>
           <FacebookShareButton
             className={st.link}
-            url={referralLink}
+            url={referralLink.replace(
+              "http://localhost:3000",
+              "https://cnlp-stage.mocstage.com",
+            )}
             onClick={() => trackShareEvent("facebook")}
             title={`Use my referral code ${referralCode} and start making money in crypto! Let's begin our journey with AlphaQuest together!`}
           >

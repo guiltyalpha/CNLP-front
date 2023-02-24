@@ -1,20 +1,20 @@
 import { Box } from "@mui/material";
 
 import { SocialMedia } from "@components";
-import { ILoyaltyProject } from "@models";
+import { ILoyaltyProjects } from "@models";
 
 type Props = {
-  projectData: ILoyaltyProject;
+  projectData: ILoyaltyProjects;
 };
 
 export const Footer = ({ projectData }: Props) => {
   return (
     <footer className="c-font-color">
       <Box mt={3}>
-        <h2 className="c-font-32-38">{projectData.projectName}</h2>
+        <h2 className="c-font-32-38">{projectData.name}</h2>
       </Box>
 
-      <Box mt={0.75}>
+      {/* <Box mt={0.75}>
         {projectData.media.length > 0 &&
           projectData.media.map((media, im: number) => (
             <SocialMedia
@@ -33,7 +33,7 @@ export const Footer = ({ projectData }: Props) => {
               medium={media.medium}
             />
           ))}
-      </Box>
+      </Box> */}
     </footer>
   );
 };

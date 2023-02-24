@@ -36,6 +36,24 @@
   outline: none;
 }
 
+.filter-button {
+  position: relative;
+  padding: 11px 15px !important;
+}
+
+.active-filters {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #87f696;
+  border-radius: 50%;
+}
+
 .menu-wrapper .footer {
   margin-top: auto;
   padding: 16px;
@@ -50,11 +68,29 @@
 .content-wrapper {
   position: relative;
   flex: 1;
+  display: flex;
 }
 
 .content {
+  margin-top: 12px;
+  padding: 0 16px 16px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+}
+
+.filtres-list {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.filtres-list .button,
+.filtres-list .button-clear {
+  padding: 6px 9px !important;
+  border-radius: 16px;
 }
 
 .footer {

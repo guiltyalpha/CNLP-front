@@ -4,8 +4,15 @@
 }
 
 .decor svg {
-  position: absolute;
-  top: -14px;
-  right: -36px;
-  color: rgb(255 255 255 / 10%);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .decor svg {
+    position: absolute;
+    top: -14px;
+    right: -36px;
+    display: block;
+    color: rgb(255 255 255 / 10%);
+  }
 }

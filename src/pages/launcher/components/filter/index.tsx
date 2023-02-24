@@ -1,144 +1,147 @@
-import { Box } from "@mui/material";
-import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { FC } from "react";
 
-import { IFilterData, IFilterItem } from "@models";
-import { Button, Icon, FilterSelect, FilterWrapped } from "@components";
+import { ISelect } from "@models";
+import { FilterSelect, FilterWrapped, ShowMoreSelect } from "@components";
+
+import { FilterSelectedItems } from "../filter-selected-items";
 
 import st from "./filter.module.css";
 
-type Props = {
-  activeFilters: IFilterItem[];
-  filtersData: IFilterData[];
+interface FilterProps {
   isDisabled?: boolean;
-  setFiltersData: React.Dispatch<React.SetStateAction<IFilterData[]>>;
-};
+  categoryValues: string[];
+  categorySelectData: ISelect;
+  setCategoryValues: React.Dispatch<React.SetStateAction<string[]>>;
 
-export const Filter = ({
-  activeFilters,
-  filtersData,
-  isDisabled,
-  setFiltersData,
-}: Props) => {
-  const handleFiltersDataChange = (filterItem: IFilterData) => {
-    const itemIndex = filtersData.findIndex(
-      filter => filter.id === filterItem.id,
-    );
+  networksValues: string[];
+  networksSelectData: ISelect;
+  setNetworksValues: React.Dispatch<React.SetStateAction<string[]>>;
 
-    filtersData.splice(itemIndex, 1, filterItem);
+  statusValues: string[];
+  statusSelectData: ISelect;
+  setStatusValues: React.Dispatch<React.SetStateAction<string[]>>;
 
-    setFiltersData([...filtersData]);
-  };
+  handleCLearAllFilters: () => void;
+}
 
-  const handleSingleClear = (item: IFilterItem) => {
-    filtersData.forEach(filter => {
-      const items: IFilterItem[] = [];
+export const Filter: FC<FilterProps> = ({
+  isDisabled = false,
 
-      try {
-        filter.items.forEach((filterItem: IFilterItem) => {
-          if (filterItem.title === item.title) {
-            filterItem.status = false;
+  categoryValues,
+  categorySelectData,
+  setCategoryValues,
 
-            throw true;
-          }
-        });
-      } catch (error) {
-        setFiltersData([...filtersData]);
-      }
-    });
-  };
+  networksValues,
+  networksSelectData,
+  setNetworksValues,
 
-  const handleClear = () => {
-    const clearedFilter: IFilterData[] = [];
+  statusValues,
+  statusSelectData,
+  setStatusValues,
 
-    filtersData.forEach(filter => {
-      const items: IFilterItem[] = [];
-
-      filter.items.forEach((item: IFilterItem) => {
-        items.push({
-          ...item,
-          status: false,
-        });
-      });
-
-      const filterItem = {
-        ...filter,
-        items: items,
-      };
-
-      clearedFilter.push(filterItem);
-    });
-
-    setFiltersData(clearedFilter);
-  };
-
+  handleCLearAllFilters,
+}) => {
   return (
     <section className={st.wrapper}>
       <div className={st["filter-wrapper-mobile"]}>
         <FilterWrapped
-          filtersData={filtersData}
+          wrapperId="quest-filter"
           isDisabled={isDisabled}
-          wrapperId="launcher-filter"
-          handleFiltersDataChange={handleFiltersDataChange}
-        />
+          activeFiltersNumber={
+            categoryValues.length + networksValues.length + statusValues.length
+          }
+        >
+          <>
+            {(categoryValues.length > 0 ||
+              networksValues.length > 0 ||
+              statusValues.length > 0) &&
+              !isDisabled && (
+                <FilterSelectedItems
+                  categoryValues={categoryValues}
+                  networksValues={networksValues}
+                  statusValues={statusValues}
+                  setCategoryValues={setCategoryValues}
+                  setNetworksValues={setNetworksValues}
+                  setStatusValues={setStatusValues}
+                  handleCLearAllFilters={handleCLearAllFilters}
+                />
+              )}
+
+            {categorySelectData && (
+              <ShowMoreSelect
+                selectedValues={categoryValues}
+                selectData={categorySelectData}
+                handleSelectedValuesChange={setCategoryValues}
+              />
+            )}
+
+            {networksSelectData && (
+              <ShowMoreSelect
+                selectedValues={networksValues}
+                selectData={networksSelectData}
+                handleSelectedValuesChange={setNetworksValues}
+              />
+            )}
+
+            {statusSelectData && (
+              <ShowMoreSelect
+                selectedValues={statusValues}
+                selectData={statusSelectData}
+                handleSelectedValuesChange={setStatusValues}
+              />
+            )}
+          </>
+        </FilterWrapped>
       </div>
 
       <div className={st["filter-wrapper-desctop"]}>
-        {filtersData.map(filter => (
+        {categorySelectData && (
           <FilterSelect
-            key={filter.id}
-            filterData={filter}
+            className={st.selects}
             isDisabled={isDisabled}
-            handleFiltersDataChange={handleFiltersDataChange}
+            selectedValues={categoryValues}
+            selectData={categorySelectData}
+            handleSelectedValuesChange={setCategoryValues}
           />
-        ))}
+        )}
+
+        {networksSelectData && (
+          <FilterSelect
+            className={st.selects}
+            isDisabled={isDisabled}
+            selectedValues={networksValues}
+            selectData={networksSelectData}
+            handleSelectedValuesChange={setNetworksValues}
+          />
+        )}
+
+        {statusSelectData && (
+          <FilterSelect
+            className={st.selects}
+            isDisabled={isDisabled}
+            selectedValues={statusValues}
+            selectData={statusSelectData}
+            handleSelectedValuesChange={setStatusValues}
+          />
+        )}
       </div>
 
-      {activeFilters.length > 0 && !isDisabled && (
-        <footer className={st.footer}>
-          <ul className={st["footer-list"]}>
-            {activeFilters.map(filterItem => (
-              <li className={st["filter-item"]} key={filterItem.id}>
-                <Button className={st.button} style="secondary" size="small">
-                  <Box className="c-flex-items-center">
-                    <p
-                      className={classnames(
-                        st["filter-item-text"],
-                        "c-font-14-18 c-font-color",
-                      )}
-                    >
-                      {filterItem.title}
-                    </p>
-
-                    <Icon
-                      className="c-font-color"
-                      name="menu-close"
-                      height="16"
-                      width="16"
-                      onClick={() => handleSingleClear(filterItem)}
-                    />
-                  </Box>
-                </Button>
-              </li>
-            ))}
-          </ul>
-
-          <Button
-            className={st["button-clear"]}
-            style="ghost"
-            size="small"
-            onClick={handleClear}
-          >
-            <Box className="c-font-14-18">
-              <Trans>Clear all filter</Trans>
-            </Box>
-          </Button>
-        </footer>
-      )}
+      {(categoryValues.length > 0 ||
+        networksValues.length > 0 ||
+        statusValues.length > 0) &&
+        !isDisabled && (
+          <div className={st.selects}>
+            <FilterSelectedItems
+              categoryValues={categoryValues}
+              networksValues={networksValues}
+              statusValues={statusValues}
+              setCategoryValues={setCategoryValues}
+              setNetworksValues={setNetworksValues}
+              setStatusValues={setStatusValues}
+              handleCLearAllFilters={handleCLearAllFilters}
+            />
+          </div>
+        )}
     </section>
   );
 };
-
-Filter.defaultProps = {
-  isDisabled: false,
-} as Partial<Props>;

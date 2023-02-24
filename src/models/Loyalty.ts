@@ -1,48 +1,43 @@
-export type TLoyaltyTaskType =
-  | "fulfilled"
-  | "visitLink"
-  | "referralLink"
-  | "suggestion"
-  | "followTwitter"
-  | "mentionTwitter"
-  | "tweetTwitter"
-  | "reTweetTwitter"
-  | "joinDiscord"
-  | "roleDiscord"
-  | "email"
-  | "reTweetQuoteTwitter"
-  | "partner"
-  | "multipleSuggestion"
-  | "medium"
-  | "joinTelegram"
-  | "checkSpaceTwitter"
-  | "sequence";
-export type TLoyaltyTaskTitle =
-  | "Quest"
-  | "Visit site"
-  | "Refer friend"
-  | "Suggestions"
-  | "Social interaction"
-  | "Partner";
-export type TLoyaltyTabs = "Tasks" | "Scoreboard";
-export type TStatus =
-  | "active"
-  | "done"
-  | "expired"
-  | "pre-done"
-  | "additionalProgram"
-  | "multipleDone";
+export const enum ELoyaltyTasks {
+  FULFILLED = "fulfilled",
+  VISIT_LINK = "visitLink",
+  REFERRAL_LINK = "referralLink",
+  SUGGESTION = "suggestion",
+  FOLLOW_TWITTER = "followTwitter",
+  MENTION_TWITTER = "mentionTwitter",
+  TWEET_TWITTER = "tweetTwitter",
+  RE_TWEET_TWITTER = "reTweetTwitter",
+  JOIN_DISCORD = "joinDiscord",
+  ROLE_DISCORD = "roleDiscord",
+  EMAIL = "email",
+  RE_TWEET_QUOTE_TWITTER = "reTweetQuoteTwitter",
+  PARTNER = "partner",
+  MULTIPLE_SUGGESTION = "multipleSuggestion",
+  MEDIUM = "medium",
+  JOIN_TELEGRAM = "joinTelegram",
+  CHECK_SPACE_TWITTER = "checkSpaceTwitter",
+  SEQUENCE = "sequence",
+  WATCH_VIDEO = "watchVideo",
+  SIGN_UP = "signUp",
+  COMPLETED_ONBOARDING = "completedOnboarding",
+}
+
+export const enum ETaskStatus {
+  ACTIVE = "active",
+  DONE = "done",
+  EXPIRED = "expired",
+  ADDITIONAL_PROGRAM = "additionalProgram",
+  MULTIPLE_DONE = "multipleDone",
+  PRE_DONE = "pre-done",
+  CONFIRMED = "confirmed",
+  REJECTED = "rejected",
+  ON_REVIEW = "onReview",
+}
 
 export interface ITaskTrackingData {
   taskName: string;
   taskPoints: number;
   questPointsSum: number;
-}
-
-export interface ILoyaltyTaskPoints {
-  total: number;
-  earned: number;
-  available: number;
 }
 
 export interface IAdditionalProgram {
@@ -57,79 +52,111 @@ export interface IAdditionalProgram {
 export interface ILoyaltyTask {
   id: number;
   title: string;
-  description: string;
-  size: number;
-  type: TLoyaltyTaskType;
-  startAt: string | null;
-  endAt: string | null;
-  status: TStatus;
+  type: ELoyaltyTasks;
+  startAt?: string | null;
+  endAt?: string | null;
+  status: ETaskStatus;
   points: number;
-  body: {
-    link?: string;
-    redirectLink?: string;
-    mentionUserId?: string;
-    mentionUserName?: string;
-    email?: string;
-    description?: string | null;
-    suggestionDescription?: string;
-    answer?: string;
-    completedAt: string | number | undefined | null;
-    additionalProgram?: IAdditionalProgram | null;
-    suggestions?: ILoyaltyMultipleSuggestion[];
-    status?: boolean | string;
-    inviteLink?: string;
-    attempts?: number;
-    taskCompletedTweetId?: number;
-  };
-  tasks: ILoyaltyTask[];
+  body: any;
   multipleStatus: "active" | "done";
 }
 
-export enum ELoyaltyTaskTitle {
-  "fulfilled" = "Quest",
-  "visitLink" = "Visit site",
-  "referralLink" = "Refer friend",
-  "suggestion" = "Suggestions",
-  "multipleSuggestion" = "Suggestions",
-  "email" = "Suggestions",
-  "medium" = "Social interaction",
-  "followTwitter" = "Social interaction",
-  "mentionTwitter" = "Social interaction",
-  "tweetTwitter" = "Social interaction",
-  "reTweetTwitter" = "Social interaction",
-  "joinDiscord" = "Social interaction",
-  "roleDiscord" = "Social interaction",
-  "joinTelegram" = "Social interaction",
-  "checkSpaceTwitter" = "Social interaction",
-  "reTweetQuoteTwitter" = "Social interaction",
-  "partner" = "Partner",
+export interface IGetLoyaltyProjects {
+  searchCount: number;
+  isShowMore: boolean;
+  loyaltyProjects: ILoyaltyProjects[];
+  projectsTitle: string[];
 }
 
 export interface ILoyaltyProjects {
-  participated: ILoyaltyProject[];
-  all: ILoyaltyProject[];
-  taskTypes: TLoyaltyTaskTitle[];
+  id: number;
+  linkTitle: string;
+  name: string;
+  title: string;
+  partnerProjects: PartnerProject[];
+  status: LoyaltyProjectStatuses;
+  rewards: Rewards;
+  startAt: string | null;
+  endAt: string | null;
 }
 
 export interface ILoyaltyProject {
-  id: number;
-  previewImage: string;
-  backgroundImage: string;
-  projectName: string;
-  shortDescription: string;
-  projectDescription: string;
-  startAt: string;
-  endAt: string;
   linkTitle: string;
-  loyaltyTasks: ILoyaltyTask[];
-  taskTypes: TLoyaltyTaskType[];
-  media: any[];
-  bucket: string;
-  tasks: {
-    total: number;
-    done: number;
-  };
-  points: ILoyaltyTaskPoints;
+  name: string;
+  shortDescription: string;
+  socialDescription: string;
+  partnerProjects: PartnerProject[];
+  status: LoyaltyProjectStatuses;
+  rewards: Rewards;
+  startAt: string | null;
+  endAt: string | null;
+  claimingStartAt: string | null;
+  claimingEndAt: string | null;
+  projectDescription: string;
+  loyaltyTasks?: ILoyaltyTask[];
+  projectInvestorInfo: StickyMenuInvestorInfo;
+}
+
+export interface StickyMenuInvestorInfo {
+  isClaimed: boolean | undefined;
+  scoreboard: LoyaltyProjectsScoreboard[];
+  rewardsTable: RewardTable[];
+  place: number;
+  earnedPoints: number;
+  curentPrizePool: Rewards;
+  nextPrizePool: NextPrizePool | undefined;
+}
+
+export interface NextPrizePool {
+  pointsToNextLevel: string;
+  rewards: string;
+}
+
+export interface LoyaltyProjectsScoreboard {
+  id: number;
+  place: number;
+  wallet: string;
+  earnedPoints: number;
+}
+
+export interface RewardTable {
+  place: string;
+  placeRewards: string;
+}
+
+export enum LoyaltyProjectStatuses {
+  Soon = "soon",
+  Expired = "expired",
+  Participating = "participating",
+  Active = "active",
+}
+
+export enum LoyaltyProjectReward {
+  Token = "Token",
+  NFT = "NFT",
+  Whitelist = "Whitelist",
+}
+
+export enum LoyaltyProjectTrending {
+  Trending = "Trending",
+  Newest = "Newest",
+}
+
+export interface PartnerProject {
+  logo?: string | null | undefined;
+  verificationIcon: boolean;
+  name: string;
+}
+
+export interface Rewards {
+  whitelisting?: boolean | undefined;
+  tokens: RewardToken[];
+}
+
+export interface RewardToken {
+  symbol: string;
+  amount: string;
+  logo?: string;
 }
 
 export interface IUserInfo {
@@ -137,16 +164,6 @@ export interface IUserInfo {
   earnedPoints: number;
   projectTasksCount: number;
   wallet: string;
-}
-
-export interface IScore {
-  id: number;
-  place: number;
-  wallet: string;
-  earnedPoints: number;
-  projectTasksCount: number;
-  completedProjectTasksCount: number;
-  userInfo: IUserInfo | null;
 }
 
 export interface ILoyaltyMultipleSuggestion {
@@ -200,3 +217,10 @@ export const loyaltyHeroItems: ILoyaltyHeroItem[] = [
     width: 328,
   },
 ];
+
+export interface IPrize {
+  place?: string;
+  title: string;
+  subTitle?: string;
+  image?: string;
+}

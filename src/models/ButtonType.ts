@@ -52,7 +52,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       background: "var(--button-primary-disabled-background-color)",
       cursor: "not-allowed",
     },
@@ -109,28 +109,17 @@ export const BtnTypes: any = {
       transition: "opacity 0.3s ease 0s",
       zIndex: "-1",
     },
-    "&:hover div::before": {
+    "&:not(.disabled):hover div::before": {
       opacity: ".5",
     },
-    // ":hover": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":active": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":visited": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
-    // ":focus": {
-    //   background: "linear-gradient(122.62deg, rgb(84 126 190 / 14%) 14.13%, rgb(81 220 94 / 14%) 85.37%), rgb(0 0 0 / 15%)",
-    // },
+
     ":focus-visible": {
       borderRadius: "10px",
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
-      background: "#3F4646",
+    "&.disabled": {
+      background: "rgba(250, 250, 250, 0.1)",
       color: "#101313",
       cursor: "not-allowed",
 
@@ -165,7 +154,7 @@ export const BtnTypes: any = {
       background: "rgba(252, 91, 63, 0.05)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "rgba(255, 255, 255, 0.1)",
       background: "rgba(0, 0, 0, 0.25)",
       borderColor: "rgba(255, 255, 255, 0.1)",
@@ -192,7 +181,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       background: "var(--button-secondary-disabled-background-color)",
       cursor: "not-allowed",
     },
@@ -217,7 +206,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       background: "var(--button-ghost-disabled-background-color)",
       cursor: "not-allowed",
     },
@@ -242,7 +231,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       background: "var(--button-outlined-disabled-background-color)",
       cursor: "not-allowed",
     },
@@ -266,7 +255,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-wprimary-border-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       background: "var(--button-wprimary-disabled-background-color)",
       cursor: "not-allowed",
     },
@@ -290,7 +279,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-checked-border-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "var(--button-checked-disabled-text-color)",
       background: "var(--button-checked-disabled-background-color)",
       cursor: "not-allowed",
@@ -315,7 +304,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-error-border-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "var(--button-error-disabled-text-color)",
       background: "var(--button-error-disabled-background-color)",
       cursor: "not-allowed",
@@ -342,7 +331,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-link-border-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "var(--button-link-disabled-text-color)",
       cursor: "not-allowed",
     },
@@ -366,7 +355,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-task-border-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "var(--button-task-disabled-text-color)",
       cursor: "not-allowed",
     },
@@ -393,7 +382,7 @@ export const BtnTypes: any = {
       outline: "2px solid var(--button-primary-hover-background-color)",
       outlineOffset: "2px",
     },
-    "&:disabled": {
+    "&.disabled": {
       color: "var(--button-task-disabled-text-color)",
       cursor: "not-allowed",
     },
@@ -402,7 +391,7 @@ export const BtnTypes: any = {
 
 BtnTypes["checked-disabled"] = {
   ...BtnTypes.checked,
-  "&:disabled": {
+  "&.disabled": {
     background: "var(--button-checked-background-color)",
     cursor: "not-allowed",
   },
