@@ -71,11 +71,14 @@ export const TranslatorProvider = ({ children }: any) => {
       if (
         detectedLanguage &&
         (Object.keys(LANGUAGES).includes(detectedLanguage) ||
-          detectedLanguage === "ru")
+          detectedLanguage === "ru" ||
+          detectedLanguage === "ukr")
       ) {
         loadLocale(
           // @ts-ignore
-          detectedLanguage === "ru" ? "uk" : detectedLanguage,
+          detectedLanguage === "ru" || detectedLanguage === "ukr"
+            ? "uk"
+            : detectedLanguage,
         );
       }
     }
