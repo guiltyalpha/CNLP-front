@@ -3,6 +3,7 @@ import { createContext } from "use-context-selector";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { detect, fromNavigator } from "@lingui/detect-locale";
+import { useLocation, useSearchParams } from "react-router-dom";
 
 interface IlanguageObject {
   name: string;
@@ -37,6 +38,7 @@ export const DEFAULT_LOCALE = "en";
 export const TranslatorContext = createContext<Partial<ITranslatorContext>>({});
 
 export const TranslatorProvider = ({ children }: any) => {
+  const [searchParams] = useSearchParams();
   const [language, setLanguage] = useState<ILanguage>(DEFAULT_LOCALE);
   const [languages, setLanguages] = useState<IlanguageObject[]>(
     Object.values(LANGUAGES),
@@ -60,8 +62,12 @@ export const TranslatorProvider = ({ children }: any) => {
       // @ts-ignore
       loadLocale(localLanguage);
     } else {
-      const detectedLanguage = detect(fromNavigator(), DEFAULT_LOCALE);
-      console.log("detectedLanguage", detectedLanguage);
+      const languageFromQueryParams = searchParams.get("lng");
+      const detectedLanguage = detect(
+        languageFromQueryParams,
+        fromNavigator(),
+        DEFAULT_LOCALE,
+      );
       if (
         detectedLanguage &&
         (Object.keys(LANGUAGES).includes(detectedLanguage) ||
