@@ -3,7 +3,6 @@ export enum ELinks {
   alphaLabs = "https://go.alphaguilty.io/getintouch",
   youtube = "https://go.alphaguilty.io/youtube",
   tiktok = "https://go.alphaguilty.io/tiktok",
-  medium = "https://go.alphaguilty.io/medium",
   discord = "https://go.alphaguilty.io/discord",
   telegram = "https://go.alphaguilty.io/telegram",
   twitter = "https://go.alphaguilty.io/twitter",
