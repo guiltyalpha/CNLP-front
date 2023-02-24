@@ -98,7 +98,7 @@ export const Sidebar = () => {
             <Box
               component="a"
               className="c-font-16-22 c-text-link"
-              sx={{ fontWeight: 500 }}
+              sx={{ fontWeight: 500, zIndex: 1 }}
               href={ELinks.getInTouch}
               target="_blank"
               rel="noreferrer"
