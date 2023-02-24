@@ -5,6 +5,7 @@ import classnames from "classnames";
 import { CountDown } from "@components";
 
 import st from "./time-status.module.css";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   style?: "primary" | "secondary";
@@ -119,7 +120,7 @@ export const TimeStatus = ({
           className="c-font-12-15 c-uppercase c-fw-500"
           style={{ color: color, filter: colorfull ? "" : "grayscale(1)" }}
         >
-          DONE
+          <Trans>DONE</Trans>
         </p>
       )}
 
@@ -128,9 +129,11 @@ export const TimeStatus = ({
           className="c-font-12-15 c-uppercase c-fw-500"
           style={{ color: color, filter: colorfull ? "" : "grayscale(1)" }}
         >
-          {expiredDate && dateEnd
-            ? DateTime.fromISO(`${dateEnd}`).toUTC().toFormat(`${format}`)
-            : "EXPIRED"}
+          {expiredDate && dateEnd ? (
+            DateTime.fromISO(`${dateEnd}`).toUTC().toFormat(`${format}`)
+          ) : (
+            <Trans>EXPIRED</Trans>
+          )}
         </p>
       )}
 
@@ -139,7 +142,7 @@ export const TimeStatus = ({
           className="c-font-12-15 c-uppercase c-fw-500"
           style={{ color: color }}
         >
-          SOON
+          <Trans>SOON</Trans>
         </p>
       )}
 
