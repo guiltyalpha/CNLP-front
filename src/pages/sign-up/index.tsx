@@ -79,7 +79,7 @@ const SignUp = () => {
                 component="h3"
                 mb={{ xs: 1 }}
               >
-                <Trans>Join AlphaQuest</Trans>
+                <Trans>Join</Trans> AlphaGuilty
               </Box>
 
               <Box
