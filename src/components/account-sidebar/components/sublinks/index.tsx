@@ -7,6 +7,7 @@ import { AppContext } from "@context";
 import { PATHS, IMenuItem } from "@models";
 
 import st from "../../account-sidebar.module.css";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   openedMenu: number | null;
@@ -114,7 +115,9 @@ export const Sublinks = ({
 
           {link.title}
 
-          <span className="c-button-disabled-soon c-font-12-15">SOON</span>
+          <span className="c-button-disabled-soon c-font-12-15">
+            <Trans>SOON</Trans>
+          </span>
         </p>
       )}
     </>

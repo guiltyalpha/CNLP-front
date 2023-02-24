@@ -87,11 +87,13 @@ export const WalletsPopup = () => {
               <p
                 className={classNames(st["sub-title"], "c-fw-500 c-font-16-22")}
               >
-                {isMetamaskInstalled
-                  ? "Connect to your MetaMask wallet"
-                  : !isInstallClicked
-                  ? "Install Metamask"
-                  : "Reload Page"}
+                {isMetamaskInstalled ? (
+                  <Trans>Connect to your MetaMask wallet</Trans>
+                ) : !isInstallClicked ? (
+                  <Trans>Install Metamask</Trans>
+                ) : (
+                  <Trans>Reload Page</Trans>
+                )}
               </p>
             </Box>
 

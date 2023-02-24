@@ -162,7 +162,9 @@ export const Wallet = () => {
           <Box className="c-flex-items-center c-font-16-22" mr={5}>
             <Icon name="wallet" size="20" />
 
-            <Box ml={1}>My Wallet</Box>
+            <Box ml={1}>
+              <Trans>My Wallet</Trans>
+            </Box>
           </Box>
 
           {shortAddress && <Box>{shortAddress}</Box>}

@@ -5,6 +5,7 @@ import { Button, Icon } from "@components";
 import { ITaskData } from "@models";
 
 import st from "./task.module.css";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   task: ITaskData;
@@ -67,7 +68,7 @@ export const Task = ({ task, onCompleted }: Props) => {
             {isCompleted ? (
               <Icon name="check-mark" width="16" height="12" />
             ) : (
-              "I did this"
+              <Trans>I did this</Trans>
             )}
           </Button>
         </Box>
