@@ -22,10 +22,10 @@ const HeaderRoot = React.forwardRef(function HeaderRoot(
     <header className={className} ref={ref} {...other}>
       <ul className="table-header-list">
         {columns &&
-          columns.map((column, ic) => (
+          columns.map(column => (
             <li
               className="table-header-item"
-              key={ic}
+              key={column.header}
               style={{
                 width: column.width,
                 justifyContent: column.align,
@@ -98,11 +98,11 @@ const BodyRoot = React.forwardRef(function BodyRoot(
             >
               <li className="table-body-item">
                 <ul className="table-body-item-content-list">
-                  {columns.map((column, ic) => {
+                  {columns.map(column => {
                     return (
                       <li
                         className="table-body-item-content-list-item"
-                        key={ic}
+                        key={column.header}
                         style={{
                           width: column.width,
                           justifyContent: column.align,
@@ -129,11 +129,11 @@ const BodyRoot = React.forwardRef(function BodyRoot(
                 items.map((item, ii) => (
                   <li className="table-body-item" key={ii}>
                     <ul className="table-body-item-content-list">
-                      {columns.map((column, ic) => {
+                      {columns.map(column => {
                         return (
                           <li
                             className="table-body-item-content-list-item"
-                            key={ic}
+                            key={column.header}
                             style={{
                               width: column.width,
                               justifyContent: column.align,
@@ -163,11 +163,11 @@ const BodyRoot = React.forwardRef(function BodyRoot(
               {!loaded && (
                 <li className="table-body-item">
                   <ul className="table-body-item-content-list">
-                    {columns.map((column, ic) => {
+                    {columns.map(column => {
                       return (
                         <li
                           className="table-body-item-content-list-item"
-                          key={ic}
+                          key={column.header}
                           style={{ width: column.width }}
                         >
                           <SkeletonLoader height="22px" width="100%" />
@@ -188,11 +188,11 @@ const BodyRoot = React.forwardRef(function BodyRoot(
             items.map((item, ii) => (
               <li className="table-body-item" key={ii}>
                 <ul className="table-body-item-content-list">
-                  {columns.map((column, ic) => {
+                  {columns.map(column => {
                     return (
                       <li
                         className="table-body-item-content-list-item"
-                        key={ic}
+                        key={column.header}
                         style={{
                           width: column.width,
                           justifyContent: column.align,
@@ -222,11 +222,11 @@ const BodyRoot = React.forwardRef(function BodyRoot(
           {!loaded && (
             <li className="table-body-item">
               <ul className="table-body-item-content-list">
-                {columns.map((column, ic) => {
+                {columns.map(column => {
                   return (
                     <li
                       className="table-body-item-content-list-item"
-                      key={ic}
+                      key={column.header}
                       style={{ width: column.width }}
                     >
                       <SkeletonLoader height="22px" width="100%" />

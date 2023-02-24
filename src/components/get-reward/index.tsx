@@ -15,9 +15,9 @@ interface GetRewardProps {
   points: number;
   taskId: number;
   title?: string;
-  description?: string | null | undefined;
+  description?: string | null;
   isDecor?: boolean;
-  buttonText: string | null | undefined;
+  buttonText?: string | null;
   outLoaded?: boolean;
   cb?: () => void;
   completeFunction?: () => void;

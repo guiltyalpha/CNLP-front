@@ -117,9 +117,9 @@ export const SearchInput: FC<SearchInputProps> = ({
           style={{ ...styles.popper }}
           {...attributes.popper}
         >
-          {filteredList.map((item, i) => (
+          {filteredList.map(item => (
             <button
-              key={i}
+              key={item}
               className={classnames(
                 "c-font-16-22 c-fw-400 c-font-color-8",
                 st["item"],

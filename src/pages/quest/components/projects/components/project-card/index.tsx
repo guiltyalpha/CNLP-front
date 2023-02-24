@@ -1,4 +1,4 @@
-import { useMemo, FC } from "react";
+import { FC } from "react";
 import { Box } from "@mui/material";
 import { Link } from "react-router-dom";
 import { Trans } from "@lingui/macro";
@@ -93,9 +93,9 @@ export const ProjectCard: FC<ProjectCardProps> = ({ data }) => {
 
             <Box className={st.items}>
               {data.rewards.tokens.length > 0 &&
-                data.rewards.tokens.map((rewardItem: RewardToken, ri) => (
+                data.rewards.tokens.map((rewardItem: RewardToken) => (
                   <QuestLabelItem
-                    key={ri}
+                    key={rewardItem.symbol}
                     title={rewardItem.amount}
                     subTitle={rewardItem.symbol}
                     image={rewardItem.logo}

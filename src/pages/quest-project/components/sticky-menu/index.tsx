@@ -115,22 +115,6 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     return "";
   }, [projectData]);
 
-  // const campaingPoints = useMemo(() => {
-  //   if (projectData.loyaltyTasks && projectData.loyaltyTasks.length > 0) {
-  //     const sumOfPoints = projectData.loyaltyTasks.reduce((sum, item) => {
-  //       return sum + item.points;
-  //     }, 0);
-
-  //     const addSeparator = HelperService.addNumberSeparator(sumOfPoints);
-
-  //     if (addSeparator) {
-  //       return +addSeparator;
-  //     }
-  //   }
-
-  //   return 0;
-  // }, [projectData]);
-
   const claim = async () => {
     try {
       setIsLoaded(false);
@@ -207,9 +191,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   {projectData.projectInvestorInfo.curentPrizePool.tokens
                     .length > 0 &&
                     projectData.projectInvestorInfo.curentPrizePool.tokens.map(
-                      (rewardItem: RewardToken, ri) => (
+                      (rewardItem: RewardToken) => (
                         <QuestLabelItem
-                          key={ri}
+                          key={rewardItem.symbol}
                           title={rewardItem.amount}
                           subTitle={rewardItem.symbol}
                           image={rewardItem.logo}

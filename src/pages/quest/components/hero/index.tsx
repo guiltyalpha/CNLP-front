@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, useState } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
@@ -8,7 +8,6 @@ import { OnbordingTask } from "@features";
 import { Items } from "./components/Items";
 
 import st from "./hero.module.css";
-import { useState } from "react";
 
 interface HeroProps {
   anchorId: string;
