@@ -58,6 +58,7 @@ export interface ILoyaltyTask {
   status: ETaskStatus;
   points: number;
   body: any;
+  tasks: ILoyaltyTask[];
   multipleStatus: "active" | "done";
 }
 
@@ -143,13 +144,13 @@ export enum LoyaltyProjectTrending {
 }
 
 export interface PartnerProject {
-  logo?: string | null | undefined;
+  logo?: string | null;
   verificationIcon: boolean;
   name: string;
 }
 
 export interface Rewards {
-  whitelisting?: boolean | undefined;
+  whitelisting?: boolean;
   tokens: RewardToken[];
 }
 

@@ -52,8 +52,6 @@ export const Popup: FC<PopupProps> = ({
       watchVideoTask?.status === ETaskStatus.ACTIVE
     ) {
       setCurrentTask(ETasks.YOUTUBE);
-
-      return;
     }
   }, [accountInfo, watchVideoTask, isLoaded]);
 

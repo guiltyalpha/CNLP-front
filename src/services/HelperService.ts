@@ -1,4 +1,3 @@
-// @ts-nocheck
 import { BigNumberish } from "@ethersproject/bignumber";
 import { DateTime } from "luxon";
 
@@ -47,8 +46,8 @@ export class HelperService {
 
     liveProjects.sort(
       (a, b) =>
-        DateTime.fromISO(b.projectStartAt).toUnixInteger() -
-        DateTime.fromISO(a.projectStartAt).toUnixInteger(),
+        DateTime.fromISO(`${b.projectStartAt}`).toUnixInteger() -
+        DateTime.fromISO(`${a.projectStartAt}`).toUnixInteger(),
     );
     upcomingProjects.sort((a, b) => {
       if (a.projectStartAt && b.projectStartAt) {
@@ -63,8 +62,8 @@ export class HelperService {
 
     previousProjects.sort(
       (a, b) =>
-        DateTime.fromISO(b.projectStartAt).toUnixInteger() -
-        DateTime.fromISO(a.projectStartAt).toUnixInteger(),
+        DateTime.fromISO(`${b.projectStartAt}`).toUnixInteger() -
+        DateTime.fromISO(`${a.projectStartAt}`).toUnixInteger(),
     );
 
     return {
@@ -178,8 +177,5 @@ export class HelperService {
   }) {
     localStorage.setItem("au-t", res.accessToken);
     localStorage.setItem("au-rt", res.refreshToken);
-
-    const auD = DateTime.now().plus({ minutes: 59 }).toUnixInteger();
-    const auRD = DateTime.now().plus({ minutes: 10079 }).toUnixInteger();
   }
 }
