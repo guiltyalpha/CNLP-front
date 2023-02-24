@@ -99,19 +99,19 @@ const rootElement = document.getElementById("root") as HTMLElement;
 const root = createRoot(rootElement!);
 
 root.render(
-  <TranslatorProvider>
-    <WagmiProvider>
-      <AppProvider>
-        <AnalyticsProvider>
-          <ThemeProvider theme={theme}>
-            <BrowserRouter>
+  <BrowserRouter>
+    <TranslatorProvider>
+      <WagmiProvider>
+        <AppProvider>
+          <AnalyticsProvider>
+            <ThemeProvider theme={theme}>
               <App />
-            </BrowserRouter>
-          </ThemeProvider>
-        </AnalyticsProvider>
-      </AppProvider>
-    </WagmiProvider>
-  </TranslatorProvider>,
+            </ThemeProvider>
+          </AnalyticsProvider>
+        </AppProvider>
+      </WagmiProvider>
+    </TranslatorProvider>
+  </BrowserRouter>,
 );
 
 // If you want to start measuring performance in your app, pass a function

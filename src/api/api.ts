@@ -15,13 +15,18 @@ export class ApiService {
 
     this.axiosInstance.interceptors.request.use(config => {
       const accessToken = localStorage.getItem("au-t");
+      const language = localStorage.getItem("lng");
 
-      if (!accessToken || !config.headers) {
+      if (!(accessToken || language) || !config.headers) {
         return config;
       }
 
       if (accessToken) {
         config.headers.authorization = `Bearer ${accessToken}`;
+      }
+
+      if (language) {
+        config.headers.language = language;
       }
 
       return config;
