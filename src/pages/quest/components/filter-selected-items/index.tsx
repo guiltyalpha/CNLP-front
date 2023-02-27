@@ -149,7 +149,7 @@ export const FilterSelectedItems: FC<FilterSelectedItemsProps> = ({
               onClick={handleCLearAllFilters}
             >
               <Box className="c-font-14-18 c-font-color-3">
-                <Trans>Reset filtres</Trans>
+                <Trans>Reset filters</Trans>
               </Box>
             </Button>
           )}

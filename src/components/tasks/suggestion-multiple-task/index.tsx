@@ -619,7 +619,7 @@ export const SuggestionsMultipleTask = ({
                   {(data.body.suggestionDescription ||
                     status === ETaskStatus.EXPIRED) && (
                     <p className="c-font-14-18 c-fw-700 c-font-color">
-                      Answer:{" "}
+                      <Trans>Answer</Trans>:{" "}
                       {status === ETaskStatus.EXPIRED
                         ? "-"
                         : data.body.suggestionDescription}
@@ -638,7 +638,7 @@ export const SuggestionsMultipleTask = ({
             <Box mt={0.4}>
               {suggestions[activeSuggesion].description && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
-                  Answer:{" "}
+                  <Trans>Answer</Trans>:{" "}
                   {status === ETaskStatus.EXPIRED
                     ? "-"
                     : suggestions[activeSuggesion].description}
@@ -662,11 +662,15 @@ export const SuggestionsMultipleTask = ({
             <CircularProgress color="inherit" />
 
             <Box className="c-font-16-22 c-font-color" component="p" ml={1}>
-              {doneMessage
-                ? "Congratulations, you’ve completed all inputs!"
-                : `You sent ${
-                    doneAttempts + 1
-                  } input out of ${attempts} available`}
+              {doneMessage ? (
+                <Trans>Congratulations, you’ve completed all inputs!</Trans>
+              ) : (
+                <>
+                  <Trans>You sent</Trans> {doneAttempts + 1}{" "}
+                  <Trans>input out of</Trans> {attempts}{" "}
+                  <Trans>available</Trans>
+                </>
+              )}
             </Box>
           </section>
         )}

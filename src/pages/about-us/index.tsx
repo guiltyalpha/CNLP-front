@@ -15,9 +15,7 @@ export const AboutUs = () => {
   return (
     <>
       <Helmet>
-        <title>
-          <Trans>About us</Trans>
-        </title>
+        <title>About us</title>
       </Helmet>
 
       <section className={classnames(st.wrapper, "c-wrap")}>

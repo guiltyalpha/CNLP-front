@@ -12,6 +12,7 @@ import { amplitude } from "@analytics";
 import { useContextSelector } from "use-context-selector";
 import { AppContext } from "@context";
 import { useLocation } from "react-router-dom";
+import { Trans } from "@lingui/macro";
 
 const Referral = () => {
   const prevLocation = useContextSelector(
@@ -63,7 +64,7 @@ const Referral = () => {
           component="h3"
           mb={{ xs: 0.5, md: 1.5 }}
         >
-          Referral
+          <Trans>Referral</Trans>
         </Box>
 
         <Box className={st.sticky}>

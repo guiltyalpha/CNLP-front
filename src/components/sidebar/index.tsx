@@ -5,7 +5,7 @@ import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { Trans } from "@lingui/macro";
 
-import { Scroll, Decor, Account } from "@components";
+import { Scroll, Decor, Account, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
 import { PATHS, MENU, IMenuItem, ELinks } from "@models";
 
@@ -74,9 +74,9 @@ export const Sidebar = () => {
         </Scroll>
       </nav>
 
-      {/* <Box className={st.languageSelector}>
+      <Box className={st.languageSelector}>
         <LanguagesSelector />
-      </Box> */}
+      </Box>
 
       <footer className={st.footer}>
         {!accountInfo?.connected && (
@@ -98,7 +98,7 @@ export const Sidebar = () => {
             <Box
               component="a"
               className="c-font-16-22 c-text-link"
-              sx={{ fontWeight: 500 }}
+              sx={{ fontWeight: 500, zIndex: 1 }}
               href={ELinks.getInTouch}
               target="_blank"
               rel="noreferrer"

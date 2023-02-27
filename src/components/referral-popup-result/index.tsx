@@ -6,6 +6,7 @@ import { Icon, Modal, Button } from "@components";
 import { AppContext } from "@context";
 
 import st from "./referral-popup-result.module.css";
+import { Trans } from "@lingui/macro";
 
 export const ReferralPopupResult = () => {
   const isReferralPopupResultOpen = useContextSelector(
@@ -58,9 +59,17 @@ export const ReferralPopupResult = () => {
 
             <div className={st.content}>
               <Box className="c-font-16-22 c-font-color" component="p" mb={3}>
-                {isReferralPopupResultOpen.type === "success"
-                  ? "Congratulations, you have successfully joined the referral program"
-                  : "Your attempt to join the referral program is unsuccessful. Try to start your own program and invite friends."}
+                {isReferralPopupResultOpen.type === "success" ? (
+                  <Trans>
+                    Congratulations, you have successfully joined the referral
+                    program
+                  </Trans>
+                ) : (
+                  <Trans>
+                    Your attempt to join the referral program is unsuccessful.
+                    Try to start your own program and invite friends.
+                  </Trans>
+                )}
               </Box>
 
               <footer className={st.footer}>

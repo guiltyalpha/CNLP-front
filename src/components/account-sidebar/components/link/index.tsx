@@ -7,6 +7,7 @@ import { AppContext } from "@context";
 import { IMenuItem } from "@models";
 
 import { Box } from "@mui/system";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   link: IMenuItem;
@@ -49,7 +50,7 @@ export const SLink = ({ link, status }: Props) => {
                   className="c-button-disabled-new c-font-12-15"
                   mr={0.01}
                 >
-                  NEW
+                  <Trans>NEW</Trans>
                 </Box>
               )}
             </NavLink>
@@ -86,7 +87,7 @@ export const SLink = ({ link, status }: Props) => {
             className="c-button-disabled-soon c-font-12-15"
             mr={0.01}
           >
-            SOON
+            <Trans>SOON</Trans>
           </Box>
         </p>
       )}
