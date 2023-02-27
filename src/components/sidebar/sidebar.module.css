@@ -81,11 +81,8 @@
 }
 
 .languageSelector {
-  position: absolute;
-  top: 55%;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
+  margin: 0 auto;
+  margin-top: 76px;
 }
 
 .footer {
