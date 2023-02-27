@@ -453,8 +453,8 @@ msgstr "By using this website you agree with our"
 #~ msgstr "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
-msgid "Campaing"
-msgstr "Campaing"
+msgid "Campaign"
+msgstr "Campaign"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:269
