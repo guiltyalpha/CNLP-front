@@ -71,12 +71,12 @@ export const Sidebar = () => {
               );
             })}
           </ul>
+
+          <Box className={st.languageSelector}>
+            <LanguagesSelector />
+          </Box>
         </Scroll>
       </nav>
-
-      <Box className={st.languageSelector}>
-        <LanguagesSelector />
-      </Box>
 
       <footer className={st.footer}>
         {!accountInfo?.connected && (
