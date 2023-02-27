@@ -8,7 +8,7 @@ msgstr ""
 "Language: es\n"
 "Project-Id-Version: alphaguilty\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2023-02-24 13:42\n"
+"PO-Revision-Date: 2023-02-27 15:39\n"
 "Last-Translator: \n"
 "Language-Team: Spanish\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -28,15 +28,15 @@ msgstr "¡Inversión de $0, recompensas instantáneas!"
 
 #: src/pages/terms-and-condition/index.tsx:58
 #~ msgid "(hereinafter referred to as the \"User Agreement\" and/or the \"Agreement\" and/or the \"Policy\") is an agreement that regulates the relationship between the User and the Service."
-#~ msgstr "(en adelante, el &quot;Contrato de Usuario&quot; y/o el &quot;Acuerdo&quot; y/o la &quot;Política&quot;) es un acuerdo que regula la relación entre el Usuario y el Servicio."
+#~ msgstr "(hereinafter referred to as the \"User Agreement\" and/or the \"Agreement\" and/or the \"Policy\") is an agreement that regulates the relationship between the User and the Service."
 
 #: src/pages/terms-and-condition/index.tsx:96
 #~ msgid "(hereinafter referred to as the \"User\" and/or \"You\") is an individual who has registered and uses the Service."
-#~ msgstr "(en lo sucesivo, el &quot;Usuario&quot; y/o &quot;Usted&quot;) es una persona que se ha registrado y utiliza el Servicio."
+#~ msgstr "(hereinafter referred to as the \"User\" and/or \"You\") is an individual who has registered and uses the Service."
 
 #: src/pages/terms-and-condition/index.tsx:73
 #~ msgid "(hereinafter referred to as the Service and/or the \"Company\" and/or \"We\" and/or \"Our Company\") is an online service that is provided by means of the Internet and is available at the link"
-#~ msgstr "(en lo sucesivo, el Servicio y/o la &quot;Compañía&quot; y/o &quot;Nosotros&quot; y/o &quot;Nuestra Compañía&quot;) es un servicio en línea que se proporciona a través de Internet y está disponible en el enlace"
+#~ msgstr "(hereinafter referred to as the Service and/or the \"Company\" and/or \"We\" and/or \"Our Company\") is an online service that is provided by means of the Internet and is available at the link"
 
 #: src/pages/terms-and-condition/index.tsx:63
 #~ msgid "(the \"Service\"). You consent to adhering to all the terms set forth in this Agreement when/if you are provided with an “I Agree” button and clicking on it."
@@ -124,7 +124,7 @@ msgstr "¡Inversión de $0, recompensas instantáneas!"
 
 #: src/pages/terms-and-condition/index.tsx:122
 #~ msgid "A Project"
-#~ msgstr "Un proyecto"
+#~ msgstr "A Project"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:167
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:157
@@ -144,11 +144,11 @@ msgstr "AQ"
 
 #: src/pages/privacy-policy/index.tsx:445
 #~ msgid "ATTENTION! Before providing you with access to your information or fulfilling a request to delete your data, we reserve the right to verify your identity in order to comply with privacy regulations. If you are unable to confirm your identity, we have the right to refuse your request."
-#~ msgstr "¡ATENCIÓN! Antes de brindarle acceso a su información o cumplir con una solicitud para eliminar sus datos, nos reservamos el derecho de verificar su identidad para cumplir con las normas de privacidad. Si no puede confirmar su identidad, tenemos derecho a rechazar su solicitud."
+#~ msgstr "ATTENTION! Before providing you with access to your information or fulfilling a request to delete your data, we reserve the right to verify your identity in order to comply with privacy regulations. If you are unable to confirm your identity, we have the right to refuse your request."
 
 #: src/pages/terms-and-condition/index.tsx:204
 #~ msgid "About the Service"
-#~ msgstr "Sobre el Servicio"
+#~ msgstr "About the Service"
 
 #: src/pages/about-us/index.tsx:19
 #~ msgid "About us"
@@ -186,7 +186,7 @@ msgstr "Añade tu código de referencia y aumenta tus ingresos"
 
 #: src/pages/privacy-policy/index.tsx:141
 #~ msgid "Advertising."
-#~ msgstr "Publicidad."
+#~ msgstr "Advertising."
 
 #: src/components/events/agenda/index.tsx:27
 msgid "Agenda"
@@ -202,11 +202,11 @@ msgstr "Aceptar"
 
 #: src/pages/cookies-policy/index.tsx:535
 #~ msgid "All data will be processed using electronic tools, fully automated and without human intervention. Company employees will never have access to your personal data obtained with the help of cookies, which means that they will never be able to access and/or have direct personal identification information."
-#~ msgstr "Todos los datos serán tratados mediante herramientas electrónicas, totalmente automatizadas y sin intervención humana. Los empleados de la empresa nunca tendrán acceso a sus datos personales obtenidos con la ayuda de las cookies, lo que significa que nunca podrán acceder y/o tener información de identificación personal directa."
+#~ msgstr "All data will be processed using electronic tools, fully automated and without human intervention. Company employees will never have access to your personal data obtained with the help of cookies, which means that they will never be able to access and/or have direct personal identification information."
 
 #: src/pages/privacy-policy/index.tsx:225
 #~ msgid "All information received by us is collected for the purpose of protecting both you and us. For example, protection against fraudsters, unauthorized use of the site, etc."
-#~ msgstr "Toda la información que recibimos se recopila con el fin de protegerlo a usted y a nosotros. Por ejemplo, protección contra estafadores, uso no autorizado del sitio, etc."
+#~ msgstr "All information received by us is collected for the purpose of protecting both you and us. For example, protection against fraudsters, unauthorized use of the site, etc."
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:57
 msgid "All projects"
@@ -338,11 +338,11 @@ msgstr ""
 
 #: src/pages/cookies-policy/index.tsx:495
 #~ msgid "Analytical Cookies:"
-#~ msgstr "Cookies Analíticas:"
+#~ msgstr "Analytical Cookies:"
 
 #: src/pages/privacy-policy/index.tsx:238
 #~ msgid "Analytics."
-#~ msgstr "Analítica."
+#~ msgstr "Analytics."
 
 #: src/components/tasks/suggestion-multiple-task/index.tsx:622
 #: src/components/tasks/suggestion-multiple-task/index.tsx:641
@@ -360,11 +360,11 @@ msgstr "Respuesta:"
 
 #: src/pages/terms-and-condition/index.tsx:264
 #~ msgid "Anyone can become our User, however, you cannot use the Service if:"
-#~ msgstr "Cualquiera puede convertirse en nuestro Usuario, sin embargo, no puede usar el Servicio si:"
+#~ msgstr "Anyone can become our User, however, you cannot use the Service if:"
 
 #: src/pages/terms-and-condition/index.tsx:622
 #~ msgid "Applicable law and dispute resolution"
-#~ msgstr "Ley aplicable y resolución de disputas"
+#~ msgstr "Applicable law and dispute resolution"
 
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:63
 msgid "Are you sure you want to delete your account? All your data and achievements will be lost!"
@@ -401,7 +401,7 @@ msgstr "Mejores referencias"
 
 #: src/pages/terms-and-condition/index.tsx:500
 #~ msgid "Blocking and deletion of the account"
-#~ msgstr "Bloqueo y eliminación de la cuenta"
+#~ msgstr "Blocking and deletion of the account"
 
 #: src/pages/project/components/footer/index.tsx:54
 #: src/pages/project/components/header/index.tsx:96
@@ -422,11 +422,11 @@ msgstr "Al iniciar sesión, usted acepta el"
 
 #: src/pages/terms-and-condition/index.tsx:169
 #~ msgid "By registering on the Service and using it, you automatically agree to the terms of the Agreement."
-#~ msgstr "Al registrarse en el Servicio y usarlo, automáticamente acepta los términos del Acuerdo."
+#~ msgstr "By registering on the Service and using it, you automatically agree to the terms of the Agreement."
 
 #: src/pages/terms-and-condition/index.tsx:334
 #~ msgid "By registering on the Service, you become the owner of your account. Please do not share access to your account, as our Company is not responsible for the loss of access to your account. Keep your password confidential."
-#~ msgstr "Al registrarse en el Servicio, se convierte en el propietario de su cuenta. No comparta el acceso a su cuenta, ya que nuestra Compañía no es responsable de la pérdida de acceso a su cuenta. Mantenga su contraseña confidencial."
+#~ msgstr "By registering on the Service, you become the owner of your account. Please do not share access to your account, as our Company is not responsible for the loss of access to your account. Keep your password confidential."
 
 #: src/pages/whitelisting/index.tsx:470
 msgid "By submitting this form, you agree to the"
@@ -434,11 +434,11 @@ msgstr "Al enviar este formulario, usted acepta los"
 
 #: src/pages/privacy-policy/index.tsx:510
 #~ msgid "By using our site, you automatically agree to the collection and processing of your personal data, within the limits of this policy and the current legislation."
-#~ msgstr "Al utilizar nuestro sitio, acepta automáticamente la recopilación y el procesamiento de sus datos personales, dentro de los límites de esta política y la legislación vigente."
+#~ msgstr "By using our site, you automatically agree to the collection and processing of your personal data, within the limits of this policy and the current legislation."
 
 #: src/pages/privacy-policy/index.tsx:498
 #~ msgid "By using our site, you automatically agree to the terms of this Policy. This Policy may be updated and changed, we will notify you in advance of any changes to this Policy."
-#~ msgstr "Al utilizar nuestro sitio, usted acepta automáticamente los términos de esta Política. Esta Política puede actualizarse y cambiarse, le notificaremos con anticipación sobre cualquier cambio en esta Política."
+#~ msgstr "By using our site, you automatically agree to the terms of this Policy. This Policy may be updated and changed, we will notify you in advance of any changes to this Policy."
 
 #: src/components/cookie-popup/index.tsx:33
 msgid "By using this website you agree with our"
@@ -453,7 +453,7 @@ msgstr "Al usar este sitio web, usted acepta nuestros"
 #~ msgstr "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
-msgid "Campaing"
+msgid "Campaign"
 msgstr "Campaña"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
@@ -500,7 +500,7 @@ msgstr "Sube en el marcador de misiones ganando puntos, completa tareas para obt
 
 #: src/pages/privacy-policy/index.tsx:253
 #~ msgid "Communication."
-#~ msgstr "Comunicación."
+#~ msgstr "Communication."
 
 #: src/components/video-quest/index.tsx:142
 #: src/features/onbording/index.tsx:167
@@ -551,7 +551,7 @@ msgstr "Conectar billetera"
 
 #: src/pages/cookies-policy/index.tsx:391
 #~ msgid "Consent to the use of Cookies"
-#~ msgstr "Consentimiento para el uso de Cookies"
+#~ msgstr "Consent to the use of Cookies"
 
 #: src/pages/privacy-policy/index.tsx:753
 #~ msgid "Contact Details"
@@ -568,7 +568,7 @@ msgstr "Continuar"
 
 #: src/pages/cookies-policy/index.tsx:594
 #~ msgid "Cookie management depends on the type of browser you use. So that you do not have to search for information, we have found for you the instructions of the most popular browsers on how to manage cookie files:"
-#~ msgstr "La gestión de cookies depende del tipo de navegador que utilice. Para que no tenga que buscar información, hemos encontrado para usted las instrucciones de los navegadores más populares sobre cómo administrar los archivos de cookies:"
+#~ msgstr "Cookie management depends on the type of browser you use. So that you do not have to search for information, we have found for you the instructions of the most popular browsers on how to manage cookie files:"
 
 #: src/components/footer/index.tsx:50
 msgid "Cookies Policy"
@@ -576,27 +576,27 @@ msgstr "Política de cookies"
 
 #: src/pages/cookies-policy/index.tsx:368
 #~ msgid "Cookies allow you to simplify the use of the site by recording data. Cookies store information about your preferences, for example, the language you use, geolocation, etc."
-#~ msgstr "Las cookies le permiten simplificar el uso del sitio mediante el registro de datos. Las cookies almacenan información sobre sus preferencias, por ejemplo, el idioma que utiliza, la geolocalización, etc."
+#~ msgstr "Cookies allow you to simplify the use of the site by recording data. Cookies store information about your preferences, for example, the language you use, geolocation, etc."
 
 #: src/pages/cookies-policy/index.tsx:355
 #~ msgid "Cookies are small text files which are stored and/or read by your web browser on the hard drive of the device you use (such as a desktop computer, laptop or smartphone) by the websites you visit."
-#~ msgstr "Las cookies son pequeños archivos de texto que su navegador web almacena y/o lee en el disco duro del dispositivo que utiliza (como una computadora de escritorio, una computadora portátil o un teléfono inteligente) en los sitios web que visita."
+#~ msgstr "Cookies are small text files which are stored and/or read by your web browser on the hard drive of the device you use (such as a desktop computer, laptop or smartphone) by the websites you visit."
 
 #: src/pages/cookies-policy/index.tsx:381
 #~ msgid "Cookies have different types with different expiration dates."
-#~ msgstr "Las cookies tienen diferentes tipos con diferentes fechas de caducidad."
+#~ msgstr "Cookies have different types with different expiration dates."
 
 #: src/pages/cookies-policy/index.tsx:326
 #~ msgid "Cookies policy"
-#~ msgstr "Política de cookies"
+#~ msgstr "Cookies policy"
 
 #: src/pages/cookies-policy/index.tsx:425
 #~ msgid "Cookies which are used"
-#~ msgstr "Cookies que se utilizan"
+#~ msgstr "Cookies which are used"
 
 #: src/pages/privacy-policy/index.tsx:156
 #~ msgid "Cookies."
-#~ msgstr "Galletas."
+#~ msgstr "Cookies."
 
 #: src/components/tasks/sign-up/components/popup/index.tsx:34
 #: src/features/onbording/index.tsx:194
@@ -625,7 +625,7 @@ msgstr "Crea uno"
 
 #: src/pages/terms-and-condition/index.tsx:227
 #~ msgid "DISCLAIMER, nothing in this Policy means that the Service acts as an investment intermediary, stockbroker or any financial analyst. The Company does not provide consulting services on investments or any other transactions."
-#~ msgstr "DESCARGO DE RESPONSABILIDAD, nada en esta Política significa que el Servicio actúa como un intermediario de inversiones, corredor de bolsa o cualquier analista financiero. La Compañía no brinda servicios de consultoría sobre inversiones o cualquier otra transacción."
+#~ msgstr "DISCLAIMER, nothing in this Policy means that the Service acts as an investment intermediary, stockbroker or any financial analyst. The Company does not provide consulting services on investments or any other transactions."
 
 #: src/components/time-status/index.tsx:123
 msgid "DONE"
@@ -637,7 +637,7 @@ msgstr "HECHO"
 
 #: src/pages/terms-and-condition/index.tsx:46
 #~ msgid "Definition of terms"
-#~ msgstr "Definición de términos"
+#~ msgstr "Definition of terms"
 
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:82
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:128
@@ -664,7 +664,7 @@ msgstr "Deshabilitar la autenticación de dos factores"
 
 #: src/pages/privacy-policy/index.tsx:321
 #~ msgid "Disclosure of information pursuant to law."
-#~ msgstr "Divulgación de información de conformidad con la ley."
+#~ msgstr "Disclosure of information pursuant to law."
 
 #: src/components/header/components/wallet/index.tsx:188
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:110
@@ -787,7 +787,7 @@ msgstr "Explora más misiones"
 
 #: src/pages/cookies-policy/index.tsx:608
 #~ msgid "Explorer:"
-#~ msgstr "Explorador:"
+#~ msgstr "Explorer:"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:117
 #~ msgid "FAQ"
@@ -795,7 +795,7 @@ msgstr "Explora más misiones"
 
 #: src/pages/terms-and-condition/index.tsx:448
 #~ msgid "FOR EXAMPLE,"
-#~ msgstr "POR EJEMPLO,"
+#~ msgstr "FOR EXAMPLE,"
 
 #: src/pages/home/components/hero-section/item/index.tsx:33
 msgid "Featured Project"
@@ -811,15 +811,15 @@ msgstr "filtros"
 
 #: src/pages/privacy-policy/index.tsx:490
 #~ msgid "Final provisions"
-#~ msgstr "Provisiones finales"
+#~ msgstr "Final provisions"
 
 #: src/pages/terms-and-condition/index.tsx:669
 #~ msgid "Final terms"
-#~ msgstr "términos finales"
+#~ msgstr "Final terms"
 
 #: src/pages/privacy-policy/index.tsx:209
 #~ msgid "First of all, all the information is necessary in order to manage the site efficiently and effectively. For example, we need to know how many users use a particular type of browser in order to configure the site to work faster on the corresponding browser."
-#~ msgstr "En primer lugar, toda la información es necesaria para administrar el sitio de manera eficiente y efectiva. Por ejemplo, necesitamos saber cuántos usuarios usan un tipo particular de navegador para configurar el sitio para que funcione más rápido en el navegador correspondiente."
+#~ msgstr "First of all, all the information is necessary in order to manage the site efficiently and effectively. For example, we need to know how many users use a particular type of browser in order to configure the site to work faster on the corresponding browser."
 
 #: src/pages/privacy-policy/index.tsx:293
 #~ msgid "For taking appropriate action if"
@@ -835,11 +835,11 @@ msgstr "Preguntas frecuentes"
 
 #: src/pages/privacy-policy/index.tsx:372
 #~ msgid "Fulfillment of legal obligations."
-#~ msgstr "Cumplimiento de obligaciones legales."
+#~ msgstr "Fulfillment of legal obligations."
 
 #: src/pages/terms-and-condition/index.tsx:135
 #~ msgid "General Terms"
-#~ msgstr "Términos generales"
+#~ msgstr "General Terms"
 
 #: src/components/events/access/index.tsx:19
 msgid "Get access to the $ALPHAG token sale!"
@@ -853,7 +853,7 @@ msgstr "Ponerse en contacto"
 
 #: src/pages/privacy-policy/index.tsx:430
 #~ msgid "Get information about yourself. You can request the information we have received about you. Deleting information about yourself. You have the right to contact us with a request to delete information about you. In this case, after consideration and satisfaction of your request, all information will be deleted within 30 working days."
-#~ msgstr "Obtén información sobre ti. Puede solicitar la información que hemos recibido sobre usted. Eliminación de información sobre usted. Tiene derecho a contactarnos con una solicitud para eliminar información sobre usted. En este caso, luego de considerar y satisfacer su solicitud, toda la información será eliminada dentro de los 30 días hábiles."
+#~ msgstr "Get information about yourself. You can request the information we have received about you. Deleting information about yourself. You have the right to contact us with a request to delete information about you. In this case, after consideration and satisfaction of your request, all information will be deleted within 30 working days."
 
 #: src/pages/referral/components/info/components/how-get-proffit/index.tsx:44
 msgid "Get up 25% of friends profits by building referral empire"
@@ -894,15 +894,15 @@ msgstr "Esconder"
 
 #: src/pages/privacy-policy/index.tsx:459
 #~ msgid "How do we protect your information?"
-#~ msgstr "¿Cómo protegemos tu información?"
+#~ msgstr "How do we protect your information?"
 
 #: src/pages/privacy-policy/index.tsx:298
 #~ msgid "How do we share your information?"
-#~ msgstr "¿Cómo compartimos su información?"
+#~ msgstr "How do we share your information?"
 
 #: src/pages/privacy-policy/index.tsx:186
 #~ msgid "How do we use the information received from you?"
-#~ msgstr "¿Cómo utilizamos la información que recibimos de usted?"
+#~ msgstr "How do we use the information received from you?"
 
 #: src/components/tasks/watch-video/components/popup/index.tsx:73
 msgid "How it works"
@@ -914,15 +914,15 @@ msgstr "¿Cómo funciona?"
 
 #: src/pages/privacy-policy/index.tsx:343
 #~ msgid "How long do we store information about you?"
-#~ msgstr "¿Cuánto tiempo almacenamos información sobre usted?"
+#~ msgstr "How long do we store information about you?"
 
 #: src/pages/privacy-policy/index.tsx:422
 #~ msgid "How to control your own data?"
-#~ msgstr "¿Cómo controlar tus propios datos?"
+#~ msgstr "How to control your own data?"
 
 #: src/pages/cookies-policy/index.tsx:573
 #~ msgid "How to refuse the use of Cookies"
-#~ msgstr "Cómo rechazar el uso de Cookies"
+#~ msgstr "How to refuse the use of Cookies"
 
 #: src/pages/whitelisting/components/social-task/index.tsx:71
 msgid "I did this"
@@ -946,31 +946,31 @@ msgstr "INVITAR A AMIGOS"
 
 #: src/pages/terms-and-condition/index.tsx:697
 #~ msgid "If any issues are not regulated by this Agreement, they may be described in other Company policies (privacy policy, cookie policy, etc.)."
-#~ msgstr "Si algún problema no está regulado por este Acuerdo, puede estar descrito en otras políticas de la Compañía (política de privacidad, política de cookies, etc.)."
+#~ msgstr "If any issues are not regulated by this Agreement, they may be described in other Company policies (privacy policy, cookie policy, etc.)."
 
 #: src/pages/terms-and-condition/index.tsx:657
 #~ msgid "If the dispute cannot be settled through negotiations, you have the right to apply to the judicial authorities of Lithuania to protect your rights."
-#~ msgstr "Si la disputa no se puede resolver a través de negociaciones, tiene derecho a solicitar a las autoridades judiciales de Lituania que protejan sus derechos."
+#~ msgstr "If the dispute cannot be settled through negotiations, you have the right to apply to the judicial authorities of Lithuania to protect your rights."
 
 #: src/pages/privacy-policy/index.tsx:360
 #~ msgid "If this information is necessary to improve the website."
-#~ msgstr "Si esta información es necesaria para mejorar el sitio web."
+#~ msgstr "If this information is necessary to improve the website."
 
 #: src/pages/terms-and-condition/index.tsx:381
 #~ msgid "If you are a project hosted on our platform, you grant the right to publish information about you, including trademarks, trade name, etc."
-#~ msgstr "Si eres un proyecto alojado en nuestra plataforma, otorgas el derecho de publicar información sobre ti, incluyendo marcas, nombre comercial, etc."
+#~ msgstr "If you are a project hosted on our platform, you grant the right to publish information about you, including trademarks, trade name, etc."
 
 #: src/pages/terms-and-condition/index.tsx:300
 #~ msgid "If you are not subject to the above restrictions, you may use our Service."
-#~ msgstr "Si no está sujeto a las restricciones anteriores, puede utilizar nuestro Servicio."
+#~ msgstr "If you are not subject to the above restrictions, you may use our Service."
 
 #: src/pages/terms-and-condition/index.tsx:181
 #~ msgid "If you do not agree in whole or in part with the terms of this or other Company's Agreements, please do not use the Service."
-#~ msgstr "Si no está de acuerdo total o parcialmente con los términos de este u otros Acuerdos de la Compañía, no use el Servicio."
+#~ msgstr "If you do not agree in whole or in part with the terms of this or other Company's Agreements, please do not use the Service."
 
 #: src/pages/cookies-policy/index.tsx:414
 #~ msgid "If you do not want us to use Cookies, you can turn them off in the browser you use."
-#~ msgstr "Si no desea que utilicemos cookies, puede desactivarlas en el navegador que utiliza."
+#~ msgstr "If you do not want us to use Cookies, you can turn them off in the browser you use."
 
 #: src/components/auth/components/referral-code-step/index.tsx:297
 msgid "If you have a code, you can add it here or later in the settings"
@@ -982,7 +982,7 @@ msgstr "Si tiene un código, puede agregarlo aquí o más tarde en la configurac
 
 #: src/pages/terms-and-condition/index.tsx:431
 #~ msgid "If you have any questions or suggestions, you can contact technical support to receive an answer to your question or suggestion."
-#~ msgstr "Si tiene alguna pregunta o sugerencia, puede comunicarse con el soporte técnico para recibir una respuesta a su pregunta o sugerencia."
+#~ msgstr "If you have any questions or suggestions, you can contact technical support to receive an answer to your question or suggestion."
 
 #: src/pages/referral/components/blocks/components/login-info/index.tsx:29
 msgid "If you invite 20 friends, YOUR REFERRAL INCOME WILL 120AQ ($120)"
@@ -990,11 +990,11 @@ msgstr "Si invitas a 20 amigos, TUS INGRESOS POR REFERENCIA SERÁN 120AQ ($120)"
 
 #: src/pages/privacy-policy/index.tsx:174
 #~ msgid "If you use other apps, websites, etc., they may also share information with us. This type of information applies to areas such as advertising, development, etc."
-#~ msgstr "Si usa otras aplicaciones, sitios web, etc., también pueden compartir información con nosotros. Este tipo de información aplica a áreas como publicidad, desarrollo, etc."
+#~ msgstr "If you use other apps, websites, etc., they may also share information with us. This type of information applies to areas such as advertising, development, etc."
 
 #: src/pages/cookies-policy/index.tsx:550
 #~ msgid "If you want to know more, we have specially developed a table for you with detailed information about cookies that our site uses or can use."
-#~ msgstr "Si desea saber más, hemos desarrollado una tabla especialmente para usted con información detallada sobre las cookies que nuestro sitio usa o puede usar."
+#~ msgstr "If you want to know more, we have specially developed a table for you with detailed information about cookies that our site uses or can use."
 
 #: src/pages/account/components/bunner/index.tsx:37
 msgid "If you want to transfer your current AlphaQuest progress, please connect the same wallet used for AlphaQuest. Otherwise the progress will be lost."
@@ -1006,15 +1006,15 @@ msgstr "Si desea transferir su progreso actual de AlphaQuest, conecte la misma b
 
 #: src/pages/privacy-policy/index.tsx:306
 #~ msgid "In no case do we distribute your information for the purpose of dishonest or fraudulent activities. We may share information about you with our partners for the purposes specified in section 2 herein. We may share the information we receive with our partners and contractors, etc., such as advertising agencies, developers, analysts, cybersecurity specialists, etc."
-#~ msgstr "En ningún caso distribuimos su información con el propósito de actividades deshonestas o fraudulentas. Podemos compartir información sobre usted con nuestros socios para los fines especificados en la sección 2 del presente. Podemos compartir la información que recibimos con nuestros socios y contratistas, etc., como agencias de publicidad, desarrolladores, analistas, especialistas en ciberseguridad, etc."
+#~ msgstr "In no case do we distribute your information for the purpose of dishonest or fraudulent activities. We may share information about you with our partners for the purposes specified in section 2 herein. We may share the information we receive with our partners and contractors, etc., such as advertising agencies, developers, analysts, cybersecurity specialists, etc."
 
 #: src/pages/terms-and-condition/index.tsx:631
 #~ msgid "In our relations with you, we apply the current legislation of Lithuania."
-#~ msgstr "En nuestras relaciones con usted, aplicamos la legislación vigente de Lituania."
+#~ msgstr "In our relations with you, we apply the current legislation of Lithuania."
 
 #: src/pages/cookies-policy/index.tsx:334
 #~ msgid "In this Cookies Policy (hereinafter referred to as the Policy), we will try to tell you in as much detail and information as possible what we use and why."
-#~ msgstr "En esta Política de Cookies (en adelante, la Política), intentaremos explicarte con el mayor detalle e información posible qué utilizamos y para qué."
+#~ msgstr "In this Cookies Policy (hereinafter referred to as the Policy), we will try to tell you in as much detail and information as possible what we use and why."
 
 #: src/pages/privacy-policy/index.tsx:111
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
@@ -1022,23 +1022,23 @@ msgstr "Si desea transferir su progreso actual de AlphaQuest, conecte la misma b
 
 #: src/pages/privacy-policy/index.tsx:95
 #~ msgid "Information about devices (gadgets)."
-#~ msgstr "Información sobre dispositivos (gadgets)."
+#~ msgstr "Information about devices (gadgets)."
 
 #: src/pages/privacy-policy/index.tsx:124
 #~ msgid "Information about events."
-#~ msgstr "Información sobre eventos."
+#~ msgstr "Information about events."
 
 #: src/pages/privacy-policy/index.tsx:82
 #~ msgid "Information about the use of the site."
-#~ msgstr "Información sobre el uso del sitio."
+#~ msgstr "Information about the use of the site."
 
 #: src/pages/privacy-policy/index.tsx:366
 #~ msgid "Information is necessary to perform a certain function."
-#~ msgstr "La información es necesaria para realizar una determinada función."
+#~ msgstr "Information is necessary to perform a certain function."
 
 #: src/pages/privacy-policy/index.tsx:409
 #~ msgid "Information is stored and processed in places where the company's infrastructure, both physical and virtual, exists, including but not limited to the services of third parties for the provision of virtual storage for rent."
-#~ msgstr "La información se almacena y procesa en lugares donde existe la infraestructura de la empresa, tanto física como virtual, incluyendo, entre otros, los servicios de terceros para la provisión de almacenamiento virtual en alquiler."
+#~ msgstr "Information is stored and processed in places where the company's infrastructure, both physical and virtual, exists, including but not limited to the services of third parties for the provision of virtual storage for rent."
 
 #: src/pages/privacy-policy/index.tsx:625
 #~ msgid "Information posted on bulletin boards or communicated within a social media environment (for example, Facebook, Twitter, Chat Rooms) becomes public information."
@@ -1046,7 +1046,7 @@ msgstr "Si desea transferir su progreso actual de AlphaQuest, conecte la misma b
 
 #: src/pages/privacy-policy/index.tsx:172
 #~ msgid "Information received from third parties."
-#~ msgstr "Información recibida de terceros."
+#~ msgstr "Information received from third parties."
 
 #: src/components/wallets-popup/index.tsx:93
 msgid "Install Metamask"
@@ -1054,7 +1054,7 @@ msgstr "Instalar Metamask"
 
 #: src/pages/terms-and-condition/index.tsx:359
 #~ msgid "Intellectual property rights"
-#~ msgstr "Derechos de propiedad intelectual"
+#~ msgstr "Intellectual property rights"
 
 #: src/components/invite-referrals-popup/index.tsx:129
 #~ msgid "Invite Code"
@@ -1074,15 +1074,15 @@ msgstr "Invitar referencias"
 
 #: src/pages/privacy-policy/index.tsx:84
 #~ msgid "It contains data about how you use and interact with the site."
-#~ msgstr "Contiene datos sobre cómo usa e interactúa con el sitio."
+#~ msgstr "It contains data about how you use and interact with the site."
 
 #: src/pages/privacy-policy/index.tsx:97
 #~ msgid "It contains data about your connection to the site (for example, IP address, browser type, etc.), about your gadget and its settings (for example, carrier, language, battery level, ability to receive advertising, operating system, etc.)."
-#~ msgstr "Contiene datos sobre su conexión al sitio (por ejemplo, dirección IP, tipo de navegador, etc.), sobre su dispositivo y su configuración (por ejemplo, operador, idioma, nivel de batería, capacidad para recibir publicidad, sistema operativo, etc.) )."
+#~ msgstr "It contains data about your connection to the site (for example, IP address, browser type, etc.), about your gadget and its settings (for example, carrier, language, battery level, ability to receive advertising, operating system, etc.)."
 
 #: src/pages/privacy-policy/index.tsx:388
 #~ msgid "It is essential to note that the third parties may store information about you obtained from public access posted on our website. Our Company is not responsible for their storage period. We are solely responsible for our own actions."
-#~ msgstr "Es esencial tener en cuenta que los terceros pueden almacenar información sobre usted obtenida del acceso público publicado en nuestro sitio web. Nuestra Empresa no es responsable de su período de almacenamiento. Somos los únicos responsables de nuestras propias acciones."
+#~ msgstr "It is essential to note that the third parties may store information about you obtained from public access posted on our website. Our Company is not responsible for their storage period. We are solely responsible for our own actions."
 
 #: src/pages/terms-and-condition/index.tsx:363
 #~ msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
@@ -1098,7 +1098,7 @@ msgstr ""
 
 #: src/pages/sign-up/index.tsx:82
 #~ msgid "Join AlphaQuest"
-#~ msgstr "Únete a AlphaQuest"
+#~ msgstr "Join AlphaQuest"
 
 #: src/pages/loyalty/components/active-projects/index.tsx:69
 #~ msgid "Join new AlphaLoyalty projects"
@@ -1153,7 +1153,7 @@ msgstr "Gustos:"
 
 #: src/pages/terms-and-condition/index.tsx:549
 #~ msgid "Limitation of liability"
-#~ msgstr "Limitación de responsabilidad"
+#~ msgstr "Limitation of liability"
 
 #: src/pages/privacy-policy/index.tsx:188
 #~ msgid "Location data"
@@ -1161,7 +1161,7 @@ msgstr "Gustos:"
 
 #: src/pages/privacy-policy/index.tsx:111
 #~ msgid "Location."
-#~ msgstr "Ubicación."
+#~ msgstr "Location."
 
 #: src/components/account-sidebar/index.tsx:156
 #: src/pages/account/components/account-bar/index.tsx:144
@@ -1199,11 +1199,11 @@ msgstr "Hacer forma cripto alfa"
 
 #: src/pages/cookies-policy/index.tsx:523
 #~ msgid "Marketing Cookies are used to show you information that will be really useful and interesting for you."
-#~ msgstr "Las Cookies de Marketing se utilizan para mostrarte información que será realmente útil e interesante para ti."
+#~ msgstr "Marketing Cookies are used to show you information that will be really useful and interesting for you."
 
 #: src/pages/cookies-policy/index.tsx:515
 #~ msgid "Marketing Cookies:"
-#~ msgstr "Cookies de marketing:"
+#~ msgstr "Marketing Cookies:"
 
 #: src/pages/referral/components/blocks/components/current-referral-rank/components/profit/index.tsx:49
 msgid "Max. referral profit"
@@ -1219,7 +1219,7 @@ msgstr "Asignación mínima/máxima:"
 
 #: src/pages/privacy-policy/index.tsx:46
 #~ msgid "Modern business processes can hardly be imagined without gathering consumer (user) information and our site is no exception. We have written this Privacy Policy (hereinafter referred to as “Policy”) to make information collection correct and understandable, which answers such questions as “what information do we collect”, “how do we use information” and “how long do we store information”."
-#~ msgstr "Los procesos comerciales modernos difícilmente se pueden imaginar sin recopilar información del consumidor (usuario) y nuestro sitio no es una excepción. Hemos redactado esta Política de privacidad (en adelante, la &quot;Política&quot;) para que la recopilación de información sea correcta y comprensible, lo que responde a preguntas como &quot;¿qué información recopilamos?&quot;, &quot;¿cómo usamos la información&quot; y &quot;¿cuánto tiempo almacenamos información&quot;."
+#~ msgstr "Modern business processes can hardly be imagined without gathering consumer (user) information and our site is no exception. We have written this Privacy Policy (hereinafter referred to as “Policy”) to make information collection correct and understandable, which answers such questions as “what information do we collect”, “how do we use information” and “how long do we store information”."
 
 #: src/pages/referral/components/blocks/components/monthly-referral-volume/index.tsx:88
 msgid "Monthly Referral Volume"
@@ -1316,11 +1316,11 @@ msgstr "sin tareas"
 
 #: src/pages/cookies-policy/index.tsx:680
 #~ msgid "Opera:"
-#~ msgstr "Ópera:"
+#~ msgstr "Opera:"
 
 #: src/pages/privacy-policy/index.tsx:207
 #~ msgid "Operational management."
-#~ msgstr "Gestión operativa."
+#~ msgstr "Operational management."
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:48
 #~ msgid "OrbiterOne & AMLSafe spec"
@@ -1328,7 +1328,7 @@ msgstr "sin tareas"
 
 #: src/pages/privacy-policy/index.tsx:283
 #~ msgid "Other purposes."
-#~ msgstr "Otros fines."
+#~ msgstr "Other purposes."
 
 #: src/pages/dashboard/components/allocations/index.tsx:138
 msgid "Ouch! Something went wrong"
@@ -1336,23 +1336,23 @@ msgstr "¡Ay! Algo salió mal"
 
 #: src/pages/terms-and-condition/index.tsx:575
 #~ msgid "Our Company does not provide any guarantees to the Users."
-#~ msgstr "Nuestra Empresa no ofrece ninguna garantía a los Usuarios."
+#~ msgstr "Our Company does not provide any guarantees to the Users."
 
 #: src/pages/terms-and-condition/index.tsx:678
 #~ msgid "Our Company is constantly developing, and adding new functionality or opportunities for Users, which means that the Company's policies may also change. All changes in the Company's policies will be notified to you in advance so that you can familiarize yourself with them, or simply ignore them, as most people do. Please note that ignorance of the law does not exempt you from liability, and therefore ignorance of the Company's policies, including the rules of this Agreement, does not exempt you from the need to comply with the rules of our Service."
-#~ msgstr "Nuestra Compañía está en constante desarrollo y agregando nuevas funcionalidades u oportunidades para los Usuarios, lo que significa que las políticas de la Compañía también pueden cambiar. Todos los cambios en las políticas de la Compañía le serán notificados con anticipación para que pueda familiarizarse con ellos o simplemente ignorarlos, como hace la mayoría de la gente. Tenga en cuenta que el desconocimiento de la ley no lo exime de responsabilidad y, por lo tanto, el desconocimiento de las políticas de la Compañía, incluidas las reglas de este Acuerdo, no lo exime de la necesidad de cumplir con las reglas de nuestro Servicio."
+#~ msgstr "Our Company is constantly developing, and adding new functionality or opportunities for Users, which means that the Company's policies may also change. All changes in the Company's policies will be notified to you in advance so that you can familiarize yourself with them, or simply ignore them, as most people do. Please note that ignorance of the law does not exempt you from liability, and therefore ignorance of the Company's policies, including the rules of this Agreement, does not exempt you from the need to comply with the rules of our Service."
 
 #: src/pages/terms-and-condition/index.tsx:586
 #~ msgid "Our Company is not responsible for the actions of third parties, including Users and Visitors of the Service."
-#~ msgstr "Nuestra Empresa no es responsable de las acciones de terceros, incluidos los Usuarios y Visitantes del Servicio."
+#~ msgstr "Our Company is not responsible for the actions of third parties, including Users and Visitors of the Service."
 
 #: src/pages/terms-and-condition/index.tsx:368
 #~ msgid "Our Company reserves all intellectual property rights to the Service, including, but not limited to, trademarks, software rights, etc."
-#~ msgstr "Nuestra Compañía se reserva todos los derechos de propiedad intelectual del Servicio, incluidos, entre otros, marcas comerciales, derechos de software, etc."
+#~ msgstr "Our Company reserves all intellectual property rights to the Service, including, but not limited to, trademarks, software rights, etc."
 
 #: src/pages/terms-and-condition/index.tsx:598
 #~ msgid "Our Company's liability is limited to the maximum extent permitted by applicable law."
-#~ msgstr "La responsabilidad de nuestra Compañía está limitada al grado máximo permitido por la ley aplicable."
+#~ msgstr "Our Company's liability is limited to the maximum extent permitted by applicable law."
 
 #: src/pages/home/components/partners/index.tsx:28
 msgid "Our Partners"
@@ -1360,19 +1360,19 @@ msgstr "Nuestros compañeros"
 
 #: src/pages/terms-and-condition/index.tsx:312
 #~ msgid "Our company is not responsible for your actions, therefore, if you have deceived our Service by impersonating another person, we are not responsible for your actions and reserve the right to restrict your access to the Service without any legal consequences for us."
-#~ msgstr "Nuestra empresa no es responsable de sus acciones, por lo tanto, si ha engañado a nuestro Servicio haciéndose pasar por otra persona, no somos responsables de sus acciones y nos reservamos el derecho de restringir su acceso al Servicio sin ninguna consecuencia legal para nosotros."
+#~ msgstr "Our company is not responsible for your actions, therefore, if you have deceived our Service by impersonating another person, we are not responsible for your actions and reserve the right to restrict your access to the Service without any legal consequences for us."
 
 #: src/pages/terms-and-condition/index.tsx:558
 #~ msgid "Our company operates exclusively within the legal framework and strives to ensure that our Service meets all the requirements and standards for similar products. At the same time, we cannot guarantee that the Service will always be safe and operate continuously and without any errors, including technical errors, interruptions, defects, etc. In view of this, the Service is provided as it is provided \"As It Is\"."
-#~ msgstr "Nuestra empresa opera exclusivamente dentro del marco legal y se esfuerza por garantizar que nuestro Servicio cumpla con todos los requisitos y estándares para productos similares. Al mismo tiempo, no podemos garantizar que el Servicio sea siempre seguro y funcione de forma continua y sin errores, incluidos errores técnicos, interrupciones, defectos, etc. En vista de esto, el Servicio se proporciona tal como se proporciona &quot;tal cual es&quot;. &quot;."
+#~ msgstr "Our company operates exclusively within the legal framework and strives to ensure that our Service meets all the requirements and standards for similar products. At the same time, we cannot guarantee that the Service will always be safe and operate continuously and without any errors, including technical errors, interruptions, defects, etc. In view of this, the Service is provided as it is provided \"As It Is\"."
 
 #: src/pages/privacy-policy/index.tsx:69
 #~ msgid "Our site collects different types of information. Its type depends on the scope of your interaction with our site. We shall discuss the types of information and their brief description below."
-#~ msgstr "Nuestro sitio recopila diferentes tipos de información. Su tipo depende del alcance de su interacción con nuestro sitio. Discutiremos los tipos de información y su breve descripción a continuación."
+#~ msgstr "Our site collects different types of information. Its type depends on the scope of your interaction with our site. We shall discuss the types of information and their brief description below."
 
 #: src/pages/terms-and-condition/index.tsx:475
 #~ msgid "Our specialists will endeavour to provide a response as quickly and informatively as possible."
-#~ msgstr "Nuestros especialistas se esforzarán por proporcionar una respuesta lo más rápida e informativa posible."
+#~ msgstr "Our specialists will endeavour to provide a response as quickly and informatively as possible."
 
 #: src/pages/terms-and-condition/index.tsx:343
 #~ msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
@@ -1396,7 +1396,7 @@ msgstr "Pase la autenticación de dos factores para eliminar su cuenta"
 
 #: src/pages/terms-and-condition/index.tsx:241
 #~ msgid "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
-#~ msgstr "Colocar información sobre proyectos no te garantiza la seguridad de tu inversión. Cualquier proyecto es únicamente responsable ante sus propios inversores. La Compañía no es responsable por acciones ilegales de los proyectos o cualquier otra acción que haya causado la pérdida de inversiones, etc."
+#~ msgstr "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
 
 #: src/components/tasks/watch-video/index.tsx:384
 msgid "Play"
@@ -1412,11 +1412,11 @@ msgstr "Complete las tareas sociales a continuación. Proporcionan mayores posib
 
 #: src/pages/terms-and-condition/index.tsx:487
 #~ msgid "Please do not send messages to technical support for no reason or with spam information. If your account is found to be spam or unreasonable messages to the technical support, the Company reserves the right to block your account."
-#~ msgstr "No envíe mensajes al soporte técnico sin motivo o con información no deseada. Si se descubre que su cuenta es spam o mensajes irrazonables al soporte técnico, la Compañía se reserva el derecho de bloquear su cuenta."
+#~ msgstr "Please do not send messages to technical support for no reason or with spam information. If your account is found to be spam or unreasonable messages to the technical support, the Company reserves the right to block your account."
 
 #: src/pages/terms-and-condition/index.tsx:410
 #~ msgid "Please do not use our logo, trade name, etc., to harm us. We allow you to use our brand to promote it, but we reserve the right to prohibit you from doing so at any time if we deem it necessary."
-#~ msgstr "No utilice nuestro logotipo, nombre comercial, etc. para dañarnos. Le permitimos utilizar nuestra marca para promocionarla, pero nos reservamos el derecho de prohibirle hacerlo en cualquier momento si lo consideramos necesario."
+#~ msgstr "Please do not use our logo, trade name, etc., to harm us. We allow you to use our brand to promote it, but we reserve the right to prohibit you from doing so at any time if we deem it necessary."
 
 #: src/components/auth/components/limit-message/index.tsx:16
 #: src/pages/account/components/settings/components/limit-message/index.tsx:16
@@ -1425,7 +1425,7 @@ msgstr "Por favor ingrese su código de autenticación"
 
 #: src/pages/terms-and-condition/index.tsx:443
 #~ msgid "Please note that if you send a message to Technical Support with the intention of damaging the Service, your account will be blocked."
-#~ msgstr "Tenga en cuenta que si envía un mensaje al Soporte técnico con la intención de dañar el Servicio, su cuenta será bloqueada."
+#~ msgstr "Please note that if you send a message to Technical Support with the intention of damaging the Service, your account will be blocked."
 
 #: src/components/auth/components/limit-message/index.tsx:28
 #: src/pages/account/components/settings/components/limit-message/index.tsx:28
@@ -1439,7 +1439,7 @@ msgstr "Vuelva a intentarlo en 24 horas"
 
 #: src/pages/cookies-policy/index.tsx:445
 #~ msgid "Primary technical Cookies:"
-#~ msgstr "Cookies técnicas primarias:"
+#~ msgstr "Primary technical Cookies:"
 
 #: src/pages/terms-and-condition/index.tsx:336
 #~ msgid "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
@@ -1477,7 +1477,7 @@ msgstr "Proyectos"
 
 #: src/pages/privacy-policy/index.tsx:223
 #~ msgid "Protection and security."
-#~ msgstr "Protección y seguridad."
+#~ msgstr "Protection and security."
 
 #: src/components/project-card/index.tsx:57
 msgid "Raise:"
@@ -1524,7 +1524,7 @@ msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:267
 #~ msgid "Research."
-#~ msgstr "Investigación."
+#~ msgstr "Research."
 
 #: src/components/auth/components/confirm-step/index.tsx:265
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:258
@@ -1658,7 +1658,7 @@ msgstr "Comparte el enlace de referencia. Invita a tus amigos a Registrarse"
 #: src/pages/cookies-policy/index.tsx:697
 #: src/pages/privacy-policy/index.tsx:522
 #~ msgid "Should you have any additional questions about this policy, feel free to contact us"
-#~ msgstr "Si tiene alguna pregunta adicional sobre esta política, no dude en contactarnos"
+#~ msgstr "Should you have any additional questions about this policy, feel free to contact us"
 
 #: src/pages/quest/index.tsx:336
 msgid "Show More"
@@ -1682,7 +1682,7 @@ msgstr "Regístrese o inicie sesión"
 
 #: src/pages/terms-and-condition/index.tsx:394
 #~ msgid "Since the Service is software (a set of codes and different numbers), and this software belongs to our Company, due to the fact that we are trying to develop our Service as much as possible, and this requires constant updates, you agree to update the software that you have downloaded to your gadget. This is necessary solely for the reliable and comfortable use of the Service."
-#~ msgstr "Dado que el Servicio es un software (un conjunto de códigos y números diferentes), y este software pertenece a nuestra Compañía, debido al hecho de que estamos tratando de desarrollar nuestro Servicio tanto como sea posible, y esto requiere actualizaciones constantes, usted acepta actualizar el software que ha descargado en su dispositivo. Esto es necesario únicamente para el uso confiable y cómodo del Servicio."
+#~ msgstr "Since the Service is software (a set of codes and different numbers), and this software belongs to our Company, due to the fact that we are trying to develop our Service as much as possible, and this requires constant updates, you agree to update the software that you have downloaded to your gadget. This is necessary solely for the reliable and comfortable use of the Service."
 
 #: src/pages/whitelisting/index.tsx:419
 msgid "Social media"
@@ -1722,11 +1722,11 @@ msgstr "Tareas en"
 
 #: src/pages/terms-and-condition/index.tsx:422
 #~ msgid "Technical support of the Service"
-#~ msgstr "Soporte técnico del Servicio"
+#~ msgstr "Technical support of the Service"
 
 #: src/pages/cookies-policy/index.tsx:453
 #~ msgid "Temporary or session Cookies: allow you to move from one page to another. Information about them is not stored on the user’s device and they disappear when the browser is closed. Persistent Cookies: are used exclusively to improve the speed of website browsing. They remember certain settings chosen by you (for example, language selection, city of residence, etc.). Such files are used to ensure convenient and efficient browsing, session stability, persistent login settings throughout the session and selected navigation country. They also remember the choices made by the user regarding the viewing of certain elements of the page."
-#~ msgstr "Cookies temporales o de sesión: permiten pasar de una página a otra. La información sobre las mismas no se almacena en el dispositivo del usuario y desaparecen al cerrar el navegador. Cookies persistentes: se utilizan exclusivamente para mejorar la velocidad de navegación del sitio web. Recuerdan ciertas configuraciones elegidas por usted (por ejemplo, selección de idioma, ciudad de residencia, etc.). Dichos archivos se utilizan para garantizar una navegación conveniente y eficiente, la estabilidad de la sesión, la configuración de inicio de sesión persistente durante toda la sesión y el país de navegación seleccionado. También recuerdan las elecciones realizadas por el usuario en cuanto a la visualización de determinados elementos de la página."
+#~ msgstr "Temporary or session Cookies: allow you to move from one page to another. Information about them is not stored on the user’s device and they disappear when the browser is closed. Persistent Cookies: are used exclusively to improve the speed of website browsing. They remember certain settings chosen by you (for example, language selection, city of residence, etc.). Such files are used to ensure convenient and efficient browsing, session stability, persistent login settings throughout the session and selected navigation country. They also remember the choices made by the user regarding the viewing of certain elements of the page."
 
 #: src/pages/terms-and-condition/index.tsx:38
 #~ msgid "Terms & Conditions"
@@ -1744,7 +1744,7 @@ msgstr "Términos de servicio"
 
 #: src/pages/terms-and-condition/index.tsx:38
 #~ msgid "Terms of use"
-#~ msgstr "Condiciones de uso"
+#~ msgstr "Terms of use"
 
 #: src/pages/terms-and-condition/index.tsx:621
 #~ msgid "The Agreement and any matters relating hereto shall be governed by, and construed in accordance with, the laws of the British Virgin Islands. You irrevocably agree that, subject as provided below, the courts of the British Virgin Islands shall have exclusive jurisdiction in relation to any claim, dispute or difference concerning the Agreement and any matter arising therefrom and irrevocably waive any right that it may have to object to an action being brought in those courts, or to claim that the action has been brought in an inconvenient forum, or that those courts do not have jurisdiction. Nothing in this clause shall limit the right of AlphaGuilty to take proceedings against you in any other court of competent jurisdiction, nor shall the taking of proceedings in any one or more jurisdictions preclude the taking of proceedings in any other jurisdictions, whether concurrently or not, to the extent permitted by the law of such other jurisdiction."
@@ -1752,23 +1752,23 @@ msgstr "Términos de servicio"
 
 #: src/pages/terms-and-condition/index.tsx:157
 #~ msgid "The Agreement is concluded by the User's joining to this User Agreement."
-#~ msgstr "El Acuerdo se concluye con la adhesión del Usuario a este Acuerdo de usuario."
+#~ msgstr "The Agreement is concluded by the User's joining to this User Agreement."
 
 #: src/pages/terms-and-condition/index.tsx:523
 #~ msgid "The Company makes its own decisions on blocking and deleting accounts."
-#~ msgstr "La Compañía toma sus propias decisiones sobre el bloqueo y la eliminación de cuentas."
+#~ msgstr "The Company makes its own decisions on blocking and deleting accounts."
 
 #: src/pages/terms-and-condition/index.tsx:610
 #~ msgid "The Company shall not be liable to the Users for any lost profits, income, indirect, actual, or punitive damages caused by or related to these Terms."
-#~ msgstr "La Compañía no será responsable ante los Usuarios por la pérdida de ganancias, ingresos, daños indirectos, reales o punitivos causados por estos Términos o relacionados con ellos."
+#~ msgstr "The Company shall not be liable to the Users for any lost profits, income, indirect, actual, or punitive damages caused by or related to these Terms."
 
 #: src/pages/terms-and-condition/index.tsx:71
 #~ msgid "The Service"
-#~ msgstr "El servicio"
+#~ msgstr "The Service"
 
 #: src/pages/terms-and-condition/index.tsx:213
 #~ msgid "The Service is a platform where you can find information about various projects, including startups searching for investment for the implementation of a project. You can also use our Service to invest in any project posted on our Service."
-#~ msgstr "El Servicio es una plataforma donde puede encontrar información sobre varios proyectos, incluidas las nuevas empresas que buscan inversión para la implementación de un proyecto. También puede utilizar nuestro Servicio para invertir en cualquier proyecto publicado en nuestro Servicio."
+#~ msgstr "The Service is a platform where you can find information about various projects, including startups searching for investment for the implementation of a project. You can also use our Service to invest in any project posted on our Service."
 
 #: src/pages/terms-and-condition/index.tsx:105
 #~ msgid "The Service is not for use by (i) minors and individuals under the age of 18 years, (ii) individuals who can be considered minors or under the age of majority adulthood in their specific jurisdiction(s) (iii) individuals accessing or using the Service from any jurisdiction in which it is illegal to do so. AlphaGuilty does not have the ability to verify the legality of the Service in every jurisdiction, therefore it is entirely up to the User to determine whether or not their use of the Service is lawful."
@@ -1776,11 +1776,11 @@ msgstr "Términos de servicio"
 
 #: src/pages/terms-and-condition/index.tsx:94
 #~ msgid "The User"
-#~ msgstr "El usuario"
+#~ msgstr "The User"
 
 #: src/pages/terms-and-condition/index.tsx:144
 #~ msgid "The User Agreement is an adhesion contract, the terms of which are established by the Service and set forth in this Agreement and/or other documents of the Company."
-#~ msgstr "El Acuerdo de Usuario es un contrato de adhesión, cuyos términos son establecidos por el Servicio y establecidos en este Acuerdo y/u otros documentos de la Compañía."
+#~ msgstr "The User Agreement is an adhesion contract, the terms of which are established by the Service and set forth in this Agreement and/or other documents of the Company."
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:114
 msgid "The best projects will be shown here"
@@ -1797,7 +1797,7 @@ msgstr "El código está activo durante"
 
 #: src/pages/privacy-policy/index.tsx:479
 #~ msgid "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
-#~ msgstr "La empresa se reserva el derecho de aplicar otras medidas de seguridad en materia de protección de datos personales de sus propios Usuarios."
+#~ msgstr "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
 
 #: src/components/subscription/index.tsx:154
 msgid "The email address you've entered is invalid."
@@ -1805,11 +1805,11 @@ msgstr "La dirección de correo electrónico que has introducido no es válida."
 
 #: src/pages/privacy-policy/index.tsx:285
 #~ msgid "The information may be used for other purposes that are not explicitly stated in this classification, but implied in this Policy. All information received by us will be used exclusively within the limits permitted by law."
-#~ msgstr "La información se puede utilizar para otros fines que no se establecen explícitamente en esta clasificación, pero están implícitos en esta Política. Toda la información recibida por nosotros será utilizada exclusivamente dentro de los límites permitidos por la ley."
+#~ msgstr "The information may be used for other purposes that are not explicitly stated in this classification, but implied in this Policy. All information received by us will be used exclusively within the limits permitted by law."
 
 #: src/pages/privacy-policy/index.tsx:269
 #~ msgid "The information obtained is used to research what is happening on the site. If analytics is exclusively data analysis, then research can be expressed in surveys, testing new functionality, fixing errors, etc."
-#~ msgstr "La información obtenida se utiliza para investigar lo que está sucediendo en el sitio. Si el análisis es exclusivamente análisis de datos, entonces la investigación se puede expresar en encuestas, probando nuevas funcionalidades, corrigiendo errores, etc."
+#~ msgstr "The information obtained is used to research what is happening on the site. If analytics is exclusively data analysis, then research can be expressed in surveys, testing new functionality, fixing errors, etc."
 
 #: src/pages/privacy-policy/index.tsx:163
 #~ msgid "The kinds of Personal Information that"
@@ -1817,15 +1817,15 @@ msgstr "La dirección de correo electrónico que has introducido no es válida."
 
 #: src/pages/terms-and-condition/index.tsx:535
 #~ msgid "The period of blocking is determined by the Company at its sole discretion, depending on the systematic nature of violations and may last from several hours to several days. For systematic violation or gross violation of the Service rules, the Company has the right to block the account for a long term or delete the account."
-#~ msgstr "El período de bloqueo lo determina la Compañía a su sola discreción, dependiendo de la naturaleza sistemática de las violaciones y puede durar desde varias horas hasta varios días. Por violación sistemática o violación grave de las reglas del Servicio, la Compañía tiene derecho a bloquear la cuenta por un período prolongado o eliminar la cuenta."
+#~ msgstr "The period of blocking is determined by the Company at its sole discretion, depending on the systematic nature of violations and may last from several hours to several days. For systematic violation or gross violation of the Service rules, the Company has the right to block the account for a long term or delete the account."
 
 #: src/pages/privacy-policy/index.tsx:255
 #~ msgid "The received information is necessary for us to communicate with you."
-#~ msgstr "La información recibida es necesaria para que podamos comunicarnos con usted."
+#~ msgstr "The received information is necessary for us to communicate with you."
 
 #: src/pages/privacy-policy/index.tsx:194
 #~ msgid "The received information is used for different purposes, the same information may be used for two or more purposes of its processing. Details about directions of information use:"
-#~ msgstr "La información recibida se utiliza para diferentes propósitos, la misma información puede ser utilizada para dos o más propósitos de su procesamiento. Detalles sobre las instrucciones de uso de la información:"
+#~ msgstr "The received information is used for different purposes, the same information may be used for two or more purposes of its processing. Details about directions of information use:"
 
 #: src/pages/terms-and-condition/index.tsx:147
 #~ msgid "The term \"AlphaGuilty\", its domain names and any other trade marks, or service marks used by AlphaGuilty as part of the Service (the \"Trade Marks\"), are solely owned by AlphaGuilty. In addition, all content on the website, including, but not limited to, the images, pictures, graphics, photographs, animations, videos, music, audio and text (the \"Site Content\") belongs to AlphaGuilty and is protected by copyright and/or other intellectual property or other rights. You hereby acknowledge that by using the Service, you obtain no rights in the Site Content and/or the Trade Marks, or any part thereof. Under no circumstances may you use the Site Content and/or the Trade Marks without AlphaGuilty's prior written consent. Additionally, you agree not to do anything that will harm or potentially harm the rights, including the intellectual property rights of AlphaGuilty."
@@ -1849,7 +1849,7 @@ msgstr "Estas cuentas se utilizan para tareas de AlphaQuest y otras actividades.
 
 #: src/pages/cookies-policy/index.tsx:472
 #~ msgid "Third-party Cookies:"
-#~ msgstr "Cookies de terceros:"
+#~ msgstr "Third-party Cookies:"
 
 #: src/components/restriction-for-creation-popup/index.tsx:82
 msgid "This"
@@ -1857,7 +1857,7 @@ msgstr "Este"
 
 #: src/pages/terms-and-condition/index.tsx:193
 #~ msgid "This Agreement applies to all Users and Visitors of the Service during the period of use/visit of our Service."
-#~ msgstr "Este Acuerdo se aplica a todos los Usuarios y Visitantes del Servicio durante el período de uso/visita de nuestro Servicio."
+#~ msgstr "This Agreement applies to all Users and Visitors of the Service during the period of use/visit of our Service."
 
 #: src/pages/terms-and-condition/index.tsx:730
 #~ msgid "This Agreement constitutes the entire understanding and agreement between you and AlphaGuilty regarding the Service and supersedes any prior agreement, understanding, or arrangement between you and AlphaGuilty."
@@ -1877,7 +1877,7 @@ msgstr "Esta cuenta se usa para iniciar sesión, puede diferir de las cuentas de
 
 #: src/pages/terms-and-condition/index.tsx:710
 #~ msgid "This agreement is valid as of the date of your familiarization with it and is valid for the duration of the Service."
-#~ msgstr "Este acuerdo es válido a partir de la fecha de su familiarización con él y es válido durante la duración del Servicio."
+#~ msgstr "This agreement is valid as of the date of your familiarization with it and is valid for the duration of the Service."
 
 #: src/pages/terms-and-condition/index.tsx:46
 #~ msgid "This end user agreement (the \"Agreement\") should be read by you (the \"User\" or \"you\") in its entirety prior to your use of AlphaGuilty's service or products. Be aware that this Agreement constitutes a legally binding agreement between you and AlphaGuilty (referred to herein as \"AlphaGuilty\", \"us\" or \"we\") which owns and operates the website on the Internet and the Service at"
@@ -1885,7 +1885,7 @@ msgstr "Esta cuenta se usa para iniciar sesión, puede diferir de las cuentas de
 
 #: src/pages/privacy-policy/index.tsx:113
 #~ msgid "This type of information contains data about your location."
-#~ msgstr "Este tipo de información contiene datos sobre su ubicación."
+#~ msgstr "This type of information contains data about your location."
 
 #: src/components/restriction-for-wallet-popup/index.tsx:107
 msgid "This wallet is already used in another account on Platform. Please disconnect it first, to use it here."
@@ -1921,7 +1921,7 @@ msgstr "Para crear una cuenta, seleccione el método de registro."
 
 #: src/pages/privacy-policy/index.tsx:240
 #~ msgid "To improve our services, we need to analyze the received information. Analytics is necessary for us to understand how you use the site and what needs to be done to make this use better."
-#~ msgstr "Para mejorar nuestros servicios, necesitamos analizar la información recibida. El análisis es necesario para que comprendamos cómo usa el sitio y qué se debe hacer para mejorar este uso."
+#~ msgstr "To improve our services, we need to analyze the received information. Analytics is necessary for us to understand how you use the site and what needs to be done to make this use better."
 
 #: src/components/invite-referrals-popup/index.tsx:60
 msgid "To invite new AlphaGuilty users and increase your referral income, share this information."
@@ -1933,7 +1933,7 @@ msgstr "Para invitar a nuevos usuarios de AlphaGuilty y aumentar sus ingresos po
 
 #: src/pages/privacy-policy/index.tsx:376
 #~ msgid "To preserve our legitimate goals (prevention of harm, etc.)"
-#~ msgstr "Para preservar nuestros objetivos legítimos (prevención de daños, etc.)"
+#~ msgstr "To preserve our legitimate goals (prevention of harm, etc.)"
 
 #: src/pages/privacy-policy/index.tsx:246
 #~ msgid "To provide services to you as a User."
@@ -1999,7 +1999,7 @@ msgstr "Se ha activado la autenticación de dos factores"
 
 #: src/pages/terms-and-condition/index.tsx:56
 #~ msgid "User Agreement"
-#~ msgstr "Acuerdo del Usuario"
+#~ msgstr "User Agreement"
 
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:110
 msgid "Username"
@@ -2015,7 +2015,7 @@ msgstr "Ver preventa"
 
 #: src/pages/terms-and-condition/index.tsx:108
 #~ msgid "Visitors"
-#~ msgstr "Visitantes"
+#~ msgstr "Visitors"
 
 #: src/components/events/agenda/index.tsx:47
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
@@ -2028,11 +2028,11 @@ msgstr "¿Quieres impulsar la comunidad de tu proyecto?"
 
 #: src/pages/privacy-policy/index.tsx:126
 #~ msgid "We can receive information about how you act on our site. This type of information includes such data as your IP address, language, browser type, operating system, page visits, location, mobile operator, gadget information, search terms and identifiers, advertising, interaction with links on our site, etc."
-#~ msgstr "Podemos recibir información sobre cómo actúa en nuestro sitio. Este tipo de información incluye datos tales como su dirección IP, idioma, tipo de navegador, sistema operativo, visitas a la página, ubicación, operador móvil, información del dispositivo, términos de búsqueda e identificadores, publicidad, interacción con enlaces en nuestro sitio, etc."
+#~ msgstr "We can receive information about how you act on our site. This type of information includes such data as your IP address, language, browser type, operating system, page visits, location, mobile operator, gadget information, search terms and identifiers, advertising, interaction with links on our site, etc."
 
 #: src/pages/privacy-policy/index.tsx:143
 #~ msgid "We can receive information about your interaction with advertising placed on the site (viewing video materials, clicking on an advertising link, etc.)."
-#~ msgstr "Podemos recibir información sobre su interacción con la publicidad colocada en el sitio (ver materiales de video, hacer clic en un enlace publicitario, etc.)."
+#~ msgstr "We can receive information about your interaction with advertising placed on the site (viewing video materials, clicking on an advertising link, etc.)."
 
 #: src/pages/home/components/alphabox-section/index.tsx:28
 msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
@@ -2048,15 +2048,15 @@ msgstr "Desarrollamos una manera fácil y segura de proporcionar asignaciones a 
 
 #: src/pages/privacy-policy/index.tsx:158
 #~ msgid "We discussed this type of information in detail in our cookies policy. Interaction with our content on other resources. If you have come across our advertisement, we may also receive information about it."
-#~ msgstr "Hablamos de este tipo de información en detalle en nuestra política de cookies. Interacción con nuestro contenido en otros recursos. Si se ha encontrado con nuestro anuncio, también podemos recibir información al respecto."
+#~ msgstr "We discussed this type of information in detail in our cookies policy. Interaction with our content on other resources. If you have come across our advertisement, we may also receive information about it."
 
 #: src/pages/privacy-policy/index.tsx:329
 #~ msgid "We exclude the possibility that our Company will be forced to share your information by law. For example, at the request of a public authority (court, prosecutor's office, police, etc.), we will be obliged to provide information that will be requested from the requester."
-#~ msgstr "Excluimos la posibilidad de que nuestra Compañía se vea obligada a compartir su información por ley. Por ejemplo, a petición de una autoridad pública (juzgado, fiscalía, policía, etc.), estaremos obligados a facilitar la información que se le solicitará al solicitante."
+#~ msgstr "We exclude the possibility that our Company will be forced to share your information by law. For example, at the request of a public authority (court, prosecutor's office, police, etc.), we will be obliged to provide information that will be requested from the requester."
 
 #: src/pages/privacy-policy/index.tsx:351
 #~ msgid "We may store other information for periods resulting from the following factors:"
-#~ msgstr "Podemos almacenar otra información por períodos que resulten de los siguientes factores:"
+#~ msgstr "We may store other information for periods resulting from the following factors:"
 
 #: src/pages/home/components/launch-blockchain-section/index.tsx:35
 msgid "We offer a variety of tools and services from AlphaGuilty and partners to launch any blockchain startup or presale from scratch."
@@ -2068,7 +2068,7 @@ msgstr "Ofrecemos una variedad de herramientas y servicios de AlphaGuilty y soci
 
 #: src/pages/terms-and-condition/index.tsx:643
 #~ msgid "We try to resolve all disputes through dialogue, so if you have any complaints, please contact us through technical support. If we are really wrong and we have done something wrong, we will try to resolve the dispute through an amicable settlement."
-#~ msgstr "Intentamos resolver todas las disputas a través del diálogo, por lo que si tiene alguna queja, comuníquese con nosotros a través del soporte técnico. Si realmente estamos equivocados y hemos hecho algo mal, intentaremos resolver la disputa a través de un arreglo amistoso."
+#~ msgstr "We try to resolve all disputes through dialogue, so if you have any complaints, please contact us through technical support. If we are really wrong and we have done something wrong, we will try to resolve the dispute through an amicable settlement."
 
 #: src/pages/privacy-policy/index.tsx:376
 #~ msgid "We use Hotjar in order to better understand our users 'needs and to optimize this service and experience. Hotjar is a technology service that helps us better understand our users' experience (eg how much time they spend on which pages, which links they choose to click, what users do and don't like, etc.) and this enables us to build and maintain our service with user feedback. Hotjar uses cookies and other technologies to collect data on our users' behavior and their devices. This includes a device's IP address (processed during your session and stored in a de-identified form), device screen size, device type (unique device identifiers), browser information, geographic location (country only), and the preferred language used to display our website. Hotjar stores this information on our behalf in a pseudonymized user profile.Hotjar is contractually forbidden to sell any of the data collected on our behalf. For further details, please see the 'about Hotjar' section of"
@@ -2076,15 +2076,15 @@ msgstr "Ofrecemos una variedad de herramientas y servicios de AlphaGuilty y soci
 
 #: src/pages/privacy-policy/index.tsx:467
 #~ msgid "We use various security measures, including encryption. Whenever your information is transmitted or processed, all information is encrypted, in accordance with the standards of this type of work."
-#~ msgstr "Utilizamos varias medidas de seguridad, incluido el cifrado. Cada vez que se transmite o procesa su información, toda la información se cifra, de acuerdo con los estándares de este tipo de trabajo."
+#~ msgstr "We use various security measures, including encryption. Whenever your information is transmitted or processed, all information is encrypted, in accordance with the standards of this type of work."
 
 #: src/pages/cookies-policy/index.tsx:503
 #~ msgid "We use various services, including Google services, to collect statistical data (your IP address, browser information, information about the content you view, etc.)."
-#~ msgstr "Utilizamos varios servicios, incluidos los servicios de Google, para recopilar datos estadísticos (su dirección IP, información del navegador, información sobre el contenido que ve, etc.)."
+#~ msgstr "We use various services, including Google services, to collect statistical data (your IP address, browser information, information about the content you view, etc.)."
 
 #: src/pages/cookies-policy/index.tsx:434
 #~ msgid "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
-#~ msgstr "Utilizamos varios tipos de Cookies, incluidas aquellas para las que no se requiere su consentimiento, pero cuyo uso debe ser notificado."
+#~ msgstr "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 
 #: src/pages/privacy-policy/index.tsx:706
 #~ msgid "We will give you access to your Personal Information in the manner requested if that is possible and within a reasonable period. If we refuse your request or cannot give you access in the manner you have requested, we will do what we can to meet your requirements by other means. We may not be required to give you access to your Personal Information in certain circumstances which are set out in the APPs including where it may have an unreasonable impact on other individual's privacy. If we refuse access for such reasons, we will advise you in writing of the refusal and our reasons and the complaint mechanisms available to you."
@@ -2104,15 +2104,15 @@ msgstr ""
 
 #: src/pages/login/index.tsx:83
 #~ msgid "Welcome to AlphaQuest"
-#~ msgstr "Bienvenido a AlphaQuest"
+#~ msgstr "Welcome to AlphaQuest"
 
 #: src/pages/cookies-policy/index.tsx:346
 #~ msgid "What are Cookies?"
-#~ msgstr "¿Qué son las cookies?"
+#~ msgstr "What are Cookies?"
 
 #: src/pages/privacy-policy/index.tsx:61
 #~ msgid "What information do we collect?"
-#~ msgstr "¿Qué información recopilamos?"
+#~ msgstr "What information do we collect?"
 
 #: src/pages/account/components/settings/components/personal-info/components/accounts/components/disconnect-popup/index.tsx:86
 #~ msgid "When an account is disabled, all progress associated with it will be deleted."
@@ -2120,15 +2120,15 @@ msgstr ""
 
 #: src/pages/cookies-policy/index.tsx:480
 #~ msgid "When using the site, there are some cookies that are not directly controlled and managed by us. This happens, for example, if you visit a page that has content from a third-party website. Accordingly, it should be taken into account that We are in no way involved in the processing of data collected with the help of this type of cookies, given its status as a mere technical intermediary."
-#~ msgstr "Al usar el sitio, hay algunas cookies que no son controladas y administradas directamente por nosotros. Esto sucede, por ejemplo, si visita una página que tiene contenido de un sitio web de terceros. En consecuencia, debe tenerse en cuenta que Nosotros no participamos en modo alguno en el tratamiento de los datos recogidos con la ayuda de este tipo de cookies, dada su condición de mero intermediario técnico."
+#~ msgstr "When using the site, there are some cookies that are not directly controlled and managed by us. This happens, for example, if you visit a page that has content from a third-party website. Accordingly, it should be taken into account that We are in no way involved in the processing of data collected with the help of this type of cookies, given its status as a mere technical intermediary."
 
 #: src/pages/cookies-policy/index.tsx:400
 #~ msgid "When you visit our site, a window will appear with a link to the Cookies policy and a tag indicating that you agree to this policy. By putting the appropriate tag, you agree to the terms of this Policy."
-#~ msgstr "Cuando visite nuestro sitio, aparecerá una ventana con un enlace a la política de cookies y una etiqueta que indica que está de acuerdo con esta política. Al colocar la etiqueta correspondiente, acepta los términos de esta Política."
+#~ msgstr "When you visit our site, a window will appear with a link to the Cookies policy and a tag indicating that you agree to this policy. By putting the appropriate tag, you agree to the terms of this Policy."
 
 #: src/pages/privacy-policy/index.tsx:401
 #~ msgid "Where is the information stored?"
-#~ msgstr "¿Donde está almacenada la información?"
+#~ msgstr "Where is the information stored?"
 
 #: src/pages/whitelisting/index.tsx:201
 #~ msgid "Whitelist"
@@ -2136,7 +2136,7 @@ msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:255
 #~ msgid "Who can be our User"
-#~ msgstr "Quién puede ser nuestro Usuario"
+#~ msgstr "Who can be our User"
 
 #: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:103
 msgid "Will reset"
@@ -2160,27 +2160,27 @@ msgstr "se restablecerá"
 
 #: src/pages/terms-and-condition/index.tsx:272
 #~ msgid "You are a person who is recognized as a person who finances terrorism or other prohibited organizations;"
-#~ msgstr "Es una persona reconocida como persona que financia el terrorismo u otras organizaciones prohibidas;"
+#~ msgstr "You are a person who is recognized as a person who finances terrorism or other prohibited organizations;"
 
 #: src/pages/terms-and-condition/index.tsx:286
 #~ msgid "You are an incapacitated person in accordance with the laws of your country of residence."
-#~ msgstr "Usted es una persona incapacitada de acuerdo con las leyes de su país de residencia."
+#~ msgstr "You are an incapacitated person in accordance with the laws of your country of residence."
 
 #: src/pages/terms-and-condition/index.tsx:279
 #~ msgid "You are located in a country that prohibits any investment, including investments in virtual assets;"
-#~ msgstr "Está ubicado en un país que prohíbe cualquier inversión, incluidas las inversiones en activos virtuales;"
+#~ msgstr "You are located in a country that prohibits any investment, including investments in virtual assets;"
 
 #: src/pages/terms-and-condition/index.tsx:348
 #~ msgid "You are responsible for all actions taken from your account, even if it was not you, but someone else who used your account."
-#~ msgstr "Usted es responsable de todas las acciones realizadas desde su cuenta, incluso si no fue usted, sino otra persona quien usó su cuenta."
+#~ msgstr "You are responsible for all actions taken from your account, even if it was not you, but someone else who used your account."
 
 #: src/pages/terms-and-condition/index.tsx:462
 #~ msgid "You can contact technical support at any time, and you will receive a response within a reasonable time, in the order of the live queue of requests, taking into account the workload of our specialists."
-#~ msgstr "Puede ponerse en contacto con el soporte técnico en cualquier momento y recibirá una respuesta en un tiempo razonable, en el orden de la cola de solicitudes en vivo, teniendo en cuenta la carga de trabajo de nuestros especialistas."
+#~ msgstr "You can contact technical support at any time, and you will receive a response within a reasonable time, in the order of the live queue of requests, taking into account the workload of our specialists."
 
 #: src/pages/cookies-policy/index.tsx:582
 #~ msgid "You can refuse to save Cookies on your device at any time by following the instructions provided."
-#~ msgstr "Puede negarse a guardar Cookies en su dispositivo en cualquier momento siguiendo las instrucciones proporcionadas."
+#~ msgstr "You can refuse to save Cookies on your device at any time by following the instructions provided."
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
 msgid "You did"
@@ -2257,11 +2257,11 @@ msgstr "Su"
 
 #: src/pages/terms-and-condition/index.tsx:325
 #~ msgid "Your account"
-#~ msgstr "Su cuenta"
+#~ msgstr "Your account"
 
 #: src/pages/terms-and-condition/index.tsx:509
 #~ msgid "Your account may be blocked and/or deleted for reasons determined to be violations of the terms of this Agreement and/or other Company policies. Our Company is not responsible for any consequences arising from the blocking and/or deletion of your account."
-#~ msgstr "Su cuenta puede ser bloqueada y/o eliminada por razones que se determinen como violaciones de los términos de este Acuerdo y/u otras políticas de la Compañía. Nuestra Empresa no se hace responsable de las consecuencias derivadas del bloqueo y/o eliminación de su cuenta."
+#~ msgstr "Your account may be blocked and/or deleted for reasons determined to be violations of the terms of this Agreement and/or other Company policies. Our Company is not responsible for any consequences arising from the blocking and/or deletion of your account."
 
 #: src/components/tasks/question-task/index.tsx:237
 #~ msgid "Your answer"
@@ -2318,15 +2318,15 @@ msgstr "asignaciones en"
 
 #: src/pages/cookies-policy/index.tsx:711
 #~ msgid "and we will be happy to answer any questions you may have."
-#~ msgstr "y estaremos encantados de responder a cualquier pregunta que pueda tener."
+#~ msgstr "and we will be happy to answer any questions you may have."
 
 #: src/pages/privacy-policy/index.tsx:536
 #~ msgid "and we will happily answer them."
-#~ msgstr "y con gusto les responderemos."
+#~ msgstr "and we will happily answer them."
 
 #: src/pages/terms-and-condition/index.tsx:110
 #~ msgid "are individuals who have visited the Service without registering on it."
-#~ msgstr "son personas que han visitado el Servicio sin registrarse en él."
+#~ msgstr "are individuals who have visited the Service without registering on it."
 
 #: src/pages/privacy-policy/index.tsx:458
 #~ msgid "at all or in any particular form, you may contact us at any time by email to"
@@ -2410,7 +2410,7 @@ msgstr "entrada de"
 
 #: src/pages/terms-and-condition/index.tsx:124
 #~ msgid "is any project about which information is posted on the Service and which wants to attract investments from Users."
-#~ msgstr "es cualquier proyecto sobre el cual se publica información en el Servicio y que quiere atraer inversiones de los Usuarios."
+#~ msgstr "is any project about which information is posted on the Service and which wants to attract investments from Users."
 
 #: src/components/tasks/question-task/index.tsx:237
 #~ msgid "is incorrect, try again"
@@ -2582,7 +2582,7 @@ msgstr "lista blanca"
 
 #: src/pages/terms-and-condition/index.tsx:450
 #~ msgid "you have sent a message to Technical Support containing a virus that may damage the Service."
-#~ msgstr "ha enviado un mensaje al Soporte técnico que contiene un virus que puede dañar el Servicio."
+#~ msgstr "you have sent a message to Technical Support containing a virus that may damage the Service."
 
 #: src/pages/privacy-policy/index.tsx:79
 #~ msgid "your use of our websites located at"
