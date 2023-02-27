@@ -59,7 +59,7 @@ const SignUp = () => {
   if (accountInfo?.connected) {
     return (
       <div className="background-other">
-        <Navigate to="/account" />
+        <Navigate to="/quest" />
       </div>
     );
   }

@@ -9,9 +9,10 @@ import st from "./connect-account.module.css";
 
 type Props = {
   title: string;
+  redirectUrl?: string;
 };
 
-export const ConnectAccount = ({ title }: Props) => {
+export const ConnectAccount = ({ title, redirectUrl }: Props) => {
   return (
     <section className={st.wrapper}>
       {title && (
@@ -20,7 +21,7 @@ export const ConnectAccount = ({ title }: Props) => {
         </Box>
       )}
 
-      <Account />
+      <Account redirectUrl={redirectUrl ? redirectUrl : "/account"} />
 
       <Box component="p" className={classnames(st.text, "c-font-12-16")} mt={2}>
         <Trans>By login, you agree to the</Trans>{" "}

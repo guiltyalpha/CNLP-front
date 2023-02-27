@@ -5,6 +5,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { cloneDeep } from "lodash";
 import { DateTime } from "luxon";
+import { useLocation } from "react-router-dom";
 
 import { Scroll } from "@components";
 import { AppContext } from "@context";
@@ -21,7 +22,6 @@ import { Items } from "./items";
 
 import st from "./tasks.module.css";
 import { amplitude } from "@analytics";
-import { useLocation } from "react-router-dom";
 
 type Props = {
   projectData: ILoyaltyProject | null;
@@ -248,7 +248,10 @@ export const Tasks = ({
         {!accountInfo?.connected &&
           projectData &&
           projectData.name !== "AlphaGuilty" && (
-            <ConnectAccount title="Tasks are disabled, to make them available, please login" />
+            <ConnectAccount
+              title="Tasks are disabled, to make them available, please login"
+              redirectUrl={location.pathname}
+            />
           )}
 
         {projectData && (

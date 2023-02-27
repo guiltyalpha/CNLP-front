@@ -129,7 +129,7 @@ export const Header = () => {
         </Box>
 
         <Box className={st.wallet} sx={{ ml: 1.5 }}>
-          <Account />
+          <Account redirectUrl="/account" />
         </Box>
       </>
     </header>

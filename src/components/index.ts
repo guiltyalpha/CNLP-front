@@ -6,6 +6,7 @@ export { ReferralPopupResult } from "./referral-popup-result";
 export { ErrorBoundaryBlock } from "./error-boundary-block";
 export { LanguagesSelector } from "./languages-selector";
 export { ShareViaSocials } from "./share-via-socials";
+export { OnbordingPopup } from "./onbording-popup";
 export { QuestLabelItem } from "./quest-label-item";
 export { AccountSidebar } from "./account-sidebar";
 export { InviteRefForm } from "./invite-ref-form";
