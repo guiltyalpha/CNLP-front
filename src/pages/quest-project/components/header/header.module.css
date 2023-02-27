@@ -1,9 +1,11 @@
 .header {
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
 }
 
 .time {
+  margin: 16px 0;
   padding: 4px 10px;
   display: flex;
   align-items: center;
@@ -62,4 +64,14 @@
 
 .opened {
   margin-top: 0;
+}
+
+@media screen and (min-width: 485px) {
+  .header {
+    flex-direction: row;
+  }
+
+  .time {
+    margin: 5px 0 0 auto;
+  }
 }
