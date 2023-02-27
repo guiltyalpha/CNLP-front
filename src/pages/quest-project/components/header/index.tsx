@@ -109,57 +109,55 @@ export const Header = ({ projectData }: Props) => {
               )}
             </div>
 
-            <Box ml="auto" mt={0.65}>
-              <Box
-                className={st.time}
-                sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
+            <Box
+              className={st.time}
+              sx={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}
+            >
+              <p
+                className={classnames(
+                  st["time-text"],
+                  "c-font-14-16 c-font-color-3",
+                )}
               >
-                <p
-                  className={classnames(
-                    st["time-text"],
-                    "c-font-14-16 c-font-color-3",
-                  )}
-                >
-                  {projectData.status}
+                {projectData.status}
+              </p>
+
+              {projectData.status &&
+                (timeStatus === LoyaltyProjectStatuses.Soon ||
+                  timeStatus === LoyaltyProjectStatuses.Active ||
+                  timeStatus === LoyaltyProjectStatuses.Expired) && (
+                  <Box
+                    component="p"
+                    mx={1}
+                    className="c-font-10-16 c-font-color-3"
+                  >
+                    |
+                  </Box>
+                )}
+
+              {timeStatus === LoyaltyProjectStatuses.Soon && (
+                <p className="c-font-14-16 c-font-color-3">
+                  {DateTime.fromISO(`${projectData.startAt}`)
+                    .toUTC()
+                    .toFormat("dd MMM yyyy")}
                 </p>
+              )}
 
-                {projectData.status &&
-                  (timeStatus === LoyaltyProjectStatuses.Soon ||
-                    timeStatus === LoyaltyProjectStatuses.Active ||
-                    timeStatus === LoyaltyProjectStatuses.Expired) && (
-                    <Box
-                      component="p"
-                      mx={1}
-                      className="c-font-10-16 c-font-color-3"
-                    >
-                      |
-                    </Box>
-                  )}
+              {timeStatus === LoyaltyProjectStatuses.Expired && (
+                <p className="c-font-14-16 c-font-color-3">
+                  {DateTime.fromISO(`${projectData.endAt}`)
+                    .toUTC()
+                    .toFormat("dd MMM yyyy")}
+                </p>
+              )}
 
-                {timeStatus === LoyaltyProjectStatuses.Soon && (
-                  <p className="c-font-14-16 c-font-color-3">
-                    {DateTime.fromISO(`${projectData.startAt}`)
-                      .toUTC()
-                      .toFormat("dd MMM yyyy")}
-                  </p>
-                )}
-
-                {timeStatus === LoyaltyProjectStatuses.Expired && (
-                  <p className="c-font-14-16 c-font-color-3">
-                    {DateTime.fromISO(`${projectData.endAt}`)
-                      .toUTC()
-                      .toFormat("dd MMM yyyy")}
-                  </p>
-                )}
-
-                {timeStatus === LoyaltyProjectStatuses.Active && (
-                  <CountDown
-                    className="c-font-14-16"
-                    date={projectData.endAt}
-                    color="var(--color-gr2)"
-                  />
-                )}
-              </Box>
+              {timeStatus === LoyaltyProjectStatuses.Active && (
+                <CountDown
+                  className="c-font-14-16"
+                  date={projectData.endAt}
+                  color="var(--color-gr2)"
+                />
+              )}
             </Box>
           </Box>
 
