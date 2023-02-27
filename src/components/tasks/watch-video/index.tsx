@@ -29,7 +29,7 @@ type WatchVideoProps = {
 };
 
 const icons = {
-  active: "menu-loyalty",
+  active: "play-video",
   done: "loyalty-done",
   expired: "loyalty-ended",
 };
