@@ -92,7 +92,7 @@ export const ClaimPopup: FC<Props> = ({
               </Box>
 
               <Box className="c-font-20-24 c-font-color" component="p" mb={3}>
-                <Trans>Congrats!</Trans> 🎉 <Trans>Campaing</Trans> "
+                <Trans>Congrats!</Trans> 🎉 <Trans>Campaign</Trans> "
                 {campaingName}" <Trans>ended. You took</Trans> {place}th{" "}
                 <Trans>place and earned:</Trans>
               </Box>
