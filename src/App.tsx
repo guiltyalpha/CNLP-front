@@ -19,6 +19,7 @@ import {
   AppContext,
   TranslatorContext,
   LANGUAGES,
+  ErrorBoundary,
 } from "@context";
 
 const Home = lazy(() => import("@pages/home"));
@@ -501,51 +502,65 @@ export const App = () => {
                     </>
                   }
                 >
-                  <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/twitter/callback" element={<SocialAuth />} />
-                    <Route path="/discord/callback" element={<SocialAuth />} />
-                    <Route path="/google/callback" element={<SocialAuth />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/sign-up" element={<SignUp />} />
-                    <Route path="/project/:id" element={<Project />} />
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route
-                      path="/whitelisting/:projectLinkTitle"
-                      element={<Whitelisting />}
-                    />
-                    <Route
-                      path="/terms-and-condition"
-                      element={<TermsAndCondition />}
-                    />
-                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                    <Route path="/cookies-policy" element={<CookiesPolicy />} />
-                    <Route path="/alpha-launcher" element={<Launcher />} />
-                    <Route path="/account" element={<Account />} />
-                    <Route
-                      path="/loyalty"
-                      element={<Navigate to="/quest" replace />}
-                    />
-                    <Route path="/loyalty/:id" element={<LoyaltyProject />} />
-                    <Route path="/quest" element={<Quest />} />
-                    <Route path="/quest/:id" element={<QuestProject />} />
-                    <Route
-                      path="/events/online-meetup"
-                      element={<OnlineEvent />}
-                    />
-                    <Route
-                      path="/events/twitterspace2"
-                      element={<TwitterSpace2Event />}
-                    />
-                    <Route
-                      path="/referral-invite"
-                      element={<ReferralInvite />}
-                    />
-                    <Route path="/referral" element={<Referral />} />
-                    <Route path="/404" element={<NotFound />} />
-                    <Route path="/:param" element={<Shortener />} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
+                  <ErrorBoundary>
+                    <Routes>
+                      <Route path="/" element={<Home />} />
+                      <Route
+                        path="/twitter/callback"
+                        element={<SocialAuth />}
+                      />
+                      <Route
+                        path="/discord/callback"
+                        element={<SocialAuth />}
+                      />
+                      <Route path="/google/callback" element={<SocialAuth />} />
+                      <Route path="/login" element={<Login />} />
+                      <Route path="/sign-up" element={<SignUp />} />
+                      <Route path="/project/:id" element={<Project />} />
+                      <Route path="/dashboard" element={<Dashboard />} />
+                      <Route
+                        path="/whitelisting/:projectLinkTitle"
+                        element={<Whitelisting />}
+                      />
+                      <Route
+                        path="/terms-and-condition"
+                        element={<TermsAndCondition />}
+                      />
+                      <Route
+                        path="/privacy-policy"
+                        element={<PrivacyPolicy />}
+                      />
+                      <Route
+                        path="/cookies-policy"
+                        element={<CookiesPolicy />}
+                      />
+                      <Route path="/alpha-launcher" element={<Launcher />} />
+                      <Route path="/account" element={<Account />} />
+                      <Route
+                        path="/loyalty"
+                        element={<Navigate to="/quest" replace />}
+                      />
+                      <Route path="/loyalty/:id" element={<LoyaltyProject />} />
+                      <Route path="/quest" element={<Quest />} />
+                      <Route path="/quest/:id" element={<QuestProject />} />
+                      <Route
+                        path="/events/online-meetup"
+                        element={<OnlineEvent />}
+                      />
+                      <Route
+                        path="/events/twitterspace2"
+                        element={<TwitterSpace2Event />}
+                      />
+                      <Route
+                        path="/referral-invite"
+                        element={<ReferralInvite />}
+                      />
+                      <Route path="/referral" element={<Referral />} />
+                      <Route path="/404" element={<NotFound />} />
+                      <Route path="/:param" element={<Shortener />} />
+                      <Route path="*" element={<NotFound />} />
+                    </Routes>
+                  </ErrorBoundary>
 
                   {!location.pathname.includes("whitelisting") && <Footer />}
                 </Suspense>

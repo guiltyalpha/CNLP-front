@@ -393,7 +393,7 @@ export const SuggestionsTask = ({
               {(data.body.suggestionDescription ||
                 status === ETaskStatus.EXPIRED) && (
                 <p className="c-font-14-18 c-fw-700 c-font-color">
-                  Answer:{" "}
+                  <Trans>Answer</Trans>:{" "}
                   {status === ETaskStatus.EXPIRED
                     ? "-"
                     : data.body.suggestionDescription}

@@ -323,7 +323,7 @@ const CookiesPolicy = () => {
           className="c-font-32-38 c-sm-font-48-56 c-font-color"
           sx={{ mb: { xs: 3, sm: 4 }, mt: { xs: 3, sm: 5 }, fontWeight: 700 }}
         >
-          <Trans>Cookies policy</Trans>
+          {/* <Trans> */}Cookies policy{/* </Trans> */}
         </Box>
 
         <Box
@@ -331,11 +331,11 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          <Trans>
-            In this Cookies Policy (hereinafter referred to as the Policy), we
-            will try to tell you in as much detail and information as possible
-            what we use and why.
-          </Trans>
+          {/* <Trans> */}
+          In this Cookies Policy (hereinafter referred to as the Policy), we
+          will try to tell you in as much detail and information as possible
+          what we use and why.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -343,7 +343,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          1. <Trans>What are Cookies?</Trans>
+          1. {/* <Trans> */}What are Cookies?{/* </Trans> */}
         </Box>
 
         <Box
@@ -351,12 +351,11 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          1.1.{" "}
-          <Trans>
-            Cookies are small text files which are stored and/or read by your
-            web browser on the hard drive of the device you use (such as a
-            desktop computer, laptop or smartphone) by the websites you visit.
-          </Trans>
+          1.1. {/* <Trans> */}
+          Cookies are small text files which are stored and/or read by your web
+          browser on the hard drive of the device you use (such as a desktop
+          computer, laptop or smartphone) by the websites you visit.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -364,12 +363,11 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          1.2.{" "}
-          <Trans>
-            Cookies allow you to simplify the use of the site by recording data.
-            Cookies store information about your preferences, for example, the
-            language you use, geolocation, etc.
-          </Trans>
+          1.2. {/* <Trans> */}
+          Cookies allow you to simplify the use of the site by recording data.
+          Cookies store information about your preferences, for example, the
+          language you use, geolocation, etc.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -377,10 +375,9 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          1.3.{" "}
-          <Trans>
-            Cookies have different types with different expiration dates.
-          </Trans>
+          1.3. {/* <Trans> */}
+          Cookies have different types with different expiration dates.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -388,7 +385,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          2. <Trans>Consent to the use of Cookies</Trans>
+          2. {/* <Trans> */}Consent to the use of Cookies{/* </Trans> */}
         </Box>
 
         <Box
@@ -396,13 +393,11 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          2.1.{" "}
-          <Trans>
-            When you visit our site, a window will appear with a link to the
-            Cookies policy and a tag indicating that you agree to this policy.
-            By putting the appropriate tag, you agree to the terms of this
-            Policy.
-          </Trans>
+          2.1. {/* <Trans> */}
+          When you visit our site, a window will appear with a link to the
+          Cookies policy and a tag indicating that you agree to this policy. By
+          putting the appropriate tag, you agree to the terms of this Policy.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -410,11 +405,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          2.2.{" "}
-          <Trans>
-            If you do not want us to use Cookies, you can turn them off in the
-            browser you use.
-          </Trans>
+          2.2. {/* <Trans> */}
+          If you do not want us to use Cookies, you can turn them off in the
+          browser you use.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -422,7 +416,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          3. <Trans>Cookies which are used</Trans>
+          3. {/* <Trans> */}Cookies which are used{/* </Trans> */}
         </Box>
 
         <Box
@@ -430,11 +424,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          3.1.{" "}
-          <Trans>
-            We use various types of Cookies, including those for which your
-            consent is not required, but whose use must be notified.
-          </Trans>
+          3.1. {/* <Trans> */}
+          We use various types of Cookies, including those for which your
+          consent is not required, but whose use must be notified.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -442,7 +435,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          3.2 <Trans>Primary technical Cookies:</Trans>
+          3.2 {/* <Trans> */}Primary technical Cookies:{/* </Trans> */}
         </Box>
 
         <Box
@@ -450,18 +443,18 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          <Trans>
-            Temporary or session Cookies: allow you to move from one page to
-            another. Information about them is not stored on the user’s device
-            and they disappear when the browser is closed. Persistent Cookies:
-            are used exclusively to improve the speed of website browsing. They
-            remember certain settings chosen by you (for example, language
-            selection, city of residence, etc.). Such files are used to ensure
-            convenient and efficient browsing, session stability, persistent
-            login settings throughout the session and selected navigation
-            country. They also remember the choices made by the user regarding
-            the viewing of certain elements of the page.
-          </Trans>
+          {/* <Trans> */}
+          Temporary or session Cookies: allow you to move from one page to
+          another. Information about them is not stored on the user’s device and
+          they disappear when the browser is closed. Persistent Cookies: are
+          used exclusively to improve the speed of website browsing. They
+          remember certain settings chosen by you (for example, language
+          selection, city of residence, etc.). Such files are used to ensure
+          convenient and efficient browsing, session stability, persistent login
+          settings throughout the session and selected navigation country. They
+          also remember the choices made by the user regarding the viewing of
+          certain elements of the page.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -469,7 +462,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          3.3. <Trans>Third-party Cookies:</Trans>
+          3.3. {/* <Trans> */}Third-party Cookies:{/* </Trans> */}
         </Box>
 
         <Box
@@ -477,14 +470,14 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          <Trans>
-            When using the site, there are some cookies that are not directly
-            controlled and managed by us. This happens, for example, if you
-            visit a page that has content from a third-party website.
-            Accordingly, it should be taken into account that We are in no way
-            involved in the processing of data collected with the help of this
-            type of cookies, given its status as a mere technical intermediary.
-          </Trans>
+          {/* <Trans> */}
+          When using the site, there are some cookies that are not directly
+          controlled and managed by us. This happens, for example, if you visit
+          a page that has content from a third-party website. Accordingly, it
+          should be taken into account that We are in no way involved in the
+          processing of data collected with the help of this type of cookies,
+          given its status as a mere technical intermediary.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -492,7 +485,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          3.4. <Trans>Analytical Cookies:</Trans>
+          3.4. {/* <Trans> */}Analytical Cookies:{/* </Trans> */}
         </Box>
 
         <Box
@@ -500,11 +493,11 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 4 }}
         >
-          <Trans>
-            We use various services, including Google services, to collect
-            statistical data (your IP address, browser information, information
-            about the content you view, etc.).
-          </Trans>
+          {/* <Trans> */}
+          We use various services, including Google services, to collect
+          statistical data (your IP address, browser information, information
+          about the content you view, etc.).
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -512,7 +505,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          3.5. <Trans>Marketing Cookies:</Trans>
+          3.5. {/* <Trans> */}Marketing Cookies:{/* </Trans> */}
         </Box>
 
         <Box
@@ -520,10 +513,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          <Trans>
-            Marketing Cookies are used to show you information that will be
-            really useful and interesting for you.
-          </Trans>
+          {/* <Trans> */}
+          Marketing Cookies are used to show you information that will be really
+          useful and interesting for you.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -531,14 +524,13 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          3.6.{" "}
-          <Trans>
-            All data will be processed using electronic tools, fully automated
-            and without human intervention. Company employees will never have
-            access to your personal data obtained with the help of cookies,
-            which means that they will never be able to access and/or have
-            direct personal identification information.
-          </Trans>
+          3.6. {/* <Trans> */}
+          All data will be processed using electronic tools, fully automated and
+          without human intervention. Company employees will never have access
+          to your personal data obtained with the help of cookies, which means
+          that they will never be able to access and/or have direct personal
+          identification information.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -546,12 +538,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 2 }}
         >
-          3.7.{" "}
-          <Trans>
-            If you want to know more, we have specially developed a table for
-            you with detailed information about cookies that our site uses or
-            can use.
-          </Trans>
+          3.7. {/* <Trans> */}
+          If you want to know more, we have specially developed a table for you
+          with detailed information about cookies that our site uses or can use.
+          {/* </Trans> */}
         </Box>
 
         <Box sx={{ mb: 4 }}>
@@ -570,7 +560,7 @@ const CookiesPolicy = () => {
           className="c-font-20-24 c-sm-font-20-28 c-font-color"
           sx={{ mb: 1.25, fontWeight: 700 }}
         >
-          4. <Trans>How to refuse the use of Cookies</Trans>
+          4. {/* <Trans> */}How to refuse the use of Cookies{/* </Trans> */}
         </Box>
 
         <Box
@@ -578,11 +568,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          4.1.{" "}
-          <Trans>
-            You can refuse to save Cookies on your device at any time by
-            following the instructions provided.
-          </Trans>
+          4.1. {/* <Trans> */}
+          You can refuse to save Cookies on your device at any time by following
+          the instructions provided.
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -590,13 +579,12 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 1 }}
         >
-          4.2{" "}
-          <Trans>
-            Cookie management depends on the type of browser you use. So that
-            you do not have to search for information, we have found for you the
-            instructions of the most popular browsers on how to manage cookie
-            files:
-          </Trans>
+          4.2 {/* <Trans> */}
+          Cookie management depends on the type of browser you use. So that you
+          do not have to search for information, we have found for you the
+          instructions of the most popular browsers on how to manage cookie
+          files:
+          {/* </Trans> */}
         </Box>
 
         <Box
@@ -605,7 +593,7 @@ const CookiesPolicy = () => {
           sx={{ mb: 1 }}
         >
           <strong>
-            <Trans>Explorer:</Trans>
+            {/* <Trans> */}Explorer:{/* </Trans> */}
           </strong>{" "}
           <Link
             href="https://bit.ly/3RW5coj"
@@ -623,7 +611,7 @@ const CookiesPolicy = () => {
           sx={{ mb: 1 }}
         >
           <strong>
-            <Trans>Mozilla Firefox:</Trans>
+            {/* <Trans> */}Mozilla Firefox:{/* </Trans> */}
           </strong>{" "}
           <Link
             href="https://bit.ly/3luWGQV"
@@ -641,7 +629,7 @@ const CookiesPolicy = () => {
           sx={{ mb: 1 }}
         >
           <strong>
-            <Trans>Google Chrome:</Trans>
+            {/* <Trans> */}Google Chrome:{/* </Trans> */}
           </strong>{" "}
           <Link
             href="https://bit.ly/3xnBUFA"
@@ -659,7 +647,7 @@ const CookiesPolicy = () => {
           sx={{ mb: 1 }}
         >
           <strong>
-            <Trans>Safari:</Trans>
+            {/* <Trans> */}Safari:{/* </Trans> */}
           </strong>{" "}
           <Link
             href="https://bit.ly/3HRREpa"
@@ -677,7 +665,7 @@ const CookiesPolicy = () => {
           sx={{ mb: 4 }}
         >
           <strong>
-            <Trans>Opera:</Trans>
+            {/* <Trans> */}Opera:{/* </Trans> */}
           </strong>{" "}
           <Link
             href="https://bit.ly/3lCw0O2"
@@ -694,10 +682,10 @@ const CookiesPolicy = () => {
           className="c-font-14-19 c-sm-font-16-22 c-font-color"
           sx={{ mb: 5 }}
         >
-          <Trans>
-            Should you have any additional questions about this policy, feel
-            free to contact us
-          </Trans>
+          {/* <Trans> */}
+          Should you have any additional questions about this policy, feel free
+          to contact us
+          {/* </Trans> */}
           {" ("}
           <Link
             href="mailto:support@alphaguilty.io"
@@ -708,9 +696,9 @@ const CookiesPolicy = () => {
             support@alphaguilty.io
           </Link>
           {") "}
-          <Trans>
-            and we will be happy to answer any questions you may have.
-          </Trans>
+          {/* <Trans> */}
+          and we will be happy to answer any questions you may have.
+          {/* </Trans> */}
         </Box>
       </div>
     </div>

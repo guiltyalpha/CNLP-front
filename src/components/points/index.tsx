@@ -35,7 +35,7 @@ export const Points = ({ data }: Props) => {
                   className="c-button-disabled-soon c-font-12-15"
                   ml={1}
                 >
-                  SOON
+                  <Trans>SOON</Trans>
                 </Box>
               )}
             </p>

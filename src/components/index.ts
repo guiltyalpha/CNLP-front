@@ -3,6 +3,7 @@ export { RestrictionForWalletPopup } from "./restriction-for-wallet-popup";
 export { InviteReferralsPopup } from "./invite-referrals-popup";
 export { InviteReferralButton } from "./invite-referral-button";
 export { ReferralPopupResult } from "./referral-popup-result";
+export { ErrorBoundaryBlock } from "./error-boundary-block";
 export { LanguagesSelector } from "./languages-selector";
 export { ShareViaSocials } from "./share-via-socials";
 export { QuestLabelItem } from "./quest-label-item";

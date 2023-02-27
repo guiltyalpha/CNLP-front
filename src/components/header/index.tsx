@@ -80,12 +80,12 @@ export const Header = () => {
         <Icon name="logo" height="32" width="187" />
       </Link>
 
-      {/* <Box
+      <Box
         className={st.wallet}
         sx={{ ml: "auto", mr: "12px", alignSelf: "flex-start" }}
       >
         <LanguagesSelector />
-      </Box> */}
+      </Box>
 
       {!location.pathname.includes("whitelisting") && (
         <Button
@@ -116,7 +116,7 @@ export const Header = () => {
       )}
 
       <>
-        <Box className={st.wallet} sx={{ ml: "auto" }}>
+        <Box className={st.wallet}>
           <Button style="checked" size="small" target="_self" href="/quest">
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <Icon name="menu-loyalty" width="18" height="18" />
