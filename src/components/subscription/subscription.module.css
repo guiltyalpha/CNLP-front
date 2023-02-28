@@ -8,6 +8,10 @@
   display: inline-block;
 }
 
+.input input {
+  padding: 12px 26px 12px 12px;
+}
+
 /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
 .input-wrapper :global(.c-input) {
   width: 100%;
