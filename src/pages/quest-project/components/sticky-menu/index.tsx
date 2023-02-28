@@ -96,9 +96,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
   const pointsToNextLevel = useMemo(() => {
     if (projectData.projectInvestorInfo.nextPrizePool?.pointsToNextLevel) {
-      return HelperService.addNumberSeparator(
-        +projectData.projectInvestorInfo.nextPrizePool.pointsToNextLevel,
-      );
+      return projectData.projectInvestorInfo.nextPrizePool.pointsToNextLevel;
     }
 
     return "";
