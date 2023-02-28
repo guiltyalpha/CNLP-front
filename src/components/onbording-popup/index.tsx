@@ -395,8 +395,6 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                     navigate(
                       `/quest/${completedOnboardingTask.body.linkTitle}`,
                     );
-
-                    return;
                   }
 
                   if (setIsObrodringPopupOpen !== undefined) {
