@@ -3,9 +3,15 @@ import { useContextSelector } from "use-context-selector";
 import { useLocation } from "react-router-dom";
 
 import { AppContext } from "@context";
-import { accountService, authService } from "@api";
+import { accountService, authService, loyaltyService } from "@api";
 import { amplitude } from "@analytics";
-import { TSocialDataType, TSocialAuthType, EAuthSteps } from "@models";
+import {
+  TSocialDataType,
+  TSocialAuthType,
+  EAuthSteps,
+  ILoyaltyTask,
+  ELoyaltyTasks,
+} from "@models";
 import { HelperService, LoggerService } from "@services";
 
 import { AuthStep } from "./components/auth-step";
@@ -139,13 +145,22 @@ export const Auth: FC<AuthProps> = ({
       if (res.flow === "login" && !res.twoFactorAuth) {
         const { data: userInfo } = await accountService.getAccountUserInfo();
 
+        const { data: onbordingData } =
+          await loyaltyService.getOnbordingTasks();
+
         setAccountInfo({
           connected: true,
           ...userInfo,
         });
 
-        if (setIsObrodringPopupOpen) {
-          setIsObrodringPopupOpen(true);
+        if (setIsObrodringPopupOpen && onbordingData) {
+          const isHasActive = onbordingData.find(
+            (task: ILoyaltyTask) => task.status === "active",
+          );
+
+          if (isHasActive) {
+            setIsObrodringPopupOpen(true);
+          }
         }
 
         amplitude.captureEvent({

@@ -8,11 +8,11 @@ import { Trans } from "@lingui/macro";
 
 import { Icon, Button, Input } from "@components";
 import { LoggerService } from "@services";
-import { accountService } from "@api";
+import { accountService, loyaltyService } from "@api";
 import { AppContext } from "@context";
 
 import st from "./referral-code-step.module.css";
-import { TSocialAuthType } from "@models";
+import { TSocialAuthType, ILoyaltyTask } from "@models";
 import { amplitude } from "@analytics";
 
 interface FormFields {
@@ -123,6 +123,8 @@ export const ReferralCodeStep = ({ authType }: Props) => {
 
     setIsLoaded(false);
 
+    const { data: onbordingData } = await loyaltyService.getOnbordingTasks();
+
     if (values.referralCode === "") {
       const { data: userInfo } = await accountService.getAccountUserInfo();
 
@@ -149,8 +151,14 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         ...userInfo,
       });
 
-      if (setIsObrodringPopupOpen) {
-        setIsObrodringPopupOpen(true);
+      if (setIsObrodringPopupOpen && onbordingData) {
+        const isHasActive = onbordingData.find(
+          (task: ILoyaltyTask) => task.status === "active",
+        );
+
+        if (isHasActive) {
+          setIsObrodringPopupOpen(true);
+        }
       }
 
       return;
@@ -186,8 +194,14 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         userId: accountInfo?.analytics_id,
       });
 
-      if (setIsObrodringPopupOpen) {
-        setIsObrodringPopupOpen(true);
+      if (setIsObrodringPopupOpen && onbordingData) {
+        const isHasActive = onbordingData.find(
+          (task: ILoyaltyTask) => task.status === "active",
+        );
+
+        if (isHasActive) {
+          setIsObrodringPopupOpen(true);
+        }
       }
 
       setIsReferralPopupResultOpen({
