@@ -338,7 +338,7 @@
       url("@assets/images/backgrounds/other-bg-d.png") 1x,
       url("@assets/images/backgrounds/other-bg-d-2x.png") 2x
     );
-    background-size: auto;
+    background-size: cover;
   }
 }
 
@@ -359,11 +359,5 @@
 @media (min-width: 1440px) {
   .c-wrap {
     padding: 0 55px;
-  }
-}
-
-@media (min-width: 2050px) {
-  .background-other {
-    background-size: contain;
   }
 }
