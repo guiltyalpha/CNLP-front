@@ -81,7 +81,7 @@ export const Sidebar = () => {
       <footer className={st.footer}>
         {!accountInfo?.connected && (
           <Box className={st.account} mx={2} mb={2}>
-            <Account />
+            <Account redirectUrl="/account" />
           </Box>
         )}
 

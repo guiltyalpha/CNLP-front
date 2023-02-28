@@ -54,6 +54,10 @@ export const ReferralCodeStep = ({ authType }: Props) => {
     AppContext,
     state => state.setIsReferralPopupResultOpen,
   );
+  const setIsObrodringPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsOnbordingPopupOpen,
+  );
   const prevLocation = useContextSelector(
     AppContext,
     state => state.prevLocation,
@@ -145,6 +149,10 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         ...userInfo,
       });
 
+      if (setIsObrodringPopupOpen) {
+        setIsObrodringPopupOpen(true);
+      }
+
       return;
     }
 
@@ -177,6 +185,10 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         },
         userId: accountInfo?.analytics_id,
       });
+
+      if (setIsObrodringPopupOpen) {
+        setIsObrodringPopupOpen(true);
+      }
 
       setIsReferralPopupResultOpen({
         open: true,
