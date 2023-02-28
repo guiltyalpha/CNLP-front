@@ -55,6 +55,7 @@ import {
   CookiePopup,
   WalletsPopup,
   AccountSidebar,
+  OnbordingPopup,
   ReferralPopupResult,
   InviteReferralsPopup,
   RestrictionForWalletPopup,
@@ -480,6 +481,7 @@ export const App = () => {
           <RestrictionForWalletPopup />
           <InviteReferralsPopup />
           <ReferralPopupResult />
+          <OnbordingPopup />
           <WalletsPopup />
 
           <Header />

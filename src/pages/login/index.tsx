@@ -24,6 +24,10 @@ const Login = () => {
     AppContext,
     state => state.prevLocation,
   );
+  const loginPrevLocation = useContextSelector(
+    AppContext,
+    state => state.loginPrevLocation,
+  );
 
   const isWalletConnected = useContextSelector(
     AppContext,
@@ -60,7 +64,7 @@ const Login = () => {
   if (accountInfo?.connected) {
     return (
       <div className="background-other">
-        <Navigate to="/account" />
+        <Navigate to={loginPrevLocation ? loginPrevLocation : "/account"} />
       </div>
     );
   }
