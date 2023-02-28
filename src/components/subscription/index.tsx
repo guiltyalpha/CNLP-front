@@ -1,19 +1,24 @@
-import { useState, useRef } from "react";
-import classnames from "classnames";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
+import ReCAPTCHA from "react-google-recaptcha";
+import { FormikProps, useFormik } from "formik";
 import { Trans } from "@lingui/macro";
+import classnames from "classnames";
+import * as yup from "yup";
 
 import { AnalyticsContext, AppContext } from "@context";
+import { Icon, Input } from "@components";
+import { amplitude } from "@analytics";
 import { pageName } from "@services";
-import { Icon } from "@components";
 import { ApiService } from "@api";
 
 import st from "./subscription.module.css";
-import { amplitude } from "@analytics";
+
+interface FormFields {
+  email: string;
+}
 
 export const Subscription = () => {
-  const [email, setEmail] = useState("");
   const [isLoaded, setIsLoaded] = useState(true);
   const [isSuccess, setIsSuccess] = useState(false);
   const [isError, setIsError] = useState(false);
@@ -42,17 +47,6 @@ export const Subscription = () => {
 
   const recaptchaRef = useRef<ReCAPTCHA>();
 
-  const handleClick = () => {
-    if (isSuccess) {
-      setEmail("");
-      setIsSuccess(false);
-
-      return;
-    }
-
-    submit();
-  };
-
   const submit = async () => {
     try {
       setIsLoaded(false);
@@ -62,7 +56,10 @@ export const Subscription = () => {
       if (process.env.REACT_APP_API_HOST) {
         const api = new ApiService(process.env.REACT_APP_API_HOST);
 
-        await api.post("/email", { email: email, reCaptchaToken: token });
+        await api.post("/email", {
+          email: formik.values.email,
+          reCaptchaToken: token,
+        });
 
         if (sendAnalyticsData && userData) {
           const prevLocationValue = prevLocation ? prevLocation.current : null;
@@ -88,7 +85,7 @@ export const Subscription = () => {
             ...userData,
             type: "Email Subscription",
             currentPageName: pageName(location.pathname),
-            email: email,
+            email: formik.values.email,
             previousPage: pageName(prevLocationValue),
           });
         }
@@ -102,52 +99,121 @@ export const Subscription = () => {
     }
   };
 
-  const change = (event: any) => {
-    setIsSuccess(false);
-    setIsError(false);
-    setEmail(event.target.value);
+  const initialValues: FormFields = {
+    email: "",
+  };
+
+  const validationSchema = yup.object({
+    email: yup
+      .string()
+      .trim()
+      .required("This field is required")
+      .matches(
+        // eslint-disable-next-line no-useless-escape
+        /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
+        "The email you've entered is invalid",
+      ),
+  });
+
+  const formik: FormikProps<FormFields> = useFormik({
+    initialValues,
+    validateOnBlur: true,
+    validationSchema: validationSchema,
+    onSubmit: submit,
+  });
+
+  const isDisabled = useMemo(() => {
+    if (!formik.isValid) {
+      return true;
+    }
+
+    if (formik.values.email === "") {
+      return true;
+    }
+
+    if (!isLoaded) {
+      return true;
+    }
+
+    return false;
+  }, [formik, isLoaded]);
+
+  const handleClick = () => {
+    if (isSuccess) {
+      formik.resetForm();
+      setIsSuccess(false);
+
+      return;
+    }
+
+    submit();
   };
 
   return (
     <div className={st.wrapper}>
-      <div className={st["input-wrapper"]}>
-        {process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
-          <ReCAPTCHA
-            // @ts-ignore
-            ref={recaptchaRef}
-            size="invisible"
-            sitekey={process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC}
+      <form
+        autoComplete="off"
+        onSubmit={(e: any) => {
+          e.preventDefault();
+          formik.handleSubmit();
+        }}
+      >
+        <div className={st["input-wrapper"]}>
+          {process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC && (
+            <ReCAPTCHA
+              // @ts-ignore
+              ref={recaptchaRef}
+              size="invisible"
+              sitekey={process.env.REACT_APP_RECAPTCHA_INVISIBLE_PUBLIC}
+            />
+          )}
+
+          <Input
+            className={classnames(st.input, "c-full-width")}
+            placeholder="Email address"
+            name="email"
+            styles="secondary"
+            value={formik.values.email}
+            error={formik.touched.email && Boolean(formik.errors.email)}
+            errortext={formik.errors.email}
+            onChange={e => {
+              setIsSuccess(false);
+              setIsError(false);
+              formik.setTouched({ ...formik.touched, email: true });
+              formik.handleChange(e);
+            }}
+            onKeyPress={e => {
+              if (e.key === "Enter" && !isDisabled) {
+                submit();
+              }
+            }}
           />
-        )}
 
-        <input
-          className={classnames({ "c-input-error": isError }, "c-input")}
-          value={email}
-          placeholder="Email address"
-          type="text"
-          onChange={change}
-          onKeyPress={e => {
-            e.key === "Enter" && submit();
-          }}
-        />
+          <button
+            className={classnames(
+              { [st.loading]: !isLoaded, [st.success]: isSuccess },
+              "c-button-icon",
+            )}
+            type="submit"
+            onClick={handleClick}
+            disabled={isDisabled}
+          >
+            {isLoaded && !isSuccess && (
+              <Icon name="link-arrow-left" size="20" />
+            )}
 
-        <button
-          className={classnames(
-            { [st.loading]: !isLoaded, [st.success]: isSuccess },
-            "c-button-icon",
-          )}
-          onClick={handleClick}
-          disabled={!isLoaded}
-        >
-          {isLoaded && !isSuccess && <Icon name="link-arrow-left" size="20" />}
+            {isLoaded && isSuccess && <Icon name="check-mark" size="20" />}
 
-          {isLoaded && isSuccess && <Icon name="check-mark" size="20" />}
-
-          {!isLoaded && (
-            <Icon className={classnames("rotating")} name="loading" size="20" />
-          )}
-        </button>
-      </div>
+            {!isLoaded && (
+              <Icon
+                className={classnames("rotating")}
+                name="loading"
+                size="20"
+              />
+            )}
+          </button>
+        </div>
+      </form>
 
       {isError && (
         <p className={classnames(st.message, "c-text-error c-font-14-20")}>

@@ -67,7 +67,7 @@ export class ApiService {
 
         if (
           error?.response?.status === 401 ||
-          error?.response?.status === 400
+          error?.response?.status === 403
         ) {
           const event = new StorageEvent("storage", {
             key: "401",
