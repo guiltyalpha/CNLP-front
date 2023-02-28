@@ -221,8 +221,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   )}
 
                 {accountInfo?.connected &&
-                  projectData.projectInvestorInfo.nextPrizePool &&
-                  place !== 1 && (
+                  place !== 1 &&
+                  projectRewards &&
+                  pointsToNextLevel && (
                     <Box
                       className="c-font-16-22 c-fw-500 c-font-color c-text-center"
                       component="p"
