@@ -40,9 +40,14 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
     state => state.accountInfo,
   );
 
-  const isObrodringPopupOpen = useContextSelector(
+  const isOnbordingPopupOpen = useContextSelector(
     AppContext,
     state => state.isOnbordingPopupOpen,
+  );
+
+  const onbordingPopupFlow = useContextSelector(
+    AppContext,
+    state => state.onbordingPopupFlow,
   );
 
   const isObrodringPopupDataLoaded = useContextSelector(
@@ -53,6 +58,11 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
   const setIsObrodringPopupOpen = useContextSelector(
     AppContext,
     state => state.setIsOnbordingPopupOpen,
+  );
+
+  const setOnbordingPopupFlow = useContextSelector(
+    AppContext,
+    state => state.setOnbordingPopupFlow,
   );
 
   const setIsObrodringTaskDone = useContextSelector(
@@ -148,9 +158,11 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
       youtubeTask?.status === ETaskStatus.DONE &&
       completedOnboardingTask?.status === ETaskStatus.DONE &&
       setIsObrodringPopupOpen &&
+      setOnbordingPopupFlow &&
       setIsObrodringTaskDone
     ) {
       setIsObrodringPopupOpen(false);
+      setOnbordingPopupFlow("auth");
       setIsObrodringTaskDone(true);
       setCurrentTask(ETasks.DONE);
     }
@@ -171,32 +183,51 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
   return (
     <Modal
       isOpen={
-        isObrodringPopupOpen !== undefined &&
-        isObrodringPopupOpen &&
+        isOnbordingPopupOpen !== undefined &&
+        isOnbordingPopupOpen &&
         currentTask !== null &&
         currentTask !== ETasks.DONE
       }
       closeByOutsideClick={false}
       handleClose={() => {
-        if (setIsObrodringPopupOpen !== undefined) {
+        if (
+          setIsObrodringPopupOpen !== undefined &&
+          setOnbordingPopupFlow !== undefined
+        ) {
           setIsObrodringPopupOpen(false);
+          setOnbordingPopupFlow("auth");
         }
       }}
     >
       <div className={st.wrapper}>
         <div className={st.header}>
           {(currentTask === ETasks.SIGN_UP ||
-            currentTask === ETasks.REWARD_SIGN_UP) && (
-            <Box
-              className={classnames(
-                st.title,
-                "c-font-24-26 c-fw-500 c-font-color",
-              )}
-              component="p"
-            >
-              <Trans>Create Account</Trans>
-            </Box>
-          )}
+            currentTask === ETasks.REWARD_SIGN_UP) &&
+            onbordingPopupFlow === "task" && (
+              <Box
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
+                component="p"
+              >
+                <Trans>Create Account</Trans>
+              </Box>
+            )}
+
+          {(currentTask === ETasks.SIGN_UP ||
+            currentTask === ETasks.REWARD_SIGN_UP) &&
+            onbordingPopupFlow === "auth" && (
+              <Box
+                className={classnames(
+                  st.title,
+                  "c-font-24-26 c-fw-500 c-font-color",
+                )}
+                component="p"
+              >
+                <Trans>Welcome to AlphaQuest</Trans>
+              </Box>
+            )}
 
           {currentTask === ETasks.YOUTUBE && (
             <Box
@@ -227,8 +258,12 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
             style="icon"
             type="button"
             onClick={() => {
-              if (setIsObrodringPopupOpen !== undefined) {
+              if (
+                setIsObrodringPopupOpen !== undefined &&
+                setOnbordingPopupFlow !== undefined
+              ) {
                 setIsObrodringPopupOpen(false);
+                setOnbordingPopupFlow("auth");
               }
             }}
           >
@@ -342,9 +377,20 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
               <GetReward
                 points={signUpTask.points}
                 taskId={signUpTask?.id}
-                title={""}
+                preTitle={
+                  onbordingPopupFlow === "task"
+                    ? ""
+                    : "Here you can get rewards by completing tasks."
+                }
+                preTitleDesc={
+                  onbordingPopupFlow === "task"
+                    ? ""
+                    : "You’ve already completed your first task by registering on site and got first 20 points."
+                }
                 description={
-                  "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
+                  onbordingPopupFlow === "task"
+                    ? "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
+                    : "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward"
                 }
                 buttonText="Continue"
                 cb={() => {
@@ -397,9 +443,18 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                     );
                   }
 
-                  if (setIsObrodringPopupOpen !== undefined) {
+                  if (
+                    setIsObrodringPopupOpen !== undefined &&
+                    setOnbordingPopupFlow !== undefined
+                  ) {
                     setIsObrodringPopupOpen(false);
+                    setOnbordingPopupFlow("auth");
                   }
+
+                  setCompletedOnboardingTask({
+                    ...completedOnboardingTask,
+                    status: ETaskStatus.DONE,
+                  });
                 }}
               />
             )}

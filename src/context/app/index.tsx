@@ -42,6 +42,7 @@ export interface IAppContext {
   isWalletMobileConnectInit: boolean;
   sourceInfo: ISourceInfo;
   isOnbordingPopupOpen: boolean;
+  onbordingPopupFlow: "auth" | "task";
   isObrodringPopupDataLoaded: boolean;
   isObrodringTaskDone: boolean;
   loginPrevLocation: string;
@@ -79,6 +80,7 @@ export interface IAppContext {
   setSourceInfoItem: (itemName: keyof ISourceInfo, value: string) => void;
   getUserInitialInfo: () => Promise<IAccount>;
   setIsOnbordingPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setOnbordingPopupFlow: React.Dispatch<React.SetStateAction<"auth" | "task">>;
   setIsObrodringPopupDataLoaded: React.Dispatch<React.SetStateAction<boolean>>;
   setIsObrodringTaskDone: React.Dispatch<React.SetStateAction<boolean>>;
   setLoginPrevLocation: React.Dispatch<React.SetStateAction<string>>;
@@ -109,6 +111,9 @@ export const AppProvider = ({ children }: any) => {
   ] = useState<IRestrictionForCreation | null>(null);
   const [isOnbordingPopupOpen, setIsOnbordingPopupOpen] =
     useState<boolean>(false);
+  const [onbordingPopupFlow, setOnbordingPopupFlow] = useState<"auth" | "task">(
+    "auth",
+  );
   const [isObrodringPopupDataLoaded, setIsObrodringPopupDataLoaded] =
     useState<boolean>(true);
   const [isObrodringTaskDone, setIsObrodringTaskDone] =
@@ -391,6 +396,7 @@ export const AppProvider = ({ children }: any) => {
     theme,
     sourceInfo,
     isOnbordingPopupOpen,
+    onbordingPopupFlow,
     isObrodringPopupDataLoaded,
     isObrodringTaskDone,
     loginPrevLocation,
@@ -417,6 +423,7 @@ export const AppProvider = ({ children }: any) => {
     setSourceInfoItem,
     getUserInitialInfo,
     setIsOnbordingPopupOpen,
+    setOnbordingPopupFlow,
     setIsObrodringPopupDataLoaded,
     setIsObrodringTaskDone,
     setLoginPrevLocation,
