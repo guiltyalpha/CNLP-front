@@ -41,6 +41,10 @@ export interface IAppContext {
   isRestrictionForWalletPopupOpen: IRestrictionForWallet | null;
   isWalletMobileConnectInit: boolean;
   sourceInfo: ISourceInfo;
+  isOnbordingPopupOpen: boolean;
+  isObrodringPopupDataLoaded: boolean;
+  isObrodringTaskDone: boolean;
+  loginPrevLocation: string;
 
   setIsBunnerClosed: React.Dispatch<React.SetStateAction<boolean>>;
   setIsWalletPopupOpen: React.Dispatch<React.SetStateAction<IWaleltPopup>>;
@@ -74,6 +78,10 @@ export interface IAppContext {
   setIsWalletMobileConnectInit: React.Dispatch<React.SetStateAction<boolean>>;
   setSourceInfoItem: (itemName: keyof ISourceInfo, value: string) => void;
   getUserInitialInfo: () => Promise<IAccount>;
+  setIsOnbordingPopupOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsObrodringPopupDataLoaded: React.Dispatch<React.SetStateAction<boolean>>;
+  setIsObrodringTaskDone: React.Dispatch<React.SetStateAction<boolean>>;
+  setLoginPrevLocation: React.Dispatch<React.SetStateAction<string>>;
 }
 
 export const AppProvider = ({ children }: any) => {
@@ -94,10 +102,17 @@ export const AppProvider = ({ children }: any) => {
   });
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
+  const [loginPrevLocation, setLoginPrevLocation] = useState<string>("");
   const [
     isRestrictionForCreationPopupOpen,
     setIsRestrictionForCreationPopupOpen,
   ] = useState<IRestrictionForCreation | null>(null);
+  const [isOnbordingPopupOpen, setIsOnbordingPopupOpen] =
+    useState<boolean>(false);
+  const [isObrodringPopupDataLoaded, setIsObrodringPopupDataLoaded] =
+    useState<boolean>(true);
+  const [isObrodringTaskDone, setIsObrodringTaskDone] =
+    useState<boolean>(false);
   const [isRestrictionForWalletPopupOpen, setIsRestrictionForWalletPopupOpen] =
     useState<IRestrictionForWallet | null>(null);
   const [isInviteReferralsPopupOpen, setIsInviteReferralsPopupOpen] =
@@ -375,6 +390,10 @@ export const AppProvider = ({ children }: any) => {
     isMenuOpen,
     theme,
     sourceInfo,
+    isOnbordingPopupOpen,
+    isObrodringPopupDataLoaded,
+    isObrodringTaskDone,
+    loginPrevLocation,
 
     setIsMenuOpen,
     connectWallet,
@@ -397,6 +416,10 @@ export const AppProvider = ({ children }: any) => {
     setIsRestrictionForCreationPopupOpen,
     setSourceInfoItem,
     getUserInitialInfo,
+    setIsOnbordingPopupOpen,
+    setIsObrodringPopupDataLoaded,
+    setIsObrodringTaskDone,
+    setLoginPrevLocation,
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

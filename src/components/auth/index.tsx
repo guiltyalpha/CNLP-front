@@ -66,6 +66,10 @@ export const Auth: FC<AuthProps> = ({
     AppContext,
     state => state.setAccountInfo,
   );
+  const setIsObrodringPopupOpen = useContextSelector(
+    AppContext,
+    state => state.setIsOnbordingPopupOpen,
+  );
   const isWalletConnected = useContextSelector(
     AppContext,
     state => state.isWalletConnected,
@@ -139,6 +143,10 @@ export const Auth: FC<AuthProps> = ({
           connected: true,
           ...userInfo,
         });
+
+        if (setIsObrodringPopupOpen) {
+          setIsObrodringPopupOpen(true);
+        }
 
         amplitude.captureEvent({
           eventType: "login_complete",

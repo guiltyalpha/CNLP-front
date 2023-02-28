@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { FC, useMemo } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useContextSelector } from "use-context-selector";
@@ -7,14 +7,18 @@ import { Trans } from "@lingui/macro";
 import { useDisconnect, useAccount } from "wagmi";
 import { isMobile } from "react-device-detect";
 
+import { amplitude } from "@analytics";
 import { HelperService, pageName } from "@services";
 import { Image, Icon, Button } from "@components";
 import { AppContext, AnalyticsContext } from "@context";
 
-import st from "./account.module.css";
-import { amplitude } from "@analytics";
+interface AccountProps {
+  redirectUrl?: string;
+}
 
-export const Account = () => {
+import st from "./account.module.css";
+
+export const Account: FC<AccountProps> = ({ redirectUrl = "" }) => {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -52,6 +56,10 @@ export const Account = () => {
   const sendAnalyticsData = useContextSelector(
     AnalyticsContext,
     state => state.sendAnalyticsData,
+  );
+  const setLoginPrevLocation = useContextSelector(
+    AppContext,
+    state => state.setLoginPrevLocation,
   );
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
@@ -208,6 +216,10 @@ export const Account = () => {
             onClick={() => {
               if (setIsMenuOpen) {
                 setIsMenuOpen(false);
+              }
+
+              if (setLoginPrevLocation && redirectUrl !== "") {
+                setLoginPrevLocation(redirectUrl);
               }
             }}
           >

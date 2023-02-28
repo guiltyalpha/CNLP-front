@@ -1,9 +1,9 @@
-import { FC, useState } from "react";
+import { FC } from "react";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Trans } from "@lingui/macro";
 
-import { OnbordingTask } from "@features";
+import { OnbordingTask } from "./components/onbording";
 
 import { Items } from "./components/Items";
 
@@ -14,8 +14,6 @@ interface HeroProps {
 }
 
 export const Hero: FC<HeroProps> = ({ anchorId }) => {
-  const [isPopupOpened, setIsPopupOpened] = useState<boolean>(false);
-
   return (
     <Box
       className={classnames(st.container)}
@@ -58,11 +56,7 @@ export const Hero: FC<HeroProps> = ({ anchorId }) => {
           </Box>
 
           <Box className={st.footer} mb={{ xs: 3 }}>
-            <OnbordingTask
-              isPopupOpened={isPopupOpened}
-              anchorId={anchorId}
-              setIsPopupOpened={setIsPopupOpened}
-            />
+            <OnbordingTask anchorId={anchorId} />
 
             <div className={st.deco} />
           </Box>
