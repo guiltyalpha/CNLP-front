@@ -27,6 +27,11 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({ anchorId }) => {
     state => state.setIsOnbordingPopupOpen,
   );
 
+  const setOnbordingPopupFlow = useContextSelector(
+    AppContext,
+    state => state.setOnbordingPopupFlow,
+  );
+
   return (
     <>
       {isObrodringTaskDone ? (
@@ -40,7 +45,11 @@ export const OnbordingTask: FC<OnbordingTaskProps> = ({ anchorId }) => {
           style="primary"
           loading={!isObrodringPopupDataLoaded}
           onClick={() => {
-            if (setIsObrodringPopupOpen !== undefined) {
+            if (
+              setIsObrodringPopupOpen !== undefined &&
+              setOnbordingPopupFlow !== undefined
+            ) {
+              setOnbordingPopupFlow("task");
               setIsObrodringPopupOpen(true);
             }
           }}

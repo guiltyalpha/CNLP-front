@@ -14,6 +14,8 @@ interface GetRewardProps {
   preHead?: string;
   points: number;
   taskId: number;
+  preTitle?: string;
+  preTitleDesc?: string;
   title?: string;
   description?: string | null;
   isDecor?: boolean;
@@ -28,6 +30,8 @@ export const GetReward: FC<GetRewardProps> = ({
   preHead = "EARNED",
   points,
   taskId,
+  preTitle = "",
+  preTitleDesc = "",
   title = "",
   description = "",
   isDecor = false,
@@ -57,6 +61,19 @@ export const GetReward: FC<GetRewardProps> = ({
   return (
     <>
       {isDecor && <div className={st.wd} />}
+
+      {preTitle && (
+        <Box
+          className={classnames(st.cont, "c-font-20-24 c-fw-500 c-font-color")}
+          component="p"
+          mb={1}
+        >
+          {preTitle}{" "}
+          {preTitleDesc && (
+            <span className="c-font-16-22 c-font-color">{preTitleDesc}</span>
+          )}
+        </Box>
+      )}
 
       <Box className={classnames(st.soc, className)} mb={3}>
         <Icon className={st.icon} name="reward-decor" size="127" />
