@@ -221,8 +221,6 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   )}
 
                 {accountInfo?.connected &&
-                  projectData.status !== LoyaltyProjectStatuses.Soon &&
-                  projectData.projectInvestorInfo.earnedPoints === 0 &&
                   projectData.projectInvestorInfo.nextPrizePool &&
                   place !== 1 && (
                     <Box
