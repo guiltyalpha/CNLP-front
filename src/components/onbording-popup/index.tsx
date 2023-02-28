@@ -119,8 +119,9 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
       return;
     }
 
-    if (!accountInfo?.connected) {
+    if (!accountInfo?.connected && setIsObrodringTaskDone) {
       setCurrentTask(ETasks.SIGN_UP);
+      setIsObrodringTaskDone(false);
 
       return;
     }
