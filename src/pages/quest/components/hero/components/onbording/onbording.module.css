@@ -7,6 +7,10 @@
   width: 100%;
 }
 
+.button p {
+  white-space: pre-wrap;
+}
+
 .anchor {
   padding: 13px 24px;
   display: inline-block;

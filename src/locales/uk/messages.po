@@ -503,9 +503,12 @@ msgstr "Виконуйте завдання, щоб отримати бали т
 #~ msgstr "Communication."
 
 #: src/components/video-quest/index.tsx:142
+msgid "Complete"
+msgstr "Готово"
+
 #: src/features/onbording/index.tsx:167
 msgid "Complete"
-msgstr "Завершити"
+msgstr "Виконайте"
 
 #: src/pages/quest/components/hero/index.tsx:59
 #~ msgid "Complete first task and get reward"
@@ -2374,7 +2377,7 @@ msgstr "закінчився. Ви посіли"
 
 #: src/features/onbording/index.tsx:169
 msgid "first"
-msgstr "перший"
+msgstr "перше"
 
 #: src/pages/home/components/top-section/index.tsx:29
 msgid "for boosting crypto portfolio"
