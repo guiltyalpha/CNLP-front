@@ -7,6 +7,7 @@ import { Icon, Button } from "@components";
 import { AppContext } from "@context";
 
 import st from "./invite-ref-form.module.css";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   className: string;
@@ -60,7 +61,9 @@ export const InviteRefForm = ({ className }: Props) => {
   return (
     <section className={classnames(className, st.wrapper)}>
       <Box className={st["item-wrapper"]}>
-        <p className="c-font-12-16 c-font-color-5">Invite Link</p>
+        <p className="c-font-12-16 c-font-color-5">
+          <Trans>Invite Link</Trans>
+        </p>
 
         <div className={st["item-value"]}>
           <Box className="c-font-14-20 c-font-color" mr={1}>
@@ -89,7 +92,9 @@ export const InviteRefForm = ({ className }: Props) => {
       </Box>
 
       <Box className={st["item-wrapper"]}>
-        <p className="c-font-12-16 c-font-color-5">Invite Code</p>
+        <p className="c-font-12-16 c-font-color-5">
+          <Trans>Invite Code</Trans>
+        </p>
 
         <div className={st["item-value"]}>
           <Box className="c-font-14-20 c-font-color" mr={1}>

@@ -1,7 +1,7 @@
 import { FC, useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 import { LoggerService } from "@services";
 
 import { Icon, Button } from "@components";
@@ -27,7 +27,7 @@ interface GetRewardProps {
 
 export const GetReward: FC<GetRewardProps> = ({
   className,
-  preHead = "EARNED",
+  preHead,
   points,
   taskId,
   preTitle = "",
@@ -80,7 +80,7 @@ export const GetReward: FC<GetRewardProps> = ({
 
         <div>
           <Box className="c-font-13-17 c-font-color-3" component="p">
-            {preHead}
+            {preHead || <Trans>EARNED</Trans>}
           </Box>
 
           <Box className="c-font-44-56 c-font-color-3" component="p">

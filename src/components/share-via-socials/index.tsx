@@ -1,6 +1,7 @@
 import { amplitude } from "@analytics";
 import { Icon } from "@components/UI";
 import { AppContext } from "@context";
+import { Trans } from "@lingui/macro";
 import { useMemo } from "react";
 import { useLocation } from "react-router-dom";
 import {
@@ -61,7 +62,9 @@ export const ShareViaSocials = () => {
 
   return (
     <>
-      <h3 className={st.header}>Share via social</h3>
+      <h3 className={st.header}>
+        <Trans>Share via social</Trans>
+      </h3>
 
       <ul className={st.list}>
         <li className={st.item}>

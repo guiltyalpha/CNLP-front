@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 
 import { Box } from "@mui/material";
 import { DateTime } from "luxon";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Button, PhoneInput } from "@components";
 import { authService } from "@api";
@@ -84,7 +84,10 @@ export const TwoFactorFirstStep = ({
         <Box mb={3}>
           <PhoneInput
             value={phoneValue}
-            placeholder="Enter your phone number"
+            placeholder={t({
+              id: "Enter your phone number",
+              message: "Enter your phone number",
+            })}
             setValue={setPhoneValue}
             isPhoneInvalid={isPhoneInvalid}
             setIsPhoneInvalid={setIsPhoneInvalid}

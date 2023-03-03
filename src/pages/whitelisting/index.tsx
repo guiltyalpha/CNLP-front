@@ -8,7 +8,7 @@ import classnames from "classnames";
 import { useAccount } from "wagmi";
 import * as yup from "yup";
 import { Helmet } from "react-helmet";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { LoggerService } from "@services";
 import { Button, Loader, Input, InfoCard } from "@components";
@@ -337,7 +337,10 @@ const Whitelisting = () => {
               <Grid item sm={6} xs={12} mt={3}>
                 <Input
                   className="c-full-width"
-                  placeholder="Email address"
+                  placeholder={t({
+                    id: "Email address",
+                    message: "Email address",
+                  })}
                   label="EMAIL ADDRESS"
                   name="email"
                   value={formik.values.email}
