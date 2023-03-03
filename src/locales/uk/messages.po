@@ -22,7 +22,7 @@ msgstr ""
 msgid "$0 investment required."
 msgstr "Необхідно $0 інвестицій."
 
-#: src/pages/quest/components/hero/index.tsx:37
+#: src/pages/quest/components/hero/index.tsx:35
 msgid "$0 investment, instant rewards!"
 msgstr "$0 інвестицій, миттєві винагороди!"
 
@@ -166,6 +166,10 @@ msgstr "Активуйте 2FA на новому номері"
 msgid "Activate on new number"
 msgstr "Активувати на новому номері"
 
+#: src/pages/quest/index.tsx:93
+msgid "Active"
+msgstr "Активні"
+
 #: src/pages/account/components/settings/components/personal-info/components/accounts/index.tsx:180
 msgid "Activity accounts"
 msgstr "Облікові записи діяльності"
@@ -173,6 +177,10 @@ msgstr "Облікові записи діяльності"
 #: src/pages/account/components/settings/components/personal-info/components/referral/index.tsx:211
 msgid "Add Code"
 msgstr "Додати код"
+
+#: src/components/auth/components/referral-code-step/index.tsx:366
+msgid "Add Referral Code"
+msgstr "Додати реферальний код"
 
 #: src/components/account-sidebar/index.tsx:183
 #: src/pages/account/components/account-bar/index.tsx:183
@@ -208,7 +216,7 @@ msgstr "Погоджуюсь"
 #~ msgid "All information received by us is collected for the purpose of protecting both you and us. For example, protection against fraudsters, unauthorized use of the site, etc."
 #~ msgstr "All information received by us is collected for the purpose of protecting both you and us. For example, protection against fraudsters, unauthorized use of the site, etc."
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:57
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:59
 msgid "All projects"
 msgstr "Всі проекти"
 
@@ -224,7 +232,11 @@ msgstr "Всі проекти"
 #~ msgid "AlphaGuilty Incom"
 #~ msgstr "AlphaGuilty Incom"
 
-#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:177
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:129
+msgid "AlphaGuilty Income"
+msgstr "Прибуток AlphaGuitly"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:179
 msgid "AlphaGuilty Levels"
 msgstr "Рівні AlphaGuilty"
 
@@ -308,7 +320,11 @@ msgstr "AlphaLauncher"
 #~ msgid "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 #~ msgstr "AlphaLoyalty allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 
-#: src/pages/quest/components/hero/index.tsx:50
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:55
+msgid "AlphaQuest Income"
+msgstr "Прибуток від AlphaQuest"
+
+#: src/pages/quest/components/hero/index.tsx:48
 msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 msgstr "AlphaQuest дозволяє будь-кому розпочати свою подорож у криптовалюту з нуля та продовжити її з альфа-впевненістю."
 
@@ -391,6 +407,10 @@ msgstr "Доступно зараз:"
 msgid "Back"
 msgstr "Назад"
 
+#: src/pages/not-found/index.tsx:23
+msgid "Back to Homepage"
+msgstr "Назад до головної сторінки"
+
 #: src/pages/whitelisting/index.tsx:296
 msgid "Basic information"
 msgstr "Основна інформація"
@@ -408,7 +428,7 @@ msgstr "Найкращі реферали"
 msgid "Buy Now"
 msgstr "Придбати зараз"
 
-#: src/components/auth/components/referral-code-step/index.tsx:369
+#: src/components/auth/components/referral-code-step/index.tsx:398
 msgid "By creating account i agree with"
 msgstr "Створюючи обліковий запис, я погоджуюся з"
 
@@ -416,7 +436,7 @@ msgstr "Створюючи обліковий запис, я погоджуюс�
 #~ msgid "By default, the name is part of your wallet number"
 #~ msgstr "By default, the name is part of your wallet number"
 
-#: src/pages/quest-project/components/connect-account/index.tsx:26
+#: src/pages/quest-project/components/connect-account/index.tsx:27
 msgid "By login, you agree to the"
 msgstr "Увійшовши в систему, ви погоджуєтеся з"
 
@@ -428,7 +448,7 @@ msgstr "Увійшовши в систему, ви погоджуєтеся з"
 #~ msgid "By registering on the Service, you become the owner of your account. Please do not share access to your account, as our Company is not responsible for the loss of access to your account. Keep your password confidential."
 #~ msgstr "By registering on the Service, you become the owner of your account. Please do not share access to your account, as our Company is not responsible for the loss of access to your account. Keep your password confidential."
 
-#: src/pages/whitelisting/index.tsx:470
+#: src/pages/whitelisting/index.tsx:473
 msgid "By submitting this form, you agree to the"
 msgstr "Надсилаючи цю форму, ви погоджуєтеся з"
 
@@ -448,6 +468,10 @@ msgstr "Користуючись цим веб-сайтом, ви погоджу
 #~ msgid "By using this website, you agree to"
 #~ msgstr "By using this website, you agree to"
 
+#: src/pages/home/components/ecosystem/components/item/index.tsx:75
+msgid "COMING"
+msgstr "ВЖЕ"
+
 #: src/pages/terms-and-condition/index.tsx:752
 #~ msgid "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
 #~ msgstr "CRYPTOCURRENCY VALUES CAN FLUCTUATE GREATLY IN VALUE DEPENDING ON MARKET CONDITIONS."
@@ -455,6 +479,10 @@ msgstr "Користуючись цим веб-сайтом, ви погоджу
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
 msgid "Campaign"
 msgstr "Кампанія"
+
+#: src/pages/quest/index.tsx:37
+msgid "Campaigns"
+msgstr "Кампанії"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:107
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:269
@@ -473,9 +501,13 @@ msgstr "Скасувати"
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:142
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:72
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:129
-#: src/pages/quest-project/components/sticky-menu/index.tsx:253
+#: src/pages/quest-project/components/sticky-menu/index.tsx:250
 msgid "Claim"
 msgstr "Клейм"
+
+#: src/pages/quest-project/components/sticky-menu/index.tsx:169
+#~ msgid "Claimable period has not started yet"
+#~ msgstr "Період клейму ще не розпочався."
 
 #: src/pages/quest-project/components/header/index.tsx:180
 msgid "Claimable period:"
@@ -503,10 +535,7 @@ msgstr "Виконуйте завдання, щоб отримати бали т
 #~ msgstr "Communication."
 
 #: src/components/video-quest/index.tsx:142
-msgid "Complete"
-msgstr "Готово"
-
-#: src/features/onbording/index.tsx:167
+#: src/pages/quest/components/hero/components/onbording/index.tsx:58
 msgid "Complete"
 msgstr "Виконайте"
 
@@ -527,6 +556,14 @@ msgstr "Підтвердити"
 msgid "Congrats!"
 msgstr "Вітаємо!"
 
+#: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
+#~ msgid "Congrats! 🎉 Campaign \"{campaingName}\" ended. You took {place}th place and earned:"
+#~ msgstr ""
+
+#: src/components/onbording-popup/index.tsx:401
+msgid "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
+msgstr "Вітаємо! 🎉 Ви завершили перше завдання і отримали бали! Продовжуйте набирати бали щоб отримати винагороду!"
+
 #: src/components/referral-popup-result/index.tsx:63
 msgid "Congratulations, you have successfully joined the referral program"
 msgstr "Вітаємо, ви успішно приєдналися до реферальної програми"
@@ -544,7 +581,7 @@ msgstr "Підключити гаманець"
 msgid "Connect to your MetaMask wallet"
 msgstr "Підключіться до свого гаманця MetaMask"
 
-#: src/components/account/index.tsx:160
+#: src/components/account/index.tsx:168
 msgid "Connect wallet"
 msgstr "Підключити гаманець"
 
@@ -565,7 +602,8 @@ msgstr "Підключити гаманець"
 msgid "Contact Support"
 msgstr "Зверніться до служби підтримки"
 
-#: src/components/auth/components/referral-code-step/index.tsx:358
+#: src/components/auth/components/referral-code-step/index.tsx:387
+#: src/components/onbording-popup/index.tsx:412
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -601,8 +639,8 @@ msgstr "Політика файлів cookie"
 #~ msgid "Cookies."
 #~ msgstr "Cookies."
 
+#: src/components/onbording-popup/index.tsx:215
 #: src/components/tasks/sign-up/components/popup/index.tsx:34
-#: src/features/onbording/index.tsx:194
 msgid "Create Account"
 msgstr "Створити обліковий запис"
 
@@ -610,7 +648,7 @@ msgstr "Створити обліковий запис"
 msgid "Create account"
 msgstr "Створити обліковий запис"
 
-#: src/pages/login/index.tsx:102
+#: src/pages/login/index.tsx:106
 msgid "Create one"
 msgstr "Створіть новий"
 
@@ -622,9 +660,9 @@ msgstr "Створіть новий"
 #~ msgid "Creature Hunters"
 #~ msgstr "Creature Hunters"
 
-#: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:60
-#~ msgid "Current Referral Rank"
-#~ msgstr "Current Referral Rank"
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:89
+msgid "Current Referral Rank"
+msgstr "Поточний реферальний ранг"
 
 #: src/pages/terms-and-condition/index.tsx:227
 #~ msgid "DISCLAIMER, nothing in this Policy means that the Service acts as an investment intermediary, stockbroker or any financial analyst. The Company does not provide consulting services on investments or any other transactions."
@@ -644,6 +682,7 @@ msgstr "ГОТОВО"
 
 #: src/pages/account/components/settings/components/delete/components/delete-popup/index.tsx:82
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:128
+#: src/pages/account/components/settings/index.tsx:36
 msgid "Delete"
 msgstr "Видалити"
 
@@ -689,6 +728,10 @@ msgstr "Відключити обліковий запис"
 msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 msgstr "Подвоїть безпеку, захистивши свій обліковий запис AlphaAccount за допомогою двофакторної автентифікації (2FA)"
 
+#: src/components/get-reward/index.tsx:83
+msgid "EARNED"
+msgstr "Отримано"
+
 #: src/components/time-status/index.tsx:135
 msgid "EXPIRED"
 msgstr "ЗАВЕРШЕНО"
@@ -697,7 +740,7 @@ msgstr "ЗАВЕРШЕНО"
 #~ msgid "EXPLOITS & BUGS. The Service is provided as is, and any exploitation of the Service or errors in program logic and/or code (bugs) constitutes a Prohibited Use and a material breach of this Agreement. Any funds the user may misappropriate in this manner pursuant to this clause shall be considered void and the immediate property of AlphaGuilty, without limit."
 #~ msgstr "EXPLOITS "
 
-#: src/pages/quest/components/hero/index.tsx:35
+#: src/pages/quest/components/hero/index.tsx:33
 msgid "Earn crypto with"
 msgstr "Заробляйте криптовалюту з"
 
@@ -708,6 +751,10 @@ msgstr "Заробляйте криптовалюту з"
 #: src/pages/home/components/alpha-quest-section/index.tsx:24
 msgid "Earn crypto with AlphaQuest"
 msgstr "Заробляйте криптовалюту з AlphaQuest"
+
+#: src/models/Home.ts:45
+msgid "Earn crypto, allocations, and gifts with $0 investment"
+msgstr "Заробляйте крипту за свою активність у соціальних мережах"
 
 #: src/pages/home/components/alphabox-section/index.tsx:17
 msgid "Earn more in 1 presale"
@@ -743,9 +790,10 @@ msgstr "Зароблено"
 #~ msgid "Earned points:"
 #~ msgstr "Earned points:"
 
-#: src/pages/privacy-policy/index.tsx:180
-#~ msgid "Email address"
-#~ msgstr "Email address"
+#: src/components/subscription/index.tsx:173
+#: src/pages/whitelisting/index.tsx:340
+msgid "Email address"
+msgstr "Електронна пошта"
 
 #: src/components/tasks/suggestion-min-task/index.tsx:334
 #: src/components/tasks/suggestion-multiple-task/index.tsx:552
@@ -775,16 +823,19 @@ msgstr "Введіть код, який ви отримали в SMS"
 msgid "Enter your details to delete your account"
 msgstr "Введіть свої дані, щоб видалити обліковий запис"
 
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:119
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:129
-#~ msgid "Enter your phone number"
-#~ msgstr "Enter your phone number"
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:87
+msgid "Enter your phone number"
+msgstr "Введіть свій номер телефону"
 
 #: src/components/events/hero/index.tsx:77
 msgid "Event participants"
 msgstr "Учасники івенту"
 
-#: src/features/onbording/index.tsx:156
+#: src/pages/quest/index.tsx:83
+msgid "Expired"
+msgstr "Термін вийшов"
+
+#: src/pages/quest/components/hero/components/onbording/index.tsx:39
 msgid "Explore more quests"
 msgstr "Знайти більше квестів"
 
@@ -883,6 +934,10 @@ msgstr "Гарантовані та безлотерейні місця для �
 #~ msgid "Have a great project?"
 #~ msgstr "Have a great project?"
 
+#: src/components/onbording-popup/index.tsx:384
+msgid "Here you can get rewards by completing tasks."
+msgstr "Тут ви можете отримувати винагороди, виконуючи завдання."
+
 #: src/pages/privacy-policy/index.tsx:46
 #~ msgid "Herein is provided the privacy policy of AlphaGuilty (owner and operator of"
 #~ msgstr "Herein is provided the privacy policy of AlphaGuilty (owner and operator of"
@@ -911,7 +966,7 @@ msgstr "Сховати"
 msgid "How it works"
 msgstr "Як це працює"
 
-#: src/features/onbording/index.tsx:206
+#: src/components/onbording-popup/index.tsx:241
 msgid "How it works?"
 msgstr "Як це працює?"
 
@@ -975,7 +1030,7 @@ msgstr "ЗАПРОСИ ДРУЗІВ І ЗАРОБЛЯЙ ТОКЕНИ"
 #~ msgid "If you do not want us to use Cookies, you can turn them off in the browser you use."
 #~ msgstr "If you do not want us to use Cookies, you can turn them off in the browser you use."
 
-#: src/components/auth/components/referral-code-step/index.tsx:297
+#: src/components/auth/components/referral-code-step/index.tsx:323
 msgid "If you have a code, you can add it here or later in the settings"
 msgstr "Якщо у вас є код, ви можете додати його тут або пізніше в налаштуваннях"
 
@@ -1023,6 +1078,14 @@ msgstr "Якщо ви хочете перенести свій поточний 
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
 #~ msgstr "In using the website, you agree to be bound by the terms of this Privacy Policy."
 
+#: src/models/Home.ts:86
+msgid "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
+msgstr "Збільште ваш дохід у крипто, запросивши друзів приєднатися до нашої реферальної програми. Хай ваша реферальна мережа заробляє гроші для вас!"
+
+#: src/pages/account/components/settings/index.tsx:25
+msgid "Info"
+msgstr "Дані"
+
 #: src/pages/privacy-policy/index.tsx:95
 #~ msgid "Information about devices (gadgets)."
 #~ msgstr "Information about devices (gadgets)."
@@ -1059,9 +1122,13 @@ msgstr "Встановіть Metamask"
 #~ msgid "Intellectual property rights"
 #~ msgstr "Intellectual property rights"
 
-#: src/components/invite-referrals-popup/index.tsx:129
-#~ msgid "Invite Code"
-#~ msgstr "Invite Code"
+#: src/components/invite-ref-form/index.tsx:96
+msgid "Invite Code"
+msgstr "Інвайт-код"
+
+#: src/components/invite-ref-form/index.tsx:65
+msgid "Invite Link"
+msgstr "Інвайт-лінк"
 
 #: src/pages/referral/components/blocks/components/login-info/index.tsx:73
 msgid "Invite New Referrals"
@@ -1145,7 +1212,7 @@ msgstr "Дізнатися більше"
 #~ msgid "Less"
 #~ msgstr "Less"
 
-#: src/features/onbording/index.tsx:218
+#: src/components/onbording-popup/index.tsx:253
 msgid "Let’s Start"
 msgstr "Давайте Розпочнемо"
 
@@ -1171,7 +1238,7 @@ msgstr "Сподобалося:"
 msgid "Log Out"
 msgstr "Вийти з системи"
 
-#: src/components/account/index.tsx:214
+#: src/components/account/index.tsx:226
 #: src/components/tasks/sign-up/components/popup/index.tsx:46
 #: src/pages/referral/components/blocks/components/login-info/index.tsx:45
 #: src/pages/referral/components/info/components/login-info/index.tsx:62
@@ -1179,7 +1246,7 @@ msgstr "Вийти з системи"
 msgid "Login"
 msgstr "Увійти"
 
-#: src/pages/login/index.tsx:91
+#: src/pages/login/index.tsx:95
 msgid "Login with"
 msgstr "Увійти за допомогою"
 
@@ -1228,7 +1295,7 @@ msgstr "Мінімальний/максимальний розподіл:"
 msgid "Monthly Referral Volume"
 msgstr "Місячний обсяг рефералів"
 
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:122
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:124
 msgid "Monthly vol. for referral rank transfer"
 msgstr "Місячний об. для передачі реферального рангу"
 
@@ -1240,9 +1307,17 @@ msgstr "Місячний об. для передачі реферального 
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
+#: src/models/Home.ts:72
+msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
+msgstr "Мульти-пакетні пресейли - отримайте 3+ цифрові активи в одному сейлі та примножте своє портфоліо."
+
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
 #~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
+
+#: src/models/Home.ts:31
+msgid "Multichain NFT / token sales with guaranteed allocations for real users"
+msgstr "Мультичейн NFT / токен сейли з гарантованими алокаціями для реальних користувачів"
 
 #: src/pages/home/components/top-section/index.tsx:27
 msgid "Multichain ecosystem"
@@ -1261,6 +1336,14 @@ msgstr "НОВЕ"
 #~ msgid "Name"
 #~ msgstr "Name"
 
+#: src/models/Home.ts:100
+msgid "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
+msgstr "Ніколи не пропускайте майбутні пресейли, події, зустрічі та вебінари, які проходять у просторі майже щодня"
+
+#: src/pages/quest/index.tsx:46
+msgid "Newest"
+msgstr "Найновіші"
+
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:261
 msgid "Next claim:"
 msgstr "Наступний клейм:"
@@ -1269,7 +1352,7 @@ msgstr "Наступний клейм:"
 msgid "No Available Tokens"
 msgstr "Немає доступних токенів"
 
-#: src/pages/login/index.tsx:97
+#: src/pages/login/index.tsx:101
 msgid "No account?"
 msgstr "Немає облікового запису?"
 
@@ -1285,7 +1368,7 @@ msgstr "Ніхто не приступав до завдань, будь пер�
 msgid "No projects found."
 msgstr "Жодних проєктів не знайдено."
 
-#: src/pages/quest-project/components/tasks/index.tsx:352
+#: src/pages/quest-project/components/tasks/index.tsx:372
 msgid "No tasks"
 msgstr "Нових завдань не знайдено"
 
@@ -1381,9 +1464,17 @@ msgstr "Наші партнери"
 #~ msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 #~ msgstr "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 
-#: src/components/get-reward/index.tsx:74
+#: src/components/get-reward/index.tsx:91
 msgid "POINTS"
-msgstr "БАЛИ"
+msgstr "БАЛІВ"
+
+#: src/pages/not-found/index.tsx:13
+msgid "Page not found..."
+msgstr "Сторінку не знайдено"
+
+#: src/pages/quest/index.tsx:78
+msgid "Participating"
+msgstr "Приєдналися"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:82
 msgid "Pass Two-Factor Authentication to delete your account"
@@ -1392,6 +1483,10 @@ msgstr "Пройдіть двофакторну автентифікацію, щ
 #: src/pages/privacy-policy/index.tsx:155
 #~ msgid "Personal Information"
 #~ msgstr "Personal Information"
+
+#: src/pages/account/components/settings/index.tsx:26
+msgid "Personal info"
+msgstr "Персональні дані"
 
 #: src/pages/privacy-policy/index.tsx:184
 #~ msgid "Personally submitted preferences"
@@ -1409,7 +1504,7 @@ msgstr "Грати"
 #~ msgid "Please complete the account setup in the"
 #~ msgstr "Please complete the account setup in the"
 
-#: src/pages/whitelisting/index.tsx:427
+#: src/pages/whitelisting/index.tsx:430
 msgid "Please complete the social tasks below. They're provide increased chances of getting whitelisted."
 msgstr "Виконайте наведені нижче соціальні завдання. Вони дають більше шансів потрапити в білий список."
 
@@ -1449,12 +1544,12 @@ msgstr "Повторіть спробу через 24 години"
 #~ msgstr "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
 
 #: src/components/footer/index.tsx:43
-#: src/pages/quest-project/components/connect-account/index.tsx:38
-#: src/pages/whitelisting/index.tsx:487
+#: src/pages/quest-project/components/connect-account/index.tsx:39
+#: src/pages/whitelisting/index.tsx:490
 msgid "Privacy Policy"
 msgstr "Політика конфіденційності"
 
-#: src/components/auth/components/referral-code-step/index.tsx:374
+#: src/components/auth/components/referral-code-step/index.tsx:403
 msgid "Privacy policy"
 msgstr "Політика конфіденційності"
 
@@ -1474,7 +1569,7 @@ msgstr "Приватна група Discord"
 msgid "Project prize pool"
 msgstr "Призовий фонд проєкту"
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:73
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:75
 msgid "Projects"
 msgstr "Проекти"
 
@@ -1487,8 +1582,8 @@ msgid "Raise:"
 msgstr "Підняти:"
 
 #: src/pages/referral/components/blocks/components/current-referral-rank/components/profit/index.tsx:41
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:148
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:159
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:150
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:161
 msgid "Rank"
 msgstr "Ранг"
 
@@ -1497,13 +1592,17 @@ msgstr "Ранг"
 msgid "Referral"
 msgstr "Реферальна програма"
 
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:150
+msgid "Referral Income"
+msgstr "Реферальний прибуток"
+
 #: src/pages/referral/components/blocks/components/referral-income-month/index.tsx:52
 msgid "Referral Income by Month"
 msgstr "Дохід від рефералів за місяцями"
 
-#: src/components/auth/components/referral-code-step/index.tsx:289
+#: src/components/auth/components/referral-code-step/index.tsx:315
 msgid "Referral code"
-msgstr "Промо-Код"
+msgstr "Реферальний код"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
 #~ msgid "Referrals"
@@ -1562,9 +1661,13 @@ msgstr "Обмеження для підключення"
 msgid "Retweets:"
 msgstr "Ретвіти:"
 
-#: src/features/onbording/index.tsx:271
+#: src/components/onbording-popup/index.tsx:313
 msgid "Reward"
 msgstr "Нагорода"
+
+#: src/pages/quest/index.tsx:53
+msgid "Rewards"
+msgstr "Винагороди"
 
 #: src/components/auth/code-step/index.tsx:78
 #: src/components/auth/confirm-step/index.tsx:170
@@ -1586,6 +1689,9 @@ msgstr "SMS з кодом буде надіслано на номер телеф
 #: src/components/sidebar/components/link/index.tsx:90
 #: src/components/sidebar/components/sublinks/index.tsx:119
 #: src/components/time-status/index.tsx:145
+#: src/models/Home.ts:78
+#: src/models/Home.ts:92
+#: src/models/Home.ts:106
 msgid "SOON"
 msgstr "СКОРО"
 
@@ -1613,13 +1719,17 @@ msgstr "Скануйте за допомогою WalletConnect, щоб підк�
 msgid "Scoreboard"
 msgstr "Таблиця Рекордів"
 
+#: src/pages/account/components/settings/index.tsx:31
+msgid "Security"
+msgstr "Безпека"
+
 #: src/pages/privacy-policy/index.tsx:549
 #~ msgid "Security of Personal Information"
 #~ msgstr "Security of Personal Information"
 
 #: src/components/tasks/question-task/index.tsx:378
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:94
-#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:102
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:105
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/first-step/index.tsx:102
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/third-step/index.tsx:107
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/first-step/index.tsx:100
@@ -1654,6 +1764,10 @@ msgstr "Налаштування"
 msgid "Share the referral link. Invite your friends to Sign Up"
 msgstr "Поділіться реферальним посиланням. Запросіть друзів зареєструватися"
 
+#: src/components/share-via-socials/index.tsx:66
+msgid "Share via social"
+msgstr "Поділитися через соцмережі"
+
 #: src/pages/terms-and-condition/index.tsx:578
 #~ msgid "Should any dispute not be resolved to your satisfaction you may pursue remedies in the governing law jurisdiction set forth below."
 #~ msgstr "Should any dispute not be resolved to your satisfaction you may pursue remedies in the governing law jurisdiction set forth below."
@@ -1675,7 +1789,7 @@ msgstr "Показати результати"
 msgid "Show more"
 msgstr "Показати більше"
 
-#: src/components/account/index.tsx:235
+#: src/components/account/index.tsx:247
 msgid "Sign Up"
 msgstr "Зареєструватися"
 
@@ -1687,11 +1801,23 @@ msgstr "Зареєструватися або Увійти"
 #~ msgid "Since the Service is software (a set of codes and different numbers), and this software belongs to our Company, due to the fact that we are trying to develop our Service as much as possible, and this requires constant updates, you agree to update the software that you have downloaded to your gadget. This is necessary solely for the reliable and comfortable use of the Service."
 #~ msgstr "Since the Service is software (a set of codes and different numbers), and this software belongs to our Company, due to the fact that we are trying to develop our Service as much as possible, and this requires constant updates, you agree to update the software that you have downloaded to your gadget. This is necessary solely for the reliable and comfortable use of the Service."
 
-#: src/pages/whitelisting/index.tsx:419
+#: src/pages/whitelisting/index.tsx:422
 msgid "Social media"
 msgstr "Соціальні мережі"
 
-#: src/pages/whitelisting/index.tsx:463
+#: src/pages/quest/index.tsx:88
+msgid "Soon"
+msgstr "Скоро"
+
+#: src/pages/not-found/index.tsx:14
+msgid "Sorry, the page you are looking for doesn't exist"
+msgstr "На жаль, сторінка, яку ви шукаєте, не існує"
+
+#: src/pages/quest/index.tsx:74
+msgid "Statuses"
+msgstr "Статуси"
+
+#: src/pages/whitelisting/index.tsx:466
 msgid "Submit Application"
 msgstr "Подати заявку"
 
@@ -1711,15 +1837,27 @@ msgstr "Змініть мережу гаманця"
 #~ msgid "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
 #~ msgstr "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
 
-#: src/features/onbording/index.tsx:244
+#: src/components/onbording-popup/index.tsx:450
+msgid "TOTAL"
+msgstr "Отримано"
+
+#: src/components/onbording-popup/index.tsx:287
 msgid "Task 1"
 msgstr "Завдання 1"
 
-#: src/features/onbording/index.tsx:257
+#: src/components/onbording-popup/index.tsx:299
 msgid "Task 2"
 msgstr "Завдання 2"
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+#: src/pages/quest-project/components/tasks/index.tsx:256
+msgid "Tasks are disabled, to make them available, please login"
+msgstr "Завдання недоступні, щоб зробити доступними, будь-ласка, залогіньтесь"
+
+#: src/models/Loyalty.ts:214
+msgid "Tasks can range from making a retweet to filling out project feedback forms."
+msgstr "Завдання можуть варіюватися від ретвіту до написання відгуку про проект."
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:74
 msgid "Tasks in"
 msgstr "Завдання в"
 
@@ -1740,8 +1878,8 @@ msgstr "Завдання в"
 #~ msgstr "Terms and conditions"
 
 #: src/components/footer/index.tsx:34
-#: src/pages/quest-project/components/connect-account/index.tsx:31
-#: src/pages/whitelisting/index.tsx:478
+#: src/pages/quest-project/components/connect-account/index.tsx:32
+#: src/pages/whitelisting/index.tsx:481
 msgid "Terms of Service"
 msgstr "Умови обслуговування"
 
@@ -1785,7 +1923,7 @@ msgstr "Умови обслуговування"
 #~ msgid "The User Agreement is an adhesion contract, the terms of which are established by the Service and set forth in this Agreement and/or other documents of the Company."
 #~ msgstr "The User Agreement is an adhesion contract, the terms of which are established by the Service and set forth in this Agreement and/or other documents of the Company."
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:114
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:116
 msgid "The best projects will be shown here"
 msgstr "Тут будуть представлені найкращі проекти"
 
@@ -1802,7 +1940,7 @@ msgstr "Код активний протягом"
 #~ msgid "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
 #~ msgstr "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
 
-#: src/components/subscription/index.tsx:154
+#: src/components/subscription/index.tsx:220
 msgid "The email address you've entered is invalid."
 msgstr "Введена адреса електронної пошти недійсна."
 
@@ -1918,6 +2056,10 @@ msgstr "Щоб створити обліковий запис, виберіть 
 #~ msgid "To establish, exercise or defend any legal claims."
 #~ msgstr "To establish, exercise or defend any legal claims."
 
+#: src/components/onbording-popup/index.tsx:406
+msgid "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward"
+msgstr ""
+
 #: src/pages/privacy-policy/index.tsx:250
 #~ msgid "To identify you as a User for security purposes and to comply with our legal obligations."
 #~ msgstr "To identify you as a User for security purposes and to comply with our legal obligations."
@@ -1954,7 +2096,11 @@ msgstr "Щоб запросити нових користувачів AlphaGuilt
 #~ msgid "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 #~ msgstr "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:85
+#: src/pages/quest/index.tsx:57
+msgid "Token"
+msgstr "Токен"
+
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:87
 msgid "Top 3 projects"
 msgstr "Топ 3 проекти"
 
@@ -1965,6 +2111,10 @@ msgstr "Топ 3 проекти"
 #: src/pages/quest/components/projects/components/project-card/index.tsx:91
 msgid "Total campaign prize-pool"
 msgstr "Загальний призовий фонд кампанії"
+
+#: src/pages/quest/index.tsx:41
+msgid "Trending"
+msgstr "В тренді"
 
 #: src/pages/dashboard/components/allocations/index.tsx:142
 msgid "Try again"
@@ -2004,7 +2154,9 @@ msgstr "Активовано двофакторну автентифікацію
 #~ msgid "User Agreement"
 #~ msgstr "User Agreement"
 
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:109
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:110
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:124
 msgid "Username"
 msgstr "Ім'я користувача"
 
@@ -2089,6 +2241,10 @@ msgstr "Ми пропонуємо різноманітні інструмент�
 #~ msgid "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 #~ msgstr "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 
+#: src/models/Loyalty.ts:225
+msgid "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens."
+msgstr "Ми цінуємо реальних користувачів, а наші алгоритми відсікають ботів. Таким чином, кожен учасник спільноти матиме змогу отримати алокацію і токени."
+
 #: src/pages/privacy-policy/index.tsx:706
 #~ msgid "We will give you access to your Personal Information in the manner requested if that is possible and within a reasonable period. If we refuse your request or cannot give you access in the manner you have requested, we will do what we can to meet your requirements by other means. We may not be required to give you access to your Personal Information in certain circumstances which are set out in the APPs including where it may have an unreasonable impact on other individual's privacy. If we refuse access for such reasons, we will advise you in writing of the refusal and our reasons and the complaint mechanisms available to you."
 #~ msgstr "We will give you access to your Personal Information in the manner requested if that is possible and within a reasonable period. If we refuse your request or cannot give you access in the manner you have requested, we will do what we can to meet your requirements by other means. We may not be required to give you access to your Personal Information in certain circumstances which are set out in the APPs including where it may have an unreasonable impact on other individual's privacy. If we refuse access for such reasons, we will advise you in writing of the refusal and our reasons and the complaint mechanisms available to you."
@@ -2097,7 +2253,7 @@ msgstr "Ми пропонуємо різноманітні інструмент�
 #~ msgid "Website Use"
 #~ msgstr "Website Use"
 
-#: src/pages/login/index.tsx:83
+#: src/pages/login/index.tsx:87
 msgid "Welcome to"
 msgstr "Вітаємо в"
 
@@ -2105,9 +2261,9 @@ msgstr "Вітаємо в"
 #~ msgid "Welcome to AlphaLoyalty"
 #~ msgstr "Welcome to AlphaLoyalty"
 
-#: src/pages/login/index.tsx:83
-#~ msgid "Welcome to AlphaQuest"
-#~ msgstr "Welcome to AlphaQuest"
+#: src/components/onbording-popup/index.tsx:229
+msgid "Welcome to AlphaQuest"
+msgstr "Welcome to AlphaQuest"
 
 #: src/pages/cookies-policy/index.tsx:346
 #~ msgid "What are Cookies?"
@@ -2133,17 +2289,25 @@ msgstr "Вітаємо в"
 #~ msgid "Where is the information stored?"
 #~ msgstr "Where is the information stored?"
 
-#: src/pages/whitelisting/index.tsx:201
-#~ msgid "Whitelist"
-#~ msgstr "Whitelist"
+#: src/models/Home.ts:58
+msgid "White-label services to create blockchain startup or presale from scratch"
+msgstr "Створення блокчейн-стартапу чи пресейлу під ключ"
+
+#: src/pages/quest/index.tsx:67
+msgid "Whitelist"
+msgstr "Вайт-ліст"
 
 #: src/pages/terms-and-condition/index.tsx:255
 #~ msgid "Who can be our User"
 #~ msgstr "Who can be our User"
 
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:103
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:105
 msgid "Will reset"
 msgstr "Буде скинуто"
+
+#: src/models/Loyalty.ts:203
+msgid "With AlphaQuest you can earn crypto by completing tasks of our partners."
+msgstr "З AlphaQuest ви можете заробляти крипту, виконуючи завдання від наших партнерів."
 
 #: src/pages/terms-and-condition/index.tsx:496
 #~ msgid "Without prejudice to any other rights, if a User breaches in whole or in part any provision contained herein, AlphaGuilty reserves the right to take such action as it sees fit, including terminating this Agreement or any other agreement in place with the User and/or taking legal action against such User."
@@ -2185,7 +2349,7 @@ msgstr "Буде скинуто"
 #~ msgid "You can refuse to save Cookies on your device at any time by following the instructions provided."
 #~ msgstr "You can refuse to save Cookies on your device at any time by following the instructions provided."
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:72
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:74
 msgid "You did"
 msgstr "Ви виконали"
 
@@ -2193,7 +2357,7 @@ msgstr "Ви виконали"
 #~ msgid "You did 96 Tasks in 40 Projects"
 #~ msgstr "You did 96 Tasks in 40 Projects"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:216
+#: src/pages/quest-project/components/sticky-menu/index.tsx:214
 msgid "You don’t have any prizes yet. Go and do tasks to get a place in Scoreboard and earn rewards"
 msgstr "У вас поки що немає жодної нагороди. Виконуйте завдання, щоб отримати місце в таблиці рекордів та отримуйте нагороди"
 
@@ -2206,7 +2370,7 @@ msgstr "Ви отримуєте максимум"
 msgid "You have reached login attempt limit."
 msgstr "Ви досягли ліміту спроб входу."
 
-#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:68
+#: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:70
 msgid "You haven't started yet"
 msgstr "Ви ще не почали"
 
@@ -2218,7 +2382,7 @@ msgstr "Ви ще не почали"
 #~ msgid "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
 #~ msgstr "You may choose to deal with us on an anonymous basis or to use a pseudonym unless it is not practicable for us to deal with individuals who we cannot identify or we are required by law to only deal with identified individuals. Also, if you do not provide"
 
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:169
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:171
 msgid "You need"
 msgstr "Вам потрібно"
 
@@ -2226,7 +2390,7 @@ msgstr "Вам потрібно"
 #~ msgid "You need 1,2634,97AL to get the next referral level"
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:233
+#: src/pages/quest-project/components/sticky-menu/index.tsx:230
 msgid "You need to"
 msgstr "Вам потрібно"
 
@@ -2238,7 +2402,7 @@ msgstr "Вам потрібно"
 msgid "You sent"
 msgstr "Ви надіслали"
 
-#: src/components/auth/components/referral-code-step/index.tsx:307
+#: src/components/auth/components/referral-code-step/index.tsx:333
 msgid "You signed up with"
 msgstr "Ви зареєструвалися через"
 
@@ -2278,13 +2442,21 @@ msgstr "Проєкти в яких ви брали участь"
 msgid "Your attempt to join the referral program is unsuccessful. Try to start your own program and invite friends."
 msgstr "Ваша спроба приєднатися до реферальної програми не вдалася. Спробуйте розпочати власну програму і запросити друзів."
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:166
+#: src/pages/quest-project/components/sticky-menu/index.tsx:171
+#~ msgid "Your current prize pool that is relevant to the place in Scoreboard"
+#~ msgstr ""
+
+#: src/pages/quest-project/components/sticky-menu/index.tsx:164
 msgid "Your current prize-pool"
 msgstr "Ваші поточні нагороди"
 
 #: src/pages/referral/components/info/components/friends-complete-tasks/index.tsx:44
 msgid "Your friends complete tasks to earn tokens. The more tasks they’ll complete, the bigger % of profits you'll get"
 msgstr "Ваші друзі мають виконувати завдання, щоб заробити токени. Чим більше завдань вони виконають, тим більший % прибутку ви отримаєте"
+
+#: src/components/onbording-popup/index.tsx:393
+msgid "You’ve already completed your first task by registering on site and got first 20 points."
+msgstr "Ви вже виконали своє перше завдання, зареєструвавшись на сайті, і отримали перші 20 балів."
 
 #: src/components/restriction-for-creation-popup/index.tsx:86
 msgid "account is already used in another account on Platform. To use, disable it in another account."
@@ -2375,7 +2547,7 @@ msgstr "в середньому/місяць"
 msgid "ended. You took"
 msgstr "закінчився. Ви посіли"
 
-#: src/features/onbording/index.tsx:169
+#: src/pages/quest/components/hero/components/onbording/index.tsx:60
 msgid "first"
 msgstr "перше"
 
@@ -2439,7 +2611,7 @@ msgstr "минулий місяць"
 #~ msgid "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 #~ msgstr "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:237
+#: src/pages/quest-project/components/sticky-menu/index.tsx:234
 msgid "more to get"
 msgstr "щоб отримати"
 
@@ -2454,6 +2626,10 @@ msgstr "на"
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:48
 #~ msgid "on 7 ranks, invite new and increase your income"
 #~ msgstr "on 7 ranks, invite new and increase your income"
+
+#: src/pages/not-found/index.tsx:18
+msgid "or has been moved."
+msgstr "або була переміщена."
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:36
 msgid "place"
@@ -2499,9 +2675,9 @@ msgstr "результатів знайдено для"
 #~ msgid "support site"
 #~ msgstr "support site"
 
-#: src/features/onbording/index.tsx:171
+#: src/pages/quest/components/hero/components/onbording/index.tsx:62
 msgid "task and get reward"
-msgstr "завдання та отримайте нагороду"
+msgstr "завдання та отримайте винагороду"
 
 #: src/pages/terms-and-condition/index.tsx:266
 #~ msgid "the telecommunications networks, blockchain networks (such as Binance Smart Chain and Ethereum) and Internet access services required for you to access and use the Service are entirely beyond the control of AlphaGuilty and AlphaGuilty shall have no liability whatsoever for any outages, slowness, capacity constraints or other deficiencies affecting the same; and"
@@ -2515,7 +2691,7 @@ msgstr "завдання та отримайте нагороду"
 msgid "to check the ability to claim"
 msgstr "перевірити можливість заклеймити"
 
-#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:173
+#: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:175
 msgid "to get the next referral level"
 msgstr "щоб отримати наступний реферальний рівень"
 
@@ -2594,6 +2770,56 @@ msgstr "whitelist"
 #: src/pages/terms-and-condition/index.tsx:251
 #~ msgid "your use of the Service is at your sole option, discretion and risk;"
 #~ msgstr "your use of the Service is at your sole option, discretion and risk;"
+
+#: src/components/auth/components/referral-code-step/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/subscription/index.tsx:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Home.ts:
+#: src/models/Loyalty.ts:
+#: src/models/Loyalty.ts:
+#: src/models/Loyalty.ts:
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
+#: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:
+#: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:
+#: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:
+#: src/pages/account/components/settings/index.tsx:
+#: src/pages/account/components/settings/index.tsx:
+#: src/pages/account/components/settings/index.tsx:
+#: src/pages/account/components/settings/index.tsx:
+#: src/pages/not-found/index.tsx:
+#: src/pages/not-found/index.tsx:
+#: src/pages/not-found/index.tsx:
+#: src/pages/not-found/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:169
+#: src/pages/quest-project/components/sticky-menu/index.tsx:170
+#: src/pages/quest-project/components/tasks/index.tsx:
+#: src/pages/whitelisting/index.tsx:
+msgid "{0}"
+msgstr ""
 
 #: src/components/footer/index.tsx:32
 #~ msgid "© 2022 AlphaGuilty."

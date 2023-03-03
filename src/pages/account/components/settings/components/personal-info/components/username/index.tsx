@@ -3,7 +3,7 @@ import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import * as yup from "yup";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Button, Input } from "@components";
 import { LoggerService } from "@services";
@@ -121,7 +121,7 @@ export const Username = () => {
           <Box mb={{ xs: 2, md: formik.errors.username ? 2 : 3 }}>
             <Input
               className="c-full-width"
-              placeholder="Username"
+              placeholder={t({ id: "Username", message: "Username" })}
               name="username"
               value={formik.values.username}
               error={formik.touched.username && Boolean(formik.errors.username)}

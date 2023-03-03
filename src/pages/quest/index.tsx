@@ -4,7 +4,7 @@ import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   ILoyaltyProjects,
@@ -34,27 +34,27 @@ const enum EFilterCategories {
 const anchorId = "projects";
 
 const campaingsSelectData: ISelect = {
-  title: EFilterCategories.trending,
+  title: t({ id: "Campaigns", message: "Campaigns" }),
   items: [
     {
       id: 1,
-      title: LoyaltyProjectTrending.Trending,
+      title: t({ id: "Trending", message: "Trending" }),
       value: LoyaltyProjectTrending.Trending.toLowerCase(),
     },
     {
       id: 2,
-      title: LoyaltyProjectTrending.Newest,
+      title: t({ id: "Newest", message: "Newest" }),
       value: LoyaltyProjectTrending.Newest.toLowerCase(),
     },
   ],
 };
 
 const rewardsSelectData: ISelect = {
-  title: EFilterCategories.rewards,
+  title: t({ id: "Rewards", message: "Rewards" }),
   items: [
     {
       id: 3,
-      title: LoyaltyProjectReward.Token,
+      title: t({ id: "Token", message: "Token" }),
       value: LoyaltyProjectReward.Token.toLowerCase(),
     },
     {
@@ -64,33 +64,33 @@ const rewardsSelectData: ISelect = {
     },
     {
       id: 5,
-      title: LoyaltyProjectReward.Whitelist,
+      title: t({ id: "Whitelist", message: "Whitelist" }),
       value: LoyaltyProjectReward.Whitelist.toLowerCase(),
     },
   ],
 };
 
 const statusesSelectData: ISelect = {
-  title: EFilterCategories.status,
+  title: t({ id: "Statuses", message: "Statuses" }),
   items: [
     {
       id: 6,
-      title: "Participating",
+      title: t({ id: "Participating", message: "Participating" }),
       value: LoyaltyProjectStatuses.Participating.toLowerCase(),
     },
     {
       id: 7,
-      title: "Expired",
+      title: t({ id: "Expired", message: "Expired" }),
       value: LoyaltyProjectStatuses.Expired.toLowerCase(),
     },
     {
       id: 8,
-      title: "Soon",
+      title: t({ id: "Soon", message: "Soon" }),
       value: LoyaltyProjectStatuses.Soon.toLowerCase(),
     },
     {
       id: 9,
-      title: "Active",
+      title: t({ id: "Active", message: "Active" }),
       value: LoyaltyProjectStatuses.Active.toLowerCase(),
     },
   ],

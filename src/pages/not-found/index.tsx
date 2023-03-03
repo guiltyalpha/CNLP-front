@@ -1,4 +1,5 @@
 import { InfoCard } from "@components";
+import { t, Trans } from "@lingui/macro";
 import { Helmet } from "react-helmet";
 
 const NotFound = () => {
@@ -9,11 +10,17 @@ const NotFound = () => {
       </Helmet>
 
       <InfoCard
-        title="Page not found..."
-        subTitle="Sorry, the page you are looking for doesn't exist"
-        subTitle2="or has been moved."
+        title={t({ id: "Page not found...", message: "Page not found..." })}
+        subTitle={t({
+          id: "Sorry, the page you are looking for doesn't exist",
+          message: "Sorry, the page you are looking for doesn't exist",
+        })}
+        subTitle2={t({
+          id: "or has been moved.",
+          message: "or has been moved.",
+        })}
         href="/"
-        actionName="Back to Homepage"
+        actionName={t({ id: "Back to Homepage", message: "Back to Homepage" })}
       />
     </>
   );

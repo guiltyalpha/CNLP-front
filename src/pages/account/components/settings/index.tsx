@@ -10,6 +10,7 @@ import { Security } from "./components/security";
 import { Delete } from "./components/delete";
 
 import st from "./settings.module.css";
+import { t } from "@lingui/macro";
 
 export const Settings = () => {
   const [activeTab, setActiveTab] = useState<TSettingsTabs | string>(
@@ -20,17 +21,19 @@ export const Settings = () => {
     {
       id: 1,
       tab: "Personal info",
-      title: isMobile ? "Info" : "Personal info",
+      title: isMobile
+        ? t({ id: "Info", message: "Info" })
+        : t({ id: "Personal info", message: "Personal info" }),
     },
     {
       id: 2,
       tab: "Security",
-      title: "Security",
+      title: t({ id: "Security", message: "Security" }),
     },
     {
       id: 3,
       tab: "Delete",
-      title: "Delete",
+      title: t({ id: "Delete", message: "Delete" }),
     },
   ];
 
