@@ -6,7 +6,7 @@ import { Box } from "@mui/material";
 import { Helmet } from "react-helmet";
 import { DateTime } from "luxon";
 
-import { AppContext } from "@context";
+import { AppContext, TranslatorContext } from "@context";
 
 import { AccountBar } from "./components/account-bar";
 import { MainActivity } from "./components/main-activity";
@@ -33,6 +33,10 @@ const Account = () => {
     state => state.isWalletConnected,
   );
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+  const currentLanguage = useContextSelector(
+    TranslatorContext,
+    state => state.language,
+  );
 
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
 
@@ -135,7 +139,11 @@ const Account = () => {
           component="h3"
           mb={{ xs: 2, md: 3 }}
         >
-          {accountPageActiveTab}
+          {currentLanguage === "en"
+            ? accountPageActiveTab
+            : accountPageActiveTab === "Main Activity"
+            ? "Основна активність"
+            : "Налаштування"}
         </Box>
 
         <Box className={st.sticky}>

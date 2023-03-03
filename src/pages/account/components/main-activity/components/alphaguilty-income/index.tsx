@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Box } from "@mui/system";
 import { useContextSelector } from "use-context-selector";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { ShowMore, Table, Gauge } from "@components";
@@ -125,7 +125,9 @@ export const AlphaguiltyIncome = () => {
   return (
     <section className={st.content}>
       <Box component="header" className={st.header}>
-        <p className="c-font-14-20 c-font-color">AlphaGuilty Income</p>
+        <p className="c-font-14-20 c-font-color">
+          <Trans>AlphaGuilty Income</Trans>
+        </p>
       </Box>
 
       {currentLevel !== null && totalTokens >= 0 && levels.length > 0 && (
@@ -145,7 +147,7 @@ export const AlphaguiltyIncome = () => {
         mt={{ xs: currentLevel && nextLevel && totalTokens && levels ? 0 : 2 }}
       >
         <Info
-          title="Referral Income"
+          title={t({ id: "Referral Income", message: "Referral Income" })}
           subtitle="Claimed"
           points={referralIncome}
         />
