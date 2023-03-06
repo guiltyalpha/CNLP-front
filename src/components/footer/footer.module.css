@@ -39,7 +39,7 @@
 .link {
   color: var(--footer-nav-color);
   text-decoration: underline;
-  transition: color .3s;
+  transition: color 0.3s;
 }
 
 .link:hover {
@@ -48,8 +48,10 @@
 }
 
 .divider {
-  margin: 0 .3rem;
-  color: var(--footer-nav-color);
+  margin: 0 0.3rem;
+  background-color: var(--footer-nav-color);
+  width: 1px;
+  min-height: 100%;
 }
 
 .title {

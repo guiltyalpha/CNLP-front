@@ -132,6 +132,13 @@ export enum LoyaltyProjectStatuses {
   Active = "active",
 }
 
+export enum LoyaltyProjectStatusesUK {
+  Soon = "скоро",
+  Expired = "термін вийшов",
+  Participating = "приєдналися",
+  Active = "активні",
+}
+
 export enum LoyaltyProjectReward {
   Token = "Token",
   NFT = "NFT",

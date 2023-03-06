@@ -14,6 +14,7 @@ import { Button, Icon, Input } from "@components";
 import { useOnClickOutside } from "@hooks";
 
 import st from "./search-input.module.css";
+import { t } from "@lingui/macro";
 
 interface SearchInputProps {
   items: string[];
@@ -86,7 +87,7 @@ export const SearchInput: FC<SearchInputProps> = ({
         <Input
           type="text"
           value={inputValue}
-          placeholder={"Search"}
+          placeholder={t({ id: "Search", message: "Search" })}
           clearBtn={false}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             const { value } = e.target;
