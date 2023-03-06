@@ -29,12 +29,14 @@ export const Trop: FC<Props> = ({ place, localPoints }) => {
           <Icon name="trop" width="104" height="107" />
         </div>
 
-        <p className={classnames(st.text, "c-font-10-10 c-font-color-3")}>
-          <Trans>Scoreboard</Trans>
-        </p>
-        <p className={classnames(st.text, "c-font-10-10 c-font-color-3")}>
-          <Trans>place</Trans>
-        </p>
+        <Trans>
+          <p className={classnames(st.text, "c-font-10-10 c-font-color-3")}>
+            Scoreboard
+          </p>
+          <p className={classnames(st.text, "c-font-10-10 c-font-color-3")}>
+            place
+          </p>
+        </Trans>
 
         <div className={st.decor} />
       </Box>

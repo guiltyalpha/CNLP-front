@@ -3,11 +3,11 @@ import { Box } from "@mui/material";
 import classnames from "classnames";
 import { useLocation } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Scroll, Decor, Account, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
-import { PATHS, MENU, IMenuItem, ELinks } from "@models";
+import { PATHS, MENU, IMenuItem, ELinks, EPATH_IDS } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
@@ -15,6 +15,164 @@ import { SLink } from "./components/link";
 import st from "./sidebar.module.css";
 
 export const Sidebar = () => {
+  const MENU: IMenuItem[] = [
+    {
+      id: EPATH_IDS.HOME,
+      path: "/",
+      icon: "menu-home",
+      title: t({ id: "Home", message: "Home" }),
+      type: "self",
+      status: "active",
+      closeMenu: true,
+    },
+    {
+      id: EPATH_IDS.LOYALTY,
+      path: "/quest",
+      icon: "menu-loyalty",
+      title: "AlphaQuest",
+      type: "self",
+      status: "new",
+      closeMenu: true,
+    },
+    {
+      id: EPATH_IDS.REFERRAL,
+      path: "/referral",
+      icon: "menu-referral",
+      title: t({ id: "Referral sidebar", message: "Referral" }),
+      type: "self",
+      status: "new",
+      closeMenu: true,
+    },
+    {
+      id: EPATH_IDS.COMMUNITY,
+      icon: "menu-community",
+      title: t({ id: "Community", message: "Community" }),
+      status: "active",
+      sublist: [
+        {
+          id: 1,
+          path: ELinks.twitter,
+          title: "Twitter",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 2,
+          path: ELinks.telegram,
+          title: "Telegram",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 3,
+          path: ELinks.discord,
+          title: "Discord",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 5,
+          path: ELinks.tiktok,
+          title: "TikTok",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 6,
+          path: ELinks.youtube,
+          title: "Youtube",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+      ],
+    },
+    {
+      id: EPATH_IDS.KNOWLEDGE,
+      icon: "menu-knowledge",
+      title: "AlphaAcademy",
+      status: "active",
+      sublist: [
+        {
+          id: 2,
+          path: process.env.REACT_APP_BLOG_HOST || "/",
+          title: "Blog",
+          type: "reopen",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 3,
+          path: ELinks.youtube,
+          title: "Videos",
+          type: "redirect",
+          status: "active",
+          closeMenu: true,
+        },
+      ],
+    },
+    {
+      id: EPATH_IDS.EVENTS,
+      icon: "menu-events",
+      title: t({ id: "Events", message: "Events" }),
+      status: "active",
+      sublist: [
+        {
+          id: 1,
+          path: "/events/twitterspace2",
+          title: "Twitter space 2",
+          type: "self",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 2,
+          path: "/events/online-meetup",
+          title: "Online meetup",
+          type: "self",
+          status: "active",
+          closeMenu: true,
+        },
+      ],
+    },
+    {
+      id: EPATH_IDS.MORE,
+      icon: "menu-more",
+      title: t({ id: "More", message: "More" }),
+      status: "active",
+      sublist: [
+        {
+          id: 1,
+          path: "/terms-and-condition",
+          title: "Terms and Conditions",
+          type: "self",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 2,
+          path: "/privacy-policy",
+          title: "Privacy Policy",
+          type: "self",
+          status: "active",
+          closeMenu: true,
+        },
+        {
+          id: 3,
+          path: "/cookies-policy",
+          title: "Cookies Policy",
+          type: "self",
+          status: "active",
+          closeMenu: true,
+        },
+      ],
+    },
+  ];
+
   const location = useLocation();
   const [openedMenu, setOpenedMenu] = useState<number | null>(null);
   const [menu] = useState<IMenuItem[]>(MENU);
