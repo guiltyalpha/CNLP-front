@@ -23,8 +23,8 @@ msgid "$0 investment required."
 msgstr "Необхідно $0 інвестицій."
 
 #: src/pages/quest/components/hero/index.tsx:35
-msgid "$0 investment, instant rewards!"
-msgstr "$0 інвестицій, миттєві винагороди!"
+#~ msgid "$0 investment, instant rewards!"
+#~ msgstr "$0 інвестицій, миттєві винагороди!"
 
 #: src/pages/terms-and-condition/index.tsx:58
 #~ msgid "(hereinafter referred to as the \"User Agreement\" and/or the \"Agreement\" and/or the \"Policy\") is an agreement that regulates the relationship between the User and the Service."
@@ -121,6 +121,10 @@ msgstr "$0 інвестицій, миттєві винагороди!"
 #: src/pages/terms-and-condition/index.tsx:557
 #~ msgid "9. Disputes"
 #~ msgstr "9. Disputes"
+
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:32
+msgid "<0>Scoreboard</0><1>place</1>"
+msgstr "<0>Твоє місце</0><1></1>"
 
 #: src/pages/terms-and-condition/index.tsx:122
 #~ msgid "A Project"
@@ -234,7 +238,7 @@ msgstr "Всі проекти"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:129
 msgid "AlphaGuilty Income"
-msgstr "Прибуток AlphaGuitly"
+msgstr "Прибуток AlphaGuilty"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:179
 msgid "AlphaGuilty Levels"
@@ -272,7 +276,7 @@ msgstr "Рівні AlphaGuilty"
 #~ msgid "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
 #~ msgstr "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
 
-#: src/pages/home/components/ecosystem/index.tsx:25
+#: src/pages/home/components/ecosystem/index.tsx:111
 msgid "AlphaGuilty offers a crypto-gaining ecosystem"
 msgstr "AlphaGuilty пропонує екосистему крипто-прибутку"
 
@@ -324,9 +328,9 @@ msgstr "AlphaLauncher"
 msgid "AlphaQuest Income"
 msgstr "Прибуток від AlphaQuest"
 
-#: src/pages/quest/components/hero/index.tsx:48
+#: src/pages/quest/components/hero/index.tsx:50
 msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
-msgstr "AlphaQuest дозволяє будь-кому розпочати свою подорож у криптовалюту з нуля та продовжити її з альфа-впевненістю."
+msgstr "AlphaQuest дозволяє будь-кому розпочати свою подорож у крипті з нуля і отримувати прибуток"
 
 #: src/pages/home/components/apply-section/index.tsx:35
 msgid "AlphaQuest is a task platform with a unique algorithm for rewarding real users that will increase your product LTV and retention & boost your followers count and engagement in Social Media."
@@ -533,6 +537,10 @@ msgstr "Виконуйте завдання, щоб отримати бали т
 #: src/pages/privacy-policy/index.tsx:253
 #~ msgid "Communication."
 #~ msgstr "Communication."
+
+#: src/components/sidebar/index.tsx:49
+msgid "Community"
+msgstr "Спільнота"
 
 #: src/components/video-quest/index.tsx:142
 #: src/pages/quest/components/hero/components/onbording/index.tsx:58
@@ -741,8 +749,12 @@ msgstr "ЗАВЕРШЕНО"
 #~ msgstr "EXPLOITS "
 
 #: src/pages/quest/components/hero/index.tsx:33
-msgid "Earn crypto with"
-msgstr "Заробляйте криптовалюту з"
+#~ msgid "Earn crypto with"
+#~ msgstr "Заробляйте криптовалюту з"
+
+#: src/pages/quest/components/hero/index.tsx:33
+msgid "Earn crypto with <0>AlphaQuest</0> $0 investment, instant rewards!"
+msgstr "Заробляйте крипту за свою активність у соціальних мережах в <0>AlphaQuest</0>"
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:20
 #~ msgid "Earn crypto with AlphaLoyalty"
@@ -752,7 +764,7 @@ msgstr "Заробляйте криптовалюту з"
 msgid "Earn crypto with AlphaQuest"
 msgstr "Заробляйте криптовалюту з AlphaQuest"
 
-#: src/models/Home.ts:45
+#: src/pages/home/components/ecosystem/index.tsx:32
 msgid "Earn crypto, allocations, and gifts with $0 investment"
 msgstr "Заробляйте крипту за свою активність у соціальних мережах"
 
@@ -831,6 +843,10 @@ msgstr "Введіть свій номер телефону"
 msgid "Event participants"
 msgstr "Учасники івенту"
 
+#: src/components/sidebar/index.tsx:121
+msgid "Events"
+msgstr "Події"
+
 #: src/pages/quest/index.tsx:83
 msgid "Expired"
 msgstr "Термін вийшов"
@@ -899,11 +915,11 @@ msgstr "Часті запитання"
 msgid "Get access to the $ALPHAG token sale!"
 msgstr "Отримайте доступ до розпродажу токенів $ALPHAG!"
 
-#: src/components/sidebar/index.tsx:106
+#: src/components/sidebar/index.tsx:264
 #: src/pages/home/components/apply-section/index.tsx:48
 #: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
-msgstr "На звязку"
+msgstr "Звʼязатися з нами"
 
 #: src/pages/privacy-policy/index.tsx:430
 #~ msgid "Get information about yourself. You can request the information we have received about you. Deleting information about yourself. You have the right to contact us with a request to delete information about you. In this case, after consideration and satisfaction of your request, all information will be deleted within 30 working days."
@@ -945,6 +961,10 @@ msgstr "Тут ви можете отримувати винагороди, ви
 #: src/components/UI/show-more/index.tsx:65
 msgid "Hide"
 msgstr "Сховати"
+
+#: src/components/sidebar/index.tsx:23
+msgid "Home"
+msgstr "Головна"
 
 #: src/pages/privacy-policy/index.tsx:177
 #~ msgid "Hotjar's support site"
@@ -1078,9 +1098,9 @@ msgstr "Якщо ви хочете перенести свій поточний 
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
 #~ msgstr "In using the website, you agree to be bound by the terms of this Privacy Policy."
 
-#: src/models/Home.ts:86
+#: src/pages/home/components/ecosystem/index.tsx:73
 msgid "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
-msgstr "Збільште ваш дохід у крипто, запросивши друзів приєднатися до нашої реферальної програми. Хай ваша реферальна мережа заробляє гроші для вас!"
+msgstr "Збільшіть ваш дохід у крипто, запросивши друзів приєднатися до нашої реферальної програми. Хай ваша реферальна мережа заробляє гроші для вас!"
 
 #: src/pages/account/components/settings/index.tsx:25
 msgid "Info"
@@ -1299,23 +1319,23 @@ msgstr "Місячний обсяг рефералів"
 msgid "Monthly vol. for referral rank transfer"
 msgstr "Місячний об. для передачі реферального рангу"
 
-#: src/pages/quest-project/components/header/index.tsx:124
-#~ msgid "More"
-#~ msgstr "More"
+#: src/components/sidebar/index.tsx:145
+msgid "More"
+msgstr "Додатково"
 
 #: src/pages/cookies-policy/index.tsx:626
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
-#: src/models/Home.ts:72
+#: src/pages/home/components/ecosystem/index.tsx:59
 msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
-msgstr "Мульти-пакетні пресейли - отримайте 3+ цифрові активи в одному сейлі та примножте своє портфоліо."
+msgstr "Мульти-пакетні пресейли - отримайте 3+ цифрові активи в одному сейлі та примножте своє портфоліо"
 
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
 #~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
 
-#: src/models/Home.ts:31
+#: src/pages/home/components/ecosystem/index.tsx:18
 msgid "Multichain NFT / token sales with guaranteed allocations for real users"
 msgstr "Мультичейн NFT / токен сейли з гарантованими алокаціями для реальних користувачів"
 
@@ -1336,7 +1356,7 @@ msgstr "НОВЕ"
 #~ msgid "Name"
 #~ msgstr "Name"
 
-#: src/models/Home.ts:100
+#: src/pages/home/components/ecosystem/index.tsx:87
 msgid "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
 msgstr "Ніколи не пропускайте майбутні пресейли, події, зустрічі та вебінари, які проходять у просторі майже щодня"
 
@@ -1492,6 +1512,10 @@ msgstr "Персональні дані"
 #~ msgid "Personally submitted preferences"
 #~ msgstr "Personally submitted preferences"
 
+#: src/pages/quest-project/components/scoreboard/index.tsx:38
+msgid "Place"
+msgstr "МICЦЕ"
+
 #: src/pages/terms-and-condition/index.tsx:241
 #~ msgid "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
 #~ msgstr "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
@@ -1529,6 +1553,10 @@ msgstr "Будь ласка, введіть свій код автентифік
 #: src/pages/account/components/settings/components/limit-message/index.tsx:28
 msgid "Please try again in 24 hours"
 msgstr "Повторіть спробу через 24 години"
+
+#: src/pages/quest-project/components/scoreboard/index.tsx:93
+msgid "Points"
+msgstr "БАЛИ"
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:268
 #: src/pages/project/components/sticky-menu/index.tsx:719
@@ -1603,6 +1631,10 @@ msgstr "Дохід від рефералів за місяцями"
 #: src/components/auth/components/referral-code-step/index.tsx:315
 msgid "Referral code"
 msgstr "Реферальний код"
+
+#: src/components/sidebar/index.tsx:41
+msgid "Referral sidebar"
+msgstr "Реферали"
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
 #~ msgid "Referrals"
@@ -1689,9 +1721,9 @@ msgstr "SMS з кодом буде надіслано на номер телеф
 #: src/components/sidebar/components/link/index.tsx:90
 #: src/components/sidebar/components/sublinks/index.tsx:119
 #: src/components/time-status/index.tsx:145
-#: src/models/Home.ts:78
-#: src/models/Home.ts:92
-#: src/models/Home.ts:106
+#: src/pages/home/components/ecosystem/index.tsx:65
+#: src/pages/home/components/ecosystem/index.tsx:79
+#: src/pages/home/components/ecosystem/index.tsx:93
 msgid "SOON"
 msgstr "СКОРО"
 
@@ -1716,8 +1748,12 @@ msgid "Scan with WalletConnect to connect"
 msgstr "Скануйте за допомогою WalletConnect, щоб підключитися"
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:33
-msgid "Scoreboard"
-msgstr "Таблиця Рекордів"
+#~ msgid "Scoreboard"
+#~ msgstr "Таблиця Рекордів"
+
+#: src/components/search-input/index.tsx:90
+msgid "Search"
+msgstr ""
 
 #: src/pages/account/components/settings/index.tsx:31
 msgid "Security"
@@ -1853,7 +1889,7 @@ msgstr "Завдання 2"
 msgid "Tasks are disabled, to make them available, please login"
 msgstr "Завдання недоступні, щоб зробити доступними, будь-ласка, залогіньтесь"
 
-#: src/models/Loyalty.ts:214
+#: src/pages/quest/components/hero/components/Items/index.tsx:23
 msgid "Tasks can range from making a retweet to filling out project feedback forms."
 msgstr "Завдання можуть варіюватися від ретвіту до написання відгуку про проект."
 
@@ -2108,7 +2144,7 @@ msgstr "Топ 3 проекти"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:91
+#: src/pages/quest/components/projects/components/project-card/index.tsx:119
 msgid "Total campaign prize-pool"
 msgstr "Загальний призовий фонд кампанії"
 
@@ -2150,6 +2186,10 @@ msgstr "Активовано двофакторну автентифікацію
 #~ msgid "Use of Website"
 #~ msgstr "Use of Website"
 
+#: src/pages/quest-project/components/scoreboard/index.tsx:69
+msgid "User"
+msgstr "КОРИСТУВАЧ"
+
 #: src/pages/terms-and-condition/index.tsx:56
 #~ msgid "User Agreement"
 #~ msgstr "User Agreement"
@@ -2176,7 +2216,7 @@ msgstr "Переглянути передпродажі"
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
 #~ msgstr "WEDNESDAY, SEPTEMBER.7"
 
-#: src/components/sidebar/index.tsx:95
+#: src/components/sidebar/index.tsx:253
 #: src/pages/home/components/apply-section/index.tsx:23
 msgid "Want to Boost community of your Project?"
 msgstr "Хочете посилити комьюніті свого проєкту?"
@@ -2241,7 +2281,7 @@ msgstr "Ми пропонуємо різноманітні інструмент�
 #~ msgid "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 #~ msgstr "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 
-#: src/models/Loyalty.ts:225
+#: src/pages/quest/components/hero/components/Items/index.tsx:34
 msgid "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens."
 msgstr "Ми цінуємо реальних користувачів, а наші алгоритми відсікають ботів. Таким чином, кожен учасник спільноти матиме змогу отримати алокацію і токени."
 
@@ -2289,7 +2329,7 @@ msgstr "Welcome to AlphaQuest"
 #~ msgid "Where is the information stored?"
 #~ msgstr "Where is the information stored?"
 
-#: src/models/Home.ts:58
+#: src/pages/home/components/ecosystem/index.tsx:45
 msgid "White-label services to create blockchain startup or presale from scratch"
 msgstr "Створення блокчейн-стартапу чи пресейлу під ключ"
 
@@ -2305,7 +2345,7 @@ msgstr "Вайт-ліст"
 msgid "Will reset"
 msgstr "Буде скинуто"
 
-#: src/models/Loyalty.ts:203
+#: src/pages/quest/components/hero/components/Items/index.tsx:12
 msgid "With AlphaQuest you can earn crypto by completing tasks of our partners."
 msgstr "З AlphaQuest ви можете заробляти крипту, виконуючи завдання від наших партнерів."
 
@@ -2632,14 +2672,14 @@ msgid "or has been moved."
 msgstr "або була переміщена."
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:36
-msgid "place"
-msgstr "місце"
+#~ msgid "place"
+#~ msgstr "місце"
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:97
 msgid "place and earned:"
 msgstr "місце та отримали:"
 
-#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:45
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:47
 msgid "points"
 msgstr "балів"
 
@@ -2778,19 +2818,13 @@ msgstr "whitelist"
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
+#: src/components/search-input/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
 #: src/components/subscription/index.tsx:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Loyalty.ts:
-#: src/models/Loyalty.ts:
-#: src/models/Loyalty.ts:
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:
@@ -2799,10 +2833,22 @@ msgstr "whitelist"
 #: src/pages/account/components/settings/index.tsx:
 #: src/pages/account/components/settings/index.tsx:
 #: src/pages/account/components/settings/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
@@ -2814,12 +2860,19 @@ msgstr "whitelist"
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/sticky-menu/index.tsx:169
 #: src/pages/quest-project/components/sticky-menu/index.tsx:170
 #: src/pages/quest-project/components/tasks/index.tsx:
 #: src/pages/whitelisting/index.tsx:
 msgid "{0}"
 msgstr ""
+
+#: src/components/count-down/index.tsx:8
+msgid "{0}d : {1}h : {2}m : {3}s"
+msgstr "{0}д : {1}г : {2}х : {3}с"
 
 #: src/components/footer/index.tsx:32
 #~ msgid "© 2022 AlphaGuilty."

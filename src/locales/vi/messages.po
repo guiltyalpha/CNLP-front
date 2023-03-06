@@ -23,8 +23,8 @@ msgid "$0 investment required."
 msgstr "Yêu cầu đầu tư $0."
 
 #: src/pages/quest/components/hero/index.tsx:35
-msgid "$0 investment, instant rewards!"
-msgstr "Đầu tư $0, phần thưởng ngay lập tức!"
+#~ msgid "$0 investment, instant rewards!"
+#~ msgstr "Đầu tư $0, phần thưởng ngay lập tức!"
 
 #: src/pages/terms-and-condition/index.tsx:58
 #~ msgid "(hereinafter referred to as the \"User Agreement\" and/or the \"Agreement\" and/or the \"Policy\") is an agreement that regulates the relationship between the User and the Service."
@@ -121,6 +121,10 @@ msgstr "Đầu tư $0, phần thưởng ngay lập tức!"
 #: src/pages/terms-and-condition/index.tsx:557
 #~ msgid "9. Disputes"
 #~ msgstr "9. Disputes"
+
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:32
+msgid "<0>Scoreboard</0><1>place</1>"
+msgstr ""
 
 #: src/pages/terms-and-condition/index.tsx:122
 #~ msgid "A Project"
@@ -272,7 +276,7 @@ msgstr "Mức độ tội lỗi Alpha"
 #~ msgid "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
 #~ msgstr "AlphaGuilty may assign, transfer, charge, sub-license, or deal in any other manner with this Agreement, or sub-contract any of its rights and obligations under this Agreement, to any other party."
 
-#: src/pages/home/components/ecosystem/index.tsx:25
+#: src/pages/home/components/ecosystem/index.tsx:111
 msgid "AlphaGuilty offers a crypto-gaining ecosystem"
 msgstr "AlphaGuilty cung cấp một hệ sinh thái kiếm tiền bằng tiền điện tử"
 
@@ -324,7 +328,7 @@ msgstr "Trình khởi chạy Alpha"
 msgid "AlphaQuest Income"
 msgstr ""
 
-#: src/pages/quest/components/hero/index.tsx:48
+#: src/pages/quest/components/hero/index.tsx:50
 msgid "AlphaQuest allows anyone to start their journey in crypto from scratch and continue it with Alpha confidence."
 msgstr "AlphaQuest cho phép mọi người bắt đầu hành trình của họ bằng tiền điện tử từ đầu và tiếp tục hành trình đó với sự tự tin của Alpha."
 
@@ -534,6 +538,10 @@ msgstr "Leo lên bảng điểm nhiệm vụ bằng cách kiếm điểm, hoàn 
 #~ msgid "Communication."
 #~ msgstr "Communication."
 
+#: src/components/sidebar/index.tsx:49
+msgid "Community"
+msgstr ""
+
 #: src/components/video-quest/index.tsx:142
 #: src/pages/quest/components/hero/components/onbording/index.tsx:58
 msgid "Complete"
@@ -741,8 +749,12 @@ msgstr "HẾT HẠN"
 #~ msgstr "EXPLOITS "
 
 #: src/pages/quest/components/hero/index.tsx:33
-msgid "Earn crypto with"
-msgstr "Kiếm tiền điện tử với"
+#~ msgid "Earn crypto with"
+#~ msgstr "Kiếm tiền điện tử với"
+
+#: src/pages/quest/components/hero/index.tsx:33
+msgid "Earn crypto with <0>AlphaQuest</0> $0 investment, instant rewards!"
+msgstr ""
 
 #: src/pages/home/components/alpha-loyalty-section/index.tsx:20
 #~ msgid "Earn crypto with AlphaLoyalty"
@@ -752,7 +764,7 @@ msgstr "Kiếm tiền điện tử với"
 msgid "Earn crypto with AlphaQuest"
 msgstr "Kiếm tiền điện tử với AlphaQuest"
 
-#: src/models/Home.ts:45
+#: src/pages/home/components/ecosystem/index.tsx:32
 msgid "Earn crypto, allocations, and gifts with $0 investment"
 msgstr ""
 
@@ -831,6 +843,10 @@ msgstr "Enter your phone number"
 msgid "Event participants"
 msgstr "người tham gia sự kiện"
 
+#: src/components/sidebar/index.tsx:121
+msgid "Events"
+msgstr ""
+
 #: src/pages/quest/index.tsx:83
 msgid "Expired"
 msgstr ""
@@ -899,7 +915,7 @@ msgstr "Các câu hỏi thường gặp"
 msgid "Get access to the $ALPHAG token sale!"
 msgstr "Nhận quyền truy cập vào đợt bán mã thông báo $ALPHAG!"
 
-#: src/components/sidebar/index.tsx:106
+#: src/components/sidebar/index.tsx:264
 #: src/pages/home/components/apply-section/index.tsx:48
 #: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
@@ -945,6 +961,10 @@ msgstr ""
 #: src/components/UI/show-more/index.tsx:65
 msgid "Hide"
 msgstr "Trốn"
+
+#: src/components/sidebar/index.tsx:23
+msgid "Home"
+msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:177
 #~ msgid "Hotjar's support site"
@@ -1078,7 +1098,7 @@ msgstr "Nếu bạn muốn chuyển tiến độ AlphaQuest hiện tại của m
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
 #~ msgstr "In using the website, you agree to be bound by the terms of this Privacy Policy."
 
-#: src/models/Home.ts:86
+#: src/pages/home/components/ecosystem/index.tsx:73
 msgid "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
 msgstr ""
 
@@ -1299,15 +1319,15 @@ msgstr "Khối lượng giới thiệu hàng tháng"
 msgid "Monthly vol. for referral rank transfer"
 msgstr "Tập hàng tháng để chuyển xếp hạng giới thiệu"
 
-#: src/pages/quest-project/components/header/index.tsx:124
-#~ msgid "More"
-#~ msgstr "More"
+#: src/components/sidebar/index.tsx:145
+msgid "More"
+msgstr "More"
 
 #: src/pages/cookies-policy/index.tsx:626
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
-#: src/models/Home.ts:72
+#: src/pages/home/components/ecosystem/index.tsx:59
 msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
 msgstr ""
 
@@ -1315,7 +1335,7 @@ msgstr ""
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
 #~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
 
-#: src/models/Home.ts:31
+#: src/pages/home/components/ecosystem/index.tsx:18
 msgid "Multichain NFT / token sales with guaranteed allocations for real users"
 msgstr ""
 
@@ -1336,7 +1356,7 @@ msgstr "MỚI"
 #~ msgid "Name"
 #~ msgstr "Name"
 
-#: src/models/Home.ts:100
+#: src/pages/home/components/ecosystem/index.tsx:87
 msgid "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
 msgstr ""
 
@@ -1492,6 +1512,10 @@ msgstr ""
 #~ msgid "Personally submitted preferences"
 #~ msgstr "Personally submitted preferences"
 
+#: src/pages/quest-project/components/scoreboard/index.tsx:38
+msgid "Place"
+msgstr ""
+
 #: src/pages/terms-and-condition/index.tsx:241
 #~ msgid "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
 #~ msgstr "Placing information about projects does not guarantee you the security of your investment. Any project is solely responsible to its own investors. The Company is not responsible for illegal actions of the projects or any other actions that caused the loss of investments, etc."
@@ -1529,6 +1553,10 @@ msgstr "Vui lòng nhập mã xác thực của bạn"
 #: src/pages/account/components/settings/components/limit-message/index.tsx:28
 msgid "Please try again in 24 hours"
 msgstr "Vui lòng thử lại sau 24 giờ"
+
+#: src/pages/quest-project/components/scoreboard/index.tsx:93
+msgid "Points"
+msgstr ""
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:268
 #: src/pages/project/components/sticky-menu/index.tsx:719
@@ -1603,6 +1631,10 @@ msgstr "Thu nhập giới thiệu theo tháng"
 #: src/components/auth/components/referral-code-step/index.tsx:315
 msgid "Referral code"
 msgstr "mã giới thiệu"
+
+#: src/components/sidebar/index.tsx:41
+msgid "Referral sidebar"
+msgstr ""
 
 #: src/pages/account/components/main-activity/components/monthly-referral-volume/index.tsx:114
 #~ msgid "Referrals"
@@ -1689,9 +1721,9 @@ msgstr "SMS có mã sẽ được gửi đến một số điện thoại kết 
 #: src/components/sidebar/components/link/index.tsx:90
 #: src/components/sidebar/components/sublinks/index.tsx:119
 #: src/components/time-status/index.tsx:145
-#: src/models/Home.ts:78
-#: src/models/Home.ts:92
-#: src/models/Home.ts:106
+#: src/pages/home/components/ecosystem/index.tsx:65
+#: src/pages/home/components/ecosystem/index.tsx:79
+#: src/pages/home/components/ecosystem/index.tsx:93
 msgid "SOON"
 msgstr "SỚM"
 
@@ -1716,8 +1748,12 @@ msgid "Scan with WalletConnect to connect"
 msgstr "Quét bằng WalletConnect để kết nối"
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:33
-msgid "Scoreboard"
-msgstr "bảng điểm"
+#~ msgid "Scoreboard"
+#~ msgstr "bảng điểm"
+
+#: src/components/search-input/index.tsx:90
+msgid "Search"
+msgstr ""
 
 #: src/pages/account/components/settings/index.tsx:31
 msgid "Security"
@@ -1853,7 +1889,7 @@ msgstr "Nhiệm vụ 2"
 msgid "Tasks are disabled, to make them available, please login"
 msgstr ""
 
-#: src/models/Loyalty.ts:214
+#: src/pages/quest/components/hero/components/Items/index.tsx:23
 msgid "Tasks can range from making a retweet to filling out project feedback forms."
 msgstr ""
 
@@ -2108,7 +2144,7 @@ msgstr "3 dự án hàng đầu"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:91
+#: src/pages/quest/components/projects/components/project-card/index.tsx:119
 msgid "Total campaign prize-pool"
 msgstr "Tổng giải thưởng chiến dịch"
 
@@ -2150,6 +2186,10 @@ msgstr "Xác thực hai yếu tố đã được kích hoạt"
 #~ msgid "Use of Website"
 #~ msgstr "Use of Website"
 
+#: src/pages/quest-project/components/scoreboard/index.tsx:69
+msgid "User"
+msgstr ""
+
 #: src/pages/terms-and-condition/index.tsx:56
 #~ msgid "User Agreement"
 #~ msgstr "User Agreement"
@@ -2176,7 +2216,7 @@ msgstr "Xem bán trước"
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
 #~ msgstr "WEDNESDAY, SEPTEMBER.7"
 
-#: src/components/sidebar/index.tsx:95
+#: src/components/sidebar/index.tsx:253
 #: src/pages/home/components/apply-section/index.tsx:23
 msgid "Want to Boost community of your Project?"
 msgstr "Bạn muốn tăng cường cộng đồng cho Dự án của mình?"
@@ -2241,7 +2281,7 @@ msgstr "Chúng tôi cung cấp nhiều công cụ và dịch vụ từ AlphaGuil
 #~ msgid "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 #~ msgstr "We use various types of Cookies, including those for which your consent is not required, but whose use must be notified."
 
-#: src/models/Loyalty.ts:225
+#: src/pages/quest/components/hero/components/Items/index.tsx:34
 msgid "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens."
 msgstr ""
 
@@ -2289,7 +2329,7 @@ msgstr "Welcome to AlphaQuest"
 #~ msgid "Where is the information stored?"
 #~ msgstr "Where is the information stored?"
 
-#: src/models/Home.ts:58
+#: src/pages/home/components/ecosystem/index.tsx:45
 msgid "White-label services to create blockchain startup or presale from scratch"
 msgstr ""
 
@@ -2305,7 +2345,7 @@ msgstr "Whitelist"
 msgid "Will reset"
 msgstr "Sẽ thiết lập lại"
 
-#: src/models/Loyalty.ts:203
+#: src/pages/quest/components/hero/components/Items/index.tsx:12
 msgid "With AlphaQuest you can earn crypto by completing tasks of our partners."
 msgstr ""
 
@@ -2632,14 +2672,14 @@ msgid "or has been moved."
 msgstr ""
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:36
-msgid "place"
-msgstr "địa điểm"
+#~ msgid "place"
+#~ msgstr "địa điểm"
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:97
 msgid "place and earned:"
 msgstr "địa điểm và kiếm được:"
 
-#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:45
+#: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:47
 msgid "points"
 msgstr "điểm"
 
@@ -2778,19 +2818,13 @@ msgstr "danh sách trắng"
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
+#: src/components/search-input/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
 #: src/components/subscription/index.tsx:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Home.ts:
-#: src/models/Loyalty.ts:
-#: src/models/Loyalty.ts:
-#: src/models/Loyalty.ts:
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:
@@ -2799,10 +2833,22 @@ msgstr "danh sách trắng"
 #: src/pages/account/components/settings/index.tsx:
 #: src/pages/account/components/settings/index.tsx:
 #: src/pages/account/components/settings/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
+#: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
+#: src/pages/quest/components/hero/components/Items/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
@@ -2814,11 +2860,18 @@ msgstr "danh sách trắng"
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
 #: src/pages/quest/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
+#: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/sticky-menu/index.tsx:169
 #: src/pages/quest-project/components/sticky-menu/index.tsx:170
 #: src/pages/quest-project/components/tasks/index.tsx:
 #: src/pages/whitelisting/index.tsx:
 msgid "{0}"
+msgstr ""
+
+#: src/components/count-down/index.tsx:8
+msgid "{0}d : {1}h : {2}m : {3}s"
 msgstr ""
 
 #: src/components/footer/index.tsx:32

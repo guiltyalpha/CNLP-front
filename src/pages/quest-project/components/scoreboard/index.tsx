@@ -2,7 +2,7 @@ import { FC } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { HelperService } from "@services";
 import { Table, Icon, Loader, ShowMore } from "@components";
@@ -35,7 +35,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
 
   const columns: ITableColumn<LoyaltyProjectsScoreboard>[] = [
     {
-      header: "Place",
+      header: t({ id: "Place", message: "Place" }),
       render: ({ place, wallet }: LoyaltyProjectsScoreboard) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
@@ -66,7 +66,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
       align: "center",
     },
     {
-      header: "User",
+      header: t({ id: "User", message: "User" }),
       render: ({ wallet }: LoyaltyProjectsScoreboard) => {
         const isUser = accountInfo?.username
           ? accountInfo?.username === wallet
@@ -90,7 +90,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
       align: "center",
     },
     {
-      header: "Points",
+      header: t({ id: "Points", message: "Points" }),
       render: ({ earnedPoints, wallet }: LoyaltyProjectsScoreboard) => {
         const number = earnedPoints.toFixed(2);
         const isUser = accountInfo?.username

@@ -45,6 +45,7 @@
 }
 
 .max {
+  min-width: fit-content;
   max-width: 185px;
 }
 
