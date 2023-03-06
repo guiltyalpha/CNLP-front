@@ -1277,7 +1277,7 @@ msgstr "Основна активність"
 
 #: src/pages/home/components/top-section/index.tsx:41
 msgid "Make crypto alpha way"
-msgstr "Заробляйте криптовалюту в альфа-спосіб"
+msgstr "Заробляйте криптовалюту як альфа"
 
 #: src/pages/privacy-policy/index.tsx:314
 #~ msgid "Manage job applications."
@@ -2144,7 +2144,7 @@ msgstr "Топ 3 проекти"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:119
+#: src/pages/quest/components/projects/components/project-card/index.tsx:91
 msgid "Total campaign prize-pool"
 msgstr "Загальний призовий фонд кампанії"
 

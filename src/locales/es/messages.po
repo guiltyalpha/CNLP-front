@@ -2144,7 +2144,7 @@ msgstr "Los 3 mejores proyectos"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:119
+#: src/pages/quest/components/projects/components/project-card/index.tsx:91
 msgid "Total campaign prize-pool"
 msgstr "Premio acumulado total de la campaña"
 

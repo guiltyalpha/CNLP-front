@@ -2144,7 +2144,7 @@ msgstr "3 dự án hàng đầu"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:119
+#: src/pages/quest/components/projects/components/project-card/index.tsx:91
 msgid "Total campaign prize-pool"
 msgstr "Tổng giải thưởng chiến dịch"
 
