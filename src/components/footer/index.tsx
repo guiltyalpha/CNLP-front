@@ -34,7 +34,7 @@ export const Footer = () => {
               <Trans>Terms of Service</Trans>
             </Link>
 
-            <p className={st.divider}>|</p>
+            <p className={st.divider}></p>
 
             <Link
               to="/privacy-policy"

@@ -1,16 +1,102 @@
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { Splide, SplideTrack, SplideSlide } from "@splidejs/react-splide";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon } from "@components";
-import { Ecosystem as EcosystemData, IEcosystemItem } from "@models";
+import { ELinks, IEcosystemItem } from "@models";
 
 import { Item } from "./components/item";
 
 import st from "./ecosystem.module.css";
 
 export const Ecosystem = () => {
+  const EcosystemData: IEcosystemItem[] = [
+    {
+      id: 1,
+      title: "AlphaLauncher",
+      description: t({
+        id: "Multichain NFT / token sales with guaranteed allocations for real users",
+        message:
+          "Multichain NFT / token sales with guaranteed allocations for real users",
+      }),
+      status: "active",
+      statusText: "",
+      path: "/alpha-launcher",
+      type: "self",
+      icon: "ecosystem-launcher",
+    },
+    {
+      id: 2,
+      title: "AlphaQuest",
+      description: t({
+        id: "Earn crypto, allocations, and gifts with $0 investment",
+        message: "Earn crypto, allocations, and gifts with $0 investment",
+      }),
+      status: "active",
+      statusText: "",
+      path: "/quest",
+      type: "self",
+      icon: "ecosystem-loyalty",
+    },
+    {
+      id: 3,
+      title: "AlphaLabs",
+      description: t({
+        id: "White-label services to create blockchain startup or presale from scratch",
+        message:
+          "White-label services to create blockchain startup or presale from scratch",
+      }),
+      status: "active",
+      statusText: "",
+      path: ELinks.getInTouch,
+      type: "redirect",
+      icon: "ecosystem-accelerator",
+    },
+    {
+      id: 4,
+      title: "AlphaBox",
+      description: t({
+        id: "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
+        message:
+          "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
+      }),
+      status: "soon",
+      statusText: t({ id: "SOON", message: "SOON" }),
+      path: "/",
+      type: "self",
+      icon: "ecosystem-alphabox",
+    },
+    {
+      id: 5,
+      title: "AlphaReferrals",
+      description: t({
+        id: "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
+        message:
+          "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
+      }),
+      status: "soon",
+      statusText: t({ id: "SOON", message: "SOON" }),
+      path: "/",
+      type: "self",
+      icon: "ecosystem-referrals",
+    },
+    {
+      id: 6,
+      title: "AlphaReminder",
+      description: t({
+        id: "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day",
+        message:
+          "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day",
+      }),
+      status: "soon",
+      statusText: t({ id: "SOON", message: "SOON" }),
+      path: "/",
+      type: "self",
+      icon: "ecosystem-alphareminder",
+    },
+  ];
+
   return (
     <Box
       className={classnames(st.wrapper, "c-wrap")}

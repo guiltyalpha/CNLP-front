@@ -2,7 +2,7 @@ import { useState, useRef, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
 import ReCAPTCHA from "react-google-recaptcha";
 import { FormikProps, useFormik } from "formik";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 import classnames from "classnames";
 import * as yup from "yup";
 
@@ -170,7 +170,7 @@ export const Subscription = () => {
 
           <Input
             className={classnames(st.input, "c-full-width")}
-            placeholder="Email address"
+            placeholder={t({ id: "Email address", message: "Email address" })}
             name="email"
             styles="secondary"
             value={formik.values.email}

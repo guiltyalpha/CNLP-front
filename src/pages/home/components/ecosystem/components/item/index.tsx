@@ -6,6 +6,7 @@ import { Icon } from "@components";
 import { IEcosystemItem } from "@models";
 
 import st from "./item.module.css";
+import { Trans } from "@lingui/macro";
 
 type Props = {
   data: IEcosystemItem;
@@ -71,7 +72,7 @@ export const Item = ({ data, classname }: Props) => {
             "c-font-14-20 c-fw-400 c-letter-spacing-3",
           )}
         >
-          COMING {data.statusText}
+          <Trans>COMING</Trans> {data.statusText}
         </p>
       )}
     </section>

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { AppContext } from "@context";
 import { Icon, Button, Modal, GetReward, Auth, VideoQuest } from "@components";
@@ -381,19 +381,35 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                 preTitle={
                   onbordingPopupFlow === "task"
                     ? ""
-                    : "Here you can get rewards by completing tasks."
+                    : t({
+                        id: "Here you can get rewards by completing tasks.",
+                        message:
+                          "Here you can get rewards by completing tasks.",
+                      })
                 }
                 preTitleDesc={
                   onbordingPopupFlow === "task"
                     ? ""
-                    : "You’ve already completed your first task by registering on site and got first 20 points."
+                    : t({
+                        id: "You’ve already completed your first task by registering on site and got first 20 points.",
+                        message:
+                          "You’ve already completed your first task by registering on site and got first 20 points.",
+                      })
                 }
                 description={
                   onbordingPopupFlow === "task"
-                    ? "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
-                    : "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward"
+                    ? t({
+                        id: "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!",
+                        message:
+                          "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!",
+                      })
+                    : t({
+                        id: "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward",
+                        message:
+                          "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward`",
+                      })
                 }
-                buttonText="Continue"
+                buttonText={t({ id: "Continue", message: "Continue" })}
                 cb={() => {
                   setSignUpTask({
                     ...signUpTask,
@@ -431,7 +447,7 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
             completedOnboardingTask && (
               <GetReward
                 points={youtubeTask.points + signUpTask.points}
-                preHead="TOTAL"
+                preHead={t({ message: "TOTAL", id: "TOTAL" })}
                 isDecor={true}
                 taskId={completedOnboardingTask.id}
                 title={completedOnboardingTask.title}

@@ -1,7 +1,7 @@
 import { useState, useMemo, FC } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 import { useContextSelector } from "use-context-selector";
 import { DateTime } from "luxon";
 
@@ -166,8 +166,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   <Tooltip
                     value={
                       !isClaimAvailable
-                        ? "Claimable period has not started yet"
-                        : "Your current prize pool that is relevant to the place in Scoreboard"
+                        ? t`Claimable period has not started yet`
+                        : t`Your current prize pool that is relevant to the place in Scoreboard`
                     }
                     placement="top"
                     followCursor

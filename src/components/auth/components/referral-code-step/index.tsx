@@ -4,7 +4,7 @@ import classnames from "classnames";
 import { Box } from "@mui/material";
 import { FormikProps, useFormik } from "formik";
 import { useContextSelector } from "use-context-selector";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon, Button, Input } from "@components";
 import { LoggerService } from "@services";
@@ -363,7 +363,10 @@ export const ReferralCodeStep = ({ authType }: Props) => {
         <Box mb={{ xs: 2, md: 3 }}>
           <Input
             className="c-full-width"
-            placeholder="Add Referral Code"
+            placeholder={t({
+              id: "Add Referral Code",
+              message: "Add Referral Code",
+            })}
             name="referralCode"
             value={formik.values.referralCode}
             onChange={e => {

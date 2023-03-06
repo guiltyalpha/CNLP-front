@@ -85,7 +85,9 @@ export const CurrentReferralRank = () => {
   return (
     <section className={st.content}>
       <Box component="header" className={st.header}>
-        <p className="c-font-14-20 c-font-color">Current Referral Rank</p>
+        <p className="c-font-14-20 c-font-color">
+          <Trans>Current Referral Rank</Trans>
+        </p>
 
         <Button
           className={st.link}

@@ -30,9 +30,11 @@ export const Hero: FC<HeroProps> = ({ anchorId }) => {
             component="h1"
             mb={{ xs: 0, sm: 7.5 }}
           >
-            <Trans>Earn crypto with</Trans>{" "}
-            <span className="c-font-color-3">AlphaQuest</span>{" "}
-            <Trans>$0 investment, instant rewards!</Trans>
+            <Trans>
+              Earn crypto with{" "}
+              <span className="c-font-color-3">AlphaQuest</span> $0 investment,
+              instant rewards!
+            </Trans>
           </Box>
 
           <div className={st.decor} />

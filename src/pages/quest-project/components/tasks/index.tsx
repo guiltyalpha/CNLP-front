@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useContextSelector } from "use-context-selector";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 import classnames from "classnames";
 import { Box } from "@mui/material";
 import { cloneDeep } from "lodash";
@@ -8,7 +8,7 @@ import { DateTime } from "luxon";
 import { useLocation } from "react-router-dom";
 
 import { Scroll } from "@components";
-import { AppContext } from "@context";
+import { AppContext, TranslatorContext } from "@context";
 import {
   ILoyaltyProject,
   ILoyaltyTask,
@@ -87,6 +87,10 @@ export const Tasks = ({
     state => state.prevLocation,
   );
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
+  const currentLanguage = useContextSelector(
+    TranslatorContext,
+    state => state.language,
+  );
 
   const location = useLocation();
 
@@ -249,7 +253,11 @@ export const Tasks = ({
           projectData &&
           projectData.name !== "AlphaGuilty" && (
             <ConnectAccount
-              title="Tasks are disabled, to make them available, please login"
+              title={t({
+                id: "Tasks are disabled, to make them available, please login",
+                message:
+                  "Tasks are disabled, to make them available, please login",
+              })}
               redirectUrl={location.pathname}
             />
           )}
@@ -303,7 +311,16 @@ export const Tasks = ({
                           });
                         }}
                       >
-                        {type.title}
+                        {currentLanguage === "en" && type.title}
+                        {currentLanguage === "uk" &&
+                          type.title === ETaskType.ALL_TASK &&
+                          "Всі завдання"}
+                        {currentLanguage === "uk" &&
+                          type.title === ETaskType.ACTIVE &&
+                          "Активні"}
+                        {currentLanguage === "uk" &&
+                          type.title === ETaskType.DONE &&
+                          "Завершені"}
                       </button>
                     </li>
                   ))}

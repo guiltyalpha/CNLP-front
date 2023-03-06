@@ -1,11 +1,14 @@
+import { Trans } from "@lingui/macro";
 import { FC } from "react";
 import Countdown from "react-countdown";
 
 const renderer = ({ formatted }: any) => {
   return (
     <span>
-      {formatted.days}d : {formatted.hours}h : {formatted.minutes}m :{" "}
-      {formatted.seconds}s
+      <Trans>
+        {formatted.days}d : {formatted.hours}h : {formatted.minutes}m :{" "}
+        {formatted.seconds}s
+      </Trans>
     </span>
   );
 };
