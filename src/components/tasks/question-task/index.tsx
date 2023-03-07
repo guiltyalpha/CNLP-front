@@ -4,7 +4,7 @@ import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -350,7 +350,7 @@ export const QuestionTask = ({
               <Box mb={1}>
                 <Input
                   className="c-full-width"
-                  placeholder="Your answer"
+                  placeholder={t({ id: "Your answer", message: "Your answer" })}
                   name="answer"
                   styles="secondary"
                   value={formik.values.answer}

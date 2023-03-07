@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
@@ -112,8 +112,8 @@ export const PartnerTask = ({
     const steps = [
       {
         id: 1,
-        name: "Go to project",
-        title: "Perform -",
+        name: t({ id: "Go to project", message: "Go to project" }),
+        title: t({ id: "Perform -", message: "Perform -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -123,8 +123,8 @@ export const PartnerTask = ({
       },
       {
         id: 2,
-        name: "Confirm",
-        title: "Confirm",
+        name: t({ id: "Confirm", message: "Confirm" }),
+        title: t({ id: "Confirm t", message: "Confirm" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -138,7 +138,9 @@ export const PartnerTask = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || ETaskStatus.DONE;
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -237,7 +239,7 @@ export const PartnerTask = ({
     setIsError(false);
     setErrorMessage("");
 
-    if (buttonName === "Go to project") {
+    if (buttonName === t({ id: "Go to project", message: "Go to project" })) {
       goToProject();
 
       return;

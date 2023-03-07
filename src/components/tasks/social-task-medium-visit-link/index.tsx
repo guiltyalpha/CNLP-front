@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService, LoggerService } from "@services";
@@ -89,10 +89,10 @@ export const SocialTaskMediumVisitLink = ({
 
   const buttonName = useMemo(() => {
     if (isDone) {
-      return "Visited";
+      return t({ id: "Visited", message: "Visited" });
     }
 
-    return "Visit site";
+    return t({ id: "Visit site", message: "Visit site" });
   }, [isDone]);
 
   const showTimer = useMemo(() => {
