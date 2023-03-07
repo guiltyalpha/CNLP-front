@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -121,8 +121,8 @@ export const SocialTaskTwitterRetweet = ({
     const steps = [
       {
         id: 1,
-        name: "Connect",
-        title: "Connect -",
+        name: t({ id: "Connect", message: "Connect" }),
+        title: t({ id: "Connect -", message: "Connect -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -132,8 +132,8 @@ export const SocialTaskTwitterRetweet = ({
       },
       {
         id: 2,
-        name: "Retweet",
-        title: "Retweet -",
+        name: t({ id: "Retweet", message: "Retweet" }),
+        title: t({ id: "Retweet -", message: "Retweet -" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -143,8 +143,8 @@ export const SocialTaskTwitterRetweet = ({
       },
       {
         id: 3,
-        name: "Confirm",
-        title: "Confirm",
+        name: t({ id: "Confirm", message: "Confirm" }),
+        title: t({ id: "Confirm t", message: "Confirm" }),
         status:
           activeStatus === 3
             ? ETaskStatus.ACTIVE
@@ -158,7 +158,9 @@ export const SocialTaskTwitterRetweet = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || "Done";
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -507,7 +509,7 @@ export const SocialTaskTwitterRetweet = ({
                 status === ETaskStatus.ACTIVE && (
                   <TwitterLogin
                     className={classnames(st["button-content"], st.discord)}
-                    text="Connect"
+                    text={t({ id: "Connect", message: "Connect" })}
                     handleData={(data: TSocialDataType) => {
                       handleConnectAccount(data);
                     }}

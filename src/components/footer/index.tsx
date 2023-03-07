@@ -2,10 +2,10 @@ import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import classnames from "classnames";
 import { Box } from "@mui/material";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 import { DateTime } from "luxon";
 
-import { PRODUCTS_LINKS, KNOWLEDGE_BASE_LINKS, ELinks } from "@models";
+import { PRODUCTS_LINKS, ELinks, IMenuLink } from "@models";
 import { Icon, SocialMedia, Subscription } from "@components";
 
 import { Menu } from "./components/menu";
@@ -13,6 +13,30 @@ import { Menu } from "./components/menu";
 import st from "./footer.module.css";
 
 export const Footer = () => {
+  const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
+    {
+      id: 3,
+      path: process.env.REACT_APP_BLOG_HOST || "/",
+      title: t({ id: "Blog", message: "Blog" }),
+      disabled: false,
+      type: "reopen",
+    },
+    {
+      id: 5,
+      path: ELinks.youtube,
+      title: t({ id: "Videos", message: "Videos" }),
+      disabled: false,
+      type: "redirect",
+    },
+    {
+      id: 1,
+      path: ELinks.alphaLabs,
+      title: "AlphaLabs",
+      disabled: false,
+      type: "redirect",
+    },
+  ];
+
   const currentYear = useMemo(() => {
     return DateTime.now().year;
   }, []);
@@ -52,7 +76,9 @@ export const Footer = () => {
         </section>
 
         <section className={classnames(st.section, st.bl2)}>
-          <h3 className={classnames(st.title, "c-font-16-22")}>Product</h3>
+          <h3 className={classnames(st.title, "c-font-16-22")}>
+            <Trans>Product</Trans>
+          </h3>
 
           <Menu links={PRODUCTS_LINKS} />
         </section>

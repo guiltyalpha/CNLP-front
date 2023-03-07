@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -124,8 +124,8 @@ export const SocialTaskDiscordRole = ({
     const steps = [
       {
         id: 1,
-        name: "Connect",
-        title: "Connect -",
+        name: t({ id: "Connect", message: "Connect" }),
+        title: t({ id: "Connect -", message: "Connect -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -135,8 +135,8 @@ export const SocialTaskDiscordRole = ({
       },
       {
         id: 2,
-        name: "Done",
-        title: "Done",
+        name: t({ id: "Done", message: "Done" }),
+        title: t({ id: "Done t", message: "Done" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -150,7 +150,9 @@ export const SocialTaskDiscordRole = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || "Done";
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -485,7 +487,7 @@ export const SocialTaskDiscordRole = ({
                 status === ETaskStatus.ACTIVE && (
                   <DiscordLogin
                     className={classnames(st["button-content"], st.discord)}
-                    text="Connect"
+                    text={t({ id: "Connect", message: "Connect" })}
                     handleData={(data: TSocialDataType) => {
                       handleConnectAccount(data);
                     }}

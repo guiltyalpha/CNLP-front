@@ -1,7 +1,7 @@
 import { FC, useState } from "react";
 import { Box } from "@mui/material";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon, Button, Modal, Auth } from "@components";
 
@@ -66,7 +66,7 @@ export const Popup: FC<PopupProps> = ({ isPopupOpened, setIsPopupOpened }) => {
                   component="h3"
                   mb={{ xs: 1 }}
                 >
-                  To get rewards
+                  <Trans>To get rewards</Trans>
                 </Box>
 
                 <Box
@@ -82,15 +82,9 @@ export const Popup: FC<PopupProps> = ({ isPopupOpened, setIsPopupOpened }) => {
                 </Box>
               </>
             }
-            twitterButtonText={
-              authType === "sign-up" ? "Sign Up via Twitter" : "Twitter"
-            }
-            discordButtonText={
-              authType === "sign-up" ? "Sign Up via Discord" : "Discord"
-            }
-            googleButtonText={
-              authType === "sign-up" ? "Sign Up via Google" : "Google"
-            }
+            twitterButtonText={"Twitter"}
+            discordButtonText={"Discord"}
+            googleButtonText={"Google"}
             authFooter={
               <Box
                 className="c-font-20-24 c-fw-500 c-font-color"
@@ -98,8 +92,11 @@ export const Popup: FC<PopupProps> = ({ isPopupOpened, setIsPopupOpened }) => {
                 mb={{ xs: 2, md: 3 }}
               >
                 {authType === "sign-up"
-                  ? "Already have an account?"
-                  : "No account?"}{" "}
+                  ? t({
+                      id: "Already have an account?",
+                      message: "Already have an account?",
+                    })
+                  : t({ id: "No account?", message: "No account?" })}{" "}
                 <Button
                   style="link"
                   type="button"
@@ -108,7 +105,9 @@ export const Popup: FC<PopupProps> = ({ isPopupOpened, setIsPopupOpened }) => {
                   }
                   className={classnames(st.link, "c-font-color-3")}
                 >
-                  {authType === "sign-up" ? "Login" : "Create one!"}
+                  {authType === "sign-up"
+                    ? t({ id: "Login", message: "Login" })
+                    : t({ id: "Create one!", message: "Create one!" })}
                 </Button>
               </Box>
             }

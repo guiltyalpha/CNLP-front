@@ -4,7 +4,7 @@ import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -176,7 +176,10 @@ export const SuggestionsMinTask = ({
       .matches(
         // eslint-disable-next-line no-useless-escape
         /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
-        "The email you've entered is invalid",
+        t({
+          id: "The email you've entered is invalid",
+          message: "The email you've entered is invalid",
+        }),
       ),
   });
 
@@ -336,7 +339,7 @@ export const SuggestionsMinTask = ({
               <Box mb={1}>
                 <Input
                   className="c-full-width"
-                  placeholder="Your email"
+                  placeholder={t({ id: "Your email", message: "Your email" })}
                   name="email"
                   styles="secondary"
                   value={formik.values.email}

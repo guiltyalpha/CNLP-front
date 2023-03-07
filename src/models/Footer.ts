@@ -31,27 +31,3 @@ export const PRODUCTS_LINKS: IMenuLink[] = [
     type: "self",
   },
 ];
-
-export const KNOWLEDGE_BASE_LINKS: IMenuLink[] = [
-  {
-    id: 3,
-    path: process.env.REACT_APP_BLOG_HOST || "/",
-    title: "Blog",
-    disabled: false,
-    type: "reopen",
-  },
-  {
-    id: 5,
-    path: ELinks.youtube,
-    title: "Videos",
-    disabled: false,
-    type: "redirect",
-  },
-  {
-    id: 1,
-    path: ELinks.alphaLabs,
-    title: "AlphaLabs",
-    disabled: false,
-    type: "redirect",
-  },
-];
