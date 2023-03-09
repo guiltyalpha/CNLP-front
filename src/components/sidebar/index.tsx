@@ -7,7 +7,7 @@ import { t, Trans } from "@lingui/macro";
 
 import { Scroll, Decor, Account, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
-import { PATHS, MENU, IMenuItem, ELinks, EPATH_IDS } from "@models";
+import { PATHS, IMenuItem, ELinks, EPATH_IDS } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
@@ -94,7 +94,7 @@ export const Sidebar = () => {
     {
       id: EPATH_IDS.KNOWLEDGE,
       icon: "menu-knowledge",
-      title: "AlphaAcademy",
+      title: t({ id: "AlphaAcademy", message: "AlphaAcademy" }),
       status: "active",
       sublist: [
         {
@@ -253,7 +253,9 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-16-20")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              <Trans>Want to Boost community of your Project?</Trans>
+              <Trans id="Want to Boost community of your Project? s">
+                Want to Boost community of your Project?
+              </Trans>
             </Box>
 
             <Box

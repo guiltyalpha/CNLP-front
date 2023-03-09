@@ -84,7 +84,9 @@ export const Footer = () => {
         </section>
 
         <section className={classnames(st.section, st.bl3)}>
-          <h3 className={classnames(st.title, "c-font-16-22")}>AlphaAcademy</h3>
+          <h3 className={classnames(st.title, "c-font-16-22")}>
+            <Trans>AlphaAcademy</Trans>
+          </h3>
 
           <Menu links={KNOWLEDGE_BASE_LINKS} />
         </section>
