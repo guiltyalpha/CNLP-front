@@ -148,7 +148,7 @@ export const AlphaguiltyIncome = () => {
       >
         <Info
           title={t({ id: "Referral Income", message: "Referral Income" })}
-          subtitle="Claimed"
+          subtitle={t({ id: "Claimed", message: "Claimed" })}
           points={referralIncome}
         />
 

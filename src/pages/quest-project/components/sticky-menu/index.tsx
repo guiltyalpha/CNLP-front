@@ -84,11 +84,17 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
   const btnTooltip = useMemo(() => {
     if (!isClaimAvailable) {
-      return "Claimable period has not started yet";
+      return t({
+        id: "Claimable period has not started yet",
+        message: "Claimable period has not started yet",
+      });
     }
 
     if (projectData.projectInvestorInfo.isClaimed || isLocalyClaimed) {
-      return "Prize was claimed successfuly";
+      return t({
+        id: "Prize was claimed successfully",
+        message: "Prize was claimed successfully",
+      });
     }
 
     return "";
@@ -166,8 +172,15 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   <Tooltip
                     value={
                       !isClaimAvailable
-                        ? t`Claimable period has not started yet`
-                        : t`Your current prize pool that is relevant to the place in Scoreboard`
+                        ? t({
+                            id: "Claimable period has not started yet",
+                            message: "Claimable period has not started yet",
+                          })
+                        : t({
+                            id: "Your current prize pool that is relevant to the place in Scoreboard",
+                            message:
+                              "Your current prize pool that is relevant to the place in Scoreboard",
+                          })
                     }
                     placement="top"
                     followCursor

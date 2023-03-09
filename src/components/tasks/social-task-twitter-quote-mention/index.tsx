@@ -440,7 +440,7 @@ export const SocialTaskQuoteTwitterMention = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -494,7 +494,7 @@ export const SocialTaskQuoteTwitterMention = ({
                         {HelperService.addNumberSeparator(
                           data.body.additionalProgram.totalEarned,
                         )}
-                        pnt
+                        <Trans>pnt</Trans>
                       </Box>
                     )}
 

@@ -33,72 +33,72 @@ const enum EFilterCategories {
 
 const anchorId = "projects";
 
-const campaingsSelectData: ISelect = {
-  title: t({ id: "Campaigns", message: "Campaigns" }),
-  items: [
-    {
-      id: 1,
-      title: t({ id: "Trending", message: "Trending" }),
-      value: LoyaltyProjectTrending.Trending.toLowerCase(),
-    },
-    {
-      id: 2,
-      title: t({ id: "Newest", message: "Newest" }),
-      value: LoyaltyProjectTrending.Newest.toLowerCase(),
-    },
-  ],
-};
-
-const rewardsSelectData: ISelect = {
-  title: t({ id: "Rewards", message: "Rewards" }),
-  items: [
-    {
-      id: 3,
-      title: t({ id: "Token", message: "Token" }),
-      value: LoyaltyProjectReward.Token.toLowerCase(),
-    },
-    {
-      id: 4,
-      title: LoyaltyProjectReward.NFT,
-      value: LoyaltyProjectReward.NFT.toLowerCase(),
-    },
-    {
-      id: 5,
-      title: t({ id: "Whitelist", message: "Whitelist" }),
-      value: LoyaltyProjectReward.Whitelist.toLowerCase(),
-    },
-  ],
-};
-
-const statusesSelectData: ISelect = {
-  title: t({ id: "Statuses", message: "Statuses" }),
-  items: [
-    {
-      id: 6,
-      title: t({ id: "Participating", message: "Participating" }),
-      value: LoyaltyProjectStatuses.Participating.toLowerCase(),
-    },
-    {
-      id: 7,
-      title: t({ id: "Expired", message: "Expired" }),
-      value: LoyaltyProjectStatuses.Expired.toLowerCase(),
-    },
-    {
-      id: 8,
-      title: t({ id: "Soon", message: "Soon" }),
-      value: LoyaltyProjectStatuses.Soon.toLowerCase(),
-    },
-    {
-      id: 9,
-      title: t({ id: "Active", message: "Active" }),
-      value: LoyaltyProjectStatuses.Active.toLowerCase(),
-    },
-  ],
-};
-
 const Quest = () => {
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
+
+  const campaingsSelectData: ISelect = {
+    title: t({ id: "Campaigns", message: "Campaigns" }),
+    items: [
+      {
+        id: 1,
+        title: t({ id: "Trending", message: "Trending" }),
+        value: LoyaltyProjectTrending.Trending.toLowerCase(),
+      },
+      {
+        id: 2,
+        title: t({ id: "Newest", message: "Newest" }),
+        value: LoyaltyProjectTrending.Newest.toLowerCase(),
+      },
+    ],
+  };
+
+  const rewardsSelectData: ISelect = {
+    title: t({ id: "Rewards", message: "Rewards" }),
+    items: [
+      {
+        id: 3,
+        title: t({ id: "Token", message: "Token" }),
+        value: LoyaltyProjectReward.Token.toLowerCase(),
+      },
+      {
+        id: 4,
+        title: LoyaltyProjectReward.NFT,
+        value: LoyaltyProjectReward.NFT.toLowerCase(),
+      },
+      {
+        id: 5,
+        title: t({ id: "Whitelist", message: "Whitelist" }),
+        value: LoyaltyProjectReward.Whitelist.toLowerCase(),
+      },
+    ],
+  };
+
+  const statusesSelectData: ISelect = {
+    title: t({ id: "Statuses", message: "Statuses" }),
+    items: [
+      {
+        id: 6,
+        title: t({ id: "Participating", message: "Participating" }),
+        value: LoyaltyProjectStatuses.Participating.toLowerCase(),
+      },
+      {
+        id: 7,
+        title: t({ id: "Expired", message: "Expired" }),
+        value: LoyaltyProjectStatuses.Expired.toLowerCase(),
+      },
+      {
+        id: 8,
+        title: t({ id: "Soon", message: "Soon" }),
+        value: LoyaltyProjectStatuses.Soon.toLowerCase(),
+      },
+      {
+        id: 9,
+        title: t({ id: "Active", message: "Active" }),
+        value: LoyaltyProjectStatuses.Active.toLowerCase(),
+      },
+    ],
+  };
 
   const [isLoaded, setIsLoaded] = useState<boolean>(true);
   const [isMoreLoaded, setIsMoreLoaded] = useState<boolean>(true);

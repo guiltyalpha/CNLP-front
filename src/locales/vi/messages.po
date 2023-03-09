@@ -174,7 +174,7 @@ msgstr "Kích hoạt 2FA trên số mới"
 msgid "Activate on new number"
 msgstr "Kích hoạt trên số mới"
 
-#: src/pages/quest/index.tsx:93
+#: src/pages/quest/index.tsx:97
 msgid "Active"
 msgstr ""
 
@@ -232,9 +232,10 @@ msgstr "Tất cả các dự án"
 #~ msgid "All tasks"
 #~ msgstr "All tasks"
 
-#: src/components/footer/index.tsx:56
-#~ msgid "AlphaAcademy"
-#~ msgstr "AlphaAcademy"
+#: src/components/footer/index.tsx:88
+#: src/components/sidebar/index.tsx:97
+msgid "AlphaAcademy"
+msgstr "AlphaAcademy"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
 #~ msgid "AlphaGuilty Incom"
@@ -495,7 +496,7 @@ msgstr ""
 msgid "Campaign"
 msgstr "Chiến dịch"
 
-#: src/pages/quest/index.tsx:37
+#: src/pages/quest/index.tsx:41
 msgid "Campaigns"
 msgstr ""
 
@@ -516,17 +517,22 @@ msgstr "Hủy bỏ"
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:142
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:72
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:129
-#: src/pages/quest-project/components/sticky-menu/index.tsx:250
+#: src/pages/quest-project/components/sticky-menu/index.tsx:263
 msgid "Claim"
 msgstr "Yêu cầu"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:169
-#~ msgid "Claimable period has not started yet"
-#~ msgstr ""
+#: src/pages/quest-project/components/sticky-menu/index.tsx:87
+#: src/pages/quest-project/components/sticky-menu/index.tsx:175
+msgid "Claimable period has not started yet"
+msgstr ""
 
 #: src/pages/quest-project/components/header/index.tsx:180
 msgid "Claimable period:"
 msgstr "Thời hạn yêu cầu bồi thường:"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:151
+msgid "Claimed"
+msgstr ""
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:237
 msgid "Claimed:"
@@ -829,7 +835,7 @@ msgstr ""
 msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 msgstr "Tăng gấp đôi khả năng bảo mật bằng cách bảo vệ Tài khoản Alpha của bạn bằng xác thực hai yếu tố (2FA)"
 
-#: src/components/get-reward/index.tsx:83
+#: src/components/get-reward/index.tsx:84
 msgid "EARNED"
 msgstr ""
 
@@ -940,7 +946,7 @@ msgstr "người tham gia sự kiện"
 msgid "Events"
 msgstr ""
 
-#: src/pages/quest/index.tsx:83
+#: src/pages/quest/index.tsx:87
 msgid "Expired"
 msgstr ""
 
@@ -1024,7 +1030,7 @@ msgstr ""
 msgid "Get access to the $ALPHAG token sale!"
 msgstr "Nhận quyền truy cập vào đợt bán mã thông báo $ALPHAG!"
 
-#: src/components/sidebar/index.tsx:267
+#: src/components/sidebar/index.tsx:269
 #: src/pages/home/components/apply-section/index.tsx:48
 #: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
@@ -1212,7 +1218,7 @@ msgstr "Nếu bạn muốn chuyển tiến độ AlphaQuest hiện tại của m
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
 #~ msgstr "In using the website, you agree to be bound by the terms of this Privacy Policy."
 
-#: src/pages/home/components/ecosystem/index.tsx:73
+#: src/pages/home/components/ecosystem/index.tsx:59
 msgid "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
 msgstr ""
 
@@ -1467,7 +1473,7 @@ msgstr "More"
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
-#: src/pages/home/components/ecosystem/index.tsx:59
+#: src/pages/home/components/ecosystem/index.tsx:73
 msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
 msgstr ""
 
@@ -1500,7 +1506,7 @@ msgstr "MỚI"
 msgid "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
 msgstr ""
 
-#: src/pages/quest/index.tsx:46
+#: src/pages/quest/index.tsx:50
 msgid "Newest"
 msgstr ""
 
@@ -1630,7 +1636,7 @@ msgstr "Những cộng sự của chúng ta"
 #~ msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 #~ msgstr "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 
-#: src/components/get-reward/index.tsx:91
+#: src/components/get-reward/index.tsx:92
 msgid "POINTS"
 msgstr "ĐIỂM"
 
@@ -1638,7 +1644,7 @@ msgstr "ĐIỂM"
 msgid "Page not found..."
 msgstr ""
 
-#: src/pages/quest/index.tsx:78
+#: src/pages/quest/index.tsx:82
 msgid "Participating"
 msgstr ""
 
@@ -1734,6 +1740,10 @@ msgstr "Chính sách bảo mật"
 #: src/components/events/agenda/index.tsx:44
 msgid "Private Discord group"
 msgstr "Nhóm bất hòa riêng tư"
+
+#: src/pages/quest-project/components/sticky-menu/index.tsx:94
+msgid "Prize was claimed successfully"
+msgstr ""
 
 #: src/components/footer/index.tsx:80
 msgid "Product"
@@ -1858,7 +1868,7 @@ msgstr "Tin nhắn lại:"
 msgid "Reward"
 msgstr "Phần thưởng"
 
-#: src/pages/quest/index.tsx:53
+#: src/pages/quest/index.tsx:57
 msgid "Rewards"
 msgstr ""
 
@@ -1882,7 +1892,6 @@ msgstr "SMS có mã sẽ được gửi đến một số điện thoại kết 
 #: src/components/sidebar/components/link/index.tsx:90
 #: src/components/sidebar/components/sublinks/index.tsx:119
 #: src/components/time-status/index.tsx:145
-#: src/pages/home/components/ecosystem/index.tsx:65
 #: src/pages/home/components/ecosystem/index.tsx:79
 #: src/pages/home/components/ecosystem/index.tsx:93
 msgid "SOON"
@@ -2002,7 +2011,7 @@ msgstr "Đăng ký hoặc đăng nhập"
 msgid "Social media"
 msgstr "Truyền thông xã hội"
 
-#: src/pages/quest/index.tsx:88
+#: src/pages/quest/index.tsx:92
 msgid "Soon"
 msgstr ""
 
@@ -2010,7 +2019,7 @@ msgstr ""
 msgid "Sorry, the page you are looking for doesn't exist"
 msgstr ""
 
-#: src/pages/quest/index.tsx:74
+#: src/pages/quest/index.tsx:78
 msgid "Statuses"
 msgstr ""
 
@@ -2018,7 +2027,7 @@ msgstr ""
 msgid "Submit Application"
 msgstr "Gửi đơn đăng ký"
 
-#: src/components/footer/index.tsx:94
+#: src/components/footer/index.tsx:96
 msgid "Subscribe to our newsletter"
 msgstr "Theo dõi bản tin của chúng tôi"
 
@@ -2307,7 +2316,7 @@ msgstr "Để mời người dùng AlphaGuilty mới và tăng thu nhập giới
 #~ msgid "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 #~ msgstr "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 
-#: src/pages/quest/index.tsx:57
+#: src/pages/quest/index.tsx:61
 msgid "Token"
 msgstr ""
 
@@ -2323,7 +2332,7 @@ msgstr "3 dự án hàng đầu"
 msgid "Total campaign prize-pool"
 msgstr "Tổng giải thưởng chiến dịch"
 
-#: src/pages/quest/index.tsx:41
+#: src/pages/quest/index.tsx:45
 msgid "Trending"
 msgstr ""
 
@@ -2410,10 +2419,13 @@ msgstr ""
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
 #~ msgstr "WEDNESDAY, SEPTEMBER.7"
 
-#: src/components/sidebar/index.tsx:256
 #: src/pages/home/components/apply-section/index.tsx:23
 msgid "Want to Boost community of your Project?"
 msgstr "Bạn muốn tăng cường cộng đồng cho Dự án của mình?"
+
+#: src/components/sidebar/index.tsx:256
+msgid "Want to Boost community of your Project? s"
+msgstr ""
 
 #: src/pages/privacy-policy/index.tsx:126
 #~ msgid "We can receive information about how you act on our site. This type of information includes such data as your IP address, language, browser type, operating system, page visits, location, mobile operator, gadget information, search terms and identifiers, advertising, interaction with links on our site, etc."
@@ -2527,7 +2539,7 @@ msgstr "Welcome to AlphaQuest"
 msgid "White-label services to create blockchain startup or presale from scratch"
 msgstr ""
 
-#: src/pages/quest/index.tsx:67
+#: src/pages/quest/index.tsx:71
 msgid "Whitelist"
 msgstr "Whitelist"
 
@@ -2591,7 +2603,7 @@ msgstr "Bạn đã làm"
 #~ msgid "You did 96 Tasks in 40 Projects"
 #~ msgstr "You did 96 Tasks in 40 Projects"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:214
+#: src/pages/quest-project/components/sticky-menu/index.tsx:227
 msgid "You don’t have any prizes yet. Go and do tasks to get a place in Scoreboard and earn rewards"
 msgstr "Bạn chưa có giải thưởng nào. Đi và thực hiện các nhiệm vụ để có một vị trí trong Bảng điểm và kiếm phần thưởng"
 
@@ -2624,7 +2636,7 @@ msgstr "Bạn cần"
 #~ msgid "You need 1,2634,97AL to get the next referral level"
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:230
+#: src/pages/quest-project/components/sticky-menu/index.tsx:243
 msgid "You need to"
 msgstr "Bạn cần phải"
 
@@ -2678,11 +2690,11 @@ msgstr "ứng dụng của bạn"
 msgid "Your attempt to join the referral program is unsuccessful. Try to start your own program and invite friends."
 msgstr "Nỗ lực tham gia chương trình giới thiệu của bạn không thành công. Cố gắng bắt đầu chương trình của riêng bạn và mời bạn bè."
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:171
-#~ msgid "Your current prize pool that is relevant to the place in Scoreboard"
-#~ msgstr ""
+#: src/pages/quest-project/components/sticky-menu/index.tsx:179
+msgid "Your current prize pool that is relevant to the place in Scoreboard"
+msgstr ""
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:164
+#: src/pages/quest-project/components/sticky-menu/index.tsx:170
 msgid "Your current prize-pool"
 msgstr "Nhóm giải thưởng hiện tại của bạn"
 
@@ -2853,7 +2865,7 @@ msgstr "tháng trước"
 #~ msgid "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 #~ msgstr "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:234
+#: src/pages/quest-project/components/sticky-menu/index.tsx:247
 msgid "more to get"
 msgstr "nhiều hơn để có được"
 
@@ -2880,6 +2892,47 @@ msgstr ""
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:97
 msgid "place and earned:"
 msgstr "địa điểm và kiếm được:"
+
+#: src/components/tasks/partner-task/index.tsx:301
+#: src/components/tasks/partner-task/index.tsx:350
+#: src/components/tasks/question-task/index.tsx:275
+#: src/components/tasks/question-task/index.tsx:325
+#: src/components/tasks/referal-task/index.tsx:187
+#: src/components/tasks/referal-task/index.tsx:236
+#: src/components/tasks/referal-task-link/index.tsx:216
+#: src/components/tasks/referal-task-link/index.tsx:265
+#: src/components/tasks/sign-up/index.tsx:241
+#: src/components/tasks/sign-up/index.tsx:290
+#: src/components/tasks/social-task-discord-join/index.tsx:390
+#: src/components/tasks/social-task-discord-join/index.tsx:439
+#: src/components/tasks/social-task-discord-role/index.tsx:370
+#: src/components/tasks/social-task-discord-role/index.tsx:419
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:217
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:266
+#: src/components/tasks/social-task-telegram-join/index.tsx:386
+#: src/components/tasks/social-task-telegram-join/index.tsx:435
+#: src/components/tasks/social-task-twitter-follow/index.tsx:392
+#: src/components/tasks/social-task-twitter-follow/index.tsx:441
+#: src/components/tasks/social-task-twitter-mention/index.tsx:392
+#: src/components/tasks/social-task-twitter-mention/index.tsx:441
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:443
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:497
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:446
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:500
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:392
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:441
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:302
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:351
+#: src/components/tasks/suggestion-min-task/index.tsx:264
+#: src/components/tasks/suggestion-min-task/index.tsx:314
+#: src/components/tasks/suggestion-multiple-task/index.tsx:370
+#: src/components/tasks/suggestion-multiple-task/index.tsx:420
+#: src/components/tasks/suggestion-task/index.tsx:273
+#: src/components/tasks/suggestion-task/index.tsx:323
+#: src/components/tasks/watch-video/index.tsx:285
+#: src/components/tasks/watch-video/index.tsx:334
+msgid "pnt"
+msgstr ""
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:47
 msgid "points"
@@ -3039,6 +3092,7 @@ msgstr "danh sách trắng"
 #: src/components/sidebar/index.tsx:
 #: src/components/sidebar/index.tsx:
 #: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
 #: src/components/subscription/index.tsx:
 #: src/components/subscription/index.tsx:
 #: src/components/tasks/partner-task/index.tsx:
@@ -3145,6 +3199,7 @@ msgstr "danh sách trắng"
 #: src/components/tasks/suggestion-task/index.tsx:
 #: src/components/tasks/suggestion-task/index.tsx:
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/first-step/index.tsx:
@@ -3160,7 +3215,6 @@ msgstr "danh sách trắng"
 #: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/home/components/ecosystem/index.tsx:
-#: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
@@ -3182,8 +3236,10 @@ msgstr "danh sách trắng"
 #: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/scoreboard/index.tsx:
-#: src/pages/quest-project/components/sticky-menu/index.tsx:169
-#: src/pages/quest-project/components/sticky-menu/index.tsx:170
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
 #: src/pages/quest-project/components/tasks/index.tsx:
 #: src/pages/whitelisting/index.tsx:
 msgid "{0}"

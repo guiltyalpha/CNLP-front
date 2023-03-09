@@ -54,6 +54,20 @@ export const Ecosystem = () => {
       icon: "ecosystem-accelerator",
     },
     {
+      id: 5,
+      title: "AlphaReferrals",
+      description: t({
+        id: "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
+        message:
+          "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
+      }),
+      status: "active",
+      statusText: "",
+      path: "/",
+      type: "self",
+      icon: "ecosystem-referrals",
+    },
+    {
       id: 4,
       title: "AlphaBox",
       description: t({
@@ -66,20 +80,6 @@ export const Ecosystem = () => {
       path: "/",
       type: "self",
       icon: "ecosystem-alphabox",
-    },
-    {
-      id: 5,
-      title: "AlphaReferrals",
-      description: t({
-        id: "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
-        message:
-          "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
-      }),
-      status: "soon",
-      statusText: t({ id: "SOON", message: "SOON" }),
-      path: "/",
-      type: "self",
-      icon: "ecosystem-referrals",
     },
     {
       id: 6,

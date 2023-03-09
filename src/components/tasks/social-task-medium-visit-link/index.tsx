@@ -214,7 +214,7 @@ export const SocialTaskMediumVisitLink = ({
                 >
                   {HelperService.addNumberSeparator(data.points)}
                   <span className="c-font-14-16 c-fw-500 c-font-color">
-                    pnt
+                    <Trans>pnt</Trans>
                   </span>
                 </Box>
               )}
@@ -263,7 +263,7 @@ export const SocialTaskMediumVisitLink = ({
                   {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
-                  pnt
+                  <Trans>pnt</Trans>
                 </Box>
               )}
             </Box>
