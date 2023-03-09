@@ -30,8 +30,8 @@ export const Ecosystem = () => {
       id: 2,
       title: "AlphaQuest",
       description: t({
-        id: "Earn crypto, allocations, and gifts with $0 investment",
-        message: "Earn crypto, allocations, and gifts with $0 investment",
+        id: "Earn crypto, allocations, and NFTs with $0 investment",
+        message: "Earn crypto, allocations, and NFTs with $0 investment",
       }),
       status: "active",
       statusText: "",
@@ -71,9 +71,9 @@ export const Ecosystem = () => {
       id: 4,
       title: "AlphaBox",
       description: t({
-        id: "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
+        id: "Diversified packages of early-stage startups - get 3+ assets in one sale",
         message:
-          "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
+          "Diversified packages of early-stage startups - get 3+ assets in one sale",
       }),
       status: "soon",
       statusText: t({ id: "SOON", message: "SOON" }),
