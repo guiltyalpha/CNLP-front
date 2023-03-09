@@ -813,6 +813,10 @@ msgstr "Ngắt kết nối ví"
 msgid "Disconnect account"
 msgstr "Ngắt kết nối tài khoản"
 
+#: src/pages/home/components/ecosystem/index.tsx:73
+msgid "Diversified packages of early-stage startups - get 3+ assets in one sale"
+msgstr ""
+
 #: src/components/tasks/partner-task/index.tsx:142
 #: src/components/tasks/social-task-discord-join/index.tsx:163
 #: src/components/tasks/social-task-discord-role/index.tsx:138
@@ -864,8 +868,12 @@ msgid "Earn crypto with AlphaQuest"
 msgstr "Kiếm tiền điện tử với AlphaQuest"
 
 #: src/pages/home/components/ecosystem/index.tsx:32
-msgid "Earn crypto, allocations, and gifts with $0 investment"
+msgid "Earn crypto, allocations, and NFTs with $0 investment"
 msgstr ""
+
+#: src/pages/home/components/ecosystem/index.tsx:32
+#~ msgid "Earn crypto, allocations, and gifts with $0 investment"
+#~ msgstr ""
 
 #: src/pages/home/components/alphabox-section/index.tsx:17
 msgid "Earn more in 1 presale"
@@ -1474,8 +1482,8 @@ msgstr "More"
 #~ msgstr "Mozilla Firefox:"
 
 #: src/pages/home/components/ecosystem/index.tsx:73
-msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
-msgstr ""
+#~ msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
+#~ msgstr ""
 
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
@@ -2436,16 +2444,24 @@ msgstr ""
 #~ msgstr "We can receive information about your interaction with advertising placed on the site (viewing video materials, clicking on an advertising link, etc.)."
 
 #: src/pages/home/components/alphabox-section/index.tsx:28
-msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
-msgstr "Chúng tôi đã tạo AlphaBox (gói bán trước đa dạng), vì vậy người dùng của chúng tôi có thể kiếm được ít nhất gấp đôi từ bất kỳ đợt bán trước AlphaBox nào. Mỗi hộp chứa 3 tài sản đã được xác minh từ các đối tác của chúng tôi để tăng thu nhập của người dùng."
+msgid "We created AlphaBox (diversified package of presales), so our users can decrease the risk of investing in just a single project. Each box contains 3+ verified assets from our partners."
+msgstr ""
+
+#: src/pages/home/components/alphabox-section/index.tsx:28
+#~ msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
+#~ msgstr "Chúng tôi đã tạo AlphaBox (gói bán trước đa dạng), vì vậy người dùng của chúng tôi có thể kiếm được ít nhất gấp đôi từ bất kỳ đợt bán trước AlphaBox nào. Mỗi hộp chứa 3 tài sản đã được xác minh từ các đối tác của chúng tôi để tăng thu nhập của người dùng."
 
 #: src/pages/about-us/index.tsx:33
 msgid "We created absolutely new P4A model, which allows users to participate in sales without giveaways, lotteries or just dumb luck."
 msgstr "Chúng tôi đã tạo ra mô hình P4A hoàn toàn mới, cho phép người dùng tham gia bán hàng mà không cần quà tặng, xổ số hay chỉ là may rủi."
 
 #: src/pages/home/components/launcher-section/index.tsx:33
-msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
-msgstr "Chúng tôi đã phát triển một cách dễ dàng và an toàn để cung cấp phân bổ cho tất cả người dùng của mình. Một hệ thống tính điểm tinh vi cho phép tất cả các nhà đầu tư nhận được phân bổ trong đợt bán trước của chúng tôi."
+msgid "We developed an easy and secure way to provide allocations to all our users. A simple scoring system based on number of staked tokens allows all investors to get an allocation in our presales."
+msgstr ""
+
+#: src/pages/home/components/launcher-section/index.tsx:33
+#~ msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
+#~ msgstr "Chúng tôi đã phát triển một cách dễ dàng và an toàn để cung cấp phân bổ cho tất cả người dùng của mình. Một hệ thống tính điểm tinh vi cho phép tất cả các nhà đầu tư nhận được phân bổ trong đợt bán trước của chúng tôi."
 
 #: src/pages/privacy-policy/index.tsx:158
 #~ msgid "We discussed this type of information in detail in our cookies policy. Interaction with our content on other resources. If you have come across our advertisement, we may also receive information about it."

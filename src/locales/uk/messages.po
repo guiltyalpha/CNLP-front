@@ -339,7 +339,7 @@ msgstr "AlphaQuest дозволяє будь-кому розпочати сво�
 
 #: src/pages/home/components/apply-section/index.tsx:35
 msgid "AlphaQuest is a task platform with a unique algorithm for rewarding real users that will increase your product LTV and retention & boost your followers count and engagement in Social Media."
-msgstr "AlphaQuest - це таск платформа з унікальним AI алгоритмом для чесного росподілу винагород серед реальних користувачів, які роблять вагомий внесок у розвиток вашого проєкту. Наш сервіс надає можливість якісно збільшити ваші показники у соціальних мережах і мессенджерах."
+msgstr "AlphaQuest - це таск платформа з унікальним AI алгоритмом для чесного розподілу винагород серед реальних користувачів, які роблять вагомий внесок у розвиток вашого проєкту. Наш сервіс надає можливість якісно збільшити ваші показники у соціальних мережах."
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
 #~ msgid "AlphaReferrals rules"
@@ -607,7 +607,7 @@ msgstr "Вітаємо!"
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
 #~ msgid "Congrats! 🎉 Campaign \"{campaingName}\" ended. You took {place}th place and earned:"
-#~ msgstr ""
+#~ msgstr "Congrats! 🎉 Campaign \"{campaingName}\" ended. You took {place}th place and earned:"
 
 #: src/components/onbording-popup/index.tsx:400
 msgid "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
@@ -743,7 +743,7 @@ msgstr "Створіть новий"
 #: src/components/onbording-popup/index.tsx:367
 #: src/components/tasks/sign-up/components/popup/index.tsx:110
 msgid "Create one!"
-msgstr "Create one!"
+msgstr "Створіть новий!"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:56
 #~ msgid "Creature Hunters"
@@ -813,6 +813,10 @@ msgstr "Від'єднати гаманець"
 msgid "Disconnect account"
 msgstr "Відключити обліковий запис"
 
+#: src/pages/home/components/ecosystem/index.tsx:73
+msgid "Diversified packages of early-stage startups - get 3+ assets in one sale"
+msgstr "Отримайте диверсифікований пакет з 3+ проєктів на ранній стадії"
+
 #: src/components/tasks/partner-task/index.tsx:142
 #: src/components/tasks/social-task-discord-join/index.tsx:163
 #: src/components/tasks/social-task-discord-role/index.tsx:138
@@ -864,7 +868,7 @@ msgid "Earn crypto with AlphaQuest"
 msgstr "Заробляйте криптовалюту з AlphaQuest"
 
 #: src/pages/home/components/ecosystem/index.tsx:32
-msgid "Earn crypto, allocations, and gifts with $0 investment"
+msgid "Earn crypto, allocations, and NFTs with $0 investment"
 msgstr "Виконуйте прості завдання і заробляйте крипту за свою активність у соціальних мережах"
 
 #: src/pages/home/components/alphabox-section/index.tsx:17
@@ -1034,7 +1038,7 @@ msgstr "Отримайте доступ до розпродажу токенів
 #: src/pages/home/components/apply-section/index.tsx:48
 #: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
-msgstr "Звʼязатися з нами"
+msgstr "Зв'язатися з нами"
 
 #: src/pages/privacy-policy/index.tsx:430
 #~ msgid "Get information about yourself. You can request the information we have received about you. Deleting information about yourself. You have the right to contact us with a request to delete information about you. In this case, after consideration and satisfaction of your request, all information will be deleted within 30 working days."
@@ -1336,7 +1340,7 @@ msgstr "Приєднуйтесь до нашої групи та ставте с
 
 #: src/pages/home/components/alpha-quest-section/index.tsx:43
 msgid "Just sign up for our projects, complete tasks, and earn rewards!"
-msgstr "6. Виконуйте прості завдання в соціальних мережах, отримуйте бали та змайгатесь з іншими користувачами за грошові винагороди!"
+msgstr "Виконуйте прості завдання в соціальних мережах, отримуйте бали та змагайтесь з іншими користувачами за цінні винагороди!"
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:278
 msgid "Last claim:"
@@ -1463,7 +1467,7 @@ msgstr "Місячний обсяг рефералів"
 
 #: src/pages/referral/components/blocks/components/current-referral-rank/index.tsx:124
 msgid "Monthly vol. for referral rank transfer"
-msgstr "Місячний об. для передачі реферального рангу"
+msgstr "Місячний об'єм для рангу"
 
 #: src/components/sidebar/index.tsx:145
 msgid "More"
@@ -1473,17 +1477,13 @@ msgstr "Додатково"
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
-#: src/pages/home/components/ecosystem/index.tsx:73
-msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
-msgstr "Мульти-пакетні пресейли - отримайте 3+ цифрові активи в одному сейлі та примножте своє портфоліо"
-
 #: src/pages/home/index.tsx:69
 #~ msgid "Multichain Ecosystem for Boosting Crypto Portfolio"
 #~ msgstr "Multichain Ecosystem for Boosting Crypto Portfolio"
 
 #: src/pages/home/components/ecosystem/index.tsx:18
 msgid "Multichain NFT / token sales with guaranteed allocations for real users"
-msgstr "Інвестуйте у крипту та NFT з гарантованими алокаціями для нашої спільноти"
+msgstr "Отримуйте гарантовані алокації в крипто та NFT проєктах"
 
 #: src/pages/home/components/top-section/index.tsx:27
 msgid "Multichain ecosystem"
@@ -1526,7 +1526,7 @@ msgstr "Немає облікового запису?"
 
 #: src/pages/home/components/top-section/index.tsx:51
 msgid "No more bots. No more lotteries. Just real allocation and community"
-msgstr "Чесний розподіл винагород для активних учасників"
+msgstr "Справедливий розподіл винагород для активних учасників"
 
 #: src/pages/quest-project/components/scoreboard/index.tsx:182
 msgid "No one has started the tasks, be the first and get the first place"
@@ -2436,16 +2436,16 @@ msgstr "Хочете якісно збільшити вашу спільноту
 #~ msgstr "We can receive information about your interaction with advertising placed on the site (viewing video materials, clicking on an advertising link, etc.)."
 
 #: src/pages/home/components/alphabox-section/index.tsx:28
-msgid "We created AlphaBox (diversified packages of presales), so our users can earn at least twice more from any single AlphaBox presale. Each box contains 3+ verified assets from our partners to boost users' income."
-msgstr "Ми створили AlphaBox, щоб наша спільнота мала можливість заробляти принаймні вдвічі більше від участі в пресейлі. Кожен AlphaBox містить 3 цінних діджитал активи від наших партнерів для збільшення вашого прибутку."
+msgid "We created AlphaBox (diversified package of presales), so our users can decrease the risk of investing in just a single project. Each box contains 3+ verified assets from our partners."
+msgstr "Ми створили AlphaBox, щоб наша спільнота мала можливість знизити ризики купівлі активів на ранніх стадіях. Кожен AlphaBox містить 3+ верифіковані цінні цифрові активи."
 
 #: src/pages/about-us/index.tsx:33
 msgid "We created absolutely new P4A model, which allows users to participate in sales without giveaways, lotteries or just dumb luck."
 msgstr "Ми створили абсолютно нову модель P4A, яка дозволяє користувачам брати участь у продажах: без гівевеїв, лотерей та чистого везіння."
 
 #: src/pages/home/components/launcher-section/index.tsx:33
-msgid "We developed an easy and secure way to provide allocations to all our users. A sophisticated scoring system allows all investors to get an allocation in our presales."
-msgstr "Ми розробили просту і безпечну інфраструктуру для розподілу місць на пресейлах на основі активності користувачів в екосистемі."
+msgid "We developed an easy and secure way to provide allocations to all our users. A simple scoring system based on number of staked tokens allows all investors to get an allocation in our presales."
+msgstr "Ми розробили просту і безпечну інфраструктуру для розподілу місць на пресейлах на основі вашої кількості токенів $AG."
 
 #: src/pages/privacy-policy/index.tsx:158
 #~ msgid "We discussed this type of information in detail in our cookies policy. Interaction with our content on other resources. If you have come across our advertisement, we may also receive information about it."
@@ -2537,7 +2537,7 @@ msgstr "Вітаємо в AlphaQuest"
 
 #: src/pages/home/components/ecosystem/index.tsx:45
 msgid "White-label services to create blockchain startup or presale from scratch"
-msgstr "Створення блокчейн-стартапу чи пресейлу під ключ"
+msgstr "Створіть блокчейн-стартап чи пресейл під ключ"
 
 #: src/pages/quest/index.tsx:71
 msgid "Whitelist"
@@ -2680,7 +2680,7 @@ msgstr "Ваш"
 #: src/components/tasks/suggestion-multiple-task/index.tsx:572
 #: src/components/tasks/suggestion-task/index.tsx:351
 msgid "Your answer"
-msgstr "Your answer"
+msgstr "Ваша відповідь"
 
 #: src/pages/dashboard/components/applications/index.tsx:147
 msgid "Your applications"
