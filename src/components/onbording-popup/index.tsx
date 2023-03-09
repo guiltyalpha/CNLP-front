@@ -339,15 +339,9 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                   )}
                 </>
               }
-              twitterButtonText={
-                authType === "sign-up" ? "Sign Up via Twitter" : "Twitter"
-              }
-              discordButtonText={
-                authType === "sign-up" ? "Sign Up via Discord" : "Discord"
-              }
-              googleButtonText={
-                authType === "sign-up" ? "Sign Up via Google" : "Google"
-              }
+              twitterButtonText={"Twitter"}
+              discordButtonText={"Discord"}
+              googleButtonText={"Google"}
               authFooter={
                 <Box
                   className="c-font-20-24 c-fw-500 c-font-color"
@@ -355,8 +349,11 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                   mb={{ xs: 2, md: 3 }}
                 >
                   {authType === "sign-up"
-                    ? "Already have an account?"
-                    : "No account?"}{" "}
+                    ? t({
+                        id: "Already have an account?",
+                        message: "Already have an account?",
+                      })
+                    : t({ id: "No account?", message: "No account?" })}{" "}
                   <Button
                     style="link"
                     type="button"
@@ -365,7 +362,9 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                     }
                     className={classnames(st.link, "c-font-color-3")}
                   >
-                    {authType === "sign-up" ? "Login" : "Create one!"}
+                    {authType === "sign-up"
+                      ? t({ id: "Login", message: "Login" })
+                      : t({ id: "Create one!", message: "Create one!" })}
                   </Button>
                 </Box>
               }

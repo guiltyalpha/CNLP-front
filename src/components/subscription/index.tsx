@@ -111,7 +111,10 @@ export const Subscription = () => {
       .matches(
         // eslint-disable-next-line no-useless-escape
         /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
-        "The email you've entered is invalid",
+        t({
+          id: "The email you've entered is invalid",
+          message: "The email you've entered is invalid",
+        }),
       ),
   });
 

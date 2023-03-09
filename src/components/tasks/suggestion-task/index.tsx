@@ -4,7 +4,7 @@ import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -174,7 +174,10 @@ export const SuggestionsTask = ({
       .matches(
         // eslint-disable-next-line no-useless-escape
         /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
-        "The email you've entered is invalid",
+        t({
+          id: "The email you've entered is invalid",
+          message: "The email you've entered is invalid",
+        }),
       ),
   });
 
@@ -267,7 +270,7 @@ export const SuggestionsTask = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -317,7 +320,7 @@ export const SuggestionsTask = ({
                   {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
-                  pnt
+                  <Trans>pnt</Trans>
                 </Box>
               )}
             </Box>
@@ -345,7 +348,7 @@ export const SuggestionsTask = ({
               <Box mb={1}>
                 <Input
                   className="c-full-width"
-                  placeholder="Your answer"
+                  placeholder={t({ id: "Your answer", message: "Your answer" })}
                   name="description"
                   styles="secondary"
                   value={formik.values.description}
@@ -364,7 +367,7 @@ export const SuggestionsTask = ({
               <Box mb={1}>
                 <Input
                   className="c-full-width"
-                  placeholder="Your email"
+                  placeholder={t({ id: "Your email", message: "Your email" })}
                   name="email"
                   styles="secondary"
                   value={formik.values.email}

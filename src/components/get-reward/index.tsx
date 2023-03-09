@@ -68,7 +68,8 @@ export const GetReward: FC<GetRewardProps> = ({
           component="p"
           mb={1}
         >
-          {preTitle}{" "}
+          {preTitle}
+          <br />
           {preTitleDesc && (
             <span className="c-font-16-22 c-font-color">{preTitleDesc}</span>
           )}

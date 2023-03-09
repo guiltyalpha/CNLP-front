@@ -126,6 +126,10 @@ msgstr "$0 investment required."
 msgid "<0>Scoreboard</0><1>place</1>"
 msgstr "<0>Scoreboard</0><1>place</1>"
 
+#: src/pages/quest-project/components/connect-account/index.tsx:28
+msgid "<0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr "<0>Terms of Service</0> and <1>Privacy Policy</1>."
+
 #: src/pages/terms-and-condition/index.tsx:122
 #~ msgid "A Project"
 #~ msgstr "A Project"
@@ -170,7 +174,7 @@ msgstr "Activate 2FA on new number"
 msgid "Activate on new number"
 msgstr "Activate on new number"
 
-#: src/pages/quest/index.tsx:93
+#: src/pages/quest/index.tsx:97
 msgid "Active"
 msgstr "Active"
 
@@ -228,9 +232,10 @@ msgstr "All projects"
 #~ msgid "All tasks"
 #~ msgstr "All tasks"
 
-#: src/components/footer/index.tsx:56
-#~ msgid "AlphaAcademy"
-#~ msgstr "AlphaAcademy"
+#: src/components/footer/index.tsx:88
+#: src/components/sidebar/index.tsx:97
+msgid "AlphaAcademy"
+msgstr "AlphaAcademy"
 
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:112
 #~ msgid "AlphaGuilty Incom"
@@ -344,6 +349,8 @@ msgstr "AlphaQuest is a task platform with a unique algorithm for rewarding real
 msgid "AlphaStore"
 msgstr "AlphaStore"
 
+#: src/components/onbording-popup/index.tsx:352
+#: src/components/tasks/sign-up/components/popup/index.tsx:95
 #: src/pages/sign-up/index.tsx:105
 msgid "Already have an account?"
 msgstr "Already have an account?"
@@ -364,9 +371,9 @@ msgstr "An unexpected error has occurred."
 #~ msgid "Analytics."
 #~ msgstr "Analytics."
 
-#: src/components/tasks/suggestion-multiple-task/index.tsx:622
-#: src/components/tasks/suggestion-multiple-task/index.tsx:641
-#: src/components/tasks/suggestion-task/index.tsx:396
+#: src/components/tasks/suggestion-multiple-task/index.tsx:631
+#: src/components/tasks/suggestion-multiple-task/index.tsx:650
+#: src/components/tasks/suggestion-task/index.tsx:399
 msgid "Answer"
 msgstr "Answer"
 
@@ -427,6 +434,11 @@ msgstr "Best Referrals"
 #~ msgid "Blocking and deletion of the account"
 #~ msgstr "Blocking and deletion of the account"
 
+#: src/components/footer/index.tsx:20
+#: src/components/sidebar/index.tsx:103
+msgid "Blog"
+msgstr "Blog"
+
 #: src/pages/project/components/footer/index.tsx:54
 #: src/pages/project/components/header/index.tsx:96
 msgid "Buy Now"
@@ -484,7 +496,7 @@ msgstr "COMING"
 msgid "Campaign"
 msgstr "Campaign"
 
-#: src/pages/quest/index.tsx:37
+#: src/pages/quest/index.tsx:41
 msgid "Campaigns"
 msgstr "Campaigns"
 
@@ -505,17 +517,22 @@ msgstr "Cancel"
 #: src/pages/account/components/main-activity/components/available-referral-income/index.tsx:142
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:72
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:129
-#: src/pages/quest-project/components/sticky-menu/index.tsx:250
+#: src/pages/quest-project/components/sticky-menu/index.tsx:263
 msgid "Claim"
 msgstr "Claim"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:169
-#~ msgid "Claimable period has not started yet"
-#~ msgstr "Claimable period has not started yet"
+#: src/pages/quest-project/components/sticky-menu/index.tsx:87
+#: src/pages/quest-project/components/sticky-menu/index.tsx:175
+msgid "Claimable period has not started yet"
+msgstr "Claimable period has not started yet"
 
 #: src/pages/quest-project/components/header/index.tsx:180
 msgid "Claimable period:"
 msgstr "Claimable period:"
+
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:151
+msgid "Claimed"
+msgstr "Claimed"
 
 #: src/pages/dashboard/components/allocations/claim-grid/index.tsx:237
 msgid "Claimed:"
@@ -552,12 +569,36 @@ msgstr "Complete"
 #~ msgstr "Complete first task and get reward"
 
 #: src/components/auth/components/confirm-step/index.tsx:248
+#: src/components/tasks/partner-task/index.tsx:126
+#: src/components/tasks/social-task-discord-join/index.tsx:147
+#: src/components/tasks/social-task-telegram-join/index.tsx:148
+#: src/components/tasks/social-task-twitter-follow/index.tsx:146
+#: src/components/tasks/social-task-twitter-mention/index.tsx:146
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:145
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:145
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:146
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:106
 #: src/pages/account/components/settings/components/delete/components/2fa-second-step/index.tsx:241
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/components/second-step/index.tsx:231
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/fourth-step/index.tsx:239
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/change-two-factor-phone-number/components/second-step/index.tsx:241
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/disable-two-factor-auth/components/second-step/index.tsx:243
 msgid "Confirm"
+msgstr "Confirm"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:146
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:146
+msgid "Confirm -"
+msgstr "Confirm -"
+
+#: src/components/tasks/partner-task/index.tsx:127
+#: src/components/tasks/social-task-discord-join/index.tsx:148
+#: src/components/tasks/social-task-telegram-join/index.tsx:149
+#: src/components/tasks/social-task-twitter-follow/index.tsx:147
+#: src/components/tasks/social-task-twitter-mention/index.tsx:147
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:147
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:107
+msgid "Confirm t"
 msgstr "Confirm"
 
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:95
@@ -568,7 +609,7 @@ msgstr "Congrats!"
 #~ msgid "Congrats! 🎉 Campaign \"{campaingName}\" ended. You took {place}th place and earned:"
 #~ msgstr "Congrats! 🎉 Campaign \"{campaingName}\" ended. You took {place}th place and earned:"
 
-#: src/components/onbording-popup/index.tsx:401
+#: src/components/onbording-popup/index.tsx:400
 msgid "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
 msgstr "Congrats! 🎉 You've completed your first task and got points! Continue to get reward!"
 
@@ -576,9 +617,39 @@ msgstr "Congrats! 🎉 You've completed your first task and got points! Continue
 msgid "Congratulations, you have successfully joined the referral program"
 msgstr "Congratulations, you have successfully joined the referral program"
 
-#: src/components/tasks/suggestion-multiple-task/index.tsx:666
+#: src/components/tasks/suggestion-multiple-task/index.tsx:675
 msgid "Congratulations, you’ve completed all inputs!"
 msgstr "Congratulations, you’ve completed all inputs!"
+
+#: src/components/tasks/social-task-discord-join/index.tsx:125
+#: src/components/tasks/social-task-discord-join/index.tsx:510
+#: src/components/tasks/social-task-discord-role/index.tsx:127
+#: src/components/tasks/social-task-discord-role/index.tsx:490
+#: src/components/tasks/social-task-telegram-join/index.tsx:126
+#: src/components/tasks/social-task-telegram-join/index.tsx:506
+#: src/components/tasks/social-task-twitter-follow/index.tsx:124
+#: src/components/tasks/social-task-twitter-follow/index.tsx:512
+#: src/components/tasks/social-task-twitter-mention/index.tsx:124
+#: src/components/tasks/social-task-twitter-mention/index.tsx:512
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:123
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:626
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:123
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:629
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:124
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:512
+msgid "Connect"
+msgstr "Connect"
+
+#: src/components/tasks/social-task-discord-join/index.tsx:126
+#: src/components/tasks/social-task-discord-role/index.tsx:128
+#: src/components/tasks/social-task-telegram-join/index.tsx:127
+#: src/components/tasks/social-task-twitter-follow/index.tsx:125
+#: src/components/tasks/social-task-twitter-mention/index.tsx:125
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:124
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:124
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:125
+msgid "Connect -"
+msgstr "Connect -"
 
 #: src/components/header/components/wallet/index.tsx:228
 #: src/components/wallet-button/index.tsx:256
@@ -611,7 +682,7 @@ msgid "Contact Support"
 msgstr "Contact Support"
 
 #: src/components/auth/components/referral-code-step/index.tsx:387
-#: src/components/onbording-popup/index.tsx:412
+#: src/components/onbording-popup/index.tsx:411
 msgid "Continue"
 msgstr "Continue"
 
@@ -619,7 +690,8 @@ msgstr "Continue"
 #~ msgid "Cookie management depends on the type of browser you use. So that you do not have to search for information, we have found for you the instructions of the most popular browsers on how to manage cookie files:"
 #~ msgstr "Cookie management depends on the type of browser you use. So that you do not have to search for information, we have found for you the instructions of the most popular browsers on how to manage cookie files:"
 
-#: src/components/footer/index.tsx:50
+#: src/components/footer/index.tsx:74
+#: src/components/sidebar/index.tsx:170
 msgid "Cookies Policy"
 msgstr "Cookies Policy"
 
@@ -647,6 +719,14 @@ msgstr "Cookies Policy"
 #~ msgid "Cookies."
 #~ msgstr "Cookies."
 
+#: src/components/tasks/referal-task/index.tsx:125
+msgid "Copied"
+msgstr "Copied"
+
+#: src/components/tasks/referal-task/index.tsx:128
+msgid "Copy link"
+msgstr "Copy link"
+
 #: src/components/onbording-popup/index.tsx:215
 #: src/components/tasks/sign-up/components/popup/index.tsx:34
 msgid "Create Account"
@@ -660,9 +740,10 @@ msgstr "Create account"
 msgid "Create one"
 msgstr "Create one"
 
-#: src/pages/login/components/init-step/index.tsx:93
-#~ msgid "Create one!"
-#~ msgstr "Create one!"
+#: src/components/onbording-popup/index.tsx:367
+#: src/components/tasks/sign-up/components/popup/index.tsx:110
+msgid "Create one!"
+msgstr "Create one!"
 
 #: src/pages/account/components/main-activity/components/alphaloyalty-income/index.tsx:56
 #~ msgid "Creature Hunters"
@@ -732,11 +813,29 @@ msgstr "Disconnect Wallet"
 msgid "Disconnect account"
 msgstr "Disconnect account"
 
+#: src/components/tasks/partner-task/index.tsx:142
+#: src/components/tasks/social-task-discord-join/index.tsx:163
+#: src/components/tasks/social-task-discord-role/index.tsx:138
+#: src/components/tasks/social-task-discord-role/index.tsx:154
+#: src/components/tasks/social-task-telegram-join/index.tsx:164
+#: src/components/tasks/social-task-twitter-follow/index.tsx:162
+#: src/components/tasks/social-task-twitter-mention/index.tsx:162
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:178
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:178
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:162
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:122
+msgid "Done"
+msgstr "Done"
+
+#: src/components/tasks/social-task-discord-role/index.tsx:139
+msgid "Done t"
+msgstr "Done"
+
 #: src/pages/account/components/settings/components/security/components/two-factor-auth/components/adding-two-factor-auth/index.tsx:28
 msgid "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 msgstr "Double up on security by protecting your AlphaAccount with two-factor authentication (2FA)"
 
-#: src/components/get-reward/index.tsx:83
+#: src/components/get-reward/index.tsx:84
 msgid "EARNED"
 msgstr "EARNED"
 
@@ -772,24 +871,24 @@ msgstr "Earn crypto, allocations, and gifts with $0 investment"
 msgid "Earn more in 1 presale"
 msgstr "Earn more in 1 presale"
 
-#: src/components/tasks/partner-task/index.tsx:344
+#: src/components/tasks/partner-task/index.tsx:346
 #: src/components/tasks/question-task/index.tsx:321
 #: src/components/tasks/referal-task/index.tsx:232
 #: src/components/tasks/referal-task-link/index.tsx:261
 #: src/components/tasks/sign-up/index.tsx:286
-#: src/components/tasks/social-task-discord-join/index.tsx:433
-#: src/components/tasks/social-task-discord-role/index.tsx:413
+#: src/components/tasks/social-task-discord-join/index.tsx:435
+#: src/components/tasks/social-task-discord-role/index.tsx:415
 #: src/components/tasks/social-task-medium-visit-link/index.tsx:262
-#: src/components/tasks/social-task-telegram-join/index.tsx:429
-#: src/components/tasks/social-task-twitter-follow/index.tsx:435
-#: src/components/tasks/social-task-twitter-mention/index.tsx:435
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:485
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:488
-#: src/components/tasks/social-task-twitter-retweet/index.tsx:435
-#: src/components/tasks/social-task-twitter-visit-link/index.tsx:345
-#: src/components/tasks/suggestion-min-task/index.tsx:307
-#: src/components/tasks/suggestion-multiple-task/index.tsx:413
-#: src/components/tasks/suggestion-task/index.tsx:316
+#: src/components/tasks/social-task-telegram-join/index.tsx:431
+#: src/components/tasks/social-task-twitter-follow/index.tsx:437
+#: src/components/tasks/social-task-twitter-mention/index.tsx:437
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:493
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:496
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:437
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:347
+#: src/components/tasks/suggestion-min-task/index.tsx:310
+#: src/components/tasks/suggestion-multiple-task/index.tsx:416
+#: src/components/tasks/suggestion-task/index.tsx:319
 #: src/components/tasks/watch-video/index.tsx:330
 msgid "Earned"
 msgstr "Earned"
@@ -802,7 +901,7 @@ msgstr "Earned"
 #~ msgid "Earned points:"
 #~ msgstr "Earned points:"
 
-#: src/components/subscription/index.tsx:173
+#: src/components/subscription/index.tsx:176
 #: src/pages/whitelisting/index.tsx:340
 msgid "Email address"
 msgstr "Email address"
@@ -847,7 +946,7 @@ msgstr "Event participants"
 msgid "Events"
 msgstr "Events"
 
-#: src/pages/quest/index.tsx:83
+#: src/pages/quest/index.tsx:87
 msgid "Expired"
 msgstr "Expired"
 
@@ -891,6 +990,15 @@ msgstr "Filtres"
 #~ msgid "First of all, all the information is necessary in order to manage the site efficiently and effectively. For example, we need to know how many users use a particular type of browser in order to configure the site to work faster on the corresponding browser."
 #~ msgstr "First of all, all the information is necessary in order to manage the site efficiently and effectively. For example, we need to know how many users use a particular type of browser in order to configure the site to work faster on the corresponding browser."
 
+#: src/components/tasks/social-task-twitter-follow/index.tsx:135
+#: src/components/tasks/social-task-twitter-follow/index.tsx:241
+msgid "Follow"
+msgstr "Follow"
+
+#: src/components/tasks/social-task-twitter-follow/index.tsx:136
+msgid "Follow -"
+msgstr "Follow -"
+
 #: src/pages/privacy-policy/index.tsx:293
 #~ msgid "For taking appropriate action if"
 #~ msgstr "For taking appropriate action if"
@@ -907,6 +1015,13 @@ msgstr "Frequently asked questions"
 #~ msgid "Fulfillment of legal obligations."
 #~ msgstr "Fulfillment of legal obligations."
 
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:156
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:160
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:156
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:160
+msgid "Gain Likes and retweets"
+msgstr "Gain Likes and retweets"
+
 #: src/pages/terms-and-condition/index.tsx:135
 #~ msgid "General Terms"
 #~ msgstr "General Terms"
@@ -915,7 +1030,7 @@ msgstr "Frequently asked questions"
 msgid "Get access to the $ALPHAG token sale!"
 msgstr "Get access to the $ALPHAG token sale!"
 
-#: src/components/sidebar/index.tsx:264
+#: src/components/sidebar/index.tsx:269
 #: src/pages/home/components/apply-section/index.tsx:48
 #: src/pages/home/components/launch-blockchain-section/index.tsx:48
 msgid "Get in Touch"
@@ -933,6 +1048,11 @@ msgstr "Get up 25% of friends profits by building referral empire"
 msgid "Get up to 25% of your friends profits by building your referral empire"
 msgstr "Get up to 25% of your friends profits by building your referral empire"
 
+#: src/components/tasks/partner-task/index.tsx:115
+#: src/components/tasks/partner-task/index.tsx:242
+msgid "Go to project"
+msgstr "Go to project"
+
 #: src/pages/project/components/sticky-menu/index.tsx:934
 msgid "Goal of pre-sale has been reached"
 msgstr "Goal of pre-sale has been reached"
@@ -943,14 +1063,14 @@ msgstr "Goal of pre-sale has been reached"
 
 #: src/pages/home/components/launcher-section/index.tsx:22
 msgid "Guaranteed & lottery-free allocations for real users"
-msgstr "Guaranteed "
+msgstr "Guaranteed & lottery-free allocations for real users"
 
 #: src/components/sidebar/index.tsx:95
 #: src/pages/home/components/apply-section/index.tsx:22
 #~ msgid "Have a great project?"
 #~ msgstr "Have a great project?"
 
-#: src/components/onbording-popup/index.tsx:384
+#: src/components/onbording-popup/index.tsx:383
 msgid "Here you can get rewards by completing tasks."
 msgstr "Here you can get rewards by completing tasks."
 
@@ -1098,7 +1218,7 @@ msgstr "If you want to transfer your current AlphaQuest progress, please connect
 #~ msgid "In using the website, you agree to be bound by the terms of this Privacy Policy."
 #~ msgstr "In using the website, you agree to be bound by the terms of this Privacy Policy."
 
-#: src/pages/home/components/ecosystem/index.tsx:73
+#: src/pages/home/components/ecosystem/index.tsx:59
 msgid "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
 msgstr "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!"
 
@@ -1178,9 +1298,21 @@ msgstr "Invite Referrals"
 #~ msgid "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
 #~ msgstr "JURISDICTIONS. Persons located in or residents of the United States, North Korea, Iran, Venezuela or any other jurisdiction in which it is prohibited from using the Service (the ”Prohibited Jurisdictions”) are not permitted to make use of the Service. For the avoidance of doubt, the foregoing restrictions on Service from Prohibited Jurisdictions applies equally to residents and citizens of other nations while located in a Prohibited Jurisdiction. Any attempt to circumvent the restrictions on usage by any persons located in a Prohibited Jurisdiction or Restricted Jurisdiction, is a breach of this Agreement. An attempt at circumvention includes, but is not limited to, manipulating the information used by AlphaGuilty to identify your location and providing AlphaGuilty with false or misleading information regarding your location or place of residence."
 
+#: src/components/tasks/social-task-discord-join/index.tsx:136
+#: src/components/tasks/social-task-discord-join/index.tsx:242
+#: src/components/tasks/social-task-telegram-join/index.tsx:137
+#: src/components/tasks/social-task-telegram-join/index.tsx:238
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:95
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:170
 #: src/pages/sign-up/index.tsx:82
 msgid "Join"
 msgstr "Join"
+
+#: src/components/tasks/social-task-discord-join/index.tsx:137
+#: src/components/tasks/social-task-telegram-join/index.tsx:138
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:96
+msgid "Join -"
+msgstr "Join -"
 
 #: src/pages/sign-up/components/sign-up-step/index.tsx:47
 #~ msgid "Join AlphaLoyalty"
@@ -1236,8 +1368,8 @@ msgstr "Learn More"
 msgid "Let’s Start"
 msgstr "Let’s Start"
 
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:499
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:502
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:507
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:510
 msgid "Likes:"
 msgstr "Likes:"
 
@@ -1259,7 +1391,9 @@ msgid "Log Out"
 msgstr "Log Out"
 
 #: src/components/account/index.tsx:226
+#: src/components/onbording-popup/index.tsx:366
 #: src/components/tasks/sign-up/components/popup/index.tsx:46
+#: src/components/tasks/sign-up/components/popup/index.tsx:109
 #: src/pages/referral/components/blocks/components/login-info/index.tsx:45
 #: src/pages/referral/components/info/components/login-info/index.tsx:62
 #: src/pages/sign-up/index.tsx:110
@@ -1303,6 +1437,18 @@ msgstr "Max. referral profit"
 msgid "Meet the multi-chain P4A launcher"
 msgstr "Meet the multi-chain P4A launcher"
 
+#: src/components/tasks/social-task-twitter-mention/index.tsx:135
+#: src/components/tasks/social-task-twitter-mention/index.tsx:241
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:134
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:271
+msgid "Mention"
+msgstr "Mention"
+
+#: src/components/tasks/social-task-twitter-mention/index.tsx:136
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:135
+msgid "Mention -"
+msgstr "Mention -"
+
 #: src/pages/project/components/sticky-menu/index.tsx:819
 msgid "Min/Max allocation:"
 msgstr "Min/Max allocation:"
@@ -1327,7 +1473,7 @@ msgstr "More"
 #~ msgid "Mozilla Firefox:"
 #~ msgstr "Mozilla Firefox:"
 
-#: src/pages/home/components/ecosystem/index.tsx:59
+#: src/pages/home/components/ecosystem/index.tsx:73
 msgid "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
 msgstr "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio"
 
@@ -1360,7 +1506,7 @@ msgstr "NEW"
 msgid "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
 msgstr "Never miss upcoming presales, events, meetups, and webinars, which happen all over the space almost every day"
 
-#: src/pages/quest/index.tsx:46
+#: src/pages/quest/index.tsx:50
 msgid "Newest"
 msgstr "Newest"
 
@@ -1372,6 +1518,8 @@ msgstr "Next claim:"
 msgid "No Available Tokens"
 msgstr "No Available Tokens"
 
+#: src/components/onbording-popup/index.tsx:356
+#: src/components/tasks/sign-up/components/popup/index.tsx:99
 #: src/pages/login/index.tsx:101
 msgid "No account?"
 msgstr "No account?"
@@ -1419,6 +1567,10 @@ msgstr "No tasks"
 #: src/pages/privacy-policy/index.tsx:421
 #~ msgid "Occasionally we may use your Personal Information to inform you about"
 #~ msgstr "Occasionally we may use your Personal Information to inform you about"
+
+#: src/components/sidebar/index.tsx:135
+msgid "Online meetup"
+msgstr "Online meetup"
 
 #: src/pages/cookies-policy/index.tsx:680
 #~ msgid "Opera:"
@@ -1484,7 +1636,7 @@ msgstr "Our Partners"
 #~ msgid "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 #~ msgstr "PERSONAL USE. The Service is intended solely for the User’s personal use. The User is only allowed to use the Service for personal use, and may not create multiple accounts, including for the purpose of collusion and/or abuse of service."
 
-#: src/components/get-reward/index.tsx:91
+#: src/components/get-reward/index.tsx:92
 msgid "POINTS"
 msgstr "POINTS"
 
@@ -1492,13 +1644,17 @@ msgstr "POINTS"
 msgid "Page not found..."
 msgstr "Page not found..."
 
-#: src/pages/quest/index.tsx:78
+#: src/pages/quest/index.tsx:82
 msgid "Participating"
 msgstr "Participating"
 
 #: src/pages/account/components/settings/components/delete/components/2fa-first-step/index.tsx:82
 msgid "Pass Two-Factor Authentication to delete your account"
 msgstr "Pass Two-Factor Authentication to delete your account"
+
+#: src/components/tasks/partner-task/index.tsx:116
+msgid "Perform -"
+msgstr "Perform -"
 
 #: src/pages/privacy-policy/index.tsx:155
 #~ msgid "Personal Information"
@@ -1571,8 +1727,8 @@ msgstr "Points"
 #~ msgid "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
 #~ msgstr "Prior to your use of the Service and on an ongoing basis you represent, warrant, covenant and agree that:"
 
-#: src/components/footer/index.tsx:43
-#: src/pages/quest-project/components/connect-account/index.tsx:39
+#: src/components/footer/index.tsx:67
+#: src/components/sidebar/index.tsx:162
 #: src/pages/whitelisting/index.tsx:490
 msgid "Privacy Policy"
 msgstr "Privacy Policy"
@@ -1585,9 +1741,13 @@ msgstr "Privacy policy"
 msgid "Private Discord group"
 msgstr "Private Discord group"
 
-#: src/components/footer/index.tsx:50
-#~ msgid "Product"
-#~ msgstr "Product"
+#: src/pages/quest-project/components/sticky-menu/index.tsx:94
+msgid "Prize was claimed successfully"
+msgstr "Prize was claimed successfully"
+
+#: src/components/footer/index.tsx:80
+msgid "Product"
+msgstr "Product"
 
 #: src/pages/project/index.tsx:537
 #~ msgid "Project"
@@ -1688,8 +1848,19 @@ msgstr "Restriction for connection"
 #~ msgid "Restriction for creation"
 #~ msgstr "Restriction for creation"
 
-#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:509
-#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:512
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:134
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:271
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:135
+msgid "Retweet"
+msgstr "Retweet"
+
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:135
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:136
+msgid "Retweet -"
+msgstr "Retweet -"
+
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:517
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:520
 msgid "Retweets:"
 msgstr "Retweets:"
 
@@ -1697,7 +1868,7 @@ msgstr "Retweets:"
 msgid "Reward"
 msgstr "Reward"
 
-#: src/pages/quest/index.tsx:53
+#: src/pages/quest/index.tsx:57
 msgid "Rewards"
 msgstr "Rewards"
 
@@ -1721,7 +1892,6 @@ msgstr "SMS with the code will be sent to a phone number ending with"
 #: src/components/sidebar/components/link/index.tsx:90
 #: src/components/sidebar/components/sublinks/index.tsx:119
 #: src/components/time-status/index.tsx:145
-#: src/pages/home/components/ecosystem/index.tsx:65
 #: src/pages/home/components/ecosystem/index.tsx:79
 #: src/pages/home/components/ecosystem/index.tsx:93
 msgid "SOON"
@@ -1776,9 +1946,9 @@ msgstr "Send"
 msgid "Send Code"
 msgstr "Send Code"
 
-#: src/components/tasks/suggestion-min-task/index.tsx:360
-#: src/components/tasks/suggestion-multiple-task/index.tsx:614
-#: src/components/tasks/suggestion-task/index.tsx:388
+#: src/components/tasks/suggestion-min-task/index.tsx:363
+#: src/components/tasks/suggestion-multiple-task/index.tsx:623
+#: src/components/tasks/suggestion-task/index.tsx:391
 msgid "Send answer"
 msgstr "Send answer"
 
@@ -1841,7 +2011,7 @@ msgstr "Sign Up or Login"
 msgid "Social media"
 msgstr "Social media"
 
-#: src/pages/quest/index.tsx:88
+#: src/pages/quest/index.tsx:92
 msgid "Soon"
 msgstr "Soon"
 
@@ -1849,7 +2019,7 @@ msgstr "Soon"
 msgid "Sorry, the page you are looking for doesn't exist"
 msgstr "Sorry, the page you are looking for doesn't exist"
 
-#: src/pages/quest/index.tsx:74
+#: src/pages/quest/index.tsx:78
 msgid "Statuses"
 msgstr "Statuses"
 
@@ -1857,7 +2027,7 @@ msgstr "Statuses"
 msgid "Submit Application"
 msgstr "Submit Application"
 
-#: src/components/footer/index.tsx:68
+#: src/components/footer/index.tsx:96
 msgid "Subscribe to our newsletter"
 msgstr "Subscribe to our newsletter"
 
@@ -1873,7 +2043,7 @@ msgstr "Switch the wallet network"
 #~ msgid "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
 #~ msgstr "THE USER WARRANTS THAT IT IS AWARE OF THE VOLATILE NATURE OF CRYPTOCURRENCIES, AND HOLDS AlphaGuilty HARMLESS FOR ANY LOSS OR DAMAGES ARISING FROM SUCH VOLATILITY"
 
-#: src/components/onbording-popup/index.tsx:450
+#: src/components/onbording-popup/index.tsx:449
 msgid "TOTAL"
 msgstr "TOTAL"
 
@@ -1909,12 +2079,15 @@ msgstr "Tasks in"
 #~ msgid "Terms & Conditions"
 #~ msgstr "Terms "
 
+#: src/components/sidebar/index.tsx:151
+msgid "Terms and Conditions"
+msgstr "Terms and Conditions"
+
 #: src/pages/terms-and-condition/index.tsx:26
 #~ msgid "Terms and conditions"
 #~ msgstr "Terms and conditions"
 
-#: src/components/footer/index.tsx:34
-#: src/pages/quest-project/components/connect-account/index.tsx:32
+#: src/components/footer/index.tsx:58
 #: src/pages/whitelisting/index.tsx:481
 msgid "Terms of Service"
 msgstr "Terms of Service"
@@ -1976,9 +2149,16 @@ msgstr "The code is active during"
 #~ msgid "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
 #~ msgstr "The company reserves the right to apply other security measures in the field of personal data protection of its own Users."
 
-#: src/components/subscription/index.tsx:220
+#: src/components/subscription/index.tsx:223
 msgid "The email address you've entered is invalid."
 msgstr "The email address you've entered is invalid."
+
+#: src/components/subscription/index.tsx:114
+#: src/components/tasks/suggestion-min-task/index.tsx:179
+#: src/components/tasks/suggestion-multiple-task/index.tsx:204
+#: src/components/tasks/suggestion-task/index.tsx:177
+msgid "The email you've entered is invalid"
+msgstr "The email you've entered is invalid"
 
 #: src/pages/privacy-policy/index.tsx:285
 #~ msgid "The information may be used for other purposes that are not explicitly stated in this classification, but implied in this Policy. All information received by us will be used exclusively within the limits permitted by law."
@@ -2092,7 +2272,11 @@ msgstr "To create an account, select the registration method."
 #~ msgid "To establish, exercise or defend any legal claims."
 #~ msgstr "To establish, exercise or defend any legal claims."
 
-#: src/components/onbording-popup/index.tsx:406
+#: src/components/tasks/sign-up/components/popup/index.tsx:69
+msgid "To get rewards"
+msgstr "To get rewards"
+
+#: src/components/onbording-popup/index.tsx:405
 msgid "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward"
 msgstr "To get rewards – climb the quest scoreboard by earning more points, the higher place – the bigger reward`"
 
@@ -2132,7 +2316,7 @@ msgstr "To invite new AlphaGuilty users and increase your referral income, share
 #~ msgid "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 #~ msgstr "To upgrade and enhance your experience within the website or over the telephone, or to tailor or develop information, services or products to suit your needs which may include market research and conducting promotions."
 
-#: src/pages/quest/index.tsx:57
+#: src/pages/quest/index.tsx:61
 msgid "Token"
 msgstr "Token"
 
@@ -2144,17 +2328,21 @@ msgstr "Top 3 projects"
 #~ msgid "Top 5"
 #~ msgstr "Top 5"
 
-#: src/pages/quest/components/projects/components/project-card/index.tsx:119
+#: src/pages/quest/components/projects/components/project-card/index.tsx:91
 msgid "Total campaign prize-pool"
 msgstr "Total campaign prize-pool"
 
-#: src/pages/quest/index.tsx:41
+#: src/pages/quest/index.tsx:45
 msgid "Trending"
 msgstr "Trending"
 
 #: src/pages/dashboard/components/allocations/index.tsx:142
 msgid "Try again"
 msgstr "Try again"
+
+#: src/components/sidebar/index.tsx:127
+msgid "Twitter space 2"
+msgstr "Twitter space 2"
 
 #: src/components/auth/components/code-step/index.tsx:109
 #: src/components/auth/components/confirm-step/index.tsx:172
@@ -2204,9 +2392,24 @@ msgstr "Username"
 msgid "Verification accounts"
 msgstr "Verification accounts"
 
+#: src/components/footer/index.tsx:27
+#: src/components/sidebar/index.tsx:111
+msgid "Videos"
+msgstr "Videos"
+
 #: src/pages/home/components/launcher-section/index.tsx:47
 msgid "View Presales"
 msgstr "View Presales"
+
+#: src/components/tasks/referal-task-link/index.tsx:94
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:95
+msgid "Visit site"
+msgstr "Visit site"
+
+#: src/components/tasks/referal-task-link/index.tsx:91
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:92
+msgid "Visited"
+msgstr "Visited"
 
 #: src/pages/terms-and-condition/index.tsx:108
 #~ msgid "Visitors"
@@ -2216,10 +2419,13 @@ msgstr "View Presales"
 #~ msgid "WEDNESDAY, SEPTEMBER.7"
 #~ msgstr "WEDNESDAY, SEPTEMBER.7"
 
-#: src/components/sidebar/index.tsx:253
 #: src/pages/home/components/apply-section/index.tsx:23
 msgid "Want to Boost community of your Project?"
 msgstr "Want to Boost community of your Project?"
+
+#: src/components/sidebar/index.tsx:256
+msgid "Want to Boost community of your Project? s"
+msgstr "Want to Boost community of your Project? s"
 
 #: src/pages/privacy-policy/index.tsx:126
 #~ msgid "We can receive information about how you act on our site. This type of information includes such data as your IP address, language, browser type, operating system, page visits, location, mobile operator, gadget information, search terms and identifiers, advertising, interaction with links on our site, etc."
@@ -2333,7 +2539,7 @@ msgstr "Welcome to AlphaQuest"
 msgid "White-label services to create blockchain startup or presale from scratch"
 msgstr "White-label services to create blockchain startup or presale from scratch"
 
-#: src/pages/quest/index.tsx:67
+#: src/pages/quest/index.tsx:71
 msgid "Whitelist"
 msgstr "Whitelist"
 
@@ -2397,7 +2603,7 @@ msgstr "You did"
 #~ msgid "You did 96 Tasks in 40 Projects"
 #~ msgstr "You did 96 Tasks in 40 Projects"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:214
+#: src/pages/quest-project/components/sticky-menu/index.tsx:227
 msgid "You don’t have any prizes yet. Go and do tasks to get a place in Scoreboard and earn rewards"
 msgstr "You don’t have any prizes yet. Go and do tasks to get a place in Scoreboard and earn rewards"
 
@@ -2430,7 +2636,7 @@ msgstr "You need"
 #~ msgid "You need 1,2634,97AL to get the next referral level"
 #~ msgstr "You need 1,2634,97AL to get the next referral level"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:230
+#: src/pages/quest-project/components/sticky-menu/index.tsx:243
 msgid "You need to"
 msgstr "You need to"
 
@@ -2438,7 +2644,7 @@ msgstr "You need to"
 #~ msgid "You need {0}AQ to get the next referral level"
 #~ msgstr "You need {0}AQ to get the next referral level"
 
-#: src/components/tasks/suggestion-multiple-task/index.tsx:669
+#: src/components/tasks/suggestion-multiple-task/index.tsx:678
 msgid "You sent"
 msgstr "You sent"
 
@@ -2470,9 +2676,11 @@ msgstr "Your"
 #~ msgid "Your account may be blocked and/or deleted for reasons determined to be violations of the terms of this Agreement and/or other Company policies. Our Company is not responsible for any consequences arising from the blocking and/or deletion of your account."
 #~ msgstr "Your account may be blocked and/or deleted for reasons determined to be violations of the terms of this Agreement and/or other Company policies. Our Company is not responsible for any consequences arising from the blocking and/or deletion of your account."
 
-#: src/components/tasks/question-task/index.tsx:237
-#~ msgid "Your answer"
-#~ msgstr "Your answer"
+#: src/components/tasks/question-task/index.tsx:353
+#: src/components/tasks/suggestion-multiple-task/index.tsx:572
+#: src/components/tasks/suggestion-task/index.tsx:351
+msgid "Your answer"
+msgstr "Your answer"
 
 #: src/pages/dashboard/components/applications/index.tsx:147
 msgid "Your applications"
@@ -2482,19 +2690,25 @@ msgstr "Your applications"
 msgid "Your attempt to join the referral program is unsuccessful. Try to start your own program and invite friends."
 msgstr "Your attempt to join the referral program is unsuccessful. Try to start your own program and invite friends."
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:171
-#~ msgid "Your current prize pool that is relevant to the place in Scoreboard"
-#~ msgstr "Your current prize pool that is relevant to the place in Scoreboard"
+#: src/pages/quest-project/components/sticky-menu/index.tsx:179
+msgid "Your current prize pool that is relevant to the place in Scoreboard"
+msgstr "Your current prize pool that is relevant to the place in Scoreboard"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:164
+#: src/pages/quest-project/components/sticky-menu/index.tsx:170
 msgid "Your current prize-pool"
 msgstr "Your current prize-pool"
+
+#: src/components/tasks/suggestion-min-task/index.tsx:342
+#: src/components/tasks/suggestion-multiple-task/index.tsx:597
+#: src/components/tasks/suggestion-task/index.tsx:370
+msgid "Your email"
+msgstr "Your email"
 
 #: src/pages/referral/components/info/components/friends-complete-tasks/index.tsx:44
 msgid "Your friends complete tasks to earn tokens. The more tasks they’ll complete, the bigger % of profits you'll get"
 msgstr "Your friends complete tasks to earn tokens. The more tasks they’ll complete, the bigger % of profits you'll get"
 
-#: src/components/onbording-popup/index.tsx:393
+#: src/components/onbording-popup/index.tsx:392
 msgid "You’ve already completed your first task by registering on site and got first 20 points."
 msgstr "You’ve already completed your first task by registering on site and got first 20 points."
 
@@ -2547,7 +2761,7 @@ msgstr "allocations in"
 #~ msgid "at all or in any particular form, you may contact us at any time by email to"
 #~ msgstr "at all or in any particular form, you may contact us at any time by email to"
 
-#: src/components/tasks/suggestion-multiple-task/index.tsx:671
+#: src/components/tasks/suggestion-multiple-task/index.tsx:680
 msgid "available"
 msgstr "available"
 
@@ -2619,7 +2833,7 @@ msgstr "from group volume"
 #~ msgid "include your name, email address, telephone numbers, your date of birth, other verification information such as your Service usage activities. By becoming a User or otherwise choosing to provide"
 #~ msgstr "include your name, email address, telephone numbers, your date of birth, other verification information such as your Service usage activities. By becoming a User or otherwise choosing to provide"
 
-#: src/components/tasks/suggestion-multiple-task/index.tsx:670
+#: src/components/tasks/suggestion-multiple-task/index.tsx:679
 msgid "input out of"
 msgstr "input out of"
 
@@ -2651,7 +2865,7 @@ msgstr "last month"
 #~ msgid "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 #~ msgstr "may review, change and update this Privacy Policy to reflect our current practices and obligations. We will publish our current Privacy Policy on our website at"
 
-#: src/pages/quest-project/components/sticky-menu/index.tsx:234
+#: src/pages/quest-project/components/sticky-menu/index.tsx:247
 msgid "more to get"
 msgstr "more to get"
 
@@ -2678,6 +2892,47 @@ msgstr "or has been moved."
 #: src/pages/quest-project/components/sticky-menu/components/claim-popup/index.tsx:97
 msgid "place and earned:"
 msgstr "place and earned:"
+
+#: src/components/tasks/partner-task/index.tsx:301
+#: src/components/tasks/partner-task/index.tsx:350
+#: src/components/tasks/question-task/index.tsx:275
+#: src/components/tasks/question-task/index.tsx:325
+#: src/components/tasks/referal-task/index.tsx:187
+#: src/components/tasks/referal-task/index.tsx:236
+#: src/components/tasks/referal-task-link/index.tsx:216
+#: src/components/tasks/referal-task-link/index.tsx:265
+#: src/components/tasks/sign-up/index.tsx:241
+#: src/components/tasks/sign-up/index.tsx:290
+#: src/components/tasks/social-task-discord-join/index.tsx:390
+#: src/components/tasks/social-task-discord-join/index.tsx:439
+#: src/components/tasks/social-task-discord-role/index.tsx:370
+#: src/components/tasks/social-task-discord-role/index.tsx:419
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:217
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:266
+#: src/components/tasks/social-task-telegram-join/index.tsx:386
+#: src/components/tasks/social-task-telegram-join/index.tsx:435
+#: src/components/tasks/social-task-twitter-follow/index.tsx:392
+#: src/components/tasks/social-task-twitter-follow/index.tsx:441
+#: src/components/tasks/social-task-twitter-mention/index.tsx:392
+#: src/components/tasks/social-task-twitter-mention/index.tsx:441
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:443
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:497
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:446
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:500
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:392
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:441
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:302
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:351
+#: src/components/tasks/suggestion-min-task/index.tsx:264
+#: src/components/tasks/suggestion-min-task/index.tsx:314
+#: src/components/tasks/suggestion-multiple-task/index.tsx:370
+#: src/components/tasks/suggestion-multiple-task/index.tsx:420
+#: src/components/tasks/suggestion-task/index.tsx:273
+#: src/components/tasks/suggestion-task/index.tsx:323
+#: src/components/tasks/watch-video/index.tsx:285
+#: src/components/tasks/watch-video/index.tsx:334
+msgid "pnt"
+msgstr "pnt"
 
 #: src/pages/quest-project/components/sticky-menu/components/trop/index.tsx:47
 msgid "points"
@@ -2812,6 +3067,12 @@ msgstr "whitelist"
 #~ msgstr "your use of the Service is at your sole option, discretion and risk;"
 
 #: src/components/auth/components/referral-code-step/index.tsx:
+#: src/components/footer/index.tsx:
+#: src/components/footer/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
+#: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
 #: src/components/onbording-popup/index.tsx:
@@ -2824,7 +3085,120 @@ msgstr "whitelist"
 #: src/components/sidebar/index.tsx:
 #: src/components/sidebar/index.tsx:
 #: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
+#: src/components/sidebar/index.tsx:
 #: src/components/subscription/index.tsx:
+#: src/components/subscription/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/partner-task/index.tsx:
+#: src/components/tasks/question-task/index.tsx:
+#: src/components/tasks/referal-task/index.tsx:
+#: src/components/tasks/referal-task/index.tsx:
+#: src/components/tasks/referal-task-link/index.tsx:
+#: src/components/tasks/referal-task-link/index.tsx:
+#: src/components/tasks/sign-up/components/popup/index.tsx:
+#: src/components/tasks/sign-up/components/popup/index.tsx:
+#: src/components/tasks/sign-up/components/popup/index.tsx:
+#: src/components/tasks/sign-up/components/popup/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-join/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-discord-role/index.tsx:
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:
+#: src/components/tasks/social-task-medium-visit-link/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-telegram-join/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-follow/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-mention/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-quote-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-retweet/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/social-task-twitter-visit-link/index.tsx:
+#: src/components/tasks/suggestion-min-task/index.tsx:
+#: src/components/tasks/suggestion-min-task/index.tsx:
+#: src/components/tasks/suggestion-multiple-task/index.tsx:
+#: src/components/tasks/suggestion-multiple-task/index.tsx:
+#: src/components/tasks/suggestion-multiple-task/index.tsx:
+#: src/components/tasks/suggestion-task/index.tsx:
+#: src/components/tasks/suggestion-task/index.tsx:
+#: src/components/tasks/suggestion-task/index.tsx:
+#: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
 #: src/pages/account/components/main-activity/components/alphaguilty-income/index.tsx:
 #: src/pages/account/components/settings/components/delete/components/init-step/index.tsx:
 #: src/pages/account/components/settings/components/personal-info/components/username/index.tsx:
@@ -2841,7 +3215,6 @@ msgstr "whitelist"
 #: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/home/components/ecosystem/index.tsx:
-#: src/pages/home/components/ecosystem/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
 #: src/pages/not-found/index.tsx:
@@ -2863,8 +3236,10 @@ msgstr "whitelist"
 #: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/scoreboard/index.tsx:
 #: src/pages/quest-project/components/scoreboard/index.tsx:
-#: src/pages/quest-project/components/sticky-menu/index.tsx:169
-#: src/pages/quest-project/components/sticky-menu/index.tsx:170
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
+#: src/pages/quest-project/components/sticky-menu/index.tsx:
 #: src/pages/quest-project/components/tasks/index.tsx:
 #: src/pages/whitelisting/index.tsx:
 msgid "{0}"

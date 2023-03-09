@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import { Box } from "@mui/system";
 import classnames from "classnames";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import { Icon, TimeStatus, Button, Tooltip, Markdown } from "@components";
 import { HelperService } from "@services";
@@ -122,10 +122,10 @@ export const ReferalTask = ({
 
   const buttonName = useMemo(() => {
     if (isPreDone) {
-      return "Copied";
+      return t({ id: "Copied", message: "Copied" });
     }
 
-    return "Copy link";
+    return t({ id: "Copy link", message: "Copy link" });
   }, [isPreDone]);
 
   const isDisabled = useMemo(() => {
@@ -184,7 +184,7 @@ export const ReferalTask = ({
                 >
                   {HelperService.addNumberSeparator(data.points)}
                   <span className="c-font-14-16 c-fw-500 c-font-color">
-                    pnt
+                    <Trans>pnt</Trans>
                   </span>
                 </Box>
               )}
@@ -233,7 +233,7 @@ export const ReferalTask = ({
                   {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
-                  pnt
+                  <Trans>pnt</Trans>
                 </Box>
               )}
             </Box>
