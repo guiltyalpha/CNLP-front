@@ -26,10 +26,9 @@ export const AlphaBox = () => {
             )}
           >
             <Trans>
-              We created AlphaBox (diversified packages of presales), so our
-              users can earn at least twice more from any single AlphaBox
-              presale. Each box contains 3+ verified assets from our partners to
-              boost users' income.
+              We created AlphaBox (diversified package of presales), so our
+              users can decrease the risk of investing in just a single project.
+              Each box contains 3+ verified assets from our partners.
             </Trans>
           </p>
 
