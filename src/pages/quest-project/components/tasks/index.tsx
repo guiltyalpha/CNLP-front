@@ -320,7 +320,7 @@ export const Tasks = ({
                           "Активні"}
                         {currentLanguage === "uk" &&
                           type.title === ETaskType.DONE &&
-                          "Завершені"}
+                          "Виконані"}
                       </button>
                     </li>
                   ))}

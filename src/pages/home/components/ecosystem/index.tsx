@@ -30,8 +30,8 @@ export const Ecosystem = () => {
       id: 2,
       title: "AlphaQuest",
       description: t({
-        id: "Earn crypto, allocations, and gifts with $0 investment",
-        message: "Earn crypto, allocations, and gifts with $0 investment",
+        id: "Earn crypto, allocations, and NFTs with $0 investment",
+        message: "Earn crypto, allocations, and NFTs with $0 investment",
       }),
       status: "active",
       statusText: "",
@@ -54,20 +54,6 @@ export const Ecosystem = () => {
       icon: "ecosystem-accelerator",
     },
     {
-      id: 4,
-      title: "AlphaBox",
-      description: t({
-        id: "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
-        message:
-          "Multi-packages of presales - get 3+ high-valued assets in one sale, boosting your portfolio",
-      }),
-      status: "soon",
-      statusText: t({ id: "SOON", message: "SOON" }),
-      path: "/",
-      type: "self",
-      icon: "ecosystem-alphabox",
-    },
-    {
       id: 5,
       title: "AlphaReferrals",
       description: t({
@@ -75,11 +61,25 @@ export const Ecosystem = () => {
         message:
           "Increase your crypto earnings by inviting your friends to join our referral program. Let your referral network make money for you!",
       }),
+      status: "active",
+      statusText: "",
+      path: "/",
+      type: "self",
+      icon: "ecosystem-referrals",
+    },
+    {
+      id: 4,
+      title: "AlphaBox",
+      description: t({
+        id: "Diversified packages of early-stage startups - get 3+ assets in one sale",
+        message:
+          "Diversified packages of early-stage startups - get 3+ assets in one sale",
+      }),
       status: "soon",
       statusText: t({ id: "SOON", message: "SOON" }),
       path: "/",
       type: "self",
-      icon: "ecosystem-referrals",
+      icon: "ecosystem-alphabox",
     },
     {
       id: 6,

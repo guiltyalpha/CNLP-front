@@ -7,7 +7,7 @@ import { t, Trans } from "@lingui/macro";
 
 import { Scroll, Decor, Account, LanguagesSelector } from "@components";
 import { AppContext } from "@context";
-import { PATHS, MENU, IMenuItem, ELinks, EPATH_IDS } from "@models";
+import { PATHS, IMenuItem, ELinks, EPATH_IDS } from "@models";
 
 import { Sublinks } from "./components/sublinks";
 import { SLink } from "./components/link";
@@ -94,13 +94,13 @@ export const Sidebar = () => {
     {
       id: EPATH_IDS.KNOWLEDGE,
       icon: "menu-knowledge",
-      title: "AlphaAcademy",
+      title: t({ id: "AlphaAcademy", message: "AlphaAcademy" }),
       status: "active",
       sublist: [
         {
           id: 2,
           path: process.env.REACT_APP_BLOG_HOST || "/",
-          title: "Blog",
+          title: t({ id: "Blog", message: "Blog" }),
           type: "reopen",
           status: "active",
           closeMenu: true,
@@ -108,7 +108,7 @@ export const Sidebar = () => {
         {
           id: 3,
           path: ELinks.youtube,
-          title: "Videos",
+          title: t({ id: "Videos", message: "Videos" }),
           type: "redirect",
           status: "active",
           closeMenu: true,
@@ -124,7 +124,7 @@ export const Sidebar = () => {
         {
           id: 1,
           path: "/events/twitterspace2",
-          title: "Twitter space 2",
+          title: t({ id: "Twitter space 2", message: "Twitter space 2" }),
           type: "self",
           status: "active",
           closeMenu: true,
@@ -132,7 +132,7 @@ export const Sidebar = () => {
         {
           id: 2,
           path: "/events/online-meetup",
-          title: "Online meetup",
+          title: t({ id: "Online meetup", message: "Online meetup" }),
           type: "self",
           status: "active",
           closeMenu: true,
@@ -148,7 +148,10 @@ export const Sidebar = () => {
         {
           id: 1,
           path: "/terms-and-condition",
-          title: "Terms and Conditions",
+          title: t({
+            id: "Terms and Conditions",
+            message: "Terms and Conditions",
+          }),
           type: "self",
           status: "active",
           closeMenu: true,
@@ -156,7 +159,7 @@ export const Sidebar = () => {
         {
           id: 2,
           path: "/privacy-policy",
-          title: "Privacy Policy",
+          title: t({ id: "Privacy Policy", message: "Privacy Policy" }),
           type: "self",
           status: "active",
           closeMenu: true,
@@ -164,7 +167,7 @@ export const Sidebar = () => {
         {
           id: 3,
           path: "/cookies-policy",
-          title: "Cookies Policy",
+          title: t({ id: "Cookies Policy", message: "Cookies Policy" }),
           type: "self",
           status: "active",
           closeMenu: true,
@@ -250,7 +253,9 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-16-20")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              <Trans>Want to Boost community of your Project?</Trans>
+              <Trans id="Want to Boost community of your Project? s">
+                Want to Boost community of your Project?
+              </Trans>
             </Box>
 
             <Box

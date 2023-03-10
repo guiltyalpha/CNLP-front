@@ -4,7 +4,7 @@ import { FormikProps, useFormik } from "formik";
 import classnames from "classnames";
 import { Box } from "@mui/system";
 import * as yup from "yup";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -272,7 +272,7 @@ export const QuestionTask = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -322,7 +322,7 @@ export const QuestionTask = ({
                   {status === ETaskStatus.DONE
                     ? HelperService.addNumberSeparator(data.points)
                     : 0}
-                  pnt
+                  <Trans>pnt</Trans>
                 </Box>
               )}
             </Box>
@@ -350,7 +350,7 @@ export const QuestionTask = ({
               <Box mb={1}>
                 <Input
                   className="c-full-width"
-                  placeholder="Your answer"
+                  placeholder={t({ id: "Your answer", message: "Your answer" })}
                   name="answer"
                   styles="secondary"
                   value={formik.values.answer}

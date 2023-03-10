@@ -2,7 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -123,8 +123,8 @@ export const SocialTaskTelegramJoin = ({
     const steps = [
       {
         id: 1,
-        name: "Connect",
-        title: "Connect -",
+        name: t({ id: "Connect", message: "Connect" }),
+        title: t({ id: "Connect -", message: "Connect -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -134,8 +134,8 @@ export const SocialTaskTelegramJoin = ({
       },
       {
         id: 2,
-        name: "Join",
-        title: "Join -",
+        name: t({ id: "Join", message: "Join" }),
+        title: t({ id: "Join -", message: "Join -" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -145,8 +145,8 @@ export const SocialTaskTelegramJoin = ({
       },
       {
         id: 3,
-        name: "Confirm",
-        title: "Confirm",
+        name: t({ id: "Confirm", message: "Confirm" }),
+        title: t({ id: "Confirm t", message: "Confirm" }),
         status:
           activeStatus === 3
             ? ETaskStatus.ACTIVE
@@ -160,7 +160,9 @@ export const SocialTaskTelegramJoin = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || "Done";
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -233,7 +235,7 @@ export const SocialTaskTelegramJoin = ({
     setIsError(false);
     setErrorMessage("");
 
-    if (buttonName === "Join") {
+    if (buttonName === t({ id: "Join", message: "Join" })) {
       joinTelegram();
 
       return;
@@ -381,7 +383,7 @@ export const SocialTaskTelegramJoin = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -430,7 +432,7 @@ export const SocialTaskTelegramJoin = ({
                     {status === ETaskStatus.DONE
                       ? HelperService.addNumberSeparator(data.points)
                       : 0}
-                    pnt
+                    <Trans>pnt</Trans>
                   </Box>
                 )}
               </Box>
@@ -501,7 +503,7 @@ export const SocialTaskTelegramJoin = ({
                 status === ETaskStatus.ACTIVE && (
                   <TelegramLogin
                     className={classnames(st["button-content"], st.discord)}
-                    text="Connect"
+                    text={t({ id: "Connect", message: "Connect" })}
                     handleData={(data: TelegramUser) => {
                       handleConnectAccount(data);
                     }}

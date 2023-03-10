@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -120,8 +120,8 @@ export const SocialTaskTwitterQuoteRetweet = ({
     const steps = [
       {
         id: 1,
-        name: "Connect",
-        title: "Connect -",
+        name: t({ id: "Connect", message: "Connect" }),
+        title: t({ id: "Connect -", message: "Connect -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -131,8 +131,8 @@ export const SocialTaskTwitterQuoteRetweet = ({
       },
       {
         id: 2,
-        name: "Retweet",
-        title: "Retweet -",
+        name: t({ id: "Retweet", message: "Retweet" }),
+        title: t({ id: "Retweet -", message: "Retweet -" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -142,8 +142,8 @@ export const SocialTaskTwitterQuoteRetweet = ({
       },
       {
         id: 3,
-        name: "Confirm",
-        title: "Confirm -",
+        name: t({ id: "Confirm", message: "Confirm" }),
+        title: t({ id: "Confirm -", message: "Confirm -" }),
         status:
           activeStatus === 3
             ? ETaskStatus.ACTIVE
@@ -153,8 +153,14 @@ export const SocialTaskTwitterQuoteRetweet = ({
       },
       {
         id: 4,
-        name: "Gain Likes and retweets",
-        title: "Gain Likes and retweets",
+        name: t({
+          id: "Gain Likes and retweets",
+          message: "Gain Likes and retweets",
+        }),
+        title: t({
+          id: "Gain Likes and retweets",
+          message: "Gain Likes and retweets",
+        }),
         status:
           activeStatus === 4
             ? ETaskStatus.ACTIVE
@@ -168,7 +174,9 @@ export const SocialTaskTwitterQuoteRetweet = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || "Done";
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -260,7 +268,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
     setIsError(false);
     setErrorMessage("");
 
-    if (buttonName === "Retweet") {
+    if (buttonName === t({ id: "Retweet", message: "Retweet" })) {
       reTweet();
 
       return;
@@ -435,7 +443,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -489,7 +497,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                         {HelperService.addNumberSeparator(
                           data.body.additionalProgram.totalEarned,
                         )}
-                        pnt
+                        <Trans>pnt</Trans>
                       </Box>
                     )}
 
@@ -618,7 +626,7 @@ export const SocialTaskTwitterQuoteRetweet = ({
                 !data.body?.additionalProgram.additionalProgramEndAt && (
                   <TwitterLogin
                     className={classnames(st["button-content"], st.discord)}
-                    text="Connect"
+                    text={t({ id: "Connect", message: "Connect" })}
                     handleData={(data: TSocialDataType) => {
                       handleConnectAccount(data);
                     }}

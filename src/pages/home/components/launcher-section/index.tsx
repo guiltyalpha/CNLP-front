@@ -32,8 +32,8 @@ export const Launcher = () => {
           >
             <Trans>
               We developed an easy and secure way to provide allocations to all
-              our users. A sophisticated scoring system allows all investors to
-              get an allocation in our presales.
+              our users. A simple scoring system based on number of staked
+              tokens allows all investors to get an allocation in our presales.
             </Trans>
           </p>
 

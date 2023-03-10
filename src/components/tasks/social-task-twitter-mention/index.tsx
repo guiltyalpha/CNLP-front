@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useContextSelector } from "use-context-selector";
 import classnames from "classnames";
 import { Box } from "@mui/system";
-import { Trans } from "@lingui/macro";
+import { t, Trans } from "@lingui/macro";
 
 import {
   Icon,
@@ -121,8 +121,8 @@ export const SocialTaskTwitterMention = ({
     const steps = [
       {
         id: 1,
-        name: "Connect",
-        title: "Connect -",
+        name: t({ id: "Connect", message: "Connect" }),
+        title: t({ id: "Connect -", message: "Connect -" }),
         status:
           activeStatus === 1
             ? ETaskStatus.ACTIVE
@@ -132,8 +132,8 @@ export const SocialTaskTwitterMention = ({
       },
       {
         id: 2,
-        name: "Mention",
-        title: "Mention -",
+        name: t({ id: "Mention", message: "Mention" }),
+        title: t({ id: "Mention -", message: "Mention -" }),
         status:
           activeStatus === 2
             ? ETaskStatus.ACTIVE
@@ -143,8 +143,8 @@ export const SocialTaskTwitterMention = ({
       },
       {
         id: 3,
-        name: "Confirm",
-        title: "Confirm",
+        name: t({ id: "Confirm", message: "Confirm" }),
+        title: t({ id: "Confirm t", message: "Confirm" }),
         status:
           activeStatus === 3
             ? ETaskStatus.ACTIVE
@@ -158,7 +158,9 @@ export const SocialTaskTwitterMention = ({
   }, [activeStatus]);
 
   const buttonName = useMemo(() => {
-    return progress[activeStatus - 1]?.name || "Done";
+    return (
+      progress[activeStatus - 1]?.name || t({ id: "Done", message: "Done" })
+    );
   }, [activeStatus]);
 
   const showTimer = useMemo(() => {
@@ -236,7 +238,7 @@ export const SocialTaskTwitterMention = ({
     setIsError(false);
     setErrorMessage("");
 
-    if (buttonName === "Mention") {
+    if (buttonName === t({ id: "Mention", message: "Mention" })) {
       mentionTwitter();
 
       return;
@@ -387,7 +389,7 @@ export const SocialTaskTwitterMention = ({
                   >
                     {HelperService.addNumberSeparator(data.points)}
                     <span className="c-font-14-16 c-fw-500 c-font-color">
-                      pnt
+                      <Trans>pnt</Trans>
                     </span>
                   </Box>
                 )}
@@ -436,7 +438,7 @@ export const SocialTaskTwitterMention = ({
                     {status === ETaskStatus.DONE
                       ? HelperService.addNumberSeparator(data.points)
                       : 0}
-                    pnt
+                    <Trans>pnt</Trans>
                   </Box>
                 )}
               </Box>
@@ -507,7 +509,7 @@ export const SocialTaskTwitterMention = ({
                 status === ETaskStatus.ACTIVE && (
                   <TwitterLogin
                     className={classnames(st["button-content"], st.discord)}
-                    text="Connect"
+                    text={t({ id: "Connect", message: "Connect" })}
                     handleData={(data: TSocialDataType) => {
                       handleConnectAccount(data);
                     }}

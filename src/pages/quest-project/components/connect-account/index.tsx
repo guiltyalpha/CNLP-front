@@ -25,20 +25,22 @@ export const ConnectAccount = ({ title, redirectUrl }: Props) => {
 
       <Box component="p" className={classnames(st.text, "c-font-12-16")} mt={2}>
         <Trans>By login, you agree to the</Trans>{" "}
-        <Link
-          to="/terms-and-condition"
-          className={classnames(st.link, "c-font-12-16")}
-        >
-          <Trans>Terms of Service</Trans>
-        </Link>{" "}
-        and{" "}
-        <Link
-          to="/privacy-policy"
-          className={classnames(st.link, "c-font-12-16")}
-        >
-          <Trans>Privacy Policy</Trans>
-        </Link>
-        .
+        <Trans>
+          <Link
+            to="/terms-and-condition"
+            className={classnames(st.link, "c-font-12-16")}
+          >
+            Terms of Service
+          </Link>{" "}
+          and{" "}
+          <Link
+            to="/privacy-policy"
+            className={classnames(st.link, "c-font-12-16")}
+          >
+            Privacy Policy
+          </Link>
+          .
+        </Trans>
       </Box>
     </section>
   );

@@ -191,7 +191,7 @@ export const Accounts = () => {
           <TwitterLogin
             className={classnames(st.button, st["button-twitter"])}
             type="task"
-            text="Connect Twitter"
+            text="Twitter"
             handleData={(data: TSocialDataType) => {
               handleConnectAccount(data, "twitter");
             }}
@@ -248,7 +248,7 @@ export const Accounts = () => {
         {!accountInfo?.connectedAccounts.discord ? (
           <DiscordLogin
             className={classnames(st.button, st["button-discord"])}
-            text="Connect Discord"
+            text="Discord"
             handleData={(data: TSocialDataType) => {
               handleConnectAccount(data, "discord");
             }}
@@ -304,7 +304,7 @@ export const Accounts = () => {
       {!accountInfo?.connectedAccounts.telegram ? (
         <TelegramLogin
           className={classnames(st.button, st["button-telegram"])}
-          text="Connect Telegram"
+          text="Telegram"
           handleData={(data: TSocialDataType) => {
             handleConnectAccount(data, "telegram");
           }}
