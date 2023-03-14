@@ -253,7 +253,7 @@ export const Sidebar = () => {
               className={classnames(st["footer-title"], "c-font-16-20")}
               sx={{ mb: 1.5, fontWeight: 600 }}
             >
-              <Trans id="Want to Boost community of your Project? s">
+              <Trans id="Want to Boost community of your Project?">
                 Want to Boost community of your Project?
               </Trans>
             </Box>
