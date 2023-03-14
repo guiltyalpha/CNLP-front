@@ -2433,7 +2433,7 @@ msgstr "Want to Boost community of your Project?"
 
 #: src/components/sidebar/index.tsx:256
 msgid "Want to Boost community of your Project? s"
-msgstr "Want to Boost community of your Project? s"
+msgstr "Want to Boost community of your Project?"
 
 #: src/pages/privacy-policy/index.tsx:126
 #~ msgid "We can receive information about how you act on our site. This type of information includes such data as your IP address, language, browser type, operating system, page visits, location, mobile operator, gadget information, search terms and identifiers, advertising, interaction with links on our site, etc."
