@@ -46,8 +46,7 @@ export const StickyBar = () => {
         >
           <Box component="span" mr={0.5}>
             <Trans>
-              Get up to 25% of your friends profits by building your referral
-              empire
+              Get up to 15% of friends profits and $300k in referral bonuses
             </Trans>
           </Box>
 

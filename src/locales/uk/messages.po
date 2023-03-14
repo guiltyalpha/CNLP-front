@@ -339,7 +339,7 @@ msgstr "AlphaQuest дозволяє будь-кому розпочати сво�
 
 #: src/pages/home/components/apply-section/index.tsx:35
 msgid "AlphaQuest is a task platform with a unique algorithm for rewarding real users that will increase your product LTV and retention & boost your followers count and engagement in Social Media."
-msgstr "AlphaQuest - це таск платформа з унікальним AI алгоритмом для чесного розподілу винагород серед реальних користувачів, які роблять вагомий внесок у розвиток вашого проєкту. Наш сервіс надає можливість якісно збільшити ваші показники у соціальних мережах."
+msgstr "AlphaQuest - це таск платформа з унікальним AI алгоритмом для справедливого розподілу винагород серед реальних користувачів, які роблять вагомий внесок у розвиток вашого проєкту. Наш сервіс надає можливість якісно збільшити ваші показники у соціальних мережах."
 
 #: src/pages/account/components/main-activity/components/current-referral-rank/index.tsx:198
 #~ msgid "AlphaReferrals rules"

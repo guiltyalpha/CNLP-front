@@ -32,9 +32,9 @@ export const Items = () => {
     {
       id: 3,
       text: t({
-        id: "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens.",
+        id: "We discourage bot activity by using our AI algorithm for checking of social activity, so only real user will compete for prizes",
         message:
-          "We value real users & our algorithms discourage bots. Therefore, every member of community will be able to get allocation & tokens.",
+          "We discourage bot activity by using our AI algorithm for checking of social activity, so only real user will compete for prizes",
       }),
       icon: "loyalty-every-user",
       hideArrow: true,
