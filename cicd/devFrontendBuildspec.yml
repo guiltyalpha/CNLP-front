@@ -11,8 +11,6 @@ phases:
   pre_build:
     commands:
       - build_number=${CODEBUILD_BUILD_NUMBER}
-      - curl https://masterofcode-public-scritps.s3.eu-central-1.amazonaws.com/codepipeline_notifications_workplace.sh -o codepipeline_notifications_workplace.sh
-      - bash codepipeline_notifications_workplace.sh -d
       - $(aws ecr get-login --region $AWS_DEFAULT_REGION --no-include-email)
       - REPOSITORY_URI=047633881922.dkr.ecr.$AWS_DEFAULT_REGION.amazonaws.com/cnlp-frontend-dev
       - COMMIT_HASH=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c 1-7)
@@ -26,8 +24,5 @@ phases:
       - docker push $REPOSITORY_URI:latest
       - docker push $REPOSITORY_URI:$IMAGE_TAG
       - printf '[{"name":"frontend","imageUri":"%s"}]' $REPOSITORY_URI:$IMAGE_TAG > imagedefinitions.json
-  post_build:
-    commands:
-      - bash codepipeline_notifications_workplace.sh
 artifacts:
   files: imagedefinitions.json
