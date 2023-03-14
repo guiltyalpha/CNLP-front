@@ -85,8 +85,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
   const btnTooltip = useMemo(() => {
     if (!isClaimAvailable) {
       return t({
-        id: "Claimable period has not started yet",
-        message: "Claimable period has not started yet",
+        id: "Claiming will be available after the end of the quest. Secure higher place in the scoreboard by getting more points.",
+        message:
+          "Claiming will be available after the end of the quest. Secure higher place in the scoreboard by getting more points.",
       });
     }
 
@@ -167,14 +168,15 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                   mt={3}
                   mb={2}
                 >
-                  <Trans>Your current prize-pool</Trans>
+                  <Trans>Your current reward</Trans>
 
                   <Tooltip
                     value={
                       !isClaimAvailable
                         ? t({
-                            id: "Claimable period has not started yet",
-                            message: "Claimable period has not started yet",
+                            id: "The higher your place in the scoreboard the bigger is the prize. Get more points by completing tasks to get higher place.",
+                            message:
+                              "The higher your place in the scoreboard the bigger is the prize. Get more points by completing tasks to get higher place.",
                           })
                         : t({
                             id: "Your current prize pool that is relevant to the place in Scoreboard",

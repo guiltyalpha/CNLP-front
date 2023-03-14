@@ -9,6 +9,7 @@ interface ErrorBoundaryProps {
 
 interface ErrorBoundaryState {
   hasError: boolean;
+  errorText: string;
 }
 
 export class ErrorBoundary extends React.Component<
@@ -17,11 +18,11 @@ export class ErrorBoundary extends React.Component<
 > {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { hasError: false, errorText: "" };
   }
 
   static getDerivedStateFromError(error: Error) {
-    return { hasError: true };
+    return { hasError: true, errorText: error.message };
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
@@ -29,13 +30,13 @@ export class ErrorBoundary extends React.Component<
   }
 
   render() {
-    const { hasError } = this.state;
+    const { hasError, errorText } = this.state;
     const { children } = this.props;
 
     if (hasError) {
       return (
         <Suspense fallback="">
-          <ErrorBoundaryBlock />
+          <ErrorBoundaryBlock errorText={errorText} />
         </Suspense>
       );
     }
