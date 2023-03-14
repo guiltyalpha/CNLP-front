@@ -86,7 +86,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
     if (!isClaimAvailable) {
       return t({
         id: "Claiming will be available after the end of the quest. Secure higher place in the scoreboard by getting more points.",
-        message: "Claiming will be available after the end of the quest. Secure higher place in the scoreboard by getting more points.",
+        message:
+          "Claiming will be available after the end of the quest. Secure higher place in the scoreboard by getting more points.",
       });
     }
 
@@ -174,7 +175,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                       !isClaimAvailable
                         ? t({
                             id: "The higher your place in the scoreboard the bigger is the prize. Get more points by completing tasks to get higher place.",
-                            message: "The higher your place in the scoreboard the bigger is the prize. Get more points by completing tasks to get higher place.",
+                            message:
+                              "The higher your place in the scoreboard the bigger is the prize. Get more points by completing tasks to get higher place.",
                           })
                         : t({
                             id: "Your current prize pool that is relevant to the place in Scoreboard",
