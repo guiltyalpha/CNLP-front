@@ -126,7 +126,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
 
       const data = {
         linkTitle: projectData.linkTitle,
-        curentPrizePool: projectData.projectInvestorInfo.curentPrizePool,
+        currentPrizePool: projectData.projectInvestorInfo.currentPrizePool,
       };
 
       await loyaltyService.postClaim(data);
@@ -155,8 +155,8 @@ export const StickyMenu: FC<StickyMenuProps> = ({
           <div className={st.content}>
             <Trop place={place} localPoints={localPoints} />
 
-            {(projectData.projectInvestorInfo.curentPrizePool.whitelisting ||
-              projectData.projectInvestorInfo.curentPrizePool.tokens.length >
+            {(projectData.projectInvestorInfo.currentPrizePool.whitelisting ||
+              projectData.projectInvestorInfo.currentPrizePool.tokens.length >
                 0) && (
               <>
                 <Box
@@ -201,9 +201,9 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                 </Box>
 
                 <Box className={st.info} mb={3}>
-                  {projectData.projectInvestorInfo.curentPrizePool.tokens
+                  {projectData.projectInvestorInfo.currentPrizePool.tokens
                     .length > 0 &&
-                    projectData.projectInvestorInfo.curentPrizePool.tokens.map(
+                    projectData.projectInvestorInfo.currentPrizePool.tokens.map(
                       (rewardItem: RewardToken) => (
                         <QuestLabelItem
                           key={rewardItem.symbol}
@@ -214,7 +214,7 @@ export const StickyMenu: FC<StickyMenuProps> = ({
                       ),
                     )}
 
-                  {projectData.projectInvestorInfo.curentPrizePool
+                  {projectData.projectInvestorInfo.currentPrizePool
                     .whitelisting && <QuestLabelItem title={"WL"} />}
                 </Box>
 
