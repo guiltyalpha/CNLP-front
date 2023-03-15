@@ -58,29 +58,28 @@ export const TranslatorProvider = ({ children }: any) => {
 
   useEffect(() => {
     const localLanguage = localStorage.getItem("lng");
-    if (localLanguage && Object.keys(LANGUAGES).includes(localLanguage)) {
-      // @ts-ignore
-      loadLocale(localLanguage);
-    } else {
-      const languageFromQueryParams = searchParams.get("lng");
-      const detectedLanguage = detect(
-        languageFromQueryParams,
-        fromNavigator(),
-        DEFAULT_LOCALE,
+
+    const languageFromQueryParams = searchParams.get("lng");
+    const detectedLanguage = detect(
+      localLanguage,
+      languageFromQueryParams,
+      fromNavigator(),
+      DEFAULT_LOCALE,
+    );
+    if (
+      detectedLanguage &&
+      (Object.keys(LANGUAGES).includes(detectedLanguage) ||
+        detectedLanguage === "ru" ||
+        detectedLanguage === "ukr")
+    ) {
+      loadLocale(
+        // @ts-ignore
+        detectedLanguage === "ru" || detectedLanguage === "ukr"
+          ? "uk"
+          : detectedLanguage,
       );
-      if (
-        detectedLanguage &&
-        (Object.keys(LANGUAGES).includes(detectedLanguage) ||
-          detectedLanguage === "ru" ||
-          detectedLanguage === "ukr")
-      ) {
-        loadLocale(
-          // @ts-ignore
-          detectedLanguage === "ru" || detectedLanguage === "ukr"
-            ? "uk"
-            : detectedLanguage,
-        );
-      }
+    } else {
+      loadLocale("en");
     }
   }, []);
 
