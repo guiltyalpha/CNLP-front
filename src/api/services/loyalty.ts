@@ -81,12 +81,12 @@ class LoyaltyService {
 
   postClaim = (data: {
     linkTitle: string;
-    curentPrizePool: Rewards;
+    currentPrizePool: Rewards;
   }): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
       return this.apiService.post(
         `loyalty-project/${data.linkTitle}/claim`,
-        data.curentPrizePool,
+        data.currentPrizePool,
       );
     }
 
