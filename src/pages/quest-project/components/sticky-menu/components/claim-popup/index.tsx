@@ -36,16 +36,16 @@ export const ClaimPopup: FC<Props> = ({
   }, [userData]);
 
   const whitelisting = useMemo(() => {
-    if (userData.curentPrizePool.whitelisting) {
-      return userData.curentPrizePool.whitelisting;
+    if (userData.currentPrizePool.whitelisting) {
+      return userData.currentPrizePool.whitelisting;
     }
 
     return null;
   }, [userData]);
 
   const tokens = useMemo(() => {
-    if (userData.curentPrizePool.tokens) {
-      return userData.curentPrizePool.tokens;
+    if (userData.currentPrizePool.tokens) {
+      return userData.currentPrizePool.tokens;
     }
 
     return [];
