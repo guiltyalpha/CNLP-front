@@ -31,7 +31,7 @@ export interface IReferralPopupResult {
 }
 
 export interface ISourceInfo {
-  campaign_source: string;
-  campaign_name: string;
-  campaign_creative: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
 }

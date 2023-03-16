@@ -1,11 +1,5 @@
 import { useMemo, lazy, Suspense, useEffect, useRef } from "react";
-import {
-  Route,
-  Routes,
-  useLocation,
-  Navigate,
-  useSearchParams,
-} from "react-router-dom";
+import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 import { useContextSelector } from "use-context-selector";
 import { useAccount, useConnect } from "wagmi";
 import OneSignal from "react-onesignal";
@@ -71,8 +65,6 @@ export const App = () => {
   const location = useLocation();
   const scrollTo = useRef(null);
 
-  const [searchParams] = useSearchParams();
-
   const { address, connector, isConnected } = useAccount();
   const { isError } = useConnect();
 
@@ -131,52 +123,6 @@ export const App = () => {
 
   const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
 
-  const setSourceInfoItem = useContextSelector(
-    AppContext,
-    state => state.setSourceInfoItem,
-  );
-
-  useEffect(() => {
-    if (!setSourceInfoItem) {
-      return;
-    }
-    const campaign_source = searchParams.get("campaign_source");
-    const campaign_name = searchParams.get("campaign_name");
-    const campaign_creative = searchParams.get("campaign_creative");
-
-    if (campaign_source) {
-      localStorage.setItem("campaign_source", campaign_source);
-      setSourceInfoItem("campaign_source", campaign_source);
-    }
-    if (campaign_name) {
-      localStorage.setItem("campaign_name", campaign_name);
-      setSourceInfoItem("campaign_name", campaign_name);
-    }
-    if (campaign_creative) {
-      localStorage.setItem("campaign_creative", campaign_creative);
-      setSourceInfoItem("campaign_creative", campaign_creative);
-    }
-  }, [searchParams]);
-
-  useEffect(() => {
-    if (!setSourceInfoItem) {
-      return;
-    }
-    const campaign_source = localStorage.getItem("campaign_source");
-    const campaign_name = localStorage.getItem("campaign_name");
-    const campaign_creative = localStorage.getItem("campaign_creative");
-
-    if (campaign_source) {
-      setSourceInfoItem("campaign_source", campaign_source);
-    }
-    if (campaign_name) {
-      setSourceInfoItem("campaign_name", campaign_name);
-    }
-    if (campaign_creative) {
-      setSourceInfoItem("campaign_creative", campaign_creative);
-    }
-  }, [searchParams]);
-
   useEffect(() => {
     if (language === LANGUAGES.uk.value) {
       document.documentElement.style.setProperty(
@@ -232,9 +178,9 @@ export const App = () => {
                 current_page: location.pathname,
                 is_wallet_connected: Boolean(isWalletConnected),
                 is_logined: Boolean(accountInfo?.connected),
-                campaign_source: sourceInfo?.campaign_source || "unknown",
-                campaign_name: sourceInfo?.campaign_name || "unknown",
-                campaign_creative: sourceInfo?.campaign_creative || "unknown",
+                utm_source: sourceInfo?.utm_source || "unknown",
+                utm_medium: sourceInfo?.utm_medium || "unknown",
+                utm_campaign: sourceInfo?.utm_campaign || "unknown",
                 user_creation_time:
                   accountInfo?.investorCreatingTime || "unknown",
                 active_quests: accountInfo?.activeQuests || 0,
@@ -276,9 +222,9 @@ export const App = () => {
         current_page: location.pathname,
         is_wallet_connected: Boolean(isWalletConnected),
         is_logined: Boolean(accountInfo?.connected),
-        campaign_source: sourceInfo?.campaign_source || "unknown",
-        campaign_name: sourceInfo?.campaign_name || "unknown",
-        campaign_creative: sourceInfo?.campaign_creative || "unknown",
+        utm_source: sourceInfo?.utm_source || "unknown",
+        utm_medium: sourceInfo?.utm_medium || "unknown",
+        utm_campaign: sourceInfo?.utm_campaign || "unknown",
         user_creation_time: accountInfo?.investorCreatingTime || "unknown",
         active_quests: accountInfo?.activeQuests || 0,
       },
@@ -324,9 +270,9 @@ export const App = () => {
           current_page: location.pathname,
           is_wallet_connected: Boolean(isWalletConnected),
           is_logined: Boolean(accountInfo?.connected),
-          campaign_source: sourceInfo?.campaign_source || "unknown",
-          campaign_name: sourceInfo?.campaign_name || "unknown",
-          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          utm_source: sourceInfo?.utm_source || "unknown",
+          utm_medium: sourceInfo?.utm_medium || "unknown",
+          utm_campaign: sourceInfo?.utm_campaign || "unknown",
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
@@ -361,9 +307,9 @@ export const App = () => {
           current_page: location.pathname,
           is_wallet_connected: Boolean(isWalletConnected),
           is_logined: Boolean(accountInfo?.connected),
-          campaign_source: sourceInfo?.campaign_source || "unknown",
-          campaign_name: sourceInfo?.campaign_name || "unknown",
-          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          utm_source: sourceInfo?.utm_source || "unknown",
+          utm_medium: sourceInfo?.utm_medium || "unknown",
+          utm_campaign: sourceInfo?.utm_campaign || "unknown",
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
@@ -398,9 +344,9 @@ export const App = () => {
           current_page: location.pathname,
           is_wallet_connected: Boolean(isWalletConnected),
           is_logined: Boolean(accountInfo?.connected),
-          campaign_source: sourceInfo?.campaign_source || "unknown",
-          campaign_name: sourceInfo?.campaign_name || "unknown",
-          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          utm_source: sourceInfo?.utm_source || "unknown",
+          utm_medium: sourceInfo?.utm_medium || "unknown",
+          utm_campaign: sourceInfo?.utm_campaign || "unknown",
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
@@ -435,9 +381,9 @@ export const App = () => {
           current_page: location.pathname,
           is_wallet_connected: Boolean(isWalletConnected),
           is_logined: Boolean(accountInfo?.connected),
-          campaign_source: sourceInfo?.campaign_source || "unknown",
-          campaign_name: sourceInfo?.campaign_name || "unknown",
-          campaign_creative: sourceInfo?.campaign_creative || "unknown",
+          utm_source: sourceInfo?.utm_source || "unknown",
+          utm_medium: sourceInfo?.utm_medium || "unknown",
+          utm_campaign: sourceInfo?.utm_campaign || "unknown",
           user_creation_time: accountInfo?.investorCreatingTime || "unknown",
           active_quests: accountInfo?.activeQuests || 0,
         },
