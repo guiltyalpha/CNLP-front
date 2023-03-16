@@ -42,11 +42,6 @@ class Amplitude {
       return;
     }
 
-    add(
-      pageViewTrackingPlugin(amplitudeClient, {
-        trackHistoryChanges: "all",
-      }),
-    );
     add(webAttributionPlugin(amplitudeClient, {}));
 
     init(process.env.REACT_APP_AMPLITUDE_API_KEY, "");
