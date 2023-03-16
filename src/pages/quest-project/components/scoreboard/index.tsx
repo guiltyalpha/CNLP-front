@@ -137,6 +137,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                     type="secondary"
                     emptyTitle="You haven't participated in any projects"
                     maxHeight={400}
+                    handleNext={handleNext}
                     stickyFirstPlace={true}
                   />
                 </ShowMore>
