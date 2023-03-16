@@ -71,9 +71,9 @@ export const Subscription = () => {
               current_page: location.pathname,
               is_wallet_connected: Boolean(isWalletConnected),
               is_logined: Boolean(accountInfo?.connected),
-              campaign_source: sourceInfo?.campaign_source || "unknown",
-              campaign_name: sourceInfo?.campaign_name || "unknown",
-              campaign_creative: sourceInfo?.campaign_creative || "unknown",
+              utm_source: sourceInfo?.utm_source || "unknown",
+              utm_medium: sourceInfo?.utm_medium || "unknown",
+              utm_campaign: sourceInfo?.utm_campaign || "unknown",
               user_creation_time:
                 accountInfo?.investorCreatingTime || "unknown",
               active_quests: accountInfo?.activeQuests || 0,

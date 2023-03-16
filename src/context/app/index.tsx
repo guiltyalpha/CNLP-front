@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { createContext } from "use-context-selector";
 import { useConnect, useAccount } from "wagmi";
 
@@ -17,6 +17,7 @@ import {
 } from "@models";
 import { LoggerService } from "@services";
 import { accountService, authService } from "@api";
+import { useSearchParams } from "react-router-dom";
 
 export const AppContext = createContext<Partial<IAppContext>>({});
 
@@ -89,6 +90,8 @@ export interface IAppContext {
 export const AppProvider = ({ children }: any) => {
   const prevLocation = useRef<string | null>(null);
 
+  const [searchParams] = useSearchParams();
+
   const [theme] = useState<TThemne>("dark");
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
   const [isBunnerClosed, setIsBunnerClosed] = useState<boolean>(false);
@@ -98,9 +101,9 @@ export const AppProvider = ({ children }: any) => {
   >("Main Activity");
 
   const [sourceInfo, setSourceInfo] = useState<ISourceInfo>({
-    campaign_source: "unknown",
-    campaign_name: "unknown",
-    campaign_creative: "unknown",
+    utm_source: "unknown",
+    utm_medium: "unknown",
+    utm_campaign: "unknown",
   });
 
   const [isSocialAuthLoaded, setIsSocialAuthLoaded] = useState<boolean>(true);
@@ -196,8 +199,25 @@ export const AppProvider = ({ children }: any) => {
     }
   };
 
-  const setSourceInfoItem = (itemName: keyof ISourceInfo, value: string) =>
+  const setSourceInfoItem = (
+    itemName: keyof ISourceInfo,
+    value: string | null,
+  ) => {
+    if (!value || value === "null") {
+      localStorage.removeItem(itemName);
+
+      return;
+    }
+
+    localStorage.setItem(itemName, value);
     setSourceInfo(prev => ({ ...prev, [itemName]: value }));
+  };
+
+  const getSourceInfoItem = useCallback(
+    (itemName: keyof ISourceInfo) =>
+      localStorage.getItem(itemName) || searchParams.get(itemName) || null,
+    [searchParams],
+  );
 
   const saveWallet = async (
     address: string,
@@ -373,6 +393,16 @@ export const AppProvider = ({ children }: any) => {
       setIsWalletConnectLoading(false);
     }
   }, [accountInfo, address]);
+
+  useEffect(() => {
+    const utmSource = getSourceInfoItem("utm_source");
+    const utmMedium = getSourceInfoItem("utm_medium");
+    const utmCampaign = getSourceInfoItem("utm_campaign");
+
+    setSourceInfoItem("utm_source", utmSource);
+    setSourceInfoItem("utm_medium", utmMedium);
+    setSourceInfoItem("utm_campaign", utmCampaign);
+  }, [searchParams]);
 
   const value = {
     isRestrictionForCreationPopupOpen,
