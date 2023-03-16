@@ -146,7 +146,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                 <Table
                   mobile={0}
                   columns={columns}
-                  items={[...scores, ...scores]}
+                  items={scores}
                   loaded={true}
                   type="secondary"
                   emptyTitle="You haven't participated in any projects"
