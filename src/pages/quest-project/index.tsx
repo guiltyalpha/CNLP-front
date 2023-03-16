@@ -47,6 +47,8 @@ const QuestProject = () => {
   const [userPlace, setUserPlace] = useState<number | null>(null);
   const [localTasksData, setLocalTasksData] = useState<ILoyaltyTask[]>([]);
   const [localPoints, setLocalPoints] = useState<number>(0);
+  const [scoreboardPage, setScoreboardPage] = useState(1);
+  const [scoreboardHasMore, setScoreboardHasMore] = useState(true);
 
   const projectSoonStatus = useMemo(() => {
     if (!projectData) {
@@ -114,7 +116,7 @@ const QuestProject = () => {
       }
 
       if (data.projectInvestorInfo) {
-        setScores(data.projectInvestorInfo.scoreboard);
+        // setScores(data.projectInvestorInfo.scoreboard);
         setLocalPoints(data.projectInvestorInfo.earnedPoints);
         setUserPlace(data.projectInvestorInfo.place);
       }
@@ -134,7 +136,7 @@ const QuestProject = () => {
     try {
       setIsScoresLoaded(false);
       const { data: scoreboardData } =
-        await loyaltyService.getLoyaltyScoreboard(id);
+        await loyaltyService.getLoyaltyScoreboard(id, scoreboardPage, 25);
 
       setScores(scoreboardData.scoreboard);
       setLocalPoints(scoreboardData.userInfo.earnedPoints);
@@ -146,8 +148,25 @@ const QuestProject = () => {
     }
   };
 
+  const getScoresPaginate = async () => {
+    if (!id || !scoreboardHasMore) {
+      return;
+    }
+
+    try {
+      const { data: scoreboardData } =
+          await loyaltyService.getLoyaltyScoreboard(id, scoreboardPage, 25);
+      setScoreboardHasMore(+scoreboardData.pageSize <= scoreboardData.scoreboard.length)
+      setScores([...scores, ...scoreboardData.scoreboard]);
+      setScoreboardPage(prevState => prevState + 1);
+    } catch (error) {
+      LoggerService.error("Failed during getScores", error);
+    }
+  };
+
   useEffect(() => {
     getProjectData();
+    getScoresPaginate();
   }, [accountInfo]);
 
   useEffect(() => {
@@ -197,6 +216,7 @@ const QuestProject = () => {
                     isScoresLoaded={isScoresLoaded}
                     isShowDetails={isShowDetails}
                     setIsShowDetails={setIsShowDetails}
+                    handleNext={getScoresPaginate}
                   />
                 </Box>
 

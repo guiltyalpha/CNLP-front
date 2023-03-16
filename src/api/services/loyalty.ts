@@ -63,9 +63,9 @@ class LoyaltyService {
     return Promise.reject({ message: "Invalid api address" });
   };
 
-  getLoyaltyScoreboard = (id: string): Promise<AxiosResponse<any>> => {
+  getLoyaltyScoreboard = (id: string, page: number, pageSize: number): Promise<AxiosResponse<any>> => {
     if (this.apiService) {
-      return this.apiService.get(`loyalty-project/${id}/scoreboard`);
+      return this.apiService.get(`loyalty-project/${id}/scoreboard?page=${page}&pageSize=${pageSize}`);
     }
 
     return Promise.reject({ message: "Invalid api address" });

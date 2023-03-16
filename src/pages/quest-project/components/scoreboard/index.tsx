@@ -19,6 +19,7 @@ type ScoreboardProps = {
   isScoresLoaded: boolean;
   isShowDetails: boolean;
   setIsShowDetails: React.Dispatch<React.SetStateAction<boolean>>;
+  handleNext: () => any;
 };
 
 export const Scoreboard: FC<ScoreboardProps> = ({
@@ -27,6 +28,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
   isScoresLoaded,
   isShowDetails,
   setIsShowDetails,
+  handleNext,
 }) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -144,12 +146,13 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                 <Table
                   mobile={0}
                   columns={columns}
-                  items={scores}
+                  items={[...scores, ...scores]}
                   loaded={true}
                   type="secondary"
                   emptyTitle="You haven't participated in any projects"
                   maxHeight={400}
                   stickyFirstPlace={true}
+                  handleNext={handleNext}
                 />
               </div>
             </section>
