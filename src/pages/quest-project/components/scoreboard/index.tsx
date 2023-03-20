@@ -19,6 +19,7 @@ type ScoreboardProps = {
   isScoresLoaded: boolean;
   isShowDetails: boolean;
   setIsShowDetails: React.Dispatch<React.SetStateAction<boolean>>;
+  handleNext: () => any;
 };
 
 export const Scoreboard: FC<ScoreboardProps> = ({
@@ -27,6 +28,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
   isScoresLoaded,
   isShowDetails,
   setIsShowDetails,
+  handleNext,
 }) => {
   const accountInfo = useContextSelector(
     AppContext,
@@ -135,6 +137,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                     type="secondary"
                     emptyTitle="You haven't participated in any projects"
                     maxHeight={400}
+                    handleNext={handleNext}
                     stickyFirstPlace={true}
                   />
                 </ShowMore>
@@ -150,6 +153,7 @@ export const Scoreboard: FC<ScoreboardProps> = ({
                   emptyTitle="You haven't participated in any projects"
                   maxHeight={400}
                   stickyFirstPlace={true}
+                  handleNext={handleNext}
                 />
               </div>
             </section>
