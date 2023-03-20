@@ -155,7 +155,7 @@ const QuestProject = () => {
 
     try {
       const { data: scoreboardData } =
-          await loyaltyService.getLoyaltyScoreboard(id, scoreboardPage, 2);
+          await loyaltyService.getLoyaltyScoreboard(id, scoreboardPage, 25);
       setScoreboardHasMore(+scoreboardData.pageSize <= scoreboardData.scoreboard.length);
 
       const newScores: LoyaltyProjectsScoreboard[] = scoreboardData.scoreboard.map((score: LoyaltyProjectsScoreboard, i: number) => {
