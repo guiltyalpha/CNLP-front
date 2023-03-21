@@ -6,6 +6,7 @@ import { ITableColumn, TableTypesBody, TableTypesHead } from "@models";
 import { Scroll } from "@components";
 
 import { SkeletonLoader } from "../skeleton-loader";
+import {useObserver} from "@hooks/useObserver";
 
 const HeaderRoot = React.forwardRef(function HeaderRoot(
   props: {
@@ -51,6 +52,8 @@ const BodyRoot = React.forwardRef(function BodyRoot(
     loaded: boolean;
     maxHeight?: number;
     stickyFirstPlace?: boolean;
+    paginate?: boolean;
+    handleNext?: () => any;
   },
   ref: React.ForwardedRef<any>,
 ) {
@@ -62,11 +65,21 @@ const BodyRoot = React.forwardRef(function BodyRoot(
     emptyTitle,
     loaded,
     stickyFirstPlace,
+    handleNext,
     ...other
   } = props;
   const { width } = useWindowSize();
   const table = useRef<HTMLUListElement>(null);
   const [tableHeight, setTableHeight] = useState<number>(0);
+  const listItemRef = useRef<HTMLLIElement>(null);
+
+  const isViewed = useObserver(listItemRef);
+
+  useEffect(() => {
+      if(isViewed && typeof handleNext === 'function') {
+          handleNext();
+      }
+  }, [isViewed])
 
   useEffect(() => {
     if (table.current) {
@@ -127,7 +140,7 @@ const BodyRoot = React.forwardRef(function BodyRoot(
                 items.length > 0 &&
                 loaded &&
                 items.map((item, ii) => (
-                  <li className="table-body-item" key={ii}>
+                  <li ref={ii + 1 === items.length ? listItemRef : ref} className="table-body-item" key={ii}>
                     <ul className="table-body-item-content-list">
                       {columns.map(column => {
                         return (
@@ -261,6 +274,7 @@ interface ITable {
   type: "primary" | "secondary" | "third";
   maxHeight?: number;
   stickyFirstPlace?: boolean;
+  handleNext?: () => any;
 }
 
 export const Table = ({
@@ -272,6 +286,7 @@ export const Table = ({
   type,
   maxHeight,
   stickyFirstPlace,
+  handleNext
 }: ITable) => {
   return (
     <Root>
@@ -285,6 +300,7 @@ export const Table = ({
         type={type}
         // @ts-ignore
         loaded={loaded}
+        handleNext={handleNext}
         maxHeight={maxHeight}
         stickyFirstPlace={stickyFirstPlace}
       />
