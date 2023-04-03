@@ -20,6 +20,7 @@ const enum ETasks {
 }
 
 import st from "./onbording-popup.module.css";
+import { amplitude } from "@analytics";
 
 interface indexProps {
   className?: string;
@@ -35,6 +36,19 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
   const [completedOnboardingTask, setCompletedOnboardingTask] =
     useState<ILoyaltyTask | null>(null);
 
+  const prevLocation = useContextSelector(
+    AppContext,
+    state => state.prevLocation,
+  );
+  const isWalletConnected = useContextSelector(
+    AppContext,
+    state => state.isWalletConnected,
+  );
+  const getAccountInfo = useContextSelector(
+    AppContext,
+    state => state.getUserInitialInfo,
+  );
+  const sourceInfo = useContextSelector(AppContext, state => state.sourceInfo);
   const accountInfo = useContextSelector(
     AppContext,
     state => state.accountInfo,
@@ -452,7 +466,7 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                 title={completedOnboardingTask.title}
                 description={completedOnboardingTask.body.description}
                 buttonText={completedOnboardingTask.body.buttonText}
-                cb={() => {
+                cb={async () => {
                   if (completedOnboardingTask.body.linkTitle) {
                     navigate(
                       `/quest/${completedOnboardingTask.body.linkTitle}`,
@@ -470,6 +484,31 @@ export const OnbordingPopup: FC<indexProps> = ({ className }) => {
                   setCompletedOnboardingTask({
                     ...completedOnboardingTask,
                     status: ETaskStatus.DONE,
+                  });
+
+                  if (!getAccountInfo) {
+                    return;
+                  }
+                  const data = await getAccountInfo();
+
+                  amplitude.captureEvent({
+                    eventType: "quest_task_done",
+                    eventOptions: {
+                      task_name: "Onboarding task",
+                      task_points: completedOnboardingTask.points,
+                      quest_points_sum: 0,
+                      previous_page: prevLocation?.current || "unknown",
+                      current_page: location.pathname,
+                      is_wallet_connected: Boolean(isWalletConnected),
+                      is_logined: Boolean(data?.connected),
+                      utm_source: sourceInfo?.utm_source || "unknown",
+                      utm_medium: sourceInfo?.utm_medium || "unknown",
+                      utm_campaign: sourceInfo?.utm_campaign || "unknown",
+                      user_creation_time:
+                        data?.investorCreatingTime || "unknown",
+                      active_quests: data?.activeQuests || 0,
+                    },
+                    userId: accountInfo?.analytics_id,
                   });
                 }}
               />
