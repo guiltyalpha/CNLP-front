@@ -1,24 +1,28 @@
-## Available Scripts
+# CNLP-front
 
-In the project directory, you can run:
+Frontend for the original Collectible: NFT Launchpad (CNLP) project. Next.js + TypeScript. Talks to the CNLP backend (`launchpad-api`) and the AlphaGuilty platform API (`api`).
 
-### `npm start`
+This is a **legacy** frontend, kept for historical reference.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Run locally
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+cp .env.example .env.local
+# fill in the env vars
 
-### `npm test`
+npm install
+npm run dev
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Open http://localhost:3000.
 
-### `npm run build`
+## Build
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run build
+npm start
+```
 
-For local development you need to setup backend part of this project. You can find it here: https://github.com/MoC-Web/CNLP
+## CI/CD
 
+GitHub Actions config lives in `.github/workflows/`. SonarCloud checks run on pushes to `main`, `dev`, `stage` and on pull requests.
