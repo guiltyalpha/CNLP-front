@@ -54,7 +54,7 @@
     "react-onesignal": "^2.0.4",
     "react-phone-number-input": "^3.2.17",
     "react-popper": "^2.3.0",
-    "react-router-dom": "^6.4.3",
+    "react-router-dom": "^6.30.4",
     "react-share": "^4.4.1",
     "react-youtube": "^10.1.0",
     "recharts": "^2.2.0",
